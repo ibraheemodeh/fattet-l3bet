@@ -1,7 +1,7 @@
 {
   "name": "fattet-l3bet",
-  "version": "0.1.0",
-  "description": "Fattet L3bet — Arabic desktop card and board games",
+  "version": "0.2.0",
+  "description": "Fattet L3bet \u2014 Arabic desktop card and board games",
   "main": "desktop/main.cjs",
   "author": "Ibraheem Odeh",
   "private": true,

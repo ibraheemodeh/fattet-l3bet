@@ -36,6 +36,16 @@ jobs:
       - run: npm run build:windows
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Test the packaged Windows interface
+        shell: powershell
+        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/win-unpacked).Path -Expanded
+      - name: Save native test evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-native-test-evidence
+          path: test-output/windows
+          retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
           name: Fattet-L3bet-Windows

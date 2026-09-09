@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$AppDirectory,[string]$OutputDirectory='test-output/windows')
+﻿param([Parameter(Mandatory=$true)][string]$AppDirectory,[string]$OutputDirectory='test-output/windows',[switch]$Expanded)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -81,7 +81,34 @@ try {
  $checks.Add('Rules dialog opened from running packaged game')
  Invoke-Button 'فهمت، كمّل'
  Save-Evidence '03-tarneeb-playing'
- $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Full rules covered separately by 21 Node/DOM tests.'}
+ if($Expanded){
+  foreach($gameName in @('طرنيب سوري ٤١','٤٠٠')){
+   Invoke-Button 'الألعاب'
+   Invoke-Button $gameName
+   Invoke-Button '^ابدأ الجديدة$'
+   Wait-Button '^3$' | Out-Null
+   Save-Evidence $(if($gameName -eq '٤٠٠'){'05-400'}else{'04-syrian'})
+   Invoke-Button '^3$'
+   $checks.Add("Expanded game opened and accepted an individual bid: $gameName")
+  }
+  Invoke-Button 'الألعاب'
+  Invoke-Button 'بصرة'
+  Invoke-Button '^ابدأ الجديدة$'
+  Invoke-Button '^(?:[2-9]|10|J|Q|K|A) (?:بستوني|كبة|ديناري|سنك)$'
+  Invoke-Button '^(?:خذ [0-9]+ أوراق|ضع الورقة على الطاولة)$'
+  $checks.Add('Basra opened, previewed a human card and confirmed the move')
+  Save-Evidence '06-basra'
+  Invoke-Button 'الألعاب'
+  Invoke-Button 'سوليتير العنكبوت'
+  Invoke-Button '^ابدأ الجديدة$'
+  Invoke-Button 'وزّع صفًا'
+  Wait-Button 'وزّع صفًا · 4' | Out-Null
+  Invoke-Button 'تراجع'
+  Wait-Button 'وزّع صفًا · 5' | Out-Null
+  $checks.Add('Spider opened, dealt ten cards and undid the deal')
+  Save-Evidence '07-spider'
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. Rules covered separately by Node/DOM tests.'}
  $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
 } catch {
  if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
