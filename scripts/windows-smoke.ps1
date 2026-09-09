@@ -37,6 +37,8 @@ function Invoke-Button([string]$Pattern) {
  $button=Wait-Button $Pattern
  $invoke=$button.GetCurrentPattern([Windows.Automation.InvokePattern]::Pattern)
  $invoke.Invoke()
+ # InvokePattern queues the click; allow the renderer to commit its new tree.
+ Start-Sleep -Milliseconds 400
 }
 function Save-Evidence([string]$Name) {
  $all=Read-Elements
@@ -82,7 +84,7 @@ try {
  $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Full rules covered separately by 21 Node/DOM tests.'}
  $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
 } catch {
- if($script:root){try{Save-Evidence 'failure'}catch{}}
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
  [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
  throw
 } finally {
