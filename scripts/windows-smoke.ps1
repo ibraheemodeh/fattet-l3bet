@@ -1,4 +1,4 @@
-﻿param([Parameter(Mandatory=$true)][string]$AppDirectory,[string]$OutputDirectory='test-output/windows',[switch]$Expanded)
+﻿param([Parameter(Mandatory=$true)][string]$AppDirectory,[string]$OutputDirectory='test-output/windows',[switch]$Expanded,[switch]$AllGames)
 $ErrorActionPreference='Stop'
 Add-Type -AssemblyName UIAutomationClient
 Add-Type -AssemblyName UIAutomationTypes
@@ -108,7 +108,20 @@ try {
   $checks.Add('Spider opened, dealt ten cards and undid the deal')
   Save-Evidence '07-spider'
  }
- $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. Rules covered separately by Node/DOM tests.'}
+ if($AllGames){
+  $games = (& node -e "console.log(JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))))") | ConvertFrom-Json
+  foreach($g in $games){
+   Invoke-Button '^الألعاب'
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   Invoke-Button '^ابدأ الجديدة$'
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
  $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
 } catch {
  if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}

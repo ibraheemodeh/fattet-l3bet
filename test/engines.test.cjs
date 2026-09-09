@@ -1,7 +1,7 @@
 const {test}=require('node:test');const assert=require('node:assert/strict');
 const C=require('../src/engines/cards.js');const T=require('../src/engines/tarneeb.js');const X=require('../src/engines/trix.js');const {Domino,Sevens,Oldmaid}=require('../src/engines/table.js');const {Mines,Snakes,Solitaire}=require('../src/engines/puzzles.js');
 const {Chess}=require('chess.js');const catalog=require('../src/catalog.js');
-test('catalog has exactly 50 unique games; all ready engines exist',()=>{assert.equal(catalog.length,50);assert.equal(new Set(catalog.map(x=>x.id)).size,50);assert.equal(catalog.filter(x=>x.status==='ready').length,17);});
+test('catalog has exactly 50 unique games; all ready engines exist',()=>{assert.equal(catalog.length,50);assert.equal(new Set(catalog.map(x=>x.id)).size,50);assert.equal(catalog.filter(x=>x.status==='ready').length,50);});
 test('deck conservation and following suit',()=>{const hands=C.deal();assert.equal(new Set(hands.flat().map(c=>c.id)).size,52);assert.ok(hands.every(h=>h.length===13));assert.deepEqual(C.legal([{id:'H2',s:'H',r:2},{id:'S14',s:'S',r:14}],[{p:0,card:{s:'H',r:13}}]).map(c=>c.id),['H2']);assert.equal(C.winner([{p:0,card:{s:'H',r:14}},{p:1,card:{s:'S',r:2}}],'S'),1);});
 test('tarneeb rejects out-of-turn bids, and all passing redeals',()=>{let s=T.create();assert.throws(()=>T.bid(s,2,7));for(let i=0;i<4;i++)T.bid(s,s.turn,null);assert.equal(s.round,2);assert.equal(s.phase,'bid');});
 test('tarneeb scoring: made, failed, unbid sweep, bid sweep, failed sweep',()=>{for(const [bid,tricks,expected] of [[7,[8,5],[8,0]],[9,[7,6],[-9,6]],[7,[13,0],[16,0]],[13,[13,0],[26,0]],[13,[12,1],[-16,1]]]){let s=T.create();Object.assign(s,{bid,bidder:0,tricks});T.scoreRound(s);assert.deepEqual(s.scores,expected);}});

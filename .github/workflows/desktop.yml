@@ -38,7 +38,7 @@ jobs:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
       - name: Test the packaged Windows interface
         shell: powershell
-        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/win-unpacked).Path -Expanded
+        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/win-unpacked).Path -Expanded -AllGames
       - name: Save native test evidence
         if: always()
         uses: actions/upload-artifact@v4

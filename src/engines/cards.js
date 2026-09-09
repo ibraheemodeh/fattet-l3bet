@@ -1,9 +1,9 @@
 (function(root) {
 'use strict';
 const suits=['S','H','D','C'];
-const symbol={S:'♠',H:'♥',D:'♦',C:'♣'};
-const suitName={S:'بستوني',H:'كبة',D:'ديناري',C:'سنك'};
-const label=c=>({11:'J',12:'Q',13:'K',14:'A'}[c.r]||String(c.r));
+const symbol={S:'♠',H:'♥',D:'♦',C:'♣',R:'★',B:'★',N:'∅'};
+const suitName={S:'بستوني',H:'كبة',D:'ديناري',C:'سنك',R:'جوكر أحمر',B:'جوكر أسود',N:'بدون طرنيب'};
+const label=c=>c.joker||['R','B'].includes(c.s)?'★':c.ronda?String(c.r):({11:'J',12:'Q',13:'K',14:'A'}[c.r]||String(c.r));
 function shuffle(a,rand=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function deck(){return suits.flatMap(s=>Array.from({length:13},(_,i)=>({id:s+(i+2),s,r:i+2})));}
 function sort(a){return a.sort((a,b)=>suits.indexOf(a.s)-suits.indexOf(b.s)||a.r-b.r);}
