@@ -1,0 +1,39 @@
+name: Test packaged Windows app
+on:
+  push:
+    paths:
+      - scripts/windows-smoke.ps1
+      - .github/workflows/windows-smoke.yml
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+jobs:
+  native-smoke:
+    runs-on: windows-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the existing 0.1.0 Windows build
+        uses: actions/download-artifact@v4
+        with:
+          name: Fattet-L3bet-Windows
+          path: packaged
+          run-id: 34329337925
+          github-token: ${{ github.token }}
+      - name: Extract the existing app without changing its code
+        shell: pwsh
+        run: |
+          $archive = Get-ChildItem packaged -Filter '*.zip' | Select-Object -First 1
+          if (!$archive) { throw 'Build artifact ZIP missing' }
+          Expand-Archive $archive.FullName -DestinationPath packaged/app
+      - name: Launch the EXE and exercise native UI
+        shell: powershell
+        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path packaged/app).Path
+      - name: Save test results and screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Windows-native-test-evidence
+          path: test-output/windows
+          retention-days: 30
