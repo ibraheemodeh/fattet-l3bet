@@ -1,0 +1,42 @@
+{
+  "name": "fattet-l3bet",
+  "version": "0.1.0",
+  "description": "Fattet L3bet — Arabic desktop card and board games",
+  "main": "desktop/main.cjs",
+  "author": "Ibraheem Odeh",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test test/*.test.cjs",
+    "build:windows": "electron-builder --win zip --x64 --publish never",
+    "build:web": "node scripts/bundle.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.2.0",
+    "electron-builder": "26.0.12",
+    "linkedom": "^0.18.12"
+  },
+  "dependencies": {
+    "chess.js": "1.4.0"
+  },
+  "build": {
+    "appId": "com.fattetl3bet.desktop",
+    "productName": "Fattet L3bet",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "src/**/*",
+      "desktop/**/*",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": "zip",
+      "signAndEditExecutable": false,
+      "artifactName": "Fattet-L3bet-Windows-${version}.${ext}"
+    },
+    "afterPack": "scripts/after-pack.cjs",
+    "compression": "maximum"
+  }
+}

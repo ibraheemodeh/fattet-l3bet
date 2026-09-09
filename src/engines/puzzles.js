@@ -1,0 +1,22 @@
+(function(root){
+'use strict';const C=root.Cards||(typeof require==='function'?require('./cards.js'):null);
+function mineCreate(){return {kind:'mines',phase:'play',width:9,height:9,bombs:10,started:false,cells:Array.from({length:81},()=>({mine:false,open:false,flag:false,n:0})),turn:0};}
+function neighbors(s,i){const x=i%s.width,y=Math.floor(i/s.width),out=[];for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++){const nx=x+dx,ny=y+dy;if((dx||dy)&&nx>=0&&nx<s.width&&ny>=0&&ny<s.height)out.push(ny*s.width+nx);}return out;}
+function mineOpen(s,i){if(s.phase!=='play'||!Number.isInteger(i)||!s.cells[i]||s.cells[i].flag)return s;if(!s.started){const safe=new Set([i,...neighbors(s,i)]);const candidates=C.shuffle(s.cells.map((_,j)=>j).filter(j=>!safe.has(j)));candidates.slice(0,s.bombs).forEach(j=>s.cells[j].mine=true);s.cells.forEach((c,j)=>c.n=neighbors(s,j).filter(k=>s.cells[k].mine).length);s.started=true;}if(s.cells[i].mine){s.cells[i].open=true;s.phase='over';s.winners=[];return s;}const queue=[i];while(queue.length){const j=queue.pop(),c=s.cells[j];if(c.open||c.flag||c.mine)continue;c.open=true;if(!c.n)queue.push(...neighbors(s,j));}if(s.cells.filter(c=>!c.mine&&!c.open).length===0){s.phase='over';s.winners=[0];}return s;}
+function mineFlag(s,i){if(s.phase==='play'&&s.cells[i]&&!s.cells[i].open)s.cells[i].flag=!s.cells[i].flag;return s;}
+const jumps={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
+function snakeCreate(){return {kind:'snakes',phase:'play',turn:0,positions:[0,0,0,0],names:['أنت','عمر','ليان','سامي'],dice:null,moves:[]};}
+function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){if(s.phase!=='play'||s.turn!==p||n<1||n>6||!Number.isInteger(n))throw Error('رمية غير صالحة');let from=s.positions[p],land=from+n,to=land<=100?(jumps[land]||land):from;s.positions[p]=to;s.dice=n;s.moves.push({p,n,from,land,to});if(to===100){s.phase='over';s.winners=[p];}else s.turn=(p+1)%4;return s;}
+function solitaireCreate(){let d=C.shuffle(C.deck()),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[]};}
+const red=c=>c.s==='H'||c.s==='D';const solRank=c=>c.r===14?1:c.r;
+function snapshot(s){const {undos,...rest}=s;return JSON.stringify(rest);}
+function getPile(s,loc){return loc.type==='waste'?s.waste:loc.type==='foundation'?s.foundations[loc.index]:loc.type==='tableau'?s.tableau[loc.index]:null;}
+function canMove(s,from,to){const a=getPile(s,from),b=getPile(s,to);if(!a||!b||a===b||!a.length||!['tableau','foundation'].includes(to.type))return false;const start=from.type==='tableau'?(from.cardIndex??a.length-1):a.length-1,c=a[start];if(!c||(from.type==='tableau'&&!c.up))return false;const stack=a.slice(start);if(to.type==='foundation')return stack.length===1&&C.suits[to.index]===c.s&&solRank(c)===b.length+1;for(let j=1;j<stack.length;j++)if(!stack[j].up||red(stack[j])===red(stack[j-1])||solRank(stack[j])!==solRank(stack[j-1])-1)return false;return b.length?red(b.at(-1))!==red(c)&&solRank(b.at(-1))===solRank(c)+1:c.r===13;}
+function solMove(s,from,to){if(s.phase!=='play'||!canMove(s,from,to))throw Error('رتب تنازليًا بألوان متعاكسة، أو تصاعديًا في الأساسات');s.undos.push(snapshot(s));if(s.undos.length>100)s.undos.shift();const a=getPile(s,from),b=getPile(s,to),start=from.type==='tableau'?(from.cardIndex??a.length-1):a.length-1;b.push(...a.splice(start).map(c=>({...c,up:true})));if(from.type==='tableau'&&a.length)a.at(-1).up=true;s.moves++;if(s.foundations.every(p=>p.length===13)){s.phase='over';s.winners=[0];}return s;}
+function solDraw(s){if(s.phase!=='play')return s;s.undos.push(snapshot(s));if(s.stock.length)s.waste.push({...s.stock.pop(),up:true});else{s.stock=s.waste.reverse().map(c=>({...c,up:false}));s.waste=[];}s.moves++;return s;}
+function solUndo(s){if(!s.undos.length)return s;const old=JSON.parse(s.undos.pop()),undos=s.undos;Object.assign(s,old,{undos});return s;}
+const Mines={create:mineCreate,open:mineOpen,flag:mineFlag,neighbors};
+const Snakes={create:snakeCreate,roll:snakeRoll,bot:s=>snakeRoll(s,s.turn),jumps};
+const Solitaire={create:solitaireCreate,move:solMove,canMove,draw:solDraw,undo:solUndo};
+Object.assign(root,{Mines,Snakes,Solitaire});if(typeof module!=='undefined')module.exports={Mines,Snakes,Solitaire};
+})(globalThis);
