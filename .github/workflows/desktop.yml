@@ -32,6 +32,13 @@ jobs:
         with:
           node-version: '24'
           cache: npm
+      - name: Validate native test syntax
+        shell: powershell
+        run: |
+          $tokens=$null
+          $errors=$null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path scripts/windows-smoke.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
+          if($errors.Count){$errors | Format-List; throw 'Native test script has syntax errors'}
       - run: npm ci
       - run: npm run build:windows
         env:

@@ -37,6 +37,6 @@
       "artifactName": "Fattet-L3bet-Windows-${version}.${ext}"
     },
     "afterPack": "scripts/after-pack.cjs",
-    "compression": "maximum"
+    "compression": "normal"
   }
 }
