@@ -3,3 +3,6 @@ release/
 dist/
 test-output/
 *.log
+
+
+.cache/

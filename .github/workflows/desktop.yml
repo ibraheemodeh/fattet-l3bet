@@ -39,13 +39,13 @@ jobs:
           $errors=$null
           [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path scripts/windows-smoke.ps1).Path,[ref]$tokens,[ref]$errors) | Out-Null
           if($errors.Count){$errors | Format-List; throw 'Native test script has syntax errors'}
-      - run: npm ci
-      - run: npm run build:windows
-        env:
-          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm ci --ignore-scripts
+      - name: Build compact Windows application
+        shell: powershell
+        run: ./scripts/build-lite.ps1
       - name: Test the packaged Windows interface
         shell: powershell
-        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/win-unpacked).Path -Expanded -AllGames
+        run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/lite).Path -Expanded -AllGames
       - name: Save native test evidence
         if: always()
         uses: actions/upload-artifact@v4
@@ -55,6 +55,7 @@ jobs:
           retention-days: 30
       - uses: actions/upload-artifact@v4
         with:
-          name: Fattet-L3bet-Windows
-          path: release/Fattet-L3bet-Windows-*.zip
+          name: Fattet-L3bet-Windows-Lite
+          path: release/Fattet-L3bet-Windows-Lite-*.zip
           retention-days: 30
+

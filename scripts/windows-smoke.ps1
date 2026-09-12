@@ -70,6 +70,13 @@ try {
  Wait-Button 'يلا نلعب طرنيب' | Out-Null
  $checks.Add('Arabic home screen rendered and exposed working controls')
  Save-Evidence '01-home'
+ $transform=$script:root.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern)
+ $original=$script:root.Current.BoundingRectangle
+ $transform.Resize(780,640)
+ Start-Sleep -Milliseconds 500
+ Save-Evidence '01-home-compact'
+ $transform.Resize($original.Width,$original.Height)
+ Start-Sleep -Milliseconds 500
  Invoke-Button 'يلا نلعب طرنيب'
  Wait-Button '^باس$' | Out-Null
  $checks.Add('Tarneeb opened and human bid controls appeared')
@@ -117,6 +124,7 @@ try {
   foreach($g in $games){
    Write-Output ("Testing catalog game: "+$g.id)
    Invoke-Button '^▦\s+الألعاب\s+50$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
    Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
    Invoke-Button '^ابدأ الجديدة$'
    Wait-Button '^قواعد اللعبة$' | Out-Null
@@ -135,3 +143,4 @@ try {
 } finally {
  if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
 }
+

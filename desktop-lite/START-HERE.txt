@@ -1,0 +1,20 @@
+فته لعبت — Windows Lite 0.4.0
+
+1. فك ضغط المجلد كاملًا باستخدام Extract All.
+2. افتح Fattet L3bet.exe.
+3. يمكنك إنشاء اختصار للملف على سطح المكتب.
+
+هذه النسخة تستخدم Microsoft Edge WebView2 Runtime الموجود على الجهاز.
+إذا ظهرت رسالة أنه غير مثبت، افتح WebView2-Download المرفق وثبّت Evergreen Runtime من Microsoft ثم أعد تشغيل اللعبة.
+اللعب متاح بدون إنترنت بعد توفر المكوّن. لا يحتاج Node.js.
+Windows 10/11 x64 مع .NET Framework 4.8 و WebView2 Runtime.
+
+الواجهة الجديدة أصغر ومرتبة. جميع الألعاب الخمسين موجودة.
+الحفظ تلقائي في ملف مستخدم Windows. النسخة الخفيفة لها حفظ مستقل؛ لا تنقل حفظ نسخة Electron السابقة تلقائيًا.
+لا تحذف النسخة السابقة إذا كنت تحتاج الرجوع لمبارياتها أو نتائجها.
+
+Extract ALL files, then open Fattet L3bet.exe.
+Requires Windows 10/11 x64, .NET Framework 4.8 and Microsoft Edge WebView2 Runtime.
+WebView2 is shared with other apps and is not bundled in this small ZIP.
+If missing, use WebView2-Download.url to install Microsoft's Evergreen Runtime once.
+The Lite edition uses a separate save profile from the earlier Electron edition.

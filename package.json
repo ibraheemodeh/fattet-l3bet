@@ -1,6 +1,6 @@
 {
   "name": "fattet-l3bet",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Fattet L3bet — Arabic desktop card and board games",
   "main": "desktop/main.cjs",
   "author": "Ibraheem Odeh",
@@ -9,7 +9,8 @@
     "start": "electron .",
     "test": "node --test test/*.test.cjs",
     "build:windows": "electron-builder --win zip --x64 --publish never",
-    "build:web": "node scripts/bundle.cjs"
+    "build:web": "node scripts/bundle.cjs",
+    "build:lite": "powershell -ExecutionPolicy Bypass -File scripts/build-lite.ps1"
   },
   "devDependencies": {
     "electron": "44.2.0",

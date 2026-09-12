@@ -1,9 +1,5 @@
 name: Test packaged Windows app
 on:
-  push:
-    paths:
-      - scripts/windows-smoke.ps1
-      - .github/workflows/windows-smoke.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -37,3 +33,4 @@ jobs:
           name: Windows-native-test-evidence
           path: test-output/windows
           retention-days: 30
+
