@@ -31,9 +31,10 @@ jobs:
           cp dist/Fattet-L3bet.html "$RUNNER_TEMP/premium-site/index.html"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages || true
           git switch --orphan gh-pages
           git rm -rf . || true
           cp "$RUNNER_TEMP/premium-site/index.html" index.html
           git add index.html
           git commit -m "Publish tested premium web preview"
-          git push origin HEAD:refs/heads/gh-pages
+          git push --force-with-lease origin HEAD:refs/heads/gh-pages
