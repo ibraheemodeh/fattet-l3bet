@@ -48,7 +48,7 @@ jobs:
         shell: powershell
         run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/lite).Path -Expanded -AllGames
       - name: Save native test evidence
-        if: always() && github.event_name != 'pull_request'
+        if: always() && github.event_name != 'pull_request' && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: Windows-native-test-evidence
