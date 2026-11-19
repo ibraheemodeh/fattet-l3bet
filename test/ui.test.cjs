@@ -43,3 +43,31 @@ test('navigating and closing a stale tab preserves moves saved by another tab',(
   stale.document.defaultView.dispatchEvent(new stale.document.defaultView.Event('beforeunload'));
   assert.equal(first.storage.get('fattet-l3bet-v1'),saved);
 });
+
+
+test('premium settings keep the selected card style, larger cards and table theme after reload',()=>{
+ const h=harness();h.click('[data-page="settings"]');
+ const form=h.document.querySelector('#settings-form');
+ assert.ok(form.querySelector('[name="cardStyle"]'));
+ form.querySelector('[name="cardStyle"]').value='luxury';
+ form.querySelector('[name="largeCards"]').checked=true;
+ form.querySelector('[name="theme"]').value='royal';
+ form.dispatchEvent(new h.document.defaultView.Event('submit',{bubbles:true,cancelable:true}));
+ assert.equal(h.document.body.dataset.cardStyle,'luxury');
+ assert.equal(h.document.body.dataset.largeCards,'yes');
+ assert.equal(h.document.body.dataset.theme,'royal');
+ const restored=harness(h.storage);
+ assert.equal(restored.document.body.dataset.cardStyle,'luxury');
+ assert.equal(restored.document.body.dataset.largeCards,'yes');
+ restored.click('[data-launch="tarneeb"]');
+ assert.ok(restored.document.querySelector('.felt-table'));
+ assert.ok(restored.document.querySelector('.playing-card'));
+});
+
+test('playing cards have accessible names, readable labels and tooltip',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const card=h.document.querySelector('.hand .playing-card');
+ assert.ok(card);
+ assert.ok(card.getAttribute('aria-label'));
+ assert.equal(card.getAttribute('title'),card.getAttribute('aria-label'));
+});
