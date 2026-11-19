@@ -1,0 +1,40 @@
+name: Premium Web Preview
+on:
+  push:
+    branches:
+      - feature/premium-web-experience-20261119
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  test-and-publish-preview-branch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Build standalone web edition
+        run: npm run build:web
+      - name: Test engines and UI
+        run: npm test
+      - name: Publish static preview to gh-pages branch
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/premium-site"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/premium-site/index.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages || true
+          git switch --orphan gh-pages
+          git rm -rf . || true
+          cp "$RUNNER_TEMP/premium-site/index.html" index.html
+          git add index.html
+          git commit -m "Publish tested premium web preview"
+          git push --force-with-lease origin HEAD:refs/heads/gh-pages

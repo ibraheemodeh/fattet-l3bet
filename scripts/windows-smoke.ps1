@@ -67,7 +67,7 @@ try {
  [NativeWindow]::SetForegroundWindow($process.MainWindowHandle) | Out-Null
  $script:root=[Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
  $checks.Add('Native EXE launched and created a window')
- Wait-Button 'يلا نلعب طرنيب' | Out-Null
+ Wait-Button 'العب طرنيب' | Out-Null
  $checks.Add('Arabic home screen rendered and exposed working controls')
  Save-Evidence '01-home'
  $transform=$script:root.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern)
@@ -77,7 +77,7 @@ try {
  Save-Evidence '01-home-compact'
  $transform.Resize($original.Width,$original.Height)
  Start-Sleep -Milliseconds 500
- Invoke-Button 'يلا نلعب طرنيب'
+ Invoke-Button 'العب طرنيب'
  Wait-Button '^باس$' | Out-Null
  $checks.Add('Tarneeb opened and human bid controls appeared')
  Save-Evidence '02-tarneeb-bidding'
@@ -123,7 +123,7 @@ try {
   if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
   foreach($g in $games){
    Write-Output ("Testing catalog game: "+$g.id)
-   Invoke-Button '^▦\s+الألعاب\s+50$'
+   Invoke-Button '^الألعاب$'
    if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
    Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
    Invoke-Button '^ابدأ الجديدة$'

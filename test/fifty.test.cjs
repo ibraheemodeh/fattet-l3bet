@@ -13,3 +13,15 @@ test('Rummy meld validation rejects duplicate suits, stages transactionally and 
 test('Property Deal no/counter-no, mandatory payment and three different complete sets',()=>{let s=P.create();const debt=P.deck().find(c=>c.action==='debt'),no=P.deck().filter(c=>c.action==='no');s.phase='action';s.left=3;s.hands[0]=[debt,no[0]];s.hands[1]=[no[1]];P.act(s,0,'debt:'+debt.id+':1');P.act(s,1,'no:'+no[1].id);assert.equal(s.pending.cancelled,true);P.act(s,0,'no:'+no[0].id);P.act(s,1,'accept');assert.equal(s.phase,'pay');assert.deepEqual(P.choices(s,1),[{id:'settle',label:'لا أملك أصولًا إضافية'}]);P.act(s,1,'settle');assert.equal(s.turn,0);s=P.create();s.phase='action';s.plots[0].brown=P.deck().filter(c=>c.type==='property'&&c.colors.length===1&&c.colors[0]==='brown');s.plots[0].blue=P.deck().filter(c=>c.type==='property'&&c.colors.length===1&&c.colors[0]==='blue');const util=P.deck().filter(c=>c.type==='property'&&c.colors.length===1&&c.colors[0]==='utility');s.plots[0].utility=[util[0]];s.hands[0]=[util[1]];P.act(s,0,'property:'+util[1].id+':utility');assert.equal(s.phase,'over');assert.deepEqual(s.winners,[0]);});
 test('Baloot overlapping runs are offered separately; scores and trump ordering',()=>{const s=Bal.create();s.mode='hukm';s.trump='H';s.hands[0]=C.deck().filter(c=>c.s==='S'&&c.r>=7&&c.r<=13);const a=Bal.projectOptions(s,0);assert.ok(a.some(g=>g.cards.join(',')==='S7,S8,S9'));assert.ok(a.some(g=>g.cards.join(',')==='S10,S11,S12,S13'));assert.equal(Bal.win(s,[{p:0,card:{s:'H',r:14}},{p:1,card:{s:'H',r:11}}]),1);});
 test('Penalty exchange preserves 52 cards, requires exactly three, and Leekha forces specials when void',()=>{const s=Pen.create({variant:'leekha'});assert.throws(()=>Pen.exchange(s,0,s.hands[0].slice(0,2).map(c=>c.id)));for(let p=0;p<4;p++)Pen.exchange(s,p,s.hands[p].slice(0,3).map(c=>c.id));assertCards(s.hands.flat(),52);s.turn=0;s.trick=[{p:1,card:{id:'H2',s:'H',r:2}}];s.hands[0]=[{id:'S12',s:'S',r:12},{id:'C2',s:'C',r:2}];assert.deepEqual(Pen.legal(s,0),['S12']);});
+
+test('Oono Plus rejects stacking wild four when the player holds the current color',()=>{
+  const state=U.create({variant:'oono-plus'});
+  state.discard.push({id:'top',color:'wild',value:'draw4'});
+  state.color='red';
+  state.debt=4;
+  const wild={id:'wild',color:'wild',value:'draw4'};
+  state.hands[0]=[wild,{id:'red',color:'red',value:'7'}];
+  assert.deepEqual(U.legal(state),[]);
+  state.hands[0]=[wild,{id:'blue',color:'blue',value:'7'}];
+  assert.deepEqual(U.legal(state),['wild']);
+});

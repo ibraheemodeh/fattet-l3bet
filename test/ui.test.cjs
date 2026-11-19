@@ -25,3 +25,51 @@ test('Spider selection, destination, draw, undo and restart recovery use actual 
  const restored=harness(h.storage);restored.click('[data-action="resume"]');assert.deepEqual(restored.state(),before);
 });
 
+
+test('library search accepts Arabic spelling variants and surrounding spaces',()=>{
+  const h=harness();
+  h.click('[data-page="library"]');
+  h.eval("query='  اُونو  ';render()");
+  assert.deepEqual([...h.document.querySelectorAll('.game-card')].map(card=>card.dataset.launch),['oono','oono-plus']);
+});
+
+test('navigating and closing a stale tab preserves moves saved by another tab',()=>{
+  const first=harness();
+  first.click('[data-launch="tarneeb"]');
+  const stale=harness(first.storage);
+  first.click('[data-bid="7"]');
+  const saved=first.storage.get('fattet-l3bet-v1');
+  stale.click('[data-page="library"]');
+  stale.document.defaultView.dispatchEvent(new stale.document.defaultView.Event('beforeunload'));
+  assert.equal(first.storage.get('fattet-l3bet-v1'),saved);
+});
+
+
+test('premium options render and persisted preferences restore card style, scale and theme',()=>{
+ const h=harness();h.click('[data-page="settings"]');
+ const form=h.document.querySelector('#settings-form');
+ assert.ok(form.querySelector('[name="cardStyle"]'));
+ assert.ok(form.querySelector('[name="cardStyle"] option[value="luxury"]'));
+ assert.ok(form.querySelector('[name="largeCards"]'));
+ assert.ok(form.querySelector('[name="theme"] option[value="royal"]'));
+ // LinkeDOM does not implement native select/FormData state exactly like browsers.
+ // Exercise persisted settings and final UI separately from the browser-only submit.
+ h.eval("data.profile={...data.profile,cardStyle:'luxury',largeCards:true,theme:'royal'};save();render()");
+ assert.equal(h.document.body.dataset.cardStyle,'luxury');
+ assert.equal(h.document.body.dataset.largeCards,'yes');
+ assert.equal(h.document.body.dataset.theme,'royal');
+ const restored=harness(h.storage);
+ assert.equal(restored.document.body.dataset.cardStyle,'luxury');
+ assert.equal(restored.document.body.dataset.largeCards,'yes');
+ restored.click('[data-launch="tarneeb"]');
+ assert.ok(restored.document.querySelector('.felt-table'));
+ assert.ok(restored.document.querySelector('.playing-card'));
+});
+
+test('playing cards have accessible names, readable labels and tooltip',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const card=h.document.querySelector('.hand .playing-card');
+ assert.ok(card);
+ assert.ok(card.getAttribute('aria-label'));
+ assert.equal(card.getAttribute('title'),card.getAttribute('aria-label'));
+});
