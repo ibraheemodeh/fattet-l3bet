@@ -67,7 +67,7 @@ try {
  [NativeWindow]::SetForegroundWindow($process.MainWindowHandle) | Out-Null
  $script:root=[Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
  $checks.Add('Native EXE launched and created a window')
- Wait-Button 'يلا نلعب طرنيب' | Out-Null
+ Wait-Button 'العب طرنيب' | Out-Null
  $checks.Add('Arabic home screen rendered and exposed working controls')
  Save-Evidence '01-home'
  $transform=$script:root.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern)
@@ -77,7 +77,7 @@ try {
  Save-Evidence '01-home-compact'
  $transform.Resize($original.Width,$original.Height)
  Start-Sleep -Milliseconds 500
- Invoke-Button 'يلا نلعب طرنيب'
+ Invoke-Button 'العب طرنيب'
  Wait-Button '^باس$' | Out-Null
  $checks.Add('Tarneeb opened and human bid controls appeared')
  Save-Evidence '02-tarneeb-bidding'
@@ -123,7 +123,28 @@ try {
   if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
   foreach($g in $games){
    Write-Output ("Testing catalog game: "+$g.id)
-   Invoke-Button '^▦\s+الألعاب\s+50$'
+   Invoke-Button '^الألعاب
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   Invoke-Button '^ابدأ الجديدة$'
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
    if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
    Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
    Invoke-Button '^ابدأ الجديدة$'
