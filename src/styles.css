@@ -51,3 +51,86 @@ body[data-page=game] .topbar{height:67px}body[data-page=game] .topbar h1{font-si
  .library-toolbar{flex-wrap:wrap}
  .tabs button{padding-inline:8px}
 }
+
+
+/* Premium play experience v0.5 — intentionally additive; no engine or rule changes. */
+:root{--premium-ink:#17243a;--premium-accent:#d7b077;--premium-felt:#145348}
+body{background:linear-gradient(180deg,#f7f8fb 0%,#edf1f6 100%);min-height:100vh}
+body[data-page=game] .sidebar{width:72px;padding-inline:9px;align-items:center}
+body[data-page=game] .sidebar .brand>div,
+body[data-page=game] .sidebar .sidebar-label,
+body[data-page=game] .sidebar .side-note,
+body[data-page=game] .sidebar .sidebar-profile,
+body[data-page=game] .sidebar .version,
+body[data-page=game] .sidebar .nav-item b{display:none}
+body[data-page=game] .sidebar .brand{justify-content:center}
+body[data-page=game] .sidebar nav{width:100%;margin-top:34px}
+body[data-page=game] .sidebar .nav-item{justify-content:center;gap:0;font-size:0;padding:13px 4px}
+body[data-page=game] .sidebar .nav-item>span{font-size:23px}
+body[data-page=game] main{margin-right:72px;max-width:none;padding:0 clamp(12px,2.4vw,36px)}
+body[data-page=game] .topbar{height:62px}
+body[data-page=game] .play-surface{background:transparent;border:0;box-shadow:none}
+body[data-page=game] .game-toolbar{background:#fff;border:1px solid #e1e7ee;box-shadow:0 6px 22px #10213c0b}
+body[data-page=game] .game-footnote{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+body[data-page=game] .table-area{padding:20px clamp(12px,3vw,48px)}
+body[data-page=game] .felt-table{
+ min-height:clamp(330px,48vh,600px);border:9px solid #4b392c;border-radius:clamp(70px,17vw,170px);
+ background:radial-gradient(ellipse at 48% 43%,#267761 0%,#185b4e 58%,#10463f 100%);
+ box-shadow:inset 0 0 0 3px #d5af76,inset 0 0 0 8px #1c3a33,inset 0 0 75px #08291f88,0 15px 25px #102d2b20,0 4px 0 #261f19
+}
+body[data-page=game] .felt-table:before{border-color:#d4b98255;border-style:dashed}
+body[data-page=game] .table-watermark{opacity:.33}
+body[data-page=game] .table-status{background:#102d2bc9;color:#fff;backdrop-filter:blur(6px);border:1px solid #ffffff22;border-radius:100px;padding:7px 16px;max-width:80%;left:50%;transform:translateX(-50%);white-space:normal;text-align:center}
+body[data-page=game] .player{box-shadow:0 7px 18px #0c292644}
+body[data-page=game] .player.current{box-shadow:0 0 0 3px #f5ce8b,0 0 0 6px #f5ce8b3b,0 8px 22px #09261f55}
+body[data-page=game] .hand{padding-top:15px;padding-bottom:24px;overflow:visible}
+body[data-page=game] .hand-label{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}
+body[data-page=game] .playing-card{
+ color:#202b36;background:linear-gradient(148deg,#fff,#fcfaf1);
+ border:1.5px solid #d4d4d0;border-radius:10px;position:relative;
+ box-shadow:0 2px 4px #0d192522,0 9px 18px #0d19251b;
+ transition:transform .18s ease,box-shadow .18s ease,filter .18s ease;
+ -webkit-font-smoothing:antialiased
+}
+body[data-page=game] .playing-card.red{color:#bd2c41}
+body[data-page=game] .playing-card .card-corner{font-family:Georgia,'Segoe UI',serif;font-weight:750;line-height:1.05}
+body[data-page=game] .playing-card>b{font-family:Georgia,'Segoe UI Symbol',serif;text-shadow:0 2px 1px #00000008}
+body[data-page=game] .playing-card:not(:disabled):focus-visible{outline:3px solid #e7c180;outline-offset:3px;z-index:70!important}
+body[data-page=game] .playing-card:not(:disabled):hover{box-shadow:0 5px 8px #0d192522,0 15px 28px #0d19253d;z-index:65!important}
+body[data-page=game] .playing-card.picked{box-shadow:0 0 0 3px #f1bc69,0 12px 26px #0004}
+body[data-page=game] .playing-card.dim{filter:saturate(.6);opacity:.53}
+body[data-card-style=luxury] .playing-card{background:linear-gradient(145deg,#1b2c48,#101a2b);color:#e3be7c;border-color:#ba965b;box-shadow:inset 0 0 0 2px #d3ae7644,0 8px 15px #0004}
+body[data-card-style=luxury] .playing-card.red{color:#ffa8a4}
+body[data-card-style=minimal] .playing-card{background:#fff;color:#192738;border:2px solid #e3e8ed;border-radius:7px;box-shadow:0 2px 5px #0b183315}
+body[data-card-style=minimal] .playing-card.red{color:#d53754}
+body[data-large-cards=yes] .hand>.playing-card{width:clamp(62px,5.8vw,79px);height:clamp(90px,8.5vw,112px)}
+body[data-theme=midnight] .felt-table{background:radial-gradient(ellipse,#225777,#122d52 80%,#0b2440)}
+body[data-theme=royal] .felt-table{background:radial-gradient(ellipse,#434550,#1f2633 75%,#111923);border-color:#2c2a27}
+body[data-theme=royal] .sidebar{background:#121923}
+body[data-theme=royal] .hero{background:linear-gradient(110deg,#131c2c,#353545)}
+body[data-page=game] .table-tools .icon-button{min-width:44px;min-height:44px}
+.game-card:focus-visible,.quick-categories button:focus-visible{outline:3px solid #cda467;outline-offset:3px}
+.game-card .game-art{overflow:hidden}
+.game-card:hover .game-art .art-card{box-shadow:0 10px 22px #17263833}
+@media(max-width:850px){
+ body[data-page=game] .sidebar{width:60px}
+ body[data-page=game] main{margin-right:60px;padding:0 11px}
+ body[data-page=game] .table-area{padding:14px 12px}
+ body[data-page=game] .felt-table{min-height:350px;border-width:6px}
+}
+@media(max-width:560px){
+ body[data-page=game] .sidebar{position:sticky;width:100%;height:55px;padding:5px 10px}
+ body[data-page=game] .sidebar nav{width:auto;margin:0}
+ body[data-page=game] .sidebar .nav-item{min-width:43px;padding:3px}
+ body[data-page=game] main{margin:0;padding:0 9px}
+ body[data-page=game] .topbar{height:54px}
+ body[data-page=game] .felt-table{min-height:320px;border-radius:62px;border-width:5px}
+ body[data-page=game] .felt-table:before{border-radius:55px}
+ body[data-page=game] .table-center{inset:26px 13px}
+ body[data-page=game] .hand{justify-content:center}
+ body[data-page=game] .hand>.playing-card{width:48px;height:73px;margin-left:-27px}
+ body[data-large-cards=yes] .hand>.playing-card{width:56px;height:84px;margin-left:-30px}
+ body[data-page=game] .game-toolbar{gap:6px;padding:7px}
+ body[data-page=game] .table-status{font-size:11px;max-width:85%;padding:5px 9px}
+}
+@media(prefers-reduced-motion:reduce){body[data-page=game] .playing-card{transition:none}}
