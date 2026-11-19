@@ -28,3 +28,26 @@ body[data-page=game] .topbar{height:67px}body[data-page=game] .topbar h1{font-si
 @media(max-width:850px){.sidebar{width:74px;padding:20px 10px}.brand>div,.sidebar-label,.side-note,.sidebar-profile,.version{display:none}.brand{justify-content:center}.nav-item{font-size:0;justify-content:center;padding:13px 0}.nav-item>span{font-size:24px}.nav-item b{display:none}.sidebar nav{margin-top:24px}main{margin-right:74px;padding:0 16px}.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{height:78px}.hero-art{width:41%}.hero-copy{width:63%}.hero h2{font-size:31px}.hero-card{width:68px;height:103px}.hero-card b{font-size:34px}.hero-buttons{gap:7px}.hero-buttons button{padding:10px}.quick-categories{gap:8px}.race-layout,.dama-layout{grid-template-columns:1fr}.race-board,.ludo-board{max-width:480px;margin:auto}.game-toolbar{flex-wrap:wrap}.round-label{font-size:10px}.table-tools{justify-content:flex-start}.table-area{padding:29px 42px}.felt-table{min-height:280px}.hand>.playing-card{margin-left:-27px}.search input{width:150px}}
 @media(max-width:560px){.sidebar{position:sticky;top:0;width:100%;height:58px;flex-direction:row;padding:6px 12px;justify-content:space-between}.brand-mark{height:35px;width:30px;font-size:25px}.sidebar nav{display:flex;gap:6px;margin:0}.nav-item{width:42px;margin:0;padding:7px}.nav-item>span{font-size:22px}main{margin:0;padding:0 13px}.topbar{height:70px}.topbar h1{font-size:21px}.top-actions .avatar{display:none}.top-actions{gap:8px}.hero{min-height:205px}.hero-copy{padding:21px 18px;width:100%}.hero-art{opacity:.22;width:50%;pointer-events:none}.hero-kicker{font-size:11px}.hero h2{font-size:32px}.hero-buttons{position:relative;z-index:2}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.game-art{height:105px}.quick-categories{grid-template-columns:1fr}.quick-categories small{display:block}.quick-categories button{padding:12px 16px}.section-head h2{font-size:18px}.library-toolbar{gap:8px}.tabs{width:100%;justify-content:space-between}.tabs button{padding:9px 12px}.search{width:100%}.search input{width:100%}.table-area{padding:25px 31px}.felt-table{border-radius:55px;min-height:310px}.felt-table:before{border-radius:45px}.table-center{inset:24px 19px}.table-status{white-space:normal;width:70%}.hand>.playing-card{width:49px;height:76px;margin-left:-29px}.hand-label{font-size:10px;margin:9px}.game-toolbar{gap:8px;padding:8px}.table-tools{width:100%!important;justify-content:center}.expanded-game{padding:10px}.bg-row{height:130px}.checker-stack .dama-stone{width:19px;height:19px}.game-footnote>span:nth-child(2){display:none}footer{gap:10px;font-size:9px}.resume-banner{padding:12px;gap:10px}.resume-banner strong{font-size:10px}.ludo-yard>div{padding:8px;gap:5px}.ludo-yard .race-pawn,.yard-empty{width:20px;height:20px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Keep the lobby readable and the controls usable on touch screens. */
+:root{--muted:#53657a}
+.hero{background:linear-gradient(115deg,#10243c,#173750 56%,#166353)}
+.hero-copy h2{font-size:clamp(2rem,4vw,3.2rem);line-height:1.15}
+.hero-copy p{font-size:1rem;line-height:1.65}
+.hero-buttons{flex-wrap:wrap}
+.hero-buttons button,.tabs button{min-height:44px}
+.nav-item,.card-title h3,.settings-panel label{font-size:.9375rem}
+.game-card p{font-size:.8125rem;line-height:1.55}
+.game-card-body{padding:13px}
+.search input,.rules-text{font-size:1rem}
+.rules-text{overflow-wrap:anywhere}
+.game-toolbar .icon-button{width:44px;height:44px}
+.game-footnote,.hand-label{font-size:.8125rem}
+@media(max-width:850px){.sidebar .nav-item{font-size:0}}
+@media(max-width:560px){
+ .sidebar .nav-item{display:grid;place-items:center;gap:2px;width:auto;min-width:46px;padding:2px 4px;font-size:.6875rem}
+ .sidebar .nav-item>span{font-size:1.125rem}
+ .sidebar nav{gap:4px}
+ .library-toolbar{flex-wrap:wrap}
+ .tabs button{padding-inline:8px}
+}

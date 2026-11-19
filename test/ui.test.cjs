@@ -25,3 +25,21 @@ test('Spider selection, destination, draw, undo and restart recovery use actual 
  const restored=harness(h.storage);restored.click('[data-action="resume"]');assert.deepEqual(restored.state(),before);
 });
 
+
+test('library search accepts Arabic spelling variants and surrounding spaces',()=>{
+  const h=harness();
+  h.click('[data-page="library"]');
+  h.eval("query='  اُونو  ';render()");
+  assert.deepEqual([...h.document.querySelectorAll('.game-card')].map(card=>card.dataset.launch),['oono','oono-plus']);
+});
+
+test('navigating and closing a stale tab preserves moves saved by another tab',()=>{
+  const first=harness();
+  first.click('[data-launch="tarneeb"]');
+  const stale=harness(first.storage);
+  first.click('[data-bid="7"]');
+  const saved=first.storage.get('fattet-l3bet-v1');
+  stale.click('[data-page="library"]');
+  stale.document.defaultView.dispatchEvent(new stale.document.defaultView.Event('beforeunload'));
+  assert.equal(first.storage.get('fattet-l3bet-v1'),saved);
+});
