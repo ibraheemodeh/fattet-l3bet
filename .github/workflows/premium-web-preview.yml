@@ -1,0 +1,33 @@
+name: Premium Web Preview
+on:
+  push:
+    branches:
+      - feature/premium-web-experience-20261119
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Build standalone web edition
+        run: npm run build:web
+      - name: Test all engines and UI
+        run: npm test
+      - name: Check web file
+        run: test -s dist/Fattet-L3bet.html
+      - name: Upload standalone HTML
+        uses: actions/upload-artifact@v4
+        with:
+          name: Fattet-L3bet-Premium-Web
+          path: dist/Fattet-L3bet.html
+          if-no-files-found: error
+          retention-days: 14
