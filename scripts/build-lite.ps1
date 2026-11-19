@@ -5,6 +5,8 @@ Set-Location $root
 $sdkVersion='1.0.2903.40'
 $sdk=Join-Path $root '.cache/webview2'
 $out=Join-Path $root 'release/lite'
+# Start from a clean output so removed source files cannot survive in a new package.
+if (Test-Path -LiteralPath $out) { Remove-Item -LiteralPath $out -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $sdk,$out | Out-Null
 $archive=Join-Path $sdk 'sdk.zip'
 Invoke-WebRequest "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/$sdkVersion/microsoft.web.webview2.$sdkVersion.nupkg" -OutFile $archive
