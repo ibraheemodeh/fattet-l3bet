@@ -6,6 +6,7 @@ const Trix=require('../src/engines/trix');
 const Baloot=require('../src/engines/baloot');
 const Hand=require('../src/engines/rummy');
 const catalog=require('../src/catalog');
+const Ronda=require('../src/engines/ronda');
 
 // Rule checkpoints derived from the public Jawaker rules. These are focused
 // independent assertions, NOT a complete proof of 50-game parity.
@@ -75,4 +76,12 @@ test('Jawaker Baloot: 100 project K-Q-J-10 is valid in hukm only and five-card 1
  assert.ok(h.some(p=>p.rank===100&&p.cards.length===4&&p.cards.includes('S10')&&p.cards.includes('S13')));
  assert.ok(h.some(p=>p.rank===100&&p.cards.length===5));
  assert.ok(!n.some(p=>p.rank===100));
+});
+
+
+test('Jawaker Ronda: final dealer 12 rewards dealer, final 1 rewards opponent, and ordinary throw has no special bonus',()=>{
+ const example=(rank)=>{const s=Ronda.create();s.turn=s.dealer;s.stock=[];s.hands=[[],[]];s.hands[s.dealer]=[{id:'H'+rank,s:'H',r:rank}];s.table=[{id:'C6',s:'C',r:6}];s.captured=[[],[]];s.lastCapture=null;s.last=null;s.chain=null;s.bonus=[0,0];return s;};
+ let s=example(12);Ronda.play(s,s.dealer,'H12');assert.equal(s.phase,'over');assert.equal(s.bonus[s.dealer],5);assert.equal(s.bonus[1-s.dealer],0);
+ s=example(1);Ronda.play(s,s.dealer,'H1');assert.equal(s.phase,'over');assert.equal(s.bonus[1-s.dealer],5);assert.equal(s.bonus[s.dealer],0);
+ s=example(5);Ronda.play(s,s.dealer,'H5');assert.equal(s.phase,'over');assert.deepEqual(s.bonus,[0,0]);
 });
