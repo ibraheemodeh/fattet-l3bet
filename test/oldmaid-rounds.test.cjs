@@ -20,3 +20,11 @@ test('a saved old-format game can finish without losing its state',()=>{
  const s={kind:'oldmaid',phase:'play',turn:0,source:1,hands:[[{r:5,s:'S',id:'S5'}],[{r:5,s:'H',id:'H5'}],[{r:13,s:'H',id:'H13'}],[]]};
  Oldmaid.draw(s,0,0);assert.equal(s.phase,'roundEnd');assert.equal(s.round,1);assert.equal(s.history.length,1);
 });
+test('old maid accepts manual pairs or passing and rejects invalid selection without mutation',()=>{
+ const s=Oldmaid.create();assert.equal(s.phase,'old-initial');assert.equal(s.hands.flat().length,49);
+ s.hands[0]=[{id:'H5',s:'H',r:5},{id:'S5',s:'S',r:5},{id:'C8',s:'C',r:8}];
+ const snapshot=JSON.stringify(s);assert.throws(()=>Oldmaid.discard(s,0,['H5']));assert.equal(JSON.stringify(s),snapshot);
+ assert.throws(()=>Oldmaid.discard(s,0,['H5','C8']));assert.equal(JSON.stringify(s),snapshot);
+ Oldmaid.discard(s,0,['H5','S5']);assert.deepEqual(s.hands[0].map(c=>c.id),['C8']);assert.equal(s.turn,1);
+ Oldmaid.discard(s,1,[]);assert.equal(s.turn,2);
+});
