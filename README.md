@@ -57,3 +57,8 @@ npm run build:windows
 
 بعد تجربة الكمبيوتر تأتي حزم آيفون وأندرويد. الحسابات واللعب مع الأصدقاء عبر الإنترنت تحتاج خادمًا ومزامنة في مرحلة مستقلة؛ لا تتوفر حسابات أو مشتريات أو دردشة في هذه النسخة.
 
+
+
+## Phase 2 — Quality and UI
+
+The `feature/phase2-qa-gui-20261126` branch adds locally persisted favorites, a favorites tab, a non-playing legal-card hint for supported trick-taking games, responsive favorite actions, and Escape/Space keyboard controls. No login or external network service is required. Hints identify one legal card, not guaranteed best strategy. Other engine rules remain unchanged; full rule parity against any third-party platform is **not** claimed.
