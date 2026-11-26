@@ -6,8 +6,46 @@ function mineOpen(s,i){if(s.phase!=='play'||!Number.isInteger(i)||!s.cells[i]||s
 function mineFlag(s,i){if(s.phase==='play'&&s.cells[i]&&!s.cells[i].open)s.cells[i].flag=!s.cells[i].flag;return s;}
 function mineChord(s,i){if(s.phase!=='play'||!s.started||!Number.isInteger(i)||!s.cells[i]?.open||s.cells[i].mine||!s.cells[i].n)return s;const adjacent=neighbors(s,i);if(adjacent.filter(j=>s.cells[j].flag).length!==s.cells[i].n)return s;for(const j of adjacent){if(s.phase!=='play')break;if(!s.cells[j].flag&&!s.cells[j].open)mineOpen(s,j);}return s;}
 const jumps={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:11,56:53,62:19,64:60,87:24,93:73,95:75,98:78};
-function snakeCreate(){return {kind:'snakes',phase:'play',turn:0,positions:[0,0,0,0],names:['أنت','عمر','ليان','سامي'],dice:null,moves:[]};}
-function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){if(s.phase!=='play'||s.turn!==p||n<1||n>6||!Number.isInteger(n))throw Error('رمية غير صالحة');let from=s.positions[p],land=from+n,to=land<=100?(jumps[land]||land):from;s.positions[p]=to;s.dice=n;s.moves.push({p,n,from,land,to});if(to===100){s.phase='over';s.winners=[p];}else s.turn=(p+1)%4;return s;}
+const snakePracticeObstacles={13:'thorn',27:'trap',39:'push',58:'thorn',74:'trap',89:'push'};
+const snakePracticePowers={7:'advance',18:'shield',32:'double',45:'storm',53:'reverse',69:'swap',83:'red'};
+const snakePowerNames={advance:'تقدّم',shield:'درع',double:'مضاعفة',storm:'عاصفة',reverse:'عكس الاتجاه',swap:'تبديل',red:'الزر الأحمر'};
+function snakeCreate(o={}){const practice=o.variant==='jawaker-practice',count=practice&&o.players===2?2:4;return {kind:'snakes',variant:practice?'jawaker-practice':'classic',phase:'play',turn:0,positions:Array(count).fill(0),names:['أنت','عمر','ليان','سامي'].slice(0,count),dice:null,moves:[],...(practice?{obstacles:{...snakePracticeObstacles},powerSpots:{...snakePracticePowers},held:Array(count).fill(null),usedPower:false,activePower:null,shield:false,storm:false,reverse:false,direction:1}:{} )};}
+function snakeResolve(s,p,land){let to=land,obstacle=null,card=null;
+ if(s.variant==='jawaker-practice'){
+   if(!s.storm&&jumps[land]>land)to=jumps[land];
+   else if(jumps[land]<land&&!s.shield)to=jumps[land];
+   const kind=s.obstacles?.[to];
+   if(kind&&!s.shield){obstacle=kind;to=kind==='thorn'?Math.max(1,to-1):kind==='push'?Math.min(100,to+1):Math.max(1,to-5);}
+   if(s.powerSpots?.[to]&&!s.held[p]){card=s.powerSpots[to];s.held[p]=card;}
+ }
+ else to=jumps[land]||land;
+ return {to,obstacle,card};
+}
+function snakeActivate(s,p,power,steps=1,rand=Math.random){
+ if(s.variant!=='jawaker-practice'||s.phase!=='play'||s.turn!==p||s.usedPower||s.held[p]!==power||!Object.hasOwn(snakePowerNames,power))throw Error('لا يمكن تفعيل هذه البطاقة الآن');
+ if(power==='advance'&&(!Number.isInteger(steps)||steps<1||steps>3))throw Error('التقدم من ١ إلى ٣ خطوات فقط');
+ s.held[p]=null;s.usedPower=true;s.activePower=power;
+ if(power==='shield')s.shield=true;
+ else if(power==='storm')s.storm=true;
+ else if(power==='reverse')s.reverse=true;
+ else if(power==='red')s.held=s.held.map(()=>null);
+ else if(power==='swap'){const old=[...s.positions],offset=1+Math.floor(rand()*(old.length-1));s.positions=old.map((_,i)=>old[(i+offset)%old.length]);}
+ else if(power==='advance'){const from=s.positions[p],land=Math.min(100,from+steps);const result=snakeResolve(s,p,land);s.positions[p]=result.to;s.moves.push({p,n:0,from,land,to:result.to,power:'advance',obstacle:result.obstacle,card:result.card});if(result.to===100){s.phase='over';s.winners=[p];}}
+ return s;
+}
+function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){
+ if(s.phase!=='play'||s.turn!==p||n<1||n>6||!Number.isInteger(n))throw Error('رمية غير صالحة');
+ const from=s.positions[p],rolled=s.activePower==='double'?n*2:n,land=from+rolled;
+ const resolved=land<=100?snakeResolve(s,p,land):{to:from,obstacle:null,card:null};
+ s.positions[p]=resolved.to;s.dice=n;s.moves.push({p,n,from,land,to:resolved.to,obstacle:resolved.obstacle,card:resolved.card,power:s.activePower});
+ if(resolved.to===100){s.phase='over';s.winners=[p];}
+ else if(s.variant==='jawaker-practice'){
+  s.turn=(p+(s.reverse?-1:s.direction)+s.positions.length)%s.positions.length;
+  s.usedPower=false;s.activePower=null;s.shield=false;s.storm=false;s.reverse=false;
+ }else s.turn=(p+1)%4;
+ return s;
+}
+function snakeBot(s){const p=s.turn;if(s.variant==='jawaker-practice'&&s.held[p]&&!s.usedPower){const power=s.held[p];if(power==='advance')snakeActivate(s,p,power,3);else snakeActivate(s,p,power);}if(s.phase==='play')snakeRoll(s,p);return s;}
 function solitaireCreate(){let d=C.shuffle(C.deck()),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[],recycles:0,penalty:0};}
 const red=c=>c.s==='H'||c.s==='D';const solRank=c=>c.r===14?1:c.r;
 function snapshot(s){const {undos,...rest}=s;return JSON.stringify(rest);}
@@ -17,7 +55,7 @@ function solMove(s,from,to){if(s.phase!=='play'||!canMove(s,from,to))throw Error
 function solDraw(s){if(s.phase!=='play')return s;s.undos.push(snapshot(s));if(s.stock.length){for(let i=0;i<3&&s.stock.length;i++)s.waste.push({...s.stock.pop(),up:true});}else if(s.waste.length){s.stock=s.waste.reverse().map(c=>({...c,up:false}));s.waste=[];s.recycles=(s.recycles||0)+1;if(s.recycles>3)s.penalty=(s.penalty||0)+20;}else{s.undos.pop();return s;}s.moves++;return s;}
 function solUndo(s){if(!s.undos.length)return s;const old=JSON.parse(s.undos.pop()),undos=s.undos;Object.assign(s,old,{undos});return s;}
 const Mines={create:mineCreate,open:mineOpen,flag:mineFlag,chord:mineChord,neighbors};
-const Snakes={create:snakeCreate,roll:snakeRoll,bot:s=>snakeRoll(s,s.turn),jumps};
+const Snakes={create:snakeCreate,roll:snakeRoll,bot:snakeBot,activate:snakeActivate,resolve:snakeResolve,jumps,powerNames:snakePowerNames};
 const Solitaire={create:solitaireCreate,move:solMove,canMove,draw:solDraw,undo:solUndo};
 Object.assign(root,{Mines,Snakes,Solitaire});if(typeof module!=='undefined')module.exports={Mines,Snakes,Solitaire};
 })(globalThis);
