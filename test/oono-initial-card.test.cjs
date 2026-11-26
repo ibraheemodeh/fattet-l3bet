@@ -7,7 +7,7 @@ test('initial Oono card may be a colored action but cannot be a wild',()=>{
    const s=Oono.create({variant,rand:seeded(seed)}),top=s.discard[0];
    assert.notEqual(top.color,'wild');assert.equal(s.color,top.color);assert.equal(s.turn,0);
    const all=[...s.stock,...s.hands.flat(),...s.discard];assert.equal(all.length,108);assert.equal(new Set(all.map(c=>c.id)).size,108);
-   if(/^\\d$/.test(top.value))numbers++;else actions++;
+   if(/^[0-9]$/.test(top.value))numbers++;else actions++;
   }
   assert.ok(actions>0);assert.ok(numbers>0);
  }
