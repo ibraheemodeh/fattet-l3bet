@@ -13,7 +13,11 @@ test('a single opponent on a safe start square is preserved when entering',()=>{
  const s=start();s.positions[1]=[39,-1,-1,-1];
  const move=Race.enter(s,0,0);assert.ok(move);assert.equal(move[0][0],0);assert.equal(move[1][0],39);
 });
-test('a player may enter alongside their own pieces on the start square',()=>{
+test('two pieces form a barrier against other pieces of the same color',()=>{
  const s=start();s.positions[0]=[0,0,-1,-1];
- const move=Race.enter(s,0,2);assert.ok(move);assert.deepEqual(move[0],[0,0,0,-1]);
+ assert.equal(Race.enter(s,0,2),null);
+ s.positions[0]=[5,5,3,-1];
+ assert.equal(Race.step(s,0,0,2,2),null);
+ assert.equal(Race.step(s,0,0,2,3),null);
+ assert.ok(Race.step(s,0,0,0,1));
 });

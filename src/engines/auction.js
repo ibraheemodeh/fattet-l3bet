@@ -4,9 +4,9 @@ const suits=['C','D','H','S','N'],label=s=>s==='N'?'صن':C.symbol[s];
 function create(o={}){const variant=o.variant||'estimation',count=variant==='kout6'?6:4;return deal({kind:'auction',variant,count,partner:['egyptian','kout4','kout6'].includes(variant),dealer:count-1,round:0,scores:Array(['egyptian','kout4','kout6'].includes(variant)?2:4).fill(0),history:[],carry:1},o.rand);}
 function kout(s){return s.variant.startsWith('kout');}
 function deck(s){let d=C.deck();if(kout(s)){if(s.count===4)d=d.filter(c=>c.r>=6&&!(c.r===6&&['H','D'].includes(c.s)));d.push({id:'JR',s:'R',r:16,joker:true},{id:'JB',s:'B',r:15,joker:true});}return d;}
-function deal(s,rand){const d=C.shuffle(deck(s),rand),n=d.length/s.count;s.hands=Array.from({length:s.count},(_,i)=>C.sort(d.slice(i*n,(i+1)*n)));s.round++;s.phase=s.variant==='estimation'?'dash':'auction';s.turn=(s.dealer+1)%s.count;s.leader=s.turn;s.trick=[];s.played=[];s.taken=Array(s.count).fill(0);s.bid=0;s.bidder=null;s.trump=null;s.passes=0;s.multiplier=1;s.compelled=false;s.dash=Array(s.count).fill(false);s.bids=Array(s.count).fill(null);s.risk=Array(s.count).fill(0);s.announced=0;s.fixed=s.variant==='estimation'&&s.round>13?['N','S','H','D','C'][s.round-14]:null;
+function deal(s,rand){const d=C.shuffle(deck(s),rand),n=d.length/s.count;s.hands=Array.from({length:s.count},(_,i)=>C.sort(d.slice(i*n,(i+1)*n)));s.round++;s.phase=s.variant==='estimation'?'dash':'auction';s.turn=(s.dealer+1)%s.count;s.leader=s.turn;s.trick=[];s.played=[];s.taken=Array(s.count).fill(0);s.bid=0;s.bidder=null;s.trump=null;s.passes=0;s.passedPlayers=[];s.multiplier=1;s.compelled=false;s.dash=Array(s.count).fill(false);s.bids=Array(s.count).fill(null);s.risk=Array(s.count).fill(0);s.announced=0;s.fixed=s.variant==='estimation'&&s.round>13?['N','S','H','D','C'][s.round-14]:null;
  s.voids=s.hands.map(h=>C.suits.filter(su=>!h.some(c=>c.s===su)));s.dakak=s.hands.map(h=>h.reduce((v,c)=>v+Math.max(0,c.r-10),0)<=4);s.out=s.hands.map(h=>C.suits.some(su=>h.filter(c=>c.s===su).length>=9));return s;}
-function higher(s,n,suit){const order=s.variant==='egyptian'?['C','S','H','D']:suits;return n>s.bid||(n===s.bid&&order.indexOf(suit)>order.indexOf(s.trump));}
+function higher(s,n,suit){const order=s.variant==='egyptian'?['C','S','H','D']:suits;return n>s.bid||(s.variant!=='batak'&&n===s.bid&&order.indexOf(suit)>order.indexOf(s.trump));}
 function eligible(s,p,n,suit){if(s.variant!=='egyptian')return true;if(s.out[p])return false;const own=s.dakak.some((v,i)=>v&&i%2===p%2),enemy=s.dakak.some((v,i)=>v&&i%2!==p%2);return (!own||n>=8)&&(!enemy||n>=12||(n===11&&suit==='C'));}
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='dash'){out.push({id:'dash:no',label:'بدون داش كول'});if(s.dash.filter(Boolean).length<2)out.push({id:'dash:yes',label:'داش كول · لن آخذ أي لمة'});return out;}
@@ -29,6 +29,17 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار �
  if(type==='dash'){s.dash[p]=n==='yes';s.announced++;s.turn=(p+1)%s.count;if(s.announced===s.count){s.phase='auction';s.turn=s.leader;}return s;}
  if(type==='trump'){s.trump=n;s.phase='play';return s;}
  if(type==='estimate'){s.bids[p]=+n;s.risk[p]=+su;return nextEstimate(s);}
+ if(s.variant==='batak'){
+  s.passedPlayers??=[];
+  if(type==='bid'){s.bid=+n;s.bidder=p;}
+  else s.passedPlayers.push(p);
+  if(s.passedPlayers.length===s.count){
+   s.bidder=s.dealer;s.bid=4;return begin(s);
+  }
+  if(s.bidder!==null&&s.passedPlayers.length===s.count-1)return begin(s);
+  do{s.turn=(s.turn+1)%s.count;}while(s.passedPlayers.includes(s.turn));
+  return s;
+ }
  if(type==='bid'){s.bid=+n;s.trump=su;s.bidder=p;s.passes=0;}else{s.passes++;if(type==='double')s.multiplier=2;}
  if(s.bidder!==null&&s.passes>=s.count-1)return begin(s);
  if(s.bidder===null&&s.passes>=s.count){if(s.variant==='egyptian')return deal(s);s.bidder=s.dash[p]?s.dash.findIndex(v=>!v):p;s.bid=kout(s)||s.variant==='batak'?5:1;s.trump=s.fixed||'S';s.compelled=kout(s);return begin(s);}
@@ -37,16 +48,21 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار �
 function jokerLeading(s,c){return s.bid===9||(s.bid===8&&c.s==='R')||[11,12,13,14].every(r=>s.played.some(x=>x.s===s.trump&&x.r===r));}
 function lead(s){const first=s.trick[0];if(!first)return null;if(!first.card.joker)return first.card.s;if(!first.dead)return s.trump;return s.trick.find(x=>!x.card.joker)?.card.s||null;}
 function win(s,trick=s.trick){const led=(()=>{const x=trick[0];return x.card.joker?(x.dead?trick.find(t=>!t.card.joker)?.card.s:s.trump):x.card.s;})();let best=trick[0],v=-1;for(const x of trick){let n=x.dead?0:x.card.s==='R'?1000:x.card.s===s.trump&&x.card.r===14&&kout(s)?900:x.card.s==='B'?800:x.card.s===s.trump?500+x.card.r:x.card.s===led?100+x.card.r:0;if(n>v){v=n;best=x;}}return best.p;}
-function legal(s,p=s.turn){if(s.phase!=='play'||p!==s.turn)return [];const h=s.hands[p];if(!s.trick.length&&kout(s)){const allowed=h.filter(c=>!c.joker||jokerLeading(s,c));return (allowed.length?allowed:h).map(c=>c.id);}const suit=lead(s),follow=h.filter(c=>c.s===suit);let opts=follow.length?follow:h;if(kout(s))opts=[...new Map([...opts,...h.filter(c=>c.joker)].map(c=>[c.id,c])).values()];if(s.variant==='batak'&&s.trick.length){if(!follow.length&&h.some(c=>c.s===s.trump))opts=h.filter(c=>c.s===s.trump);const higher=opts.filter(c=>win(s,[...s.trick,{p,card:c}])===p);if(higher.length)opts=higher;}return opts.map(c=>c.id);}
+function legal(s,p=s.turn){if(s.phase!=='play'||p!==s.turn)return [];const h=s.hands[p];if(!s.trick.length&&kout(s)){const allowed=h.filter(c=>!c.joker||jokerLeading(s,c));return (allowed.length?allowed:h).map(c=>c.id);}const suit=lead(s),follow=h.filter(c=>c.s===suit);let opts=follow.length?follow:h;
+ if(s.variant==='batak'&&!s.trick.length&&!s.played.some(c=>c.s===s.trump)){
+  const nonTrump=h.filter(c=>c.s!==s.trump);
+  if(nonTrump.length)opts=nonTrump;
+ }
+ if(kout(s))opts=[...new Map([...opts,...h.filter(c=>c.joker)].map(c=>[c.id,c])).values()];if(s.variant==='batak'&&s.trick.length){if(!follow.length&&h.some(c=>c.s===s.trump))opts=h.filter(c=>c.s===s.trump);const higher=opts.filter(c=>win(s,[...s.trick,{p,card:c}])===p);if(higher.length)opts=higher;}return opts.map(c=>c.id);}
 function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ورقة غير قانونية');const c=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];s.trick.push({p,card:c,dead:kout(s)&&c.joker&&(!s.trick.length?!jokerLeading(s,c):s.trick.every(x=>x.dead))});if(s.trick.length===s.count){s.turn=win(s);s.taken[s.turn]++;s.phase='collect';}else s.turn=(p+1)%s.count;return s;}
 function end(s){let delta=Array(s.scores.length).fill(0);const team=s.bidder%2,taken=s.partner?s.taken.reduce((n,v,p)=>n+(p%2===team?v:0),0):s.taken[s.bidder];
  if(kout(s)){if(taken>=s.bid)delta[team]=s.bid===9?36:s.bid;else delta[1-team]=s.compelled?5:s.bid*2;}
  else if(s.variant==='egyptian'){if(taken>=s.bid)delta[team]=taken===13?(s.bid===13?26:16):taken;else{delta[team]=s.bid===13?-16:-s.bid;delta[1-team]=13-taken===13?16:13-taken;}delta=delta.map(v=>v*s.multiplier);}
- else if(s.variant==='batak'){delta=s.taken.map((n,p)=>p===s.bidder?(n>=s.bid?n*10:-s.bid*10):n?n*10:-s.bid*10);}
+ else if(s.variant==='batak'){delta=s.taken.map((n,p)=>p===s.bidder&&n<s.bid||p!==s.bidder&&n===0?-s.bid:n);}
  else{const winners=s.bids.map((n,p)=>n===s.taken[p]),won=winners.filter(Boolean).length,over=s.bids.reduce((a,b)=>a+b,0)>13;if(!won){s.carry*=2;}else{
  // All bonus terms are independently additive, including dash-call and risk.
  delta=s.bids.map((n,p)=>{const bonus=(p===s.bidder||n===s.bid?10:0)+(s.risk[p]*10)+(s.dash[p]?(over?25:33):0);return (winners[p]?10+n+bonus+(won===1?10:0):-Math.abs(n-s.taken[p])-bonus-(won===3?10:0))*s.carry;});s.carry=1;}}
- s.scores=s.scores.map((v,p)=>v+delta[p]);s.history.push({round:s.round,delta,taken:[...s.taken],bid:s.bid,trump:s.trump,bids:[...s.bids]});let over=s.variant==='estimation'?s.round>=18:s.variant==='batak'?s.round>=10:s.variant==='egyptian'?Math.max(...s.scores)>=31:s.scores.some((v,t)=>v>=101||(v>=51&&s.scores[1-t]===0))||(s.round===1&&s.bid===9&&taken===9);s.phase=over?'over':'roundEnd';if(over){const max=Math.max(...s.scores);s.winners=Array.from({length:s.count},(_,p)=>p).filter(p=>s.scores[s.partner?p%2:p]===max);s.draw=s.winners.length===s.count;}return s;
+ s.scores=s.scores.map((v,p)=>v+delta[p]);s.history.push({round:s.round,delta,taken:[...s.taken],bid:s.bid,trump:s.trump,bids:[...s.bids]});let over=s.variant==='estimation'?s.round>=18:s.variant==='batak'?s.round>=5:s.variant==='egyptian'?Math.max(...s.scores)>=31:s.scores.some((v,t)=>v>=101||(v>=51&&s.scores[1-t]===0))||(s.round===1&&s.bid===9&&taken===9);s.phase=over?'over':'roundEnd';if(over){const max=Math.max(...s.scores);s.winners=Array.from({length:s.count},(_,p)=>p).filter(p=>s.scores[s.partner?p%2:p]===max);s.draw=s.winners.length===s.count;}return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.played.push(...s.trick.map(x=>x.card));s.trick=[];const n=s.taken.reduce((a,b)=>a+b,0),team=s.bidder%2,taken=s.taken.reduce((a,b,p)=>a+(p%2===team?b:0),0);if(!s.hands.some(h=>h.length)||(kout(s)&&(taken>=s.bid||taken+9-n<s.bid)))return end(s);s.phase='play';return s;}
 function next(s){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=(s.dealer+1)%s.count;return deal(s);}

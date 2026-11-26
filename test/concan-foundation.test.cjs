@@ -6,15 +6,19 @@ test('Concan foundation deals 106 distinct cards and one 15-card hand',()=>{
  assert.equal(cards.length,106);assert.equal(new Set(cards.map(c=>c.id)).size,106);
  assert.deepEqual(s.hands.map(h=>h.length).sort((a,b)=>a-b),[14,14,14,15]);assert.equal(s.threshold,51);
 });
-test('Concan initial opening requires a run even when sets exceed 51',()=>{
+test('Concan ordinary opening may consist solely of sets worth at least 51',()=>{
  const s=Rummy.create({variant:'concan'});s.phase='meld';s.turn=0;
  s.hands[0]=['S11','H11','D11','S12','H12','D12','S2'].map(card);
- assert.equal(Rummy.opening(s,0),null);
- Rummy.stage(s,0,['S11','H11','D11']);Rummy.stage(s,0,['S12','H12','D12']);
- assert.equal(Rummy.choices(s,0).some(c=>c.id==='commit'),false);assert.throws(()=>Rummy.commit(s,0),/تسلسل/);
- Rummy.cancel(s,0);s.hands[0]=['S11','S12','S13','H11','H12','H13','D2'].map(card);
- const groups=Rummy.opening(s,0);assert.ok(groups);groups.forEach(ids=>Rummy.stage(s,0,ids));Rummy.commit(s,0);
- assert.equal(s.opened[0],true);assert.ok(s.melds.some(g=>g.model.type==='run'));
+ Rummy.stage(s,0,['S11','H11','D11']);
+ assert.throws(()=>Rummy.commit(s,0),/51/);
+ Rummy.cancel(s,0);
+ const groups=Rummy.opening(s,0);
+ assert.ok(groups);
+ groups.forEach(ids=>Rummy.stage(s,0,ids));
+ assert.ok(Rummy.choices(s,0).some(c=>c.id==='commit'));
+ Rummy.commit(s,0);
+ assert.equal(s.opened[0],true);
+ assert.ok(s.melds.every(g=>g.model.type==='set'));
 });
 test('Concan validates separate groups and limits jokers in the four-card group',()=>{
  const s=Rummy.create({variant:'concan'}),run10=Array.from({length:10},(_,i)=>card('S'+(i+2)));
@@ -62,4 +66,10 @@ test('early Concan scores 200 against opponents even if they opened',()=>{
 test('declared Concan in round five wins regardless of earlier scores',()=>{
  const s=finishConcan(5,true);assert.equal(s.phase,'over');
  assert.deepEqual(s.winners,[0]);assert.equal(s.draw,false);assert.equal(s.history.at(-1).concan,true);
+});
+
+test('a complete Concan in the final round wins without a prior declaration',()=>{
+ const s=finishConcan(5,false);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[0]);
 });
