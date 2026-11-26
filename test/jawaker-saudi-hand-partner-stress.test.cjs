@@ -7,9 +7,9 @@ function conserved(s){
  assert.equal(cards.length,106,'physical card count changed');
  assert.equal(new Set(cards.map(c=>c.id)).size,106,'duplicate/missing physical card');
 }
-for(const seed of [17,29,41,53,67,79]){
- test('Saudi Hand Partnership: 5-round deterministic match and conservation, seed '+seed,()=>{
-  let s=R.create({variant:'hand-saudi-partner',rand:seeded(seed)}),steps=0,turns=0,lastTurn=-1,lastRound=0;
+for(const variant of ['hand-saudi-partner','hand-partner'])for(const seed of [17,29,41,53,67,79]){
+ test(variant+': 5-round deterministic match and conservation, seed '+seed,()=>{
+  let s=R.create({variant,rand:seeded(seed)}),steps=0,turns=0,lastTurn=-1,lastRound=0;
   const MAX=35000;
   while(s.phase!=='over'&&steps++<MAX){
    if(steps%41===0){s=JSON.parse(JSON.stringify(s));conserved(s);}
