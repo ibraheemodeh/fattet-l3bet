@@ -4,7 +4,7 @@ const suits=['C','D','H','S','N'],label=s=>s==='N'?'صن':C.symbol[s];
 function create(o={}){const variant=o.variant||'estimation',count=variant==='kout6'?6:4;return deal({kind:'auction',variant,count,partner:['egyptian','kout4','kout6'].includes(variant),dealer:count-1,round:0,scores:Array(['egyptian','kout4','kout6'].includes(variant)?2:4).fill(0),history:[],carry:1},o.rand);}
 function kout(s){return s.variant.startsWith('kout');}
 function deck(s){let d=C.deck();if(kout(s)){if(s.count===4)d=d.filter(c=>c.r>=6&&!(c.r===6&&['H','D'].includes(c.s)));d.push({id:'JR',s:'R',r:16,joker:true},{id:'JB',s:'B',r:15,joker:true});}return d;}
-function deal(s,rand){const d=C.shuffle(deck(s),rand),n=d.length/s.count;s.hands=Array.from({length:s.count},(_,i)=>C.sort(d.slice(i*n,(i+1)*n)));s.round++;s.phase=s.variant==='estimation'?'dash':'auction';s.turn=(s.dealer+1)%s.count;s.leader=s.turn;s.trick=[];s.played=[];s.taken=Array(s.count).fill(0);s.bid=0;s.bidder=null;s.trump=null;s.passes=0;s.multiplier=1;s.compelled=false;s.dash=Array(s.count).fill(false);s.bids=Array(s.count).fill(null);s.risk=Array(s.count).fill(0);s.announced=0;s.fixed=s.variant==='estimation'&&s.round>13?['N','S','H','D','C'][s.round-14]:null;
+function deal(s,rand){const d=C.shuffle(deck(s),rand),n=d.length/s.count;s.hands=Array.from({length:s.count},(_,i)=>C.sort(d.slice(i*n,(i+1)*n)));s.round++;s.phase=s.variant==='estimation'?'dash':'auction';s.turn=(s.dealer+1)%s.count;s.leader=s.turn;s.trick=[];s.played=[];s.taken=Array(s.count).fill(0);s.bid=0;s.bidder=null;s.trump=null;s.passes=0;s.multiplier=1;s.compelled=false;s.auctionPassed=[];s.dash=Array(s.count).fill(false);s.bids=Array(s.count).fill(null);s.risk=Array(s.count).fill(0);s.announced=0;s.fixed=s.variant==='estimation'&&s.round>13?['N','S','H','D','C'][s.round-14]:null;
  s.voids=s.hands.map(h=>C.suits.filter(su=>!h.some(c=>c.s===su)));s.dakak=s.hands.map(h=>h.reduce((v,c)=>v+Math.max(0,c.r-10),0)<=4);s.out=s.hands.map(h=>C.suits.some(su=>h.filter(c=>c.s===su).length>=9));return s;}
 function higher(s,n,suit){const order=s.variant==='egyptian'?['D','H','S','C']:suits;return n>s.bid||(n===s.bid&&order.indexOf(suit)>order.indexOf(s.trump));}
 function eligible(s,p,n,suit){if(s.variant!=='egyptian')return true;if(s.out[p])return false;const own=s.dakak.some((v,i)=>v&&i%2===p%2),enemy=s.dakak.some((v,i)=>v&&i%2!==p%2);return (!own||n>=8)&&(!enemy||n>=12||(n===11&&suit==='C'));}
@@ -13,7 +13,7 @@ function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='auction'){
   out.push({id:'pass',label:kout(s)?'طف':'باس'});
   if(s.variant==='egyptian'&&s.bidder!==null&&p%2!==s.bidder%2&&s.multiplier===1)out.push({id:'double',label:'دبل · ضاعف النتيجة'});
-  if(s.dash[p])return out;
+  if(s.dash[p]||(s.variant==='batak'&&s.auctionPassed.includes(p)))return out;
   const min=kout(s)||s.variant==='batak'?5:s.variant==='egyptian'?7:1,max=kout(s)?9:13;
   for(let n=min;n<=max;n++)for(const su of kout(s)||s.variant==='batak'?['N']:s.variant==='egyptian'?['C','S','H','D']:suits){if(s.fixed&&su!==s.fixed&&n<8)continue;if(higher(s,n,su)&&eligible(s,p,n,su))out.push({id:`bid:${n}:${su}`,label:`${s.variant==='egyptian'?n-6:n} ${kout(s)||s.variant==='batak'?'لمة':label(su)}${s.variant==='egyptian'?' · '+n+' لمات':''}`});}return out;
  }
@@ -29,9 +29,9 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار �
  if(type==='dash'){s.dash[p]=n==='yes';s.announced++;s.turn=(p+1)%s.count;if(s.announced===s.count){s.phase='auction';s.turn=s.leader;}return s;}
  if(type==='trump'){s.trump=n;s.phase='play';return s;}
  if(type==='estimate'){s.bids[p]=+n;s.risk[p]=+su;return nextEstimate(s);}
- if(type==='bid'){s.bid=+n;s.trump=su;s.bidder=p;s.passes=0;}else{s.passes++;if(type==='double')s.multiplier=2;}
+ if(type==='bid'){s.bid=+n;s.trump=su;s.bidder=p;s.passes=0;}else{s.passes++;if(type==='pass'&&s.variant==='batak')s.auctionPassed.push(p);if(type==='double')s.multiplier=2;}
  if(s.bidder!==null&&s.passes>=s.count-1)return begin(s);
- if(s.bidder===null&&s.passes>=s.count){if(s.variant==='egyptian')return deal(s);s.bidder=s.dash[p]?s.dash.findIndex(v=>!v):p;s.bid=kout(s)||s.variant==='batak'?5:1;s.trump=s.fixed||'S';s.compelled=kout(s);return begin(s);}
+ if(s.bidder===null&&s.passes>=s.count){if(s.variant==='egyptian')return deal(s);s.bidder=s.dash[p]?s.dash.findIndex(v=>!v):p;s.bid=s.variant==='batak'?4:kout(s)?5:1;s.trump=s.fixed||'S';s.compelled=kout(s);return begin(s);}
  s.turn=(p+1)%s.count;return s;
 }
 function jokerLeading(s,c){return s.bid===9||(s.bid===8&&c.s==='R')||[11,12,13,14].every(r=>s.played.some(x=>x.s===s.trump&&x.r===r));}
