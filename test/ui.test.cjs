@@ -147,6 +147,8 @@ test('Snakes optional action practice opens safely and restores classic board',(
  h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'jawaker-practice');
  assert.ok(h.document.querySelector('.snake-practice-disclaimer'));
  assert.equal(h.document.querySelectorAll('.snake-cell').length,100);
+ h.click('[data-action="snakes-players"]');assert.equal(h.state().positions.length,2);
+ h.click('[data-action="snakes-players"]');assert.equal(h.state().positions.length,4);
  h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'classic');
  assert.equal(h.document.querySelectorAll('.snake-cell').length,100);assert.deepEqual(h.errors,[]);
 });
