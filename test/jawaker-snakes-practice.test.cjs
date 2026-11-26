@@ -54,7 +54,7 @@ test('practice shield avoids negative snake and obstacles; thorn and push act se
 test('practice power cards support advance, reverse, storm, red and swap with no illegal extra activation',()=>{
  let s=Snakes.create({variant:'jawaker-practice'});s.positions[0]=30;s.held[0]='advance';
  Snakes.activate(s,0,'advance',2);assert.equal(s.positions[0],32);
- assert.equal(s.held[0],'storm'); // newly collected after previous card was consumed
+ assert.equal(s.held[0],'double'); // newly collected at configured practice square 32
  assert.throws(()=>Snakes.activate(s,0,'storm'));
  Snakes.roll(s,0,1);assert.equal(s.usedPower,false);
  s=Snakes.create({variant:'jawaker-practice'});s.held[0]='reverse';Snakes.activate(s,0,'reverse');Snakes.roll(s,0,2);assert.equal(s.turn,3);
