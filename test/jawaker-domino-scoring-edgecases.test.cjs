@@ -30,7 +30,7 @@ test('Jawaker Domino: finishing first awards all remaining opponent pips; illega
  s.hands=[[tile(2,3)],[tile(0,1)],[tile(4,5)],[tile(5,6)]];
  const illegal=JSON.stringify(s);assert.throws(()=>Domino.play(s,0,'2-3','up'));assert.equal(JSON.stringify(s),illegal);
  Domino.play(s,0,'2-3','right');
- assert.equal(s.phase,'roundEnd');assert.deepEqual(s.scores,[21,0]);
+ assert.equal(s.phase,'roundEnd');assert.deepEqual(s.scores,[12,0]); // only opponents' 1 + 11 pips; teammate's 9 are excluded
 });
 
 test('Jawaker Domino: 20 seeded full partner rounds preserve all 28 distinct tiles and board edge continuity',()=>{
