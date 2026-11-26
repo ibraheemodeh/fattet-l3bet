@@ -53,3 +53,28 @@ test('Jawaker Egyptian Tarneeb: complete score table 7-13 by 0-13 tricks in both
   assert.deepEqual(s.scores,bidder===0?expected:expected.slice().reverse(),`bid ${bid}, tricks ${tricks}, team ${bidder}`);
  }
 });
+
+
+test('Jawaker Egyptian Tarneeb: dakkak and out-of-call restrictions per team',()=>{
+ let s=make();s.dakak[0]=true;
+ assert.ok(!Auction.choices(s,0).some(x=>x.id==='bid:7:D'));
+ assert.ok(Auction.choices(s,0).some(x=>x.id==='bid:8:D'));
+ s=make();s.dakak[1]=true;
+ assert.ok(!Auction.choices(s,0).some(x=>x.id==='bid:10:C'));
+ assert.ok(Auction.choices(s,0).some(x=>x.id==='bid:11:C'));
+ assert.ok(!Auction.choices(s,0).some(x=>x.id==='bid:11:D'));
+ assert.ok(Auction.choices(s,0).some(x=>x.id==='bid:12:D'));
+ s=make();s.out[0]=true;
+ assert.ok(!Auction.choices(s,0).some(x=>x.id.startsWith('bid:')));
+ assert.ok(Auction.choices(s,0).some(x=>x.id==='pass'));
+});
+
+test('Jawaker Egyptian Tarneeb: opponent double is pass plus full scoring multiplier',()=>{
+ const s=make();Auction.act(s,0,'bid:7:D');
+ assert.ok(Auction.choices(s,1).some(x=>x.id==='double'));
+ Auction.act(s,1,'double');assert.equal(s.multiplier,2);assert.equal(s.passes,1);
+ Auction.act(s,2,'pass');Auction.act(s,3,'pass');assert.equal(s.phase,'play');
+ s.taken=[4,4,2,3];Auction.end(s);
+ // Bidder team 0 took six tricks and failed contract seven: -7 and opponent +7, doubled.
+ assert.deepEqual(s.scores,[-14,14]);
+});
