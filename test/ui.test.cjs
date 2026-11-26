@@ -107,3 +107,22 @@ test('original royal cards render self-contained decorative faces with accessibl
  const ordinary=h.eval('card({id:"S10",r:10,s:"S"})');
  assert.doesNotMatch(ordinary,/royal-face/);
 });
+
+
+test('phase 3: hand sorting only changes visual order and persists choice, never underlying cards',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const before=h.state();assert.ok(h.document.querySelector('[data-action="sort-hand"]'));
+ h.click('[data-action="sort-hand"]');
+ assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.handOrder,'rank');
+ assert.deepEqual(h.state(),before);
+ assert.equal(h.document.querySelectorAll('.hand [data-card]').length,before.hands[0].length);
+ const restored=harness(h.storage);restored.click('[data-action="resume"]');
+ assert.match(restored.document.querySelector('[data-action="sort-hand"]').textContent,/حسب الرقم/);
+});
+
+test('phase 3: match UI exposes a readable turn status and stays local',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const status=h.document.querySelector('.session-status');
+ assert.ok(status);assert.match(status.textContent,/دورك|دور /);
+ assert.match(status.textContent,/محليًا/);
+});
