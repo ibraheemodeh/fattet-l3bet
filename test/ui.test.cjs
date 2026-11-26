@@ -126,3 +126,16 @@ test('phase 3: match UI exposes a readable turn status and stays local',()=>{
  assert.ok(status);assert.match(status.textContent,/دورك|دور /);
  assert.match(status.textContent,/محليًا/);
 });
+
+
+test('minesweeper optional Jawaker rules practice is accessible without changing classic default',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="mines"]');
+ assert.equal(h.state().variant,'classic');assert.equal(h.document.querySelectorAll('[data-mine]').length,81);
+ h.click('[data-action="mines-mode"]');assert.equal(h.state().variant,'jawaker-competitive');
+ assert.equal(h.state().bombs,40);assert.equal(h.state().lives,3);
+ assert.equal(h.document.querySelectorAll('[data-mine]').length,250);
+ assert.match(h.document.querySelector('.mine-practice-note').textContent,/تدريب فردي/);
+ h.click('[data-action="mines-mode"]');assert.equal(h.state().variant,'classic');
+ assert.equal(h.document.querySelectorAll('[data-mine]').length,81);
+ assert.deepEqual(h.errors,[]);
+});
