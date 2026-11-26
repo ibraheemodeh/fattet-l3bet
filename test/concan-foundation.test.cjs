@@ -29,3 +29,20 @@ test('Concan validates separate groups and limits jokers in the four-card group'
  assert.equal(Rummy.concanShape(s,[run11,['H13','D13','C13'].map(card)]),true);
  assert.equal(Rummy.concanShape(s,[[...run10,...group4]]),false);
 });
+test('Concan declaration is restricted to the fifth round and permits drawing from discard',()=>{
+ const s=Rummy.create({variant:'concan'});s.turn=0;s.phase='draw';s.discard=[card('H2')];
+ s.hands[0]=['S2','D4','C6'].map(card);
+ assert.ok(!Rummy.choices(s,0).some(c=>c.id==='declare-concan'));
+ s.round=5;Rummy.act(s,0,'declare-concan');assert.equal(s.concanDeclared[0],true);
+ assert.ok(Rummy.choices(s,0).some(c=>c.id==='draw:discard'));
+ Rummy.act(s,0,'draw:discard');assert.equal(s.mustMeld,false);assert.equal(s.phase,'meld');
+ assert.ok(!Rummy.choices(s,0).some(c=>c.id==='auto-open'));
+});
+test('a declared Concan cannot commit an ordinary opening',()=>{
+ const s=Rummy.create({variant:'concan'});s.round=5;s.phase='meld';s.turn=0;s.concanDeclared[0]=true;
+ s.hands[0]=['S11','S12','S13','H11','H12','H13','D2'].map(card);
+ Rummy.stage(s,0,['S11','S12','S13']);Rummy.stage(s,0,['H11','H12','H13']);
+ assert.ok(!Rummy.choices(s,0).some(c=>c.id==='commit'));
+ assert.throws(()=>Rummy.commit(s,0),/تجميع الكونكان/);
+ Rummy.cancel(s,0);assert.equal(s.hands[0].length,7);
+});
