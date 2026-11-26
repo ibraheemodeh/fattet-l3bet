@@ -177,3 +177,11 @@ body[data-page=game] .game-footnote{line-height:1.7}
 body[data-page=game] .game-toolbar{position:relative}
 @media(max-width:650px){.session-status{padding:8px 10px;flex-wrap:wrap}.session-status strong{font-size:12px}.session-status small{font-size:10px}.hand-sort{padding:5px 10px;min-height:36px;font-size:12px}}
 @media(prefers-reduced-motion:reduce){body[data-page=game] .playing-card:active{transition:none}}
+
+/* Three visible waste cards occupy the space of two tableau columns. */
+.sol-waste{grid-column:span 2;position:relative;height:113px}
+.solitaire-board .sol-waste .playing-card{position:absolute;top:0;width:calc((100% - 13px)/2)}
+.solitaire-board .sol-waste .playing-card:disabled{opacity:1;filter:none;cursor:default}
+.solitaire-board .sol-waste .empty-pile{width:calc((100% - 13px)/2)}
+@media(max-width:1200px){.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 9px)/2)}}
+@media(max-width:650px){.sol-waste{height:78px}.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 5px)/2)}}
