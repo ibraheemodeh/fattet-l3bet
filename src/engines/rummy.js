@@ -61,7 +61,7 @@ function opening(s,p,hand=s.hands[p]){const cand=groups(s,hand),min=s.variant===
  function visit(start,used,list,value){if(list.length&&value>=min&&used.size<hand.length&&(s.variant!=='concan'||list.some(ids=>cand.some(g=>g.ids===ids&&g.type==='run')))){found=list;return true;}const key=[...used].sort().join(',');if(seen.has(key))return false;seen.add(key);for(let i=start;i<cand.length;i++){const g=cand[i];if(g.ids.some(id=>used.has(id))||used.size+g.ids.length>=hand.length)continue;if(visit(i+1,new Set([...used,...g.ids]),[...list,g.ids],value+g.value))return true;}return false;}
  visit(0,new Set(),[],0);return found;
 }
-function draw(s,p,from){if(s.phase!=='draw'||s.turn!==p)throw Error('ليس وقت السحب');if(from==='discard'){
+function draw(s,p,from){if(s.phase!=='draw'||s.turn!==p)throw Error('ليس وقت السحب');if(from!=='stock'&&from!=='discard')throw Error('مصدر السحب غير صالح');if(from==='discard'){
   const c=s.discard.at(-1);if(!c)throw Error('النار فارغة');const h=[...s.hands[p],c],declared=s.variant==='concan'&&s.concanDeclared?.[p];if(!declared&&(!s.opened[p]&&!opening(s,p,h)||s.opened[p]&&!groups(s,h).some(g=>g.ids.length<h.length)))throw Error('السحب من النار يتطلب تنزيل مجموعة');s.hands[p].push(s.discard.pop());s.mustMeld=!declared;
  }else{
   if(!s.stock.length&&s.discard.length>1){const top=s.discard.pop();s.stock=C.shuffle(s.discard);s.discard=[top];}
