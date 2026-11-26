@@ -29,7 +29,7 @@ function scoreRound(s){
  if(s.table.length){s.captured[s.lastCapture??s.dealer].push(...s.table);s.table=[];}
  const delta=s.captured.map((pile,p)=>s.basras[p]*10+pile.reduce((n,c)=>n+(c.r===14||c.r===11?1:c.r===2&&c.s==='C'?2:c.r===10&&c.s==='D'?3:0),0));
  const major=s.captured.findIndex(h=>h.length>=27);
- if(major<0)s.carry+=30;else{delta[major]+=30+s.carry;s.carry=0;}
+ if(major<0){s.carry+=30;delta.fill(0);}else{delta[major]+=30+s.carry;s.carry=0;}
  s.scores=s.scores.map((v,p)=>v+delta[p]);s.history.push({round:s.round,delta,cards:s.captured.map(h=>h.length),basras:[...s.basras],carry:s.carry});
  s.phase=Math.max(...s.scores)>=s.target&&s.scores[0]!==s.scores[1]?'over':'roundEnd';if(s.phase==='over')s.winners=[s.scores[0]>s.scores[1]?0:1];return s;
 }
