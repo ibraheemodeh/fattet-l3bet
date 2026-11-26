@@ -11,9 +11,13 @@ test('Jawaker two-player Dominoes: 28 unique tiles, seven per player and 14 in s
  assert.equal(all.length,28);
  assert.equal(new Set(all.map(t=>t.id)).size,28);
  assert.ok(all.every(t=>t.a>=0&&t.a<=6&&t.b>=0&&t.b<=6&&t.a<=t.b));
- const first=s.hands[s.turn].find(t=>t.id===s.firstTile);
- assert.ok(first&&first.a===first.b);
- assert.deepEqual(Domino.legal(s).map(t=>t.id),[s.firstTile]);
+ const doubles=s.hands.flat().filter(t=>t.a===t.b);
+ if(doubles.length){
+  const first=s.hands[s.turn].find(t=>t.id===s.firstTile);
+  assert.ok(first&&first.a===first.b);
+  assert.equal(first.a,Math.max(...doubles.map(t=>t.a)));
+  assert.deepEqual(Domino.legal(s).map(t=>t.id),[s.firstTile]);
+ }
 });
 
 test('Jawaker partnered Dominoes: all 28 tiles dealt across four, double six must lead',()=>{
