@@ -12,6 +12,15 @@ function analyze(s,cards){
   const assigned=run.map(r=>{const c=n.find(c=>c.r===r)||w[missing.indexOf(r)];return {id:c.id,r,s:n[0].s};});return {type:'run',assigned,value:assigned.reduce((v,c)=>v+(c.r===14?(s.variant.includes('saudi')&&order[0]===14?1:11):Math.min(10,c.r)),0)};
  }return null;
 }
+function concanShape(s,parts){
+ if(s.variant!=='concan'||!Array.isArray(parts)||parts.length!==2||parts.some(p=>!Array.isArray(p)))return false;
+ const all=parts.flat();if(all.length!==14||all.some(c=>!c||!c.id)||new Set(all.map(c=>c.id)).size!==14)return false;
+ for(const [long,short] of [parts,[parts[1],parts[0]]]){
+  if(!((long.length===10&&short.length===4)||(long.length===11&&short.length===3)))continue;
+  const first=analyze(s,long),second=analyze(s,short);
+  if(first?.type==='run'&&second&&short.filter(c=>wild(s,c)).length<=1)return true;
+ }return false;
+}
 function groups(s,hand){const out=[],seen=new Set(),w=hand.filter(c=>wild(s,c));function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
  for(let r=2;r<=14;r++){let natural=C.suits.map(su=>hand.find(c=>!wild(s,c)&&c.r===r&&c.s===su)).filter(Boolean);for(let mask=1;mask<1<<natural.length;mask++){const a=natural.filter((_,i)=>mask&(1<<i));for(let j=0;j<=Math.min(w.length,4-a.length);j++)add([...a,...w.slice(0,j)]);}}
  for(const su of C.suits)for(const order of [ranks,[2,3,4,5,6,7,8,9,10,11,12,13,14]])for(let i=0;i<order.length;i++){let a=[],wi=0;for(let j=i;j<order.length;j++){const c=hand.find(c=>!wild(s,c)&&c.s===su&&c.r===order[j])||w[wi++];if(!c)break;a.push(c);if(a.length>=3)add([...a]);}}
@@ -59,5 +68,5 @@ function bot(s){const p=s.turn;if(s.phase==='draw'){const c=s.discard.at(-1),opt
  const keep=c=>s.hands[p].reduce((n,x)=>n+(x.id!==c.id&&(x.r===c.r||x.s===c.s&&Math.abs(x.r-c.r)<=2)?1:0),0)+(wild(s,c)?10:0);
  const card=[...s.hands[p]].sort((a,b)=>keep(a)-keep(b)||points(s,b)-points(s,a))[0];return discard(s,p,card.id);
  }return s;}
-const api={create,analyze,groups,opening,choices,act,draw,stage,commit,cancel,extension,replace,discard,next,bot,points,finish,wild};root.Rummy=api;if(typeof module!=='undefined')module.exports=api;
+const api={create,analyze,concanShape,groups,opening,choices,act,draw,stage,commit,cancel,extension,replace,discard,next,bot,points,finish,wild};root.Rummy=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
