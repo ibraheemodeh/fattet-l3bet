@@ -5,7 +5,7 @@ function create(o={}){const d=C.shuffle(deck(),o.rand),hands=Array.from({length:
 function take(s,p,n){let drawn=[];while(n--){if(!s.stock.length&&s.discard.length>1){const top=s.discard.pop();s.stock=C.shuffle(s.discard);s.discard=[top];}if(!s.stock.length)break;drawn.push(s.stock.pop());}s.hands[p].push(...drawn);return drawn;}
 function legal(s,p=s.turn){if(s.phase!=='play'||s.turn!==p)return [];const top=s.discard.at(-1);return s.hands[p].filter(c=>{
  if(c.value==='draw4'&&s.hands[p].some(x=>x.color===s.color))return false;
- if(s.debt)return s.variant==='oono-plus'&&((c.value==='draw2'&&top.value==='draw2')||(c.value==='draw4'&&['draw2','draw4'].includes(top.value)));
+ if(s.debt)return s.variant==='oono-plus'&&((c.value==='draw2'&&top.value==='draw2')||(c.value==='draw4'&&top.value==='draw4'));
  if(s.drawn&&c.id!==s.drawn)return false;
  return c.color==='wild'||c.color===s.color||c.value===top.value;
  }).map(c=>c.id);}
