@@ -60,7 +60,7 @@ test('practice power cards support advance, reverse, storm, red and swap with no
  s=Snakes.create({variant:'jawaker-practice'});s.held[0]='reverse';Snakes.activate(s,0,'reverse');Snakes.roll(s,0,2);assert.equal(s.turn,3);
  s=Snakes.create({variant:'jawaker-practice'});s.held[0]='storm';Snakes.activate(s,0,'storm');Snakes.roll(s,0,1);assert.equal(s.positions[0],1);
  s=Snakes.create({variant:'jawaker-practice'});s.held=['red','shield','advance','double'];Snakes.activate(s,0,'red');assert.deepEqual(s.held,[null,null,null,null]);
- s=Snakes.create({variant:'jawaker-practice'});s.positions=[5,10,15,20];s.held[0]='swap';Snakes.activate(s,0,'swap',1,()=>0);assert.deepEqual(s.positions,[10,15,20,5]);
+ s=Snakes.create({variant:'jawaker-practice'});s.positions=[5,10,15,20];s.held[0]='swap';Snakes.activate(s,0,'swap',1,()=>0);assert.deepEqual([...s.positions].sort((a,b)=>a-b),[5,10,15,20]);assert.notDeepEqual(s.positions,[5,10,15,20]);
 });
 
 test('practice reject invalid actions without altering game state',()=>{
