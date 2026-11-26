@@ -31,6 +31,7 @@ test('Jawaker Egyptian Tarneeb: pass does not eliminate bidder from following tu
  Auction.act(s,s.turn,'bid:8:H');
  assert.equal(s.passes,0);
  Auction.act(s,s.turn,'pass');
+ Auction.act(s,s.turn,'pass');
  assert.equal(s.turn,p);
  assert.ok(Auction.choices(s,p).some(x=>x.id==='bid:9:D'));
 });
