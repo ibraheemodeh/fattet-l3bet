@@ -9,7 +9,7 @@ function create(opts={}){
 }
 function movable(p,i){return Number.isInteger(i)&&i>=0&&i<p.length&&p.slice(i).every((c,j,a)=>c.up&&(!j||(c.s===a[j-1].s&&rank(a[j-1])===rank(c)+1)));}
 function canMove(s,from,index,to){if(s.phase!=='play'||from===to||!s.tableau[from]||!s.tableau[to]||!movable(s.tableau[from],index))return false;const top=s.tableau[to].at(-1);return !top||rank(top)===rank(s.tableau[from][index])+1;}
-function snapshot(s){const {undos,...rest}=s;s.undos.push(JSON.stringify(rest));if(s.undos.length>100)s.undos.shift();}
+function snapshot(s){const {undos,...rest}=s;s.undos.push(JSON.stringify(rest));}
 function finish(s){
  let changed;do{changed=false;for(const p of s.tableau){if(p.length)p.at(-1).up=true;const i=p.length-13;if(i>=0&&rank(p[i])===13&&movable(p,i)){s.completed.push(p.splice(i));changed=true;if(p.length)p.at(-1).up=true;}}}while(changed);
  if(s.completed.length===8){s.phase='over';s.winners=[0];}return s;
