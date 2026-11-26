@@ -21,9 +21,31 @@ function concanShape(s,parts){
   if(first?.type==='run'&&second&&(short.length!==4||short.filter(c=>wild(s,c)).length<=1))return true;
  }return false;
 }
-function groups(s,hand){const out=[],seen=new Set(),w=hand.filter(c=>wild(s,c));function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
+function legacyBanakilGroups(s,hand){const out=[],seen=new Set(),w=hand.filter(c=>wild(s,c));function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
  for(let r=2;r<=14;r++){let natural=C.suits.map(su=>hand.find(c=>!wild(s,c)&&c.r===r&&c.s===su)).filter(Boolean);for(let mask=1;mask<1<<natural.length;mask++){const a=natural.filter((_,i)=>mask&(1<<i));for(let j=0;j<=Math.min(w.length,4-a.length);j++)add([...a,...w.slice(0,j)]);}}
  for(const su of C.suits)for(const order of [ranks,[2,3,4,5,6,7,8,9,10,11,12,13,14]])for(let i=0;i<order.length;i++){let a=[],wi=0;for(let j=i;j<order.length;j++){const c=hand.find(c=>!wild(s,c)&&c.s===su&&c.r===order[j])||w[wi++];if(!c)break;a.push(c);if(a.length>=3)add([...a]);}}
+ return out.sort((a,b)=>b.ids.length-a.ids.length||b.value-a.value);
+}
+function groups(s,hand){
+ if(s.variant==='banakil')return legacyBanakilGroups(s,hand);
+ const out=[],seen=new Set(),wildcards=hand.filter(c=>wild(s,c));
+ function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
+ // A double deck can contain two natural copies of the same card. Explore each
+ // physical card and wildcard choice so separate melds can use different copies.
+ for(let rank=2;rank<=14;rank++){
+  const bySuit=C.suits.map(su=>hand.filter(c=>!wild(s,c)&&c.r===rank&&c.s===su));
+  function sets(i,cards){if(i===bySuit.length){function fill(from,current){add(current);if(current.length===4)return;for(let j=from;j<wildcards.length;j++)fill(j+1,[...current,wildcards[j]]);}fill(0,cards);return;}sets(i+1,cards);for(const c of bySuit[i])sets(i+1,[...cards,c]);}
+  sets(0,[]);
+ }
+ for(const su of C.suits)for(const order of [ranks,[2,3,4,5,6,7,8,9,10,11,12,13,14]])for(let start=0;start<order.length;start++){
+  function runs(pos,cards,lastWild){
+   if(cards.length>=3)add(cards);if(pos>=order.length)return;
+   const candidates=hand.filter(c=>!wild(s,c)&&c.s===su&&c.r===order[pos]);
+   for(const c of candidates)runs(pos+1,[...cards,c],lastWild);
+   for(let j=lastWild+1;j<wildcards.length;j++)runs(pos+1,[...cards,wildcards[j]],j);
+  }
+  runs(start,[],-1);
+ }
  return out.sort((a,b)=>b.ids.length-a.ids.length||b.value-a.value);
 }
 function create(o={}){return deal({kind:'rummy',variant:o.variant||'hand',partner:(o.variant||'').includes('partner')||o.variant==='banakil',scores:[0,0,0,0],history:[],dealer:3,round:0},o.rand);}
