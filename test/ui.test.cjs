@@ -139,3 +139,14 @@ test('minesweeper optional Jawaker rules practice is accessible without changing
  assert.equal(h.document.querySelectorAll('[data-mine]').length,81);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('Snakes optional action practice opens safely and restores classic board',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="snakes"]');
+ assert.equal(h.state().variant,'classic');
+ h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'jawaker-practice');
+ assert.ok(h.document.querySelector('.snake-practice-disclaimer'));
+ assert.equal(h.document.querySelectorAll('.snake-cell').length,100);
+ h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'classic');
+ assert.equal(h.document.querySelectorAll('.snake-cell').length,100);assert.deepEqual(h.errors,[]);
+});
