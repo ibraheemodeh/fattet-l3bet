@@ -45,12 +45,13 @@ test('Trix doubled King of Hearts: catcher loses 150, declarer receives 75',()=>
  assert.equal(s.scores[3],0);
  assert.equal(s.history.at(-1).contract,'king');
 });
-test('Trix: 13 diamonds penalty is 130 total, every trick is minus 15',()=>{
- const s=Trix.create();s.contract='diamonds';
- assert.equal(13*10,130);
- s.contract='tricks';s.hands=[[card('H',2)],[card('H',3)],[card('H',4)],[card('H',5)]];s.turn=0;s.phase='play';
- for(const [p,id] of [[0,'H2'],[1,'H3'],[2,'H4'],[3,'H5']])Trix.play(s,p,id);
- assert.equal(s.delta[3],-15);
+test('Trix: each captured diamond costs ten; every completed trick costs fifteen in Ltoosh',()=>{
+ const s=Trix.create();s.contract='diamonds';s.hands=[[card('D',2)],[card('D',3)],[card('D',4)],[card('D',5)]];s.turn=0;s.phase='play';
+ for(const [p,id] of [[0,'D2'],[1,'D3'],[2,'D4'],[3,'D5']])Trix.play(s,p,id);
+ assert.equal(s.delta[3],-40);
+ const t=Trix.create();t.contract='tricks';t.hands=[[card('H',2)],[card('H',3)],[card('H',4)],[card('H',5)]];t.turn=0;t.phase='play';
+ for(const [p,id] of [[0,'H2'],[1,'H3'],[2,'H4'],[3,'H5']])Trix.play(t,p,id);
+ assert.equal(t.delta[3],-15);
 });
 test('Hand: invalid duplicate natural cards cannot form a set, natural three-card runs pass',()=>{
  const s=Rummy.create({variant:'hand'});
