@@ -18,7 +18,7 @@ function concanShape(s,parts){
  for(const [long,short] of [parts,[parts[1],parts[0]]]){
   if(!((long.length===10&&short.length===4)||(long.length===11&&short.length===3)))continue;
   const first=analyze(s,long),second=analyze(s,short);
-  if(first?.type==='run'&&second&&short.filter(c=>wild(s,c)).length<=1)return true;
+  if(first?.type==='run'&&second&&(short.length!==4||short.filter(c=>wild(s,c)).length<=1))return true;
  }return false;
 }
 function groups(s,hand){const out=[],seen=new Set(),w=hand.filter(c=>wild(s,c));function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
