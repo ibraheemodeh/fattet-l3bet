@@ -65,3 +65,14 @@ test('catalog metadata enumerates 50 different, playable local variants',()=>{
  assert.equal(new Set(catalog.map(g=>g.id)).size,50);
  assert.ok(catalog.every(g=>g.engine&&g.rules));
 });
+
+
+test('Jawaker Baloot: 100 project K-Q-J-10 is valid in hukm only and five-card 100 is excluded in sun',()=>{
+ const hand=[10,11,12,13,14].map(r=>({id:'S'+r,s:'S',r}));
+ const hukm={hands:[hand,[],[],[]],mode:'hukm',variant:'baloot'};
+ const sun={hands:[hand,[],[],[]],mode:'sun',variant:'baloot'};
+ const h=Baloot.projectOptions(hukm,0),n=Baloot.projectOptions(sun,0);
+ assert.ok(h.some(p=>p.rank===100&&p.cards.length===4&&p.cards.includes('S10')&&p.cards.includes('S13')));
+ assert.ok(h.some(p=>p.rank===100&&p.cards.length===5));
+ assert.ok(!n.some(p=>p.rank===100));
+});
