@@ -58,3 +58,18 @@ test('Jawaker Estimation: 52 cards with 18 rounds and preset trump in last five'
  Auction.next(copy);assert.equal(copy.round,14);
  assert.equal(copy.fixed,'N');
 });
+
+
+test('Jawaker Batak: cannot lead an unbroken trump unless only trump cards remain',()=>{
+ const s=Auction.create({variant:'batak'});
+ s.phase='play';s.turn=0;s.trump='H';s.trick=[];s.played=[];
+ s.hands[0]=[{id:'H14',s:'H',r:14},{id:'S2',s:'S',r:2}];
+ assert.deepEqual(Auction.legal(s,0),['S2']);
+ const before=JSON.stringify(s);
+ assert.throws(()=>Auction.play(s,0,'H14'));
+ assert.equal(JSON.stringify(s),before);
+ s.played=[{id:'H4',s:'H',r:4}];
+ assert.deepEqual(Auction.legal(s,0),['H14','S2']);
+ s.played=[];s.hands[0]=[{id:'H14',s:'H',r:14}];
+ assert.deepEqual(Auction.legal(s,0),['H14']);
+});
