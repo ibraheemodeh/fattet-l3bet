@@ -185,3 +185,11 @@ body[data-page=game] .game-toolbar{position:relative}
 .solitaire-board .sol-waste .empty-pile{width:calc((100% - 13px)/2)}
 @media(max-width:1200px){.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 9px)/2)}}
 @media(max-width:650px){.sol-waste{height:78px}.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 5px)/2)}}
+
+/* Optional local Jawaker-rule practice for minesweeper. No opponent or timer implied. */
+.mine-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
+.mine-practice-stats{font-weight:750;color:#27523b}
+.mine-practice-note{font-size:12px;color:#686e62;max-width:540px}
+.mine-grid.mine-grid-practice{grid-template-columns:repeat(10,minmax(0,1fr));max-width:530px;max-height:68vh;overflow-y:auto;align-content:start;gap:3px;scrollbar-gutter:stable}
+.mine-grid-practice .mine-cell{font-size:clamp(12px,2vw,17px);min-height:28px}
+@media(max-width:600px){.mine-actions{justify-content:flex-start}.mine-actions .ghost{font-size:11px}.mine-grid.mine-grid-practice{max-width:100%;max-height:65vh;padding:7px;gap:2px}.mine-grid-practice .mine-cell{min-height:20px;font-size:12px}}
