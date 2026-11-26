@@ -55,8 +55,8 @@ test('Jawaker Hand: one player starts with fifteen and others have fourteen',()=
  const s=Hand.create({variant:'hand'});
  assert.deepEqual(s.hands.map(h=>h.length).sort((a,b)=>a-b),[14,14,14,15]);
  const all=[...s.hands.flat(),...s.stock,...s.discard];
- assert.equal(all.length,110);
- assert.equal(new Set(all.map(c=>c.id)).size,110);
+ assert.equal(all.length,106);
+ assert.equal(new Set(all.map(c=>c.id)).size,106);
  assert.equal(s.threshold,51);assert.equal(s.phase,'discardFirst');
 });
 
