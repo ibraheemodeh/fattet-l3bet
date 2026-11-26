@@ -85,3 +85,14 @@ test('Jawaker Ronda: final dealer 12 rewards dealer, final 1 rewards opponent, a
  s=example(1);Ronda.play(s,s.dealer,'H1');assert.equal(s.phase,'over');assert.equal(s.bonus[1-s.dealer],5);assert.equal(s.bonus[s.dealer],0);
  s=example(5);Ronda.play(s,s.dealer,'H5');assert.equal(s.phase,'over');assert.deepEqual(s.bonus,[0,0]);
 });
+
+
+test('Jawaker Tarneeb: score contract success, failed contract, and announced/unannounced sweeps',()=>{
+ const sample=(bid,tricks)=>({kind:'tarneeb',phase:'collect',turn:0,bidder:0,bid,target:61,tricks:[tricks,13-tricks],scores:[0,0],history:[],round:1,trump:'S'});
+ let x=sample(7,9);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[9,0]);
+ x=sample(9,8);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-9,5]);
+ x=sample(13,13);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[26,0]);
+ x=sample(13,12);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-16,1]);
+ x=sample(8,13);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[16,0]);
+ x=sample(7,0);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-7,16]);
+});
