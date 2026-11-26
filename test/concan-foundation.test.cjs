@@ -16,12 +16,13 @@ test('Concan initial opening requires a run even when sets exceed 51',()=>{
  const groups=Rummy.opening(s,0);assert.ok(groups);groups.forEach(ids=>Rummy.stage(s,0,ids));Rummy.commit(s,0);
  assert.equal(s.opened[0],true);assert.ok(s.melds.some(g=>g.model.type==='run'));
 });
-test('Concan validates two separate groups and limits jokers in the shorter group',()=>{
+test('Concan validates separate groups and limits jokers in the four-card group',()=>{
  const s=Rummy.create({variant:'concan'}),run10=Array.from({length:10},(_,i)=>card('S'+(i+2)));
  const group4=['H12','D12','C12','S12'].map(card),joker1={id:'RJ0',joker:true},joker2={id:'RJ1',joker:true};
  assert.equal(Rummy.concanShape(s,[run10,group4]),true);
  assert.equal(Rummy.concanShape(s,[group4,run10]),true);
  assert.equal(Rummy.concanShape(s,[run10,[...group4.slice(0,3),joker1]]),true);
+ assert.equal(Rummy.concanShape(s,[[joker1,joker2,...run10.slice(2)],group4]),true);
  assert.equal(Rummy.concanShape(s,[run10,[...group4.slice(0,2),joker1,joker2]]),false);
  assert.equal(Rummy.concanShape(s,[run10,[...group4.slice(0,3),run10[0]]]),false);
  const run11=Array.from({length:11},(_,i)=>card('S'+(i+2)));
