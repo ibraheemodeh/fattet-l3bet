@@ -3,14 +3,29 @@
 const clone=s=>({...s,points:s.points.map(a=>a.slice()),bar:[...s.bar],off:[...s.off],released:[...s.released]});
 function index(s,p,progress){return s.variant==='tawla31'?(progress+p*12)%24:p===0?progress:23-progress;}
 function progress(s,p,i){return s.variant==='tawla31'?(i-p*12+24)%24:p===0?i:23-i;}
-function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:0,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));return s;}
-function allHome(s,p){return !s.bar[p]&&s.points.every((a,i)=>!a.includes(p)||progress(s,p,i)>=18);}
+function openingRoll(rand){
+ let dice;
+ do{dice=[1+Math.floor(rand()*6),1+Math.floor(rand()*6)];}while(dice[0]===dice[1]);
+ return dice;
+}
+function create(o={}){const openingDice=openingRoll(o.rand||Math.random);const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:openingDice[0]>openingDice[1]?0:1,openingDice,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));return s;}
+function allHome(s,p){return !s.bar[p]&&s.points.every((a,i)=>!a.includes(p)||progress(s,p,i)>=18&&(s.variant!=='mahbooseh'||a.at(-1)===p));}
 function raw(s,p,d){let out=[];const sources=s.bar[p]?[-1]:s.points.flatMap((a,i)=>a.at(-1)===p?[i]:[]);for(const from of sources){const r=from===-1?-1:progress(s,p,from);if(s.variant==='tawla31'&&!s.released[p]&&r===0&&s.points.some((a,i)=>a.includes(p)&&progress(s,p,i)>0))continue;const nr=r+d;if(nr>=24){if(allHome(s,p)&&(nr===24||!s.points.some((a,i)=>a.includes(p)&&progress(s,p,i)<r)))out.push({from,to:24,die:d});continue;}const to=index(s,p,nr),a=s.points[to],other=a.filter(x=>x!==p).length;if(s.variant==='tawla31'?other>0:other>=2||a.length>1&&a.at(-1)!==p)continue;const m={from,to,die:d};if(s.variant==='tawla31'){const t=clone(s);apply(t,p,m);const occupied=t.points.filter((a,i)=>a.includes(p)&&progress(t,p,i)>=12&&progress(t,p,i)<18).length;if(occupied>4)continue;}out.push(m);}return out;}
 function apply(s,p,m){if(m.from===-1)s.bar[p]--;else s.points[m.from].pop();if(m.to===24)s.off[p]++;else{const a=s.points[m.to];if(s.variant==='shesh'&&a.length===1&&a[0]!==p){s.bar[1-p]++;a.pop();}a.push(p);if(s.variant==='tawla31'&&progress(s,p,m.to)>12)s.released[p]=true;}return s;}
 function sequences(s,p,dice){if(!dice.length)return [[]];let out=[];for(const d of new Set(dice)){const rest=[...dice];rest.splice(rest.indexOf(d),1);for(const m of raw(s,p,d)){const next=apply(clone(s),p,m);out.push(...sequences(next,p,rest).map(t=>[m,...t]));}}return out.length?out:[[]];}
 function legal(s,p=s.turn){if(p!==s.turn||s.phase!=='move')return [];let seq=sequences(s,p,s.remaining),n=Math.max(...seq.map(a=>a.length));seq=seq.filter(a=>a.length===n);if(n===1&&new Set(s.remaining).size>1){const high=Math.max(...seq.map(a=>a[0].die));seq=seq.filter(a=>a[0].die===high);}const seen=new Set();return seq.filter(a=>a.length).map(a=>a[0]).filter(m=>{const k=JSON.stringify(m);if(seen.has(k))return false;seen.add(k);return true;});}
 function finishTurn(s){s.turn=1-s.turn;s.phase='roll';s.remaining=[];return s;}
-function check(s,p){if(s.off[p]===15){s.phase='over';s.winners=[p];s.pointsWon=s.off[1-p]?1:2;return true;}if(s.variant==='mahbooseh'){const pinned=[0,1].map(q=>{const a=s.points[index(s,q,0)];return a.length>1&&a[0]===q&&a.at(-1)!==q;});if(pinned.every(Boolean)){s.phase='over';s.draw=true;s.winners=[];return true;}for(let q=0;q<2;q++)if(pinned[q]&&!s.points[index(s,1-q,0)].includes(1-q)){s.phase='over';s.winners=[1-q];s.pointsWon=2;return true;}}return false;}
+function check(s,p){
+ if(s.off[p]===15){s.phase='over';s.winners=[p];s.pointsWon=s.off[1-p]?1:2;return true;}
+ const opponent=1-p;
+ if(s.variant==='mahbooseh'){
+  const start=s.points[index(s,opponent,0)];
+  if(start[0]===opponent&&start.at(-1)===p){
+   s.phase='over';s.winners=[p];s.pointsWon=2;return true;
+  }
+ }
+ return false;
+}
 function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error('ليس وقت رمي النرد');s.dice=[1+Math.floor(rand()*6),1+Math.floor(rand()*6)];s.remaining=s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();s.phase='move';s.last=null;if(!legal(s).length){s.stalled++;finishTurn(s);if(s.stalled>=200){s.phase='over';s.draw=true;s.winners=[];}}else s.stalled=0;return s;}
 function choices(s,p=s.turn){if(p!==s.turn)return [];if(s.phase==='roll')return [{id:'roll',label:'ارمِ النرد'}];return legal(s,p).map(m=>({...m,id:[m.from,m.to,m.die].join(':'),label:(m.from===-1?'أدخل من البار':'نقطة '+(m.from+1))+' ← '+(m.to===24?'إخراج':'نقطة '+(m.to+1))+' · نرد '+m.die}));}
 function act(s,p,id){if(id==='roll')return roll(s,p);const m=choices(s,p).find(x=>x.id===id);if(!m)throw Error('استخدم أكبر عدد ممكن من النرد');apply(s,p,m);s.remaining.splice(s.remaining.indexOf(m.die),1);s.moves++;s.last=m;if(!check(s,p)&&(!s.remaining.length||!legal(s).length))finishTurn(s);return s;}
