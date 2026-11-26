@@ -161,3 +161,27 @@ body[data-page=game] .game-toolbar .round-label{font-weight:700;font-size:clamp(
 body[data-card-style=luxury] .playing-card .royal-face{--royal-center-bg:#192640}
 body[data-card-style=minimal] .playing-card .royal-face{--royal-center-bg:#fff}
 @media(max-width:650px){.playing-card.card-royal>b{inset:14% 20%}.playing-card .royal-face>strong{font-size:21px}.playing-card .royal-crown{font-size:11px}.playing-card .royal-suit{font-size:13px}}
+
+/* Phase 3: readable match status, flexible personal hand sorting, responsive action targets. */
+.session-status{display:flex;align-items:center;gap:9px;margin:10px 0 14px;padding:10px 16px;border:1px solid #d6e2e3;border-radius:12px;background:linear-gradient(110deg,#f8fffc,#f2f7fb);color:#204539}
+.session-status strong{font-size:14px}
+.session-status small{color:#677d78;margin-right:auto;font-size:12px}
+.session-status-dot{width:10px;height:10px;border-radius:50%;background:#4e9c69;box-shadow:0 0 0 4px #4e9c6922;flex:0 0 10px}
+.hand-sort{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #cbdbd0;background:#f2f9f3;color:#245c45;border-radius:12px;padding:8px 13px;min-height:40px;font-size:13px;font-weight:700}
+.hand-sort:hover{background:#e2f1e5}
+body[data-page=game] .playing-card{touch-action:manipulation}
+body[data-page=game] .playing-card:not(:disabled){cursor:pointer}
+body[data-page=game] .playing-card:not(:disabled):active{transform:translateY(-16px) scale(1.05)}
+body[data-page=game] .playing-card:disabled{cursor:not-allowed}
+body[data-page=game] .game-footnote{line-height:1.7}
+body[data-page=game] .game-toolbar{position:relative}
+@media(max-width:650px){.session-status{padding:8px 10px;flex-wrap:wrap}.session-status strong{font-size:12px}.session-status small{font-size:10px}.hand-sort{padding:5px 10px;min-height:36px;font-size:12px}}
+@media(prefers-reduced-motion:reduce){body[data-page=game] .playing-card:active{transition:none}}
+
+/* Three visible waste cards occupy the space of two tableau columns. */
+.sol-waste{grid-column:span 2;position:relative;height:113px}
+.solitaire-board .sol-waste .playing-card{position:absolute;top:0;width:calc((100% - 13px)/2)}
+.solitaire-board .sol-waste .playing-card:disabled{opacity:1;filter:none;cursor:default}
+.solitaire-board .sol-waste .empty-pile{width:calc((100% - 13px)/2)}
+@media(max-width:1200px){.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 9px)/2)}}
+@media(max-width:650px){.sol-waste{height:78px}.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 5px)/2)}}

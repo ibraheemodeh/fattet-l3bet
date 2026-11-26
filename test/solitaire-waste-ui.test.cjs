@@ -1,0 +1,14 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {harness}=require('./harness.cjs');
+test('Solitaire displays three waste cards while only the top card is playable',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="solitaire"]');
+ h.eval("active.state.waste=['H2','D2','S14'].map(id=>({...Cards.deck().find(c=>c.id===id),up:true}));active.state.foundations=[[],[],[],[]];render()");
+ let cards=[...h.document.querySelectorAll('.sol-waste .playing-card')];
+ assert.equal(cards.length,3);assert.equal(cards.filter(c=>c.disabled).length,2);
+ assert.equal(h.document.querySelectorAll('.sol-waste [data-sol-type="waste"]').length,1);
+ h.click('.sol-waste [data-sol-type="waste"]');h.click('[data-sol-type="foundation"][data-sol-index="0"]');
+ assert.equal(h.state().foundations[0].at(-1).id,'S14');assert.equal(h.state().waste.length,2);
+ cards=[...h.document.querySelectorAll('.sol-waste .playing-card')];assert.equal(cards.length,2);assert.equal(cards.filter(c=>c.disabled).length,1);
+ h.click('[data-action="sol-undo"]');assert.equal(h.state().waste.length,3);
+});

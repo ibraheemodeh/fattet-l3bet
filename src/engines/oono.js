@@ -1,11 +1,11 @@
 (function(root){
 'use strict';const C=root.Cards||(typeof require==='function'?require('./cards'):null),colors=['red','yellow','green','blue'],names={red:'أحمر',yellow:'أصفر',green:'أخضر',blue:'أزرق'},labels={skip:'تخطي',reverse:'اعكس',draw2:'+2',wild:'اختار لونًا',draw4:'+4'};
 function deck(){let n=0,d=[];for(const color of colors){d.push({id:'u'+n++,color,value:'0'});for(const value of [...Array.from({length:9},(_,i)=>String(i+1)),'skip','reverse','draw2'])for(let i=0;i<2;i++)d.push({id:'u'+n++,color,value});}for(const value of ['wild','draw4'])for(let i=0;i<4;i++)d.push({id:'u'+n++,color:'wild',value});return d;}
-function create(o={}){const d=C.shuffle(deck(),o.rand),hands=Array.from({length:4},()=>d.splice(0,7));const top=d.splice(d.findIndex(c=>/^\d$/.test(c.value)),1)[0];return {kind:'oono',variant:o.variant||'oono',phase:'play',turn:0,hands,stock:d,discard:[top],color:top.color,direction:1,debt:0,drawn:null,announced:false,vulnerable:null,moves:0,dry:0,scores:[0,0,0,0]};}
+function create(o={}){const d=C.shuffle(deck(),o.rand),hands=Array.from({length:4},()=>d.splice(0,7));const top=d.splice(d.findIndex(c=>c.color!=='wild'),1)[0];return {kind:'oono',variant:o.variant||'oono',phase:'play',turn:0,hands,stock:d,discard:[top],color:top.color,direction:1,debt:0,drawn:null,announced:false,vulnerable:null,moves:0,dry:0,scores:[0,0,0,0]};}
 function take(s,p,n){let drawn=[];while(n--){if(!s.stock.length&&s.discard.length>1){const top=s.discard.pop();s.stock=C.shuffle(s.discard);s.discard=[top];}if(!s.stock.length)break;drawn.push(s.stock.pop());}s.hands[p].push(...drawn);return drawn;}
 function legal(s,p=s.turn){if(s.phase!=='play'||s.turn!==p)return [];const top=s.discard.at(-1);return s.hands[p].filter(c=>{
  if(c.value==='draw4'&&s.hands[p].some(x=>x.color===s.color))return false;
- if(s.debt)return s.variant==='oono-plus'&&c.value===top.value&&['draw2','draw4'].includes(c.value);
+ if(s.debt)return s.variant==='oono-plus'&&((c.value==='draw2'&&top.value==='draw2')||(c.value==='draw4'&&['draw2','draw4'].includes(top.value)));
  if(s.drawn&&c.id!==s.drawn)return false;
  return c.color==='wild'||c.color===s.color||c.value===top.value;
  }).map(c=>c.id);}
