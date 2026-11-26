@@ -14,14 +14,17 @@ test('Property Deal no/counter-no, mandatory payment and three different complet
 test('Baloot overlapping runs are offered separately; scores and trump ordering',()=>{const s=Bal.create();s.mode='hukm';s.trump='H';s.hands[0]=C.deck().filter(c=>c.s==='S'&&c.r>=7&&c.r<=13);const a=Bal.projectOptions(s,0);assert.ok(a.some(g=>g.cards.join(',')==='S7,S8,S9'));assert.ok(a.some(g=>g.cards.join(',')==='S10,S11,S12,S13'));assert.equal(Bal.win(s,[{p:0,card:{s:'H',r:14}},{p:1,card:{s:'H',r:11}}]),1);});
 test('Penalty exchange preserves 52 cards, requires exactly three, and Leekha forces specials when void',()=>{const s=Pen.create({variant:'leekha'});assert.throws(()=>Pen.exchange(s,0,s.hands[0].slice(0,2).map(c=>c.id)));for(let p=0;p<4;p++)Pen.exchange(s,p,s.hands[p].slice(0,3).map(c=>c.id));assertCards(s.hands.flat(),52);s.turn=0;s.trick=[{p:1,card:{id:'H2',s:'H',r:2}}];s.hands[0]=[{id:'S12',s:'S',r:12},{id:'C2',s:'C',r:2}];assert.deepEqual(Pen.legal(s,0),['S12']);});
 
-test('Oono Plus rejects stacking wild four when the player holds the current color',()=>{
+test('OONO Plus allows wild four stacking under debt even when holding the current color',()=>{
   const state=U.create({variant:'oono-plus'});
   state.discard.push({id:'top',color:'wild',value:'draw4'});
   state.color='red';
   state.debt=4;
   const wild={id:'wild',color:'wild',value:'draw4'};
   state.hands[0]=[wild,{id:'red',color:'red',value:'7'}];
-  assert.deepEqual(U.legal(state),[]);
+  assert.deepEqual(U.legal(state),['wild']);
+  state.debt=0;
+  assert.ok(!U.legal(state).includes('wild')); // Ordinary draw-four restriction is unchanged.
+  state.debt=4;
   state.hands[0]=[wild,{id:'blue',color:'blue',value:'7'}];
   assert.deepEqual(U.legal(state),['wild']);
 });
