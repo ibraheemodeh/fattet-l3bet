@@ -97,3 +97,13 @@ test('legal-card hint never changes the game state',()=>{
   assert.ok(h.document.querySelector('.playing-card.hinted'));
  }
 });
+
+
+test('original royal cards render self-contained decorative faces with accessible labels',()=>{
+ const h=harness();
+ const html=h.eval('card({id:"S13",r:13,s:"S"})');
+ assert.match(html,/card-royal/);assert.match(html,/royal-face/);
+ assert.match(html,/aria-label=/);
+ const ordinary=h.eval('card({id:"S10",r:10,s:"S"})');
+ assert.doesNotMatch(ordinary,/royal-face/);
+});
