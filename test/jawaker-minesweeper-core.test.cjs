@@ -32,3 +32,12 @@ test('existing classic Minesweeper rules remain separate and unchanged',()=>{
  s.started=true;s.cells[0].mine=true;
  Mines.open(s,0);assert.equal(s.phase,'over');
 });
+
+
+test('mines chord only exposes neighboring cells after enough flags; bonus opens safe tiles',()=>{
+ const s=Mines.create({variant:'jawaker-competitive'});s.started=true;
+ s.cells[0].mine=true;s.cells[11].n=1;s.cells[11].open=true;
+ Mines.chord(s,11);assert.equal(s.opened,0);
+ Mines.flag(s,0);Mines.chord(s,11);
+ assert.ok(s.opened>0);assert.equal(s.hits,0);assert.ok(s.score>0);
+});
