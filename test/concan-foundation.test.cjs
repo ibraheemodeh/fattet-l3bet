@@ -73,3 +73,11 @@ test('a complete Concan in the final round wins without a prior declaration',()=
  assert.equal(s.phase,'over');
  assert.deepEqual(s.winners,[0]);
 });
+
+test('Concan 71 retains its opening minimum after changing rounds',()=>{
+ const s=Rummy.create({variant:'concan',opening:71});
+ assert.equal(s.threshold,71);
+ s.phase='roundEnd';
+ Rummy.next(s);
+ assert.equal(s.threshold,71);
+});
