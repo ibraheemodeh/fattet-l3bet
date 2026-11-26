@@ -1,0 +1,78 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {Snakes}=require('../src/engines/puzzles');
+
+test('classic Snakes and Ladders remains four-player dice and jump game',()=>{
+ const s=Snakes.create();
+ assert.equal(s.variant,'classic');assert.equal(s.positions.length,4);
+ Snakes.roll(s,0,1);assert.equal(s.positions[0],38);assert.equal(s.turn,1);
+ assert.throws(()=>Snakes.activate(s,1,'shield'));
+});
+
+test('Jawaker-inspired practice supports two and four players, with clearly separate custom obstacles and cards',()=>{
+ for(const players of [2,4]){
+   const s=Snakes.create({variant:'jawaker-practice',players});
+   assert.equal(s.positions.length,players);
+   assert.equal(s.held.length,players);
+   assert.equal(s.usedPower,false);
+   assert.ok(Object.keys(s.obstacles).length>=3);
+   assert.ok(Object.keys(s.powerSpots).length>=7);
+ }
+});
+
+test('practice power pickup is limited to one held card at a time',()=>{
+ const s=Snakes.create({variant:'jawaker-practice'});
+ s.positions[0]=6;Snakes.roll(s,0,1);
+ assert.equal(s.held[0],'advance');
+ s.positions[0]=17;s.turn=0;Snakes.roll(s,0,1);
+ assert.equal(s.held[0],'advance');
+});
+
+test('practice action card can be activated once before a dice roll, but never by other player',()=>{
+ const s=Snakes.create({variant:'jawaker-practice'});
+ s.held[0]='double';assert.throws(()=>Snakes.activate(s,1,'double'));
+ Snakes.activate(s,0,'double');
+ assert.equal(s.usedPower,true);
+ assert.throws(()=>Snakes.activate(s,0,'double'));
+ Snakes.roll(s,0,3);
+ assert.equal(s.positions[0],6);
+ assert.equal(s.turn,1);assert.equal(s.usedPower,false);
+});
+
+test('practice shield avoids negative snake and obstacles; thorn and push act separately',()=>{
+ const s=Snakes.create({variant:'jawaker-practice'});
+ s.positions[0]=15;Snakes.roll(s,0,1);
+ assert.equal(s.positions[0],6);
+ s.turn=0;s.positions[0]=12;Snakes.roll(s,0,1);
+ assert.equal(s.positions[0],12);
+ s.turn=0;s.positions[0]=38;Snakes.roll(s,0,1);
+ assert.equal(s.positions[0],40);
+ s.turn=0;s.positions[0]=15;s.held[0]='shield';Snakes.activate(s,0,'shield');
+ Snakes.roll(s,0,1);assert.equal(s.positions[0],16);
+});
+
+test('practice power cards support advance, reverse, storm, red and swap with no illegal extra activation',()=>{
+ let s=Snakes.create({variant:'jawaker-practice'});s.positions[0]=30;s.held[0]='advance';
+ Snakes.activate(s,0,'advance',2);assert.equal(s.positions[0],32);
+ assert.equal(s.held[0],'storm'); // newly collected after previous card was consumed
+ assert.throws(()=>Snakes.activate(s,0,'storm'));
+ Snakes.roll(s,0,1);assert.equal(s.usedPower,false);
+ s=Snakes.create({variant:'jawaker-practice'});s.held[0]='reverse';Snakes.activate(s,0,'reverse');Snakes.roll(s,0,2);assert.equal(s.turn,3);
+ s=Snakes.create({variant:'jawaker-practice'});s.held[0]='storm';Snakes.activate(s,0,'storm');Snakes.roll(s,0,1);assert.equal(s.positions[0],1);
+ s=Snakes.create({variant:'jawaker-practice'});s.held=['red','shield','advance','double'];Snakes.activate(s,0,'red');assert.deepEqual(s.held,[null,null,null,null]);
+ s=Snakes.create({variant:'jawaker-practice'});s.positions=[5,10,15,20];s.held[0]='swap';Snakes.activate(s,0,'swap',1,()=>0);assert.deepEqual(s.positions,[10,15,20,5]);
+});
+
+test('practice reject invalid actions without altering game state',()=>{
+ const s=Snakes.create({variant:'jawaker-practice'});s.held[0]='advance';
+ const before=JSON.stringify(s);
+ assert.throws(()=>Snakes.activate(s,0,'advance',4));
+ assert.equal(JSON.stringify(s),before);
+ assert.throws(()=>Snakes.roll(s,1,3));
+ assert.equal(JSON.stringify(s),before);
+});
+
+test('practice normal bot turn progresses with cards without freezing match',()=>{
+ const s=Snakes.create({variant:'jawaker-practice'});s.turn=1;s.held[1]='double';
+ Snakes.bot(s);assert.equal(s.turn,2);assert.equal(s.held[1],null);
+});
