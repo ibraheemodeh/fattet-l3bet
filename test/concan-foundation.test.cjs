@@ -46,3 +46,20 @@ test('a declared Concan cannot commit an ordinary opening',()=>{
  assert.throws(()=>Rummy.commit(s,0),/تجميع الكونكان/);
  Rummy.cancel(s,0);assert.equal(s.hands[0].length,7);
 });
+function finishConcan(round,declared){
+ const s=Rummy.create({variant:'concan'});s.round=round;s.phase='meld';s.turn=0;s.turnNumber=7;
+ s.concanDeclared[0]=declared;s.scores=[1000,0,0,0];s.opened[1]=true;
+ const run=Array.from({length:10},(_,i)=>card('S'+(i+2)));
+ const set=['H12','D12','C12','S12'].map(card),last=card('D2');
+ s.hands[0]=[...run,...set,last];s.hands[1]=[card('D3')];s.hands[2]=[card('D4')];s.hands[3]=[card('D5')];
+ Rummy.stage(s,0,run.map(c=>c.id));Rummy.stage(s,0,set.map(c=>c.id));
+ Rummy.commit(s,0);Rummy.discard(s,0,last.id);return s;
+}
+test('early Concan scores 200 against opponents even if they opened',()=>{
+ const s=finishConcan(2,false);assert.equal(s.phase,'roundEnd');
+ assert.equal(s.history.at(-1).concan,true);assert.deepEqual(s.history.at(-1).delta,[-60,200,200,200]);
+});
+test('declared Concan in round five wins regardless of earlier scores',()=>{
+ const s=finishConcan(5,true);assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[0]);assert.equal(s.draw,false);assert.equal(s.history.at(-1).concan,true);
+});
