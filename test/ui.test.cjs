@@ -73,3 +73,27 @@ test('playing cards have accessible names, readable labels and tooltip',()=>{
  assert.ok(card.getAttribute('aria-label'));
  assert.equal(card.getAttribute('title'),card.getAttribute('aria-label'));
 });
+
+
+test('favorites can be toggled and are persisted without affecting the 50-game catalog',()=>{
+ const h=harness();h.click('[data-page="library"]');
+ assert.equal(h.document.querySelectorAll('.game-card').length,50);
+ h.click('[data-favorite="baloot"]');
+ assert.deepEqual(JSON.parse(h.storage.get('fattet-l3bet-v1')).favorites,['baloot']);
+ h.click('[data-filter="favorites"]');
+ assert.deepEqual([...h.document.querySelectorAll('.game-card')].map(c=>c.dataset.launch),['baloot']);
+ const restored=harness(h.storage);restored.click('[data-page="library"]');restored.click('[data-filter="favorites"]');
+ assert.equal(restored.document.querySelectorAll('.game-card').length,1);
+ restored.click('[data-favorite="baloot"]');
+ assert.equal(restored.document.querySelectorAll('.game-card').length,0);
+});
+
+test('legal-card hint never changes the game state',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ let n=0;while(h.state().phase!=='play'&&n++<120){const s=h.state();if(s.turn!==0)h.tick();else if(s.phase==='bid')h.click('[data-bid="7"]');else if(s.phase==='trump')h.click('[data-trump="S"]');else if(s.phase==='collect')h.tick();else break;}
+ if(h.state().turn===0&&h.state().phase==='play'){
+  const before=h.state();h.click('[data-action="hint"]');
+  assert.deepEqual(h.state(),before);
+  assert.ok(h.document.querySelector('.playing-card.hinted'));
+ }
+});
