@@ -1,0 +1,67 @@
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const C=require('../src/engines/cards');
+const Tarneeb=require('../src/engines/tarneeb');
+const Trix=require('../src/engines/trix');
+const Baloot=require('../src/engines/baloot');
+const Hand=require('../src/engines/rummy');
+const catalog=require('../src/catalog');
+
+// Rule checkpoints derived from the public Jawaker rules. These are focused
+// independent assertions, NOT a complete proof of 50-game parity.
+test('Jawaker Tarneeb: 52 distinct cards, thirteen per player, bid is 7 through 13',()=>{
+ const s=Tarneeb.create();
+ assert.equal(s.hands.length,4);
+ assert.deepEqual(s.hands.map(h=>h.length),[13,13,13,13]);
+ assert.equal(new Set(s.hands.flat().map(c=>c.id)).size,52);
+ assert.throws(()=>Tarneeb.bid(s,s.turn,6));
+ assert.throws(()=>Tarneeb.bid(s,s.turn,14));
+ Tarneeb.bid(s,s.turn,7);assert.equal(s.bid,7);
+ assert.throws(()=>Tarneeb.bid(s,s.turn,7));
+});
+
+test('Jawaker Tarneeb: bid winner chooses trump and starts the trick',()=>{
+ const s=Tarneeb.create();Tarneeb.bid(s,0,7);
+ for(let i=0;i<3;i++)Tarneeb.bid(s,s.turn,null);
+ assert.equal(s.phase,'trump');assert.equal(s.turn,0);
+ Tarneeb.trump(s,0,'S');assert.equal(s.phase,'play');
+ assert.equal(s.turn,0);
+ const card=s.hands[0][0].id;Tarneeb.play(s,0,card);
+ assert.equal(s.trick[0].card.id,card);
+});
+
+test('Jawaker Trix: 7 of hearts selects first kingdom and all players receive 13 cards',()=>{
+ const s=Trix.create();assert.equal(s.king,s.hands.findIndex(h=>h.some(c=>c.id==='H7')));
+ assert.equal(s.remaining.length,5);assert.deepEqual(s.hands.map(h=>h.length),[13,13,13,13]);
+ assert.equal(new Set(s.hands.flat().map(c=>c.id)).size,52);
+});
+
+test('Jawaker Baloot: opening hand has five cards, face-up purchase card, 32 distinct cards',()=>{
+ const s=Baloot.create();assert.equal(s.hands.length,4);
+ assert.deepEqual(s.hands.map(h=>h.length),[5,5,5,5]);
+ assert.ok(s.offer);assert.equal(s.stock.length,11);
+ assert.equal(new Set([...s.hands.flat(),s.offer,...s.stock].map(c=>c.id)).size,32);
+ assert.deepEqual(new Set([...s.hands.flat(),s.offer,...s.stock].map(c=>c.r)),new Set([7,8,9,10,11,12,13,14]));
+});
+
+test('Jawaker Baloot: a round-one suit purchase offers hukm on the shown suit',()=>{
+ const s=Baloot.create();const offers=Baloot.choices(s,s.turn);
+ const hukm=offers.find(o=>o.id.startsWith('buy:hukm:'));
+ assert.ok(hukm);assert.equal(hukm.id,'buy:hukm:'+s.offer.s);
+ assert.ok(offers.some(o=>o.id==='buy:sun'));
+});
+
+test('Jawaker Hand: one player starts with fifteen and others have fourteen',()=>{
+ const s=Hand.create({variant:'hand'});
+ assert.deepEqual(s.hands.map(h=>h.length).sort((a,b)=>a-b),[14,14,14,15]);
+ const all=[...s.hands.flat(),...s.stock,...s.discard];
+ assert.equal(all.length,110);
+ assert.equal(new Set(all.map(c=>c.id)).size,110);
+ assert.equal(s.threshold,51);assert.equal(s.phase,'discardFirst');
+});
+
+test('catalog metadata enumerates 50 different, playable local variants',()=>{
+ assert.equal(catalog.length,50);
+ assert.equal(new Set(catalog.map(g=>g.id)).size,50);
+ assert.ok(catalog.every(g=>g.engine&&g.rules));
+});
