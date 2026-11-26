@@ -90,7 +90,7 @@ test('favorites can be toggled and are persisted without affecting the 50-game c
 
 test('legal-card hint never changes the game state',()=>{
  const h=harness();h.click('[data-launch="tarneeb"]');
- let n=0;while(h.state().phase!=='play'&&n++<120){const s=h.state();if(s.turn!==0)h.tick();else if(s.phase==='bid')h.click('[data-bid="7"]');else if(s.phase==='trump')h.click('[data-trump="S"]');else if(s.phase==='collect')h.tick();else break;}
+ let n=0;while(h.state().phase!=='play'&&n++<120){const s=h.state();if(s.turn!==0)h.tick();else if(s.phase==='bid')h.click('[data-action="bid-pass"]');else if(s.phase==='trump')h.click('[data-trump="S"]');else if(s.phase==='collect')h.tick();else break;}
  if(h.state().turn===0&&h.state().phase==='play'){
   const before=h.state();h.click('[data-action="hint"]');
   assert.deepEqual(h.state(),before);
