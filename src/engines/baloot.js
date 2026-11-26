@@ -7,7 +7,7 @@ function projectOptions(s,p){const h=s.hands[p],out=[];let k=0;
  for(const suit of C.suits)for(let start=0;start<sequence.length;start++)for(let n=3;n<=5&&start+n<=sequence.length;n++){if(n===5&&s.mode!=='hukm')continue;const run=sequence.slice(start,start+n);if(run.every(r=>h.some(c=>c.s===suit&&c.r===r)))out.push({id:'p'+k++,cards:run.map(r=>suit+r),points:(n===3?2:n===4?5:10)*(s.mode==='hukm'?1:2),rank:n===5?100:n===4?50:20,high:run.at(-1),label:(n===3?'سرا':n===4?'خمسين':'مية')+' '+C.symbol[suit]+' '+C.label({r:run[0]})+'–'+C.label({r:run.at(-1)})});}
  // Jawaker: K-Q-J-10 of one suit is also a 100 project, but only in Hukm.
  if(s.mode==='hukm')for(const suit of C.suits){const ranks=[10,11,12,13];if(ranks.every(r=>h.some(c=>c.s===suit&&c.r===r)))out.push({id:'p'+k++,cards:ranks.map(r=>suit+r),points:10,rank:100,high:13,label:'مية '+C.symbol[suit]+' · ١٠ J Q K'});}
- for(const r of [10,11,12,13,14,...(s.mode==='tito'?[9]:[])])if(h.filter(c=>c.r===r).length===4){let points=s.mode==='tito'&&r===11?60:s.mode==='tito'&&r===9?50:s.mode!=='hukm'&&r===14?40:s.mode==='hukm'?10:20;out.push({id:'p'+k++,cards:h.filter(c=>c.r===r).map(c=>c.id),points,rank:points*10,high:r,label:points===60?'ستمية':points===50?'خمسمية':points===40?'أربعمية':'مية'});}return out;
+ for(const r of (s.mode==='tito'?[9,11,14]:[14]))if(h.filter(c=>c.r===r).length===4){let points=s.mode==='tito'&&r===11?60:s.mode==='tito'&&r===9?50:s.mode!=='hukm'&&r===14?40:s.mode==='hukm'?10:20;out.push({id:'p'+k++,cards:h.filter(c=>c.r===r).map(c=>c.id),points,rank:points*10,high:r,label:points===60?'ستمية':points===50?'خمسمية':points===40?'أربعمية':'مية'});}return out;
 }
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='buy'){
