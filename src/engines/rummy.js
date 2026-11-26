@@ -5,6 +5,7 @@ function wild(s,c){return c.joker||s.variant==='banakil'&&c.r===2;}
 function points(s,c){return s.variant==='banakil'?(c.joker?4:c.r===2?2:c.r>=7?.5*2:.5):c.joker?15:c.r===14?11:Math.min(10,c.r);}
 function analyze(s,cards){
  if(cards.length<3||new Set(cards.map(c=>c.id)).size!==cards.length)return null;const w=cards.filter(c=>wild(s,c)),n=cards.filter(c=>!wild(s,c));if(!n.length)return null;
+ if(s.variant==='banakil'&&(cards.filter(c=>c.joker).length>1||cards.filter(c=>!c.joker&&c.r===2).length>1))return null;
  if(cards.length<=4&&n.every(c=>c.r===n[0].r)&&new Set(n.map(c=>c.s)).size===n.length&&(s.variant!=='banakil'||[3,14].includes(n[0].r))){const missing=C.suits.filter(su=>!n.some(c=>c.s===su));const assigned=[...n.map(c=>({id:c.id,s:c.s,r:c.r})),...w.map((c,i)=>({id:c.id,s:missing[i],r:n[0].r}))];return {type:'set',assigned,value:assigned.reduce((v,c)=>v+(c.r===14?11:Math.min(10,c.r)),0)};}
  if(!n.every(c=>c.s===n[0].s))return null;
  for(const order of [ranks,[2,3,4,5,6,7,8,9,10,11,12,13,14]])for(let start=0;start+cards.length<=order.length;start++){
@@ -27,7 +28,13 @@ function legacyBanakilGroups(s,hand){const out=[],seen=new Set(),w=hand.filter(c
  return out.sort((a,b)=>b.ids.length-a.ids.length||b.value-a.value);
 }
 function groups(s,hand){
- if(s.variant==='banakil')return legacyBanakilGroups(s,hand);
+ if(s.variant==='banakil'){
+  const natural=hand.filter(c=>!wild(s,c)),twos=hand.filter(c=>!c.joker&&c.r===2),jokers=hand.filter(c=>c.joker),seen=new Set(),out=[];
+  for(const two of [null,...twos])for(const joker of [null,...jokers])for(const g of legacyBanakilGroups(s,[...natural,...[two,joker].filter(Boolean)])){
+   const key=[...g.ids].sort().join(',');if(!seen.has(key)){seen.add(key);out.push(g);}
+  }
+  return out.sort((a,b)=>b.ids.length-a.ids.length||b.value-a.value);
+ }
  const out=[],seen=new Set(),wildcards=hand.filter(c=>wild(s,c));
  function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
  // A double deck can contain two natural copies of the same card. Explore each
@@ -66,7 +73,7 @@ function stage(s,p,ids){if(s.phase!=='meld'||s.turn!==p||ids.length>=s.hands[p].
 function commit(s,p){if(s.phase!=='meld'||s.turn!==p||!s.pending.length)throw Error('لا توجد مجموعات للتنزيل');const v=s.pending.reduce((n,g)=>n+g.model.value,0);if(s.variant!=='banakil'&&v<s.threshold)throw Error('التنزيل الأول يحتاج '+s.threshold+' نقطة');if(s.variant==='concan'&&!s.pending.some(g=>g.model.type==='run'))throw Error('افتتاح الكونكان يحتاج تسلسلًا واحدًا على الأقل');if(s.variant==='concan'&&s.concanDeclared?.[p]&&!concanShape(s,s.pending.map(g=>g.cards)))throw Error('يجب تجميع الكونكان قبل التنزيل');s.melds.push(...s.pending);s.pending=[];s.opened[p]=true;s.openedTurn[p]=s.turnNumber;s.melded=true;if(s.variant.includes('saudi'))s.threshold=Math.max(s.threshold,v+1);return s;}
 function cancel(s,p){if(s.turn!==p||s.phase!=='meld')throw Error('ليس دورك');s.hands[p].push(...s.pending.flatMap(g=>g.cards));C.sort(s.hands[p]);s.pending=[];return s;}
 function extension(s,p,index,ids){if(s.phase!=='meld'||s.turn!==p||!s.opened[p]||s.pending.length)throw Error('نزّل مجموعاتك أولًا');const group=s.melds[index];if(!group||s.variant==='banakil'&&group.owner%2!==p%2)throw Error('لا يمكنك التركيب هنا');const cards=ids.map(id=>s.hands[p].find(c=>c.id===id));if(cards.some(c=>!c)||new Set(ids).size!==ids.length||!ids.length||ids.length>=s.hands[p].length)throw Error('اترك ورقة للرمي');const model=analyze(s,[...group.cards,...cards]);if(!model)throw Error('التركيب غير صحيح');group.cards.push(...cards);group.model=model;s.hands[p]=s.hands[p].filter(c=>!ids.includes(c.id));s.added[p]=true;return s;}
-function replace(s,p,index,jokerId,ids){if(s.phase!=='meld'||s.turn!==p||!s.opened[p])throw Error('نزّل أولًا');const g=s.melds[index];if(!g||s.variant==='banakil'&&g.owner%2!==p%2)throw Error('مجموعة غير متاحة');const joker=g.cards.find(c=>c.id===jokerId&&wild(s,c));if(!joker)throw Error('لا يوجد جوكر');const assigned=g.model.assigned.find(c=>c.id===jokerId),cards=ids.map(id=>s.hands[p].find(c=>c.id===id));if(cards.some(c=>!c||wild(s,c))||new Set(ids).size!==ids.length)throw Error('أوراق غير صالحة');let valid=cards.length===1&&cards[0].s===assigned.s&&cards[0].r===assigned.r;
+function replace(s,p,index,jokerId,ids){if(s.phase!=='meld'||s.turn!==p||!s.opened[p])throw Error('نزّل أولًا');const g=s.melds[index];if(!g||s.variant==='banakil'&&g.owner%2!==p%2)throw Error('مجموعة غير متاحة');const joker=g.cards.find(c=>c.id===jokerId&&wild(s,c));if(!joker)throw Error('لا يوجد جوكر');if(s.variant==='banakil'&&!joker.joker)throw Error('لا يمكن استبدال البنكل بورقة أخرى');const assigned=g.model.assigned.find(c=>c.id===jokerId),cards=ids.map(id=>s.hands[p].find(c=>c.id===id));if(cards.some(c=>!c||wild(s,c))||new Set(ids).size!==ids.length)throw Error('أوراق غير صالحة');let valid=cards.length===1&&cards[0].s===assigned.s&&cards[0].r===assigned.r;
  if(g.model.type==='set'&&g.cards.filter(c=>!wild(s,c)).length===2&&s.variant!=='banakil')valid=cards.length===2&&cards.every(c=>c.r===assigned.r)&&new Set([...g.cards.filter(c=>!wild(s,c)).map(c=>c.s),...cards.map(c=>c.s)]).size===4;
  if(!valid)throw Error('أكمل الأوراق المطلوبة لاستبدال الجوكر');const newCards=[...g.cards.filter(c=>c.id!==jokerId),...cards],model=analyze(s,newCards);if(!model)throw Error('استبدال غير صالح');g.cards=newCards;g.model=model;s.hands[p]=s.hands[p].filter(c=>!ids.includes(c.id));s.hands[p].push(joker);s.added[p]=true;return s;
 }
