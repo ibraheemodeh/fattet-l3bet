@@ -193,3 +193,13 @@ body[data-page=game] .game-toolbar{position:relative}
 .mine-grid.mine-grid-practice{grid-template-columns:repeat(10,minmax(0,1fr));max-width:530px;max-height:68vh;overflow-y:auto;align-content:start;gap:3px;scrollbar-gutter:stable}
 .mine-grid-practice .mine-cell{font-size:clamp(12px,2vw,17px);min-height:28px}
 @media(max-width:600px){.mine-actions{justify-content:flex-start}.mine-actions .ghost{font-size:11px}.mine-grid.mine-grid-practice{max-width:100%;max-height:65vh;padding:7px;gap:2px}.mine-grid-practice .mine-cell{min-height:20px;font-size:12px}}
+
+/* Original optional action-training view for Snakes and Ladders. */
+.snake-obstacle{box-shadow:inset 0 0 0 2px #ba6845;background:#f0ddd2}
+.snake-power-square{outline:2px dotted #6f8cc1;outline-offset:-3px}
+.snake-card-picker{display:flex;flex-wrap:wrap;gap:5px;background:#f2f5eb;border:1px solid #c8d3bd;border-radius:10px;padding:9px;margin:10px 0}
+.snake-card-picker strong{width:100%;font-size:12px}
+.snake-card-picker button{background:#e2ebde;color:#1e5038;border:1px solid #a9c0a5;border-radius:7px;padding:6px 9px;min-height:34px;font-size:12px}
+.snake-practice-disclaimer{font-size:11px;color:#866146;line-height:1.5}
+.snake-event{background:#f3f0dc;border-radius:8px;padding:7px;font-size:12px}
+@media(max-width:650px){.snakes-layout{flex-direction:column;align-items:center;gap:10px}.snakes-board{width:min(95vw,500px)}.snake-info{width:100%;max-width:480px}}
