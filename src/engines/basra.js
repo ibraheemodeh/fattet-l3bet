@@ -41,7 +41,7 @@ function play(s,p,id){
  s.lastMove={p,card,picked,basra};s.turn=1-p;
  if(s.hands.every(h=>!h.length)){if(s.stock.length)s.hands=[s.stock.splice(0,4),s.stock.splice(0,4)];else return scoreRound(s);}return s;
 }
-function next(s){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=1-s.dealer;return deal(s);}
+function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=1-s.dealer;return deal(s,rand);}
 function bot(s){if(s.phase!=='play')return s;const p=s.turn;const hand=[...s.hands[p]].sort((a,b)=>capture(s.table,b).length-capture(s.table,a).length||Number(sweep(a))-Number(sweep(b)));return play(s,p,hand[0].id);}
 const api={create,deal,capture,legal,play,next,bot,scoreRound};root.Basra=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
