@@ -6,6 +6,8 @@ const {harness}=require('./harness.cjs');
 test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal tricks',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ // Keep a deterministic dealer for this human-first interaction scenario.
+ h.eval("createGame('tarneeb',{randomDealer:false})");
  const controls=[...h.document.querySelectorAll('.tarneeb-bid-options [data-bid]')];
  assert.equal(controls.length,7);
  assert.deepEqual(controls.map(b=>b.getAttribute('data-bid')),['7','8','9','10','11','12','13']);
@@ -29,6 +31,8 @@ test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal trick
 test('Tarneeb HTML: passing does not submit a bid and gives the turn to next player',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ // Keep a deterministic dealer for this human-first interaction scenario.
+ h.eval("createGame('tarneeb',{randomDealer:false})");
  h.click('[data-action="bid-pass"]');
  const s=h.state();
  assert.deepEqual(s.passed,[0]);assert.equal(s.bidder,null);
@@ -40,6 +44,8 @@ test('Tarneeb HTML: passing does not submit a bid and gives the turn to next pla
 // the harness scheduler. No simulated mouse driver or live remote service is involved.
 test('Tarneeb HTML: complete human-vs-bots match with final independent round scoring and save/reload',()=>{
  const h=harness();h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ // Keep a deterministic dealer for this human-first interaction scenario.
+ h.eval("createGame('tarneeb',{randomDealer:false})");
  let actions=0;
  while(h.state().phase!=='over'&&actions++<6000){
   const s=h.state();
@@ -83,6 +89,8 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
 test('Tarneeb HTML table layout: four seats, hand, active player, score and central bidding',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ // Keep a deterministic dealer for this human-first interaction scenario.
+ h.eval("createGame('tarneeb',{randomDealer:false})");
  assert.equal(h.document.querySelectorAll('.felt-table .player').length,4);
  assert.equal(h.document.querySelectorAll('.hand [data-card]').length,13);
  assert.equal(h.document.querySelectorAll('.scoreboard .score-team').length,2);
