@@ -56,3 +56,29 @@ test('Tarneeb web random-dealer confirmation, cancellation, saved preferences an
  assert.equal(h.state().target,41);
  assert.deepEqual(h.errors,[]);
 });
+
+function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+for(const target of [31,41,61]){
+ test('Tarneeb Jawaker initial draw: 75 full seeded games to target '+target+' with all four dealer seats',()=>{
+  const dealers=new Set();
+  for(let seed=1;seed<=75;seed++){
+   const rand=seeded(target*173+seed*3767);
+   let s=Tarneeb.create({target,randomDealer:true,rand}),steps=0;
+   dealers.add(s.dealer);
+   assert.equal(s.turn,(s.dealer+1)%4);
+   while(s.phase!=='over'&&steps++<30000){
+    if(s.phase==='roundEnd'){Tarneeb.next(s,rand);continue;}
+    Tarneeb.bot(s,rand);
+    if(s.phase==='collect')assert.equal(s.trick.length,4);
+    if(s.history.length&&s.history.at(-1).round===s.round){
+     assert.equal(s.history.at(-1).tricks.reduce((a,b)=>a+b,0),13);
+    }
+    if(steps%101===0)s=JSON.parse(JSON.stringify(s));
+   }
+   assert.equal(s.phase,'over','random dealer stalled target '+target+' seed '+seed);
+   assert.ok(Math.max(...s.scores)>=target);
+   assert.equal(s.winners.length,2);
+  }
+  assert.deepEqual([...dealers].sort(),[0,1,2,3]);
+ });
+}
