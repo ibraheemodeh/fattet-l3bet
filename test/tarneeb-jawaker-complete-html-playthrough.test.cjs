@@ -70,6 +70,9 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
   else{delta[team]=row.bid===13?-16:-row.bid;delta[other]=row.tricks[other]===13?16:row.tricks[other];}
   assert.deepEqual(row.delta,delta,'score mismatch round '+row.round);
  }
- assert.ok(h.document.querySelector('.result-panel'));
+ const resultPanel=h.document.querySelector('.result-panel');
+ assert.ok(resultPanel);
+ assert.match(resultPanel.textContent,/آخر جولة:/);
+ assert.match(resultPanel.textContent,/جمع فريقه/);
  assert.deepEqual(h.errors,[]);
 });
