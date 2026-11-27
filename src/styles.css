@@ -212,3 +212,10 @@ body[data-page=game] .game-toolbar{position:relative}
 .game-footnote .concan-modes .ghost:disabled{background:#235d49;color:#fff;border-color:#235d49;opacity:1}
 .game-footnote .concan-modes .ghost:not(:disabled):hover{background:#e2efe3}
 @media(max-width:700px){.game-footnote .concan-modes{width:100%;justify-content:flex-start}.game-footnote .concan-modes .ghost{min-width:42px}.game-footnote{font-size:11px}}
+
+/* Four-minute Solitaire practice: distinguish the clock without shrinking cards. */
+.sol-controls{flex-wrap:wrap;row-gap:9px;column-gap:13px;padding:0 12px}
+.sol-timer{font-variant-numeric:tabular-nums;font-weight:800;font-size:19px;letter-spacing:.06em;color:#fff;background:#275e48;border-radius:12px;border:1px solid #77a18c;padding:7px 12px;white-space:nowrap}
+.sol-mode-note{font-size:11px;line-height:1.4;color:#7e8d76;max-width:240px}
+.sol-controls .ghost{min-height:38px}
+@media(max-width:700px){.sol-controls{justify-content:stretch}.sol-controls .ghost{flex:1 1 145px}.sol-timer{flex:0 0 auto}}
