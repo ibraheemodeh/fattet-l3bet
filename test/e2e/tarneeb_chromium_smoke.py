@@ -38,7 +38,7 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
           removeItem:key=>storage.delete(key)
         }
       });
-      let seed=12345;
+      let seed=99999;  // Dealer 3: human is first to bid, preventing timer races in UI setup
       window.Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
     }""")
     # UI speeds only: no card, bid or scoring logic is patched.
