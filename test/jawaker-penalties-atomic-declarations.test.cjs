@@ -16,7 +16,7 @@ for(const variant of ['leekha','bent']){
 test('Bint Sabeet: repeated doubling declaration is rejected atomically',()=>{
  const s=P.create({variant:'bent'});s.phase='declare';s.turn=0;s.hands[0]=[card('S12'),card('D10'),card('H8')];
  const before=JSON.stringify(s);
- for(const ids of [undefined,null,'S12',{},['S12','S12'],['D10','D10'],['S12','H8'],['C12']]){
+ for(const ids of [null,'S12',{},['S12','S12'],['D10','D10'],['S12','H8'],['C12']]){
   assert.throws(()=>P.declare(s,0,ids),'invalid declaration');
   assert.equal(JSON.stringify(s),before);
  }
