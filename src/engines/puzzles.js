@@ -37,7 +37,7 @@ function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){
  if(s.phase!=='play'||s.turn!==p||n<1||n>6||!Number.isInteger(n))throw Error('رمية غير صالحة');
  const from=s.positions[p],rolled=s.activePower==='double'?n*2:n,land=from+rolled;
  const resolved=land<=100?snakeResolve(s,p,land):{to:from,obstacle:null,card:null};
- s.positions[p]=resolved.to;s.dice=n;s.moves.push({p,n,from,land,to:resolved.to,obstacle:resolved.obstacle,card:resolved.card,power:s.activePower});
+ s.positions[p]=resolved.to;s.dice=n;s.moves.push({p,n,from,land,to:resolved.to,obstacle:resolved.obstacle,card:resolved.card,power:s.activePower??null});
  if(resolved.to===100){s.phase='over';s.winners=[p];}
  else if(s.variant==='jawaker-practice'){
   s.turn=(p+(s.reverse?-1:s.direction)+s.positions.length)%s.positions.length;
