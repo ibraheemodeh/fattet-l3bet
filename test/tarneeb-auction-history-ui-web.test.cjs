@@ -57,3 +57,31 @@ test('Tarneeb HTML bidding history distinguishes bid numbers, passes and player 
  assert.match(log.textContent,/أنت/);
  assert.deepEqual(h.errors,[]);
 });
+
+function seeded(seed){return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};}
+test('Tarneeb: 150 seeded full matches preserve legal auctions in each scored round',()=>{
+ for(const target of [31,41,61])for(let seed=1;seed<=50;seed++){
+  const rand=seeded(target*3083+seed*4441);
+  let s=Tarneeb.create({target,randomDealer:true,rand}),n=0;
+  while(s.phase!=='over'&&n++<30000){
+   if(s.phase==='roundEnd')Tarneeb.next(s,rand);
+   else Tarneeb.bot(s,rand);
+   if(n%119===0)s=JSON.parse(JSON.stringify(s));
+  }
+  assert.equal(s.phase,'over','match stalled target '+target+' seed '+seed);
+  assert.ok(s.history.length);
+  for(const h of s.history){
+   assert.ok(Array.isArray(h.auction)&&h.auction.length>=1);
+   const bids=h.auction.filter(x=>x.bid!==null);
+   const passes=new Set(h.auction.filter(x=>x.bid===null).map(x=>x.p));
+   assert.ok(bids.length>=1&&bids.every(x=>Number.isInteger(x.bid)&&x.bid>=7&&x.bid<=13));
+   for(let i=1;i<bids.length;i++)assert.ok(bids[i].bid>bids[i-1].bid);
+   assert.equal(bids.at(-1).p,h.bidder);
+   assert.equal(bids.at(-1).bid,h.bid);
+   assert.equal(h.auction.filter(x=>x.bid===null).length,passes.size,'no player may pass twice');
+   for(const p of passes)assert.ok(!h.auction.some((entry,index)=>
+     entry.p===p&&entry.bid!==null&&index>h.auction.findIndex(x=>x.p===p&&x.bid===null)),
+     'player bid after passing');
+  }
+ }
+});
