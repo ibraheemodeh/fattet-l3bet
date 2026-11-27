@@ -79,3 +79,20 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
  assert.match(resultPanel.textContent,/جمع فريقه/);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Tarneeb HTML table layout: four seats, hand, active player, score and central bidding',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ assert.equal(h.document.querySelectorAll('.felt-table .player').length,4);
+ assert.equal(h.document.querySelectorAll('.hand [data-card]').length,13);
+ assert.equal(h.document.querySelectorAll('.scoreboard .score-team').length,2);
+ assert.equal(h.document.querySelectorAll('.tarneeb-bid-options [data-bid]').length,7);
+ assert.ok(h.document.querySelector('.player-0.current'));
+ h.click('[data-bid="13"]');h.click('[data-trump="S"]');
+ assert.match(h.document.querySelector('.round-label').textContent,/اللمات 0 : 0/);
+ const card=h.document.querySelector('[data-card]:not([disabled])');
+ assert.ok(card);
+ h.click('[data-card="'+card.getAttribute('data-card')+'"]');
+ assert.equal(h.document.querySelectorAll('.trick-pos').length,1);
+ assert.deepEqual(h.errors,[]);
+});
