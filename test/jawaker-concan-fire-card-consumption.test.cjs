@@ -40,13 +40,17 @@ test('Concan fire card may legally extend an existing meld after unrelated set',
 });
 test('Concan opening commit cannot satisfy fire requirement with unrelated group',()=>{
  const s=ready();s.opened[0]=false;s.threshold=51;
- s.hands[0]=['S7','S8','H3','D3','C3','H10','D10','C10','S2'].map(card);
+ s.hands[0]=['S7','S8','H10','H11','H12','S10','D10','C10','S2'].map(card);
  s.discard=[card('S9')];
- // Test the commit invariant independently of opening-search eligibility.
+ // The unrelated opening already meets 51 and contains a run: only fire-card
+ // ownership should reject this commit, not the threshold or run checks.
  s.phase='meld';s.mustMeld=true;s.fireCardId='0-S9';
  s.hands[0].push(card('S9'));
- const meld=['H10','D10','C10'].map(card),run=['S7','S8','S9'].map(card);
- s.pending=[{owner:0,cards:meld,model:R.analyze(s,meld)}];
+ const meld=['S10','D10','C10'].map(card);
+ const unrelatedRun=['H10','H11','H12'].map(card);
+ const run=['S7','S8','S9'].map(card);
+ s.pending=[{owner:0,cards:meld,model:R.analyze(s,meld)},{owner:0,cards:unrelatedRun,model:R.analyze(s,unrelatedRun)}];
+ assert.ok(s.pending.reduce((n,g)=>n+g.model.value,0)>=s.threshold);
  const before=JSON.stringify(s);
  assert.throws(()=>R.commit(s,0),/ورقة النار/);
  assert.equal(JSON.stringify(s),before);
