@@ -1,0 +1,75 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {harness}=require('./harness.cjs');
+
+test('Solitaire UI: timed four-minute practice requires confirmation and persists after reload',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="solitaire"]');
+ assert.equal(h.state().variant,undefined);
+ assert.equal(h.document.querySelector('.sol-timer'),null);
+ const original=h.state();
+ h.click('[data-action="sol-mode"]');
+ assert.equal(h.document.querySelector('dialog').open,true);
+ h.click('[data-action="close-dialog"]');
+ assert.deepEqual(h.state(),original);
+ h.click('[data-action="sol-mode"]');
+ h.click('[data-new-sol-mode="timed"]');
+ assert.equal(h.state().variant,'jawaker-timed-practice');
+ assert.equal(h.state().timeRemaining,240);
+ assert.match(h.document.querySelector('.sol-timer').textContent,/04:00/);
+ assert.match(h.document.querySelector('.sol-mode-note').textContent,/تدريب محلي/);
+ h.click('[data-action="sol-draw"]');
+ assert.equal(h.state().moves,1);
+ const restored=harness(h.storage);
+ restored.click('[data-action="resume"]');
+ assert.deepEqual(restored.state(),h.state());
+ restored.click('[data-action="restart"]');
+ restored.click('[data-new-game="solitaire"]');
+ assert.equal(restored.state().variant,'jawaker-timed-practice');
+ assert.equal(restored.state().timeRemaining,240);
+ assert.deepEqual(h.errors,[]);
+ assert.deepEqual(restored.errors,[]);
+});
+
+test('Solitaire UI: cancel finish keeps cards; confirmed finish prevents undo and records state',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="solitaire"]');
+ h.click('[data-action="sol-mode"]');
+ h.click('[data-new-sol-mode="timed"]');
+ h.click('[data-action="sol-draw"]');
+ const old=h.state();
+ h.click('[data-action="sol-finish"]');
+ assert.equal(h.document.querySelector('dialog').open,true);
+ assert.deepEqual(h.state(),old);
+ h.click('[data-action="close-dialog"]');
+ assert.deepEqual(h.state(),old);
+ h.click('[data-action="sol-finish"]');
+ h.click('[data-action="sol-confirm-finish"]');
+ const result=h.state();
+ assert.equal(result.phase,'over');
+ assert.equal(result.finishedEarly,true);
+ assert.equal(result.timedOut,false);
+ assert.equal(result.remainingAtFinish<=240,true);
+ assert.deepEqual(result.winners,[]);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Solitaire UI: elapsed clock ends a saved timed match without losing cards',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="solitaire"]');
+ h.click('[data-action="sol-mode"]');
+ h.click('[data-new-sol-mode="timed"]');
+ h.eval("active.state.deadlineAt=Date.now()-1000;save();render();");
+ assert.equal(h.tick(),true);
+ assert.equal(h.state().phase,'over');
+ assert.equal(h.state().timedOut,true);
+ assert.equal(h.state().timeRemaining,0);
+ assert.deepEqual(h.state().winners,[]);
+ assert.equal(h.state().stock.length+h.state().waste.length+h.state().tableau.flat().length+h.state().foundations.flat().length,52);
+ assert.equal(h.document.querySelector('.sol-timer').textContent.includes('00:00'),true);
+ assert.deepEqual(h.errors,[]);
+});
