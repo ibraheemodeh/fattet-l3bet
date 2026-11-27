@@ -1,0 +1,66 @@
+#!/usr/bin/env python3
+"""Tarneeb offline responsive acceptance, Chromium/Playwright.
+
+Build first: npm run build:web
+Install: python -m pip install playwright && python -m playwright install chromium
+Run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+This gate intentionally does not replace the full match/score browser gate.
+"""
+import json
+import os
+import sys
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+SIZES = [(320,700),(360,780),(375,812),(390,844),(414,896),
+         (560,800),(650,800),(651,800),(700,900),(768,900),
+         (850,900),(1366,768),(1920,1080)]
+
+def main():
+    filename=Path(sys.argv[1] if len(sys.argv)>1 else "dist/Fattet-L3bet.html")
+    html=filename.read_text(encoding="utf-8")
+    findings=[]
+    with sync_playwright() as p:
+        options={"headless":True,"args":["--no-sandbox"]}
+        if os.environ.get("CHROMIUM_BIN"):
+            options["executable_path"]=os.environ["CHROMIUM_BIN"]
+        browser=p.chromium.launch(**options)
+        try:
+            for width,height in SIZES:
+                page=browser.new_page(viewport={"width":width,"height":height})
+                errors=[]
+                page.on("pageerror",lambda ex:errors.append(str(ex)))
+                # In-memory replacement only, no changes to the distributable.
+                page.evaluate("""() => {
+                  const cache=new Map();
+                  Object.defineProperty(window,"localStorage",{
+                    configurable:true,
+                    value:{
+                      getItem:k=>cache.get(k)||null,
+                      setItem:(k,v)=>cache.set(k,String(v))
+                    }
+                  });
+                }""")
+                page.set_content(html,wait_until="load")
+                page.locator('[data-launch="tarneeb"]').first.click()
+                result=page.evaluate("""() => ({
+                  pageWidth:document.documentElement.scrollWidth,
+                  cardCount:document.querySelectorAll('.hand [data-card]').length,
+                  seats:document.querySelectorAll('.felt-table .player').length,
+                  firstCard:Math.round(document.querySelector('.hand [data-card]').getBoundingClientRect().left),
+                  lastCard:Math.round([...document.querySelectorAll('.hand [data-card]')].at(-1).getBoundingClientRect().right)
+                })""")
+                assert result["pageWidth"]<=width, f"Horizontal overflow at {width}: {result}"
+                assert result["cardCount"]==13, f"Missing cards at {width}: {result}"
+                assert result["seats"]==4, f"Missing players at {width}: {result}"
+                assert result["firstCard"]>=0 and result["lastCard"]<=width, f"Card clipped at {width}: {result}"
+                assert not errors, f"JavaScript errors at {width}: {errors}"
+                findings.append({"viewport":f"{width}x{height}","result":"PASS"})
+                page.close()
+        finally:
+            browser.close()
+    print(json.dumps({"Tarneeb responsive UI":"PASS","viewport_count":len(findings),
+                      "results":findings},ensure_ascii=False))
+
+if __name__=="__main__":
+    main()
