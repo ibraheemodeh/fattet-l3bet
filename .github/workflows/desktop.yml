@@ -21,19 +21,40 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
-      - name: Audit dependencies including Electron tooling (high severity or above)
+      - name: Audit production and development dependencies (high severity or above)
         shell: bash
         run: |
           mkdir -p test-output/security
-          npm audit --audit-level=high --json > test-output/security/npm-audit.json
-      - name: Preserve npm audit evidence even on failure
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: npm-security-audit
-          path: test-output/security/npm-audit.json
-          if-no-files-found: warn
-          retention-days: 30
+          all_status=0
+          prod_status=0
+          npm audit --audit-level=high --json > test-output/security/npm-audit-all.json || all_status=$?
+          npm audit --omit=dev --audit-level=high --json > test-output/security/npm-audit-production.json || prod_status=$?
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const sources=[
+            ['all dependencies','test-output/security/npm-audit-all.json'],
+            ['production only','test-output/security/npm-audit-production.json']
+          ];
+          for(const [label,path] of sources){
+            const audit=JSON.parse(fs.readFileSync(path,'utf8'));
+            const entries=Object.entries(audit.vulnerabilities||{}).filter(([,v])=>['critical','high'].includes(v.severity));
+            const counts=audit.metadata?.vulnerabilities||{};
+            const header='### npm security: '+label;
+            const result=[
+              header,
+              '',
+              'Critical: '+(counts.critical||0)+' | High: '+(counts.high||0)+' | Moderate: '+(counts.moderate||0),
+              '',
+              '| Package | Severity | Direct dependency |',
+              '|---|---|---|',
+              ...entries.map(([name,v])=>'| '+name+' | '+v.severity+' | '+(v.isDirect?'yes':'no')+' |'),
+              ''
+            ].join('\n');
+            console.log(result);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,result+'\n');
+          }
+          NODE
+          if [ "$all_status" -ne 0 ] || [ "$prod_status" -ne 0 ]; then exit 1; fi
   test:
     runs-on: ubuntu-latest
     steps:
