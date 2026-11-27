@@ -13,7 +13,7 @@ test('Dama: pawn promotion is still pawn movement and resets 80-half-move quiet 
 });
 test('Dama: old king non-capture increments quiet clock and can trigger draw',()=>{
  const s=D.create();s.board=Array(64).fill(null);
- s.board[8]=piece(0,true);s.board[40]=piece(1,true);
+ s.board[8]=piece(0,true);s.board[41]=piece(1,true);
  s.turn=0;s.quiet=79;s.seen={};
  const move=D.choices(s,0).find(m=>m.id==='8:0');
  assert.ok(move);
