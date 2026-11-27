@@ -30,3 +30,17 @@ test('two-player reverse skips opponent and keeps current player',()=>{
  Oono.play(s,0,'reverse');
  assert.equal(s.turn,0);
 });
+
+for (const players of [2,3,4]) {
+ test('standard Oono draw2 penalizes the correct next player with '+players+' players',()=>{
+  const s=Oono.create({variant:'oono',players,rand:()=>0.42});
+  s.hands[0]=[{id:'penalty',color:'red',value:'draw2'},{id:'spare',color:'blue',value:'5'}];
+  s.discard=[{id:'top',color:'red',value:'7'}];
+  s.color='red';s.turn=0;
+  const before=s.hands[1].length;
+  Oono.play(s,0,'penalty');
+  assert.equal(s.hands[1].length,before+2);
+  assert.equal(s.debt,0);
+  assert.equal(s.turn,2%players);
+ });
+}
