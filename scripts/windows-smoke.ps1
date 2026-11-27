@@ -136,7 +136,12 @@ try {
    Invoke-Button '^الألعاب$'
    if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
    Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
-   Invoke-Button '^ابدأ الجديدة$'
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
    Wait-Button '^قواعد اللعبة$' | Out-Null
    Invoke-Button '^قواعد اللعبة$'
    Invoke-Button '^فهمت، كمّل$'
