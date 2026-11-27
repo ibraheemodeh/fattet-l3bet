@@ -33,3 +33,12 @@ test('Jawaker Trix: sequence finishing order pays 200, 150, 100, 50 points',()=>
  assert.equal(s.phase,'over');assert.deepEqual(s.delta,[200,150,100,50]);
  assert.deepEqual(s.scores,[200,150,100,50]);assert.deepEqual(s.winners,[0]);
 });
+
+test('Jawaker Trix partnership: opposite seats add their finish scores for team victory',()=>{
+ const s=Trix.create({partner:true,rand:()=>0.2});
+ s.phase='sequence';s.contract='sequence';s.kingdom=4;s.remaining=[];s.turn=2;
+ s.finished=[0,1];s.delta=[200,150,0,0];s.hands[2]=[card('S',11)];s.hands[3]=[card('D',11)];
+ Trix.play(s,2,'S11');
+ assert.equal(s.phase,'over');assert.deepEqual(s.scores,[200,150,100,50]);
+ assert.deepEqual(s.winners,[0,2],'team 0+2 must win with 300 to 200');
+});
