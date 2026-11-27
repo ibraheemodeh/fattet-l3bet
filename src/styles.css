@@ -186,7 +186,12 @@ body[data-page=game] .game-toolbar{position:relative}
 @media(max-width:1200px){.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 9px)/2)}}
 @media(max-width:650px){.sol-waste{height:78px}.solitaire-board .sol-waste .playing-card,.solitaire-board .sol-waste .empty-pile{width:calc((100% - 5px)/2)}}
 
-/* Optional local Jawaker-rule practice for minesweeper. No opponent or timer implied. */
+/* Local Jawaker-rule Mines practice: optional five-minute clock, no real opponent. */
+.mine-time-status{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:12px;color:#436150;margin:8px 0}
+.mine-timer{display:inline-block;font-variant-numeric:tabular-nums;font-weight:800;font-size:18px;letter-spacing:.05em;color:#fff;background:#275e48;border:1px solid #77a18c;border-radius:10px;padding:6px 11px;white-space:nowrap}
+.mine-time-status strong{font-weight:800;color:#214c36}
+@media(max-width:600px){.mine-time-status{gap:6px}.mine-timer{font-size:16px;padding:5px 8px}}
+
 .mine-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px}
 .mine-practice-stats{font-weight:750;color:#27523b}
 .mine-practice-note{font-size:12px;color:#686e62;max-width:540px}
