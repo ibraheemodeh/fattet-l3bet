@@ -27,13 +27,13 @@ test('Concan picked fire card must be melded, not an unrelated legal set',()=>{
  assert.equal(s.turn,1);
 });
 test('Concan fire card may legally extend an existing meld after unrelated set',()=>{
- const s=ready();s.melds=[{owner:1,cards:['S7','S8','S9'].map(card),model:R.analyze(s,['S7','S8','S9'].map(card))}];
- s.hands[0]=['S10','H3','D3','C3','S2','D10'].map(card);
- s.discard=[card('S11')];
+ const s=ready();s.melds=[{owner:1,cards:['S10','S11','S12'].map(card),model:R.analyze(s,['S10','S11','S12'].map(card))}];
+ s.hands[0]=['S7','S8','H3','D3','C3','S2','D10'].map(card);
+ s.discard=[card('S9')];
  R.draw(s,0,'discard');
  R.stage(s,0,['0-H3','0-D3','0-C3']);
  assert.equal(s.melded,false);
- R.extension(s,0,0,['0-S10','0-S11']);
+ R.extension(s,0,0,['0-S9']);
  assert.equal(s.melded,true);
  R.discard(s,0,'0-D10');
  assert.equal(s.turn,1);
