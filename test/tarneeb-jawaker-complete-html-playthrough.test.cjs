@@ -1,0 +1,75 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {harness}=require('./harness.cjs');
+
+test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal tricks',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ const controls=[...h.document.querySelectorAll('.tarneeb-bid-options [data-bid]')];
+ assert.equal(controls.length,7);
+ assert.deepEqual(controls.map(b=>b.getAttribute('data-bid')),['7','8','9','10','11','12','13']);
+ assert.deepEqual(controls.map(b=>b.querySelector('strong').textContent),['1','2','3','4','5','6','7']);
+ assert.deepEqual(controls.map(b=>b.querySelector('small').textContent),[7,8,9,10,11,12,13].map(n=>n+' لمات'));
+ assert.match(controls.at(-1).getAttribute('aria-label'),/كبّوت/);
+ h.click('[data-bid="13"]');
+ assert.equal(h.state().bid,13);assert.equal(h.state().bidder,0);
+ assert.equal(h.state().phase,'trump');
+ h.click('[data-trump="H"]');
+ assert.equal(h.state().trump,'H');assert.equal(h.state().phase,'play');
+ const toolbar=h.document.querySelector('.round-label').textContent;
+ assert.match(toolbar,/طلب 7 \(13 لمات\)/);
+ assert.match(toolbar,/اللمات 0 : 0/);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Tarneeb HTML: passing does not submit a bid and gives the turn to next player',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ h.click('[data-action="bid-pass"]');
+ const s=h.state();
+ assert.deepEqual(s.passed,[0]);assert.equal(s.bidder,null);
+ assert.equal(s.turn,1);assert.equal(s.phase,'bid');
+ assert.deepEqual(h.errors,[]);
+});
+
+// This executes the player's choices through actual DOM buttons, and the bot through
+// the harness scheduler. No simulated mouse driver or live remote service is involved.
+test('Tarneeb HTML: complete human-vs-bots match with final independent round scoring and save/reload',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
+ let actions=0;
+ while(h.state().phase!=='over'&&actions++<6000){
+  const s=h.state();
+  if(s.phase==='roundEnd'){h.click('[data-action="next-round"]');continue;}
+  if(s.phase==='collect'||s.turn!==0){
+   assert.ok(h.tick(),'expected bot/collect timer in '+s.phase+' turn '+s.turn);continue;
+  }
+  if(s.phase==='bid'){
+   const choice=h.document.querySelector('.tarneeb-bid-options button:not([disabled])');
+   if(choice)h.click('[data-bid="'+choice.getAttribute('data-bid')+'"]');
+   else h.click('[data-action="bid-pass"]');
+  }else if(s.phase==='trump'){
+   h.click('[data-trump="S"]');
+  }else if(s.phase==='play'){
+   const first=h.document.querySelector('[data-card]:not([disabled])');
+   assert.ok(first,'no playable hand card');
+   h.click('[data-card="'+first.getAttribute('data-card')+'"]');
+  }else throw Error('Unexpected Tarneeb phase '+s.phase);
+  if(actions%69===0){
+   const restored=harness(h.storage);
+   assert.deepEqual(restored.state(),h.state(),'Tarneeb save/reload differs');
+  }
+ }
+ const s=h.state();
+ assert.equal(s.phase,'over','match should finish within 6000 browser actions');
+ assert.ok(s.history.length>0);
+ for(const row of s.history){
+  const team=row.bidder%2,other=1-team,delta=[0,0],taken=row.tricks[team];
+  assert.equal(row.tricks[0]+row.tricks[1],13);
+  if(taken>=row.bid)delta[team]=taken===13?(row.bid===13?26:16):taken;
+  else{delta[team]=row.bid===13?-16:-row.bid;delta[other]=row.tricks[other]===13?16:row.tricks[other];}
+  assert.deepEqual(row.delta,delta,'score mismatch round '+row.round);
+ }
+ assert.ok(h.document.querySelector('.result-panel'));
+ assert.deepEqual(h.errors,[]);
+});
