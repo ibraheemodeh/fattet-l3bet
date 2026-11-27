@@ -126,7 +126,12 @@ try {
   $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
   Invoke-Button '^الألعاب$'
   Invoke-Button '^العب كاسحة الألغام$'
-  Invoke-Button '^ابدأ الجديدة$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
   Invoke-Button 'جرّب شبكة جواكر'
   Invoke-Button 'تدريب ٥ دقائق'
   Invoke-Button '^تأكيد وبدء لعبة جديدة$'
