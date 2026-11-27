@@ -37,22 +37,22 @@ function run({players,partner=false,openingThreshold},seed){
 
 for(const players of [2,3,4,5]){
  for(const openingThreshold of [51,71]){
-  test('Concan reproducible FIVE complete games: '+players+' solo players / '+openingThreshold+' points',()=>{
-   for(let seed=1;seed<=5;seed++){
+  test('Concan 50 complete 5-round solo games: '+players+' solo players / '+openingThreshold+' points',()=>{
+   for(let seed=1;seed<=50;seed++){
     const options={players,openingThreshold,partner:false};
     const n=players*100000+openingThreshold*100+seed;
-    assert.deepEqual(run(options,n),run(options,n),'different result on replay seed '+n);
+    const first=run(options,n);if(seed<=5)assert.deepEqual(first,run(options,n),'different result on replay seed '+n);
    }
   });
  }
 }
 for(const openingThreshold of [51,71]){
- test('Concan reproducible FIVE complete four-player partnership games / '+openingThreshold+' points',()=>{
-  for(let seed=1;seed<=5;seed++){
+ test('Concan 50 complete 5-round four-player partnership games / '+openingThreshold+' points',()=>{
+  for(let seed=1;seed<=50;seed++){
    const options={players:4,openingThreshold,partner:true};
    const n=400000+openingThreshold*100+seed;
-   const a=run(options,n),b=run(options,n);
-   assert.deepEqual(a,b,'different team result on replay seed '+n);
+   const a=run(options,n);
+   if(seed<=5)assert.deepEqual(a,run(options,n),'different team result on replay seed '+n);
    if(!a.draw){
     assert.equal(a.winners.length,2);
     assert.equal(a.winners[1],a.winners[0]+2);
