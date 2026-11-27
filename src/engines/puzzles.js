@@ -33,7 +33,7 @@ function snakeActivate(s,p,power,steps=1,rand=Math.random){
  else if(power==='reverse')s.reverse=true;
  else if(power==='red')s.held=s.held.map(()=>null);
  else if(power==='swap'){s.positions=C.shuffle(s.positions,rand);}
- else if(power==='advance'){const from=s.positions[p],land=Math.min(100,from+steps);const result=snakeResolve(s,p,land);s.positions[p]=result.to;s.moves.push({p,n:0,from,land,to:result.to,power:'advance',obstacle:result.obstacle,card:result.card});if(result.to===100){s.phase='over';s.winners=[p];}}
+ else if(power==='advance'){const from=s.positions[p],land=from+steps;const result=land<=100?snakeResolve(s,p,land):{to:from,obstacle:null,card:null};s.positions[p]=result.to;s.moves.push({p,n:0,from,land,to:result.to,power:'advance',obstacle:result.obstacle,card:result.card});if(result.to===100){s.phase='over';s.winners=[p];}}
  return s;
 }
 function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){
