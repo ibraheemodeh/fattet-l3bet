@@ -6,6 +6,11 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+# Only the latest tested commit may publish to the shared offline-preview branch.
+# Without serialization, parallel workflow runs race on git push --force-with-lease.
+concurrency:
+  group: rules-audit-preview-publication
+  cancel-in-progress: true
 jobs:
   build-test-publish:
     runs-on: ubuntu-latest
