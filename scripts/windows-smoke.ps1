@@ -114,9 +114,493 @@ try {
   Wait-Button 'وزّع صفًا · 5' | Out-Null
   $checks.Add('Spider opened, dealt ten cards and undid the deal')
   Save-Evidence '07-spider'
+  Invoke-Button 'جرّب تحدي 10 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
   Invoke-Button '^الألعاب$'
-  Invoke-Button '^العب سوليتير$'
-  Invoke-Button '^ابدأ الجديدة$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
+  Wait-Button '^إنهاء التدريب
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+ | Out-Null
+  Save-Evidence '07-spider-ten-minute-practice'
+  Invoke-Button '^إنهاء التدريب
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
+  Invoke-Button '^تأكيد إنهاء التدريب
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
+  $checks.Add('Spider ten-minute local practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
+  Invoke-Button '^العب سوليتير
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+
+  # A completed Spider practice launches the next game without a restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+ -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
+ }
+ if($AllGames){
+  $catalogPath=Join-Path $OutputDirectory 'catalog.json'
+  & node -e "require('node:fs').writeFileSync(process.argv[1],JSON.stringify(require('./src/catalog.js').map(g=>({id:g.id,name:g.name}))),'utf8')" $catalogPath
+  if($LASTEXITCODE -ne 0){throw 'Could not export the catalog'}
+  $games=Get-Content -Raw -Encoding UTF8 $catalogPath | ConvertFrom-Json
+  if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
+  foreach($g in $games){
+   Write-Output ("Testing catalog game: "+$g.id)
+   Invoke-Button '^الألعاب$'
+   if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
+   Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+   Wait-Button '^قواعد اللعبة$' | Out-Null
+   Invoke-Button '^قواعد اللعبة$'
+   Invoke-Button '^فهمت، كمّل$'
+   $checks.Add("Catalog game opened and rules dialog responded: $($g.id)")
+   if($g.id -in @('kout6','baloot','hand','oono','bank','jackaroo','dama','shesh','ludo')){Save-Evidence ('game-'+$g.id)}
+  }
+ }
+ $result=[ordered]@{status='passed';platform=[Environment]::OSVersion.VersionString;executable=$exe;checks=$checks;testedAt=[DateTime]::UtcNow.ToString('o');scope='Native Windows launch, rendered home, bidding and rules dialog. Expanded mode also tests Syrian/400 bids, Basra card confirmation, Spider deal/undo. AllGames checks every catalog entry and its rules dialog when requested. Rules covered separately by Node/DOM tests.'}
+ $result | ConvertTo-Json -Depth 6 | Tee-Object -FilePath (Join-Path $OutputDirectory 'result.json')
+} catch {
+ if($script:root){try{Save-Evidence 'failure'; Get-Content (Join-Path $OutputDirectory 'failure-ui.json') | Write-Output}catch{}}
+ [ordered]@{status='failed';checks=$checks;error=$_.Exception.Message} | ConvertTo-Json -Depth 6 | Set-Content (Join-Path $OutputDirectory 'result.json') -Encoding utf8
+ throw
+} finally {
+ if($process -and !$process.HasExited){Stop-Process -Id $process.Id -Force -ErrorAction SilentlyContinue}
+}
+
+}
   Invoke-Button 'جرّب تحدي 4 دقائق'
   Invoke-Button '^تأكيد وبدء لعبة جديدة$'
   Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
