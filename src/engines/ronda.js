@@ -11,6 +11,6 @@ function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ليست ورقت
  s.last={p,card:c,picked:picked.map(x=>x.id),bonus};s.moves++;s.turn=1-p;if(s.hands.every(h=>!h.length)){if(s.stock.length)deal(s);else{const taker=s.lastCapture?.p??s.dealer;s.captured[taker].push(...s.table);s.table=[];if(s.last?.p===s.dealer&&s.last.card.r===12)s.bonus[s.dealer]+=5;else if(s.last?.p===s.dealer&&s.last.card.r===1)s.bonus[1-s.dealer]+=5;s.scores=s.captured.map((a,p)=>a.length+s.bonus[p]);s.phase='over';s.winners=s.scores[0]===s.scores[1]?[0,1]:[s.scores[0]>s.scores[1]?0:1];s.draw=s.winners.length===2;}}return s;}
 function choices(s,p=s.turn){return legal(s,p).map(id=>{const c=s.hands[p].find(x=>x.id===id);return {id,label:c.r+' '+C.symbol[c.s]+' · '+(capture(s,c).length?'خذ '+capture(s,c).length+' أوراق':'ضع على الطاولة')};});}
 function act(s,p,id){return play(s,p,id);}
-function bot(s){const h=s.hands[s.turn],score=c=>capture(s,c).length+(s.chain?.rank===c.r?10:0)+Math.random()*.1;return play(s,s.turn,[...h].sort((a,b)=>score(b)-score(a))[0].id);}
+function bot(s,rand){const h=s.hands[s.turn],score=c=>capture(s,c).length+(s.chain?.rank===c.r?10:0)+(rand?rand():Math.random())*.1;return play(s,s.turn,[...h].sort((a,b)=>score(b)-score(a))[0].id);}
 const api={create,deck,capture,legal,play,choices,act,bot};root.Ronda=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
