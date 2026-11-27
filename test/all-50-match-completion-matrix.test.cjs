@@ -40,14 +40,11 @@ for(const [idx,g] of catalog.entries()){
     assert.equal(typeof E.next,'function',g.id+' no round transition');
     E.next(s);rounds++;continue;
    }
-   const beforePhase=s.phase,beforeTurn=s.turn,beforeRounds=s.round;
+   const beforeSerialized=steps%500===0?JSON.stringify(s):null;
    E.bot(s);
    assert.ok(s&&typeof s.phase==='string',g.id+' bot deleted state');
    assert.ok(!Array.isArray(s.scores)||s.scores.every(Number.isFinite),g.id+' invalid scores');
-   if(steps%500===0){
-    assert.ok(s.phase!=='undefined');
-    assert.ok(s.phase!==beforePhase||s.turn!==beforeTurn||s.round!==beforeRounds||g.engine==='rummy'||g.engine==='deal'||g.engine==='baloot',g.id+' bot did not progress');
-   }
+   if(beforeSerialized!==null)assert.notEqual(JSON.stringify(s),beforeSerialized,g.id+' bot did not change any game state');
   }
   assert.equal(s.phase,'over',g.id+' did not finish after '+MAX+' actions; phase='+s.phase+' round='+s.round);
   assert.ok(s.draw||Array.isArray(s.winners)&&s.winners.length>0,g.id+' ended without outcome');
