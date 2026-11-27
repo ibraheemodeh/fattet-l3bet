@@ -24,6 +24,8 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm run build:web
       - run: npm test
+      - name: Validate standalone HTML and 50 catalog entries
+        run: node scripts/verify-web-preview.cjs
       - name: Validate self-contained web game
         run: |
           node - <<'NODE'
