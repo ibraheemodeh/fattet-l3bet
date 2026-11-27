@@ -23,7 +23,7 @@ test('Concan 71 rejects a 60-point initial run opening; normal Concan accepts it
   assert.equal(s.pending.reduce((n,g)=>n+g.model.value,0),60);
   if(threshold===71){
    assert.equal(Rummy.choices(s,0).some(x=>x.id==='commit'),false);
-   assert.throws(()=>Rummy.commit(s,0),/٧١/);
+   assert.throws(()=>Rummy.commit(s,0),/(?:71|٧١)/);
    assert.equal(s.opened[0],false);
    Rummy.cancel(s,0);
    assert.equal(s.hands[0].length,7);
