@@ -4,6 +4,18 @@ const assert=require('node:assert/strict');
 const Tarneeb=require('../src/engines/tarneeb');
 const {harness}=require('./harness.cjs');
 
+
+test('Jawaker Tarneeb: web launch draws the first dealer randomly by default',()=>{
+ const h=harness();
+ h.click('[data-launch="tarneeb"]');
+ const s=h.state();
+ assert.equal(s.randomDealer,true);
+ assert.ok(Number.isInteger(s.dealer)&&s.dealer>=0&&s.dealer<4);
+ assert.equal(s.turn,(s.dealer+1)%4);
+ assert.deepEqual(s.hands.map(h=>h.length),[13,13,13,13]);
+ assert.deepEqual(h.errors,[]);
+});
+
 test('Tarneeb first-dealer draw covers each seat deterministically and leaves old training default available',()=>{
  const fixed=Tarneeb.create({rand:()=>0.13});
  assert.equal(fixed.dealer,3);assert.equal(fixed.turn,0);assert.equal(fixed.randomDealer,false);
