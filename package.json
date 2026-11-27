@@ -13,8 +13,8 @@
     "build:lite": "powershell -ExecutionPolicy Bypass -File scripts/build-lite.ps1"
   },
   "devDependencies": {
-    "electron": "44.2.0",
-    "electron-builder": "26.0.12",
+    "electron": "44.11.6",
+    "electron-builder": "26.18.0",
     "linkedom": "^0.18.12"
   },
   "dependencies": {
