@@ -10,6 +10,7 @@ on:
       - 'src/catalog.js'
       - 'test/tarneeb-*.test.cjs'
       - 'test/e2e/tarneeb_chromium_smoke.py'
+      - 'test/e2e/tarneeb_viewport_gate.py'
       - 'scripts/bundle.cjs'
       - '.github/workflows/tarneeb-browser-acceptance.yml'
   workflow_dispatch:
@@ -43,3 +44,5 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Execute offline Tarneeb Chromium acceptance at 1366 and 1920
         run: python test/e2e/tarneeb_chromium_smoke.py dist/Fattet-L3bet.html
+      - name: Assert no mobile and tablet horizontal overflow
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
