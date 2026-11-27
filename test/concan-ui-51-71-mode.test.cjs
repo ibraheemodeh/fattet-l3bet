@@ -51,3 +51,23 @@ test('Concan restart preserves 71 variant and switching back to 51 works',()=>{
  assert.equal(h.state().threshold,51);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Concan 71 survives UI next-round control from rounds two to five',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="concan"]');
+ h.click('[data-concan-mode="71"]');
+ h.click('[data-new-concan-mode="71"]');
+ for(let round=2;round<=5;round++){
+   h.eval("active.state.phase='roundEnd';save();render()");
+   h.click('[data-action="next-round"]');
+   assert.equal(h.state().round,round);
+   assert.equal(h.state().threshold,71);
+   assert.equal(h.document.querySelector('[data-concan-mode="71"]').disabled,true);
+ }
+ const saved=harness(h.storage);
+ saved.click('[data-action="resume"]');
+ assert.equal(saved.state().round,5);
+ assert.equal(saved.state().openingThreshold,71);
+ assert.deepEqual(saved.errors,[]);
+});
