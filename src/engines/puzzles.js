@@ -46,7 +46,7 @@ function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){
  return s;
 }
 function snakeBot(s){const p=s.turn;if(s.variant==='jawaker-practice'&&s.held[p]&&!s.usedPower){const power=s.held[p];if(power==='advance')snakeActivate(s,p,power,3);else snakeActivate(s,p,power);}if(s.phase==='play')snakeRoll(s,p);return s;}
-function solitaireCreate(){let d=C.shuffle(C.deck()),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[],recycles:0,penalty:0};}
+function solitaireCreate(o={}){let d=C.shuffle(C.deck(),o.rand),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[],recycles:0,penalty:0};}
 const red=c=>c.s==='H'||c.s==='D';const solRank=c=>c.r===14?1:c.r;
 function snapshot(s){const {undos,...rest}=s;return JSON.stringify(rest);}
 function getPile(s,loc){return loc.type==='waste'?s.waste:loc.type==='foundation'?s.foundations[loc.index]:loc.type==='tableau'?s.tableau[loc.index]:null;}
