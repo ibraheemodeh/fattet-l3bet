@@ -203,3 +203,12 @@ body[data-page=game] .game-toolbar{position:relative}
 .snake-practice-disclaimer{font-size:11px;color:#866146;line-height:1.5}
 .snake-event{background:#f3f0dc;border-radius:8px;padding:7px;font-size:12px}
 @media(max-width:650px){.snakes-layout{flex-direction:column;align-items:center;gap:10px}.snakes-board{width:min(95vw,500px)}.snake-info{width:100%;max-width:480px}}
+
+/* Concan match preferences: readable, finger-sized buttons and responsive wrapping. */
+.game-footnote{flex-wrap:wrap;gap:10px}
+.game-footnote .concan-modes{display:inline-flex;align-items:center;flex-wrap:wrap;gap:6px;padding:6px 9px;background:#edf3eb;border:1px solid #cbd9ce;border-radius:12px;color:#254c3c;font-size:12px}
+.game-footnote .concan-modes>span{font-size:12px;font-weight:700;white-space:nowrap;margin-inline-end:5px}
+.game-footnote .concan-modes .ghost{padding:6px 12px;min-height:38px;border:1px solid #abc6b1;background:#fff;color:#254c3c;font-size:12px;line-height:1.35;gap:4px}
+.game-footnote .concan-modes .ghost:disabled{background:#235d49;color:#fff;border-color:#235d49;opacity:1}
+.game-footnote .concan-modes .ghost:not(:disabled):hover{background:#e2efe3}
+@media(max-width:700px){.game-footnote .concan-modes{width:100%;justify-content:flex-start}.game-footnote .concan-modes .ghost{min-width:42px}.game-footnote{font-size:11px}}
