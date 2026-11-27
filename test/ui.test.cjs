@@ -36,6 +36,7 @@ test('library search accepts Arabic spelling variants and surrounding spaces',()
 test('navigating and closing a stale tab preserves moves saved by another tab',()=>{
   const first=harness();
   first.click('[data-launch="tarneeb"]');
+  first.eval("createGame('tarneeb',{randomDealer:false})");
   const stale=harness(first.storage);
   first.click('[data-bid="7"]');
   const saved=first.storage.get('fattet-l3bet-v1');
