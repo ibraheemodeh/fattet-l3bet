@@ -76,3 +76,26 @@ test('practice normal bot turn progresses with cards without freezing match',()=
  const s=Snakes.create({variant:'jawaker-practice'});s.turn=1;s.held[1]='double';
  Snakes.bot(s);assert.equal(s.turn,2);assert.equal(s.held[1],null);
 });
+
+test('practice advance card respects exact-square finish rather than clamping an overshoot',()=>{
+ const overshoot=Snakes.create({variant:'jawaker-practice',players:2});
+ overshoot.positions[0]=98;
+ overshoot.held[0]='advance';
+ Snakes.activate(overshoot,0,'advance',3);
+ assert.equal(overshoot.phase,'play','overshooting an advance must not end the game');
+ assert.equal(overshoot.positions[0],98,'overshooting an advance must leave the pawn in place');
+ assert.deepEqual(overshoot.moves.at(-1),{p:0,n:0,from:98,land:101,to:98,power:'advance',obstacle:null,card:null});
+ assert.equal(overshoot.usedPower,true,'advance card is still consumed for this turn');
+ assert.deepEqual(JSON.parse(JSON.stringify(overshoot)),overshoot);
+ Snakes.roll(overshoot,0,1);
+ assert.equal(overshoot.positions[0],99,'player may still roll after using the card');
+
+ const exact=Snakes.create({variant:'jawaker-practice',players:2});
+ exact.positions[0]=98;
+ exact.held[0]='advance';
+ Snakes.activate(exact,0,'advance',2);
+ assert.equal(exact.positions[0],100);
+ assert.equal(exact.phase,'over');
+ assert.deepEqual(exact.winners,[0]);
+ assert.throws(()=>Snakes.roll(exact,0,1),/رمية غير صالحة/,'finished game may not accept another roll');
+});
