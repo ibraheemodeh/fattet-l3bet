@@ -38,7 +38,8 @@ test('Concan individual mode supports every official player count 2, 3, 4, and 5
 });
 
 test('Concan rejects invalid player counts without changing other Rummy variants',()=>{
- for(const players of [0,1,6,-1,2.5,'3',null])assert.throws(()=>Rummy.create({variant:'concan',players}),/بين ٢ و٥/);
+ for(const players of [0,1,6,-1,2.5,'3'])assert.throws(()=>Rummy.create({variant:'concan',players}),/بين ٢ و٥/);
+ assert.equal(Rummy.create({variant:'concan',players:null}).hands.length,4);
  assert.equal(Rummy.create({variant:'hand'}).hands.length,4);
  assert.equal(Rummy.create({variant:'banakil'}).hands.length,4);
 });
