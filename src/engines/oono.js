@@ -10,7 +10,7 @@ function legal(s,p=s.turn){if(s.phase!=='play'||s.turn!==p)return [];const top=s
  return c.color==='wild'||c.color===s.color||c.value===top.value;
  }).map(c=>c.id);}
 function advance(s,skip=0){s.turn=(s.turn+s.direction*(skip+1)+s.hands.length*2)%s.hands.length;s.drawn=null;s.announced=false;s.moves++;return s;}
-function finish(s,p){if(s.debt){take(s,(p+s.direction+s.hands.length)%s.hands.length,s.debt);s.debt=0;}s.scores=s.hands.map(h=>h.reduce((n,c)=>n+(/^\d$/.test(c.value)?+c.value:c.color==='wild'?50:20),0));s.phase='over';s.winners=p===null?[]:[p];s.draw=p===null;return s;}
+function finish(s,p){if(s.debt&&p!==null){take(s,(p+s.direction+s.hands.length)%s.hands.length,s.debt);s.debt=0;}s.scores=s.hands.map(h=>h.reduce((n,c)=>n+(/^\d$/.test(c.value)?+c.value:c.color==='wild'?50:20),0));s.phase='over';s.winners=p===null?[]:[p];s.draw=p===null;return s;}
 function play(s,p,id,color){if(!legal(s,p).includes(id))throw Error('طابق اللون أو القيمة');const c=s.hands[p].find(c=>c.id===id);if(c.color==='wild'&&!color){s.phase='color';s.pending=id;return s;}if(c.color==='wild'&&!colors.includes(color))throw Error('اختار لونًا صحيحًا');s.vulnerable=null;const wasTwo=s.hands[p].length===2;const announced=s.announced;s.hands[p]=s.hands[p].filter(c=>c.id!==id);s.discard.push(c);s.color=c.color==='wild'?color:c.color;s.dry=0;let skip=0;
  if(c.value==='reverse'){s.direction*=-1;if(s.hands.length===2)skip=1;}if(c.value==='skip')skip=1;
  if(c.value==='draw2'||c.value==='draw4'){s.debt+=c.value==='draw2'?2:4;if(s.variant!=='oono-plus'){take(s,(p+s.direction+s.hands.length)%s.hands.length,s.debt);s.debt=0;skip=1;}}
