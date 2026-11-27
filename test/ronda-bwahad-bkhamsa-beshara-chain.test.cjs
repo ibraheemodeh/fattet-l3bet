@@ -54,7 +54,7 @@ test('Ronda rejects illegal turn and foreign cards without modifying the active 
  s.turn=0;s.phase='play';s.stock=[card(8,'C')];
  s.hands=[[card(5,'H')],[card(5,'D')]];
  s.table=[card(5,'S'),card(12,'H')];
- s.captured=[[],[]];s.bonus=[0,0];s.last=null;s.chain=null;s.lastCapture=null;
+ s.captured=[[],[]];s.bonus=[0,0];s.last={p:1,card:card(5,'S'),picked:[],bonus:0};s.chain=null;s.lastCapture=null;
  const original=JSON.stringify(s);
  assert.throws(()=>Ronda.play(s,1,'D5'),/ليست ورقتك/);
  assert.equal(JSON.stringify(s),original,'wrong-turn action mutated game state');
