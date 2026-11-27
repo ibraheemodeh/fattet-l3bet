@@ -73,6 +73,9 @@ jobs:
           path: dist/Fattet-L3bet.html
           retention-days: 30
   windows:
+    # Web-only QA phase: do not build or test Windows on development pull requests.
+    # Keep Windows packaging reserved for main after explicit web sign-off.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: windows-latest
     steps:
