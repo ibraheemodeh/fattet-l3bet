@@ -62,7 +62,7 @@ function opening(s,p,hand=s.hands[p]){const cand=groups(s,hand),min=s.variant===
  visit(0,new Set(),[],0);return found;
 }
 function draw(s,p,from){if(s.phase!=='draw'||s.turn!==p)throw Error('ليس وقت السحب');if(from!=='stock'&&from!=='discard')throw Error('مصدر السحب غير صالح');if(from==='discard'){
-  const c=s.discard.at(-1);if(!c)throw Error('النار فارغة');const h=[...s.hands[p],c],declared=s.variant==='concan'&&s.concanDeclared?.[p];if(!declared&&(!s.opened[p]&&!opening(s,p,h)||s.opened[p]&&!groups(s,h).some(g=>g.ids.includes(c.id)&&g.ids.length<h.length)))throw Error('السحب من النار يتطلب تنزيل مجموعة');s.hands[p].push(s.discard.pop());s.mustMeld=!declared;
+  const c=s.discard.at(-1);if(!c)throw Error('النار فارغة');const h=[...s.hands[p],c],declared=s.variant==='concan'&&s.concanDeclared?.[p];if(!declared&&(s.variant==='concan'?!s.opened[p]?!opening(s,p,h)?.some(ids=>ids.includes(c.id)):!groups(s,h).some(g=>g.ids.includes(c.id)&&g.ids.length<h.length):!s.opened[p]?!opening(s,p,h):!groups(s,h).some(g=>g.ids.length<h.length)))throw Error('السحب من النار يتطلب تنزيل مجموعة');s.hands[p].push(s.discard.pop());s.mustMeld=!declared;
  }else{
   if(!s.stock.length&&s.discard.length>1){const top=s.discard.pop();s.stock=C.shuffle(s.discard);s.discard=[top];}
   if(!s.stock.length)return finish(s,null);
