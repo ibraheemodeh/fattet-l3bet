@@ -12,6 +12,9 @@ test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal trick
  assert.deepEqual(controls.map(b=>b.querySelector('strong').textContent),['1','2','3','4','5','6','7']);
  assert.deepEqual(controls.map(b=>b.querySelector('small').textContent),[7,8,9,10,11,12,13].map(n=>n+' لمات'));
  assert.match(controls.at(-1).getAttribute('aria-label'),/كبّوت/);
+ h.click('[data-action="rules"]');
+ assert.match(h.document.querySelector('dialog').textContent,/اختر رقم طلب من ١ إلى ٧/);
+ h.click('[data-action="close-dialog"]');
  h.click('[data-bid="13"]');
  assert.equal(h.state().bid,13);assert.equal(h.state().bidder,0);
  assert.equal(h.state().phase,'trump');
