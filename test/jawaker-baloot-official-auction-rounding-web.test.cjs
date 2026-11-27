@@ -25,3 +25,16 @@ test('Jawaker Baloot official auction: Sun can supersede provisional Hukm on fir
  assert.deepEqual(s.hands.map(h=>h.length),[8,8,8,8]);
  assert.equal([...s.hands.flat()].filter(c=>c.id===offerId).length,1,'purchase card allocated exactly once');
 });
+
+test('Jawaker Baloot: closed Hukm prevents leading trump when another suit is held',()=>{
+ const s=Baloot.create({rand:()=>0.23});
+ const c=(suit,rank)=>({id:suit+rank,s:suit,r:rank});
+ s.phase='play';s.mode='hukm';s.trump='S';s.turn=0;s.trick=[];
+ s.hands[0]=[c('S',14),c('H',10)];s.closed=true;
+ assert.deepEqual(Baloot.legal(s,0),['H10']);
+ const before=JSON.stringify(s);
+ assert.throws(()=>Baloot.play(s,0,'S14'),/اتبع نوع الورقة وقواعد الحكم/);
+ assert.equal(JSON.stringify(s),before,'illegal lead must not mutate state');
+ s.closed=false;
+ assert.deepEqual(Baloot.legal(s,0),['S14','H10']);
+});
