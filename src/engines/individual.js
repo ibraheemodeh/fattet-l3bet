@@ -2,7 +2,10 @@
 'use strict';
 const C=root.Cards||(typeof require==='function'?require('./cards.js'):null);
 function create(opts={}){
- const s={kind:'individual',variant:opts.variant==='400'?'400':'syrian',partner:true,phase:'bid',dealer:3,round:0,scores:[0,0,0,0],history:[],redeals:0};
+ let dealer=3;
+ if(opts.randomDealer){const n=(opts.rand||Math.random)();if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة قرعة الموزع غير صالحة');dealer=Math.floor(n*4);}
+ else if(opts.dealer!==undefined){if(!Number.isInteger(opts.dealer)||opts.dealer<0||opts.dealer>3)throw Error('الموزع غير صالح');dealer=opts.dealer;}
+ const s={kind:'individual',variant:opts.variant==='400'?'400':'syrian',partner:true,phase:'bid',dealer,randomDealer:!!opts.randomDealer,round:0,scores:[0,0,0,0],history:[],redeals:0};
  return deal(s,opts.rand);
 }
 function deal(s,rand){
@@ -14,11 +17,11 @@ function deal(s,rand){
 }
 function minBid(s,p=s.turn){if(s.variant!=='400')return 2;return s.scores[p]>=50?5:s.scores[p]>=40?4:s.scores[p]>=30?3:2;}
 function minTotal(s){const n=Math.max(...s.scores);return s.variant!=='400'?11:n>=50?14:n>=40?13:n>=30?12:11;}
-function bid(s,p,n){
+function bid(s,p,n,rand){
  if(s.phase!=='bid'||p!==s.turn||!Number.isInteger(n)||n<minBid(s,p)||n>13)throw Error('طلب غير مسموح؛ لكل لاعب طلب واحد');
  s.bids[p]=n;s.turn=(p+1)%4;
  if(s.bids.every(x=>x!==null)){
-  if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){s.redeals++;return deal(s);}
+  if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){s.redeals++;return deal(s,rand);}
   s.phase='play';s.turn=(s.dealer+1)%4;
  }return s;
 }
@@ -37,14 +40,14 @@ function scoreRound(s){
  if(teams.length===2){s.draw=true;s.winners=[0,1,2,3];}else if(teams.length)s.winners=[teams[0],teams[0]+2];return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
-function next(s){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=(s.dealer+1)%4;return deal(s);}
-function bot(s){
+function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=(s.dealer+1)%4;return deal(s,rand);}
+function bot(s,rand){
  const p=s.turn;
  if(s.phase==='bid'){
   const h=s.hands[p];let n=Math.floor(h.reduce((sum,c)=>sum+(c.r===14?.85:c.r===13?.45:0)+(c.s===s.trump?.25:0),0));
   // The last bidder may raise a modest estimate to make a valid total.
   if(s.bids.filter(x=>x!==null).length===3)n=Math.max(n,minTotal(s)-s.bids.reduce((a,b)=>a+(b||0),0));
-  return bid(s,p,Math.min(13,Math.max(minBid(s,p),n)));
+  return bid(s,p,Math.min(13,Math.max(minBid(s,p),n)),rand);
  }
  if(s.phase==='collect')return collect(s);
  if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.tricks[p]>=s.bids[p],false,p).id);
