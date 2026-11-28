@@ -19,7 +19,7 @@
 | 1 | طرنيب (`tarneeb`) | `PARTIALLY_APPROVED_OFFLINE` | [#35](https://github.com/ibraheemodeh/fattet-l3bet/issues/35) · اختبار محلي / CI معلق |
 | 2 | طرنيب سوري ٤١ (`syrian`) | `PARTIALLY_APPROVED_OFFLINE` | [#36](https://github.com/ibraheemodeh/fattet-l3bet/issues/36) · 3 مباريات Chromium (59 جولة)، 13 شاشة، حفظ/استئناف، CI معلّق |
 | 3 | ٤٠٠ (`400`) | `PARTIALLY_APPROVED_OFFLINE` | [#38](https://github.com/ibraheemodeh/fattet-l3bet/issues/38) · 50 مباراة محرك و3 Chromium (60 جولة)، 13 شاشة، حفظ/استئناف، CI معلّق |
-| 4 | تركس كمبلكس (`trix-complex`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
+| 4 | تركس كمبلكس (`trix-complex`) | `IN_PROGRESS` | [#39](https://github.com/ibraheemodeh/fattet-l3bet/issues/39) · 30 مباراة كاملة / 240 جولة + إعادة بذور، ينتظر Chromium |
 | 5 | تركس كمبلكس شراكة (`trix-complex-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 6 | تركس شراكة (`trix-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 7 | تركس (`trix`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
