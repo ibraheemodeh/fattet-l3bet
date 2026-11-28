@@ -34,8 +34,8 @@ function complete(seed){
  return {scores:s.scores,history:s.history,winners:s.winners,actions};
 }
 
-test('Jawaker Trix Complex: 30 complete matches with four kingdoms and independently balanced penalties',()=>{
- for(let seed=1;seed<=30;seed++)complete(seed);
+test('Jawaker Trix Complex: 50 complete matches with four kingdoms and independently balanced penalties',()=>{
+ for(let seed=1;seed<=50;seed++)complete(seed);
 });
 test('Jawaker Trix Complex: seeded rounds replay exactly including reshuffles',()=>{
  for(let seed=1;seed<=5;seed++)assert.deepEqual(complete(seed),complete(seed));
