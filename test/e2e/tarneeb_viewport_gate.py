@@ -45,6 +45,8 @@ def main():
                 page.locator('[data-launch="tarneeb"]').first.click()
                 result=page.evaluate("""() => ({
                   pageWidth:document.documentElement.scrollWidth,
+                  bodyWidth:document.body.scrollWidth,
+                  viewportWidth:window.innerWidth,
                   cardCount:document.querySelectorAll('.hand [data-card]').length,
                   seats:document.querySelectorAll('.felt-table .player').length,
                   seatBounds:[...document.querySelectorAll('.felt-table .player')].map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})),
@@ -53,10 +55,11 @@ def main():
                     right:el.getBoundingClientRect().right,
                     width:el.getBoundingClientRect().width,
                     height:el.getBoundingClientRect().height,
-                    visible:getComputedStyle(el).visibility!=="hidden" && getComputedStyle(el).display!=="none"
+                    visible:getComputedStyle(el).visibility!=="hidden" && getComputedStyle(el).display!=="none" && Number(getComputedStyle(el).opacity)>0
                   }))
                 })""")
-                assert result["pageWidth"]<=width, f"Horizontal overflow at {width}: {result}"
+                assert result["viewportWidth"]==width, f"Unexpected browser viewport at {width}: {result}"
+                assert result["pageWidth"]<=width and result["bodyWidth"]<=width, f"Horizontal overflow at {width}: {result}"
                 assert result["cardCount"]==13, f"Missing cards at {width}: {result}"
                 assert result["seats"]==4, f"Missing players at {width}: {result}"
                 assert all(seat["left"]>=-0.5 and seat["right"]<=width+0.5 for seat in result["seatBounds"]), f"Player seat clipped at {width}: {result}"
