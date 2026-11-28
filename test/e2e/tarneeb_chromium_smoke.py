@@ -114,7 +114,16 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
         check(finished["phase"] == "over", "Not in terminal state")
         check(bool(finished.get("winners")), "No winning team")
         check(len(finished.get("history", [])) > 0, "No scored rounds")
-        for entry in finished["history"]:
+        running_scores = [0, 0]
+        for expected_round, entry in enumerate(finished["history"], start=1):
+            check(entry["round"] == expected_round, "Round numbering skipped or repeated")
+            check(type(entry["bid"]) is int and 7 <= entry["bid"] <= 13,
+                  "Illegal winning auction bid")
+            check(type(entry["bidder"]) is int and 0 <= entry["bidder"] < 4,
+                  "Illegal winning bidder seat")
+            check(len(entry["tricks"]) == 2 and
+                  all(type(n) is int and 0 <= n <= 13 for n in entry["tricks"]),
+                  "Invalid team trick counts")
             check(sum(entry["tricks"]) == 13, "Round did not use thirteen tricks")
             team = entry["bidder"] % 2
             other = 1 - team
@@ -126,7 +135,17 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
                 expected[team] = -16 if entry["bid"] == 13 else -entry["bid"]
                 expected[other] = 16 if entry["tricks"][other] == 13 else entry["tricks"][other]
             check(entry["delta"] == expected, "Jawaker scoring oracle mismatch")
+            running_scores = [running_scores[i] + expected[i] for i in range(2)]
+            check(entry["scores"] == running_scores,
+                  "Recorded cumulative score does not equal round deltas")
             check("auction" in entry, "Missing preserved auction transcript")
+        check(finished["scores"] == running_scores,
+              "Final match scores do not reconcile with round history")
+        check(any(score >= finished["target"] for score in running_scores),
+              "Match ended before a team reached the score target")
+        expected_winners = [0, 2] if running_scores[0] > running_scores[1] else [1, 3]
+        check(finished["winners"] == expected_winners,
+              "Winner seats do not match final team scores")
     else:
         # Check that saved session survives re-initializing the HTML view.
         snapshot = state()
