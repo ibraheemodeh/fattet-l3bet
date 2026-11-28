@@ -58,6 +58,20 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
     check(first.get("randomDealer") is True, "First dealer is not random")
     check(first["turn"] == (first["dealer"] + 1) % 4, "Bad opening turn")
     check(len(first["hands"]) == 4 and all(len(h) == 13 for h in first["hands"]), "Invalid deal")
+
+    # A valid 13-card hand per seat is not enough: duplicated or missing cards
+    # can pass that check and invalidate an entire Tarneeb match.
+    dealt = [card for hand in first["hands"] for card in hand]
+    expected_ids = {suit + str(rank) for suit in "SHDC" for rank in range(2, 15)}
+    actual_ids = [card.get("id") for card in dealt]
+    check(len(dealt) == 52, "Tarneeb deal does not contain 52 cards")
+    check(len(set(actual_ids)) == 52, "Duplicate card IDs in Tarneeb deal")
+    check(set(actual_ids) == expected_ids, "Missing or invalid cards in Tarneeb deal")
+    check(all(card.get("id") == str(card.get("s")) + str(card.get("r"))
+              and card.get("s") in "SHDC"
+              and type(card.get("r")) is int and 2 <= card["r"] <= 14
+              for card in dealt), "Card metadata disagrees with card ID")
+
     check(page.locator(".felt-table .player").count() == 4, "Missing table seats")
     check(page.locator(".hand [data-card]").count() == 13, "Missing player's cards")
     check(page.locator('.tarneeb-targets button').count() == 3 or
