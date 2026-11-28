@@ -47,12 +47,14 @@ def main():
                   pageWidth:document.documentElement.scrollWidth,
                   cardCount:document.querySelectorAll('.hand [data-card]').length,
                   seats:document.querySelectorAll('.felt-table .player').length,
+                  seatBounds:[...document.querySelectorAll('.felt-table .player')].map(el=>({left:el.getBoundingClientRect().left,right:el.getBoundingClientRect().right})),
                   firstCard:Math.round(document.querySelector('.hand [data-card]').getBoundingClientRect().left),
                   lastCard:Math.round([...document.querySelectorAll('.hand [data-card]')].at(-1).getBoundingClientRect().right)
                 })""")
                 assert result["pageWidth"]<=width, f"Horizontal overflow at {width}: {result}"
                 assert result["cardCount"]==13, f"Missing cards at {width}: {result}"
                 assert result["seats"]==4, f"Missing players at {width}: {result}"
+                assert all(seat["left"]>=-0.5 and seat["right"]<=width+0.5 for seat in result["seatBounds"]), f"Player seat clipped at {width}: {result}"
                 assert result["firstCard"]>=0 and result["lastCard"]<=width, f"Card clipped at {width}: {result}"
                 assert not errors, f"JavaScript errors at {width}: {errors}"
                 findings.append({"viewport":f"{width}x{height}","result":"PASS"})
