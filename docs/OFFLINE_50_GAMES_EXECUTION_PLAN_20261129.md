@@ -20,8 +20,9 @@
 | 08 | **هاند فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 08](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة ×5 جولات/2–5 لاعبين وChromium/Edge PASS |
 | 09 | **هاند شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد اللعبة 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5 جولات، 4 مباريات كاملة على Chromium و4 على Edge، افتتاح 57 GUI، 792/792 اختبار ناجح |
 | 10 | **هاند سعودي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 10](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5 جولات وChromium/Edge PASS، فحص 798/798، مع توثيق حد تدوير محلي غير منشور لدى جواكر |
-| 11 | هاند سعودي شراكة | `IN_PROGRESS_OFFLINE` — المحرك 500 مباراة وChromium/Edge الأساسية PASS، واختبار حدود الفريقين ومجموعة الاختبارات الشاملة قيد التحقق | [مرجع جواكر والتفاصيل](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md) — لا اعتماد نهائي قبل إغلاق جميع بوابات CI |
-| 12–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية بعد 11 هي 12 «بناكل»؛ حالة الشراكة + 1 ضد 1 معروفة وتحتاج مطابقة مستقلة |
+| 11 | **هاند سعودي شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 11](GAME11_HAND_SAUDI_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5، Chromium/Edge، **804/804** CI |
+| 12 | **بناكل** | `IN_PROGRESS_OFFLINE` — بدء مراجعة قانون جواكر الفردي والشراكة وتدقيق محرك الورق | لا اعتماد قبل الاختبارات المستقلة والمتصفحين، ووجود تعارض في نص نقطة الهاند بين صفحتي جواكر العربية والإنجليزية |
+| 13–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | تُفتح بعد اعتماد بناكل المحلي فقط |
 | بعد 50 | الشبكة العامة وHTTPS | `DEFERRED_BY_OWNER` | خط عمل منفصل |
 
 ## اللعبة 05: مرجع جواكر ومواصفات المطابقة
