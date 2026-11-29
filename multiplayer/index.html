@@ -99,7 +99,7 @@ function cardHTML(c,enabled=false){
 }
 function optionsFor(s){
  if(!s||snapshot.status!=='playing')return '';
- if(s.phase==='roundEnd')return '<button class="btn gold" data-next="1">الجولة التالية</button>';
+ if(s.phase==='roundEnd')return snapshot.host?'<button class="btn gold" data-next="1">الجولة التالية</button>':'<span class="notice">بانتظار صاحب الغرفة لبدء الجولة التالية</span>';
  if(s.turn!==snapshot.seat)return '<span class="notice">بانتظار حركة '+esc(snapshot.seats[s.turn]?.name||'اللاعب')+'</span>';
  if(s.phase==='bid'){
   const min=snapshot.game==='tarneeb'?Math.max(7,(s.bid||6)+1):snapshot.game==='400'?s.scores[snapshot.seat]>=50?5:s.scores[snapshot.seat]>=40?4:s.scores[snapshot.seat]>=30?3:2:2;
