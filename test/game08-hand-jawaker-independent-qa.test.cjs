@@ -48,9 +48,9 @@ test('Game08: groups require 3 cards, same-suit runs or distinct-suit sets, firs
 });
 test('Game08: natural card replaces correctly assigned Joker in an opponent meld',()=>{
  const s=R.create({variant:'hand',players:2});
- const w=joker('RJ0'),a=card('H10',10,'H'),b=card('H11',11,'H');
+ const w=joker('RJ0'),a=card('H13',13,'H'),b=card('H14',14,'H');
  const model=R.analyze(s,[a,b,w]);
- assert.equal(model.type,'run');assert.equal(model.value,29);
+ assert.equal(model.type,'run');assert.equal(model.value,31);
  const assigned=model.assigned.find(c=>c.id===w.id);
  assert.equal(assigned.r,12);assert.equal(assigned.s,'H');
  s.phase='meld';s.turn=0;s.opened[0]=true;
