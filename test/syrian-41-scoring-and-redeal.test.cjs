@@ -15,7 +15,8 @@ test('Syrian 41: successful and failed individual bids score independently',()=>
  assert.deepEqual(s.history[0].delta,[3,-3,3,3]);
 });
 test('Syrian 41: team wins only if one partner reaches 41 and other is positive',()=>{
- const blocked=round({scores:[40,0,0,0],bids:[2,2,2,5],tricks:[2,2,2,7]});
+ // Partner begins -2, receives +2 and finishes exactly zero: cannot qualify.
+ const blocked=round({scores:[40,0,-2,0],bids:[2,2,2,5],tricks:[2,2,2,7]});
  assert.equal(blocked.phase,'roundEnd');
  const won=round({scores:[40,0,1,0],bids:[2,2,2,5],tricks:[2,2,2,7]});
  assert.equal(won.phase,'over');
