@@ -1,0 +1,88 @@
+name: Game 16 - Kasra Partner Full Offline Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game16-kasra-partner-offline-acceptance.yml'
+      - 'test/game16-kasra-partner-500-seeded-independent-oracle.test.cjs'
+      - 'scripts/qa/game16_kasra_partner_offline_browser_gate.py'
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/styles.css'
+      - 'scripts/bundle.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rules-and-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Game16 Kasra Partner 500 full matches, 16 contracts, independent partner oracle
+        run: node --test test/game16-kasra-partner-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      - name: Regression all tests after building HTML
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Four real Kasra Partner full Chromium games, team wins, H13 doubling, 13 screens
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game16_kasra_partner_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game16-kasra-partner-chromium
+          path: qa-evidence/kasra-partner-16/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Four real Kasra Partner full Edge games, team wins, H13 doubling, 13 screens
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game16_kasra_partner_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game16-kasra-partner-edge
+          path: qa-evidence/kasra-partner-16/*.png
+          if-no-files-found: warn
