@@ -192,11 +192,18 @@ def main():
                                 screenshots_taken.add(phase)
                             if s.get('closedDoubling') and phase == 'double' and s['doubledTurns'] < 4:
                                 assert s['doubles'] == {}, 'Closed doubling shown too early'
-                            if phase in ('contract', 'double', 'play', 'sequence') and phase not in reload_phases:
+                            # Assert exact native restoration at a human turn:
+                            # bot turns can legitimately advance through queued
+                            # timers while the browser is loading the document.
+                            if (phase in ('contract', 'double', 'play', 'sequence')
+                                    and phase not in reload_phases and s['turn'] == 0):
                                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                                 page.reload(wait_until='domcontentloaded')
                                 after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
-                                assert before == after, f'Native storage reload altered {phase}'
+                                assert before == after, (
+                                    f'Native storage reload altered {phase} on human turn: '
+                                    f'before={before[:250]} after={after[:250]}'
+                                )
                                 page.locator('[data-action="resume"]').first.click()
                                 reload_phases.add(phase)
                                 s = state(page)
