@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Official published Jawaker rules are the reference for all 50 games; do not claim 100% parity for unpublished/uncertain mechanics. Games 01-10 have scoped offline approvals. Game11 Saudi Hand Partner source verified and rule correction made; full acceptance stays pending independent test and real Chromium/Edge matches. Public online HTTPS, account/login and proprietary branded assets remain out of this offline scope.",
+  "policy": "Official published Jawaker rules are the reference for all 50 games; do not claim 100% parity for unpublished/uncertain mechanics. Games 01-10 have scoped offline approvals. Game11 Saudi Hand Partner source verified and rule correction made; independent 500-match engine test passed (GitHub Actions run 46251220476); full acceptance stays pending real Chromium/Edge matches. Public online HTTPS, account/login and proprietary branded assets remain out of this offline scope.",
   "games": [
     {
       "number": 1,
@@ -339,7 +339,7 @@
       "status": "IN_PROGRESS_OFFLINE",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
+        "independentRulesOracle": true,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
