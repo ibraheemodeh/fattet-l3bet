@@ -9,10 +9,12 @@ four people/independent browser sessions, followed by a reconnect test.
 """
 import json
 import os
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('NETWORK_BASE_URL', 'http://127.0.0.1:8787')
 GAMES = ('tarneeb', 'syrian', '400', 'trix-complex')
+SCREENSHOT_DIR = Path('qa-evidence/network-four')
 
 def current(page):
     return page.evaluate("""() => {
@@ -93,12 +95,17 @@ def move(page,s):
 def run_game(browser,game):
     contexts,pages,errors,code=enter(browser,game)
     steps=0
+    screenshot_taken=False
     try:
         page0=pages[0]
         while steps<170:
             # The host view must be current even after another player moves.
-            await_result=page0.evaluate("async () => await refresh()")
+            page0.evaluate("async () => await refresh()")
             master=current(page0)
+            if master['phase'] in ('play','sequence') and not screenshot_taken:
+                SCREENSHOT_DIR.mkdir(parents=True,exist_ok=True)
+                page0.screenshot(path=str(SCREENSHOT_DIR / (game+'-mobile.png')),full_page=True)
+                screenshot_taken=True
             if master['history']:
                 break
             seat=master['turn']
@@ -128,6 +135,7 @@ def run_game(browser,game):
             assert s['cardCount']==[0,0,0,0]
             assert page.locator('.hand [data-card]').count()==0
             assert errors[i]==[],(game,i,errors[i])
+        assert screenshot_taken,'missing actual in-round mobile screenshot'
         end=current(pages[0])
         if game=='trix-complex':
             assert end['history'][0]['contract']=='complex'
