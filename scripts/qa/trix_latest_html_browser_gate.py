@@ -29,7 +29,7 @@ VIEWPORTS = [
     (560, 850), (650, 850), (651, 850), (700, 850), (768, 900),
     (850, 900), (1366, 768), (1920, 1080)
 ]
-MATCH_COUNT = 3
+MATCH_COUNT = 4
 SCREENSHOT_WIDTHS = (320, 390, 768, 1366, 1920)
 SCREENSHOTS = ROOT / 'qa-evidence' / 'trix-04'
 
@@ -113,6 +113,26 @@ def main():
                         page.goto(url, wait_until='domcontentloaded', timeout=15000)
                         page.locator('[data-page="library"]').first.click()
                         page.locator('[data-launch="trix-complex"]').first.click()
+                        if match_number == MATCH_COUNT:
+                            # One deterministic exceptional fixture, created
+                            # from production-dealt 52-card state: make human
+                            # the first kingdom owner so we can choose Trix
+                            # (sequence) BEFORE Complex via actual UI button.
+                            page.evaluate("""key => {
+                                const store=JSON.parse(localStorage.getItem(key));
+                                const s=store.active.state;
+                                const owner=s.hands.findIndex(h=>h.some(c=>c.id==='H7'));
+                                if(owner!==0){
+                                    const from=s.hands[owner].findIndex(c=>c.id==='H7');
+                                    const spare=s.hands[0][0];
+                                    s.hands[0][0]=s.hands[owner][from];
+                                    s.hands[owner][from]=spare;
+                                }
+                                s.king=0;s.turn=0;
+                                localStorage.setItem(key,JSON.stringify(store));
+                            }""", KEY)
+                            page.reload(wait_until='domcontentloaded')
+                            page.locator('[data-action="resume"]').first.click()
                         start = state(page)
                         assert start is not None and start['variant'] == 'trix-complex'
                         assert len(start['hands']) == 4
@@ -216,7 +236,11 @@ def main():
                                 page.locator('[data-action="next-round"]').first.click()
                                 clicks += 1
                             elif s['turn'] == 0 and s['phase'] == 'contract':
-                                page.locator(f'[data-contract="{s["remaining"][0]}"]').first.click()
+                                choice = ('sequence' if match_number == MATCH_COUNT
+                                          and s['kingdom'] == 1
+                                          and len(s['remaining']) == 2
+                                          else s['remaining'][0])
+                                page.locator(f'[data-contract="{choice}"]').first.click()
                                 clicks += 1
                             elif s['turn'] == 0 and s['phase'] == 'double':
                                 page.locator('[data-action="double"]').first.click()
@@ -241,6 +265,9 @@ def main():
                         assert sum(end['scores']) == 0
                         assert sum(x['contract'] == 'complex' for x in end['history']) == 4
                         assert sum(x['contract'] == 'sequence' for x in end['history']) == 4
+                        if match_number == MATCH_COUNT:
+                            assert end['history'][0]['contract'] == 'sequence'
+                            assert end['history'][1]['contract'] == 'complex'
                         assert {'contract', 'double', 'play', 'sequence'} <= reload_phases
                         records = record(page)
                         assert len(records) == 1, 'Expected exactly one completed-game record'
@@ -268,7 +295,7 @@ def main():
     assert len(report['matches']) == MATCH_COUNT
     assert len(report['viewport_results']) == len(VIEWPORTS)
     assert not report['page_errors']
-    print('PASS: 3 complete matches, 13 viewports, native browser storage/reload')
+    print('PASS: 4 complete matches (including sequence-first), 13 viewports, native browser storage/reload')
 
 
 if __name__ == '__main__':
