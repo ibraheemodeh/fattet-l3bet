@@ -7,6 +7,7 @@ on:
       - '.github/workflows/game07-game08-rules-acceptance.yml'
       - 'test/game07-trix-solo-500-seeded-independent-oracle.test.cjs'
       - 'test/game08-hand-500-seeded-independent-oracle.test.cjs'
+      - 'test/game08-hand-fire-joker-51-golden.test.cjs'
       - 'src/engines/trix.js'
       - 'src/engines/rummy.js'
       - 'src/engines/cards.js'
@@ -33,4 +34,4 @@ jobs:
         with:
           node-version: '22'
       - name: Verify 500 five-round Hand matches, 106-card integrity, Jawaker scoring
-        run: node --test test/game08-hand-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game08-hand-500-seeded-independent-oracle.test.cjs test/game08-hand-fire-joker-51-golden.test.cjs
