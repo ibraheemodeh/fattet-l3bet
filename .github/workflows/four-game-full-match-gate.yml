@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/four-game-full-match-gate.yml'
       - 'test/network-four-full-matches.integration.cjs'
+      - 'test/network-mixed-full-matches.integration.cjs'
       - 'server/multiplayer.cjs'
       - 'src/engines/tarneeb.js'
       - 'src/engines/individual.js'
@@ -17,7 +18,7 @@ permissions:
 jobs:
   four-human-full-matches:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,3 +26,5 @@ jobs:
           node-version: '22'
       - name: Complete authentic four-seat HTTP matches for all four games
         run: node --test test/network-four-full-matches.integration.cjs
+      - name: Finish twelve full matches with one, two and three human players
+        run: node --test test/network-mixed-full-matches.integration.cjs
