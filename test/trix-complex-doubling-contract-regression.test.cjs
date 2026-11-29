@@ -25,13 +25,16 @@ test('four doubling decisions lead to play, with only owners permitted to reveal
   const s=make();
   const first=s.turn;
   assert.throws(()=>Trix.double(s,(first+1)%4,[]));
+  const expected={};
   for(let n=0;n<4;n++){
     const p=s.turn;
     const cards=Trix.eligible(s,p);
     const ids=cards.length?[cards[0].id]:[];
+    for(const id of ids)expected[id]=p;
     Trix.double(s,p,ids);
-    for(const id of ids)assert.equal(s.doubles[id],p);
+    if(n<3){assert.deepEqual(s.doubles,{});for(const id of ids)assert.equal(s.pendingDoubles[id],p);}
   }
+  assert.deepEqual(s.doubles,expected);
   assert.equal(s.phase,'play');
   assert.equal(s.turn,first);
   assert.equal(s.doubledTurns,4);
