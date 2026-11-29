@@ -74,6 +74,35 @@ test('Game12: laying entire hand as a set is a legal winning move (not forced to
  assert.equal(s.history.at(-1).delta[0],102);
  assert.ok(['roundEnd','over'].includes(s.phase));
 });
+test('Game12: a Banakil 2-wild shifts within a legal run when natural replacement is extended',()=>{
+ const s=R.create({variant:'banakil',players:4,rand:randFrom(55)});
+ const take=id=>C.deck().find(c=>c.id===id);
+ const groupCards=['H7','H8','S2','H10'].map(take);
+ const model=R.analyze(s,groupCards);
+ const oldRank=model.assigned.find(c=>c.id==='S2').r;
+ assert.equal(oldRank,9);
+ s.phase='meld';s.turn=0;s.opened[0]=true;
+ s.hands[0]=['H9','D3'].map(take);
+ s.melds=[{owner:0,cards:groupCards,model}];
+ R.extension(s,0,0,['H9']);
+ assert.equal(s.hands[0].length,1);
+ assert.ok(R.analyze(s,s.melds[0].cards));
+ const newRank=s.melds[0].model.assigned.find(c=>c.id==='S2').r;
+ assert.notEqual(newRank,oldRank,'two shifts to legal adjacent rank without being replaced');
+ assert.ok(s.melds[0].cards.some(c=>c.id==='S2'));
+});
+test('Game12: final card may finish by extending a valid existing Banakil sequence',()=>{
+ const s=R.create({variant:'banakil',players:2,rand:randFrom(56)});
+ const take=id=>C.deck().find(c=>c.id===id);
+ const cards=['H8','H9','H10'].map(take);
+ s.phase='meld';s.turn=0;s.turnNumber=7;s.opened[0]=true;s.openedTurn[0]=1;
+ s.hands[0]=[take('H11')];
+ s.melds=[{owner:0,cards,model:R.analyze(s,cards)}];
+ R.extension(s,0,0,['H11']);
+ assert.equal(s.hands[0].length,0);
+ assert.equal(s.history.at(-1).winner,0);
+ assert.ok(['roundEnd','over'].includes(s.phase));
+});
 test('Game12: Banakil may draw from discard without automatic forced meld in both modes',()=>{
  for(const n of [2,4]){
   const s=R.create({variant:'banakil',players:n,rand:randFrom(100+n)});
