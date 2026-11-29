@@ -40,3 +40,19 @@
 ## معيار فتح اللعبة 05
 
 لا يُرفع الحظر إلا إذا أصبحت **كل الألعاب 01 و02 و03 و04** في الحالة `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` وتم توثيق صلاحية التشغيل الشبكي في مستودع المشروع.
+
+## التنفيذ المثبت في GitHub — تحديث 29 نوفمبر 2026
+
+| بوابة الاختبار | الحالة المثبتة | دليل التشغيل |
+| --- | --- | --- |
+| محركات وقواعد الألعاب الأساسية | PASS سابق للويب Offline، مع استمرار تدقيق الفروقات الخاصة | [مصفوفة القبول](PARTIAL_ACCEPTANCE_MATRIX_50_GAMES_20261128.md) |
+| أربع جلسات بشرية في متصفح حقيقي، تكملة جولة لكل لعبة | **PASS 4/4 ألعاب على Chromium**، مع إعادة تحميل وإعادة اتصال و0 أخطاء JS | [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237291935) |
+| أربع مباريات شبكية مكتملة إلى الفائز عبر HTTP بأربعة بشر | **PASS 4/4** (طرنيب، سوري 41، 400، تركس كمبلكس) | [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237574307) |
+| 12 مباراة كاملة بأشكال البشر والبوتات (1 و2 و3 بشر) | **PASS 12/12**، مع محرك سيرفر موحّد لكل لعبة | [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237700824) |
+| تحقق تسجيل الدخول عبر رموز المقاعد، خصوصية الأيدي، منع الدور الخاطئ أو إعادة إرسال حركة قديمة | اختبارات API نجحت للسيناريوهات الأساسية | [اختبار HTTP](../test/network-four-client-rounds.test.cjs) |
+| بناء سيرفر Docker غير جذر وتشغيل HTTP | **PASS** على GitHub | [بوابة Docker والـAPI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237721413) |
+| تشغيل واجهة الشبكة في Microsoft Edge | اختبار مستقل مضاف إلى CI؛ **لا يُعد PASS حتى تظهر نتيجة التشغيل** | [workflow](../.github/workflows/four-game-network-acceptance.yml) |
+| استرداد الغرف بعد إعادة التشغيل ورفض التزامن | اختبار فعلي مضاف؛ تحقّق من أحدث نتيجة `npm test` قبل القبول | [اختبار الاستعادة](../test/network-reboot-auth-race.test.cjs) |
+| خادم إنترنت خارجي HTTPS وتحمّل الشبكات المنفصلة والضغط | **PENDING**، لا نشر عام موثق | [دليل التشغيل](NETWORK_STAGING_RUNBOOK_01_04.md) |
+
+**القرار الحالي:** الإنجاز مثبت ولكن **لا تزال الألعاب 01–04 غير معتمدة كليًا Multiplayer + Bots**؛ فلا تغيير إلى `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` قبل إغلاق بوابات Edge والتخزين والنشر الشبكي وأمن الاستخدام طويل المدى واختبارات المطابقة الخاصة. تبقى اللعبة 05 **HARD_BLOCKED**، ولا يُدمج العمل في `main`.
