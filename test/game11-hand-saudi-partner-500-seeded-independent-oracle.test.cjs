@@ -2,7 +2,7 @@
 /*
  * Game 11 — Saudi Hand Partner, local offline acceptance candidate.
  * Independent round-score oracle; no results are accepted until CI executes.
- * Rules: https://blog.jawaker.com/hand-saudi-rules/
+ * Rules: https://blog.jawaker.com/hand-saudi-partner-rules/ and https://blog.jawaker.com/hand-saudi-rules/
  */
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
@@ -96,25 +96,63 @@ test('Game11: partner scoring independent golden example, including doubled hand
   assert.deepEqual(teamScores(s),[expected[0]+expected[2],expected[1]+expected[3]]);
  }
 });
-test('Game11: Saudi opening rises globally, partners cannot combine subthreshold opening totals',()=>{
+test('Game11: published Jawaker first-team opening 51, opposing team highest first-team opening +1',()=>{
  const s=R.create({variant:'hand-saudi-partner',rand:seeded(33)});
  const take=(id,tag)=>({...C.deck().find(c=>c.id===id),id:tag+'-'+id});
- const first=[take('H10','a'),take('H11','a'),take('H12','a')];
- const second=[take('D8','a'),take('D9','a'),take('D10','a')];
+ const group=(cards,tag)=>cards.map(id=>take(id,tag));
+ // Seat 0 opens with 30+27=57; teammate at 2 must still be allowed to open at 51.
+ const first=group(['H10','H11','H12'],'a'),second=group(['D8','D9','D10'],'a');
  s.turn=0;s.phase='meld';s.hands[0]=[...first,...second,take('C2','a')];
- R.stage(s,0,first.map(c=>c.id));
- R.stage(s,0,second.map(c=>c.id));
- R.commit(s,0);
- assert.equal(s.threshold,58);
- assert.equal(s.opened[0],true);
- assert.equal(s.opened[2],false,'partner still requires individual opening');
- const below=[take('S10','b'),take('S11','b'),take('S12','b')];
- s.turn=2;s.phase='meld';s.hands[2]=[...below,take('H3','b')];
- R.stage(s,2,below.map(c=>c.id));
- assert.throws(()=>R.commit(s,2),/58/);
- R.cancel(s,2);
- assert.equal(s.opened[2],false);
- assert.equal(s.threshold,58);
+ R.stage(s,0,first.map(c=>c.id));R.stage(s,0,second.map(c=>c.id));R.commit(s,0);
+ assert.equal(s.saudiFirstTeam,0);
+ assert.equal(s.saudiFirstTeamBest,57);
+ assert.equal(R.thresholdFor(s,0),51);
+ assert.equal(R.thresholdFor(s,2),51);
+ assert.equal(R.thresholdFor(s,1),58);
+ assert.equal(R.thresholdFor(s,3),58);
+ assert.equal(s.opened[2],false,'teammate must individually open before laying down');
+ const teammateA=group(['S10','S11','S12'],'b'),teammateB=group(['C6','C7','C8'],'b');
+ s.turn=2;s.phase='meld';s.hands[2]=[...teammateA,...teammateB,take('D3','b')];
+ R.stage(s,2,teammateA.map(c=>c.id));R.stage(s,2,teammateB.map(c=>c.id));
+ assert.ok(R.choices(s,2).some(x=>x.id==='commit'),'first-team teammate may open at 51');
+ R.commit(s,2);
+ assert.equal(s.opened[2],true);
+ assert.equal(s.saudiFirstTeamBest,57,'51 must not replace larger 57');
+ // The opposing team cannot open at 57; 59 is valid.
+ const rivalA=group(['H10','H11','H12'],'c'),rivalLow=group(['C8','C9','C10'],'c');
+ s.turn=1;s.phase='meld';s.hands[1]=[...rivalA,...rivalLow,take('D4','c')];
+ R.stage(s,1,rivalA.map(c=>c.id));R.stage(s,1,rivalLow.map(c=>c.id));
+ assert.ok(!R.choices(s,1).some(x=>x.id==='commit'),'57 < 58');
+ assert.throws(()=>R.commit(s,1),/58/);
+ R.cancel(s,1);
+ const rivalHigh=group(['C9','C10','C11'],'d'); // 29 => 30+29 = 59
+ s.hands[1]=[...rivalA,...rivalHigh,take('D4','c')];
+ R.stage(s,1,rivalA.map(c=>c.id));R.stage(s,1,rivalHigh.map(c=>c.id));
+ R.commit(s,1);
+ assert.equal(s.opened[1],true);
+ assert.equal(R.thresholdFor(s,3),58,'second team threshold must not follow its own opener');
+ assert.equal(s.threshold,51,'global solo threshold is not used by partner mode');
+});
+test('Game11: best first-team opening is used, tracked and reset at next round',()=>{
+ const s=R.create({variant:'hand-saudi-partner',rand:seeded(34)});
+ const take=(id,tag)=>({...C.deck().find(c=>c.id===id),id:tag+'-'+id});
+ const g=(ids,tag)=>ids.map(id=>take(id,tag));
+ const a=g(['S10','S11','S12'],'a'),b=g(['D9','D10','D11'],'a'); // 30+29=59
+ s.turn=3;s.phase='meld';s.hands[3]=[...a,...b,take('H2','a')];
+ R.stage(s,3,a.map(c=>c.id));R.stage(s,3,b.map(c=>c.id));R.commit(s,3);
+ assert.equal(s.saudiFirstTeam,1);
+ assert.equal(s.saudiFirstTeamBest,59);
+ assert.equal(R.thresholdFor(s,0),60);
+ assert.equal(R.thresholdFor(s,1),51,'same first team stays at 51');
+ assert.equal(R.thresholdFor(s,2),60);
+ s.phase='roundEnd';
+ R.next(s,seeded(35));
+ assert.equal(s.saudiFirstTeam,null);
+ assert.equal(s.saudiFirstTeamBest,0);
+ assert.equal(R.thresholdFor(s,0),51);
+ assert.equal(R.thresholdFor(s,1),51);
+ assert.equal(s.threshold,51);
+ checkCards(s);
 });
 test('Game11: stock-recycling safety fallback ends a blocked round without inventing team points',()=>{
  const rand=seeded(44);
