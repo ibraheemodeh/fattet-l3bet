@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/game05-partner-offline-acceptance.yml'
       - 'scripts/qa/game05_partner_offline_browser_gate.py'
+      - 'scripts/qa/game05_partner_nonzero_doubling_browser_gate.py'
       - 'test/game05-*.test.cjs'
       - 'src/engines/trix.js'
       - 'src/engines/cards.js'
@@ -63,6 +64,10 @@ jobs:
         env:
           QA_BROWSER: chromium
         run: python scripts/qa/game05_partner_offline_browser_gate.py
+      - name: Nonempty secret doubled King, reload and independent 13-trick partner oracle
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
       - name: Upload actual Game05 browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -91,6 +96,10 @@ jobs:
         env:
           QA_BROWSER: edge
         run: python scripts/qa/game05_partner_offline_browser_gate.py
+      - name: Nonempty secret doubled King, reload and independent 13-trick partner oracle
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
       - name: Upload actual Game05 Edge screenshots
         if: always()
         uses: actions/upload-artifact@v4
