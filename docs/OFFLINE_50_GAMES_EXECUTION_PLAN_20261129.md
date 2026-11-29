@@ -15,7 +15,8 @@
 | 03 | 400 | `FINAL_ACCEPTED_OFFLINE_WEB` | معتمدة محليًا |
 | 04 | تركس كمبلكس دون شراكة | `FINAL_ACCEPTED_OFFLINE_WEB` | معتمدة محليًا |
 | 05 | **تركس كمبلكس شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | **اعتماد محلي نهائي موثق** |
-| 06–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | تفتح اللعبة التالية بعد قبول الحالية محليًا |
+| 06 | **تركس شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 06](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة، Chromium+Edge، 771/771 |
+| 07–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | اللعبة 07 «تركس» هي التالية بعد اعتماد 06 |
 | بعد 50 | الشبكة العامة وHTTPS | `DEFERRED_BY_OWNER` | خط عمل منفصل |
 
 ## اللعبة 05: مرجع جواكر ومواصفات المطابقة
@@ -63,3 +64,8 @@
 ## نتيجة الدورة الأخيرة — الاعتماد المحلي للعبة 05
 
 [GitHub Actions Game05](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358) **SUCCESS** (Chromium وEdge والـ500 مباراة)، [الفحص الشامل](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244986817) **768/768 PASS**. [شهادة Game05 النهائية](GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md). **المنجز 5/50، التالي 06 تركس شراكة، والشبكة العامة بعد الخمسين.**
+
+
+## تحديث اعتماد اللعبة 06 — 29 نوفمبر 2026
+
+[Game06 Chromium + Edge / Node SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203): اجتياز **500 مباراة محرك كاملة، 10,000 طلبة** من خمس فئات (شيخ الكبة، البنات، الديناري، اللطوش، تركس)، وأربع مباريات كاملة لكل متصفح Chromium وEdge (20 طلبة لكل مباراة) مع حفظ واستعادة `localStorage` الحقيقي، وتدبيل H13 وQ علنيين وحساب مستقل لـ13 لمة، و13 مقاس شاشة. [الفحص الشامل 771/771 PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46246019268). لذلك سُجل `FINAL_ACCEPTED_OFFLINE_WEB` للعبة 06 فقط، وفتح الدور للاعبة 07 «تركس». [التقرير النهائي](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md). تأجيل الشبكة العامة كما هو، ولا دمج في `main`.
