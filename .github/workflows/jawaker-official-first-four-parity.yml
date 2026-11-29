@@ -12,6 +12,8 @@ on:
       - 'src/engines/individual.js'
       - 'src/engines/trix.js'
       - 'docs/JAWAKER_50_GAMES_OFFICIAL_RULES_FULL_ACCEPTANCE_REGISTER_20261129.md'
+      - 'docs/jawaker-50-acceptance-machine-register.json'
+      - 'scripts/qa/check_jawaker_50_final_acceptance.cjs'
   workflow_dispatch:
 permissions:
   contents: read
@@ -41,6 +43,15 @@ jobs:
           assert.equal(rows[4].id,'trix-complex-partner');
           console.log('PASS: 50 unique catalog identifiers; only Games 01-04 gated for final acceptance');
           NODE
+      - name: Reject unsupported final approvals for any of the fifty games
+        run: |
+          node scripts/qa/check_jawaker_50_final_acceptance.cjs
+          if node scripts/qa/check_jawaker_50_final_acceptance.cjs --strict; then
+            echo 'Unexpected: all 50 final acceptance gates are clear' >&2
+            exit 1
+          else
+            echo 'Expected: release gate remains closed until the requirements are complete'
+          fi
   real-http-four-games:
     runs-on: ubuntu-latest
     timeout-minutes: 12
