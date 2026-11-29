@@ -1,0 +1,80 @@
+# سجل مطابقة جواكر والاعتماد الكامل — جميع ألعاب فتّة لعبت (50)
+
+**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+
+## معايير موحّدة لا يمكن اختصارها
+
+1. رابط قواعد جواكر رسمي واضح؛ حصر كل شرط قانوني منشور (توزيع، دور، عروض، ورق قانوني، شروط خاصة، نقاط، نهاية/تعادل). أي بند غير منشور يصنّف `UNVERIFIED` ولا يُخترع.
+2. محرك مطابق للقواعد، مع golden-value oracle **مستقل** عن كود المحرك نفسه؛ تغطية حدود النقاط وحالات الفشل والنجاح، مرور وسحب وتدبيل ومضاعفات بحسب اللعبة.
+3. مباراة كاملة من أول توزيع حتى الفائز ضد البوت عبر واجهة HTML حقيقية على Chromium وEdge، مع 13 مقاس شاشة، واختبار حفظ واستعادة أصلي وعدم كشف معلومات خاصة.
+4. ألعاب متعددة اللاعبين: 4 جلسات منفصلة ومباراة كاملة، ثم مباريات كاملة بتركيبات 1/2/3 بشر والباقي بوت؛ رفض حركة غير قانونية أو مبكرة، منع كشف أوراق وتوكنات المقاعد، التأكد من سباق الطلبات وتكرار الإرسال.
+5. تشغيل الشبكة فعليًا من شبكة خارجية عبر HTTPS، اختبار انقطاع وعودة وإعادة تشغيل الخادم وحفظه، وفحوص أمن وتحمل وUX موثّقة على **SHA محدد**.
+6. لا ترقية إلى `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` دون كل الأدلة. اللعب الفردي فقط له بوابة مستقلة ولا يدّعي شروط غرف الإنترنت غير المطبقة.
+
+## مصفوفة جميع الألعاب
+
+| # | اللعبة | مرجع قواعد جواكر المتحقق | نطاق الاعتماد الحالي | بوابة الاعتماد الكلي |
+|---:|---|---|---|---|
+| 01 | طرنيب (`tarneeb`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
+| 02 | طرنيب سوري ٤١ (`syrian`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-syrian41-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
+| 03 | ٤٠٠ (`400`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb400-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
+| 04 | تركس كمبلكس (`trix-complex`) | [قواعد جواكر](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_SOLO` | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
+| 05 | تركس كمبلكس شراكة (`trix-complex-partner`) | لم يُتحقق من المصدر بعد | `HARD_BLOCKED` | `STOP` حتى اكتمال 01–04 |
+| 06 | تركس شراكة (`trix-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 07 | تركس (`trix`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 08 | هاند (`hand`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 09 | هاند شراكة (`hand-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 10 | هاند سعودي (`hand-saudi`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 11 | هاند سعودي شراكة (`hand-saudi-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 12 | بناكل (`banakil`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 13 | كمبلكس سي سي (`complex-cc`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 14 | سي سي شراكة (`cc-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 15 | كسرة (`kasra`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 16 | كسرة شراكة (`kasra-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 17 | كوت بو أربعة (`kout4`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 18 | كوت بو ستة (`kout6`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 19 | بلوت (`baloot`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 20 | ليخة (`leekha`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 21 | بنت السبيت (`bent`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 22 | بصرة (`basra`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 23 | طرنيب مصري (`egyptian`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 24 | استيميشن (`estimation`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 25 | جاكارو (`jackaroo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 26 | جاكارو كمبلكس (`jackaroo-complex`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 27 | داما (`dama`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 28 | تونج (`tonj`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 29 | كونكان (`concan`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 30 | دومينو (`domino`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 31 | دومينو شراكة (`domino-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 32 | روندة (`ronda`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 33 | سعودي ديل (`saudi-deal`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 34 | مونوبو ديل (`monopo-deal`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 35 | أونو (`oono`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 36 | شطرنج (`chess`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 37 | لودو (`ludo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 38 | بنك الحظ (`bank`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 39 | محبوسة (`mahbooseh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 40 | طاولة ٣١ (`tawla31`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 41 | الشايب (`oldmaid`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 42 | شيش بيش (`shesh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 43 | بنت السبعة (`sevens`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 44 | باتاك (`batak`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 45 | تيتو (`tito`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 46 | سوليتير (`solitaire`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 47 | أونو بلس (`oono-plus`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 48 | سوليتير العنكبوت (`spider`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 49 | الحية والسلم (`snakes`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 50 | كاسحة الألغام (`mines`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+
+## الفحوص الجديدة المرتبطة حرفيًا بالقواعد المنشورة
+
+- [اختبار القيم المرجعية للأربع الأولى](../test/jawaker-official-first-four-golden-oracles.test.cjs) يسجل 11 فحصًا مستقلًا: 196 تركيبة حساب طرنيب، 672 حالة سوري 41، 96 قيمة لجدول 400 مع الحدود، حالات مزايدة وأدوار وتركس كمبلكس.
+- [اختبار 500 مباراة تركس بمرجع مستقل](../test/trix-complex-50-seeded-independent-trick-oracle.test.cjs).
+- [تقرير الاعتماد المحلي للأولى الثلاث](FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md) و[تقرير تركس](TRIX_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261129.md).
+- [بوابة اللعب الشبكي](FOUR_GAME_FULL_ACCEPTANCE_GATE.md)، [مهمة تشغيل HTTPS الحقيقية](https://github.com/ibraheemodeh/fattet-l3bet/issues/41).
+
+## القرار الملزم
+
+**لا يبدأ تدقيق أو تنفيذ اللعبة 05** حتى تصبح الألعاب 01–04 جميعًا `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS`. هذا الجدول مجرد جرد لـ50 اسمًا ولحالة الدليل، وليس مراجعة لقوانين أو كود الألعاب المقفلة. لا يوجد إذن بالتعديل على `main`.
+
+المطابقة تعتمد على القواعد المنشورة علنًا فقط؛ لا نسخ لشيفرة جواكر أو أصولها المحمية أو خدماتهم الداخلية. الهدف لعبة مستقلة بقواعد قابلة للتحقق.
