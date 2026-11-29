@@ -1,0 +1,29 @@
+name: Game 12 - Banakil Independent Jawaker Rules Gate
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game12-banakil-rules.yml'
+      - 'test/game12-banakil-500-seeded-independent-oracle.test.cjs'
+      - 'src/engines/rummy.js'
+      - 'src/engines/cards.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  banakil-500-matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 two/four-seat matches, official values and independent score oracle
+        run: node --test test/game12-banakil-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
