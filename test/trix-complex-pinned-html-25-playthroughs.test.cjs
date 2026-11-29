@@ -6,7 +6,7 @@ const path=require('node:path');
 const file=path.join(__dirname,'../gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html');
 test('pinned original HTML: 25 full Trix Complex matches and 250+ simulated restores',()=>{
  const html=fs.readFileSync(file,'utf8');
- assert.ok(html.includes('370bbadf70379fa7eced7630184243b7ae814731'));
+ assert.ok(html.includes('e0b030be7dead64cd4a645cad3ca24843226131e'));
  const scripts=[...html.matchAll(/<script(?:\s+type="([^"]+)")?>([\s\S]*?)<\/script>/g)];
  assert.equal(scripts.length,23);assert.equal(scripts[22][1],'module');
  assert.ok(!/<script[^>]+\bsrc\s*=/.test(html),'external JS');
