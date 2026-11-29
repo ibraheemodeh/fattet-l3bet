@@ -37,3 +37,30 @@ test('legacy ordinary Trix doubling still keeps existing immediate declaration s
  for(const id of ids)assert.equal(s.doubles[id],p);
  assert.equal(s.closedDoubling,false);
 });
+
+test('closed doubling: invalid declaration cannot mutate sealed decisions',()=>{
+ const s=make();const first=s.turn;
+ Trix.double(s,first,Trix.eligible(s,first).map(c=>c.id));
+ const before=JSON.stringify(s);
+ assert.throws(()=>Trix.double(s,s.turn,['BAD']));
+ assert.equal(JSON.stringify(s),before);
+});
+test('closed doubling: reset clears sealed declarations for the next contract',()=>{
+ const s=make();
+ Trix.double(s,s.turn,Trix.eligible(s,s.turn).map(c=>c.id));
+ s.phase='roundEnd';Trix.next(s,()=>0.4);
+ assert.deepEqual(s.pendingDoubles,{});
+ assert.deepEqual(s.doubles,{});
+ assert.equal(s.doubledTurns,0);
+});
+test('closed doubling: reload after one, two or three declarations preserves secrecy',()=>{
+ for(let k=1;k<=3;k++){
+  let s=make();
+  for(let i=0;i<k;i++)Trix.double(s,s.turn,Trix.eligible(s,s.turn).map(c=>c.id));
+  s=JSON.parse(JSON.stringify(s));
+  assert.deepEqual(s.doubles,{});
+  for(let i=k;i<4;i++)Trix.double(s,s.turn,Trix.eligible(s,s.turn).map(c=>c.id));
+  assert.equal(s.phase,'play');
+  assert.deepEqual(s.pendingDoubles,{});
+ }
+});
