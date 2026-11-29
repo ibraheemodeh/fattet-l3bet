@@ -114,15 +114,40 @@ def main():
                 assert s['phase'] == 'play' and s['doubledTurns'] == 4
                 assert s['doubles'].get('H13') == 0
                 assert s['pendingDoubles'] == {}
+                expected = [0, 0, 0, 0]
+                tricks_checked = 0
                 for step in range(1, 2501):
                     summary['steps'] = step
-                    s=state(page)
+                    s = state(page)
                     if s['phase'] == 'roundEnd':
                         break
-                    assert s['phase'] in ('play','collect')
-                    if s['turn'] == 0 and s['phase'] == 'play':
-                        legal=page.locator('.hand [data-card]:not([disabled])')
-                        assert legal.count()>0,'No legal human card'
+                    assert s['phase'] in ('play', 'collect')
+                    if s['phase'] == 'collect':
+                        # Independently account for *every* scored card and
+                        # every doubling transfer, from the actual four-card
+                        # trick rendered by the original application.
+                        loss = 15
+                        for thrown in s['trick']:
+                            card = thrown['card']
+                            if card['id'] == 'H13':
+                                loss += 75
+                            if card['r'] == 12:
+                                loss += 25
+                            if card['s'] == 'D':
+                                loss += 10
+                            if card['id'] in s['doubles']:
+                                bonus = 75 if card['id'] == 'H13' else 25
+                                expected[s['doubles'][card['id']]] += bonus
+                                loss += bonus
+                        expected[s['turn']] -= loss
+                        assert s['delta'] == expected, (
+                            'Independent scoring oracle disagrees at trick '
+                            + str(tricks_checked + 1))
+                        tricks_checked += 1
+                        page.clock.fast_forward(1700)
+                    elif s['turn'] == 0:
+                        legal = page.locator('.hand [data-card]:not([disabled])')
+                        assert legal.count() > 0, 'No legal human card'
                         legal.first.click()
                         summary['played_cards'] += 1
                     else:
@@ -131,13 +156,14 @@ def main():
                 else:
                     raise AssertionError('Doubled complex round stalled')
                 final=state(page)
-                assert final['taken'] == 13
+                assert final['taken'] == tricks_checked == 13
+                assert final['delta'] == expected
                 assert len(final['history']) == 1
                 assert final['history'][0]['contract'] == 'complex'
                 assert final['hands'] == [[],[],[],[]]
                 assert sum(final['delta']) == -500, 'Doubled penalty not balanced'
-                assert final['delta'][0] >= -425, 'Expected +75 transfer to original H13 owner'
                 summary['first_contract_score_sum'] = sum(final['delta'])
+                summary['tricks_independently_scored'] = tricks_checked
                 summary['errors'] = errors
                 context.close()
             finally:
