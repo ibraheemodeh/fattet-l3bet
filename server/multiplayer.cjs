@@ -15,6 +15,7 @@ const Trix=require('../src/engines/trix.js');
 const ENGINES=Object.freeze({tarneeb:Tarneeb,syrian:Individual,'400':Individual,'trix-complex':Trix});
 const NAMES=Object.freeze({tarneeb:'طرنيب',syrian:'طرنيب سوري 41','400':'400','trix-complex':'تركس كمبلكس'});
 const PAGE=fs.readFileSync(path.join(__dirname,'../multiplayer/index.html'),'utf8');
+const secureRandom=()=>crypto.randomInt(0x100000000)/0x100000000;
 const ROOM_LIMIT=200,MAX_BODY=4096,TTL=6*60*60*1000;
 function error(status,message){const e=new Error(message);e.status=status;return e;}
 function json(res,status,body){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'});res.end(JSON.stringify(body));}
@@ -22,9 +23,9 @@ function validName(s){if(typeof s!=='string')throw error(400,'اسم اللاع�
 function body(req){return new Promise((resolve,reject)=>{const chunks=[];let len=0;req.on('data',d=>{len+=d.length;if(len>MAX_BODY){reject(error(413,'بيانات كثيرة'));req.destroy();return;}chunks.push(d)});req.on('end',()=>{try{const x=JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}');if(!x||Array.isArray(x)||typeof x!=='object')throw Error('bad');resolve(x)}catch{reject(error(400,'JSON غير صالح'))}});req.on('error',reject);});}
 function clone(v){return JSON.parse(JSON.stringify(v));}
 function init(room){
- const opts=room.game==='tarneeb'?{randomDealer:true,target:room.target}:
-   room.game==='trix-complex'?{variant:room.game,complex:true,partner:false,closedDoubling:true}:
-   {variant:room.game,randomDealer:true};
+ const opts=room.game==='tarneeb'?{randomDealer:true,target:room.target,rand:secureRandom}:
+   room.game==='trix-complex'?{variant:room.game,complex:true,partner:false,closedDoubling:true,rand:secureRandom}:
+   {variant:room.game,randomDealer:true,rand:secureRandom};
  room.state=ENGINES[room.game].create(opts);
  room.state.names=room.seats.map(s=>s.name);
  room.status='playing';
@@ -37,7 +38,7 @@ function advance(room){
    if(s.phase==='roundEnd')return;
    if(s.phase==='collect'){engine.collect(s);continue;}
    if(!room.seats[s.turn]?.bot)return;
-   engine.bot(s);
+   engine.bot(s,secureRandom);
  }
  throw error(500,'توقفت محاكاة اللاعبين الآليين عند الحد الآمن');
 }
@@ -65,13 +66,13 @@ function action(room,seat,a){
  if(typeof a.type!=='string')throw error(400,'حركة غير صالحة');
  if(a.type==='next'){
    if(s.phase!=='roundEnd')throw error(409,'لا يمكن بدء الجولة التالية');
-   e.next(s);return;
+   e.next(s,secureRandom);return;
  }
  if(s.turn!==seat)throw error(403,'ليس دورك');
  switch(a.type){
   case 'bid':
     if(s.phase!=='bid')throw error(409,'ليست مرحلة المزايدة');
-    e.bid(s,seat,a.value);break;
+    e.bid(s,seat,a.value,secureRandom);break;
   case 'trump':
     if(s.phase!=='trump')throw error(409,'ليست مرحلة الطرنيب');
     e.trump(s,seat,a.value);break;
