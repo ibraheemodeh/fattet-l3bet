@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Online/public HTTPS multiplayer acceptance is deferred until all fifty offline games are completed. Games 01–04 satisfy the offline-vs-bots acceptance scope and authorize Game 05 development now. Game 06 starts after Game 05 passes its offline acceptance. Online fullAccepted is tracked separately, not a gate for offline progression.",
+  "policy": "Public online networking/HTTPS deferred until 50 local games are accepted. Games 01–05 now have offlineAccepted=true; Game06 is next. In each stage verify published Jawaker rules and independent offline bot/browser QA before approving the next game.",
   "games": [
     {
       "number": 1,
@@ -125,11 +125,11 @@
       "id": "trix-complex-partner",
       "name": "تركس كمبلكس شراكة",
       "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
-        "realBotWebOnChromiumAndEdge": false,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -144,7 +144,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-29",
+      "evidence": {
+        "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+        "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244986817",
+        "report": "docs/GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88"
+      }
     },
     {
       "number": 6,
