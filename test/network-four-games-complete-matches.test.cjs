@@ -62,7 +62,12 @@ test('four full server-authoritative online matches against 3 bots; all final wi
   assert.equal(v.state.phase,'over');
   assert.ok(v.state.history.length>=1);
   assert.ok(Array.isArray(v.state.winners)&&v.state.winners.length>0,'missing winners');
-  assert.equal(v.state.hands.reduce((n,h)=>n+h.length,0),0);
+  if(game==='trix-complex'){
+   // The fourth-place player is auto-finished on the third finish,
+   // and may legally retain unplayed cards in the last sequence.
+   assert.equal(v.state.finished.length,4,'all four Trix ranks must be assigned');
+   assert.ok(v.state.hands[0].length<=13,'invalid final private hand');
+  }else assert.equal(v.state.hands.reduce((n,h)=>n+h.length,0),0);
   const reconnect=await call('/api/rooms/'+code+'/view',{session});
   assert.equal(reconnect.status,'finished');
   assert.deepEqual(reconnect.state.scores,v.state.scores);
