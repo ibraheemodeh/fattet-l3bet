@@ -1,0 +1,44 @@
+name: Game 04 Trix Complex - Actual Browser Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/trix-complex-real-browser-acceptance.yml'
+      - 'scripts/qa/trix_latest_html_browser_gate.py'
+      - 'scripts/qa/check_trix_latest_html.cjs'
+      - 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
+      - 'test/trix-complex-pinned-html-25-playthroughs.test.cjs'
+      - 'src/app.js'
+      - 'src/engines/trix.js'
+      - 'src/styles.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  trix-real-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ensure offline HTML exactly matches snapshot source
+        run: node scripts/qa/check_trix_latest_html.cjs
+      - name: Run actual bundled app and rules regressions on Node
+        run: |
+          node --test \
+            test/trix-complex-pinned-html-25-playthroughs.test.cjs \
+            test/trix-complex-50-seeded-independent-trick-oracle.test.cjs \
+            test/trix-complex-draw-outcome-regression.test.cjs \
+            test/trix-complex-original-app-draw-record-regression.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright Chromium with required system libraries
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Run real Chromium 3-match, 13-viewport and native storage gate
+        run: python scripts/qa/trix_latest_html_browser_gate.py
