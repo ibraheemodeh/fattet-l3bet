@@ -8,6 +8,7 @@ on:
       - 'scripts/qa/game07_trix_solo_offline_browser_gate.py'
       - 'scripts/qa/game07_trix_solo_open_doubling_browser_gate.py'
       - 'scripts/qa/game08_hand_offline_browser_gate.py'
+      - 'scripts/qa/game08_hand_real_gui_opening_gate.py'
       - 'src/styles.css'
       - 'src/engines/trix.js'
       - 'src/engines/rummy.js'
@@ -70,7 +71,9 @@ jobs:
       - name: Full game via actual UI, native reload and independent oracle
         env:
           QA_BROWSER: chromium
-        run: python scripts/qa/game08_hand_offline_browser_gate.py
+        run: |
+          python scripts/qa/game08_hand_offline_browser_gate.py
+          python scripts/qa/game08_hand_real_gui_opening_gate.py
       - name: Save actual game browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -128,7 +131,9 @@ jobs:
       - name: Full game via actual UI, native reload and independent oracle
         env:
           QA_BROWSER: edge
-        run: python scripts/qa/game08_hand_offline_browser_gate.py
+        run: |
+          python scripts/qa/game08_hand_offline_browser_gate.py
+          python scripts/qa/game08_hand_real_gui_opening_gate.py
       - name: Save actual game browser screenshots
         if: always()
         uses: actions/upload-artifact@v4
