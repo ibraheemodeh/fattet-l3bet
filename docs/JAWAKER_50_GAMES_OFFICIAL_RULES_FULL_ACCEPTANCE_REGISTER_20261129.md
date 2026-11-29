@@ -23,8 +23,8 @@
 | 04 | تركس كمبلكس (`trix-complex`) | [قواعد جواكر](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_SOLO` | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
 | 05 | تركس كمبلكس شراكة (`trix-complex-partner`) | [قواعد تركس كمبلكس والشراكة](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 500 محرك + Chromium/Edge + تدبيل + 768 CI](GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 06 | تركس شراكة (`trix-partner`) | [قواعد تركس الشراكة في جواكر](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 500 مباراة/10,000 طلبة + Chromium/Edge 4 مباريات لكل واحد + H13/Q تدبيل + 771 CI](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
-| 07 | تركس (`trix`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 08 | هاند (`hand`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 07 | تركس (`trix`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/10,000 عقد + Chromium/Edge + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
+| 08 | هاند (`hand`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/2,500 جولة + Chromium/Edge 2–5 لاعبين + إنزال 57 + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 09 | هاند شراكة (`hand-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 10 | هاند سعودي (`hand-saudi`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 11 | هاند سعودي شراكة (`hand-saudi-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
