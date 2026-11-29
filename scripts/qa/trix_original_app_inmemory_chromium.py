@@ -9,6 +9,7 @@ It proves original app Chromium DOM/render/event flow only; it CANNOT prove
 native browser persistence, file://, localhost, real reload or Edge.
 """
 import json
+import os
 import pathlib
 from playwright.sync_api import sync_playwright
 
@@ -57,7 +58,11 @@ def run():
               'viewports': [], 'human_actions': 0, 'steps': 0,
               'fresh_document_restores': 0, 'javascript_errors': []}
     with sync_playwright() as play:
-        browser = play.chromium.launch(headless=True)
+        chrome = os.environ.get('PLAYWRIGHT_CHROMIUM')
+        launch = {'headless': True}
+        if chrome:
+            launch['executable_path'] = chrome
+        browser = play.chromium.launch(**launch)
         try:
             page = create_page(browser, html, None, report['javascript_errors'])
             page.locator('[data-page="library"]').first.click()
