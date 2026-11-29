@@ -96,6 +96,8 @@ def run_game(browser,game):
     try:
         page0=pages[0]
         while steps<170:
+            # The host view must be current even after another player moves.
+            await_result=page0.evaluate("async () => await refresh()")
             master=current(page0)
             if master['history']:
                 break
