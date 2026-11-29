@@ -124,6 +124,10 @@ def main():
        assert s,'game was lost from localStorage'
        if s['phase']=='over':
         break
+       if s['phase']=='collect':
+        # Collection is an automatic engine timer, even when the winning seat is human.
+        page.clock.fast_forward(1600)
+        continue
        if s['phase']=='roundEnd':
         if len(s['history'])>confirmed:
          check_kingdom(s,confirmed+1)
