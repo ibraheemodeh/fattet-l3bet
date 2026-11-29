@@ -1,0 +1,65 @@
+name: First Four Games - Real Online Room QA
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/network-four-games-acceptance.yml'
+      - 'server/multiplayer.cjs'
+      - 'multiplayer/index.html'
+      - 'test/network-four-games-api.test.cjs'
+      - 'scripts/qa/four_games_two_browser_network.py'
+      - 'src/engines/cards.js'
+      - 'src/engines/tarneeb.js'
+      - 'src/engines/individual.js'
+      - 'src/engines/trix.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-network-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Real HTTP multi-seat and complete-round tests for all four games
+        run: node --test test/network-four-games-api.test.cjs
+  actual-two-browser-room:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright Chromium and OS dependencies
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Start actual Node multiplayer server and verify health
+        run: |
+          node server/multiplayer.cjs > /tmp/fattet-four-games-network.log 2>&1 &
+          echo $! > /tmp/fattet-four-games-network.pid
+          for i in $(seq 1 35); do
+            if curl --silent --fail http://127.0.0.1:8787/api/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8787/api/health
+      - name: Run four 2-browser HTTP multiplayer rounds and privacy checks
+        run: python scripts/qa/four_games_two_browser_network.py
+      - name: Upload original responsive two-client UI evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: network-first-four-ui
+          path: qa-evidence/network-01-04/*.png
+          if-no-files-found: warn
+      - name: Show server log if failure
+        if: failure()
+        run: cat /tmp/fattet-four-games-network.log
