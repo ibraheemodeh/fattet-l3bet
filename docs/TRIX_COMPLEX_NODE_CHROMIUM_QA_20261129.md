@@ -138,3 +138,17 @@ Local `git clone` could not resolve github.com. To avoid a false positive from r
 **Actually executed, not simulated:** `node --test test/trix-complex-50-seeded-independent-trick-oracle.test.cjs test/trix-complex-draw-outcome-regression.test.cjs` using Node.js **v22.16.0**. TAP: **6 tests PASS, 0 FAIL**; approximately 0.56 seconds on this run. One test exercises **500 complete randomly seeded Trix Complex matches** against an independent oracle covering legal moves, trick scoring, hidden doubling, sequence and total score conservation; the other five validate individual/partnership draw outcome cases.
 
 This upgrades the previously V8-only post-fix evidence to **real Node proof on the patched engine and exact committed test files**. It is still a targeted subset, **not** `npm test` of the full repository, and **not** the full HTML/Chromium, native `localStorage`, Edge or CI. Those remain open before partial/final approval as defined above. **Game 04 remains `IN_PROGRESS`, game 05 not started.**
+
+## 29 November — real original result-screen fix (Game 04)
+
+**Fail-first UI defect found:** when a Trix Complex match ended with equal highest score, `src/app.js` showed “تعادل، والجلسة مكملة” (“draw, session continues”) even though `phase='over'`. The result badge also showed the ♜ win trophy if the human was among tied winners. This contradicted the engine's now-correct `draw=true` and the saved result record.
+
+**Implementation:** [commit `1844763`](https://github.com/ibraheemodeh/fattet-l3bet/commit/1844763b887108bbb0fb7354c6487ae845d1f4fb) changes the finished-draw title to **“تعادل، انتهت المباراة”** and reserves the ♜ medal for a **non-draw completed human victory**. `roundEnd` message and unique victory handling remain unchanged.
+
+**Permanent regression:** [commit `b001961`](https://github.com/ibraheemodeh/fattet-l3bet/commit/b00196139e733533e8d646c2aee846c6f08bf110) extends the original `src/app.js` simulated-DOM test to check visible result HTML, not only persisted win/draw data. Fail-first on the previous original UI: **2 PASS / 2 FAIL** (both draws showed the wrong completion message). After the UI fix: **4 PASS / 0 FAIL**, covering two individual outcomes and two partnership outcomes. Actual current blobs: app `e296791954bba3f3975dba9a414c1acc828f7006`, test `cee2b0ddc3bab1d351b01a78013d0093b9b860d4`.
+
+**Recheck:** an additional 500-full-match independent oracle against the patched engine blob `71fbd2b31b2e812c874d69cd999b2203ffabec65` passed in isolated V8 with Node API adapters (current test blob `63aa883e4e9468a3de798b73adc4537ea06b5ba4`). These specific reruns were **not** native Node or full Chromium. Prior real Node results are documented in the preceding section.
+
+**Browser blocker confirmed as administrator policy:** this testing environment has Chromium policy `URLBlocklist: ["*"]`, which blocks all navigation to local or external URLs, including localhost with direct-proxy flags. We did not attempt to bypass this policy. The isolated `page.set_content` approach can help test script logic on a blank page, but cannot establish a genuine origin or native `localStorage` persistence.
+
+**Status remains `IN_PROGRESS`**. Neither original browser product nor native storage has been verified; no transition to partial approval or game 05.
