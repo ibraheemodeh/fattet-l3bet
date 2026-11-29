@@ -385,9 +385,10 @@
       ],
       "offlineAccepted": false,
       "knownRulesDiffs": [
-        "Arabic and English Jawaker Banakil instant-hand 51/102 conditions contradict; Arabic primary interpretation implemented, independent verification still required.",
-        "Banakil rank-2 wildcard shifting left/right along existing sequences not yet implemented or browser verified.",
-        "Full independent 500-match and Chromium/Edge real-browser acceptance remains pending."
+        "Official Jawaker Arabic/English pages conflict about instant-hand 51/102 condition; Arabic interpretation coded, conflict UNVERIFIED.",
+        "Banakil wild-2 repositioning by adding a natural card is implemented and oracle written; real GUI verification and match completion pending.",
+        "Three-stock-recycle draw fallback is a documented local safety policy not published by Jawaker.",
+        "500 independent matches + Chromium/Edge + full npm regressions pending CI; game 12 not accepted yet."
       ]
     },
     {
