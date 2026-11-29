@@ -19,7 +19,7 @@ function choose(s){
     case 'bid':
       if(s.game==='tarneeb')return {type:'bid',value:s.state.bidder===null?7:null};
       // An early bid of 13 ensures every Syrian/400 round meets minimum.
-      return {type:'bid',value:s.state.bids.includes(13)?2:13};
+      return {type:'bid',value:s.state.turn===0?13:2};
     case 'trump':return {type:'trump',value:'S'};
     case 'contract':return {type:'contract',value:s.state.remaining[0]};
     case 'double':return {type:'double',cards:[]};
