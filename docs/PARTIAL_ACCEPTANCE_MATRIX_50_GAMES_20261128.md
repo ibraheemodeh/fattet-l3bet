@@ -32,7 +32,7 @@
 | 12 | بناكل (`banakil`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 13 | كمبلكس سي سي (`complex-cc`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 14 | سي سي شراكة (`cc-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
-| 15 | كسرة (`kasra`) | `IN_PROGRESS_OFFLINE` | [تدقيق جواكر](GAME15_KASRA_JAWAKER_AUDIT_20261129.md): 500 مباراة و2,000 مملكة Oracle PASS على `29075829`؛ بناء HTML PASS؛ Chromium/Edge و`npm test` الشامل تحت التحقق بعد إصلاح CSS `4f91df31`. **ليس اعتمادًا نهائيًا**، واللعبة 16 محظورة حتى الإغلاق. |
+| 15 | كسرة (`kasra`) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير اعتماد كسرة](GAME15_KASRA_JAWAKER_AUDIT_20261129.md): 500 مباراة seeded مستقلة / 2,000 مملكة / 8,000 عقد، `npm test` و`build:web` PASS، **4 مباريات Chromium + 4 Edge**، 13 شاشة وحفظ/استعادة native localStorage وتدبيل H13 من الواجهة، 0 أخطاء JS. [CI PASS على SHA `e0620422`](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706). **محلي ضد الكمبيوتر فقط**؛ الشبكة العامة مؤجلة. |
 | 16 | كسرة شراكة (`kasra-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 17 | كوت بو أربعة (`kout4`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 18 | كوت بو ستة (`kout6`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
