@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–06 offline accepted. Owner explicitly authorized developing Games 07 Trix and 08 Hand concurrently; Game09 blocked until BOTH 07 and 08 have earned offline final acceptance. Public internet networking and HTTPS deferred until after all 50 games.",
+  "policy": "Public online HTTPS deferred until 50 offline games. Games 01–08 are FINAL_ACCEPTED_OFFLINE_WEB. Game09 Hand Partnership is next, and must earn independent published-rule oracle, full real Chromium/Edge bot matches and CI before acceptance.",
   "games": [
     {
       "number": 1,
@@ -192,11 +192,11 @@
       "id": "trix",
       "name": "تركس",
       "referenceUrl": "https://blog.jawaker.com/trix-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
-        "realBotWebOnChromiumAndEdge": false,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -211,24 +211,27 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "evidence": {
-        "rulesUrl": "https://blog.jawaker.com/trix-rules/",
-        "rulesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
-        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
-        "note": "500 complete seed matches PASS; real Chromium/Edge game UI not yet fully accepted"
-      }
+        "officialSource": "https://blog.jawaker.com/trix-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247964905",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+      },
+      "verifiedAt": "2026-11-29"
     },
     {
       "number": 8,
       "id": "hand",
       "name": "هاند",
       "referenceUrl": "https://blog.jawaker.com/hand-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
-        "realBotWebOnChromiumAndEdge": false,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -243,13 +246,17 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "evidence": {
-        "rulesUrl": "https://blog.jawaker.com/hand-rules/",
-        "rulesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
-        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
-        "note": "500 complete seed matches PASS; real Chromium/Edge game UI not yet fully accepted"
-      }
+        "officialSource": "https://blog.jawaker.com/hand-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247964905",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247844034",
+        "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+      },
+      "verifiedAt": "2026-11-29"
     },
     {
       "number": 9,
