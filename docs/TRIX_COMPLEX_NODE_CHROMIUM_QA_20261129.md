@@ -108,3 +108,18 @@ Run: `npm run build:web && python scripts/qa/trix_original_app_inmemory_chromium
 **Regression:** [test commit 26679b7](https://github.com/ibraheemodeh/fattet-l3bet/commit/26679b7977ebffb996d0e34f6948555e37d4d5dd) adds `test/trix-complex-draw-outcome-regression.test.cjs`: two-way individual draw, unique individual winner, three-way individual draw, unique partnership winner, and equal partnership team scores. Test states reach the actual final Trix sequence play and `end()`, with score conservation.
 
 **Actually executed on fetched current Git blobs** (engine `71fbd2b31b2e812c874d69cd999b2203ffabec65`, new test `0af7986298518b291adddfa9efcf8b2f811bf81e`): all **5/5 new tests PASS** in isolated V8 with a small `node:test` / `assert` adapter; the existing **500-match independent oracle PASS** in the same V8 runner against the patched engine, covering moves, doubles, trick winners, sequence and conservation. This was **NOT** an official Node `node --test` execution, nor full-repo CI/Chromium. Game 04 remains `IN_PROGRESS` until original-app Chromium/native `localStorage` evidence and the remaining acceptance gates are satisfied.
+
+## 29 November — actual app result-record regression (Game 04)
+
+The previous engine fix for ties was now checked through the **actual original `src/app.js` save/after/record/render event path** (not merely via engine state). Four seeded final-sequence scenarios were executed using the current GitHub source blobs with mocked DOM and storage:
+
+1. Individual 2-player tie at top: record `draw=true`, `won=false`.
+2. Individual unique human winner: record `draw=false`, `won=true`.
+3. Partnership win by seats 0 and 2: record `draw=false`, `won=true`.
+4. Partnership equal team totals: record `draw=true`, `won=false`.
+
+**4/4 PASS** in isolated V8 with a Node API adapter; each included original app restore-banner click, actual final-card click callback, one result record, and zero logged render errors. New persistent test: [`test/trix-complex-original-app-draw-record-regression.test.cjs`](https://github.com/ibraheemodeh/fattet-l3bet/blob/feature/rules-audit-50-20261126/test/trix-complex-original-app-draw-record-regression.test.cjs), [commit `bffc840`](https://github.com/ibraheemodeh/fattet-l3bet/commit/bffc8407553941fef4d2dbfabb17e5da194ab11d). Git blobs: app `3ac22de281092c062535d1617593b58b96854750`, engine `71fbd2b31b2e812c874d69cd999b2203ffabec65`, regression `f7128d36dd98f86143e3465eb59b6df20d443d4f`.
+
+**Browser probe:** an actual Chromium test with a minimal HTML document confirmed that `page.set_content`, inline JavaScript modules and a memory-backed storage adapter operate as expected. However a navigation intercepted via Playwright `page.route(...fulfill)` still returned `net::ERR_BLOCKED_BY_ADMINISTRATOR`: this environment **does not permit native-origin navigation**, even if the response body is provided locally. This probe was on synthetic HTML, **not the product UI**. The original-app Chromium full-game test and true native-storage reload remain **NOT RUN**.
+
+**Decision:** Game 04 remains `IN_PROGRESS`. No partial acceptance, game 05 not started, CI/Edge final checks remain open.
