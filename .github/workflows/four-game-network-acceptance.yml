@@ -12,7 +12,7 @@ on:
       - 'scripts/qa/network_four_browser_clients.py'
       - 'test/network-four-client-rounds.test.cjs'
       - 'test/network-four-games-api.test.cjs'
-      - 'test/network-reboot-auth-race.test.cjs test/network-production-security.test.cjs'
+      - 'test/network-reboot-auth-race.test.cjs'
       - 'test/network-production-security.test.cjs'
       - 'test/network-adversarial-security.test.cjs'
       - 'test/network-trix-closed-doubling-secrecy.test.cjs'
