@@ -70,3 +70,23 @@ Therefore **IN_PROGRESS** remains appropriate. No main/Windows changes or merges
 - **Blocked here**: Chromium is installed, but this sandbox's policy returns `net::ERR_BLOCKED_BY_ADMINISTRATOR` for `file://`, `http://localhost`, `http://127.0.0.1`, external URLs, and `data:` navigations; network restriction is independent of repository Actions. Therefore the runner's browser assertions **have NOT been executed on original app** and must not be marked PASS.
 
 The game remains **IN_PROGRESS** until an original app, native-browser-storage, responsive-layout Chromium run succeeds. #33 remains a separate final CI blocker.
+
+## 29 November — Jawaker 2025 closed doubling regression fixed (Game 04)
+
+Official rules were checked against:
+- https://blog.jawaker.com/trix-complex-rules/ (K♥/Queens doubling, score transfer)
+- https://blog.jawaker.com/en/closed-doubling-en/ (**14 November 2025 update**: doubled cards are secret until the round starts)
+
+**Fail-first evidence:** two local Node tests against the old engine failed because `s.doubles` immediately showed declared cards during the four-player doubling phase.
+
+**Implementation:** engine commit [`a193bf0`](https://github.com/ibraheemodeh/fattet-l3bet/commit/a193bf04c224e17bb83d64b123a6f88b0d2d4ed8) adds a pending `s.pendingDoubles` buffer for `trix-complex` and `trix-complex-partner`. `s.doubles` stays empty until all four declarations are completed; when the phase switches to `play`, choices are revealed in the engine and scoring is unchanged. The buffer is JSON-serializable to support intermediate save/reload. Other variants are intentionally unchanged pending their **own** parity audits.
+
+**Tests updated/added:** [`00b0349`](https://github.com/ibraheemodeh/fattet-l3bet/commit/00b03497d77e171c47841e743a095b00f63c388d) (500-match independent oracle), [`08d3c2c`](https://github.com/ibraheemodeh/fattet-l3bet/commit/08d3c2c7a4e5811ebbd3027d15b934aecb4e32ac) (contract reveal timing), [`c0abc12`](https://github.com/ibraheemodeh/fattet-l3bet/commit/c0abc12c1de2ad5d0bbce65c5658ba1bec163341) (2025 closed-double regression, individual/partnership and JSON roundtrip).
+
+**Actually executed (after patch):**
+- Node v22.16.0: **7/7 PASS** — 500-match independent oracle, 50-match all-doubled conservation, 50-match JSON interruption/replay, and four new closed-doubling tests. Exact Git blobs for tested engine (`18a78f0c8b53e2631ef7d3b2aa0d3f7164e0bac1`), 500-match test (`63aa883e4e9468a3de798b73adc4537ea06b5ba4`), and new closed-doubling regression (`0a7f3193816de831c1a6d4877f13741ba0ede3c3`) were verified locally.
+- V8 using **exact current GitHub files** and an assertion shim: **8/8 PASS** — contract validation, closed reveal, and updated 500-match oracle. This is not a substitute for Node integration or Chromium.
+- Standalone HTML QA harness was rebuilt with the **updated engine**; Chromium `page.set_content` smoke verification at 320,375,768,1366,1920: **5/5 PASS**, 3 UI clicks and one completed 8-contract match per viewport, no JS errors/overflow. The storage is still **a shim**, not browser-native.
+- Original product app `src/app.js` has **not** been tested end-to-end in native Chromium on a real origin, because browser navigation is administratively blocked. The patched full-repo `npm test` + `build:web` + Edge CI remain pending.
+
+**Acceptance: IN_PROGRESS**. This closed-doubling improvement is *not* a claim of final/100% Jawaker parity or UI approval. No changes to main, Windows, or merges.
