@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
 KEY = 'fattet-l3bet-v1'
-SHA = '370bbadf70379fa7eced7630184243b7ae814731'
+SHA = 'e0b030be7dead64cd4a645cad3ca24843226131e'
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
