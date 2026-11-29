@@ -1,0 +1,154 @@
+"""Actual Chromium / Edge UI contract stress: native localStorage, nonempty closed doubling.
+
+Run after installing Python playwright browser:
+    python scripts/qa/trix_real_doubling_browser_gate.py
+Use QA_BROWSER=edge for actual Microsoft Edge. No mocks, no JS game-engine patch.
+"""
+import http.server
+import json
+import os
+import pathlib
+import socketserver
+import threading
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+HTML = ROOT / 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
+KEY = 'fattet-l3bet-v1'
+SHA = '370bbadf70379fa7eced7630184243b7ae814731'
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        pass
+
+
+def state(page):
+    return page.evaluate("""key => JSON.parse(localStorage.getItem(key)).active.state""", KEY)
+
+
+def main():
+    html = HTML.read_text('utf-8')
+    assert SHA in html and 'pendingDoubles' in html
+    class Server(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+    server = Server(('127.0.0.1', 0), lambda *args, **kw:
+                    Handler(*args, directory=str(HTML.parent), **kw))
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = 'http://127.0.0.1:%d/%s' % (server.server_address[1], HTML.name)
+    errors = []
+    summary = {'source_sha': SHA, 'browser': None, 'contract': 'complex',
+               'native_reload': False, 'private_before_reveal': False,
+               'doubled_card': 'H13', 'played_cards': 0, 'steps': 0,
+               'first_contract_score_sum': None, 'errors': []}
+    try:
+        with sync_playwright() as p:
+            choice = os.getenv('QA_BROWSER', 'chromium').lower().strip()
+            assert choice in ('chromium', 'edge', 'firefox', 'webkit')
+            kw = {'headless': True}
+            if choice == 'edge':
+                browser = p.chromium.launch(channel='msedge', **kw)
+            else:
+                if choice == 'chromium' and os.getenv('PLAYWRIGHT_CHROMIUM'):
+                    kw['executable_path'] = os.getenv('PLAYWRIGHT_CHROMIUM')
+                browser = getattr(p, choice).launch(**kw)
+            summary['browser'] = choice
+            try:
+                context = browser.new_context(viewport={'width': 1366, 'height': 900})
+                page = context.new_page()
+                page.on('pageerror', lambda err: errors.append(str(err)))
+                page.clock.install()
+                page.goto(url, wait_until='domcontentloaded')
+                # Fixture is initialized through the REAL production Trix engine
+                # on a genuine localhost origin. We swap cards only to guarantee
+                # human owns the H7 + H13 + S12 stress scenario.
+                page.evaluate("""key => {
+                    const s=Trix.create({variant:'trix-complex',
+                        complex:true,partner:false,closedDoubling:true});
+                    for(const id of ['H7','H13','S12']) {
+                        const owner=s.hands.findIndex(hand=>hand.some(c=>c.id===id));
+                        if(owner===0)continue;
+                        const from=s.hands[owner].findIndex(c=>c.id===id);
+                        const displaced=s.hands[0][0];
+                        s.hands[0][0]=s.hands[owner][from];
+                        s.hands[owner][from]=displaced;
+                    }
+                    s.king=0;s.turn=0;
+                    const storage={
+                        version:1,
+                        profile:{name:'QA',speed:850,sound:false,theme:'emerald',
+                                 cardStyle:'classic',largeCards:false,handOrder:'suit'},
+                        records:[],favorites:[],
+                        active:{id:'trix-complex',key:'trix-final-qa',
+                                recorded:false,state:s}
+                    };
+                    localStorage.setItem(key,JSON.stringify(storage));
+                }""", KEY)
+                page.reload(wait_until='domcontentloaded')
+                page.locator('[data-action="resume"]').click()
+                assert state(page)['phase'] == 'contract'
+                assert state(page)['king'] == 0
+                page.locator('[data-contract="complex"]').click()
+                s = state(page)
+                assert s['phase'] == 'double' and s['turn'] == 0
+                eligible = page.locator('[name="double-card"][value="H13"]')
+                assert eligible.count() == 1
+                eligible.check()
+                page.locator('[data-action="double"]').click()
+                s = state(page)
+                assert s['pendingDoubles'].get('H13') == 0
+                assert s['doubles'] == {} and s['phase'] == 'double'
+                summary['private_before_reveal'] = True
+                before = json.dumps(s, sort_keys=True, ensure_ascii=False)
+                page.reload(wait_until='domcontentloaded')
+                after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
+                assert after == before, 'Pending closed doubling lost on native reload'
+                page.locator('[data-action="resume"]').click()
+                summary['native_reload'] = True
+                for turn in range(3):
+                    page.clock.fast_forward(1700)
+                    s = state(page)
+                    if turn < 2:
+                        assert s['phase'] == 'double' and s['doubles'] == {}
+                s = state(page)
+                assert s['phase'] == 'play' and s['doubledTurns'] == 4
+                assert s['doubles'].get('H13') == 0
+                assert s['pendingDoubles'] == {}
+                for step in range(1, 2501):
+                    summary['steps'] = step
+                    s=state(page)
+                    if s['phase'] == 'roundEnd':
+                        break
+                    assert s['phase'] in ('play','collect')
+                    if s['turn'] == 0 and s['phase'] == 'play':
+                        legal=page.locator('.hand [data-card]:not([disabled])')
+                        assert legal.count()>0,'No legal human card'
+                        legal.first.click()
+                        summary['played_cards'] += 1
+                    else:
+                        page.clock.fast_forward(1700)
+                    assert not errors, errors
+                else:
+                    raise AssertionError('Doubled complex round stalled')
+                final=state(page)
+                assert final['taken'] == 13
+                assert len(final['history']) == 1
+                assert final['history'][0]['contract'] == 'complex'
+                assert final['hands'] == [[],[],[],[]]
+                assert sum(final['delta']) == -500, 'Doubled penalty not balanced'
+                assert final['delta'][0] >= -425, 'Expected +75 transfer to original H13 owner'
+                summary['first_contract_score_sum'] = sum(final['delta'])
+                summary['errors'] = errors
+                context.close()
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert not errors
+    print(json.dumps(summary, ensure_ascii=False, indent=2))
+    print('PASS: real browser nonempty hidden H13 doubling, reload, reveal, complete complex contract')
+
+
+if __name__ == '__main__':
+    main()
