@@ -14,7 +14,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 const root = path.resolve(__dirname, '../..');
-const sourceCommit = 'e0b030be7dead64cd4a645cad3ca24843226131e';
+const sourceCommit = 'e5fb01642fd53acca04f60c53892550d2b53c161';
 const artifact = 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html';
 const prefix = '<!-- Exact offline bundle snapshot source commit ' + sourceCommit + ' -->\n';
 const load = name => fs.readFileSync(path.join(root, name), 'utf8');

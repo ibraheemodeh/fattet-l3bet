@@ -1,7 +1,7 @@
 """Real-browser acceptance gate for the pinned, self-contained Game 04 HTML.
 
 Source: gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html
-Generated from commit e0b030be7dead64cd4a645cad3ca24843226131e.
+Generated from commit e5fb01642fd53acca04f60c53892550d2b53c161.
 
 Run from repository root:
   python -m playwright install chromium
@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html'
-SOURCE_SHA = 'e0b030be7dead64cd4a645cad3ca24843226131e'
+SOURCE_SHA = 'e5fb01642fd53acca04f60c53892550d2b53c161'
 KEY = 'fattet-l3bet-v1'
 VIEWPORTS = [
     (320, 740), (360, 800), (375, 812), (390, 844), (414, 896),
@@ -128,6 +128,12 @@ def main():
                                     inner: innerWidth,
                                     hands: document.querySelectorAll('.hand [data-card]').length
                                 })""")
+                                score_bidi = page.evaluate("""() => {
+                                    const nodes=[...document.querySelectorAll('.scoreboard .individual-scores b')];
+                                    return nodes.length === 4 && nodes.every(n =>
+                                        getComputedStyle(n).direction === 'ltr');
+                                }""")
+                                assert score_bidi, f'Incorrect negative-score bidi direction at {width}px'
                                 assert view['toolbar'], f'No toolbar at {width}px'
                                 assert view['hands'] == 13, f'Incorrect human hand at {width}px'
                                 assert view['width'] - view['inner'] <= 2, (
