@@ -4,8 +4,9 @@
  * Machine-enforced 50-game final acceptance checker.
  *
  * Default: verifies the evidence registry is internally valid and cannot
- * accidentally claim a final approval without all ten gates.
- * --strict: returns nonzero until EVERY listed game has ten evidence gates.
+ * accidentally claim offline acceptance without its offline gates.
+ * --strict requires 50 game offline approvals. Hosted/public online is
+ * tracked separately and DOES NOT block Games 05-50 from being audited.
  *
  * This is an acceptance PROOF CHECK, not a simulation of missing gameplay.
  */
@@ -38,35 +39,48 @@ for(let i=0;i<50;i++){
    assert.ok(required.every(g=>gates.includes(g)),row.id+' unknown gate');
  }
  const missing=required===null?['RULE_SET_NOT_AUDITED']:required.filter(g=>!row.checks[g]);
- assert.equal(row.fullAccepted,required!==null&&missing.length===0,
-   'game '+row.id+' claims acceptance with missing evidence: '+missing.join(','));
- if(row.fullAccepted)full++;else pending.push({id:row.id,missing:missing.length});
- if(row.status.startsWith('OFFLINE_FINAL'))offline++;
+ const earnedOffline=required!==null&&missing.length===0;
+ assert.equal(typeof row.offlineAccepted,'boolean','missing offlineAccepted '+row.id);
+ assert.equal(row.offlineAccepted,earnedOffline,
+   'offline approval has missing checks '+row.id+' / '+missing.join(','));
+ // Hosted online is a separate release gate, postponed until the 50 games
+ // are finished; it must NEVER be treated as an offline prerequisite.
+ const earnedOnline=gates.every(g=>row.checks[g]===true);
+ assert.equal(row.fullAccepted,earnedOnline,
+   'full online release claim has missing hosted/security checks '+row.id);
+ if(row.fullAccepted)full++;
+ if(row.offlineAccepted)offline++;else pending.push({id:row.id,missing:missing.length});
  if(row.status==='HARD_BLOCKED')blocked++;
  if(!row.referenceUrl)sourceMissing++;
  if(i<4){
    assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'));
-   assert.equal(row.checks.secureHostedHttpsPublic,false,
-    'public HTTPS deployment has not been evidenced');
+   assert.equal(row.status,'FINAL_ACCEPTED_OFFLINE_WEB');
+   assert.equal(row.offlineAccepted,true,'Games 01-04 must pass local acceptance');
  }
- if(i>=4&&!ledger.games.slice(0,4).every(x=>x.fullAccepted)){
-   if(i===4)assert.equal(row.status,'HARD_BLOCKED');
-   assert.equal(row.requiredGates,null,'locked game must not be pre-audited');
-   assert.equal(row.fullAccepted,false,'blocked game accepted prematurely');
-   assert.ok(gates.every(g=>row.checks[g]===false),'games 05-50 are not audited');
+ if(i===4){
+   assert.equal(row.status,row.offlineAccepted?'FINAL_ACCEPTED_OFFLINE_WEB':'IN_PROGRESS_OFFLINE');
+   assert.ok(ledger.games.slice(0,4).every(x=>x.offlineAccepted),
+     'Game05 may only start after first four local approvals');
+   assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'));
  }
+ if(i>=5){
+   assert.equal(row.requiredGates,null,'Games 06-50 must be audited one by one');
+   assert.equal(row.offlineAccepted,false,'unaudited game accepted prematurely');
+   assert.ok(gates.every(g=>row.checks[g]===false),'Games 06-50 remain unaudited');
+ }
+
 }
-const firstFourReady=ledger.games.slice(0,4).every(x=>x.fullAccepted);
-if(!firstFourReady)assert.equal(ledger.games[4].status,'HARD_BLOCKED');
+const firstFourReady=ledger.games.slice(0,4).every(x=>x.offlineAccepted);
+assert.equal(firstFourReady,true,'first four offline acceptances must be complete');
 console.log(JSON.stringify({
  total:ledger.games.length,officialSourceVerified:50-sourceMissing,
- offlineFinal:offline,fullAccepted:full,blockedGame05:blocked,
- notYetFull:pending.length,firstFourFull:firstFourReady,
- mandatoryGates:gates.length
+ offlineFinal:offline,hostedOnlineFull:full,blocked:blocked,
+ notYetOfflineFinal:pending.length,firstFourOfflineFinal:firstFourReady,
+ trackedGates:gates.length
 },null,2));
-console.log('PASS: machine acceptance registry is internally valid; no unsupported final approvals');
+console.log('PASS: offline acceptance registry is internally valid; Game05 is unlocked and no unjustified final approvals');
 if(process.argv.includes('--strict')&&pending.length){
- console.error('FINAL_ACCEPTANCE_BLOCKED: '+pending.length+' games remain unapproved');
+ console.error('OFFLINE_ACCEPTANCE_BLOCKED: '+pending.length+' games remain unapproved');
  for(const x of pending.slice(0,5))console.error(x.id+': '+x.missing+' acceptance gates missing');
  process.exitCode=1;
 }
