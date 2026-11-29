@@ -43,3 +43,15 @@ Important limitations: file:// and localhost navigation are blocked by the brows
 - Separate final gate: issue #33 GitHub Actions runner availability, npm test/build and Edge on the **latest commit**.
 
 No changes to `main`, Windows, or merges. No final acceptance claim.
+
+## 29 November — integration exercising original app.js (new)
+
+A new automated regression was added at `test/trix-complex-original-app-ui-reload-integration.test.cjs` (commit `e233cea`).
+
+- Fetched and executed **exact original `src/app.js`** blob `3ac22de281092c062535d1617593b58b96854750` in a JavaScript V8 isolated runtime with a small **mock DOM** and memory-backed `localStorage`; also fetched actual `src/catalog.js` blob `0f9850a531b81dee18902fa8232a2cf7f92827e2`, Cards and Trix engines.
+- Used the application's **real registered click event handler**, real `render()`, `schedule()`, `save()`, boot restore logic and bot scheduling, rather than the previous standalone QA interface.
+- **PASS:** 5 complete 8-contract human/bot matches; over 500 user-event actions and 75+ completely new application boot/restore/resume cycles, with all phases covered. Each round checked rendered game toolbar, all other players' hidden card IDs not present in playable hand buttons, save/reload equality, no `render()` errors, end-of-game records and score conservation.
+- The exact test file was executed in V8 with `node:test`, `node:assert/strict`, `node:fs` and `node:path` substituted by a minimal compatible harness. The same new test has **NOT** been executed using Node itself; original product app was **NOT** loaded in Chromium.
+- The mock cannot prove actual browser event propagation, layout, real `localStorage` persistence, accessibility or viewport fidelity. Chromium native and full app remain outstanding. No approval transition.
+
+Therefore **IN_PROGRESS** remains appropriate. No main/Windows changes or merges.
