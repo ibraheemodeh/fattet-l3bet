@@ -38,8 +38,10 @@ for(let i=0;i<50;i++){
    assert.ok(Array.isArray(required)&&required.length>0);
    assert.ok(required.every(g=>gates.includes(g)),row.id+' unknown gate');
  }
- const missing=required===null?['RULE_SET_NOT_AUDITED']:required.filter(g=>!row.checks[g]);
+ const unresolved=Array.isArray(row.knownRulesDiffs)?row.knownRulesDiffs:[];
+ const missing=required===null?['RULE_SET_NOT_AUDITED',...unresolved]:[...required.filter(g=>!row.checks[g]),...unresolved];
  const earnedOffline=required!==null&&missing.length===0;
+ if(row.checks.officialRulesSource)assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'),row.id+' missing official source');
  assert.equal(typeof row.offlineAccepted,'boolean','missing offlineAccepted '+row.id);
  assert.equal(row.offlineAccepted,earnedOffline,
    'offline approval has missing checks '+row.id+' / '+missing.join(','));
