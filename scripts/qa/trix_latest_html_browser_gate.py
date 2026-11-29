@@ -30,6 +30,9 @@ VIEWPORTS = [
     (850, 900), (1366, 768), (1920, 1080)
 ]
 MATCH_COUNT = 3
+SCREENSHOT_WIDTHS = (320, 390, 768, 1366, 1920)
+SCREENSHOTS = ROOT / 'qa-evidence' / 'trix-04'
+
 
 
 class Handler(http.server.SimpleHTTPRequestHandler):
@@ -136,6 +139,7 @@ def main():
                             page.set_viewport_size({'width': 1366, 'height': 900})
 
                         reload_phases = set()
+                        screenshots_taken = set()
                         clicks = 0
                         for step in range(1, 9501):
                             s = state(page)
@@ -143,6 +147,18 @@ def main():
                             if s['phase'] == 'over':
                                 break
                             phase = s['phase']
+                            # Real screenshots of the active game state, not a
+                            # mock screenshot or contract-only start screen.
+                            if match_number == 1 and phase in ('play', 'sequence') and phase not in screenshots_taken:
+                                SCREENSHOTS.mkdir(parents=True, exist_ok=True)
+                                for width in SCREENSHOT_WIDTHS:
+                                    page.set_viewport_size({'width': width, 'height': 900})
+                                    page.screenshot(
+                                        path=str(SCREENSHOTS / ('%s-%s-%d.png' % (name, phase, width))),
+                                        full_page=True
+                                    )
+                                page.set_viewport_size({'width': 1366, 'height': 900})
+                                screenshots_taken.add(phase)
                             if s.get('closedDoubling') and phase == 'double' and s['doubledTurns'] < 4:
                                 assert s['doubles'] == {}, 'Closed doubling shown too early'
                             if phase in ('contract', 'double', 'play', 'sequence') and phase not in reload_phases:
