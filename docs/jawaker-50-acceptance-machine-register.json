@@ -453,10 +453,10 @@
       "number": 15,
       "id": "kasra",
       "name": "كسرة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/kasra-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -468,8 +468,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Kasra official rules verified (2026-11-29): 4 players, 4 kingdoms, four contracts Complex, Tarneeb, final two tricks, Trix; source-backed acceptance tests pending. In particular Tarneeb +10 per trick and 12th/13th -60/-70 must be independent golden-checked."
     },
     {
       "number": 16,
