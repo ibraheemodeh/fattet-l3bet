@@ -1,0 +1,221 @@
+"""Real-browser acceptance gate for the pinned, self-contained Game 04 HTML.
+
+Source: gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html
+Generated from commit 370bbadf70379fa7eced7630184243b7ae814731.
+
+Run from repository root:
+  python -m playwright install chromium
+  python scripts/qa/trix_latest_html_browser_gate.py
+
+For installed Firefox, WebKit or Edge use QA_BROWSER=firefox/webkit/edge.
+This requires navigation to 127.0.0.1 to be allowed. Unlike V8/mock-DOM
+checks, this exercises REAL browser events, DOM, and native localStorage.
+Do not mark PASS if the browser is not installed or localhost is blocked.
+"""
+import http.server
+import json
+import os
+import pathlib
+import socketserver
+import threading
+from playwright.sync_api import sync_playwright
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+HTML = ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html'
+SOURCE_SHA = '370bbadf70379fa7eced7630184243b7ae814731'
+KEY = 'fattet-l3bet-v1'
+VIEWPORTS = [
+    (320, 740), (360, 800), (375, 812), (390, 844), (414, 896),
+    (560, 850), (650, 850), (651, 850), (700, 850), (768, 900),
+    (850, 900), (1366, 768), (1920, 1080)
+]
+MATCH_COUNT = 3
+
+
+class Handler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *_):
+        return
+
+
+def state(page):
+    return page.evaluate("""key => {
+        const data = JSON.parse(localStorage.getItem(key) || 'null');
+        return data && data.active && data.active.state;
+    }""", KEY)
+
+
+def record(page):
+    return page.evaluate("""key => {
+        const data = JSON.parse(localStorage.getItem(key) || 'null');
+        return data && data.records || [];
+    }""", KEY)
+
+
+def launch(playwright):
+    choice = os.environ.get('QA_BROWSER', 'chromium').lower().strip()
+    if choice not in ('chromium', 'firefox', 'webkit', 'edge'):
+        raise ValueError('QA_BROWSER must be chromium, firefox, webkit or edge')
+    kw = {'headless': True}
+    if choice == 'edge':
+        return choice, playwright.chromium.launch(channel='msedge', **kw)
+    if choice == 'chromium' and os.environ.get('PLAYWRIGHT_CHROMIUM'):
+        kw['executable_path'] = os.environ['PLAYWRIGHT_CHROMIUM']
+    return choice, getattr(playwright, 'chromium' if choice == 'edge' else choice).launch(**kw)
+
+
+def main():
+    if not HTML.is_file():
+        raise RuntimeError('Offline HTML file missing: ' + str(HTML))
+    html = HTML.read_text(encoding='utf-8')
+    if SOURCE_SHA not in html:
+        raise AssertionError('HTML was not built from the required source snapshot')
+    if 'تعادل، انتهت المباراة' not in html or 'pendingDoubles' not in html:
+        raise AssertionError('Offline HTML is missing required current fixes')
+
+    class Server(socketserver.ThreadingTCPServer):
+        allow_reuse_address = True
+
+    server = Server(
+        ('127.0.0.1', 0),
+        lambda *args, **kwargs: Handler(*args, directory=str(HTML.parent), **kwargs)
+    )
+    threading.Thread(target=server.serve_forever, daemon=True).start()
+    url = 'http://127.0.0.1:%d/%s' % (server.server_address[1], HTML.name)
+    report = {
+        'source_commit': SOURCE_SHA,
+        'file': str(HTML.relative_to(ROOT)),
+        'browser': None,
+        'native_storage': True,
+        'viewport_results': [],
+        'matches': [],
+        'page_errors': []
+    }
+    try:
+        with sync_playwright() as playwright:
+            name, browser = launch(playwright)
+            report['browser'] = name
+            try:
+                for match_number in range(1, MATCH_COUNT + 1):
+                    # New browser context resets native storage and is independent
+                    # of other matches; page.reload retains the same origin.
+                    context = browser.new_context(
+                        viewport={'width': 1366, 'height': 900},
+                        locale='ar'
+                    )
+                    page = context.new_page()
+                    errors = []
+                    page.on('pageerror', lambda err: errors.append(str(err)))
+                    page.clock.install()
+                    try:
+                        page.goto(url, wait_until='domcontentloaded', timeout=15000)
+                        page.locator('[data-page="library"]').first.click()
+                        page.locator('[data-launch="trix-complex"]').first.click()
+                        start = state(page)
+                        assert start is not None and start['variant'] == 'trix-complex'
+                        assert len(start['hands']) == 4
+                        assert sorted(len(hand) for hand in start['hands']) == [13] * 4
+                        assert len(set(card['id'] for hand in start['hands'] for card in hand)) == 52
+
+                        if match_number == 1:
+                            for width, height in VIEWPORTS:
+                                page.set_viewport_size({'width': width, 'height': height})
+                                view = page.evaluate("""() => ({
+                                    toolbar: !!document.querySelector('.game-toolbar'),
+                                    width: document.documentElement.scrollWidth,
+                                    inner: innerWidth,
+                                    hands: document.querySelectorAll('.hand [data-card]').length
+                                })""")
+                                assert view['toolbar'], f'No toolbar at {width}px'
+                                assert view['hands'] == 13, f'Incorrect human hand at {width}px'
+                                assert view['width'] - view['inner'] <= 2, (
+                                    f'Horizontal page overflow at {width}px: {view}'
+                                )
+                                report['viewport_results'].append({
+                                    'width': width, 'height': height, 'status': 'PASS'
+                                })
+                            page.set_viewport_size({'width': 1366, 'height': 900})
+
+                        reload_phases = set()
+                        clicks = 0
+                        for step in range(1, 9501):
+                            s = state(page)
+                            assert s, 'Browser lost active game from native localStorage'
+                            if s['phase'] == 'over':
+                                break
+                            phase = s['phase']
+                            if s.get('closedDoubling') and phase == 'double' and s['doubledTurns'] < 4:
+                                assert s['doubles'] == {}, 'Closed doubling shown too early'
+                            if phase in ('contract', 'double', 'play', 'sequence') and phase not in reload_phases:
+                                before = json.dumps(s, sort_keys=True, ensure_ascii=False)
+                                page.reload(wait_until='domcontentloaded')
+                                after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
+                                assert before == after, f'Native storage reload altered {phase}'
+                                page.locator('[data-action="resume"]').first.click()
+                                reload_phases.add(phase)
+                                s = state(page)
+                            shown = page.locator('.hand [data-card]').evaluate_all(
+                                'nodes => nodes.map(node => node.dataset.card)'
+                            )
+                            allowed = {c['id'] for c in s['hands'][0]}
+                            assert set(shown).issubset(allowed), 'Hidden opponent card in player hand'
+                            if s['phase'] == 'roundEnd':
+                                page.locator('[data-action="next-round"]').first.click()
+                                clicks += 1
+                            elif s['turn'] == 0 and s['phase'] == 'contract':
+                                page.locator(f'[data-contract="{s["remaining"][0]}"]').first.click()
+                                clicks += 1
+                            elif s['turn'] == 0 and s['phase'] == 'double':
+                                page.locator('[data-action="double"]').first.click()
+                                clicks += 1
+                            elif s['turn'] == 0 and s['phase'] in ('play', 'sequence'):
+                                legal = page.locator('.hand [data-card]:not([disabled])')
+                                if legal.count():
+                                    legal.first.click()
+                                else:
+                                    assert s['phase'] == 'sequence', 'Trick move has no legal card'
+                                    page.locator('[data-action="pass"]').first.click()
+                                clicks += 1
+                            else:
+                                page.clock.fast_forward(1600)
+                            assert not errors, 'Browser JavaScript error: ' + str(errors)
+                        else:
+                            raise AssertionError('Full eight-contract match exceeded step limit')
+
+                        end = state(page)
+                        assert end['phase'] == 'over'
+                        assert len(end['history']) == 8
+                        assert sum(end['scores']) == 0
+                        assert sum(x['contract'] == 'complex' for x in end['history']) == 4
+                        assert sum(x['contract'] == 'sequence' for x in end['history']) == 4
+                        assert {'contract', 'double', 'play', 'sequence'} <= reload_phases
+                        records = record(page)
+                        assert len(records) == 1, 'Expected exactly one completed-game record'
+                        assert bool(records[0]['draw']) == bool(end.get('draw', False))
+                        report['matches'].append({
+                            'number': match_number, 'result': 'PASS', 'contracts': 8,
+                            'clicks': clicks, 'native_reload_phases': sorted(reload_phases),
+                            'steps': step, 'scores': end['scores']
+                        })
+                    except Exception as exc:
+                        report['matches'].append({
+                            'number': match_number, 'result': 'FAIL', 'error': str(exc)
+                        })
+                        raise
+                    finally:
+                        report['page_errors'] += errors
+                        context.close()
+            finally:
+                browser.close()
+    finally:
+        server.shutdown()
+        server.server_close()
+        print(json.dumps(report, ensure_ascii=False, indent=2))
+
+    assert len(report['matches']) == MATCH_COUNT
+    assert len(report['viewport_results']) == len(VIEWPORTS)
+    assert not report['page_errors']
+    print('PASS: 3 complete matches, 13 viewports, native browser storage/reload')
+
+
+if __name__ == '__main__':
+    main()
