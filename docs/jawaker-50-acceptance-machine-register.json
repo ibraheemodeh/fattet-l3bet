@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Public online HTTPS deferred until 50 offline games. Games 01–09 are FINAL_ACCEPTED_OFFLINE_WEB. Game10 Saudi Hand is next and must earn independent published-rule oracle, complete Chromium/Edge bot matches and CI before acceptance.",
+  "policy": "Public online HTTPS deferred until 50 offline games. Games 01–10 are FINAL_ACCEPTED_OFFLINE_WEB with published-rule scope and specifically disclosed Game10 deadlock fallback. Game11 Saudi Hand Partnership next, independent 500-match oracle and Chromium/Edge checks required.",
   "games": [
     {
       "number": 1,
@@ -298,12 +298,12 @@
       "number": 10,
       "id": "hand-saudi",
       "name": "هاند سعودي",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/hand-saudi-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -313,8 +313,23 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-29",
+      "unverifiedHouseFallback": "Saudi Hand: after 3 stock recycles with no end, locally end unresolved round at zero score to prevent infinite loop; official Jawaker deadlock handling not published.",
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/hand-saudi-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249712037",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "browserSourceSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72",
+        "report": "docs/GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+      }
     },
     {
       "number": 11,
