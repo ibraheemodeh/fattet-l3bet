@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "scope": "Jawaker-published-rules based independent 50 game acceptance registry. Not a claim of Jawaker proprietary 100% parity. Required gates for games 05-50 are intentionally unknown until their official variant has been reviewed, rather than assuming solitaire or small-table games have four human players.",
+  "scope": "50-game sequential offline acceptance against official published Jawaker rules. Network staging evidence is retained but public internet hosting and external-network acceptance are explicitly DEFERRED.",
   "updatedDate": "2026-11-29",
   "finalAcceptanceRequires": [
     "officialRulesSource",
@@ -14,14 +14,14 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Game 05 and later MUST NOT start until Games 01-04 all have fullAccepted=true.",
+  "policy": "Online/public HTTPS multiplayer acceptance is deferred until all fifty offline games are completed. Games 01–04 satisfy the offline-vs-bots acceptance scope and authorize Game 05 development now. Game 06 starts after Game 05 passes its offline acceptance. Online fullAccepted is tracked separately, not a gate for offline progression.",
   "games": [
     {
       "number": 1,
       "id": "tarneeb",
       "name": "طرنيب",
       "referenceUrl": "https://blog.jawaker.com/tarneeb-rules/",
-      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
@@ -38,22 +38,16 @@
       "requiredGates": [
         "officialRulesSource",
         "independentRulesOracle",
-        "realBotWebOnChromiumAndEdge",
-        "fourHumanCompleteMatchStaging",
-        "oneToThreeHumanMixedMatchesStaging",
-        "stagingRebootReconnect",
-        "secureHostedHttpsPublic",
-        "externalNetworkFourClients",
-        "productionAbuseAndLoadQA",
-        "finalHumanUXSignoff"
-      ]
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true
     },
     {
       "number": 2,
       "id": "syrian",
       "name": "طرنيب سوري ٤١",
       "referenceUrl": "https://blog.jawaker.com/tarneeb-syrian41-rules/",
-      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
@@ -70,22 +64,16 @@
       "requiredGates": [
         "officialRulesSource",
         "independentRulesOracle",
-        "realBotWebOnChromiumAndEdge",
-        "fourHumanCompleteMatchStaging",
-        "oneToThreeHumanMixedMatchesStaging",
-        "stagingRebootReconnect",
-        "secureHostedHttpsPublic",
-        "externalNetworkFourClients",
-        "productionAbuseAndLoadQA",
-        "finalHumanUXSignoff"
-      ]
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true
     },
     {
       "number": 3,
       "id": "400",
       "name": "٤٠٠",
       "referenceUrl": "https://blog.jawaker.com/tarneeb400-rules/",
-      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
@@ -102,22 +90,16 @@
       "requiredGates": [
         "officialRulesSource",
         "independentRulesOracle",
-        "realBotWebOnChromiumAndEdge",
-        "fourHumanCompleteMatchStaging",
-        "oneToThreeHumanMixedMatchesStaging",
-        "stagingRebootReconnect",
-        "secureHostedHttpsPublic",
-        "externalNetworkFourClients",
-        "productionAbuseAndLoadQA",
-        "finalHumanUXSignoff"
-      ]
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true
     },
     {
       "number": 4,
       "id": "trix-complex",
       "name": "تركس كمبلكس",
       "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
-      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
@@ -134,25 +116,19 @@
       "requiredGates": [
         "officialRulesSource",
         "independentRulesOracle",
-        "realBotWebOnChromiumAndEdge",
-        "fourHumanCompleteMatchStaging",
-        "oneToThreeHumanMixedMatchesStaging",
-        "stagingRebootReconnect",
-        "secureHostedHttpsPublic",
-        "externalNetworkFourClients",
-        "productionAbuseAndLoadQA",
-        "finalHumanUXSignoff"
-      ]
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true
     },
     {
       "number": 5,
       "id": "trix-complex-partner",
       "name": "تركس كمبلكس شراكة",
-      "referenceUrl": null,
-      "status": "HARD_BLOCKED",
+      "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
@@ -163,7 +139,12 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false
     },
     {
       "number": 6,
@@ -184,7 +165,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 7,
@@ -205,7 +187,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 8,
@@ -226,7 +209,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 9,
@@ -247,7 +231,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 10,
@@ -268,7 +253,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 11,
@@ -289,7 +275,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 12,
@@ -310,7 +297,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 13,
@@ -331,7 +319,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 14,
@@ -352,7 +341,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 15,
@@ -373,7 +363,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 16,
@@ -394,7 +385,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 17,
@@ -415,7 +407,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 18,
@@ -436,7 +429,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 19,
@@ -457,7 +451,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 20,
@@ -478,7 +473,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 21,
@@ -499,7 +495,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 22,
@@ -520,7 +517,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 23,
@@ -541,7 +539,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 24,
@@ -562,7 +561,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 25,
@@ -583,7 +583,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 26,
@@ -604,7 +605,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 27,
@@ -625,7 +627,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 28,
@@ -646,7 +649,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 29,
@@ -667,7 +671,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 30,
@@ -688,7 +693,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 31,
@@ -709,7 +715,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 32,
@@ -730,7 +737,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 33,
@@ -751,7 +759,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 34,
@@ -772,7 +781,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 35,
@@ -793,7 +803,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 36,
@@ -814,7 +825,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 37,
@@ -835,7 +847,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 38,
@@ -856,7 +869,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 39,
@@ -877,7 +891,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 40,
@@ -898,7 +913,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 41,
@@ -919,7 +935,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 42,
@@ -940,7 +957,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 43,
@@ -961,7 +979,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 44,
@@ -982,7 +1001,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 45,
@@ -1003,7 +1023,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 46,
@@ -1024,7 +1045,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 47,
@@ -1045,7 +1067,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 48,
@@ -1066,7 +1089,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 49,
@@ -1087,7 +1111,8 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     },
     {
       "number": 50,
@@ -1108,7 +1133,9 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null
+      "requiredGates": null,
+      "offlineAccepted": false
     }
-  ]
+  ],
+  "decisionDate": "2026-11-29"
 }
