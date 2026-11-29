@@ -6,9 +6,9 @@
 
 | رقم | اللعبة | ضد الكمبيوتر Offline | اللعب الشبكي الحقيقي | اعتماد المشروع الكامل |
 |---|---|---|---|---|
-| 01 | طرنيب `tarneeb` | `PARTIALLY_APPROVED_OFFLINE` | **غير معتمد** | `BLOCKED` |
-| 02 | طرنيب سوري 41 `syrian` | `PARTIALLY_APPROVED_OFFLINE` | **غير معتمد** | `BLOCKED` |
-| 03 | 400 `400` | `PARTIALLY_APPROVED_OFFLINE` | **غير معتمد** | `BLOCKED` |
+| 01 | طرنيب `tarneeb` | `FINAL_ACCEPTED_OFFLINE_WEB` | **غير معتمد** | `BLOCKED` |
+| 02 | طرنيب سوري 41 `syrian` | `FINAL_ACCEPTED_OFFLINE_WEB` | **غير معتمد** | `BLOCKED` |
+| 03 | 400 `400` | `FINAL_ACCEPTED_OFFLINE_WEB` | **غير معتمد** | `BLOCKED` |
 | 04 | تركس كمبلكس فردي `trix-complex` | `FINAL_ACCEPTED` لنسخة HTML المحلية ضد الكمبيوتر فقط | **غير معتمد** | `BLOCKED` |
 | 05 | تركس كمبلكس شراكة | لا عمل عليها قبل الاعتماد الكلي للأربع | **ممنوع البدء** | `HARD_STOP` |
 
@@ -56,3 +56,10 @@
 | خادم إنترنت خارجي HTTPS وتحمّل الشبكات المنفصلة والضغط | **PENDING**، لا نشر عام موثق | [دليل التشغيل](NETWORK_STAGING_RUNBOOK_01_04.md) |
 
 **القرار الحالي:** الإنجاز مثبت ولكن **لا تزال الألعاب 01–04 غير معتمدة كليًا Multiplayer + Bots**؛ فلا تغيير إلى `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` قبل إغلاق بوابات Edge والتخزين والنشر الشبكي وأمن الاستخدام طويل المدى واختبارات المطابقة الخاصة. تبقى اللعبة 05 **HARD_BLOCKED**، ولا يُدمج العمل في `main`.
+
+
+## قرار أحدث 29 نوفمبر 2026 — أول ثلاث ألعاب
+
+تمت ترقية 01 و02 و03 إلى `FINAL_ACCEPTED_OFFLINE_WEB` على أساس اختبار فعلي نهائي [Chromium + Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573): 6/6 مباريات كاملة، 78/78 عرض شاشة، 20 إعادة تحميل native localStorage، بدون أخطاء JS، والتدقيق المستقل للمحرك PASS 22/22. [تقرير الاعتماد](FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md).
+
+**تعريف النطاق:** هذا اعتماد نهائي لنسخة HTML المحلية فقط. حالات اللعب الشبكي للبشر والبوتات نجحت في staging، لكنها **لم تحصل على `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS`** بسبب عدم نشر/اختبار HTTPS عام من شبكات خارجية. [المهمة #41 — بوابة نشر الشبكة والاعتماد الكلي](https://github.com/ibraheemodeh/fattet-l3bet/issues/41). لا تُفتح اللعبة 05 قبل أن تنجح البوابة للأربع.
