@@ -79,12 +79,10 @@ def main():
         for(const [id,targetIndex] of [['H7',0],['H13',1]]){
           const owner=s.hands.findIndex(hand=>hand.some(c=>c.id===id));
           if(owner<0)throw Error('Missing '+id);
-          if(owner!==0){
-           const at=s.hands[owner].findIndex(c=>c.id===id);
-           const prior=s.hands[0][targetIndex];
-           s.hands[0][targetIndex]=s.hands[owner][at];
-           s.hands[owner][at]=prior;
-          }
+          const at=s.hands[owner].findIndex(c=>c.id===id);
+          const prior=s.hands[0][targetIndex];
+          s.hands[0][targetIndex]=s.hands[owner][at];
+          s.hands[owner][at]=prior;
         }
         const cards=s.hands.flat();
         if(cards.length!==52||new Set(cards.map(c=>c.id)).size!==52)
