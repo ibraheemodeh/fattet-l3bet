@@ -183,7 +183,7 @@ test('Game15: 500 seeded complete matches, four kingdoms each, independent move/
       assert.deepEqual(sorted(s.finished),[0,1,2,3]);
      }
     }
-    continue;
+    if(s.phase==='play'||s.phase==='sequence')continue;
    }
    if(s.phase==='collect'){
     const t=s.trick;
