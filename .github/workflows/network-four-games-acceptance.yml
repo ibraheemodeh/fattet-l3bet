@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/network-four-games-acceptance.yml'
       - 'server/multiplayer.cjs'
+      - 'Dockerfile.multiplayer'
+      - 'compose.multiplayer.yml'
       - 'multiplayer/index.html'
       - 'test/network-four-games-api.test.cjs'
       - 'test/network-four-games-complete-matches.test.cjs'
@@ -20,6 +22,24 @@ on:
 permissions:
   contents: read
 jobs:
+  container-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start the nonroot persisted Docker network service
+        run: docker compose -f compose.multiplayer.yml up --build -d
+      - name: Assert HTTP health through loopback-only exposed port
+        run: |
+          for i in $(seq 1 30); do
+            if curl --silent --fail http://127.0.0.1:8787/api/health; then exit 0; fi
+            sleep 1
+          done
+          docker compose -f compose.multiplayer.yml logs
+          exit 1
+      - name: Tear down isolated testing container
+        if: always()
+        run: docker compose -f compose.multiplayer.yml down -v
   real-network-http:
     runs-on: ubuntu-latest
     timeout-minutes: 20
