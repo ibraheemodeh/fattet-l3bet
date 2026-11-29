@@ -64,9 +64,20 @@ for(let i=0;i<50;i++){
    assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'));
  }
  if(i>=5){
-   assert.equal(row.requiredGates,null,'Games 06-50 must be audited one by one');
-   assert.equal(row.offlineAccepted,false,'unaudited game accepted prematurely');
-   assert.ok(gates.every(g=>row.checks[g]===false),'Games 06-50 remain unaudited');
+   // The next game may be opened only after its immediate predecessor has
+   // EARNED offline acceptance. Unlike the obsolete Game05 hard-stop, this
+   // does not freeze all Games 06-50. It rejects skipping games and false PASS.
+   if(row.requiredGates!==null){
+     assert.equal(ledger.games[i-1].offlineAccepted,true,
+       'cannot audit Game '+(i+1)+' before predecessor acceptance');
+     assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'),
+       'active game must have a published rules reference');
+     assert.equal(row.status,row.offlineAccepted?
+       'FINAL_ACCEPTED_OFFLINE_WEB':'IN_PROGRESS_OFFLINE');
+   }else{
+     assert.equal(row.offlineAccepted,false,'unaudited game accepted prematurely');
+     assert.ok(gates.every(g=>row.checks[g]===false),'queued game falsely audited');
+   }
  }
 
 }
@@ -78,7 +89,7 @@ console.log(JSON.stringify({
  notYetOfflineFinal:pending.length,firstFourOfflineFinal:firstFourReady,
  trackedGates:gates.length
 },null,2));
-console.log('PASS: offline acceptance registry is internally valid; Game05 is unlocked and no unjustified final approvals');
+console.log('PASS: offline acceptance registry is internally valid; sequential offline games may open only after predecessor PASS; no unjustified final approvals');
 if(process.argv.includes('--strict')&&pending.length){
  console.error('OFFLINE_ACCEPTANCE_BLOCKED: '+pending.length+' games remain unapproved');
  for(const x of pending.slice(0,5))console.error(x.id+': '+x.missing+' acceptance gates missing');
