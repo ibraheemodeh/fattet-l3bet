@@ -65,14 +65,20 @@ def main():
                 page.evaluate("""key => {
                     const s=Trix.create({variant:'trix-complex',
                         complex:true,partner:false,closedDoubling:true});
-                    for(const id of ['H7','H13','S12']) {
+                    const required=['H7','H13','S12'];
+                    const pinned=new Set(required);
+                    for(const id of required) {
                         const owner=s.hands.findIndex(hand=>hand.some(c=>c.id===id));
                         if(owner===0)continue;
                         const from=s.hands[owner].findIndex(c=>c.id===id);
-                        const displaced=s.hands[0][0];
-                        s.hands[0][0]=s.hands[owner][from];
+                        const to=s.hands[0].findIndex(c=>!pinned.has(c.id));
+                        if(to<0)throw Error('No unpinned swap target');
+                        const displaced=s.hands[0][to];
+                        s.hands[0][to]=s.hands[owner][from];
                         s.hands[owner][from]=displaced;
                     }
+                    if(!required.every(id=>s.hands[0].some(c=>c.id===id)))
+                        throw Error('Fixture did not preserve required cards');
                     s.king=0;s.turn=0;
                     const storage={
                         version:1,
