@@ -51,7 +51,7 @@
 | 12 مباراة كاملة بأشكال البشر والبوتات (1 و2 و3 بشر) | **PASS 12/12**، مع محرك سيرفر موحّد لكل لعبة | [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237700824) |
 | تحقق تسجيل الدخول عبر رموز المقاعد، خصوصية الأيدي، منع الدور الخاطئ أو إعادة إرسال حركة قديمة | اختبارات API نجحت للسيناريوهات الأساسية | [اختبار HTTP](../test/network-four-client-rounds.test.cjs) |
 | بناء سيرفر Docker غير جذر وتشغيل HTTP | **PASS** على GitHub | [بوابة Docker والـAPI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237721413) |
-| تشغيل واجهة الشبكة في Microsoft Edge | اختبار مستقل مضاف إلى CI؛ **لا يُعد PASS حتى تظهر نتيجة التشغيل** | [workflow](../.github/workflows/four-game-network-acceptance.yml) |
+| تشغيل الواجهة الشبكية في Chromium وMicrosoft Edge | **PASS**: 4 جلسات مستقلة لكل لعبة، تكملة جولة عبر أزرار الواجهة واستعادة المقعد، **0 JS errors** في المتصفحين | [GitHub Actions SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46237829896) |
 | استرداد الغرف بعد إعادة التشغيل ورفض التزامن | اختبار فعلي مضاف؛ تحقّق من أحدث نتيجة `npm test` قبل القبول | [اختبار الاستعادة](../test/network-reboot-auth-race.test.cjs) |
 | خادم إنترنت خارجي HTTPS وتحمّل الشبكات المنفصلة والضغط | **PENDING**، لا نشر عام موثق | [دليل التشغيل](NETWORK_STAGING_RUNBOOK_01_04.md) |
 
