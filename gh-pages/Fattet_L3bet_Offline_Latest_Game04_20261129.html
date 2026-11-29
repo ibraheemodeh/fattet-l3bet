@@ -1,4 +1,4 @@
-<!-- Exact offline bundle snapshot source commit e0b030be7dead64cd4a645cad3ca24843226131e -->
+<!-- Exact offline bundle snapshot source commit e5fb01642fd53acca04f60c53892550d2b53c161 -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -280,6 +280,15 @@ body[data-page=game] .game-toolbar{position:relative}
     color:#476b67;
     font-weight:650;
   }
+}
+
+/* Trix Complex score numerals remain left-to-right inside Arabic UI:
+   prevent -315 being displayed as 315- in mixed RTL text. */
+body[data-page="game"][data-active-game="trix-complex"] .individual-scores b,
+body[data-page="game"][data-active-game="trix-complex"] .result-scores b{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
 }
 </style>
 </head>
