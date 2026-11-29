@@ -41,7 +41,7 @@ function scoreTrickIndependent(s,previous){
  expected[winner]-=penalty;
  return {winner,expected};
 }
-test('Game07: 500 full seeded partner matches, 10000 contracts, independent tricks + doubling + team winner',()=>{
+test('Game07: 500 full seeded solo matches, 10000 contracts, independent tricks + doubling + solo winner',()=>{
  let totalTricks=0,doubled=0,passed=0,sequences=0,king=0,queens=0;
  for(let seed=1;seed<=500;seed++){
   const rand=seeded(Math.imul(seed,982451653));
@@ -145,7 +145,7 @@ test('Game07: solo winning seats and tie at last sequence, four kingdoms and 20 
  assert.deepEqual(a.winners,[0]);assert.equal(a.draw,false);
  const b=finish([-120,120,0,0]);
  assert.deepEqual(b.winners,[1]);assert.equal(b.draw,false);
- const draw=finish([-50,0,0,150]);
+ const draw=finish([0,-100,0,150]);
  assert.deepEqual(draw.winners,[0,3]);assert.equal(draw.draw,true);
 });
 test('Game07: separate open K and Q doubles, cannot double unrelated cards',()=>{
