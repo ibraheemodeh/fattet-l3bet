@@ -17,6 +17,11 @@ const NAMES=Object.freeze({tarneeb:'طرنيب',syrian:'طرنيب سوري 41',
 const PAGE=fs.readFileSync(path.join(__dirname,'../multiplayer/index.html'),'utf8');
 const secureRandom=()=>crypto.randomInt(0x100000000)/0x100000000;
 const ROOM_LIMIT=200,MAX_BODY=4096,TTL=6*60*60*1000;
+const ABUSE_WINDOW_MS=60_000;
+// Per physical connection IP. Do NOT trust client-supplied X-Forwarded-For.
+// These limits defend open lobby and guessing; normal authenticated game
+// actions are not capped by a low per-IP rate, since NAT rooms share an IP.
+const ABUSE_LIMITS=Object.freeze({create:24,join:96,unauthorized:40});
 function error(status,message){const e=new Error(message);e.status=status;return e;}
 function json(res,status,body){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'});res.end(JSON.stringify(body));}
 function validName(s){if(typeof s!=='string')throw error(400,'اسم اللاعب مطلوب');const n=s.trim().replace(/[\x00-\x1f\x7f]/g,'').slice(0,28);if(!n)throw error(400,'اسم اللاعب فارغ');return n;}
@@ -96,6 +101,32 @@ function action(room,seat,a){
 }
 function createApp(options={}){
  const rooms=new Map();
+ const abuse=new Map();
+ const limits={...ABUSE_LIMITS,...(options.abuseLimits||{})};
+ function meter(req,scope){
+   const limit=limits[scope];
+   if(!Number.isSafeInteger(limit)||limit<1)throw Error('invalid abuse limit '+scope);
+   const now=Date.now(),key=scope+'|'+(req.socket.remoteAddress||'unknown');
+   let item=abuse.get(key);
+   if(!item||now>=item.until){item={until:now+ABUSE_WINDOW_MS,count:0};abuse.set(key,item)}
+   if(item.count>=limit)throw error(429,'طلبات كثيرة؛ حاول لاحقًا');
+   item.count++;
+   // Small opportunistic garbage collection: no persistent timer required.
+   if(abuse.size>5000)for(const [id,entry] of abuse){
+     if(now>=entry.until)abuse.delete(id);
+   }
+ }
+ function requireSameOrigin(req){
+   // An Origin header from a browser must match the public Host forwarded
+   // by the HTTPS reverse proxy. A raw cross-site form POST is not allowed.
+   const header=req.headers.origin;
+   if(header===undefined)return;
+   let url;
+   try{url=new URL(header)}catch{throw error(403,'مصدر الطلب غير مسموح')}
+   if(!['http:','https:'].includes(url.protocol)||
+      url.host!==(req.headers.host||'')||
+      url.username||url.password)throw error(403,'مصدر الطلب غير مسموح');
+ }
  const savePath=options.savePath===undefined?process.env.ROOMS_FILE:options.savePath;
  // This single-process checkpoint is suitable for staging. Production
  // multi-instance rooms require a transactional shared database.
@@ -120,7 +151,11 @@ function createApp(options={}){
   if(room){rooms.delete(code);persist();}
   throw error(404,'الغرفة غير موجودة أو انتهت');
  }return room;}
- function auth(room,session){const i=room.seats.findIndex(s=>s&&!s.bot&&s.token===session);if(i<0)throw error(401,'رمز اللاعب غير صحيح');return i;}
+ function auth(room,session,req){
+   const i=room.seats.findIndex(s=>s&&!s.bot&&s.token===session);
+   if(i<0){meter(req,'unauthorized');throw error(401,'رمز اللاعب غير صحيح')}
+   return i;
+ }
  function touch(room){room.lastActive=Date.now();}
  async function handler(req,res){
    try{
@@ -128,8 +163,13 @@ function createApp(options={}){
      if(req.method==='GET'&&url.pathname==='/'){res.writeHead(200,{'content-type':'text/html; charset=utf-8','cache-control':'no-store','content-security-policy':"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; frame-ancestors 'none'",'referrer-policy':'no-referrer'});res.end(PAGE);return;}
      if(req.method==='GET'&&url.pathname==='/api/health'){json(res,200,{ok:true,rooms:rooms.size,games:Object.keys(ENGINES)});return;}
      if(req.method!=='POST')throw error(404,'المسار غير موجود');
+     requireSameOrigin(req);
+     // Stop cross-site simple form submissions and unexpected payload types.
+     if(!/^application\/json(?:\s*;|\s*$)/i.test(req.headers['content-type']||''))
+       throw error(415,'نوع البيانات يجب أن يكون JSON');
      const a=await body(req);
      if(url.pathname==='/api/rooms'){
+       meter(req,'create');
        if(!Object.hasOwn(ENGINES,a.game))throw error(400,'اختار إحدى الألعاب الأربع');
        if(rooms.size>=ROOM_LIMIT){
          for(const [k,v] of rooms)if(Date.now()-v.lastActive>TTL)rooms.delete(k);
@@ -146,6 +186,7 @@ function createApp(options={}){
      if(!match)throw error(404,'المسار غير موجود');
      const room=lookup(match[1]),cmd=match[2];
      if(cmd==='join'){
+       meter(req,'join');
        if(room.status!=='waiting')throw error(409,'بدأت الغرفة بالفعل');
        const seat=room.seats.findIndex(s=>s===null);
        if(seat<0)throw error(409,'الغرفة ممتلئة');
@@ -153,7 +194,7 @@ function createApp(options={}){
        room.seats[seat]={name:validName(a.name),token:session,bot:false};
        room.revision++;touch(room);persist();json(res,200,{session,...view(room,seat)});return;
      }
-     const seat=auth(room,a.session);
+     const seat=auth(room,a.session,req);
      if(cmd==='view'){json(res,200,view(room,seat));return;}
      if(cmd==='start'){
        if(seat!==0)throw error(403,'صاحب الغرفة فقط يملك بدء اللعب');
