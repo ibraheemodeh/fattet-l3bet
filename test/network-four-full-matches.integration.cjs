@@ -75,7 +75,15 @@ async function roomGame(game){
     assert.equal(s.state.phase,'over');
     assert.ok(s.state.history.length>=1);
     assert.ok(Array.isArray(s.state.winners));
-    assert.deepEqual(s.state.handCounts,[0,0,0,0]);
+    // Trix sequence awards the final +50 place when three players have
+    // emptied their hands; the fourth need not physically discard leftovers.
+    if(game==='trix-complex'){
+      assert.equal(s.state.history.at(-1).contract,'sequence');
+      assert.equal(s.state.finished.length,4);
+      assert.equal(s.state.handCounts.filter(n=>n===0).length,3);
+      assert.ok(s.state.handCounts.filter(n=>n>0).length===1);
+      assert.ok(s.state.handCounts.reduce((a,n)=>a+n,0)<=13);
+    } else assert.deepEqual(s.state.handCounts,[0,0,0,0]);
     for(const player of players){
       const reconnect=await post(r+'view',{session:player.session});
       assert.equal(reconnect.status,'finished');
