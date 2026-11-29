@@ -24,9 +24,9 @@ function trickOracle(trick,doubles,before){
  }
  scores[win]-=fine;return {win,scores};
 }
-test('Trix Complex: independent oracle for moves, tricks, doubling and sequence over 50 complete randomized matches',()=>{
+test('Trix Complex: independent oracle for moves, tricks, doubling and sequence over 500 complete randomized matches',()=>{
  let totalTricks=0,totalDoubles=0,totalPasses=0,totalSequences=0;
- for(let seed=1;seed<=50;seed++){
+ for(let seed=1;seed<=500;seed++){
   const rand=rnd(seed*982451653);
   const s=T.create({variant:'trix-complex',complex:true,partner:false,rand});
   assert.equal(s.king,s.hands.findIndex(h=>h.some(c=>c.id==='H7')));
@@ -75,5 +75,5 @@ test('Trix Complex: independent oracle for moves, tricks, doubling and sequence 
  assert.ok(totalTricks>=2500,'expected 2600 complex tricks');
  assert.ok(totalDoubles>=300,'doubling not exercised sufficiently');
  assert.ok(totalPasses>=100,'sequence passes not exercised sufficiently');
- assert.equal(totalSequences,200,'four sequence contracts per match');
+ assert.equal(totalSequences,2000,'four sequence contracts per match');
 });
