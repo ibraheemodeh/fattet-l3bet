@@ -1,0 +1,61 @@
+name: Jawaker Official Rules - Games 01 to 04 - Golden Acceptance Gates
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/jawaker-official-first-four-parity.yml'
+      - 'test/jawaker-official-first-four-golden-oracles.test.cjs'
+      - 'test/trix-complex-50-seeded-independent-trick-oracle.test.cjs'
+      - 'src/engines/cards.js'
+      - 'src/engines/tarneeb.js'
+      - 'src/engines/individual.js'
+      - 'src/engines/trix.js'
+      - 'docs/JAWAKER_50_GAMES_OFFICIAL_RULES_FULL_ACCEPTANCE_REGISTER_20261129.md'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independently-derived-official-rule-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Jawaker official scoring, auction, doubling, turn and deal fixtures
+        run: |
+          node --test \
+            test/jawaker-official-first-four-golden-oracles.test.cjs \
+            test/trix-complex-50-seeded-independent-trick-oracle.test.cjs
+      - name: Verify indexed catalog of 50 distinct game IDs (not an approval of locked games)
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const rows=require('./src/catalog.js');
+          assert.equal(rows.length,50);
+          assert.equal(new Set(rows.map(r=>r.id)).size,50);
+          assert.deepEqual(rows.slice(0,4).map(r=>r.id),['tarneeb','syrian','400','trix-complex']);
+          assert.equal(rows[4].id,'trix-complex-partner');
+          console.log('PASS: 50 unique catalog identifiers; only Games 01-04 gated for final acceptance');
+          NODE
+  real-http-four-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Four-client authenticated room, private hands, reboot and race
+        run: |
+          node --test \
+            test/network-four-games-api.test.cjs \
+            test/network-four-client-rounds.test.cjs \
+            test/network-reboot-auth-race.test.cjs
+      - name: Four human end-to-end matches and 12 bot-mix matches
+        run: |
+          node --test test/network-four-full-matches.integration.cjs
+          node --test test/network-mixed-full-matches.integration.cjs
