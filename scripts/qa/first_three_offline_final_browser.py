@@ -113,7 +113,7 @@ def play(browser, url, game, screenshots):
                         minimum=(5 if s['scores'][0]>=50 else 4 if s['scores'][0]>=40
                                  else 3 if s['scores'][0]>=30 else 2) if game=='400' else 2
                         bid=max(minimum,13 if 13 not in s['bids'] else minimum)
-                        page.locator('[data-bid="'+str(bid)+'"]').first.click()
+                        page.locator('[data-individual-bid="'+str(bid)+'"]').first.click()
                     report['clicks']+=1
                 elif phase=='trump':
                     page.locator('[data-trump="H"]').first.click()
