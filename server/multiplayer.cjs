@@ -2,7 +2,7 @@
 /*
  * Four-game authoritative online-room service (MVP).
  * Requires Node 22+. Run: node server/multiplayer.cjs
- * Rooms are RAM-only: restarting this process ends all active matches.
+ * Rooms are RAM-only unless ROOMS_FILE points to a protected JSON checkpoint.
  * No account login, matchmaking, production scale guarantees or wager features.
  */
 const http=require('node:http');
@@ -90,9 +90,32 @@ function action(room,seat,a){
   default:throw error(400,'حركة غير معروفة');
  }
 }
-function createApp(){
+function createApp(options={}){
  const rooms=new Map();
- function lookup(code){const room=rooms.get(code);if(!room||Date.now()-room.lastActive>TTL){rooms.delete(code);throw error(404,'الغرفة غير موجودة أو انتهت')}return room;}
+ const savePath=options.savePath===undefined?process.env.ROOMS_FILE:options.savePath;
+ // This single-process checkpoint is suitable for staging. Production
+ // multi-instance rooms require a transactional shared database.
+ function persist(){
+  if(!savePath)return;
+  const parent=path.dirname(savePath);
+  fs.mkdirSync(parent,{recursive:true,mode:0o700});
+  const tmp=savePath+'.'+process.pid+'.tmp';
+  fs.writeFileSync(tmp,JSON.stringify([...rooms.values()]),{mode:0o600});
+  fs.renameSync(tmp,savePath);
+ }
+ if(savePath&&fs.existsSync(savePath)){
+  const raw=JSON.parse(fs.readFileSync(savePath,'utf8'));
+  if(!Array.isArray(raw))throw Error('ROOMS_FILE must contain room array');
+  for(const item of raw){
+   if(!item||typeof item.code!=='string'||!Object.hasOwn(ENGINES,item.game)||
+      !Array.isArray(item.seats)||item.seats.length!==4)continue;
+   if(Date.now()-item.lastActive<=TTL)rooms.set(item.code,item);
+  }
+ }
+ function lookup(code){const room=rooms.get(code);if(!room||Date.now()-room.lastActive>TTL){
+  if(room){rooms.delete(code);persist();}
+  throw error(404,'الغرفة غير موجودة أو انتهت');
+ }return room;}
  function auth(room,session){const i=room.seats.findIndex(s=>s&&!s.bot&&s.token===session);if(i<0)throw error(401,'رمز اللاعب غير صحيح');return i;}
  function touch(room){room.lastActive=Date.now();}
  async function handler(req,res){
@@ -103,7 +126,7 @@ function createApp(){
      if(req.method!=='POST')throw error(404,'المسار غير موجود');
      const a=await body(req);
      if(url.pathname==='/api/rooms'){
-       if(!ENGINES[a.game])throw error(400,'اختار إحدى الألعاب الأربع');
+       if(!Object.hasOwn(ENGINES,a.game))throw error(400,'اختار إحدى الألعاب الأربع');
        if(rooms.size>=ROOM_LIMIT){
          for(const [k,v] of rooms)if(Date.now()-v.lastActive>TTL)rooms.delete(k);
          if(rooms.size>=ROOM_LIMIT)throw error(503,'الغرف ممتلئة');
@@ -113,7 +136,7 @@ function createApp(){
        const room={code,game:a.game,target:[31,41,61].includes(a.target)?a.target:31,
          seats:[{name,token:session,bot:false},null,null,null],status:'waiting',
          revision:1,state:null,createdAt:Date.now(),lastActive:Date.now()};
-       rooms.set(code,room);json(res,201,{session,...view(room,0)});return;
+       rooms.set(code,room);persist();json(res,201,{session,...view(room,0)});return;
      }
      const match=/^\/api\/rooms\/([A-F0-9]{6})\/(join|view|start|action)$/.exec(url.pathname);
      if(!match)throw error(404,'المسار غير موجود');
@@ -124,7 +147,7 @@ function createApp(){
        if(seat<0)throw error(409,'الغرفة ممتلئة');
        const session=crypto.randomBytes(24).toString('hex');
        room.seats[seat]={name:validName(a.name),token:session,bot:false};
-       room.revision++;touch(room);json(res,200,{session,...view(room,seat)});return;
+       room.revision++;touch(room);persist();json(res,200,{session,...view(room,seat)});return;
      }
      const seat=auth(room,a.session);
      if(cmd==='view'){json(res,200,view(room,seat));return;}
@@ -133,13 +156,13 @@ function createApp(){
        if(room.status!=='waiting')throw error(409,'بدأت المباراة');
        if(a.bots===true)for(let i=0;i<4;i++)if(!room.seats[i])room.seats[i]={name:'كمبيوتر '+i,bot:true};
        if(room.seats.some(x=>!x))throw error(409,'أكمل الأربعة مقاعد أو اختر إضافة بوتات');
-       init(room);advance(room);room.revision++;touch(room);json(res,200,view(room,seat));return;
+       init(room);advance(room);room.revision++;touch(room);persist();json(res,200,view(room,seat));return;
      }
      if(!Number.isSafeInteger(a.revision)||a.revision!==room.revision)
        throw error(409,'المباراة تغيرت؛ حدث الصفحة قبل إعادة الحركة');
      if(room.seats[seat].bot)throw error(403,'لا يمكنك اللعب عن البوت');
      try{action(room,seat,a);}catch(e){if(e.status)throw e;throw error(422,e.message)}
-     advance(room);room.revision++;touch(room);json(res,200,view(room,seat));
+     advance(room);room.revision++;touch(room);persist();json(res,200,view(room,seat));
    }catch(e){
      if(!res.headersSent)json(res,e.status||500,{error:e.status?e.message:'خطأ خادم غير متوقع'});
    }
