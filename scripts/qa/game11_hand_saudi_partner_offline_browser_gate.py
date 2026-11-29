@@ -1,4 +1,4 @@
-"""Game 11 Saudi Saudi Hand Partnership — four genuine complete 5-round matches on Chromium/Edge.\nUses DOM buttons, native storage and independently checked published partner score.\n"""
+"""Game 11 Saudi Hand Partnership — four genuine complete 5-round matches on Chromium/Edge.\nUses DOM buttons, native storage and independently checked published partner score.\n"""
 import http.server
 import json
 import os
@@ -100,7 +100,7 @@ def main():
                     try:
                         page.goto(url,wait_until='domcontentloaded',timeout=20000)
                         page.locator('[data-page="library"]').first.click()
-                        page.locator('[data-launch="hand-partner"]').first.click()
+                        page.locator('[data-launch="hand-saudi-partner"]').first.click()
                         assert page.locator('.scoreboard .score-team').count()==2
                         assert 'أنت وليان' in page.locator('.scoreboard').inner_text()
                         s=current(page)
