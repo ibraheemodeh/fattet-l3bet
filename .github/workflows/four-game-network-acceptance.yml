@@ -15,6 +15,7 @@ on:
       - 'test/network-reboot-auth-race.test.cjs'
       - 'test/network-adversarial-security.test.cjs'
       - 'test/network-trix-closed-doubling-secrecy.test.cjs'
+      - 'test/network-multiroom-isolation-load.test.cjs'
       - 'src/engines/**'
   workflow_dispatch:
 permissions:
@@ -30,7 +31,7 @@ jobs:
           node-version: '22'
       - name: Test four independent HTTP clients, bot mixes, auth and illegal moves
         run: |
-          node --test test/network-four-games-api.test.cjs test/network-four-client-rounds.test.cjs test/network-reboot-auth-race.test.cjs test/network-adversarial-security.test.cjs test/network-trix-closed-doubling-secrecy.test.cjs
+          node --test test/network-four-games-api.test.cjs test/network-four-client-rounds.test.cjs test/network-reboot-auth-race.test.cjs test/network-adversarial-security.test.cjs test/network-trix-closed-doubling-secrecy.test.cjs test/network-multiroom-isolation-load.test.cjs
   browser-four-clients:
     runs-on: ubuntu-latest
     timeout-minutes: 30
