@@ -197,6 +197,7 @@ test('Game15: 500 seeded complete matches, four kingdoms each, independent move/
     T.collect(s);
     total.tricks++;
     if(s.phase==='roundEnd'||s.phase==='over')assert.equal(played.size,52);
+    if(s.phase==='play')continue;
    }
    if(s.phase==='roundEnd'||s.phase==='over'){
     const expectedHistory=s.round;
