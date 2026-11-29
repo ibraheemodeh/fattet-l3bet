@@ -61,3 +61,12 @@ Therefore **IN_PROGRESS** remains appropriate. No main/Windows changes or merges
 - تم تشغيل نسخة موسّعة من اختبار التكامل نفسه داخل V8 باستخدام mock DOM وذاكرة localStorage؛ **PASS: 50 مباراة كاملة** للعبة تركس كمبلكس، مع حدود فحص **750+ إعادة تشغيل/استئناف** و**5000+ إجراء بشري**. هذا تشغيل اختبار محاكاة، **ليس تشغيل Node.js الفعلي أو Chromium**.
 - تم تثبيت نفس التوسعة في ملف الاختبار على فرع التطوير: [commit 8380e1a](https://github.com/ibraheemodeh/fattet-l3bet/commit/8380e1ad01792ebfd4a1c55e9c3166572fc3dfb0). لا يوجد تعديل بمحرك اللعبة أو الفرع main.
 - العائق المتبقي قبل الاعتماد الجزئي: تجربة التطبيق الفعلي داخل Chromium/Edge مع التخزين الحقيقي، وأحجام شاشات مختلفة، وفحص مستقل للقواعد الخاصة. الحالة تبقى `IN_PROGRESS`.
+
+## 29 November — expanded Node oracle + real-Chromium acceptance runner
+
+- Expanded the **actual independent Node.js** oracle test from 50 to **500 full randomized matches**. Locally executed `node --test` using exact Git engine blobs; 1/1 test PASS, ~0.55 s, no failures. New test blob `a87d72734ae25546d07ba75e2068c76651170e0d`, commit [`f081912`](https://github.com/ibraheemodeh/fattet-l3bet/commit/f081912e87709db9058a4a857298463d2dff57c4).
+- Created `scripts/qa/trix_real_chromium.py`, commit [`a406ea2`](https://github.com/ibraheemodeh/fattet-l3bet/commit/a406ea29aa80eb58b0f771037c271494d966e9c2). It is an **acceptance harness**, not a passed test result. It builds/serves the original app HTML on localhost, tests 5 viewport sizes, real `localStorage` across reload, one complete interactive human/bot match, score conservation, and JavaScript page errors.
+- Invocation in a normal environment: `npm run build:web && python scripts/qa/trix_real_chromium.py` with Python Playwright and Chromium installed; can set `PLAYWRIGHT_CHROMIUM` to the browser binary. No Windows application build or changes.
+- **Blocked here**: Chromium is installed, but this sandbox's policy returns `net::ERR_BLOCKED_BY_ADMINISTRATOR` for `file://`, `http://localhost`, `http://127.0.0.1`, external URLs, and `data:` navigations; network restriction is independent of repository Actions. Therefore the runner's browser assertions **have NOT been executed on original app** and must not be marked PASS.
+
+The game remains **IN_PROGRESS** until an original app, native-browser-storage, responsive-layout Chromium run succeeds. #33 remains a separate final CI blocker.
