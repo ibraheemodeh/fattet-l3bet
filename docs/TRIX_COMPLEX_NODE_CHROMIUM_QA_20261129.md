@@ -123,3 +123,18 @@ The previous engine fix for ties was now checked through the **actual original `
 **Browser probe:** an actual Chromium test with a minimal HTML document confirmed that `page.set_content`, inline JavaScript modules and a memory-backed storage adapter operate as expected. However a navigation intercepted via Playwright `page.route(...fulfill)` still returned `net::ERR_BLOCKED_BY_ADMINISTRATOR`: this environment **does not permit native-origin navigation**, even if the response body is provided locally. This probe was on synthetic HTML, **not the product UI**. The original-app Chromium full-game test and true native-storage reload remain **NOT RUN**.
 
 **Decision:** Game 04 remains `IN_PROGRESS`. No partial acceptance, game 05 not started, CI/Edge final checks remain open.
+
+## 29 November — real Node.js 22.16.0 rerun against current engine SHA
+
+Local `git clone` could not resolve github.com. To avoid a false positive from reconstructed/modified source, the current GitHub texts were materialized directly into a temporary Node workspace and individually compared with `git hash-object` to the repository's **exact** blob SHAs:
+
+| Source file | Verified blob SHA |
+| --- | --- |
+| `src/engines/cards.js` | `a2bf3e179f8a7f6b3b9d44133bab663321dcb487` |
+| `src/engines/trix.js` | `71fbd2b31b2e812c874d69cd999b2203ffabec65` |
+| `test/trix-complex-50-seeded-independent-trick-oracle.test.cjs` | `63aa883e4e9468a3de798b73adc4537ea06b5ba4` |
+| `test/trix-complex-draw-outcome-regression.test.cjs` | `0af7986298518b291adddfa9efcf8b2f811bf81e` |
+
+**Actually executed, not simulated:** `node --test test/trix-complex-50-seeded-independent-trick-oracle.test.cjs test/trix-complex-draw-outcome-regression.test.cjs` using Node.js **v22.16.0**. TAP: **6 tests PASS, 0 FAIL**; approximately 0.56 seconds on this run. One test exercises **500 complete randomly seeded Trix Complex matches** against an independent oracle covering legal moves, trick scoring, hidden doubling, sequence and total score conservation; the other five validate individual/partnership draw outcome cases.
+
+This upgrades the previously V8-only post-fix evidence to **real Node proof on the patched engine and exact committed test files**. It is still a targeted subset, **not** `npm test` of the full repository, and **not** the full HTML/Chromium, native `localStorage`, Edge or CI. Those remain open before partial/final approval as defined above. **Game 04 remains `IN_PROGRESS`, game 05 not started.**
