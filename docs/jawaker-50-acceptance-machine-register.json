@@ -1,0 +1,1020 @@
+{
+  "schemaVersion": 1,
+  "scope": "Jawaker-published-rules based independent 50 game acceptance registry. Not a claim of Jawaker proprietary 100% parity.",
+  "updatedDate": "2026-11-29",
+  "finalAcceptanceRequires": [
+    "officialRulesSource",
+    "independentRulesOracle",
+    "realBotWebOnChromiumAndEdge",
+    "fourHumanCompleteMatchStaging",
+    "oneToThreeHumanMixedMatchesStaging",
+    "stagingRebootReconnect",
+    "secureHostedHttpsPublic",
+    "externalNetworkFourClients",
+    "productionAbuseAndLoadQA",
+    "finalHumanUXSignoff"
+  ],
+  "policy": "Game 05 and later MUST NOT start until Games 01-04 all have fullAccepted=true.",
+  "games": [
+    {
+      "number": 1,
+      "id": "tarneeb",
+      "name": "طرنيب",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-rules/",
+      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 2,
+      "id": "syrian",
+      "name": "طرنيب سوري ٤١",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-syrian41-rules/",
+      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 3,
+      "id": "400",
+      "name": "٤٠٠",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb400-rules/",
+      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 4,
+      "id": "trix-complex",
+      "name": "تركس كمبلكس",
+      "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
+      "status": "OFFLINE_FINAL_NETWORK_STAGING_VERIFIED",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 5,
+      "id": "trix-complex-partner",
+      "name": "تركس كمبلكس شراكة",
+      "referenceUrl": null,
+      "status": "HARD_BLOCKED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 6,
+      "id": "trix-partner",
+      "name": "تركس شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 7,
+      "id": "trix",
+      "name": "تركس",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 8,
+      "id": "hand",
+      "name": "هاند",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 9,
+      "id": "hand-partner",
+      "name": "هاند شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 10,
+      "id": "hand-saudi",
+      "name": "هاند سعودي",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 11,
+      "id": "hand-saudi-partner",
+      "name": "هاند سعودي شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 12,
+      "id": "banakil",
+      "name": "بناكل",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 13,
+      "id": "complex-cc",
+      "name": "كمبلكس سي سي",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 14,
+      "id": "cc-partner",
+      "name": "سي سي شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 15,
+      "id": "kasra",
+      "name": "كسرة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 16,
+      "id": "kasra-partner",
+      "name": "كسرة شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 17,
+      "id": "kout4",
+      "name": "كوت بو أربعة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 18,
+      "id": "kout6",
+      "name": "كوت بو ستة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 19,
+      "id": "baloot",
+      "name": "بلوت",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 20,
+      "id": "leekha",
+      "name": "ليخة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 21,
+      "id": "bent",
+      "name": "بنت السبيت",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 22,
+      "id": "basra",
+      "name": "بصرة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 23,
+      "id": "egyptian",
+      "name": "طرنيب مصري",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 24,
+      "id": "estimation",
+      "name": "استيميشن",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 25,
+      "id": "jackaroo",
+      "name": "جاكارو",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 26,
+      "id": "jackaroo-complex",
+      "name": "جاكارو كمبلكس",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 27,
+      "id": "dama",
+      "name": "داما",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 28,
+      "id": "tonj",
+      "name": "تونج",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 29,
+      "id": "concan",
+      "name": "كونكان",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 30,
+      "id": "domino",
+      "name": "دومينو",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 31,
+      "id": "domino-partner",
+      "name": "دومينو شراكة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 32,
+      "id": "ronda",
+      "name": "روندة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 33,
+      "id": "saudi-deal",
+      "name": "سعودي ديل",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 34,
+      "id": "monopo-deal",
+      "name": "مونوبو ديل",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 35,
+      "id": "oono",
+      "name": "أونو",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 36,
+      "id": "chess",
+      "name": "شطرنج",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 37,
+      "id": "ludo",
+      "name": "لودو",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 38,
+      "id": "bank",
+      "name": "بنك الحظ",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 39,
+      "id": "mahbooseh",
+      "name": "محبوسة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 40,
+      "id": "tawla31",
+      "name": "طاولة ٣١",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 41,
+      "id": "oldmaid",
+      "name": "الشايب",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 42,
+      "id": "shesh",
+      "name": "شيش بيش",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 43,
+      "id": "sevens",
+      "name": "بنت السبعة",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 44,
+      "id": "batak",
+      "name": "باتاك",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 45,
+      "id": "tito",
+      "name": "تيتو",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 46,
+      "id": "solitaire",
+      "name": "سوليتير",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 47,
+      "id": "oono-plus",
+      "name": "أونو بلس",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 48,
+      "id": "spider",
+      "name": "سوليتير العنكبوت",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 49,
+      "id": "snakes",
+      "name": "الحية والسلم",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    },
+    {
+      "number": 50,
+      "id": "mines",
+      "name": "كاسحة الألغام",
+      "referenceUrl": null,
+      "status": "QUEUED_NOT_AUDITED",
+      "checks": {
+        "officialRulesSource": false,
+        "independentRulesOracle": false,
+        "realBotWebOnChromiumAndEdge": false,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false
+    }
+  ]
+}
