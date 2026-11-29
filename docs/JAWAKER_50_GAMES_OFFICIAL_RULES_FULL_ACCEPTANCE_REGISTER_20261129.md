@@ -4,7 +4,7 @@
 
 **المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
-## معايير موحّدة لا يمكن اختصارها
+**المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
 1. رابط قواعد جواكر رسمي واضح؛ حصر كل شرط قانوني منشور (توزيع، دور، عروض، ورق قانوني، شروط خاصة، نقاط، نهاية/تعادل). أي بند غير منشور يصنّف `UNVERIFIED` ولا يُخترع.
 2. محرك مطابق للقواعد، مع golden-value oracle **مستقل** عن كود المحرك نفسه؛ تغطية حدود النقاط وحالات الفشل والنجاح، مرور وسحب وتدبيل ومضاعفات بحسب اللعبة.
@@ -27,7 +27,7 @@
 | 08 | هاند (`hand`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/2,500 جولة + Chromium/Edge 2–5 لاعبين + إنزال 57 + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 09 | هاند شراكة (`hand-partner`) | [قوانين هاند جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` فقط، وليس اعتماد الشبكة العامة | [اعتماد 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — SHA `77e5071762940244dc42b47fe5b665583456fdf1` |
 | 10 | هاند سعودي (`hand-saudi`) | [قوانين هاند سعودي جواكر](https://blog.jawaker.com/hand-saudi-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` فقط، مع إجراء احترازي محلي غير منشور عند نفاد المخزون | [اعتماد 10](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — SHA `6d64bb3360df8b4d560208b6befe55b8c5db9b72` |
-| 11 | هاند سعودي شراكة (`hand-saudi-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 11 | هاند سعودي شراكة (`hand-saudi-partner`) | [قوانين جواكر الرسمية للشراكة](https://blog.jawaker.com/hand-saudi-partner-rules/) + [القواعد الأساسية](https://blog.jawaker.com/hand-saudi-rules/) | `IN_PROGRESS_OFFLINE` — اختلاف حد افتتاح الفريقين عولج برمجيًا، الاعتماد قيد الفحص | [سجل القواعد والأدلة](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md) — 500 مباراة مستقلة + Chromium/Edge مطلوبة، لا شهادة نهائية بعد |
 | 12 | بناكل (`banakil`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 13 | كمبلكس سي سي (`complex-cc`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 14 | سي سي شراكة (`cc-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
