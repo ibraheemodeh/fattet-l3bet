@@ -152,3 +152,28 @@ This upgrades the previously V8-only post-fix evidence to **real Node proof on t
 **Browser blocker confirmed as administrator policy:** this testing environment has Chromium policy `URLBlocklist: ["*"]`, which blocks all navigation to local or external URLs, including localhost with direct-proxy flags. We did not attempt to bypass this policy. The isolated `page.set_content` approach can help test script logic on a blank page, but cannot establish a genuine origin or native `localStorage` persistence.
 
 **Status remains `IN_PROGRESS`**. Neither original browser product nor native storage has been verified; no transition to partial approval or game 05.
+
+## 29 November — alternative-browser attempt (Firefox, Edge, WebKit)
+
+The user requested a different browser because this environment's managed Chromium has a navigation block. An actual environment check showed:
+
+| Playwright backend | Result here | Reason |
+| --- | --- | --- |
+| `firefox` | NOT RUN | Firefox browser executable is absent (`BrowserType.launch: Executable doesn't exist`) |
+| `webkit` | NOT RUN | WebKit browser executable is absent (same Playwright launch error) |
+| `edge` | NOT RUN | Microsoft Edge distribution is absent (`Chromium distribution 'msedge' is not found`) |
+| `chromium` | BLOCKED for origin navigation | Installed; local/external URL navigation is denied by administrator policy |
+
+Attempting to reach the Playwright browser download CDN also failed DNS resolution (`Could not resolve host: cdn.playwright.dev`), so we could not install Firefox during this run. **No alternative-browser match, storage test, or UI test passed.**
+
+A real change was committed to `scripts/qa/trix_real_chromium.py`: [commit `0e4a77f`](https://github.com/ibraheemodeh/fattet-l3bet/commit/0e4a77fe34056bcf235815d30a3c75ed9d2f1ba1). The same real-HTML/native-localStorage QA can now select `QA_BROWSER=firefox`, `webkit`, `chromium` or `edge` (Playwright's installed Microsoft Edge channel). To run in an unrestricted environment with Node, Python and Playwright:
+
+```sh
+npm run build:web
+python -m playwright install firefox
+QA_BROWSER=firefox python scripts/qa/trix_real_chromium.py
+```
+
+On Windows PowerShell, set `$env:QA_BROWSER='firefox'` before running the Python script. For already-installed Microsoft Edge use `QA_BROWSER=edge` (or PowerShell `$env:QA_BROWSER='edge'`). The script's native `page.reload()`, `localStorage`, viewport and eight-contract assertions remain, and are **not yet verified in Firefox/Edge**.
+
+Decision remains `IN_PROGRESS` for game 04. No change to main, Windows build, or game 05.
