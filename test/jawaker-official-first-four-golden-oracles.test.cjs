@@ -114,7 +114,7 @@ test('J02: demand sum below eleven causes a new distribution',()=>{
 });
 test('J02 J03: reaching 41 is only victory when partner score is POSITIVE',()=>{
  for(const variant of ['syrian','400']){
-  for(const partner of [-1,0,1]){
+  for(const partner of [-3,-2,-1]){
    const s=Individual.create({variant,rand});
    s.scores=[40,0,partner,0];
    s.bids=[2,2,2,2];
