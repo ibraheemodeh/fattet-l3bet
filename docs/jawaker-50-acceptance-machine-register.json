@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Public online networking/HTTPS deferred until 50 local games are accepted. Games 01–05 now have offlineAccepted=true; Game06 is next. In each stage verify published Jawaker rules and independent offline bot/browser QA before approving the next game.",
+  "policy": "Public online networking/HTTPS deferred until 50 local games are accepted. Games 01–06 now have offlineAccepted=true; Game07 Trix Solo is next. Sequential game-specific rule and independent offline/browser QA required to approve each future game.",
   "games": [
     {
       "number": 1,
@@ -158,11 +158,11 @@
       "id": "trix-partner",
       "name": "تركس شراكة",
       "referenceUrl": "https://blog.jawaker.com/trix-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -177,12 +177,15 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "evidence": {
-        "rulesUrl": "https://blog.jawaker.com/trix-rules/",
-        "candidateWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
-        "note": "Node V8 500 matches passed; native Node/Chromium/Edge not yet verified; final approval withheld"
-      }
+        "officialSource": "https://blog.jawaker.com/trix-rules/",
+        "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+        "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46246019268",
+        "sourceBrowserSha": "edba06b495cb427b1266869da9600c2f4693b54b",
+        "report": "docs/GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+      },
+      "verifiedAt": "2026-11-29"
     },
     {
       "number": 7,
