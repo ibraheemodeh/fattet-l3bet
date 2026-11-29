@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–13 FINAL_ACCEPTED_OFFLINE_WEB at individually pinned proof SHAs, public online remains DEFERRED until all 50. Game12 Banakil official Arabic/English rule conflict scoped and disclosed. Game13 Complex CC passed official-rules independent 500 matches (26000 tricks), 815/815 regressions and four real games per browser on Chromium/Edge SHA 27eec77752994774b51c80e5a3f1ed251aa672b2. Game14 CC Partner next; no 100% claim on unpublished Jawaker mechanisms.",
+  "policy": "Games 01–14 FINAL_ACCEPTED_OFFLINE_WEB with documented source-bounded QA. Game14 CC Partner at SHA b9a062304b3f4442929aa597b5eeb78e38c15d44 passed independent 500 partnership games, 26000 trick oracle, team scores/ties, 819/819 regressions and 4 real matches each on Chromium and Edge. Unpublished Jawaker details and network general availability not claimed. Game15 Kasra next. Public online HTTPS deferred until all 50 offline games.",
   "games": [
     {
       "number": 1,
@@ -425,11 +425,11 @@
       "id": "cc-partner",
       "name": "سي سي شراكة",
       "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -444,8 +444,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker published Complex CC variant includes partnership. Game14 four kingdoms/only Complex, opposite seats 0+2 vs 1+3. New independent 500-match oracle and Chromium/Edge full browser gates created and pending confirmed CI success."
+      "offlineAccepted": true,
+      "reviewNotes": "Game14 partnership 500 seeded complete four-kingdom matches, 26000 independently scored tricks and team win/tie golden cases, 819/819 regressions, 4 actual full games each in Chromium and Edge, positive H13 real GUI double; 3/3 Jobs PASS at pinned SHA.",
+      "acceptanceSourceSha": "b9a062304b3f4442929aa597b5eeb78e38c15d44",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46301462347"
     },
     {
       "number": 15,
