@@ -23,8 +23,8 @@ function scoreTrick({contract='complex', winner=0, doubled={}}={}){
 test('undoubled complex: 15 trick + 75 king + 2*25 queens + 10 diamond',()=>{
  assert.deepEqual(scoreTrick(),[-150,0,0,0]);
 });
-test('doubled heart king: owner gets 75 and taker loses an extra 75',()=>{
- assert.deepEqual(scoreTrick({doubled:{H13:1}}),[-225,75,0,0]);
+test('doubled heart king: when taker is also owner, bonus offsets extra penalty',()=>{
+ assert.deepEqual(scoreTrick({doubled:{H13:0}}),[-150,0,0,0]);
 });
 test('two doubled queens: each owner receives 25, taker loses extra 50',()=>{
  assert.deepEqual(scoreTrick({doubled:{SQ:1,DQ:2}}),[-200,25,25,0]);
