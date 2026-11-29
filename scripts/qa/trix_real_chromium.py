@@ -1,6 +1,9 @@
-"""Trix Complex: real Chromium UI QA for the built web app.
-Run: npm run build:web && python scripts/qa/trix_real_chromium.py
-Requires Python Playwright and Chromium. Uses real localStorage, not a shim.
+"""Trix Complex: real browser UI QA for the built web app.
+Run: npm run build:web && QA_BROWSER=firefox python scripts/qa/trix_real_chromium.py
+QA_BROWSER: chromium (default), firefox, webkit or edge (installed Microsoft Edge).
+Install the chosen Playwright browser with: python -m playwright install firefox
+Requires a browser allowed to load localhost; uses NATIVE localStorage and reload.
+PLAYWRIGHT_CHROMIUM optionally selects a custom Chromium binary for QA_BROWSER=chromium.
 """
 import http.server
 import json
@@ -34,13 +37,23 @@ def main():
       lambda *args, **kw: Handler(*args,directory=str(PAGE.parent),**kw))
     threading.Thread(target=server.serve_forever,daemon=True).start()
     url = f'http://127.0.0.1:{server.server_address[1]}/{PAGE.name}'
-    report = {'viewports':[],'steps':0,'human_actions':0,'reloads':0,'js_errors':[]}
+    report = {'viewports':[],'steps':0,'human_actions':0,'reloads':0,'js_errors':[], 'native_localStorage': True}
     try:
         with sync_playwright() as p:
-            chrome = os.environ.get('PLAYWRIGHT_CHROMIUM')
-            launch = {'headless':True}
-            if chrome: launch['executable_path'] = chrome
-            browser = p.chromium.launch(**launch)
+            browser_choice = os.environ.get('QA_BROWSER', 'chromium').strip().lower()
+            if browser_choice not in ('chromium', 'firefox', 'webkit', 'edge'):
+                raise ValueError('QA_BROWSER must be chromium, firefox, webkit or edge')
+            report['browser'] = browser_choice
+            launch = {'headless': True}
+            if browser_choice == 'edge':
+                browser = p.chromium.launch(channel='msedge', **launch)
+            elif browser_choice == 'chromium':
+                chrome = os.environ.get('PLAYWRIGHT_CHROMIUM')
+                if chrome:
+                    launch['executable_path'] = chrome
+                browser = p.chromium.launch(**launch)
+            else:
+                browser = getattr(p, browser_choice).launch(**launch)
             try:
                 page = browser.new_page(viewport={'width':1366,'height':900})
                 page.on('pageerror',lambda err:report['js_errors'].append(str(err)))
