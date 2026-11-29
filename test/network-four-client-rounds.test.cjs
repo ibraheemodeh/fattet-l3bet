@@ -98,6 +98,16 @@ test('network: all four games complete 13-trick round with four separately authe
     if(game==='trix-complex')assert.equal(s.state.history[0].contract,'complex');
     else assert.equal(s.state.history[0].tricks.reduce((sum,n)=>sum+n,0),13);
     assert.ok(['roundEnd','over'].includes(s.state.phase),'round did not end: '+game);
+    if(s.state.phase==='roundEnd'){
+      // A connected guest may not skip everyone else's round scoreboard.
+      const guest=await post(route(code,'action'),{
+        session:players[1].session,revision:s.revision,type:'next'
+      },403);
+      assert.match(guest.error,/صاحب الغرفة/);
+      const before=await post(route(code,'view'),{session:players[0].session});
+      assert.equal(before.revision,s.revision);
+      assert.equal(before.state.phase,'roundEnd');
+    }
     for(const actor of players){
       const reconnect=await post(route(code,'view'),{session:actor.session});
       noLeak(reconnect,reconnect.seat,code);
