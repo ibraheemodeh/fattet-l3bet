@@ -184,3 +184,24 @@ test('Game10: Saudi rising opening threshold follows last committed entry +1, re
  const again=R.create({variant:'hand-saudi',players:4,rand:seeded(101)});
  assert.equal(again.threshold,51,'each five-round hand starts with 51');
 });
+
+
+test('Game10: bounded Saudi stock recycling cannot trap the game in an endless loop',()=>{
+ const rand=seeded(105);
+ const s=R.create({variant:'hand-saudi',players:2,rand});
+ s.phase='draw';s.turn=0;
+ s.discard.push(...s.stock.splice(0));
+ s.stockRecycles=3;
+ assert.ok(s.discard.length>1);
+ checkCards(s);
+ R.draw(s,0,'stock',rand);
+ assert.equal(s.phase,'roundEnd');
+ assert.equal(s.history.length,1);
+ assert.equal(s.history[0].winner,null);
+ assert.deepEqual(s.history[0].delta,[0,0]);
+ checkCards(s);
+ R.next(s,rand);
+ assert.equal(s.stockRecycles,0);
+ assert.equal(s.threshold,51);
+ checkDeal(s,2);
+});
