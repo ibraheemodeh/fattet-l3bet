@@ -11,6 +11,7 @@ on:
       - 'test/network-four-games-complete-matches.test.cjs'
       - 'test/network-room-restart-persistence.test.cjs'
       - 'scripts/qa/four_games_two_browser_network.py'
+      - 'scripts/qa/four_games_four_browser_network.py'
       - 'src/engines/cards.js'
       - 'src/engines/tarneeb.js'
       - 'src/engines/individual.js'
@@ -55,6 +56,8 @@ jobs:
           curl --fail http://127.0.0.1:8787/api/health
       - name: Run four 2-browser HTTP multiplayer rounds and privacy checks
         run: python scripts/qa/four_games_two_browser_network.py
+      - name: Four separate human-browser seats play one complete network round each
+        run: python scripts/qa/four_games_four_browser_network.py
       - name: Upload original responsive two-client UI evidence
         if: always()
         uses: actions/upload-artifact@v4
