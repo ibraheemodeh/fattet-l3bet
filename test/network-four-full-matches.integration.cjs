@@ -18,8 +18,12 @@ function choose(s){
     case 'roundEnd':return {type:'next'};
     case 'bid':
       if(s.game==='tarneeb')return {type:'bid',value:s.state.bidder===null?7:null};
-      // An early bid of 13 ensures every Syrian/400 round meets minimum.
-      return {type:'bid',value:s.state.turn===0?13:2};
+      // Seat 0 bids high to prevent redeals; all others obey the
+      // increasing minimum of 400 at score 30, 40 and 50.
+      if(s.state.turn===0)return {type:'bid',value:13};
+      const score=s.state.scores[s.seat];
+      const minimum=s.game==='400'?(score>=50?5:score>=40?4:score>=30?3:2):2;
+      return {type:'bid',value:minimum};
     case 'trump':return {type:'trump',value:'S'};
     case 'contract':return {type:'contract',value:s.state.remaining[0]};
     case 'double':return {type:'double',cards:[]};
