@@ -361,7 +361,7 @@
       "number": 12,
       "id": "banakil",
       "name": "بناكل",
-      "referenceUrl": null,
+      "referenceUrl": "https://blog.jawaker.com/banakil-rules/",
       "status": "QUEUED_NOT_AUDITED",
       "checks": {
         "officialRulesSource": false,
@@ -377,7 +377,11 @@
       },
       "fullAccepted": false,
       "requiredGates": null,
-      "offlineAccepted": false
+      "offlineAccepted": false,
+      "knownRulesDiffs": [
+        "Official Jawaker Banakil offers 1v1 up to 150 points as well as 4-player partnerships up to 222. Existing rummy engine enforces 4 players for banakil; 1v1 mode remains unimplemented/unverified.",
+        "Game12 is QUEUED_NOT_AUDITED; no independent 500-match/browser acceptance has been run yet."
+      ]
     },
     {
       "number": 13,
