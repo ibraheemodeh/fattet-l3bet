@@ -177,3 +177,40 @@ QA_BROWSER=firefox python scripts/qa/trix_real_chromium.py
 On Windows PowerShell, set `$env:QA_BROWSER='firefox'` before running the Python script. For already-installed Microsoft Edge use `QA_BROWSER=edge` (or PowerShell `$env:QA_BROWSER='edge'`). The script's native `page.reload()`, `localStorage`, viewport and eight-contract assertions remain, and are **not yet verified in Firefox/Edge**.
 
 Decision remains `IN_PROGRESS` for game 04. No change to main, Windows build, or game 05.
+
+## 29 November — exact latest-source offline HTML candidate (user-requested game 04 parity with 01–03)
+
+**Completed deliverable, NOT YET native-browser approved:** [`gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html`](https://github.com/ibraheemodeh/fattet-l3bet/blob/feature/rules-audit-50-20261126/gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html), final build [commit `1bb6837`](https://github.com/ibraheemodeh/fattet-l3bet/commit/1bb6837ef1a918395c505dc012295d4e2946fa62). The file was assembled from all **25 source inputs pinned to one immutable commit** `370bbadf70379fa7eced7630184243b7ae814731`, following the repository's `scripts/bundle.cjs` embedding rules. Contains 22 classic inline JavaScript scripts, one inline application module (including bundled Chess code), inline CSS and no external JS/CSS. **407,047 JavaScript string code units**; final Git blob SHA `75beb068a68a870322d427e01a656b6fc462b6f8`.
+
+- Syntax compilation of **22/22 classic scripts and the assembled module**: PASS.
+- All 50 catalog entries are present; the current Game 04 implementation is included (closed doubling `pendingDoubles`, corrected draw/winner scoring, corrected finished-draw result view).
+- Git comparison from the source snapshot `370bbadf` through QA addition `d306785` shows **only the new HTML candidate and new QA runner** were added; no application source changed after the source snapshot.
+
+**Actually executed on the scripts extracted from the final HTML artifact in V8, with the application's original event handlers, bots, render and mocked DOM/storage**:
+
+| Offline app simulation | Result |
+| --- | --- |
+| 3 complete human/bot games through original bundled `app.js` | **PASS 3/3** |
+| Contracts | **24**, eight per match |
+| Human UI click handler actions | **386** |
+| Serialized mock-storage application reboots/resumes | **47** |
+| All expected phases seen | contract/double/play/collect/roundEnd/sequence |
+| Conservation of total game scores | 0 at match end for all three |
+| JavaScript render/error logger errors | **0** |
+| Private opponent card IDs rendered as human hand buttons | **0** |
+| Exact final offline HTML blob tested | `75beb068a68a870322d427e01a656b6fc462b6f8` |
+
+**Important limitation:** This run used a simulated DOM, timer queue and storage, NOT Chromium, Firefox, native `localStorage`, real page reload, 13 responsive viewports or physical human clicks in a browser. It does **not** satisfy the native-browser gate from games 01–03.
+
+A **reproducible real-browser acceptance runner for this exact new HTML** was added at [`scripts/qa/trix_latest_html_browser_gate.py`](https://github.com/ibraheemodeh/fattet-l3bet/blob/feature/rules-audit-50-20261126/scripts/qa/trix_latest_html_browser_gate.py), [commit `d306785`](https://github.com/ibraheemodeh/fattet-l3bet/commit/d30678530aa76d60f9ea4b841e7228277fb7198a). It is designed to test **3 full matches, 13 viewports (320–1920), native `localStorage` reload across contract/double/play/sequence, privacy, eight-contract history, scores and one end-of-game record per match**. It has **NOT BEEN EXECUTED successfully** here due managed Chromium's `net::ERR_BLOCKED_BY_ADMINISTRATOR`; Firefox, WebKit and Edge binaries are not installed.
+
+To use it in an unrestricted environment with Python Playwright/Chromium:
+```sh
+python -m playwright install chromium
+python scripts/qa/trix_latest_html_browser_gate.py
+```
+For Firefox or Microsoft Edge set `QA_BROWSER=firefox` or `QA_BROWSER=edge` and install the browser.
+
+A source-integrity checker was added at [`scripts/qa/check_trix_latest_html.cjs`](https://github.com/ibraheemodeh/fattet-l3bet/blob/feature/rules-audit-50-20261126/scripts/qa/check_trix_latest_html.cjs), [commit `684f7b7`](https://github.com/ibraheemodeh/fattet-l3bet/commit/684f7b7cb8a1c2908b84ded021207fb519bec48b). This is read-only, reconstructs the expected standalone file from checked-out sources and verifies exact equality, source freshness and SHA-256; **its native Node execution has not been claimed in this run**. Invoke with `node scripts/qa/check_trix_latest_html.cjs`.
+
+**Acceptance decision:** Game 04 remains `IN_PROGRESS` rather than silently granting the 01–03 browser-level partial approval. **The latest-source standalone artifact itself is ready for local trial**, but its real-browser check must PASS first to get `PARTIALLY_APPROVED_OFFLINE` under the same rules. CI/Edge/#33 are separate final-acceptance issues. No main/Windows/merge changes.
