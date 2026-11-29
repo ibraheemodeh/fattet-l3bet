@@ -71,6 +71,7 @@ jobs:
         with:
           node-version: '22'
           cache: 'npm'
+      - run: npm ci --no-audit --no-fund
       - run: npm run build:web
       - uses: actions/setup-python@v5
         with:
