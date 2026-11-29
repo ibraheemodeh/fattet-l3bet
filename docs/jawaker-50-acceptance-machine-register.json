@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Public online HTTPS deferred until 50 offline games. Games 01–10 are FINAL_ACCEPTED_OFFLINE_WEB with published-rule scope and specifically disclosed Game10 deadlock fallback. Game11 Saudi Hand Partnership next, independent 500-match oracle and Chromium/Edge checks required.",
+  "policy": "Official published Jawaker rules are the reference for all 50 games; do not claim 100% parity for unpublished/uncertain mechanics. Games 01-10 have scoped offline approvals. Game11 Saudi Hand Partner source verified and rule correction made; full acceptance stays pending independent test and real Chromium/Edge matches. Public online HTTPS, account/login and proprietary branded assets remain out of this offline scope.",
   "games": [
     {
       "number": 1,
@@ -335,10 +335,10 @@
       "number": 11,
       "id": "hand-saudi-partner",
       "name": "هاند سعودي شراكة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/hand-saudi-partner-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -350,7 +350,11 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
       "offlineAccepted": false
     },
     {
