@@ -83,6 +83,15 @@ for (const example of scenarios) {
     assert.ok(ui.html().includes('game-toolbar'),'resume failed');
     ui.click({card:'H11'});
     assert.equal(ui.state().phase,'over');
+    // Original product UI: a finished draw is NOT an unfinished session or victory.
+    const html=ui.html();
+    if(example.draw){
+      assert.ok(html.includes('تعادل، انتهت المباراة'),'draw must say match finished');
+      assert.ok(html.includes('<span class="result-medal">◇</span>'),'draw must not show win trophy');
+    }else if(example.won){
+      assert.ok(html.includes('مبروك، الفوز إلك!'),'human winner title missing');
+      assert.ok(html.includes('<span class="result-medal">♜</span>'),'human win medal missing');
+    }
     assert.deepEqual(ui.state().winners,example.winners);
     assert.equal(ui.state().draw,example.draw);
     assert.equal(ui.state().scores.reduce((sum,n)=>sum+n,0),0);
