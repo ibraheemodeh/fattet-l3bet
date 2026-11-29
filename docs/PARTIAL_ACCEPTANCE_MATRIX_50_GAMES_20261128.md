@@ -32,7 +32,7 @@
 | 12 | بناكل (`banakil`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 13 | كمبلكس سي سي (`complex-cc`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 14 | سي سي شراكة (`cc-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
-| 15 | كسرة (`kasra`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
+| 15 | كسرة (`kasra`) | `IN_PROGRESS_OFFLINE` | [تدقيق جواكر](GAME15_KASRA_JAWAKER_AUDIT_20261129.md): 500 مباراة و2,000 مملكة Oracle PASS على `29075829`؛ بناء HTML PASS؛ Chromium/Edge و`npm test` الشامل تحت التحقق بعد إصلاح CSS `4f91df31`. **ليس اعتمادًا نهائيًا**، واللعبة 16 محظورة حتى الإغلاق. |
 | 16 | كسرة شراكة (`kasra-partner`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 17 | كوت بو أربعة (`kout4`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
 | 18 | كوت بو ستة (`kout6`) | `PENDING_AUDIT` | بانتظار الفحص التفصيلي |
