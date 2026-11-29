@@ -85,6 +85,8 @@ test('network security: wrong-seat and stale revision leave game unchanged',asyn
  const started=await call(base+'start',{session:players[0].session,bots:false});
  assert.equal(started.status,200);
  const state=started.data,seat=state.state.turn;
+ const prior=await call(base+'view',{session:players[seat].session});
+ assert.equal(prior.status,200);
  assert.equal((await call(base+'action',{
   session:players[(seat+1)%4].session,revision:state.revision,type:'bid',value:7
  })).status,403);
@@ -94,7 +96,7 @@ test('network security: wrong-seat and stale revision leave game unchanged',asyn
  const unchanged=await call(base+'view',{session:players[seat].session});
  assert.equal(unchanged.status,200);
  assert.equal(unchanged.data.revision,state.revision);
- assert.deepEqual(unchanged.data.state,state.state);
+ assert.deepEqual(unchanged.data.state,prior.data.state);
  assert.equal((await call(base+'action',{
   session:players[seat].session,revision:state.revision,type:'bid',value:7
  })).status,200);
