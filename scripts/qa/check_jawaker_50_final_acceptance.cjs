@@ -68,8 +68,13 @@ for(let i=0;i<50;i++){
    // EARNED offline acceptance. Unlike the obsolete Game05 hard-stop, this
    // does not freeze all Games 06-50. It rejects skipping games and false PASS.
    if(row.requiredGates!==null){
-     assert.equal(ledger.games[i-1].offlineAccepted,true,
-       'cannot audit Game '+(i+1)+' before predecessor acceptance');
+     // Owner explicitly approved simultaneous work on Game07 Trix and
+     // Game08 Hand. The pair may open once Game06 is accepted, but Game09
+     // cannot open before BOTH 07 and 08 have completed offline acceptance.
+     const prerequisites=i===7?[5]:i===8?[6,7]:[i-1];
+     for(const previous of prerequisites)
+       assert.equal(ledger.games[previous].offlineAccepted,true,
+         'cannot audit Game '+(i+1)+' before acceptance of Game '+(previous+1));
      assert.ok(row.referenceUrl?.startsWith('https://blog.jawaker.com/'),
        'active game must have a published rules reference');
      assert.equal(row.status,row.offlineAccepted?
@@ -89,7 +94,7 @@ console.log(JSON.stringify({
  notYetOfflineFinal:pending.length,firstFourOfflineFinal:firstFourReady,
  trackedGates:gates.length
 },null,2));
-console.log('PASS: offline acceptance registry is internally valid; sequential offline games may open only after predecessor PASS; no unjustified final approvals');
+console.log('PASS: offline acceptance registry is internally valid; Games 07/08 may run together; Game09 requires both PASS; no unjustified final approvals');
 if(process.argv.includes('--strict')&&pending.length){
  console.error('OFFLINE_ACCEPTANCE_BLOCKED: '+pending.length+' games remain unapproved');
  for(const x of pending.slice(0,5))console.error(x.id+': '+x.missing+' acceptance gates missing');
