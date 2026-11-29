@@ -284,3 +284,59 @@ body[data-page="game"][data-active-game="trix-complex"] .result-scores b{
   unicode-bidi:isolate;
   font-variant-numeric:tabular-nums;
 }
+
+/* Trix Complex 05 responsive QA: a legible and accessible scrollable hand.
+   The old 320px fan exposed 15px slices of the cards, hiding card values.
+   Scope this narrowly to game 04 so games 01–04 are unchanged. */
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="trix-complex-partner"] .hand{
+    justify-content:flex-start;
+    align-items:center;
+    gap:8px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    scroll-padding-inline:12px;
+    scrollbar-width:thin;
+    padding:10px 12px 17px;
+    min-height:120px;
+    max-width:100%;
+    box-sizing:border-box;
+  }
+  body[data-page="game"][data-active-game="trix-complex-partner"] .hand>.playing-card,
+  body[data-page="game"][data-active-game="trix-complex-partner"][data-large-cards="yes"] .hand>.playing-card{
+    width:64px;
+    min-width:64px;
+    flex:0 0 64px;
+    height:92px;
+    margin-left:0!important;
+    transform:none!important;
+    scroll-snap-align:start;
+  }
+  body[data-page="game"][data-active-game="trix-complex-partner"] .hand>.playing-card .card-corner{
+    font-size:17px;
+  }
+  body[data-page="game"][data-active-game="trix-complex-partner"] .hand>.playing-card:focus-visible{
+    outline:3px solid #c89431;
+    outline-offset:-4px;
+  }
+  body[data-page="game"][data-active-game="trix-complex-partner"] .hand-label::after{
+    content:"↔ مرّر الأوراق لعرضها واختيارها";
+    flex-basis:100%;
+    font-size:11px;
+    text-align:center;
+    color:#476b67;
+    font-weight:650;
+  }
+}
+
+/* Trix Complex Partnership score numerals remain left-to-right inside Arabic UI:
+   prevent -315 being displayed as 315- in mixed RTL text. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .score-team b,
+body[data-page="game"][data-active-game="trix-complex-partner"] .result-scores b{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
