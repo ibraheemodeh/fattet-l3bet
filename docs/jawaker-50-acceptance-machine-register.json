@@ -364,9 +364,9 @@
       "id": "banakil",
       "name": "بناكل",
       "referenceUrl": "https://blog.jawaker.com/banakil-rules/",
-      "status": "QUEUED_NOT_AUDITED",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -378,11 +378,16 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
       "offlineAccepted": false,
       "knownRulesDiffs": [
-        "Official Jawaker Banakil offers 1v1 up to 150 points as well as 4-player partnerships up to 222. Existing rummy engine enforces 4 players for banakil; 1v1 mode remains unimplemented/unverified.",
-        "Game12 is QUEUED_NOT_AUDITED; no independent 500-match/browser acceptance has been run yet."
+        "Arabic and English Jawaker Banakil instant-hand 51/102 conditions contradict; Arabic primary interpretation implemented, independent verification still required.",
+        "Banakil rank-2 wildcard shifting left/right along existing sequences not yet implemented or browser verified.",
+        "Full independent 500-match and Chromium/Edge real-browser acceptance remains pending."
       ]
     },
     {
