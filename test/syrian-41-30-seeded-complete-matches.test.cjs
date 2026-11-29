@@ -10,7 +10,10 @@ function rng(seed) {
 function assertCards(s) {
   const ids = [...s.hands.flat(), ...s.trick.map(x => x.card)];
   assert.equal(new Set(ids.map(c => c.id)).size, ids.length, 'duplicate card in active hands/trick');
-  assert.equal(ids.length + s.tricks.reduce((a,b)=>a+b,0)*4, 52, 'cards not conserved');
+  // A complete trick is counted in s.tricks before collect() removes its
+  // four cards from s.trick. Do not count those same cards twice.
+  const counted=s.tricks.reduce((a,b)=>a+b,0)*4-(s.phase==='collect'?4:0);
+  assert.equal(ids.length + counted, 52, 'cards not conserved');
 }
 test('Syrian 41: 30 seeded complete engine matches with legal plays and reconciled scoring', () => {
   for (let seed = 1; seed <= 30; seed++) {
