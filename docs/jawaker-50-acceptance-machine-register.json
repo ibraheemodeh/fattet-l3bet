@@ -157,10 +157,10 @@
       "number": 6,
       "id": "trix-partner",
       "name": "تركس شراكة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/trix-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -172,8 +172,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "evidence": {
+        "rulesUrl": "https://blog.jawaker.com/trix-rules/",
+        "candidateWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+        "note": "Node V8 500 matches passed; native Node/Chromium/Edge not yet verified; final approval withheld"
+      }
     },
     {
       "number": 7,
