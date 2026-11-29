@@ -40,5 +40,13 @@ test('Syrian 41 real renderer exposes redeal counter after all four players bid 
  assert.equal([...html.matchAll(/data-individual-bid="(\d+)"/g)].length,12);
 });
 test('Syrian 41 web entry selects a random initial dealer unless an explicit test override disables it',()=>{
- assert.ok(app.includes("id==='syrian'?{randomDealer:options.randomDealer!==false}"));
+ const {harness}=require('./harness.cjs');
+ const h=harness();
+ h.eval("createGame('syrian')");
+ assert.equal(h.state().variant,'syrian');
+ assert.equal(h.state().randomDealer,true,'normal UI start must draw a random dealer');
+ h.eval("createGame('syrian',{randomDealer:false})");
+ assert.equal(h.state().randomDealer,false,'explicit test override must disable random dealer');
+ assert.equal(h.state().dealer,3,'fixed dealer must be seat 3');
+ assert.deepEqual(h.errors,[]);
 });
