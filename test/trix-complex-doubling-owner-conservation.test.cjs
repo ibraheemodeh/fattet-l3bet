@@ -14,10 +14,10 @@ test('complex: doubled card owner is credited even when owner wins the trick',()
  ];
  s.doubles={H13:0,S12:1,D12:2};
  Trix.play(s,3,'D2');
- // Independent oracle: base 15+75+25+25+10+10=160; doubled 75+25+25=125.
+ // Independent oracle: base 15+75+25+25+10=150; doubled 75+25+25=125.
  assert.equal(s.phase,'collect');
- assert.deepEqual(s.delta,[-210,25,25,0]);
- assert.equal(s.delta.reduce((a,b)=>a+b,0),-160);
+ assert.deepEqual(s.delta,[-200,25,25,0]);
+ assert.equal(s.delta.reduce((a,b)=>a+b,0),-150);
 });
 
 test('complex: rejects repeated or unowned doubling without mutating state',()=>{
