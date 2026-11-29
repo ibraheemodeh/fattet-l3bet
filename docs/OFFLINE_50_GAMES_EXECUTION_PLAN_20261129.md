@@ -19,7 +19,8 @@
 | 07 | **تركس فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 07](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة و20 عقدًا وChromium/Edge PASS |
 | 08 | **هاند فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 08](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة ×5 جولات/2–5 لاعبين وChromium/Edge PASS |
 | 09 | **هاند شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد اللعبة 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5 جولات، 4 مباريات كاملة على Chromium و4 على Edge، افتتاح 57 GUI، 792/792 اختبار ناجح |
-| 10–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية 10 «هاند سعودي»، دون تخطي التسلسل |
+| 10 | **هاند سعودي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 10](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5 جولات وChromium/Edge PASS، فحص 798/798، مع توثيق حد تدوير محلي غير منشور لدى جواكر |
+| 11–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية 11 «هاند سعودي شراكة» دون تخطي التسلسل |
 | بعد 50 | الشبكة العامة وHTTPS | `DEFERRED_BY_OWNER` | خط عمل منفصل |
 
 ## اللعبة 05: مرجع جواكر ومواصفات المطابقة
@@ -77,3 +78,8 @@
 ## تحديث اعتماد اللعبة 09 — 29 نوفمبر 2026
 
 [GitHub Actions Game09](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815): **SUCCESS** على SHA `77e5071762940244dc42b47fe5b665583456fdf1`؛ محرك مستقل لـ500 مباراة من خمس جولات، وحساب شراكة مطابق للقواعد المنشورة، وChromium وEdge مع أربع مباريات حقيقية لكل منهما (20 جولة)، و13 مقاس شاشة وحفظ أصلي، وتنزيل واجهة فعلي 57 نقطة ثم إعادة تحميل وتثبيت ناجح. [الفحص الشامل](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009819): **792/792 PASS** وبناء HTML ناجح. لذلك **09 = `FINAL_ACCEPTED_OFFLINE_WEB`**. مجموع الألعاب المعتمدة محليًا الآن **9/50**؛ التالية **10 «هاند سعودي»**. اللعب الشبكي العام بعد الخمسين ولا دمج إلى `main`.
+
+
+## تحديث اعتماد اللعبة 10 — 29 نوفمبر 2026
+
+[Game10 GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951): **SUCCESS** بوابات المحرك (500 مباراة و2500 جولة) وChromium وEdge (أربع مباريات كاملة لكل متصفح، 2–5 لاعبين، 13 شاشة، حفظ أصلي وتنزيل مجموعتين 57 نقطة). [الفحص الشامل](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249712037) **798/798 PASS**؛ SHA المختبر `6d64bb3360df8b4d560208b6befe55b8c5db9b72`. أُصلح جمود الدوران اللانهائي عن طريق حد محلي لثلاث إعادات تدوير للمخزون، **وهذا الإجراء ليس منشورًا ضمن قواعد جواكر** ويظل `UNVERIFIED_HOUSE_FALLBACK`. [التقرير النهائي](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md). **10/50 معتمدة محليًا**، واللعبة التالية 11 «هاند سعودي شراكة»؛ لا تغيير على `main` ولا شبكة عامة بعد.
