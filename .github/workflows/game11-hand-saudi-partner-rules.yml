@@ -1,0 +1,28 @@
+name: Game 11 - Saudi Hand Partner Independent Rules Gate
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game11-hand-saudi-partner-rules.yml'
+      - 'test/game11-hand-saudi-partner-500-seeded-independent-oracle.test.cjs'
+      - 'src/engines/rummy.js'
+      - 'src/engines/cards.js'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-node-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Game 11 Saudi Hand partner 500 complete seeded matches and golden cases
+        run: node --test test/game11-hand-saudi-partner-500-seeded-independent-oracle.test.cjs
+      - name: Build self-contained offline web
+        run: npm run build:web
