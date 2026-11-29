@@ -54,7 +54,7 @@ test('Tarneeb HTML bidding history distinguishes bid numbers, passes and player 
  assert.ok(log);
  assert.match(log.getAttribute('aria-label'),/سجل المزايدة/);
  assert.match(log.textContent,/طلب 1/);
- assert.match(log.textContent,/أنت/);
+ assert.ok(log.textContent.includes(h.eval('name(0)')),'auction log must use configured player identity');
  assert.deepEqual(h.errors,[]);
 });
 
