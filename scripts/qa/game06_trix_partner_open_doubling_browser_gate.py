@@ -61,7 +61,7 @@ def one_case(contract, card_id):
                 page.goto(url, wait_until='domcontentloaded')
                 # Fixture is initialized through the REAL production Trix engine
                 # on a genuine localhost origin. We swap cards only to guarantee
-                # human owns the H7 + H13 + S12 stress scenario.
+                # human owns H7 and the selected H13 or S12 double.
                 page.evaluate("""([key,id]) => {
                     const s=Trix.create({variant:'trix-partner',
                         complex:false,partner:true,closedDoubling:false});
@@ -85,7 +85,7 @@ def one_case(contract, card_id):
                         profile:{name:'QA',speed:850,sound:false,theme:'emerald',
                                  cardStyle:'classic',largeCards:false,handOrder:'suit'},
                         records:[],favorites:[],
-                        active:{id:'trix-complex-partner',key:'partner-final-qa',
+                        active:{id:'trix-partner',key:'partner-final-qa',
                                 recorded:false,state:s}
                     };
                     localStorage.setItem(key,JSON.stringify(storage));
@@ -161,7 +161,7 @@ def one_case(contract, card_id):
                         page.clock.fast_forward(1700)
                     assert not errors, errors
                 else:
-                    raise AssertionError('Doubled complex round stalled')
+                    raise AssertionError('Doubled Trix Partner round stalled')
                 final=state(page)
                 assert final['taken'] == tricks_checked == 13
                 assert final['delta'] == expected
