@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Official published Jawaker rules are the reference for all 50 games; do not claim 100% parity for unpublished/uncertain mechanics. Games 01-10 have scoped offline approvals. Game11 Saudi Hand Partner source verified and rule correction made; independent 500-match engine test passed (GitHub Actions run 46251220476); full acceptance stays pending real Chromium/Edge matches. Public online HTTPS, account/login and proprietary branded assets remain out of this offline scope.",
+  "policy": "Jawaker official published rules are binding for all 50. Games 01–11 are FINAL_ACCEPTED_OFFLINE_WEB with rule-scope and disclosed local stock fallback where applicable. Game11 passed 500 seeded 5-round matches, actual Chromium and Edge games, and 804/804 regression tests at SHA 863b84d3f49ee9f7c6ab11208bc5ea12ee1f2fe3. Game12 Banakil is next: 1v1/4-seat partnership and scoring source discrepancy must be resolved before final. Public online HTTPS deferred until all 50 offline games.",
   "games": [
     {
       "number": 1,
@@ -336,11 +336,11 @@
       "id": "hand-saudi-partner",
       "name": "هاند سعودي شراكة",
       "referenceUrl": "https://blog.jawaker.com/hand-saudi-partner-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
         "independentRulesOracle": true,
-        "realBotWebOnChromiumAndEdge": false,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -355,7 +355,9 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "863b84d3f49ee9f7c6ab11208bc5ea12ee1f2fe3",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46260921368"
     },
     {
       "number": 12,
