@@ -32,10 +32,10 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Saudi Partner 500 complete five-round matches and team-opening golden cases
         run: node --test test/game11-hand-saudi-partner-500-seeded-independent-oracle.test.cjs
+      - name: Generate fully self-contained offline HTML before tests requiring dist
+        run: npm run build:web
       - name: Run complete project test suite (regressions across all existing games)
         run: npm test
-      - name: Generate fully self-contained offline HTML
-        run: npm run build:web
   chromium-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 45
