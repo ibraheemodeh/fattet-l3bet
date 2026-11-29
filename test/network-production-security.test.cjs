@@ -40,7 +40,7 @@ test('network security: join attempts throttle without evicting room seats',asyn
  assert.equal(view.data.seats.filter(Boolean).length,3);
 });
 test('network security: forged tokens disclose no seats or private state',async t=>{
- const {call}=await fixture(t,{create:8,join:8,unauthorized:2});
+ const {call}=await fixture(t,{create:8,join:8,unauthorized:8});
  for(const game of ['tarneeb','syrian','400','trix-complex']){
   const host=await call('/api/rooms',{game,name:'Host'});
   assert.equal(host.status,201);
