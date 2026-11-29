@@ -33,7 +33,9 @@ function move(snapshot){
     case 'bid':
       if(snapshot.game==='tarneeb')
         return {type:'bid',value:s.bidder===null?7:null};
-      return {type:'bid',value:s.bids.filter(v=>v!==null).length===0?7:2};
+      // Ensure a real round starts even when an AI bids first: always
+      // force one 13-bid if no earlier player has made that bid.
+      return {type:'bid',value:s.bids.includes(13)?2:13};
     case 'trump':return {type:'trump',value:'H'};
     case 'contract':return {type:'contract',value:s.remaining[0]};
     case 'double':return {type:'double',cards:[]};
