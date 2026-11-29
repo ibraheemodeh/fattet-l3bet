@@ -275,3 +275,12 @@ body[data-page=game] .game-toolbar{position:relative}
     font-weight:650;
   }
 }
+
+/* Trix Complex score numerals remain left-to-right inside Arabic UI:
+   prevent -315 being displayed as 315- in mixed RTL text. */
+body[data-page="game"][data-active-game="trix-complex"] .individual-scores b,
+body[data-page="game"][data-active-game="trix-complex"] .result-scores b{
+  direction:ltr;
+  unicode-bidi:isolate;
+  font-variant-numeric:tabular-nums;
+}
