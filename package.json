@@ -10,7 +10,9 @@
     "test": "node --test test/*.test.cjs",
     "build:windows": "electron-builder --win zip --x64 --publish never",
     "build:web": "node scripts/bundle.cjs",
-    "build:lite": "powershell -ExecutionPolicy Bypass -File scripts/build-lite.ps1"
+    "build:lite": "powershell -ExecutionPolicy Bypass -File scripts/build-lite.ps1",
+    "start:network": "node server/multiplayer.cjs",
+    "test:network": "node --test test/network-four-games-api.test.cjs"
   },
   "devDependencies": {
     "electron": "44.11.6",
