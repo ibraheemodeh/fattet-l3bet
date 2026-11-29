@@ -8,6 +8,7 @@ on:
       - 'server/multiplayer.cjs'
       - 'multiplayer/index.html'
       - 'test/network-four-games-api.test.cjs'
+      - 'test/network-four-games-complete-matches.test.cjs'
       - 'scripts/qa/four_games_two_browser_network.py'
       - 'src/engines/cards.js'
       - 'src/engines/tarneeb.js'
@@ -26,7 +27,7 @@ jobs:
         with:
           node-version: '22'
       - name: Real HTTP multi-seat and complete-round tests for all four games
-        run: node --test test/network-four-games-api.test.cjs
+        run: node --test test/network-four-games-api.test.cjs test/network-four-games-complete-matches.test.cjs
   actual-two-browser-room:
     runs-on: ubuntu-latest
     timeout-minutes: 30
