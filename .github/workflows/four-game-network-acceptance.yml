@@ -1,0 +1,68 @@
+name: Games 01-04 - Four Human Network Browser Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/four-game-network-acceptance.yml'
+      - 'server/multiplayer.cjs'
+      - 'multiplayer/index.html'
+      - 'scripts/qa/network_four_browser_clients.py'
+      - 'test/network-four-client-rounds.test.cjs'
+      - 'test/network-four-games-api.test.cjs'
+      - 'src/engines/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api-real-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test four independent HTTP clients, bot mixes, auth and illegal moves
+        run: |
+          node --test test/network-four-games-api.test.cjs test/network-four-client-rounds.test.cjs
+  browser-four-clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Chromium/Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Run Node game server and drive four independent Chrome clients per game
+        env:
+          PORT: '8787'
+          HOST: '127.0.0.1'
+          NETWORK_BASE_URL: 'http://127.0.0.1:8787'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node server/multiplayer.cjs > /tmp/fattet-network-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true; cat /tmp/fattet-network-server.log' EXIT
+          for i in $(seq 1 100); do
+            if node -e "fetch('http://127.0.0.1:8787/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"; then
+              break
+            fi
+            sleep 0.2
+          done
+          python scripts/qa/network_four_browser_clients.py
+      - name: Upload real network browser screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-games-network-chromium-ui
+          path: qa-evidence/network-four/*.png
+          if-no-files-found: warn
