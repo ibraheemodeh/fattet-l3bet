@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Jawaker official published rules are binding for all 50. Games 01–11 are FINAL_ACCEPTED_OFFLINE_WEB with rule-scope and disclosed local stock fallback where applicable. Game11 passed 500 seeded 5-round matches, actual Chromium and Edge games, and 804/804 regression tests at SHA 863b84d3f49ee9f7c6ab11208bc5ea12ee1f2fe3. Game12 Banakil is next: 1v1/4-seat partnership and scoring source discrepancy must be resolved before final. Public online HTTPS deferred until all 50 offline games.",
+  "policy": "Games 01–12 FINAL_ACCEPTED_OFFLINE_WEB at source-scoped documented SHA; Game12 Banakil independent 500 matches, 812/812 regressions, Chromium+Edge real full 2/4-seat matches on f66f0d660a5faae05a843e3326c6a97b00180d45. Official Arabic/English Jawaker 51/102 hand rule conflict and unpublished 3-recycle protective fallback disclosed as UNVERIFIED, never claimed universal 100% parity. Games 13–50 pending sequential review. Public online HTTPS deferred until 50 offline games.",
   "games": [
     {
       "number": 1,
@@ -364,11 +364,11 @@
       "id": "banakil",
       "name": "بناكل",
       "referenceUrl": "https://blog.jawaker.com/banakil-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -383,12 +383,12 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "knownRulesDiffs": [
-        "Official Jawaker Arabic/English pages conflict about instant-hand 51/102 condition; Arabic interpretation coded, conflict UNVERIFIED.",
-        "Banakil wild-2 repositioning by adding a natural card is implemented and oracle written; real GUI verification and match completion pending.",
-        "Three-stock-recycle draw fallback is a documented local safety policy not published by Jawaker.",
-        "500 independent matches + Chromium/Edge + full npm regressions pending CI; game 12 not accepted yet."
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "f66f0d660a5faae05a843e3326c6a97b00180d45",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46300595498",
+      "unverifiedMechanics": [
+        "Jawaker official Arabic and English Banakil rules conflict on instant-hand 51/102 circumstances; Arabic wording explicitly used for this scoped acceptance. Not proof of universal 100% parity.",
+        "Three stock recycles ending an otherwise blocked round with zero score is an explicitly local protective fallback, not a published Jawaker rule."
       ]
     },
     {
