@@ -26,7 +26,7 @@
 | 07 | تركس (`trix`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/10,000 عقد + Chromium/Edge + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 08 | هاند (`hand`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/2,500 جولة + Chromium/Edge 2–5 لاعبين + إنزال 57 + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 09 | هاند شراكة (`hand-partner`) | [قوانين هاند جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` فقط، وليس اعتماد الشبكة العامة | [اعتماد 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — SHA `77e5071762940244dc42b47fe5b665583456fdf1` |
-| 10 | هاند سعودي (`hand-saudi`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 10 | هاند سعودي (`hand-saudi`) | [قوانين هاند سعودي جواكر](https://blog.jawaker.com/hand-saudi-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` فقط، مع إجراء احترازي محلي غير منشور عند نفاد المخزون | [اعتماد 10](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — SHA `6d64bb3360df8b4d560208b6befe55b8c5db9b72` |
 | 11 | هاند سعودي شراكة (`hand-saudi-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 12 | بناكل (`banakil`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 13 | كمبلكس سي سي (`complex-cc`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
@@ -85,3 +85,8 @@
 ## ملحق اعتماد اللعبة 09 — 29 نوفمبر 2026
 
 الهاند شراكة **09** اعتمدت محليًا ضد الكمبيوتر: 500 مباراة كاملة ×5 جولات، أربع مباريات كاملة عبر Chromium وأربع عبر Edge، 13 مقاس شاشة وحفظ/استعادة، مع اختبار فتح GUI فعلي بقيمة 57 نقطة على كلا المتصفحين. [GitHub Actions SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815) و[فحص شامل 792/792 PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009819). ليست معتمدة للشبكة العامة. ترتيب الانتقال التالي **10 هاند سعودي**، وبوابة HTTPS العامة مؤجلة لما بعد 50. مرجع الاعتماد [التقرير الكامل](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md).
+
+
+## ملحق اعتماد اللعبة 10 — 29 نوفمبر 2026
+
+الهاند السعودي الفردي **10** اعتمد محليًا بعد اكتشاف وإصلاح عيب الجمود: 500 مباراة كاملة ×5 جولات، أربع مباريات عبر Chromium وأربع عبر Edge، اختبار 13 شاشة وحفظ/استعادة، فتح مجموعتين بقيمة 57 عبر الواجهة الحقيقية على المتصفحين. [GitHub Actions SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951) و[الفحص الشامل 798/798 PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249712037). **استثناء معلن:** جواكر لم تنشر قاعدة إنهاء الجولة عند تدوير المخزون ثلاث مرات، والمعالجة المحلية تنهي الجولة غير المحسومة بصفر نقاط لمنع تعليق اللعب؛ لا يُقدم هذا كبند رسمي. التفاصيل في [التقرير](GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md). الإنجاز 10/50 محليًا، والتالية 11 «هاند سعودي شراكة»؛ HTTPS العام ما زال مؤجلًا.
