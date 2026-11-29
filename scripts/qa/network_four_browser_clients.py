@@ -14,6 +14,9 @@ from playwright.sync_api import sync_playwright
 
 BASE = os.environ.get('NETWORK_BASE_URL', 'http://127.0.0.1:8787')
 GAMES = ('tarneeb', 'syrian', '400', 'trix-complex')
+BROWSER = os.environ.get('QA_BROWSER','chromium').lower()
+if BROWSER not in ('chromium','edge'):
+    raise ValueError('QA_BROWSER must be chromium or edge')
 SCREENSHOT_DIR = Path('qa-evidence/network-four')
 
 def current(page):
@@ -104,7 +107,7 @@ def run_game(browser,game):
             master=current(page0)
             if master['phase'] in ('play','sequence') and not screenshot_taken:
                 SCREENSHOT_DIR.mkdir(parents=True,exist_ok=True)
-                page0.screenshot(path=str(SCREENSHOT_DIR / (game+'-mobile.png')),full_page=True)
+                page0.screenshot(path=str(SCREENSHOT_DIR / (BROWSER+'-'+game+'-mobile.png')),full_page=True)
                 screenshot_taken=True
             if master['history']:
                 break
@@ -141,7 +144,7 @@ def run_game(browser,game):
             assert end['history'][0]['contract']=='complex'
         else:
             assert sum(end['history'][0]['tricks'])==13
-        return {'game':game,'code':code,'four_browser_contexts':True,
+        return {'game':game,'browser':BROWSER,'code':code,'four_browser_contexts':True,
                 'ui_clicks':steps,'scored_round':True,
                 'real_reload_reconnect':True,'page_errors':sum(map(len,errors))}
     finally:
@@ -150,7 +153,8 @@ def run_game(browser,game):
 def main():
     results=[]
     with sync_playwright() as p:
-        browser=p.chromium.launch(headless=True)
+        browser=(p.chromium.launch(channel='msedge',headless=True) if BROWSER=='edge'
+                 else p.chromium.launch(headless=True))
         try:
             for game in GAMES:
                 record=run_game(browser,game)
@@ -159,7 +163,7 @@ def main():
         finally:
             browser.close()
     assert len(results)==4
-    print('PASS: 4 games x 4 genuine isolated Chromium user sessions, scored rounds and reconnect')
+    print('PASS: 4 games x 4 genuine isolated '+BROWSER+' user sessions, scored rounds and reconnect')
 
 if __name__=='__main__':
     main()
