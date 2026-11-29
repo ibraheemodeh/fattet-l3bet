@@ -16,7 +16,9 @@
 | 04 | تركس كمبلكس دون شراكة | `FINAL_ACCEPTED_OFFLINE_WEB` | معتمدة محليًا |
 | 05 | **تركس كمبلكس شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | **اعتماد محلي نهائي موثق** |
 | 06 | **تركس شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 06](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة، Chromium+Edge، 771/771 |
-| 07–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | اللعبة 07 «تركس» هي التالية بعد اعتماد 06 |
+| 07 | **تركس فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 07](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة و20 عقدًا وChromium/Edge PASS |
+| 08 | **هاند فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 08](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة ×5 جولات/2–5 لاعبين وChromium/Edge PASS |
+| 09–50 | باقي المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية 09 هاند شراكة بعد الاعتماد المحلي 07 و08 |
 | بعد 50 | الشبكة العامة وHTTPS | `DEFERRED_BY_OWNER` | خط عمل منفصل |
 
 ## اللعبة 05: مرجع جواكر ومواصفات المطابقة
