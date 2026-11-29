@@ -424,10 +424,10 @@
       "number": 14,
       "id": "cc-partner",
       "name": "سي سي شراكة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -439,8 +439,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker published Complex CC variant includes partnership. Game14 four kingdoms/only Complex, opposite seats 0+2 vs 1+3. New independent 500-match oracle and Chromium/Edge full browser gates created and pending confirmed CI success."
     },
     {
       "number": 15,
