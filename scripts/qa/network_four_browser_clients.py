@@ -137,6 +137,14 @@ def run_game(browser,game):
             assert s['seat']==i and len(s['history'])==1
             assert s['cardCount']==[0,0,0,0]
             assert page.locator('.hand [data-card]').count()==0
+            # The backend restricts round advance to host; the frontend
+            # must not expose a misleading action button to guests.
+            if s['phase']=='roundEnd':
+                next_count=page.locator('[data-next="1"]').count()
+                assert next_count==(1 if i==0 else 0),(
+                    'next-round button leaked to wrong seat',game,i,next_count)
+                if i!=0:
+                    assert 'بانتظار صاحب الغرفة' in page.locator('#controls').inner_text()
             assert errors[i]==[],(game,i,errors[i])
         assert screenshot_taken,'missing actual in-round mobile screenshot'
         end=current(pages[0])
