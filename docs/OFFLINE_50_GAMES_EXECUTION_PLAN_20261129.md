@@ -18,7 +18,8 @@
 | 06 | **تركس شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 06](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة، Chromium+Edge، 771/771 |
 | 07 | **تركس فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 07](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة و20 عقدًا وChromium/Edge PASS |
 | 08 | **هاند فردي** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 08](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md)، 500 مباراة ×5 جولات/2–5 لاعبين وChromium/Edge PASS |
-| 09–50 | باقي المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية 09 هاند شراكة بعد الاعتماد المحلي 07 و08 |
+| 09 | **هاند شراكة** | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد اللعبة 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة ×5 جولات، 4 مباريات كاملة على Chromium و4 على Edge، افتتاح 57 GUI، 792/792 اختبار ناجح |
+| 10–50 | بقية المكتبة بالتتابع | `QUEUED_NOT_AUDITED` | التالية 10 «هاند سعودي»، دون تخطي التسلسل |
 | بعد 50 | الشبكة العامة وHTTPS | `DEFERRED_BY_OWNER` | خط عمل منفصل |
 
 ## اللعبة 05: مرجع جواكر ومواصفات المطابقة
@@ -71,3 +72,8 @@
 ## تحديث اعتماد اللعبة 06 — 29 نوفمبر 2026
 
 [Game06 Chromium + Edge / Node SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203): اجتياز **500 مباراة محرك كاملة، 10,000 طلبة** من خمس فئات (شيخ الكبة، البنات، الديناري، اللطوش، تركس)، وأربع مباريات كاملة لكل متصفح Chromium وEdge (20 طلبة لكل مباراة) مع حفظ واستعادة `localStorage` الحقيقي، وتدبيل H13 وQ علنيين وحساب مستقل لـ13 لمة، و13 مقاس شاشة. [الفحص الشامل 771/771 PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46246019268). لذلك سُجل `FINAL_ACCEPTED_OFFLINE_WEB` للعبة 06 فقط، وفتح الدور للاعبة 07 «تركس». [التقرير النهائي](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md). تأجيل الشبكة العامة كما هو، ولا دمج في `main`.
+
+
+## تحديث اعتماد اللعبة 09 — 29 نوفمبر 2026
+
+[GitHub Actions Game09](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815): **SUCCESS** على SHA `77e5071762940244dc42b47fe5b665583456fdf1`؛ محرك مستقل لـ500 مباراة من خمس جولات، وحساب شراكة مطابق للقواعد المنشورة، وChromium وEdge مع أربع مباريات حقيقية لكل منهما (20 جولة)، و13 مقاس شاشة وحفظ أصلي، وتنزيل واجهة فعلي 57 نقطة ثم إعادة تحميل وتثبيت ناجح. [الفحص الشامل](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009819): **792/792 PASS** وبناء HTML ناجح. لذلك **09 = `FINAL_ACCEPTED_OFFLINE_WEB`**. مجموع الألعاب المعتمدة محليًا الآن **9/50**؛ التالية **10 «هاند سعودي»**. اللعب الشبكي العام بعد الخمسين ولا دمج إلى `main`.
