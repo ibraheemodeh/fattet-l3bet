@@ -90,3 +90,59 @@ test('network: four authenticated seats survive server reboot in middle of an au
     await new Promise(resolve=>reboot.server.close(resolve));
   }
 });
+
+test('network: Syrian 41, 400 and Trix Complex persist all four human seats across a real server restart',async t=>{
+  const dir=fs.mkdtempSync(path.join(os.tmpdir(),'fattet-reboot-four-'));
+  t.after(()=>fs.rmSync(dir,{recursive:true,force:true}));
+  for(const game of ['syrian','400','trix-complex']){
+    const checkpoint=path.join(dir,game+'.json');
+    const original=createApp({savePath:checkpoint});
+    const before=await listen(original);
+    let code,players,revision,fingerprint;
+    try{
+      const host=await ok(before,'/api/rooms',{game,name:game+' host'},201);
+      code=host.code;
+      const route='/api/rooms/'+code+'/';
+      players=[host];
+      for(let i=1;i<4;i++)players.push(await ok(before,route+'join',{name:'Seat'+i}));
+      let started=await ok(before,route+'start',{session:host.session,bots:false});
+      // Persist a meaningful authorized change, not an untouched new room.
+      const current=started.state.turn;
+      let step;
+      if(game==='trix-complex')
+        step={type:'contract',value:started.state.remaining[0]};
+      else step={type:'bid',value:13};
+      const applied=await ok(before,route+'action',{
+        session:players[current].session,revision:started.revision,...step
+      });
+      revision=applied.revision;
+      fingerprint={
+        phase:applied.state.phase,
+        history:applied.state.history,
+        turn:applied.state.turn,
+        handCounts:applied.state.handCounts
+      };
+      assert.ok(fs.existsSync(checkpoint));
+    }finally{await new Promise(resolve=>original.server.close(resolve))}
+    const reboot=createApp({savePath:checkpoint});
+    const after=await listen(reboot);
+    try{
+      const route='/api/rooms/'+code+'/';
+      for(let seat=0;seat<4;seat++){
+        const state=await ok(after,route+'view',{session:players[seat].session});
+        assert.equal(state.seat,seat);
+        assert.equal(state.revision,revision);
+        assert.equal(state.state.phase,fingerprint.phase);
+        assert.equal(state.state.turn,fingerprint.turn);
+        assert.deepEqual(state.state.history,fingerprint.history);
+        assert.deepEqual(state.state.handCounts,fingerprint.handCounts);
+        assert.equal(state.state.hands[seat].length,13);
+        for(let p=0;p<4;p++)if(p!==seat)assert.deepEqual(state.state.hands[p],[]);
+        assert.equal(Object.hasOwn(state.state,'pendingDoubles'),false);
+        const serialized=JSON.stringify(state);
+        for(const player of players)assert.equal(serialized.includes(player.session),false);
+      }
+      await ok(after,route+'view',{session:'forged-seat'},401);
+    }finally{await new Promise(resolve=>reboot.server.close(resolve))}
+  }
+});
