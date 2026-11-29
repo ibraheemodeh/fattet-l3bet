@@ -44,7 +44,7 @@ test('Trix Complex: independent oracle for moves, tricks, doubling and sequence 
     const p=s.turn,eligible=s.hands[p].filter(c=>c.id==='H13'||c.r===12).map(c=>c.id);
     const chosen=eligible.filter(()=>rand()<0.6);totalDoubles+=chosen.length;
     T.double(s,p,chosen);
-    for(const id of chosen)assert.equal(s.doubles[id],p);
+    for(const id of chosen){if(s.phase==='double')assert.equal(s.pendingDoubles[id],p);else assert.equal(s.doubles[id],p);}if(s.phase==='double')assert.deepEqual(s.doubles,{});
    }else if(s.phase==='collect')T.collect(s);
    else if(s.phase==='play'){
     const options=moves(s);
