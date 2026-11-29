@@ -6,3 +6,9 @@ test-output/
 
 
 .cache/
+
+# Private multiplayer room checkpoints and seat bearer tokens
+var/
+.data/
+rooms.json
+rooms.json.*.tmp
