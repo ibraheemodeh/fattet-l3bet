@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Public online networking/HTTPS deferred until 50 local games are accepted. Games 01–06 now have offlineAccepted=true; Game07 Trix Solo is next. Sequential game-specific rule and independent offline/browser QA required to approve each future game.",
+  "policy": "Games 01–06 offline accepted. Owner explicitly authorized developing Games 07 Trix and 08 Hand concurrently; Game09 blocked until BOTH 07 and 08 have earned offline final acceptance. Public internet networking and HTTPS deferred until after all 50 games.",
   "games": [
     {
       "number": 1,
@@ -191,11 +191,11 @@
       "number": 7,
       "id": "trix",
       "name": "تركس",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/trix-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
@@ -206,18 +206,28 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "evidence": {
+        "rulesUrl": "https://blog.jawaker.com/trix-rules/",
+        "rulesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "note": "500 complete seed matches PASS; real Chromium/Edge game UI not yet fully accepted"
+      }
     },
     {
       "number": 8,
       "id": "hand",
       "name": "هاند",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/hand-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
@@ -228,8 +238,18 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "evidence": {
+        "rulesUrl": "https://blog.jawaker.com/hand-rules/",
+        "rulesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "note": "500 complete seed matches PASS; real Chromium/Edge game UI not yet fully accepted"
+      }
     },
     {
       "number": 9,
