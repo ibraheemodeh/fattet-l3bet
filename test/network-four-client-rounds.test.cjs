@@ -35,7 +35,7 @@ function move(snapshot){
         return {type:'bid',value:s.bidder===null?7:null};
       // Ensure a real round starts even when an AI bids first: always
       // force one 13-bid if no earlier player has made that bid.
-      return {type:'bid',value:s.bids.includes(13)?2:13};
+      return {type:'bid',value:s.turn===0?13:2};
     case 'trump':return {type:'trump',value:'H'};
     case 'contract':return {type:'contract',value:s.remaining[0]};
     case 'double':return {type:'double',cards:[]};
