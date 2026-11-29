@@ -1,7 +1,7 @@
 """Real-browser acceptance gate for the pinned, self-contained Game 04 HTML.
 
 Source: gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html
-Generated from commit 370bbadf70379fa7eced7630184243b7ae814731.
+Generated from commit e0b030be7dead64cd4a645cad3ca24843226131e.
 
 Run from repository root:
   python -m playwright install chromium
@@ -22,7 +22,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html'
-SOURCE_SHA = '370bbadf70379fa7eced7630184243b7ae814731'
+SOURCE_SHA = 'e0b030be7dead64cd4a645cad3ca24843226131e'
 KEY = 'fattet-l3bet-v1'
 VIEWPORTS = [
     (320, 740), (360, 800), (375, 812), (390, 844), (414, 896),
@@ -133,6 +133,31 @@ def main():
                                 assert view['width'] - view['inner'] <= 2, (
                                     f'Horizontal page overflow at {width}px: {view}'
                                 )
+                                if width <= 650:
+                                    geometry = page.evaluate("""() => {
+                                        const hand=document.querySelector('.hand');
+                                        const cards=[...hand.querySelectorAll('[data-card]')];
+                                        const x=cards.map(c=>c.getBoundingClientRect().left);
+                                        return {
+                                            spacing: Math.abs(x[1]-x[0]),
+                                            scrollable: hand.scrollWidth-hand.clientWidth,
+                                            overflowX: getComputedStyle(hand).overflowX,
+                                            visibleHint: getComputedStyle(
+                                                document.querySelector('.hand-label'),
+                                                '::after'
+                                            ).content.includes('مرّر')
+                                        };
+                                    }""")
+                                    assert geometry['spacing'] >= 63, (
+                                        f'Unreadable, overlapped mobile cards at {width}: {geometry}'
+                                    )
+                                    assert geometry['scrollable'] > 200, (
+                                        f'Cannot swipe full hand at {width}: {geometry}'
+                                    )
+                                    assert geometry['overflowX'] == 'auto', geometry
+                                    assert geometry['visibleHint'], (
+                                        f'Swipe hint missing at {width}'
+                                    )
                                 report['viewport_results'].append({
                                     'width': width, 'height': height, 'status': 'PASS'
                                 })
