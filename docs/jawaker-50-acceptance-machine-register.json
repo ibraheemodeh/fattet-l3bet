@@ -395,10 +395,10 @@
       "number": 13,
       "id": "complex-cc",
       "name": "كمبلكس سي سي",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -410,8 +410,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Complex CC: 4 seats, 52 cards, four kingdoms with only Complex contract in each, 13 tricks per round, solo score -500 per kingdom including doubled-card bonus conservation. 500 match oracle and actual browser games pending CI."
     },
     {
       "number": 14,
