@@ -65,7 +65,7 @@ test('security: bound open-room creations and joins per physical IP; ignore spoo
  const first=(await post(path(a.code,'view'),{session:'invalid-1'}));
  const second=(await post(path(a.code,'view'),{session:'invalid-2'}));
  const third=(await post(path(a.code,'view'),{session:'invalid-3'},{
-   headers:{'x-forwarded-for':'192.0.2.99'}});
+   headers:{'x-forwarded-for':'192.0.2.99'}}));
  assert.equal(first.status,401);assert.equal(second.status,401);
  assert.equal(third.status,429);
  // Abuse throttles must never suppress authorized turns and game recovery.
