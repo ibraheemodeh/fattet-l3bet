@@ -1,7 +1,7 @@
 # اللعبة 15 — كسرة (Kasra) | تدقيق جواكر واعتماد الويب المحلي
 **التاريخ:** 29 نوفمبر 2026
 **الفرع:** `feature/rules-audit-50-20261126` فقط
-**الحالة:** `IN_PROGRESS_OFFLINE` — **لا اعتماد نهائي قبل نجاح جميع البوابات على SHA محدد.**
+**الحالة:** `FINAL_ACCEPTED_OFFLINE_WEB` — اعتماد نهائي **للويب المحلي ضد الكمبيوتر فقط** على الكود SHA `e06204223fde40082d8afa44fc0bb78a838bb33b`.
 **نطاق العمل:** الويب المحلي ضد الكمبيوتر؛ الشبكة العامة وHTTPS مؤجلان حتى إكمال 50 لعبة.
 
 ## المرجع المعتمد
@@ -20,11 +20,11 @@
 ## الأدلة المنفذة
 | البوابة | SHA | الحالة | الدليل |
 | --- | --- | --- | --- |
-| اختبار 500 مباراة seeded / 2,000 مملكة / 8,000 عقد، Oracle مستقل قانون/نقاط/دبل/حفظ JSON | `29075829` | **PASS** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306393439 |
+| اختبار 500 مباراة seeded / 2,000 مملكة / 8,000 عقد، Oracle مستقل قانون/نقاط/دبل/حفظ JSON | `e0620422` | **PASS** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706 |
 | `npm run build:web` ضمن نفس التشغيل | `29075829` | **PASS** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306393439 |
-| `npm test` الشامل | `29075829` | **PENDING** عند كتابة السجل | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306393439 |
-| 4 مباريات فعلية Chromium + 13 شاشة + حفظ/استعادة native localStorage | `4f91df31` | **PENDING** عند كتابة السجل | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306478024 |
-| 4 مباريات فعلية Edge + تدبيل H13 بالنقر | `4f91df31` | **PENDING** عند كتابة السجل | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306478024 |
+| `npm test` الشامل | `e0620422` | **PASS** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706 |
+| 4 مباريات فعلية Chromium + 13 شاشة + حفظ/استعادة native localStorage | `e0620422` | **PASS — 4/4 مباريات و13/13 شاشة، 0 JS errors** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706 |
+| 4 مباريات فعلية Edge + تدبيل H13 بالنقر | `e0620422` | **PASS — 4/4 مباريات و13/13 شاشة، 0 JS errors** | https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706 |
 
 ## الإصلاحات المنفذة
 - الاختبار: `test/game15-kasra-500-seeded-independent-oracle.test.cjs`.
@@ -33,4 +33,4 @@
 - إصلاح عرض الإشارة السالبة والتمرير الأفقي للأوراق على الجوال في `src/styles.css`: https://github.com/ibraheemodeh/fattet-l3bet/commit/4f91df319905a58f03347f16dbaece29245beab7
 
 ## قرار الإغلاق
-لا يكتب `FINAL_ACCEPTED_OFFLINE_WEB` ولا تبدأ اللعبة 16 إلا بعد مرور `npm test` وChromium وEdge وحالات الحفظ الحقيقية وعدم وجود regressions موثقة. أي PASS سابق قبل إصلاح CSS لا يثبت نجاح المتصفحات على أحدث مصدر.
+**قرار الاعتماد:** نجحت جميع بوابات الويب المحلي المثبتة على كود SHA `e0620422`، بما فيها Node oracle و`npm test` و`build:web` وChromium وEdge مع الحفظ الحقيقي واستعادة الجلسة وتدبيل H13. **اعتماد اللعبة 15 `FINAL_ACCEPTED_OFFLINE_WEB`**، دون أي ادعاء عن الشبكة العامة/HTTPS أو تطابق بصري تام مع أصول جواكر. يسمح بالانتقال إلى تدقيق اللعبة 16 بعد تسجيل هذا القرار. تشير تشغيلات `bfbd1b2` و`4f91df3` السابقة إلى إخفاقات تم إصلاحها، ولا تُحسب PASS.
