@@ -90,3 +90,11 @@ Official rules were checked against:
 - Original product app `src/app.js` has **not** been tested end-to-end in native Chromium on a real origin, because browser navigation is administratively blocked. The patched full-repo `npm test` + `build:web` + Edge CI remain pending.
 
 **Acceptance: IN_PROGRESS**. This closed-doubling improvement is *not* a claim of final/100% Jawaker parity or UI approval. No changes to main, Windows, or merges.
+
+## 29 November — original-app Chromium in-memory harness (new, NOT YET RUN)
+
+Added `scripts/qa/trix_original_app_inmemory_chromium.py` in [commit 69a6c29](https://github.com/ibraheemodeh/fattet-l3bet/commit/69a6c290c96db0f447f628c6646a017565490646), on the audit branch only. Unlike the previous standalone Chromium demo, this harness loads the **real bundled app** from `dist/Fattet-L3bet.html` into Chromium using `page.set_content` on `about:blank`, avoiding forbidden URL navigation. It is designed to exercise actual `src/app.js` event handlers and rendered UI, five viewport sizes, complete eight-contract gameplay, card visibility, closed doubling confidentiality, and re-initialization with serialized game state.
+
+Run: `npm run build:web && python scripts/qa/trix_original_app_inmemory_chromium.py`.
+
+**Important distinction:** the harness replaces `localStorage` with a clearly labelled in-memory adapter and simulates reopening via a *new Chromium document*, not a genuine native browser reload or native persistent storage. It cannot approve the native-storage acceptance requirement even if it passes. Only Python syntax and the isolated Chromium `about:blank`/shim technique have been smoke-checked in the local environment; the **full original-app harness has not run** because the private project's complete bundled HTML is unavailable locally. No `PASS` is claimed for actual UI, five viewports or full game. Native-origin navigation remains blocked by `ERR_BLOCKED_BY_ADMINISTRATOR`. Game 04 stays `IN_PROGRESS`; game 05 not started.
