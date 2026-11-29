@@ -55,7 +55,7 @@ test('network: sixteen simultaneous rooms and 64 HTTP seats remain isolated unde
  assert.equal(snapshots.length,64);
  for(let i=0;i<snapshots.length;i++){
   const response=snapshots[i];
-  const room=created[Math.floor(i/4)],seat=i%4;
+  const room=created[Math.floor(i/4)],seat=room.players[i%4].seat;
   assert.equal(response.status,200);
   assert.equal(response.body.seat,seat);
   assert.equal(response.body.revision,room.startRevision);
@@ -71,7 +71,7 @@ test('network: sixteen simultaneous rooms and 64 HTTP seats remain isolated unde
    {type:'contract',value:'complex'}:
    {type:'bid',value:room.game==='tarneeb'?7:13};
   return post('/api/rooms/'+room.code+'/action',{
-   session:room.players[room.first].session,revision:room.startRevision,...action
+   session:room.players.find(p=>p.seat===room.first).session,revision:room.startRevision,...action
   });
  }));
  assert.equal(moves.filter(x=>x.status===200).length,16,
