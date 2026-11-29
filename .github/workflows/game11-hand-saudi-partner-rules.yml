@@ -8,6 +8,7 @@ on:
       - 'test/game11-hand-saudi-partner-500-seeded-independent-oracle.test.cjs'
       - 'scripts/qa/game11_hand_saudi_partner_offline_browser_gate.py'
       - 'scripts/qa/game11_hand_saudi_partner_real_gui_opening_gate.py'
+      - 'scripts/qa/game11_hand_saudi_partner_rival_opening_browser_gate.py'
       - 'src/engines/rummy.js'
       - 'src/engines/cards.js'
       - 'src/catalog.js'
@@ -58,6 +59,7 @@ jobs:
         run: |
           python scripts/qa/game11_hand_saudi_partner_offline_browser_gate.py
           python scripts/qa/game11_hand_saudi_partner_real_gui_opening_gate.py
+          python scripts/qa/game11_hand_saudi_partner_rival_opening_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -87,6 +89,7 @@ jobs:
         run: |
           python scripts/qa/game11_hand_saudi_partner_offline_browser_gate.py
           python scripts/qa/game11_hand_saudi_partner_real_gui_opening_gate.py
+          python scripts/qa/game11_hand_saudi_partner_rival_opening_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
