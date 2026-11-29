@@ -23,9 +23,9 @@ const ABUSE_WINDOW_MS=60_000;
 // actions are not capped by a low per-IP rate, since NAT rooms share an IP.
 const ABUSE_LIMITS=Object.freeze({create:24,join:96,unauthorized:40});
 function error(status,message){const e=new Error(message);e.status=status;return e;}
-function json(res,status,body){res.writeHead(status,{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer'});res.end(JSON.stringify(body));}
+function json(res,status,body){const headers={'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer','x-frame-options':'DENY'};if(status===429)headers['retry-after']='60';res.writeHead(status,headers);res.end(JSON.stringify(body));}
 function validName(s){if(typeof s!=='string')throw error(400,'اسم اللاعب مطلوب');const n=s.trim().replace(/[\x00-\x1f\x7f]/g,'').slice(0,28);if(!n)throw error(400,'اسم اللاعب فارغ');return n;}
-function body(req){return new Promise((resolve,reject)=>{const chunks=[];let len=0;req.on('data',d=>{len+=d.length;if(len>MAX_BODY){reject(error(413,'بيانات كثيرة'));req.destroy();return;}chunks.push(d)});req.on('end',()=>{try{const x=JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}');if(!x||Array.isArray(x)||typeof x!=='object')throw Error('bad');resolve(x)}catch{reject(error(400,'JSON غير صالح'))}});req.on('error',reject);});}
+function body(req){return new Promise((resolve,reject)=>{const chunks=[];let len=0,tooLarge=false;req.on('data',d=>{if(tooLarge)return;len+=d.length;if(len>MAX_BODY){tooLarge=true;reject(error(413,'بيانات كثيرة'));return;}chunks.push(d)});req.on('end',()=>{if(tooLarge)return;try{const x=JSON.parse(Buffer.concat(chunks).toString('utf8')||'{}');if(!x||Array.isArray(x)||typeof x!=='object')throw Error('bad');resolve(x)}catch{reject(error(400,'JSON غير صالح'))}});req.on('error',reject);});}
 function clone(v){return JSON.parse(JSON.stringify(v));}
 function init(room){
  const opts=room.game==='tarneeb'?{randomDealer:true,target:room.target,rand:secureRandom}:
