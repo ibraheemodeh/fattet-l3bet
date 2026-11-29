@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–12 FINAL_ACCEPTED_OFFLINE_WEB at source-scoped documented SHA; Game12 Banakil independent 500 matches, 812/812 regressions, Chromium+Edge real full 2/4-seat matches on f66f0d660a5faae05a843e3326c6a97b00180d45. Official Arabic/English Jawaker 51/102 hand rule conflict and unpublished 3-recycle protective fallback disclosed as UNVERIFIED, never claimed universal 100% parity. Games 13–50 pending sequential review. Public online HTTPS deferred until 50 offline games.",
+  "policy": "Games 01–13 FINAL_ACCEPTED_OFFLINE_WEB at individually pinned proof SHAs, public online remains DEFERRED until all 50. Game12 Banakil official Arabic/English rule conflict scoped and disclosed. Game13 Complex CC passed official-rules independent 500 matches (26000 tricks), 815/815 regressions and four real games per browser on Chromium/Edge SHA 27eec77752994774b51c80e5a3f1ed251aa672b2. Game14 CC Partner next; no 100% claim on unpublished Jawaker mechanisms.",
   "games": [
     {
       "number": 1,
@@ -396,11 +396,11 @@
       "id": "complex-cc",
       "name": "كمبلكس سي سي",
       "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -415,8 +415,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Complex CC: 4 seats, 52 cards, four kingdoms with only Complex contract in each, 13 tricks per round, solo score -500 per kingdom including doubled-card bonus conservation. 500 match oracle and actual browser games pending CI."
+      "offlineAccepted": true,
+      "reviewNotes": "Game13 official Complex CC only-Complex four kingdoms, 500 seeded independent complete matches / 2000 kingdoms / 26000 scored tricks, 815/815 regressions and four full real games on both Chromium and Edge incl H13 GUI doubling, all CI PASS at pinned SHA.",
+      "acceptanceSourceSha": "27eec77752994774b51c80e5a3f1ed251aa672b2",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46301127755"
     },
     {
       "number": 14,
