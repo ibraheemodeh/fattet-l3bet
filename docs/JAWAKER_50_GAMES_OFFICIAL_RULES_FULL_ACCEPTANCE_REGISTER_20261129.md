@@ -25,7 +25,7 @@
 | 06 | تركس شراكة (`trix-partner`) | [قواعد تركس الشراكة في جواكر](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 500 مباراة/10,000 طلبة + Chromium/Edge 4 مباريات لكل واحد + H13/Q تدبيل + 771 CI](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 07 | تركس (`trix`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/10,000 عقد + Chromium/Edge + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 08 | هاند (`hand`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/2,500 جولة + Chromium/Edge 2–5 لاعبين + إنزال 57 + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
-| 09 | هاند شراكة (`hand-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 09 | هاند شراكة (`hand-partner`) | [قوانين هاند جواكر الرسمية](https://blog.jawaker.com/hand-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` فقط، وليس اعتماد الشبكة العامة | [اعتماد 09](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — SHA `77e5071762940244dc42b47fe5b665583456fdf1` |
 | 10 | هاند سعودي (`hand-saudi`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 11 | هاند سعودي شراكة (`hand-saudi-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 12 | بناكل (`banakil`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
@@ -80,3 +80,8 @@
 **أُلغي هذا الشرط القديم:** اللعبة 05 بدأت بالفعل؛ الشبكة العامة `DEFERRED_BY_OWNER` حتى إكمال 50 لعبة، والتتابع الآن مرهون بالاعتماد المحلي. هذا الجدول مجرد جرد لـ50 اسمًا ولحالة الدليل، وليس مراجعة لقوانين أو كود الألعاب المقفلة. لا يوجد إذن بالتعديل على `main`.
 
 المطابقة تعتمد على القواعد المنشورة علنًا فقط؛ لا نسخ لشيفرة جواكر أو أصولها المحمية أو خدماتهم الداخلية. الهدف لعبة مستقلة بقواعد قابلة للتحقق.
+
+
+## ملحق اعتماد اللعبة 09 — 29 نوفمبر 2026
+
+الهاند شراكة **09** اعتمدت محليًا ضد الكمبيوتر: 500 مباراة كاملة ×5 جولات، أربع مباريات كاملة عبر Chromium وأربع عبر Edge، 13 مقاس شاشة وحفظ/استعادة، مع اختبار فتح GUI فعلي بقيمة 57 نقطة على كلا المتصفحين. [GitHub Actions SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815) و[فحص شامل 792/792 PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009819). ليست معتمدة للشبكة العامة. ترتيب الانتقال التالي **10 هاند سعودي**، وبوابة HTTPS العامة مؤجلة لما بعد 50. مرجع الاعتماد [التقرير الكامل](GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md).
