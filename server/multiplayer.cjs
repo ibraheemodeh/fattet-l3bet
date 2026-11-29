@@ -65,6 +65,9 @@ function action(room,seat,a){
  if(room.status!=='playing'||!s)throw error(409,'اللعبة لم تبدأ');
  if(typeof a.type!=='string')throw error(400,'حركة غير صالحة');
  if(a.type==='next'){
+   // The room owner alone advances between rounds. Without this check any
+   // authenticated guest could skip the shared scoreboard for other players.
+   if(seat!==0)throw error(403,'صاحب الغرفة فقط يمكنه بدء الجولة التالية');
    if(s.phase!=='roundEnd')throw error(409,'لا يمكن بدء الجولة التالية');
    e.next(s,secureRandom);return;
  }
