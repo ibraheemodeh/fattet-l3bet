@@ -32,9 +32,9 @@ function boot(storage){
    const [key,cb]=first.value;timers.delete(key);cb();return true}
  };
 }
-test('original app.js: five full human-bot Trix Complex matches, 75+ app reloads, private hands',()=>{
+test('original app.js: 50 full human-bot Trix Complex matches, 750+ app reloads, private hands',()=>{
  let reloads=0,clicks=0;const phases=new Set();
- for(let match=0;match<5;match++){
+ for(let match=0;match<50;match++){
   const storage={};let ui=boot(storage);ui.click({launch:'trix-complex'});
   let steps=0;
   while(ui.state()?.phase!=='over'&&steps++<7000){
@@ -66,8 +66,8 @@ test('original app.js: five full human-bot Trix Complex matches, 75+ app reloads
   assert.equal(ui.records()?.length,1,'completed game should be recorded');
   assert.deepEqual(ui.errors,[]);
  }
- assert.ok(reloads>=75,'insufficient reload coverage');
- assert.ok(clicks>=500,'insufficient human UI actions');
+ assert.ok(reloads>=750,'insufficient reload coverage');
+ assert.ok(clicks>=5000,'insufficient human UI actions');
  for(const p of ['contract','double','play','collect','roundEnd','sequence'])
   assert.ok(phases.has(p),'phase missing '+p);
 });
