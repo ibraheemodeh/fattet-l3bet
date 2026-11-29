@@ -55,3 +55,9 @@ A new automated regression was added at `test/trix-complex-original-app-ui-reloa
 - The mock cannot prove actual browser event propagation, layout, real `localStorage` persistence, accessibility or viewport fidelity. Chromium native and full app remain outstanding. No approval transition.
 
 Therefore **IN_PROGRESS** remains appropriate. No main/Windows changes or merges.
+
+## متابعة إضافية 29 نوفمبر — توسيع اختبار التطبيق الأصلي
+
+- تم تشغيل نسخة موسّعة من اختبار التكامل نفسه داخل V8 باستخدام mock DOM وذاكرة localStorage؛ **PASS: 50 مباراة كاملة** للعبة تركس كمبلكس، مع حدود فحص **750+ إعادة تشغيل/استئناف** و**5000+ إجراء بشري**. هذا تشغيل اختبار محاكاة، **ليس تشغيل Node.js الفعلي أو Chromium**.
+- تم تثبيت نفس التوسعة في ملف الاختبار على فرع التطوير: [commit 8380e1a](https://github.com/ibraheemodeh/fattet-l3bet/commit/8380e1ad01792ebfd4a1c55e9c3166572fc3dfb0). لا يوجد تعديل بمحرك اللعبة أو الفرع main.
+- العائق المتبقي قبل الاعتماد الجزئي: تجربة التطبيق الفعلي داخل Chromium/Edge مع التخزين الحقيقي، وأحجام شاشات مختلفة، وفحص مستقل للقواعد الخاصة. الحالة تبقى `IN_PROGRESS`.
