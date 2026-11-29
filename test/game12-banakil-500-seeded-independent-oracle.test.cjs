@@ -48,7 +48,7 @@ test('Game12: two and four player initial 106-card deal; 150/222 score threshold
   assert.deepEqual(s.winners,n===2?[0]:[0,2]);
   assert.equal(s.draw,false);
  }
- for(const invalid of [1,3,5,6,'2',null])assert.throws(()=>R.create({variant:'banakil',players:invalid}));
+ for(const invalid of [1,3,5,6,'2',NaN])assert.throws(()=>R.create({variant:'banakil',players:invalid}));
 });
 test('Game12: official card values and 3/A sets plus one-two one-joker wildcards',()=>{
  const s=R.create({variant:'banakil',players:2});
@@ -61,6 +61,18 @@ test('Game12: official card values and 3/A sets plus one-two one-joker wildcards
  assert.equal(R.analyze(s,['H3','H4','S2','RJ0'].map(x=>x==='RJ0'?{id:'RJ0',r:16,s:'R',joker:true}:take(x))).value,7);
  assert.equal(R.analyze(s,['S4','H4','C4'].map(take)),null);
  assert.equal(R.analyze(s,['S2','H2','C4','C5'].map(take)),null);
+});
+test('Game12: laying entire hand as a set is a legal winning move (not forced to keep a discard)',()=>{
+ const s=R.create({variant:'banakil',players:2,rand:randFrom(12)});
+ s.phase='meld';s.turn=0;s.turnNumber=8;
+ s.hands[0]=['H3','H4','H5'].map(id=>C.deck().find(c=>c.id===id));
+ R.stage(s,0,s.hands[0].map(c=>c.id));
+ assert.equal(s.hands[0].length,0);
+ assert.equal(s.pending.length,1);
+ R.commit(s,0);
+ assert.equal(s.history.at(-1).winner,0);
+ assert.equal(s.history.at(-1).delta[0],102);
+ assert.ok(['roundEnd','over'].includes(s.phase));
 });
 test('Game12: Banakil may draw from discard without automatic forced meld in both modes',()=>{
  for(const n of [2,4]){
