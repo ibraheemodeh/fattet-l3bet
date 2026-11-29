@@ -228,7 +228,7 @@ def main():
                             # Assert exact native restoration at a human turn:
                             # bot turns can legitimately advance through queued
                             # timers while the browser is loading the document.
-                            if (phase in ('contract', 'double', 'play', 'sequence')
+                            if (phase in ('contract', 'trump', 'double', 'play', 'sequence')
                                     and phase not in reload_phases and s['turn'] == 0):
                                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                                 page.reload(wait_until='domcontentloaded')
@@ -254,6 +254,10 @@ def main():
                                           and len(s['remaining']) == 4
                                           else s['remaining'][0])
                                 page.locator(f'[data-contract="{choice}"]').first.click()
+                                clicks += 1
+                            elif s['turn'] == 0 and s['phase'] == 'trump':
+                                # In Kasra the human kingdom owner must choose the trump suit.
+                                page.locator('[data-trump="S"]').first.click()
                                 clicks += 1
                             elif s['turn'] == 0 and s['phase'] == 'double':
                                 if (match_number == MATCH_COUNT and s['round'] == 1
@@ -304,7 +308,7 @@ def main():
                         if match_number == 3:
                             assert end['history'][0]['contract'] == 'sequence'
                             assert end['history'][1]['contract'] == 'complex'
-                        assert {'contract', 'double', 'play', 'sequence'} <= reload_phases
+                        assert {'contract', 'trump', 'double', 'play', 'sequence'} <= reload_phases
                         if match_number == MATCH_COUNT:
                             assert kheart_doubled, 'H13 GUI doubling must be exercised in Match4'
                         records = record(page)
