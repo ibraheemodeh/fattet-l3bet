@@ -871,10 +871,10 @@
       "number": 29,
       "id": "concan",
       "name": "كونكان",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/concan-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -886,8 +886,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Concan source Arabic/English checked: 2–5 individual, 4-seat partners, two full decks +2 jokers=106, 14 cards each and one 15, five rounds, opening 51 or selectable 71, mandatory discard and fire-card melding, hand bonus -60/+200, final Concan shape 10+4 or 11+3 and auto-win. Current catalog already routes Concan to src/engines/rummy.js; legacy src/engines/concan.js is NOT active in HTML. Independent 500 complete five-round scenarios plus real original Chromium/Edge 51/71 DOM matches pending 3/3 CI. No acceptance yet."
     },
     {
       "number": 30,
