@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; games37–50 pending, 14 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; games38–50 pending, 13 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1149,12 +1149,12 @@
       "number": 37,
       "id": "ludo",
       "name": "لودو",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/ludo-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1164,8 +1164,36 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "8b4a0ad3339face7091df6788dd17c0e997e98d7",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921",
+      "reviewNotes": "OFFLINE HTML/WEB ONLY; all six workflow runs on exact game-source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 SUCCESS (Windows job skipped). Independent 11/11 Game37 checks passed: 500 complete four-seat quick Ludo games, 120 complete 2/3-seat quick games and 150 separate independent move/capture-oracle quick games. Chromium and Edge each completed real HTML GUI quick-mode 2/3/4-seat matches (6 total) with 13 viewports and original localStorage reload. 949/949 full npm tests PASS twice, npm run build:web PASS, 455905-byte standalone HTML published to rules-audit-preview at c5aa5d48a14292c332ec63984b411d16c972be2a. Separately, 500 complete normal-mode 2/3/4-seat seeded bot games and 433881 turns PASS in a source-level V8 exercise, not part of GitHub CI. Normal/quick 2–4 player legal moves, exact finish, safe squares and blockade golden checks. This is NOT public network, multiplayer, Windows, security/load, official UI, unknown mechanics or full acceptance.",
+      "unverifiedMechanics": [
+        "The official public Ludo article does not specify exact player seat placement for 2/3 players; local two-player seats use opposite corners and three players use seats 0/1/2 (UNVERIFIED parity of seating arrangement).",
+        "Any unpublished Jawaker dice RNG, bot strategy, UX/animations, exact start-player policy, proprietary game assets and owner-piece behavior at own blockades are not independently documented (UNVERIFIED).",
+        "Real online multiplayer synchronization, external network/HTTPS, load and abuse tests, touchscreen-device UX signoff and Windows build were not certified (DEFERRED).",
+        "The 500 normal-mode seeded source-level games were run outside CI; future dedicated pinned CI evidence for normal-mode full matches would strengthen this acceptance."
+      ],
+      "evidence": {
+        "sourceSha": "8b4a0ad3339face7091df6788dd17c0e997e98d7",
+        "officialArabic": "https://blog.jawaker.com/ludo-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/ludo-rules-en/",
+        "independentRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423408593",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400924",
+        "independentRulesPass": 11,
+        "fullRegressionPass": 949,
+        "previewCommitSha": "c5aa5d48a14292c332ec63984b411d16c972be2a",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921/artifacts/15379373904",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921/artifacts/15379703466",
+        "report": "docs/GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+      }
     },
     {
       "number": 38,
@@ -1454,5 +1482,5 @@
       "offlineAccepted": false
     }
   ],
-  "decisionDate": "2026-11-29"
+  "decisionDate": "2026-11-30"
 }

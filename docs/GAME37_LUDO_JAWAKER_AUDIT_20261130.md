@@ -1,4 +1,4 @@
-# Game 37 — Ludo | Jawaker published rules audit (in progress)
+# Game 37 — Ludo | FINAL_ACCEPTED_OFFLINE_WEB (published Jawaker rules, offline only)
 
 Reference Arabic: https://blog.jawaker.com/ludo-rules/
 Reference English: https://blog.jawaker.com/en/ludo-rules-en/
@@ -11,9 +11,12 @@ Supported offline scope (not network acceptance):
 - Safe squares prevent captures; an opposing pair in the same square blocks passage or landing.
 - Browser saves current match (including quick mode and player count) in localStorage.
 
-Expected verification:
-- New Game 37 test file runs 500 seeded full four-player quick games and 120 seeded full 2/3 player quick games.
-- Test build via npm run build:web, full npm test, and actual Chromium and Edge match flows.
-- No FINAL_ACCEPTED_OFFLINE_WEB claim until same-SHA CI evidence for changes.
+Verification on source SHA `8b4a0ad3339face7091df6788dd17c0e997e98d7`:
+- Game37 oracle: 11/11 PASS, 500 four-player quick matches, 120 2/3-player quick matches, and separate 150-match independent oracle.
+- npm run build:web PASS, full npm test 949/949 PASS in both PR and preview workflows.
+- Chromium and Edge each completed 2/3/4-player GUI quick matches plus 13 viewport and localStorage gates.
+- Self-contained HTML published via workflow 46423400924; no remote runtime resources.
+- Independent source-level exercise: 500 complete normal 2/3/4-player matches, not a GitHub CI gate.
+- Detailed source-pinned acceptance: [GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md](GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md).
 
-Deferred: offline 2/3-player real-browser full-match automation, network play, unpublished Jawaker logic and visual details, explicit human UX review.
+Deferred: real online players, hosted HTTPS, physical touch-device signoff, undocumented Jawaker rules, and Windows; `fullAccepted=false`.
