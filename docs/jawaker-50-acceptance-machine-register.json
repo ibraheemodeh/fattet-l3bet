@@ -838,10 +838,10 @@
       "number": 28,
       "id": "tonj",
       "name": "تونج",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/tonj-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -853,8 +853,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker two 52-card decks (104 total), 13 reserve and 4 house cards per player, eight A..K ascending same-suit foundations, descending alternating-color houses, opponent house/reserve/waste placement and interrupt 'Tonj' rule. Current engine missing user-triggered turn-steal Tonj. Preliminary deterministic 500 bot matches found 15 blocked at 6500 actions (seed38,41,72,91,...), not certified. Created test/game28-tonj-500-seeded-independent-oracle.test.cjs and failure-gated workflow; do not grant acceptance until fixed and both browsers fully pass.",
+      "unverifiedMechanics": [
+        "Official Jawaker Tonj ability to interrupt another player's turn and steal turn is not yet implemented in original local engine; core rule parity incomplete.",
+        "Original Tonj bot can cycle after thousands of moves, 15/500 sampled seeded games failed to terminate within 6500 actions."
+      ]
     },
     {
       "number": 29,
