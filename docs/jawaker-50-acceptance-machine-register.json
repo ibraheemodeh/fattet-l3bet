@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–26 source-pinned FINAL_ACCEPTED_OFFLINE_WEB local vs bots, after game26 Jackaroo Complex 500 seeded complete matches, 864/864 regressions and full Chromium+Edge 3/3 gates at SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2, run 46359106958. Game27 Dama next; Games28–50 not yet audited. Online multiplayer/HTTPS/login deferred; no claims for unpublished Jawaker internals or 100% audiovisual parity.",
+  "policy": "Games 01–26 FINAL_ACCEPTED_OFFLINE_WEB with source-bounded individual SHA proofs, no unearned claims about unpublished Jawaker rules. Game26 Jackaroo Complex verified 3/3 CI on SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2 (500 seeded matches, 864/864 regressions, Chromium/Edge full games); Game27 Dama next, 28–50 not accepted. Game16 Kasra Partner source-specific caveat remains. Public online multiuser HTTPS/login, mobile or Windows build remains outside scope until all 50 local games verified.",
   "games": [
     {
       "number": 1,
@@ -797,7 +797,7 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "Source-pinned official Jackaroo Complex: 500 complete seeded 4-player partner matches, card/stone invariants, King 13, Five moving others, protected base and linked exception, all regressions 864/864 PASS, actual full Chromium 2 and Edge 2 games, 13 viewport widths, native localStorage, 3/3 CI success at 16e8ddf7a880d64c24472c656885ae27c85c06b2. Source-scoped offline vs bots only.",
+      "reviewNotes": "Verified 3/3 GitHub CI successful: 500 seeded complete partnership matches 52-card conservation, protected base, King 13/capture, 5 opponent moves, 864/864 full regressions, two full Chromium + two Edge real HTML games, 13 mobile viewports, native localStorage restore. Pinned source SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2.",
       "acceptanceSourceSha": "16e8ddf7a880d64c24472c656885ae27c85c06b2",
       "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359106958"
     },
