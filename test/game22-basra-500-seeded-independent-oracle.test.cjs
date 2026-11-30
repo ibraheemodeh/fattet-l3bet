@@ -48,7 +48,7 @@ test('Game22: Jack or seven diamonds takes all, Q/K only same rank, A counts as 
  const t=['H3','D4','S7','C10'].map(c);
  assert.deepEqual(B.capture(t,c('S11')).sort(),t.map(c=>c.id).sort());
  assert.deepEqual(B.capture(t,c('D7')).sort(),t.map(c=>c.id).sort());
- assert.deepEqual(B.capture(t,c('C7')).sort(),['H3','D4','S7']);
+ assert.deepEqual(B.capture(t,c('C7')).sort(),['D4','H3','S7']);
  assert.deepEqual(B.capture([c('D12'),c('C13'),c('S12')],c('H12')).sort(),['D12','S12']);
  assert.deepEqual(B.capture([c('D12'),c('C13')],c('H13')),['C13']);
  assert.deepEqual(B.capture([c('S14'),c('C2'),c('D3')],c('H14')),['S14']);
@@ -105,7 +105,7 @@ test('Game22: 500 full seeded matches, independent capture scoring, Basras, 121 
     const all=action.picked.length===table.length;
     if(action.card.r===11)assert.equal(action.basra,false);
     if(action.card.s==='D'&&action.card.r===7&&action.basra)
-     assert.ok(all&&table.every(c=>c.r<=10)&&table.reduce((n,c)=>n+val(c),0)<=10);
+     assert.ok(all&&table.every(c=>val(c)<=10)&&table.reduce((n,c)=>n+val(c),0)<=10);
     basras+=Number(action.basra);
    }
    conserved(s);
