@@ -718,10 +718,10 @@
       "number": 24,
       "id": "estimation",
       "name": "استيميشن",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/estimation-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -733,8 +733,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker published rules: 4 solo seats, 52 cards, 18 ×13 trick rounds, 13 free-suit bids + last 5 fixed N,S,H,D,C (super 8+ override), dash call max2, estimates never total 13, risk 1..3, With/Call/sole-winner/sole-loser, no-winners score 0 carry×2/×4. New independent 500 complete matches x 18 rounds = 117000 verified tricks and real Chromium/Edge DOM QA created. Hold acceptance until all three CI jobs PASS at same SHA."
     },
     {
       "number": 25,
