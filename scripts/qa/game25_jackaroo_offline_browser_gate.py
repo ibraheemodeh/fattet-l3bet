@@ -126,7 +126,7 @@ def main():
        raise AssertionError('Jackaroo original HTML match stalled')
       s=state(page)
       assert s['phase']=='over'
-      assert s['winners'] in ([0,2],[1,3]),s['winners']
+      assert sorted(s['winners']) in ([0,2],[1,3]),s['winners']
       assert all(s['positions'][p][i]>=64 for p in s['winners'] for i in range(4))
       assert len(store(page).get('records',[]))==1
       assert human>12 and reloads==2 and not errors
