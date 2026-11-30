@@ -747,10 +747,10 @@
       "number": 25,
       "id": "jackaroo",
       "name": "جاكارو",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/jackaroo-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -762,8 +762,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Game25 official Jawaker Jackaroo: four seats in opposite teams 0+2 versus 1+3, 16 total pieces (four per seat), 52 deck no jokers, four cards per player per deal, Ace enters or 1/11, K enters only, J swaps eligible pieces, 7 may split, 4 backward, safe zones and capture, eight safe team pieces win. Seedable bot/recycle and independent 500 full matches + Chromium/Edge real browser gates created; no acceptance until 3/3 CI success."
     },
     {
       "number": 26,
