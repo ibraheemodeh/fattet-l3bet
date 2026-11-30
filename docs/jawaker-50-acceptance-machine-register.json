@@ -631,10 +631,10 @@
       "number": 21,
       "id": "bent",
       "name": "بنت السبيت",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/bent-sabeet-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -646,8 +646,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Bent Sabeet: 4 solo seats, 52 cards, 3-card pass alternation, Q spades 13/D10 10/hearts 1, revealed double either special and 2 hearts when both, announced Minus doubles loss or gives -20 if no trick, undeclared no-trick -10, threshold151 with lowest score winner and tie extension. 500 seeded independent full-game oracle+golden and Chromium/Edge real browser pending CI."
     },
     {
       "number": 22,
