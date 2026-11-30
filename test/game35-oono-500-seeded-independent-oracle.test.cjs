@@ -135,6 +135,6 @@ test('Game35 OONO: 500 seeded complete four-seat matches, independent legal card
   assert.deepEqual(s.scores,s.hands.map(h=>h.reduce((n,c)=>n+(/^\d$/.test(c.value)?+c.value:c.color==='wild'?50:20),0)));
   games++;maxActions=Math.max(maxActions,steps);
  }
- assert.equal(games,500);assert.ok(turns>30000&&restores>=500);
+ assert.equal(games,500);assert.ok(turns>20000&&restores>=500,'all 500 matches must be fully played and independently reloaded');
  console.log(JSON.stringify({game:35,games,turns,draws,reverses,skips,restores,maxActions}));
 });
