@@ -1,0 +1,31 @@
+name: Game 36 - Jawaker Chess Independent Offline Rules Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game36-chess-offline-acceptance.yml'
+      - 'test/game36-chess-500-seeded-independent-rules.test.cjs'
+      - 'scripts/qa/game36_chess_offline_browser_gate.py'
+      - 'src/app.js'
+      - 'src/vendor/chess.mjs'
+      - 'src/styles.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 full legally terminated chess games and independent published rules checkpoints
+        run: node --test test/game36-chess-500-seeded-independent-rules.test.cjs
+      - run: npm run build:web
+      - name: Verify all previous 35 approved games still pass
+        run: npm test
