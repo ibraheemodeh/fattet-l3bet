@@ -105,12 +105,15 @@ def main():
         bot+=1
         continue
        if human>4 and reloads<2 and human%11==5:
-        oldfen=s["fen"];oldmoves=s["moves"][:];oldtime=s["clock"]["remaining"][:]
+        oldfen=s["fen"];oldmoves=s["moves"][:];oldtime=s["clock"]["remaining"][:];oldoffers=s.get("drawOffers",[])[:]
         page.reload(wait_until="domcontentloaded")
         page.locator('[data-action="resume"]').first.click()
         s=state(page);validate(s)
         assert s["fen"]==oldfen and s["moves"]==oldmoves,"native localStorage lost chess moves"
         assert all(s["clock"]["remaining"][i]<=oldtime[i] for i in range(2)),"clock gained time on reload"
+        assert s.get("drawOffers",[])==oldoffers,"chess draw-offer quota reset after native localStorage reload"
+        if match==1 and oldoffers==[3,0]:
+         assert page.locator('[data-action="chess-offer-draw"]').is_disabled(),"three-offer limit bypassed by browser reload"
         reloads+=1
        position=chess.Board(s["fen"])
        options=sorted(position.legal_moves,key=lambda m:m.uci())
