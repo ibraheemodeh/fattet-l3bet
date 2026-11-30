@@ -53,7 +53,7 @@ function resolve(s){const e=s.pending,p=s.actor,t=e.target;if(e.cancelled)return
 function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('الحركة غير متاحة');const [type,a,b,c,d,e,f]=id.split(':');
  if(s.phase==='draw'){draw(s,p,s.hands[p].length?2:5);s.actor=p;s.left=3;s.phase='action';return check(s);}
  if(s.phase==='respond'){if(type==='no'){removeHand(s,p,a);s.pending.cancelled=!s.pending.cancelled;s.turn=p===s.actor?s.pending.target:s.actor;return s;}return resolve(s);}
- if(s.phase==='pay'){if(type==='settle')return finishRequest(s);const area=a,card=assets(s,p).find(x=>x.area===area&&x.c.id===b).c;if(area==='bank'){s.banks[p]=s.banks[p].filter(c=>c.id!==b);s.banks[s.actor].push(card);}else moveProperty(s,p,s.actor,area,b);s.pending.remaining-=card.value;return s;}
+ if(s.phase==='pay'){if(type==='settle')return finishRequest(s);const area=a,card=assets(s,p).find(x=>x.area===area&&x.c.id===b).c;if(area==='bank'){s.banks[p]=s.banks[p].filter(c=>c.id!==b);s.banks[s.actor].push(card);}else moveProperty(s,p,s.actor,area,b);s.pending.remaining-=card.value;return check(s);}
  if(s.phase==='discard'){removeHand(s,p,a);if(s.hands[p].length<=7)return nextTurn(s);return s;}
  if(type==='end'){if(s.hands[p].length>7){s.phase='discard';return s;}return nextTurn(s);}
  if(type==='move'){const i=s.plots[p][a].findIndex(x=>x.id===b);s.plots[p][c].push(s.plots[p][a].splice(i,1)[0]);return check(s);}
