@@ -120,6 +120,41 @@ test('Game19: K-Q Baloot only Hukm, 100 project includes K-Q-J-10 only Hukm',()=
  s.mode='sun';
  assert.ok(!B.projectOptions(s,0).some(p=>p.rank===100&&p.cards.includes('S10')));
 });
+test('Game19: closed hukm forbids leading trump when a non-trump card exists',()=>{
+ const s=B.create({variant:'baloot',rand:seeded(77)});
+ const card=id=>C.deck().find(x=>x.id===id);
+ s.phase='play';s.turn=0;s.trump='H';s.mode='hukm';s.closed=true;s.trick=[];
+ s.hands[0]=[card('H7'),card('C9')];
+ assert.deepEqual(B.legal(s,0),['C9']);
+ const before=JSON.stringify(s);
+ assert.throws(()=>B.play(s,0,'H7'),/قواعد الحكم/);
+ assert.equal(JSON.stringify(s),before);
+ s.closed=false;
+ assert.deepEqual([...B.legal(s,0)].sort(),['C9','H7'].sort());
+ s.trick=[{p:1,card:card('C8')}];
+ assert.deepEqual(B.legal(s,0),['C9'],'must follow leading suit');
+});
+test('Game19: score golden tests doubled, four, Qahwa and complete eight-trick sweep',()=>{
+ for(const multiplier of [1,2,3,4,5]){
+  const s=B.create({variant:'baloot',rand:seeded(88)});
+  Object.assign(s,{phase:'collect',mode:'hukm',trump:'H',buyer:0,turn:0,
+   raw:[95,57],taken:[5,3],projects:[0,0],baloot:[0,0],multiplier,
+   scores:[0,0],hands:[[],[],[],[]],trick:[]});
+  B.collect(s);
+  const expected=multiplier===1?[10,6]:[(multiplier===5?1:multiplier)*16,0];
+  assert.deepEqual(s.history.at(-1).delta,expected);
+  assert.equal(s.phase,multiplier===5?'over':'roundEnd');
+  if(multiplier===5)assert.deepEqual(s.winners,[0,2]);
+ }
+ for(const mode of ['sun','hukm']){
+  const s=B.create({variant:'baloot',rand:seeded(89)});
+  Object.assign(s,{phase:'collect',mode,trump:mode==='hukm'?'S':null,buyer:0,
+   turn:0,raw:[mode==='hukm'?152:120,0],taken:[8,0],projects:[0,0],baloot:[0,0],
+   multiplier:2,scores:[0,0],hands:[[],[],[],[]],trick:[]});
+  B.collect(s);
+  assert.deepEqual(s.history.at(-1).delta,[mode==='sun'?88:50,0]);
+ }
+});
 test('Game19: 500 seeded complete Baloot games, independently score all 8 tricks/rounds and partners',{timeout:420000},()=>{
  let matches=0,rounds=0,tricks=0,actions=0,bought=0,restores=0,closed=0,sweeps=0;
  for(let seed=1;seed<=500;seed++){
