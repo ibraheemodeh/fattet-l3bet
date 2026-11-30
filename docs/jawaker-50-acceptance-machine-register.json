@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "50-game sequential offline acceptance against official published Jawaker rules. Network staging evidence is retained but public internet hosting and external-network acceptance are explicitly DEFERRED.",
-  "updatedDate": "2026-11-29",
+  "updatedDate": "2026-11-30",
   "finalAcceptanceRequires": [
     "officialRulesSource",
     "independentRulesOracle",
@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess next, games37–50 pending, 15 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; games37–50 pending, 14 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1103,11 +1103,11 @@
       "id": "chess",
       "name": "شطرنج",
       "referenceUrl": "https://blog.jawaker.com/chess-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1122,13 +1122,28 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Chess Arabic and English official verified: 2 players white opens, 16 each; castling, en passant, 4 promotion pieces, checkmate, stalemate, threefold repetition, 50 moves, insufficient material and 10 min each; resignation and up to three agreed-draw offers. Added 500 complete seeded legal games and independent python-chess oracle plus original GUI 2 complete matches each Chromium/Edge, 13 viewports and native localStorage QA, official 600-second timeout, 3 draw offers and resignation tests. Chess clock/draw offer/resign code implemented; all acceptance checks remain PENDING until 3/3 CI SUCCESS on same SHA.",
+      "offlineAccepted": true,
+      "reviewNotes": "OFFLINE WEB ONLY: 8/8 non-Windows GitHub check-runs SUCCESS at exact source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 (Windows skipped). 500 seeded full chess games and separate independent python-chess 500-match legal move-by-move oracle passed; Jawaker 600-second time/insufficient-material golden fixtures PASS; Chromium and Edge real DOM complete matches, 13 viewport sizes, native localStorage PASS; npm run build:web PASS; 938/938 npm test PASS in three independent CI routes. Official Jawaker Arabic and English references pinned. No 100% unpublished-rules, online multiplayer, HTTPS, external-network, public multiplayer draw negotiation, or Windows acceptance claim.",
       "unverifiedMechanics": [
         "Chess local bot acceptance of a draw offer uses a documented heuristic (only when materially behind late in the game), not a published official Jawaker computer policy.",
         "Official Jawaker public human-to-human draw offer mutual confirmation and online timers are not within offline bot acceptance; 3 offer maximum enforced on local human.",
         "No source-pinned 3/3 GitHub CI pass yet on final clock/draw-offer/resignation GUI source."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "47e2b152ed2ae55670af67aab70fbb37b7595ae1",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612",
+      "evidence": {
+        "sourceSha": "47e2b152ed2ae55670af67aab70fbb37b7595ae1",
+        "officialArabic": "https://blog.jawaker.com/chess-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/chess-rules-en/",
+        "rulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612",
+        "independentPythonOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245785",
+        "webBuildAndTestsRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245679",
+        "independentFullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413253924",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15375697311",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15374782908",
+        "report": "docs/GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+      }
     },
     {
       "number": 37,
