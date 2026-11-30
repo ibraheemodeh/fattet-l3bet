@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–24 independently source-pinned FINAL_ACCEPTED_OFFLINE_WEB within explicit local-versus-bots scope. Game24 Estimation: SHA a421fce377ca297326b247720325ba6aac951d9f GitHub Actions 46358129602 SUCCESS 3/3, 500 complete x18-round = 9000 rounds/117000 tricks, 855/855 regression and actual Chromium/Edge full 18-round matches. Game25 Jackaroo next, Games26–50 unaudited. Original Jawaker intellectual property never copied, public multiplayer HTTPS/auth deferred. Game16 partner source-specific parity caveat remains.",
+  "policy": "Games 01–25 locally accepted offline web vs bots with source-pinned 3/3 independent rules + Chromium Edge CI. Game25 Jackaroo SHA 2f11391ae7b4a83080efba8a2612ffc48a69ab35, run 46358742970 PASS (500 full matches, 859/859 regressions, 2 real matches per browser). Game26 Jackaroo Complex next, Games27–50 not audited. No code from Jawaker copied, public multiplayer/HTTPS/login deferred, no claim on unpublished source parity.",
   "games": [
     {
       "number": 1,
@@ -748,11 +748,11 @@
       "id": "jackaroo",
       "name": "جاكارو",
       "referenceUrl": "https://blog.jawaker.com/jackaroo-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -767,8 +767,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Game25 official Jawaker Jackaroo: four seats in opposite teams 0+2 versus 1+3, 16 total pieces (four per seat), 52 deck no jokers, four cards per player per deal, Ace enters or 1/11, K enters only, J swaps eligible pieces, 7 may split, 4 backward, safe zones and capture, eight safe team pieces win. Seedable bot/recycle and independent 500 full matches + Chromium/Edge real browser gates created; no acceptance until 3/3 CI success."
+      "offlineAccepted": true,
+      "reviewNotes": "Jawaker 4-seat partnership with 16 stones and 52 physical cards; 500 seeded complete matches, A/K/J/7/4 legal moves and 8 safe winning stones oracle, full npm test 859/859, two real Chromium and two Edge complete matches, original UI entering/splitting/swapping, 13 viewports native localStorage. CI 3/3 PASS at exact SHA 2f11391ae7b4a83080efba8a2612ffc48a69ab35.",
+      "acceptanceSourceSha": "2f11391ae7b4a83080efba8a2612ffc48a69ab35",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358742970"
     },
     {
       "number": 26,
