@@ -20,8 +20,19 @@ function act(s,p,id,rand){const option=choices(s,p).find(x=>x.id===id);if(!optio
 function bot(s,rand){const p=s.turn,all=choices(s,p);if(!all.length)return endTurn(s);
  // After extended play, occasionally uncover a buried house card instead of
  // endlessly recycling an exposed card. Never override compulsory A..K builds.
- const discover=all.filter(x=>x.src?.type==='house'&&x.to?.type==='house'&&s.houses[x.src.index].length>1);
  const pick=rand||Math.random;
+ // A late-game bot must sometimes uncover a buried card by pushing
+ // a house card to a legal opponent reserve; otherwise the same stock
+ // and exposed card can cycle indefinitely with no foundation progress.
+ const diversion=all.filter(x=>x.src?.type==='house'&&x.to?.type==='reserve'&&s.houses[x.src.index].length>1);
+ if(s.moves>250&&diversion.length&&pick()<0.10)
+   return act(s,p,diversion[Math.floor(pick()*diversion.length)].id,rand);
+ // Small legal exploration keeps the agent from deterministically repeating
+ // the same non-progressing choices. Compulsory foundation moves remain
+ // compulsory because choices() filters them before this stage.
+ if(s.moves>500&&pick()<0.05)
+   return act(s,p,all[Math.floor(pick()*all.length)].id,rand);
+ const discover=all.filter(x=>x.src?.type==='house'&&x.to?.type==='house'&&s.houses[x.src.index].length>1);
  if(s.moves>250&&discover.length&&pick()<0.3)
    return act(s,p,discover[Math.floor(pick()*discover.length)].id,rand);
  const options=all.filter(x=>{if(!x.src)return true;if(x.src.type==='house'&&x.to.type==='house'&&s.houses[x.src.index].length===1&&!s.houses[x.to.index].length)return false;return true;});let choice=options.find(x=>x.to?.type==='foundation')||options.find(x=>x.src?.type==='reserve')||options.find(x=>x.src?.type==='exposed')||options.find(x=>x.id==='draw');if(!choice){const candidate=options.find(x=>x.src?.type==='house'&&x.to.type!=='house'&&x.to.type!=='reserve');choice=candidate||options.find(x=>x.id==='end')||options[0]||all[0];}return act(s,p,choice.id,rand);}
