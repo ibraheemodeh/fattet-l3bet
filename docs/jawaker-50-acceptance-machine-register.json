@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–29 FINAL_ACCEPTED_OFFLINE_WEB local-versus-bots, each source-pinned with independent rules tests and Chromium/Edge live UI. Game29 Concan 3/3 PASS GitHub Actions 46362995548 SHA a7af33202040ccd2732d63cea4776b70a7570337; 500 full five-round matches, 879/879 regressions, two real complete browser matches 51/71 each. Game30 Domino next, 31–50 pending. No public network/HTTPS/login/Windows acceptance. Local three-recycle Concan deadlock fallback not presented as official Jawaker.",
+  "policy": "Games 01–30 FINAL_ACCEPTED_OFFLINE_WEB with source-pinned evidence for each game, scope local vs bots only. Game30 two-seat Domino certified GitHub Actions 46363544852 on SHA f04b741735cd5167bd19c13157940af50eb1c1c4, CI 3/3 PASS (500 full 100-point matches, 882/882 regressions, two real complete Chromium/Edge matches each, 13 viewports). Game31 Domino Partner next, Games32–50 remain pending. Unpublished tie safeguards explicitly disclosed. No main/Windows changes, no public online accounts/multiplayer certification.",
   "games": [
     {
       "number": 1,
@@ -905,11 +905,11 @@
       "id": "domino",
       "name": "دومينو",
       "referenceUrl": "https://blog.jawaker.com/dominoes-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -924,8 +924,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker 2-seat domino: double-six set 28 distinct tiles; 7 each/14 remaining in stock; opening highest held double then prior round winner; matching left/right endpoints, mandatory draw when unable until legal, 100 points target, blocked round lower remaining pip total, winner takes opposing pips. Added 500 seeded 100-point complete match independent oracle; original Chromium/Edge real 2 full games each, 13 viewports and native save; all CI 3/3 pending. Game31 Domino Partner separately queued."
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 CI success on source SHA f04b741735cd5167bd19c13157940af50eb1c1c4: 500 full seeded two-player domino 100-point matches, independent 28 tile/chains, sides, draw, score and blocked-round oracle; 882/882 full npm regressions; two actual 100-point Chromium and two Microsoft Edge GUI games including stock draws and left/right choice, 13 viewport sizes, native localStorage. Official Arabic/English Jawaker rules. Blocked round equal remaining pip totals has zero-points local tie policy (unspecified in published rules). Scope offline web against computer, no public network.",
+      "acceptanceSourceSha": "f04b741735cd5167bd19c13157940af50eb1c1c4",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46363544852",
+      "unverifiedMechanics": [
+        "Jawaker publication does not state how to break an equal remaining-pips blocked round; current local two-player engine awards no points and continues.",
+        "Full browser UX and public multiplayer/HTTPS signoff deferred until 50 games individually source-pinned."
+      ]
     },
     {
       "number": 31,
