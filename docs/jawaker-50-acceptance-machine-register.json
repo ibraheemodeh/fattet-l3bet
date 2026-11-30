@@ -904,10 +904,10 @@
       "number": 30,
       "id": "domino",
       "name": "دومينو",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/dominoes-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -919,8 +919,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker 2-seat domino: double-six set 28 distinct tiles; 7 each/14 remaining in stock; opening highest held double then prior round winner; matching left/right endpoints, mandatory draw when unable until legal, 100 points target, blocked round lower remaining pip total, winner takes opposing pips. Added 500 seeded 100-point complete match independent oracle; original Chromium/Edge real 2 full games each, 13 viewports and native save; all CI 3/3 pending. Game31 Domino Partner separately queued."
     },
     {
       "number": 31,
