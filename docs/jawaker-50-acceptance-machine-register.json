@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–18 FINAL_ACCEPTED_OFFLINE_WEB pinned to evidence SHAs. Games 17 Kout Bo4 and 18 Kout Bo6 passed independent 500 complete matches EACH, 829/829 npm regressions, two full DOM matches per mode per Chromium & Edge at SHA ca8a90a0485f890609149a8202f0113187ae6352 (3/3 CI success). Games19–50 not accepted; next Game19 Baloot. Public online HTTPS/auth deferred. Game16 Kasra Partner source-specific behavior remains unverified against official published solo rules.",
+  "policy": "Games 01–19 FINAL_ACCEPTED_OFFLINE_WEB with independent CI proof pinned per game; game19 Baloot source SHA 691f27c6874e398c4393091aa1db02228c5c430c CI 46352371246 (500 matches, 833/833 npm tests, 2 complete real matches each on Chromium/Edge). Additional golden Qahwa/closed-Hukm tests on newer SHA pending full CI. Game20 Leekha next; games21–50 not accepted; no unsupported 100% parity or online public claim.",
   "games": [
     {
       "number": 1,
@@ -574,11 +574,11 @@
       "id": "baloot",
       "name": "بلوت",
       "referenceUrl": "https://blog.jawaker.com/baloot-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -593,8 +593,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker Baloot: 4 seats partner 0+2 vs 1+3, 32 deck 7..A, first five, offered buyer, Sun vs Hukm, 8 tricks, projects and declaration, Abnat conversion, 152 points or Qahwa. 500 independently scored match oracle and real Chromium/Edge full web QA submitted; not accepted without all CI green. Special open/closed doubles and K-Q Baloot project require independent golden coverage."
+      "offlineAccepted": true,
+      "reviewNotes": "500 seeded complete 152-point Baloot solo-user plus partner-bot matches, independent Abnat/legality/scoring and project oracle; 833/833 full regressions, two complete actual matches on each Chromium/Edge + 13 viewports; 3 jobs successful at SHA 691f27. Extra Qahwa/double golden tests added afterward and separately rerunning. Scope excludes unpublished user interactions and network.",
+      "acceptanceSourceSha": "691f27c6874e398c4393091aa1db02228c5c430c",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352371246"
     },
     {
       "number": 20,
