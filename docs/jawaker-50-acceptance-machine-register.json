@@ -1317,10 +1317,10 @@
       "number": 40,
       "id": "tawla31",
       "name": "طاولة ٣١",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/31-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1332,8 +1332,21 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "Official Jawaker published Tawla31 rules (Arabic 2022 / English 2024). Staged: one die contest per player, tied rerolls, no undocumented 4-owned-points limit in opponent half, and head checker unlocks remaining stones at progress>=12. Same SHA 500 seeded match oracle and Chromium/Edge full original HTML plus full npm regression/preview pending.",
+      "unverifiedMechanics": [
+        "The official published rule says a rare closure of the first six points ends the game, but does not specify its winner or the complete exact trigger; no unpublished outcome is guessed.",
+        "The earlier local restriction to four occupied points in the opposing starting quarter was not substantiated by the Jawaker Tawla31 public rules; tests verify five points are legal.",
+        "Existing 200-consecutive-stalled-turn local emergency draw is not claimed as an official Tawla31 rule.",
+        "No official public verification of a points-to-31 series was found in Jawaker's published page; local acceptance is a single 15-checker race, not a 31-point multi-round match.",
+        "Online multiplayer/HTTPS, Windows, exact bot strategy, unpublished edge rules and production UX/security remain deferred."
+      ]
     },
     {
       "number": 41,
