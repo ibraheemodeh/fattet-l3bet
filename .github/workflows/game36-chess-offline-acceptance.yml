@@ -3,14 +3,6 @@ on:
   push:
     branches:
       - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game36-chess-offline-acceptance.yml'
-      - 'test/game36-chess-500-seeded-independent-rules.test.cjs'
-      - 'test/game36-chess-clock-600seconds-jawaker.test.cjs'
-      - 'scripts/qa/game36_chess_offline_browser_gate.py'
-      - 'src/app.js'
-      - 'src/vendor/chess.mjs'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read
