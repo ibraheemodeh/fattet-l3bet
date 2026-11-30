@@ -1257,10 +1257,10 @@
       "number": 39,
       "id": "mahbooseh",
       "name": "محبوسة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/mahboseh-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1272,8 +1272,19 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "Official 2022 Arabic & 2026 English Jawaker Mahbooseh rule pages and official larger-die correction. Game39 engine changes to first-player dice contest with rerolls, prevents bearing off while a home checker is trapped, and requires actual last single opposing checker pinned on original start before immediate holding-the-checker victory. Focused seeded complete games and original Chromium/Edge GUI acceptance pending same-SHA CI.",
+      "unverifiedMechanics": [
+        "Draw-after-200-stalled-turns is an existing local failsafe, not defined by Jawaker public rules.",
+        "Exact Jawaker initial dice contest presentation, random algorithm, bot strategy and proprietary GUI are not verified.",
+        "Public online multiplayer/HTTPS, outside-network reconnect, security/load and Windows are deferred."
+      ]
     },
     {
       "number": 40,
