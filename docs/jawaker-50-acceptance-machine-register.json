@@ -1123,11 +1123,11 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker Chess AR/EN sources verified. Dedicated 500 seeded full chess.js matches, legal UCI move/FEN trace, independent python-chess replay, and web build/npm regression workflow introduced by game36 commits 958fe48,724671c,3cb808fa. CI execution and GUI browser full-match/13-viewports/native localStorage still PENDING; chess clock (10 minutes), draw offers (max 3 each), and resignation are NOT implemented/verified in offline human-vs-bot mode; no final acceptance.",
+      "reviewNotes": "Jawaker Chess Arabic and English official verified: 2 players white opens, 16 each; castling, en passant, 4 promotion pieces, checkmate, stalemate, threefold repetition, 50 moves, insufficient material and 10 min each; resignation and up to three agreed-draw offers. Added 500 complete seeded legal games and independent python-chess oracle plus original GUI 2 complete matches each Chromium/Edge, 13 viewports and native localStorage QA, official 600-second timeout, 3 draw offers and resignation tests. Chess clock/draw offer/resign code implemented; all acceptance checks remain PENDING until 3/3 CI SUCCESS on same SHA.",
       "unverifiedMechanics": [
-        "Official Jawaker timed chess (10-minute clocks) and timeout/insufficient-material adjudication are not implemented in the current offline game.",
-        "Draw offers and mutual agreement (up to three requests per player) are absent from the offline bot UI.",
-        "Real Chromium and Edge full matches, 13 viewports and native localStorage reload are pending successful CI evidence."
+        "Chess local bot acceptance of a draw offer uses a documented heuristic (only when materially behind late in the game), not a published official Jawaker computer policy.",
+        "Official Jawaker public human-to-human draw offer mutual confirmation and online timers are not within offline bot acceptance; 3 offer maximum enforced on local human.",
+        "No source-pinned 3/3 GitHub CI pass yet on final clock/draw-offer/resignation GUI source."
       ]
     },
     {
