@@ -29,6 +29,7 @@ def score(c):
 def check(s):
  assert s and s['kind']=='oono' and s['variant']=='oono'
  assert len(s['hands'])==4 and s['turn'] in (0,1,2,3)
+ assert s['dealer'] in (0,1,2,3) and s['turn'] in (0,1,2,3)
  assert s['phase'] in ('play','color','over')
  assert s['color'] in COLORS and s['direction'] in (-1,1)
  cards=[*s['stock'],*s['discard'],*(c for hand in s['hands'] for c in hand)]
@@ -60,7 +61,7 @@ def main():
       page.locator('[data-page="library"]').first.click()
       page.locator('[data-launch="oono"]').first.click()
       s=state(page);check(s)
-      assert s['phase']=='play' and s['turn']==0
+      assert s['phase']=='play' and s['turn']==(s['dealer']+1)%4
       assert [len(h) for h in s['hands']]==[7]*4
       assert len(s['stock'])==79 and len(s['discard'])==1
       assert s['discard'][0]['color']!='wild'
