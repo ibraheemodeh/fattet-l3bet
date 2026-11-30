@@ -21,6 +21,11 @@ for(const id of ['hand','hand-saudi']){
     if(s.phase==='draw'){
      h.click('[data-game-choice="draw:stock"]');
     }else if(['meld','discardFirst'].includes(s.phase)){
+     // The human must try a legal opening instead of discarding forever; otherwise
+     // a deliberate no-meld strategy can recycle the stock indefinitely.
+     if(s.phase==='meld'&&h.document.querySelector('[data-game-choice="auto-open"]')){
+      h.click('[data-game-choice="auto-open"]');human++;continue;
+     }
      const card=s.hands[0].at(-1);
      assert.ok(card,'Human hand is empty mid-turn');
      h.click('[data-more-card="'+card.id+'"]');
