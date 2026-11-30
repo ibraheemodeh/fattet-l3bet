@@ -46,6 +46,8 @@ test('Game35 OONO: 108 cards, 7 each, valid original non-wild opener, four color
  for(let seed=1;seed<=100;seed++){
   const s=O.create({variant:'oono',rand:seeded(seed)});
   physical(s);
+  assert.ok(s.dealer>=0&&s.dealer<4);
+  assert.equal(s.turn,(s.dealer+1)%4,'dealer-left official opener');
   assert.deepEqual(s.hands.map(h=>h.length),[7,7,7,7]);
   assert.equal(s.stock.length,79);
   assert.equal(s.discard.length,1);
