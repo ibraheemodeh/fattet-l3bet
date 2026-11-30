@@ -2,7 +2,7 @@
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const Race=require('../src/engines/race');
-const {harness}=require('./harness');
+const {harness}=require('./harness.cjs');
 
 const seeded=seed=>{let x=seed>>>0;return ()=>{x^=x<<13;x^=x>>>17;x^=x<<5;return (x>>>0)/4294967296;};};
 

@@ -1,0 +1,87 @@
+name: Game 37 - Jawaker Ludo Offline Rules and Browsers
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/race.js'
+      - 'src/views/expanded.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'test/game37-ludo-*.test.cjs'
+      - 'scripts/qa/game37_ludo_offline_browser_gate.py'
+      - '.github/workflows/game37-ludo-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game37-ludo-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 complete seeded quick Ludo games; 2/3 player and save tests
+        run: node --test test/game37-ludo-quick-mode.test.cjs test/game37-ludo-player-count.test.cjs test/game37-ludo-independent-oracle.test.cjs
+      - run: npm run build:web
+      # npm test is already required in the preview and PR workflows on this SHA.
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Actual Chromium GUI complete Ludo 2/3/4 player matches and native localStorage
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game37_ludo_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game37-ludo-chromium
+          path: qa-evidence/ludo-37/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Actual Microsoft Edge GUI complete Ludo 2/3/4 player matches and native localStorage
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game37_ludo_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game37-ludo-edge
+          path: qa-evidence/ludo-37/*.png
+          if-no-files-found: warn

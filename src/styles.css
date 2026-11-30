@@ -483,3 +483,11 @@ body[data-page="game"][data-active-game="kasra-partner"] .result-scores b{
     flex-basis:100%;font-size:11px;text-align:center;color:#476b67;font-weight:650;
   }
 }
+
+/* Game 37: responsive Ludo quick-mode and player-count controls. */
+.game-mode-selector{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:12px;margin-bottom:12px;border:1px solid #d7ded1;border-radius:12px;background:#f7f8f3;max-width:100%;min-width:0}
+.game-mode-selector>strong{font-size:13px;color:#234c39}
+.game-mode-selector>.ghost{font-size:12px;padding:8px 12px;min-height:36px;max-width:100%;white-space:normal}
+.ludo-player-count{display:flex;flex-wrap:wrap;gap:6px;width:100%;min-width:0}
+.ludo-player-count>.ghost{flex:1 1 64px;min-width:0;font-size:11px;padding:8px 7px;min-height:36px;justify-content:center}
+.ludo-player-count>.ghost:disabled{opacity:.6;cursor:default}
