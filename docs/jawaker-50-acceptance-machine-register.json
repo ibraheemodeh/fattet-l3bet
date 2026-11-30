@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–28 FINAL_ACCEPTED_OFFLINE_WEB within source-pinned independently tested web-versus-bots scope; Game28 Tonj SHA cb6f2547cd4589db4fad4129fc1cd439a57715d1, GitHub Actions run 46362381813 PASS 3/3 (500 matches; 876/876 regressions; full Chromium/Edge game with real Tonj opponent turn interrupts, native save, 13 viewports). Game29 Concan next, Games30–50 queued. Social-network access, public multiplayer, HTTPS/auth/Windows are not yet accepted. Local Tonj anti-abuse/cycle safeguards not claimed to be official Jawaker behavior.",
+  "policy": "Games 01–29 FINAL_ACCEPTED_OFFLINE_WEB local-versus-bots, each source-pinned with independent rules tests and Chromium/Edge live UI. Game29 Concan 3/3 PASS GitHub Actions 46362995548 SHA a7af33202040ccd2732d63cea4776b70a7570337; 500 full five-round matches, 879/879 regressions, two real complete browser matches 51/71 each. Game30 Domino next, 31–50 pending. No public network/HTTPS/login/Windows acceptance. Local three-recycle Concan deadlock fallback not presented as official Jawaker.",
   "games": [
     {
       "number": 1,
@@ -872,11 +872,11 @@
       "id": "concan",
       "name": "كونكان",
       "referenceUrl": "https://blog.jawaker.com/concan-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -891,8 +891,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Concan source Arabic/English checked: 2–5 individual, 4-seat partners, two full decks +2 jokers=106, 14 cards each and one 15, five rounds, opening 51 or selectable 71, mandatory discard and fire-card melding, hand bonus -60/+200, final Concan shape 10+4 or 11+3 and auto-win. Current catalog already routes Concan to src/engines/rummy.js; legacy src/engines/concan.js is NOT active in HTML. Independent 500 complete five-round scenarios plus real original Chromium/Edge 51/71 DOM matches pending 3/3 CI. No acceptance yet."
+      "offlineAccepted": true,
+      "reviewNotes": "Official Jawaker Concan source 106 physical cards/2 jokers, 2-5 solo and four partner, threshold 51 or 71, five rounds, hand bonus and final Concan. 3/3 GitHub Actions PASS on pinned SHA a7af33202040ccd2732d63cea4776b70a7570337: 500 fully played x5 round Concan matches with independent scoring/physical oracle, 879/879 npm regressions, 51 and 71 full 5-round real original DOM matches on Chromium and Edge (2 each browser), native localStorage and 13 viewport widths. Existing catalog already maps Concan to 106-card Rummy engine. Three stock recycles/round cancellation is an unpublished local safety fallback; no public network parity claim.",
+      "acceptanceSourceSha": "a7af33202040ccd2732d63cea4776b70a7570337",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362995548",
+      "unverifiedMechanics": [
+        "After three stock recycles, unresolved Concan round terminates by a local zero-winner fallback; Jawaker published rules do not prescribe this behavior.",
+        "Concan rare final-round full Concan commitment and joker-exchange edge cases are covered by golden/unit tests, but public multi-client staging and 100% unpublished UI parity remain unverified."
+      ]
     },
     {
       "number": 30,
