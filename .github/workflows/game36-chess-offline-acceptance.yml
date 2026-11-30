@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/game36-chess-offline-acceptance.yml'
       - 'test/game36-chess-500-seeded-independent-rules.test.cjs'
+      - 'test/game36-chess-clock-600seconds-jawaker.test.cjs'
       - 'scripts/qa/game36_chess_offline_browser_gate.py'
       - 'src/app.js'
       - 'src/vendor/chess.mjs'
@@ -26,6 +27,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 full legally terminated chess games and independent published rules checkpoints
         run: node --test test/game36-chess-500-seeded-independent-rules.test.cjs
+      - name: Jawaker 600-second clock and insufficient mating material golden fixtures
+        run: node --test test/game36-chess-clock-600seconds-jawaker.test.cjs
       - run: npm run build:web
       - name: Verify all previous 35 approved games still pass
         run: npm test
