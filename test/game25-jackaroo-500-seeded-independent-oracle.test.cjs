@@ -50,7 +50,7 @@ test('Game25: official A/K base entry, Ace 1/11, J swap, 4 backwards, 7 split an
  s.hands[2]=[{id:'H14',s:'H',r:14}];
  assert.equal(R.controlled(s,0),2,'finished partner can move opposite teammate stones');
  assert.ok(R.moveOptions(s,0).some(x=>x.card==='H5'&&!x.id.includes('out:'))===false,
-  'finished player's ordinary 5 must not create a new own stone move');
+  "finished player's ordinary 5 must not create a new own stone move");
 });
 test('Game25: protected base stone cannot be captured, team wins with all 8 stones safe',()=>{
  const s=R.create({variant:'jackaroo',rand:seeded(37)});
