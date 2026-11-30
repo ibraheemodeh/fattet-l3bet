@@ -13,7 +13,7 @@ function full(s,p,color){return s.plots[p][color].length>=meta[color].need;}
 function complete(s,p){return groups.filter(g=>full(s,p,g[0])).length;}
 function draw(s,p,n){while(n--){if(!s.stock.length&&s.discard.length){s.stock=C.shuffle(s.discard);s.discard=[];}if(!s.stock.length)break;s.hands[p].push(s.stock.pop());}}
 function assets(s,p){return [...s.banks[p].map(c=>({area:'bank',c})),...groups.flatMap(g=>s.plots[p][g[0]].filter(c=>c.value>0).map(c=>({area:g[0],c})))];}
-function rent(s,p,color){const count=s.plots[p][color].length;if(!count||s.plots[p][color].every(c=>c.colors.length>2))return 0;return meta[color].rent[Math.min(count,meta[color].need)-1]+s.buildings[p][color].reduce((n,c)=>n+(c.action==='house'?3:4),0);}
+function rent(s,p,color){const count=s.plots[p][color].length;if(!count||s.plots[p][color].every(c=>c.colors.length>1))return 0;return meta[color].rent[Math.min(count,meta[color].need)-1]+s.buildings[p][color].reduce((n,c)=>n+(c.action==='house'?3:4),0);}
 function check(s){s.scores=[0,1,2,3].map(p=>complete(s,p));if(s.scores[s.actor]>=3){s.phase='over';s.turn=s.actor;s.winners=[s.actor];}return s;}
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='draw')return [{id:'draw',label:'اسحب '+(s.hands[p].length?2:5)+' أوراق وابدأ دورك'}];
