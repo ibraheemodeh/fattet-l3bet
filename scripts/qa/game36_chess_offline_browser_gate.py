@@ -25,13 +25,15 @@ def validate(s):
  assert s["turn"] in (0,1) and s["phase"] in ("play","over")
  assert len(s["clock"]["remaining"])==2
  assert all(isinstance(v,(int,float)) and 0<=v<=600000 for v in s["clock"]["remaining"])
- board=chess.Board(s["fen"])
+ board=chess.Board()
+ for san in s["moves"]: board.push_san(san)
+ assert board.fen(en_passant="legal")==s["fen"],"saved SAN moves must restore exact chess FEN"
  if s["phase"]=="play":
   assert board.turn==(s["turn"]==0)
   assert not board.is_game_over(claim_draw=True)
  elif s.get("timeoutLoser") is None:
   assert board.is_game_over(claim_draw=True),("not legally terminal",s["fen"])
- assert len(s["moves"])==len(board.move_stack) or bool(s.get("timeoutLoser") is not None)
+ assert len(s["moves"])==len(board.move_stack),"move history was not restored"
 def main():
  assert HTML.is_file(),"Build web first"
  class Server(socketserver.ThreadingTCPServer):allow_reuse_address=True
