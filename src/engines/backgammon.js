@@ -3,7 +3,7 @@
 const clone=s=>({...s,points:s.points.map(a=>a.slice()),bar:[...s.bar],off:[...s.off],released:[...s.released]});
 function index(s,p,progress){return s.variant==='tawla31'?(progress+p*12)%24:p===0?progress:23-progress;}
 function progress(s,p,i){return s.variant==='tawla31'?(i-p*12+24)%24:p===0?i:23-i;}
-function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:0,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));if(s.variant==='mahbooseh'||s.variant==='tawla31'){
+function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:0,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));if(['shesh','mahbooseh','tawla31'].includes(s.variant)){
  const rng=o.rand||Math.random;
  s.openingRolls=[];
  let chosen=false;

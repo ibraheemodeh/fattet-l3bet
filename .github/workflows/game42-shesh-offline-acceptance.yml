@@ -1,0 +1,85 @@
+name: Game 42 - Jawaker Shesh Besh Offline Rules and Browsers
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game42-shesh-*.test.cjs'
+      - 'scripts/qa/game42_shesh_offline_browser_gate.py'
+      - '.github/workflows/game42-shesh-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game42-shesh-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Shesh Besh official entry-bar, hit, opening, bearing and 500 full games
+        run: node --test test/game42-shesh-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Shesh 2 complete original HTML games, 13 screen widths and native save in Chromium
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game42_shesh_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game42-shesh-chromium
+          path: qa-evidence/shesh-42/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Shesh 2 complete original HTML games, 13 screen widths and native save in Edge
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game42_shesh_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game42-shesh-edge
+          path: qa-evidence/shesh-42/*.png
+          if-no-files-found: warn

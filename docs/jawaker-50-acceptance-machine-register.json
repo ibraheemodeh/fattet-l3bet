@@ -1447,10 +1447,10 @@
       "number": 42,
       "id": "shesh",
       "name": "شيش بيش",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/sheeshbeesh-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1462,8 +1462,20 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "Official Jawaker Sheesh Besh published Arabic/English rules, current game42 code adds one-die opening contest each seat and reroll ties. Independent goldens for 15 stones each, 24 points, 1-bar re-entry priority, lone enemy hit, 2 enemies block, mandatory maximum dice use, double 4 moves, optional exact/farthest bearing. Real 2 full HTML games per Chromium and Edge and 500 seeded complete matches staged pending CI success. Shared backgammon module used by Game39/40; prior variants must not regress.",
+      "unverifiedMechanics": [
+        "The official published article does not detail backgammon doubling cube, time clock, match points or exact stake rules; this is a single offline 15-checker race, without cube.",
+        "Jawaker original proprietary artwork, bot strategies and remote multiplayer synchronization are not independently verified.",
+        "Browser viewports do not certify physical mobile touch input.",
+        "Public HTTPS multiplayer, reconnect, production security/load QA and Windows are deferred."
+      ]
     },
     {
       "number": 43,
