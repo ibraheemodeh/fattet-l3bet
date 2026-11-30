@@ -1003,10 +1003,10 @@
       "number": 33,
       "id": "saudi-deal",
       "name": "سعودي ديل",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/saudi-deal-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1018,8 +1018,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Saudi Deal: four seats, 5 cards each, draw 2 or 5 empty, max 3 card plays per turn, action cards property and bank, three complete different colored land sets win, payment without change, two-color property choice. Independent 500 seeded full-game oracle and original Chromium/Edge 4-seat browser QA with localStorage and 13 viewport widths in progress. 106-card deck and seat-0 opener are local implementation details not specified in Jawaker official text. No acceptance before 3/3 CI SUCCESS on same SHA.",
+      "unverifiedMechanics": [
+        "Official initial seat selected randomly; local engine starts with seat 0, only turn progression is source checked.",
+        "Published Jawaker text describes card categories and special property/payment rules but not complete private 106-card deck artwork and every action edge case; 100% unpublished parity cannot be certified."
+      ]
     },
     {
       "number": 34,
