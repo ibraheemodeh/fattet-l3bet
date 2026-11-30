@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; games41–50 pending, 10 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; games42–50 pending, 9 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1383,11 +1383,11 @@
       "id": "oldmaid",
       "name": "الشايب",
       "referenceUrl": "https://blog.jawaker.com/shayeb-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1402,15 +1402,46 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "reviewedAt": "2026-11-30",
-      "reviewNotes": "Game41 published official El Shayeb review. Fixed draw source from next acting player to preceding acting player (skip finished seats). Added discarded pairs to game state for exact 49-card conservation and Arabic status, initial pass order from dealer right. 500 complete five-round seeded oracle, browser full matches and project regression pending same-source SHA confirmation.",
+      "reviewNotes": "OFFLINE HTML WEB ONLY on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64: 6/6 focused Node checks PASS, including 500 complete FIVE-ROUND seeded games (2500 completed rounds, 157290 actions, 4077 JSON reload checkpoints), 49-card unique identity conservation across hands and discarded pairs, exact King of Hearts only, dealer-right 13/12 deal, preceding active player draw, voluntary rank-only pairs, independent cumulative 300/150/75/25 rank scoring. Two complete five-round actual original HTML matches per Chromium and Edge, 13 viewports, native localStorage, zero JS runtime errors. Browser QA initial source SHA 4688667 contained invalid Python initialization and failed before playing; fixed in 9e2e with only QA file change. Full project regression and web preview evidence linked separately; no online/Windows claimed. Additional source-level V8 (not GitHub CI) 500 five-round games seeds 501–1000 PASS with 159262 actions, plus 50 complete Sevens shared-table-engine games PASS with 31049 actions. These are not included in focused CI counts. Source-pinned full PR workflow 46503098064 completed SUCCESS on 9e2e1219a1eec0b772d45830b72d4d4c487a0b64: 985/985 npm tests PASS, dependency audit PASS; Windows skipped. Web Preview workflow 46503080447 completed SUCCESS on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64, 985/985 npm tests PASS and 459069-byte self-contained offline HTML with zero remote JS/CSS/runtime dependencies published at rules-audit-preview commit 9d2a14f95e8afba2754d2a738effff23c4150ab7. All 6 source-SHA workflows completed SUCCESS; Windows job intentionally skipped. Offline local acceptance only; no claim 100% unpublished Jawaker online rules.",
       "unverifiedMechanics": [
         "Official Jawaker article says a chance to discard pairs is not obligatory; this offline app presents optional manual pair selection on each draw. Exact original timed opening selection and animation are not disclosed.",
         "Source article's phrase '6 pairs' at round end is inconsistent with its own 49-card deck and three-player completion; no claim of strict 6-total-pairs interpretation.",
         "Bots' card selection strategies, actual online player deception behaviors, proprietary game UI and animations not verified.",
         "Online multiplayer/HTTPS, real network clients, Windows packaging, hardware touch UX, production security/load are deferred."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "9e2e1219a1eec0b772d45830b72d4d4c487a0b64",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360",
+      "evidence": {
+        "sourceSha": "9e2e1219a1eec0b772d45830b72d4d4c487a0b64",
+        "gameplayInitialCommit": "46886670604d58a3462a99a7ee0e66c9870e7413",
+        "officialArabic": "https://blog.jawaker.com/shayeb-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/el-shayeb-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503098064",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080447",
+        "focusedRulesPass": 6,
+        "completeFiveRoundSeededGames": 500,
+        "completeRounds": 2500,
+        "actions": 157290,
+        "jsonRestores": 4077,
+        "browserFullFiveRoundMatches": 4,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360/artifacts/15418327650",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360/artifacts/15417399375",
+        "report": "docs/GAME41_OLDMAID_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "additionalSourceLevelGamesOutsideCI": 500,
+        "additionalSourceLevelActions": 159262,
+        "sharedSevensSourceLevelGamesOutsideCI": 50,
+        "sharedSevensSourceLevelActions": 31049,
+        "fullRegressionPass": 985,
+        "fullRegressionConclusion": "success",
+        "webPreviewRegressionPass": 985,
+        "webPreviewConclusion": "success",
+        "previewCommitSha": "9d2a14f95e8afba2754d2a738effff23c4150ab7",
+        "previewHtmlBytes": 459069
+      }
     },
     {
       "number": 42,
