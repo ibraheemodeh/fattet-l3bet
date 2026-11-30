@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–25 locally accepted offline web vs bots with source-pinned 3/3 independent rules + Chromium Edge CI. Game25 Jackaroo SHA 2f11391ae7b4a83080efba8a2612ffc48a69ab35, run 46358742970 PASS (500 full matches, 859/859 regressions, 2 real matches per browser). Game26 Jackaroo Complex next, Games27–50 not audited. No code from Jawaker copied, public multiplayer/HTTPS/login deferred, no claim on unpublished source parity.",
+  "policy": "Games 01–26 source-pinned FINAL_ACCEPTED_OFFLINE_WEB local vs bots, after game26 Jackaroo Complex 500 seeded complete matches, 864/864 regressions and full Chromium+Edge 3/3 gates at SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2, run 46359106958. Game27 Dama next; Games28–50 not yet audited. Online multiplayer/HTTPS/login deferred; no claims for unpublished Jawaker internals or 100% audiovisual parity.",
   "games": [
     {
       "number": 1,
@@ -777,11 +777,11 @@
       "id": "jackaroo-complex",
       "name": "جاكارو كمبلكس",
       "referenceUrl": "https://blog.jawaker.com/jackaroo-complex-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -796,8 +796,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Jackaroo Complex: 4 seats 2 teams, 52 cards no joker, 16 stones, 4 cards each, Ace out or 1/11, King out OR 13 forward capturing on path, J swap, 7 split, 4 back, 5 may move others, protected base and linked pawn exceptions, all 8 team stones safe wins. Independent 500 complete game oracle and Chromium/Edge full browser QA now running; do not accept before CI 3/3 success."
+      "offlineAccepted": true,
+      "reviewNotes": "Source-pinned official Jackaroo Complex: 500 complete seeded 4-player partner matches, card/stone invariants, King 13, Five moving others, protected base and linked exception, all regressions 864/864 PASS, actual full Chromium 2 and Edge 2 games, 13 viewport widths, native localStorage, 3/3 CI success at 16e8ddf7a880d64c24472c656885ae27c85c06b2. Source-scoped offline vs bots only.",
+      "acceptanceSourceSha": "16e8ddf7a880d64c24472c656885ae27c85c06b2",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359106958"
     },
     {
       "number": 27,
