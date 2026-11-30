@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–26 FINAL_ACCEPTED_OFFLINE_WEB with source-bounded individual SHA proofs, no unearned claims about unpublished Jawaker rules. Game26 Jackaroo Complex verified 3/3 CI on SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2 (500 seeded matches, 864/864 regressions, Chromium/Edge full games); Game27 Dama next, 28–50 not accepted. Game16 Kasra Partner source-specific caveat remains. Public online multiuser HTTPS/login, mobile or Windows build remains outside scope until all 50 local games verified.",
+  "policy": "Games 01–27 source-pinned FINAL_ACCEPTED_OFFLINE_WEB local versus bots with independently verified full-match and real Chromium/Edge CI. Game27 Dama run 46359629378 SHA 704aad3ac1600ada37cb98f57872435fea9c84a1 PASS 3/3, 500 matches and 869/869 regression tests. Dama unpublished/simplified official draw and Kish details listed as unverified, no 100% parity claim. Game28 Tonj next; Games29–50 unaudited. No public online multiplayer HTTPS/login or Windows edits.",
   "games": [
     {
       "number": 1,
@@ -806,11 +806,11 @@
       "id": "dama",
       "name": "داما",
       "referenceUrl": "https://blog.jawaker.com/dama-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -825,8 +825,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Dama published Jawaker official: 64-square orthogonal Turkish draughts, 16 stones per side, men forward/sideways and capture forward/sideways only, maximum mandatory capture, flying orthogonal kings, promotion, win/one-king draw. New independent 500 complete matches and real Chromium/Edge browser 2 full games each pending CI. Needs source specific caveat for 15-v-15 draw text and 80 quiet/threefold fallback."
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer.",
+      "acceptanceSourceSha": "704aad3ac1600ada37cb98f57872435fea9c84a1",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359629378",
+      "unverifiedMechanics": [
+        "Published Jawaker rules mention a 15-stones-each draw but engine instead terminates on one king each, 80 quiet moves or threefold repetition; the latter fallbacks are local and not explicitly published.",
+        "Full official parity of sideways non-capturing man movement and the Kish signaling rule is not separately established; acceptance covers implemented Turkish-style local rules."
+      ]
     },
     {
       "number": 28,
