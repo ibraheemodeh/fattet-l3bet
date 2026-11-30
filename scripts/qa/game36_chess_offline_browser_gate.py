@@ -31,7 +31,7 @@ def validate(s):
  if s["phase"]=="play":
   assert board.turn==(s["turn"]==0)
   assert not board.is_game_over(claim_draw=True)
- elif s.get("timeoutLoser") is None:
+ elif s.get("timeoutLoser") is None and s.get("resignedBy") is None and not s.get("agreedDraw"):
   assert board.is_game_over(claim_draw=True),("not legally terminal",s["fen"])
  assert len(s["moves"])==len(board.move_stack),"move history was not restored"
 def main():
@@ -58,6 +58,18 @@ def main():
       page.locator('[data-launch="chess"]').first.click()
       s=state(page);validate(s)
       assert s["moves"]==[] and s["turn"]==0 and s["clock"]["remaining"]==[600000,600000]
+      # Published Jawaker limits draw requests to three for each player.
+      # The opening position cannot be offered a strategic draw by the bot.
+      if match==1:
+       for n in (1,2,3):
+        button=page.locator('[data-action="chess-offer-draw"]')
+        assert button.count()==1 and button.is_enabled()
+        button.first.click()
+        offered=state(page);validate(offered)
+        assert offered["drawOffers"][0]==n and offered["moves"]==[]
+        assert offered["phase"]=="play",'bot accepted draw at the untouched opening'
+       assert page.locator('[data-action="chess-offer-draw"]').is_disabled()
+       results["drawOffers"]={"requests":3,"limitEnforced":True,"PASS":True}
       if match==1:
        for w,h in VIEWPORTS:
         page.set_viewport_size({"width":w,"height":h})
@@ -138,9 +150,27 @@ def main():
      assert len(saved(clock_page)["records"])==1
      results["clockTimeout"]={"seconds":600,"loser":0,"winner":1,"PASS":True}
     finally:ctx.close()
+    # Resigning must end the actual original GUI game without illegal moves.
+    ctx=browser.new_context(viewport={"width":1366,"height":900},locale="ar")
+    resign_page=ctx.new_page()
+    resign_page.clock.install()
+    try:
+     resign_page.goto(url,wait_until="domcontentloaded")
+     resign_page.locator('[data-page="library"]').first.click()
+     resign_page.locator('[data-launch="chess"]').first.click()
+     assert resign_page.locator('[data-action="chess-resign"]').count()==1
+     resign_page.locator('[data-action="chess-resign"]').click()
+     assert resign_page.locator('[data-action="chess-confirm-resign"]').count()==1
+     assert state(resign_page)["phase"]=="play",'resign must require confirmation'
+     resign_page.locator('[data-action="chess-confirm-resign"]').click()
+     resigned=state(resign_page);validate(resigned)
+     assert resigned["phase"]=="over" and resigned["resignedBy"]==0
+     assert resigned["winners"]==[1] and len(saved(resign_page)["records"])==1
+     results["resignation"]={"loser":0,"winner":1,"confirmation":True,"PASS":True}
+    finally:ctx.close()
    finally:browser.close()
  finally:srv.shutdown();srv.server_close()
- assert len(results["matches"])==2 and len(results["viewports"])==13 and results["clockTimeout"]["PASS"] and not results["errors"]
+ assert len(results["matches"])==2 and len(results["viewports"])==13 and results["clockTimeout"]["PASS"] and results["drawOffers"]["PASS"] and results["resignation"]["PASS"] and not results["errors"]
  print(json.dumps(results,ensure_ascii=False,indent=2))
  print("PASS Chess 36 complete full DOM chess games, 13 responsive sizes, native localStorage")
 if __name__=="__main__":main()
