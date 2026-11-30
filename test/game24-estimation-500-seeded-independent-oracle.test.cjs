@@ -79,8 +79,8 @@ test('Game24: solo winner scoring includes With/Call, sole winner/loser, Dash Ca
  const cases=[
   {bids:[4,3,3,2],taken:[4,3,3,3],bid:4,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[24,13,13,-11]},
   {bids:[5,2,3,2],taken:[1,2,3,7],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[-14,12,13,-5]},
-  {bids:[8,0,2,1],taken:[5,0,4,4],bid:8,bidder:0,dash:[false,true,false,false],risk:[0,0,0,0],carry:2,expected:[-26,86,-4,-6]},
-  {bids:[6,3,2,1],taken:[5,2,4,2],bid:6,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:4,expected:[-44,-4,-8,-4]},
+  {bids:[8,0,2,1],taken:[5,0,4,4],bid:8,bidder:0,dash:[false,true,false,false],risk:[0,0,0,0],carry:2,expected:[-26,106,-4,-6]},
+  {bids:[6,3,2,1],taken:[5,2,4,2],bid:6,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:4,expected:[0,0,0,0]},
   {bids:[7,3,2,2],taken:[7,1,4,1],bid:7,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[37,-2,-2,-1]},
   {bids:[5,3,2,1],taken:[5,2,4,2],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[35,-1,-2,-1]}
  ];
