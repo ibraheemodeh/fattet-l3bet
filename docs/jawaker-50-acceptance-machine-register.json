@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–31 FINAL_ACCEPTED_OFFLINE_WEB with each source-pinned independent rules and Chromium Edge GUI 3/3 CI. Game31 Domino Partner SHA 5a1fc1f7bfa9c6acb30316ad44df88205a9b9457 run 46363882634 PASS 500 complete matches 886/886 regressions and real two full browser matches each. Arabic/English Jawaker blocked-round semantics differ, source discrepancy flagged. Game32 Ronda under audit, 33–50 pending. Public network/login/Windows deferred; 100% proprietary parity not claimed.",
+  "policy": "Games 01–32 FINAL_ACCEPTED_OFFLINE_WEB with source-pinned CI 3/3 independent oracle+Chromium+Edge each. Game32 Moroccan Ronda run 46364347603 SHA 43c2baf454dee1c446867277553b0b0a0728a201 PASS: 500 complete x36-move matches, 890/890 npm tests, real full matches on Chromium/Edge, 13 viewports, saved game. Game33 Saudi Deal next; Games34–50 pending. Some local and unpublished Jawaker nuance is recorded per game; no public multiplayer/HTTPS/login/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -971,11 +971,11 @@
       "id": "ronda",
       "name": "روندة",
       "referenceUrl": "https://blog.jawaker.com/ronda-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -990,12 +990,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker Ronda: 2 seats, 40 card four suits ranks 1–7,10–12; dealer 3+3 and 4 visible, opponent starts, 36 played actions, matching+consecutive capture including 7->10, Bwahad +1/Bkhamsa +5/Beshara +10, Maysa +1, last capture takes leftovers, dealer last play 12 or Ace special +5, winner by caught cards+bonuses. Independent 500 full matches, golden 4-card recapture fixture, 13 viewport native browser QA on Chromium/Edge CI in progress; do not accept before 3/3 success. Test oracle fixed to permit a new three-card deal after both hands empty. Static dealer seat1 is local simplification; official site doesn't require fixed dealer.",
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 independent GitHub CI PASS pinned SHA 43c2baf454dee1c446867277553b0b0a0728a201: 500 complete x36-move 40-card Ronda matches (18000 actions), independent 7->10 capture oracle and Bwahad/Bkhamsa/Beshara/Maysa golden fixtures, 890/890 npm tests, two real original DOM Chromium and two Edge complete matches, 13 viewports and localStorage reload. Fixed false oracle after three-card redeal; independent user/dealer special bonus source caveats remain.",
       "unverifiedMechanics": [
         "Dealer is fixed at seat 1 in local engine rather than selecting/randomizing the dealer for each game; seat order and scoring rules tested.",
         "In official text, Bwahad/Bkhamsa/Beshara consecutive matching bonus and final dealer '9a3a Rey/AS' interpretations can include subtleties; source-tested local implementation, no complete private Jawaker parity claim."
-      ]
+      ],
+      "acceptanceSourceSha": "43c2baf454dee1c446867277553b0b0a0728a201",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46364347603"
     },
     {
       "number": 33,
