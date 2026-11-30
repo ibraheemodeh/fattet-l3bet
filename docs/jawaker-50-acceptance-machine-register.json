@@ -689,10 +689,10 @@
       "number": 23,
       "id": "egyptian",
       "name": "طرنيب مصري",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-egyptian-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -704,8 +704,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker Egyptian Tarneeb: 4 partners, 52 cards 13 each, 7..13 tricks bid with suit ranking C>S>H>D, Dakak <5 face-value and OutOfCall >=9 same suit, optional doubling, 13 trick Kaboot 16/26, goal31/41. Added target UI selector, first dealer optional random, deterministic all-pass redeal; 500 independent matches and Chromium/Edge two full 31+41 matches pending CI."
     },
     {
       "number": 24,
