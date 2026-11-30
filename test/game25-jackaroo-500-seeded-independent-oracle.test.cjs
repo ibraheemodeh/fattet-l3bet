@@ -91,13 +91,14 @@ test('Game25: 500 seeded complete four-seat Jackaroo bot games, card + 16-pawn c
    R.bot(s,rng);
    ensurePhysical(s);
    assert.equal(s.moves,steps+1,'one official card action consumes one turn');
-   const now=new Set(s.hands[player].map(c=>c.id));
-   const used=oldHand.filter(c=>!now.has(c));
-   if(oldHand.length===4&&s.hands.every(h=>h.length===4)){
-    // A fresh pack can begin immediately after the last card of all four hands.
-    // Restore count through a strict 52-card conservation check above.
-    assert.ok(used.length<=4);
-   }else assert.ok(used.length>=1,'one card must be consumed');
+   const count=s.hands[player].length;
+   if(s.hands.every(h=>h.length===4)){
+    // Once all 4 hands reach zero, the engine deals four fresh cards.
+    // A card can be dealt immediately back to its previous holder after a recycle,
+    // so comparing old/new card-ID sets is NOT a valid consumption oracle.
+    assert.equal(oldHand.length,1,'fresh four-card redeal must consume last card');
+    assert.equal(count,4);
+   }else assert.equal(count,oldHand.length-1,'one card must be consumed every turn');
    if(s.discard.length<oldDiscard)recycled++;
    if(steps%137===0){
     const json=JSON.stringify(s);
