@@ -67,7 +67,7 @@ def main():
         view=page.evaluate("""()=>({
          inner:innerWidth,
          page:document.documentElement.scrollWidth,
-         hand:document.querySelectorAll('.more-cards [data-card]').length,
+         hand:document.querySelectorAll('.more-cards [data-card],.more-cards [data-more-card]').length,
          score:document.querySelectorAll('.scoreboard .individual-scores b').length
         })""")
         assert view['page']-view['inner']<=2,('Leekha horizontal overflow',w,view)
