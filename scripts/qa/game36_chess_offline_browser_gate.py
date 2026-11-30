@@ -1,0 +1,119 @@
+"""Chess 36: 2 full DOM-played games per browser, 13 responsive sizes, localStorage.
+Official: https://blog.jawaker.com/chess-rules/
+English: https://blog.jawaker.com/en/chess-rules-en/
+No hosted/network/Windows claims. Human moves selected by independent python-chess.
+"""
+import http.server,json,os,pathlib,socketserver,threading,random
+import chess
+from playwright.sync_api import sync_playwright
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+HTML=ROOT/"dist"/"Fattet-L3bet.html"
+BROWSER=os.environ.get("QA_BROWSER","chromium")
+SHA=os.environ.get("GITHUB_SHA","LOCAL_UNPINNED")
+OUT=ROOT/"qa-evidence"/"chess-36"
+KEY="fattet-l3bet-v1"
+VIEWPORTS=[(320,740),(360,800),(375,812),(390,844),(414,896),(560,850),(650,850),(651,850),(700,850),(768,900),(850,900),(1366,768),(1920,1080)]
+class Quiet(http.server.SimpleHTTPRequestHandler):
+ def log_message(self,*_): pass
+def saved(page):
+ return page.evaluate("key=>JSON.parse(localStorage.getItem(key)||'null')",KEY)
+def state(page):
+ obj=saved(page)
+ return obj["active"]["state"] if obj and obj.get("active") else None
+def validate(s):
+ assert s and s["kind"]=="chess",s
+ assert s["turn"] in (0,1) and s["phase"] in ("play","over")
+ assert len(s["clock"]["remaining"])==2
+ assert all(isinstance(v,(int,float)) and 0<=v<=600000 for v in s["clock"]["remaining"])
+ board=chess.Board(s["fen"])
+ if s["phase"]=="play":
+  assert board.turn==(s["turn"]==0)
+  assert not board.is_game_over(claim_draw=True)
+ elif s.get("timeoutLoser") is None:
+  assert board.is_game_over(claim_draw=True),("not legally terminal",s["fen"])
+ assert len(s["moves"])==len(board.move_stack) or bool(s.get("timeoutLoser") is not None)
+def main():
+ assert HTML.is_file(),"Build web first"
+ class Server(socketserver.ThreadingTCPServer):allow_reuse_address=True
+ srv=Server(("127.0.0.1",0),lambda *a,**k:Quiet(*a,directory=str(HTML.parent),**k))
+ threading.Thread(target=srv.serve_forever,daemon=True).start()
+ url="http://127.0.0.1:%d/%s"%(srv.server_address[1],HTML.name)
+ results={"sha":SHA,"browser":BROWSER,"matches":[],"viewports":[],"errors":[]}
+ try:
+  with sync_playwright() as pw:
+   browser=pw.chromium.launch(channel="msedge",headless=True) if BROWSER=="edge" else pw.chromium.launch(headless=True)
+   try:
+    for match in range(1,3):
+     ctx=browser.new_context(viewport={"width":1366,"height":900},locale="ar")
+     page=ctx.new_page()
+     page.clock.install()
+     errors=[]
+     page.on("pageerror",lambda e:errors.append(str(e)))
+     rng=random.Random(36000+match)
+     try:
+      page.goto(url,wait_until="domcontentloaded")
+      page.locator('[data-page="library"]').first.click()
+      page.locator('[data-launch="chess"]').first.click()
+      s=state(page);validate(s)
+      assert s["moves"]==[] and s["turn"]==0 and s["clock"]["remaining"]==[600000,600000]
+      if match==1:
+       for w,h in VIEWPORTS:
+        page.set_viewport_size({"width":w,"height":h})
+        sizes=page.evaluate("""()=>({width:document.documentElement.scrollWidth,inner:innerWidth,
+          squares:document.querySelectorAll('.chess-board .square[data-square]').length,
+          clock:document.querySelectorAll('.chess-clocks span').length})""")
+        assert sizes["squares"]==64 and sizes["clock"]==2,("board disappeared",w,sizes)
+        assert sizes["width"]-sizes["inner"]<=2,("horizontal overflow",w,sizes)
+        results["viewports"].append({"width":w,"height":h,"PASS":True})
+       OUT.mkdir(parents=True,exist_ok=True)
+       page.set_viewport_size({"width":1366,"height":900})
+       page.screenshot(path=str(OUT/(BROWSER+"-chess-desktop.png")),full_page=True)
+       page.set_viewport_size({"width":390,"height":844})
+       page.screenshot(path=str(OUT/(BROWSER+"-chess-mobile.png")),full_page=True)
+       page.set_viewport_size({"width":1366,"height":900})
+      human=0;bot=0;reloads=0;last_ply=-1
+      for step in range(2000):
+       s=state(page);validate(s)
+       if s["phase"]=="over": break
+       assert len(s["moves"])>=last_ply;last_ply=len(s["moves"])
+       if s["turn"]==1:
+        page.clock.fast_forward(1600)
+        bot+=1
+        continue
+       if human>4 and reloads<2 and human%11==5:
+        oldfen=s["fen"];oldmoves=s["moves"][:];oldtime=s["clock"]["remaining"][:]
+        page.reload(wait_until="domcontentloaded")
+        page.locator('[data-action="resume"]').first.click()
+        s=state(page);validate(s)
+        assert s["fen"]==oldfen and s["moves"]==oldmoves,"native localStorage lost chess moves"
+        assert all(s["clock"]["remaining"][i]<=oldtime[i] for i in range(2)),"clock gained time on reload"
+        reloads+=1
+       position=chess.Board(s["fen"])
+       options=sorted(position.legal_moves,key=lambda m:m.uci())
+       assert options
+       move=options[rng.randrange(len(options))]
+       oldn=len(s["moves"])
+       page.locator('[data-square="'+chess.square_name(move.from_square)+'"]').first.click()
+       page.locator('[data-square="'+chess.square_name(move.to_square)+'"]').first.click()
+       if move.promotion is not None:
+        choice=chess.piece_symbol(move.promotion)
+        page.locator('[data-promotion="'+choice+'"]').first.click()
+       new=state(page);validate(new)
+       assert new["phase"]=="over" or len(new["moves"])==oldn+1,("human click not committed",move.uci(),new)
+       human+=1
+       assert not errors,errors
+      else:raise AssertionError("chess DOM match stalled")
+      s=state(page);validate(s)
+      assert human>=10 and bot>=8 and reloads==2
+      assert len(saved(page)["records"])==1,"match result should be recorded once"
+      assert not errors,errors
+      results["matches"].append({"match":match,"humanClicks":human,"botTurns":bot,"reloads":reloads,
+        "plies":len(s["moves"]),"draw":s.get("draw",False),"winners":s.get("winners"),"timeoutLoser":s.get("timeoutLoser"),"PASS":True})
+     finally:
+      results["errors"].extend(errors);ctx.close()
+   finally:browser.close()
+ finally:srv.shutdown();srv.server_close()
+ assert len(results["matches"])==2 and len(results["viewports"])==13 and not results["errors"]
+ print(json.dumps(results,ensure_ascii=False,indent=2))
+ print("PASS Chess 36 complete full DOM chess games, 13 responsive sizes, native localStorage")
+if __name__=="__main__":main()
