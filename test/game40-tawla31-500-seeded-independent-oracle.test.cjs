@@ -70,11 +70,11 @@ test('Game40: no hitting, even a single opposing checker closes a landing point'
  valid(s);
 });
 test('Game40: fifth distinct point in opponent zone is allowed absent a published 4-point cap',()=>{
- const s=fixture();s.released=[true,true];
- s.off=[11,15];
- for(const i of [12,13,14,15])s.points[i]=[0];
- const toFifth=B.choices(s,0).find(m=>m.from===15&&m.to===16);
- assert.ok(toFifth,'unpublished Moultezim 4-point cap must not block Tawla31');
+ const s=fixture({die:5});s.released=[true,true];
+ s.off=[10,15];
+ for(const i of [11,12,13,14,15])s.points[i]=[0];
+ const toFifth=B.choices(s,0).find(m=>m.from===11&&m.to===16&&m.die===5);
+ assert.ok(toFifth,'fifth occupied destination in opposing quarter must remain legal');
  B.act(s,0,toFifth.id);assert.deepEqual(counts(s),[15,15]);
  assert.equal(s.points.filter((a,i)=>i>=12&&i<18&&a.includes(0)).length,5);
 });
