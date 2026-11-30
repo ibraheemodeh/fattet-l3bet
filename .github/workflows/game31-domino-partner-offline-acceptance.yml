@@ -1,0 +1,86 @@
+name: Game 31 - Jawaker Domino Partnership Four-Seat Independent Offline Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game31-domino-partner-offline-acceptance.yml'
+      - 'test/game31-domino-partner-500-seeded-independent-oracle.test.cjs'
+      - 'scripts/qa/game31_domino_partner_offline_browser_gate.py'
+      - 'src/engines/table.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/styles.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 complete source-checked 100-point four-seat Partner Domino matches
+        run: node --test test/game31-domino-partner-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      - name: Complete regression tests for prior accepted games
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium four-player partnership complete 100-point Domino matches with 13 viewports
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game31_domino_partner_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game31-domino-partner-chromium
+          path: qa-evidence/domino-partner-31/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real Edge four-player partnership complete 100-point Domino matches with 13 viewports
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game31_domino_partner_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game31-domino-partner-edge
+          path: qa-evidence/domino-partner-31/*.png
+          if-no-files-found: warn
