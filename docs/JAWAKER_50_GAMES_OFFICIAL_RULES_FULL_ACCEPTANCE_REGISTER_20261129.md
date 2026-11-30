@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 30 نوفمبر 2026:** 41 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «الشايب» رقم 41 للويب المحلي فقط. الألعاب 42–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 30 نوفمبر 2026:** 42 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «شيش بيش» رقم 42 للويب المحلي فقط. الألعاب 43–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -58,7 +58,7 @@
 | 39 | محبوسة (`mahbooseh`) | [القواعد الرسمية](https://blog.jawaker.com/mahboseh-rules/) و[تصحيح النرد](https://blog.jawaker.com/tawla-fix/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [نتائج الاعتماد المحلي](GAME39_MAHBOOSEH_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `e278178c747` |
 | 40 | طاولة ٣١ (`tawla31`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/31-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير قبول الويب المحلي](GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `3e707042d6bf` |
 | 41 | الشايب (`oldmaid`) | [قوانين جواكر](https://blog.jawaker.com/shayeb-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل اختبارات الشايب وخمس جولات](GAME41_OLDMAID_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `9e2e1219a1e` |
-| 42 | شيش بيش (`shesh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 42 | شيش بيش (`shesh`) | [قواعد جواكر](https://blog.jawaker.com/sheeshbeesh-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل قبول شيش بيش للويب المحلي](GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `de174ad873ea` |
 | 43 | بنت السبعة (`sevens`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 44 | باتاك (`batak`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 45 | تيتو (`tito`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |

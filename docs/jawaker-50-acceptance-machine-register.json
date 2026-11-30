@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; games42–50 pending, 9 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; Game42 Shesh Besh FINAL_ACCEPTED_OFFLINE_WEB on source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09 with 8/8 independent goldens, 500 complete seeded games, Chromium/Edge real full matches and 13 viewports; games43–50 pending, 8 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1448,11 +1448,11 @@
       "id": "shesh",
       "name": "شيش بيش",
       "referenceUrl": "https://blog.jawaker.com/sheeshbeesh-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1467,15 +1467,51 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "reviewedAt": "2026-11-30",
-      "reviewNotes": "Official Jawaker Sheesh Besh published Arabic/English rules, current game42 code adds one-die opening contest each seat and reroll ties. Independent goldens for 15 stones each, 24 points, 1-bar re-entry priority, lone enemy hit, 2 enemies block, mandatory maximum dice use, double 4 moves, optional exact/farthest bearing. Real 2 full HTML games per Chromium and Edge and 500 seeded complete matches staged pending CI success. Shared backgammon module used by Game39/40; prior variants must not regress.",
+      "reviewNotes": "OFFLINE HTML WEB ONLY; source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09. 8/8 focused independent rule checkpoints PASS; 500 deterministic full legal matches, 177318 actions, 5131 JSON save/recovery checkpoint, 250 vs 250 initiative results, all 15 stones conserved for both seats and every terminal winner legally borne off all 15. One-die-per-seat opening with ties re-rolled, 24 points, hit one enemy stone to bar, bar-entry priority, block on two enemies, maximal dice usage/higher die rule, doubles four moves, exact and farthest-oversize optional bearing. Chromium and Edge each 2 complete original HTML browser matches, 13 viewport sizes, native localStorage, 0 pageerrors. Full npm test and web standalone preview evidence separately linked. Published-rule offline subset only; no online rooms/Windows and no claim proprietary or unpublished exact rules parity. Additional source-level isolated V8 (NOT CI) 500 Shesh Besh seeded games 501–1000 PASS, 173498 actions, 3523 JSON restores and 20511 bar-priority checks. Shared engine regressed with 50 full Mahbooseh + 50 full Tawla31 games, all PASS. No claim these checks replace CI. A test-only follow-up commit a8e15f5340f89c413ccc3242f094c1de44778fa0 pinned two old artificial Shesh fixture turns in test/fifty.test.cjs; prior tests assumed Shesh always started as seat 0, which is invalid after official randomized opening. Git compare shows only that regression file changed, no gameplay code. PR and preview run links use corrected test-only HEAD. Test-only corrected SHA a8e15f5340f89c413ccc3242f094c1de44778fa0: standalone preview workflow 46507571441 SUCCESS with 993/993 full npm tests, 459430-byte self-contained HTML, no external JS/CSS/runtime requests, published to rules-audit-preview SHA f0aff1cb5a9591cbf125a84340910b584679c5ac. Independently verified Test and build desktop workflow 46507580553 SUCCESS on test-only corrected HEAD a8e15f5340f89c413ccc3242f094c1de44778fa0: npm run build:web PASS, full 993/993 npm tests PASS, npm audit PASS, Windows intentionally skipped; Web Preview 46507571441 completed SUCCESS on same SHA with 993/993 and standalone HTML. All five runs on corrected HEAD SUCCESS.",
       "unverifiedMechanics": [
         "The official published article does not detail backgammon doubling cube, time clock, match points or exact stake rules; this is a single offline 15-checker race, without cube.",
         "Jawaker original proprietary artwork, bot strategies and remote multiplayer synchronization are not independently verified.",
         "Browser viewports do not certify physical mobile touch input.",
         "Public HTTPS multiplayer, reconnect, production security/load QA and Windows are deferred."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696",
+      "evidence": {
+        "sourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+        "officialArabic": "https://blog.jawaker.com/sheeshbeesh-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/sheeshbeesh-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507580553",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507571441",
+        "focusedRulesPass": 8,
+        "seededFullGames": 500,
+        "seededActions": 177318,
+        "jsonRestores": 5131,
+        "startingSeatCounts": [
+          250,
+          250
+        ],
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696/artifacts/15420682701",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696/artifacts/15421685436",
+        "report": "docs/GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "additionalSourceLevelGames": 500,
+        "additionalSourceLevelActions": 173498,
+        "additionalSourceLevelRestores": 3523,
+        "additionalBarPriorityObservations": 20511,
+        "siblingMahboosehGames": 50,
+        "siblingTawla31Games": 50,
+        "fullRegressionHeadSha": "a8e15f5340f89c413ccc3242f094c1de44778fa0",
+        "focusedGameSourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+        "previewRegressionPass": 993,
+        "previewConclusion": "success",
+        "previewCommitSha": "f0aff1cb5a9591cbf125a84340910b584679c5ac",
+        "previewHtmlBytes": 459430,
+        "fullRegressionPass": 993,
+        "fullRegressionConclusion": "success"
+      }
     },
     {
       "number": 43,

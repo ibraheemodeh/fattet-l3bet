@@ -1,4 +1,4 @@
-# Game 42 — Shesh Besh (شيش بيش) official Jawaker audit — IN_PROGRESS_OFFLINE
+# Game 42 — Shesh Besh (شيش بيش) official Jawaker audit — FINAL_ACCEPTED_OFFLINE_WEB
 Published Arabic: https://blog.jawaker.com/sheeshbeesh-rules/
 Published English: https://blog.jawaker.com/en/sheeshbeesh-rules-en/
 Scope: Original standalone offline HTML vs computer; two players and published gameplay mechanics only.
@@ -17,10 +17,18 @@ Scope: Original standalone offline HTML vs computer; two players and published g
 - Exposed documented starting contest on actual board UI via `.shesh-opening`.
 - Shared module is NOT modified for hitting, movement, bar entry or bearing off until source-pinned independent tests confirm correctness.
 
+## Source-pinned focused acceptance
+- Game42 independent Node suite: 8/8 PASS, 500 complete seeded legal matches, 177,318 actions, 5,131 JSON restores, opening seat balance 250/250.
+- Real original standalone HTML human-vs-bot matches: two complete in Chromium and two complete in Microsoft Edge, 13 viewports with no JS errors and native saved/reloaded game.
+- Focused GitHub run: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696
+- Full regression/audit: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507580553
+- Tested HTML preview/export: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507571441
+- Detailed evidence: [GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md](GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md)
+
 ## Gates pending
 - 500 complete deterministic legally played matches and independent edge goldens (`test/game42-shesh-500-seeded-independent-oracle.test.cjs`).
 - Actual Chromium + Edge each completes 2 original standalone HTML games including 13 viewport sizes and native save/resume with no JS errors.
 - Full `npm test`, dependency audit, `npm run build:web` and published tested offline preview on same source SHA.
-- No final acceptance until all required gates conclude SUCCESS.
+- Decision: `FINAL_ACCEPTED_OFFLINE_WEB` after all required gates SUCCESS, `fullAccepted=false`. 43–50 not yet audited.
 
 **Explicit exclusions:** no 100% match with unpublished Jawaker details, online rooms, external HTTPS network, doubling cube, proprietary visual assets, Windows or production signoff.
