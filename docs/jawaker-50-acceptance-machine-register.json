@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; games39–50 pending, 12 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; games40–50 pending, 11 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1258,11 +1258,11 @@
       "id": "mahbooseh",
       "name": "محبوسة",
       "referenceUrl": "https://blog.jawaker.com/mahboseh-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1277,14 +1277,41 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "reviewedAt": "2026-11-30",
-      "reviewNotes": "Official 2022 Arabic & 2026 English Jawaker Mahbooseh rule pages and official larger-die correction. Game39 engine changes to first-player dice contest with rerolls, prevents bearing off while a home checker is trapped, and requires actual last single opposing checker pinned on original start before immediate holding-the-checker victory. Focused seeded complete games and original Chromium/Edge GUI acceptance pending same-SHA CI.",
+      "reviewNotes": "OFFLINE WEB ONLY: 8/8 specialized Game39 Mahbooseh tests PASS on source SHA e278178c747058118a345522fbf3caaaa3cf0c64. 500 complete seeded legal games in GitHub Actions, 120414 actions, 4127 JSON save/recovery simulations, 500 wins; 24 points and 15 pieces per player conserved, no bar/hit, initial 1-die per-player opening contest and tied rerolls, 4 double moves, higher-die priority, exact/oversize bearing, no bearing off while pinned in home, last opposing starting checker trap immediately wins. Real Chromium and Edge each played 2 complete original HTML human-vs-bot games with 13 viewport widths and native localStorage, zero pageerrors; screenshots captured. Network multiplayer/HTTPS, Windows and undocumented 200-stall-turn emergency draw not claimed. A subsequent test-only commit fab1b7631327c6b67228d13de5476ed69fd56264 fixed an old artificial fixture that assumed Game39 human starts at seat zero, conflicting with the correct randomized opening contest. Gameplay source remains e278178c747058118a345522fbf3caaaa3cf0c64; full test and preview workflows run on test-corrected HEAD. Full PR run 46495171173 SUCCESS on test-corrected HEAD fab1b7631327c6b67228d13de5476ed69fd56264 (970/970 npm tests PASS; audit PASS; Windows skipped); standalone HTML preview run 46495156217 SUCCESS (970/970 tests, 457951-byte standalone HTML with no external JS/CSS/runtime dependencies), published preview commit 46737f703aac2c3047cb243da954f60ee8a09f0f.",
       "unverifiedMechanics": [
         "Draw-after-200-stalled-turns is an existing local failsafe, not defined by Jawaker public rules.",
         "Exact Jawaker initial dice contest presentation, random algorithm, bot strategy and proprietary GUI are not verified.",
         "Public online multiplayer/HTTPS, outside-network reconnect, security/load and Windows are deferred."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949",
+      "evidence": {
+        "sourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+        "officialArabic": "https://blog.jawaker.com/mahboseh-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/mahboseh-rules-en/",
+        "officialHigherDieCorrection": "https://blog.jawaker.com/tawla-fix/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46495171173",
+        "webBuildAndPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46495156217",
+        "focusedRulesPass": 8,
+        "completeSeededMatches": 500,
+        "testedActions": 120414,
+        "savedRestores": 4127,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949/artifacts/15413112652",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949/artifacts/15413421174",
+        "report": "docs/GAME39_MAHBOOSEH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "fullRegressionHeadSha": "fab1b7631327c6b67228d13de5476ed69fd56264",
+        "focusedGameSourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+        "fullRegressionPass": 970,
+        "fullRegressionConclusion": "success",
+        "previewConclusion": "success",
+        "previewRegressionPass": 970,
+        "previewHtmlBytes": 457951,
+        "previewCommitSha": "46737f703aac2c3047cb243da954f60ee8a09f0f"
+      }
     },
     {
       "number": 40,
