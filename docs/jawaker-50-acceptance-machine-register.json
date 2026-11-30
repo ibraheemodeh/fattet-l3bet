@@ -805,10 +805,10 @@
       "number": 27,
       "id": "dama",
       "name": "داما",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/dama-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -820,8 +820,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Dama published Jawaker official: 64-square orthogonal Turkish draughts, 16 stones per side, men forward/sideways and capture forward/sideways only, maximum mandatory capture, flying orthogonal kings, promotion, win/one-king draw. New independent 500 complete matches and real Chromium/Edge browser 2 full games each pending CI. Needs source specific caveat for 15-v-15 draw text and 80 quiet/threefold fallback."
     },
     {
       "number": 28,
