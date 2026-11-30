@@ -1036,10 +1036,10 @@
       "number": 34,
       "id": "monopo-deal",
       "name": "مونوبو ديل",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/monopo-deal-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1051,8 +1051,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker Arabic/English Monopo Deal 4 seats 5 cards each; draw2 or 5 if empty; max three played cards, 3 full differently colored property sets win; house before hotel only on complete sets excluding rail/utility, can recolor wild free only on own turn, cannot charge rent from isolated multi-color wild, up to two rent doubles consuming a total of three actions, banked action cards cannot be played from bank, payment uses bank/table only. Independent 500 full-match oracle, property/payment/rent golden fixtures, two real Chromium and Edge games plus 13 viewports and native storage created. Found and fixed lone dual-color wild rent bug in shared engine; 3/3 CI pending.",
+      "unverifiedMechanics": [
+        "Jawaker Arabic says player right of dealer begins, English says any player can begin; local variant starts seat0 without selecting dealer. Turn sequence and game legality tested; official starter policy not fully certified.",
+        "Local deck card quantities (106) and every original branded card-specific interaction are not listed in official Jawaker publication; no claim of proprietary 100% equivalence."
+      ]
     },
     {
       "number": 35,
