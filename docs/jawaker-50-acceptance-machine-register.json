@@ -937,10 +937,10 @@
       "number": 31,
       "id": "domino-partner",
       "name": "دومينو شراكة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/dominoes-partner-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -952,8 +952,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Domino Partner 28 double-six tiles, four opposing pairs 0+2 vs 1+3, 7 tiles per player/no stock, initial 6-6, mandatory passes, 100 target, team pips scoring. Added 500 seeded fully completed matches x4 seats, blocked team/pip oracle, and two complete real Chromium/Edge games plus 13 viewport and native storage, running on branch. Acceptance withheld until all 3 CI jobs pass on identical SHA. Published English partner source ambiguous blocked winner (individual min vs Arabic team min); local engine uses team-total minimum.",
+      "unverifiedMechanics": [
+        "Blocked partnership rule wording differs between Jawaker Arabic ('team with lowest remaining pips') and English ('player with lowest pips and their team'); team aggregation in local engine follows Arabic and must be flagged as source discrepancy.",
+        "If tied blocked teams, local engine awards zero and starts another round; published rule does not explicitly resolve ties."
+      ]
     },
     {
       "number": 32,
