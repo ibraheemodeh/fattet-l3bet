@@ -6,6 +6,9 @@ on:
     paths:
       - '.github/workflows/game28-tonj-offline-acceptance.yml'
       - 'test/game28-tonj-500-seeded-independent-oracle.test.cjs'
+      - 'test/game28-tonj-interruption.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/app.js'
       - 'src/engines/tonj.js'
       - 'src/engines/cards.js'
       - 'scripts/qa/game28_tonj_offline_browser_gate.py'
@@ -25,6 +28,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 Jawaker Tonj complete games, 104-card preservation, and no bot cycles
         run: node --test test/game28-tonj-500-seeded-independent-oracle.test.cjs
+      - name: Official opponent-turn Tonj interruption action
+        run: node --test test/game28-tonj-interruption.test.cjs
       - run: npm run build:web
       - run: npm test
 
