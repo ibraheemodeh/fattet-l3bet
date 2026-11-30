@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–34 FINAL_ACCEPTED_OFFLINE_WEB with separate source-pinned independent 500-match and Chromium/Edge full-match evidence. Game34 Monopo Deal CI 46365780487 on SHA 5747b3a4d11268dceca3966127a1302093ff8c77 PASS 3/3 and 904/904 npm regression. Game35 Oono next; Games36–50 pending. Scoped local offline-versus-bots only; source-specific publisher differences documented. Public online networking/HTTPS/auth and Windows remain deferred.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess next, games37–50 pending, 15 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1070,11 +1070,11 @@
       "id": "oono",
       "name": "أونو",
       "referenceUrl": "https://blog.jawaker.com/joono-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1089,12 +1089,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker OONO regular 2–4 seats, 108 cards, four colors, seven each, random dealer (not yet implemented; fixed seat0 local), first discard not wild, skip/draw2/reverse/draw4/wild cards, +2 regular no stacking (unlike OONO Plus), OONO announce when two to one, challenge penalty +2, zero winner points and remaining hand cards scored 0–9/20/50. New independent 500 seeded complete original OONO matches and golden reverse/skip/challenge, two real Chromium and Edge full games, 13 viewports and native localStorage pending 3 CI jobs.",
+      "offlineAccepted": true,
+      "reviewNotes": "Verified 3/3 GitHub CI on SHA ea84125625df42061bee73d2fc8d0ae0b14c13da: 500 complete seeded 4-seat OONO matches, plus 250 complete 2-seat and 250 complete 3-seat matches (1000 total), 108 physical cards, independent legal/score oracles, dealer random and seat left starts, reverse/skip/draw2/draw4, announce/challenge. Full npm regression 913/913 PASS; Chromium and Microsoft Edge each ran 2 complete actual DOM matches with 13 screen sizes, original localStorage resume, random first seat. Full online multiplayer and unspecified tournament rules not certified.",
       "unverifiedMechanics": [
-        "Jawaker chooses dealer randomly and player to dealer's left starts; local engine currently sets turn=0 without recording dealer; starting-seat parity not certified.",
-        "Published Jawaker OONO provides round-by-round score rules but does not specify a fixed total match round count; local version models a single played round as a game, not 100% multiplayer tournament parity."
-      ]
+        "Published OONO article gives scoring per round but does not specify a mandatory full multi-round tournament length; local OONO plays a single complete round then ends, not a certified multi-round online competition.",
+        "Real private online lobbies, authentic multiplayer challenge timing, anti-abuse and load tests remain outside offline acceptance and are not claimed."
+      ],
+      "acceptanceSourceSha": "ea84125625df42061bee73d2fc8d0ae0b14c13da",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308"
     },
     {
       "number": 36,
