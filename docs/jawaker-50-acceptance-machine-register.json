@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–33 source-pinned FINAL_ACCEPTED_OFFLINE_WEB with independent 500-match rules oracle, full regression and Chromium/Edge full DOM acceptance. Game33 Saudi Deal SUCCESS run 46365244734 on SHA a684648af02f55025c5768c5323e01497ad29b58, 896/896 npm full regression, 4 real browser matches. Genuine payment-property score bug fixed; source deck quantity unverified. Game34 Monopo Deal in progress; Games35–50 pending. No public multiplayer/auth/HTTPS/Windows stage claimed.",
+  "policy": "Games 01–34 FINAL_ACCEPTED_OFFLINE_WEB with separate source-pinned independent 500-match and Chromium/Edge full-match evidence. Game34 Monopo Deal CI 46365780487 on SHA 5747b3a4d11268dceca3966127a1302093ff8c77 PASS 3/3 and 904/904 npm regression. Game35 Oono next; Games36–50 pending. Scoped local offline-versus-bots only; source-specific publisher differences documented. Public online networking/HTTPS/auth and Windows remain deferred.",
   "games": [
     {
       "number": 1,
@@ -1037,11 +1037,11 @@
       "id": "monopo-deal",
       "name": "مونوبو ديل",
       "referenceUrl": "https://blog.jawaker.com/monopo-deal-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1056,12 +1056,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Arabic/English Monopo Deal 4 seats 5 cards each; draw2 or 5 if empty; max three played cards, 3 full differently colored property sets win; house before hotel only on complete sets excluding rail/utility, can recolor wild free only on own turn, cannot charge rent from isolated multi-color wild, up to two rent doubles consuming a total of three actions, banked action cards cannot be played from bank, payment uses bank/table only. Independent 500 full-match oracle, property/payment/rent golden fixtures, two real Chromium and Edge games plus 13 viewports and native storage created. Found and fixed lone dual-color wild rent bug in shared engine; 3/3 CI pending.",
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 GitHub CI success at SHA 5747b3a4d11268dceca3966127a1302093ff8c77: 500 complete seeded four-seat Monopo Deal matches, independent 106-card conservation and three differently-colored full sets winning oracle, 904/904 npm full regression. 2 full Chromium and 2 Edge matches with native localStorage and 13 viewports. Verified house-before-hotel, no hotel for rails/utilities, free dual wild recolor only on own turn, no rent from solitary dual-color wild (real engine bug corrected), two doubled rents in three action slots, property debt recomputes winning set totals. Jawaker published differing starting seat descriptions and branded card deck exact counts remain unverified; no 100% claim.",
       "unverifiedMechanics": [
         "Jawaker Arabic says player right of dealer begins, English says any player can begin; local variant starts seat0 without selecting dealer. Turn sequence and game legality tested; official starter policy not fully certified.",
         "Local deck card quantities (106) and every original branded card-specific interaction are not listed in official Jawaker publication; no claim of proprietary 100% equivalence."
-      ]
+      ],
+      "acceptanceSourceSha": "5747b3a4d11268dceca3966127a1302093ff8c77",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46365780487"
     },
     {
       "number": 35,
