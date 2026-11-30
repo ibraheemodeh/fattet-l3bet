@@ -17,6 +17,13 @@ function act(s,p,id,rand){const option=choices(s,p).find(x=>x.id===id);if(!optio
  }if(id==='end'){s.wastes[p].push(s.exposed[p]);s.exposed[p]=null;return endTurn(s);}
  const {src,to}=option;let c;if(src.type==='exposed'){c=s.exposed[p];s.exposed[p]=null;}else c=(src.type==='reserve'?s.reserves[src.index]:s.houses[src.index]).pop();const dest=to.type==='foundation'?s.foundations[to.index]:to.type==='house'?s.houses[to.index]:to.type==='reserve'?s.reserves[to.index]:s.wastes[to.index];dest.push(c);s.moves++;return check(s);
 }
-function bot(s,rand){const p=s.turn,all=choices(s,p);if(!all.length)return endTurn(s);const options=all.filter(x=>{if(!x.src)return true;if(x.src.type==='house'&&x.to.type==='house'&&s.houses[x.src.index].length===1&&!s.houses[x.to.index].length)return false;return true;});let choice=options.find(x=>x.to?.type==='foundation')||options.find(x=>x.src?.type==='reserve')||options.find(x=>x.src?.type==='exposed')||options.find(x=>x.id==='draw');if(!choice){const candidate=options.find(x=>x.src?.type==='house'&&x.to.type!=='house'&&x.to.type!=='reserve');choice=candidate||options.find(x=>x.id==='end')||options[0]||all[0];}return act(s,p,choice.id,rand);}
+function bot(s,rand){const p=s.turn,all=choices(s,p);if(!all.length)return endTurn(s);
+ // After extended play, occasionally uncover a buried house card instead of
+ // endlessly recycling an exposed card. Never override compulsory A..K builds.
+ const discover=all.filter(x=>x.src?.type==='house'&&x.to?.type==='house'&&s.houses[x.src.index].length>1);
+ const pick=rand||Math.random;
+ if(s.moves>250&&discover.length&&pick()<0.3)
+   return act(s,p,discover[Math.floor(pick()*discover.length)].id,rand);
+ const options=all.filter(x=>{if(!x.src)return true;if(x.src.type==='house'&&x.to.type==='house'&&s.houses[x.src.index].length===1&&!s.houses[x.to.index].length)return false;return true;});let choice=options.find(x=>x.to?.type==='foundation')||options.find(x=>x.src?.type==='reserve')||options.find(x=>x.src?.type==='exposed')||options.find(x=>x.id==='draw');if(!choice){const candidate=options.find(x=>x.src?.type==='house'&&x.to.type!=='house'&&x.to.type!=='reserve');choice=candidate||options.find(x=>x.id==='end')||options[0]||all[0];}return act(s,p,choice.id,rand);}
 const api={create,choices,act,bot,raw};root.Tonj=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
