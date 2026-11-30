@@ -93,14 +93,21 @@ test('Game32: 500 seeded full 36-card-play matches, independent capture and comp
    assert.deepEqual(R.legal(s,p).sort(),s.hands[p].map(c=>c.id).sort());
    assert.deepEqual(R.capture(s,card).sort(),independentCapture(before,card));
    const prevMoves=s.moves;
-   const prevHands=s.hands.map(h=>h.length);
+   const prevHands=s.hands.map(h=>h.length),priorStock=s.stock.length;
    R.bot(s,rand);
    physical(s);
    assert.equal(s.moves,prevMoves+1);
    assert.equal(s.turn,1-p);
    if(s.phase==='play'){
-    assert.equal(s.hands[p].length,prevHands[p]-1);
-    assert.equal(s.hands[1-p].length,prevHands[1-p]);
+    const replenished=prevHands[p]===1&&prevHands[1-p]===0&&priorStock>=6;
+    if(replenished){
+     assert.deepEqual(s.hands.map(h=>h.length),[3,3],
+       'after both players spend 3 cards the dealer deals 3 new to each');
+     assert.equal(s.stock.length,priorStock-6);
+    }else{
+     assert.equal(s.hands[p].length,prevHands[p]-1);
+     assert.equal(s.hands[1-p].length,prevHands[1-p]);
+    }
    }
    if(s.last.picked.length&&s.table.length===0)sweeps++;
    if(s.last.bonus>=5)chains++;
