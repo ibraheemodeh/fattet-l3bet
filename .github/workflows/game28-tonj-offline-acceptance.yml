@@ -1,0 +1,29 @@
+name: Game 28 - Tonj Independent Jawaker Offline Gate
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game28-tonj-offline-acceptance.yml'
+      - 'test/game28-tonj-500-seeded-independent-oracle.test.cjs'
+      - 'src/engines/tonj.js'
+      - 'src/engines/cards.js'
+      - 'scripts/qa/game28_tonj_offline_browser_gate.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 Jawaker Tonj complete games, 104-card preservation, and no bot cycles
+        run: node --test test/game28-tonj-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      - run: npm test
