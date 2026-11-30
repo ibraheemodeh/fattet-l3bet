@@ -602,10 +602,10 @@
       "number": 20,
       "id": "leekha",
       "name": "ليخة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/leekha-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -617,8 +617,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker Leekha 4 partners, 13 cards, alternate 3-card pass, mandatory telliykh S12/D10 if void, -13/-10/-1 hearts penalties, first individual 101 loses team, two-team 101 tie resolved by lower combined score. 500 seeded independent match and Chromium/Edge real browser QA on GitHub pending CI; no acceptance yet."
     },
     {
       "number": 21,
