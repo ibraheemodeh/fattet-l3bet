@@ -28,7 +28,7 @@ test('Game28: Tonj interruption transfers live opponent turn to requester',()=>{
  assert.throws(()=>T.interrupt(s,0),/غير متاحة/,'cannot repeat own interrupt');
 });
 test('Game28: original normal end action resets the per-turn Tonj interrupt guard',()=>{
- const s=T.create({variant:'tonj',rand:seeded(5)});
+ const s=T.create({variant:'tonj',rand:seeded(36)});
  s.turn=1;T.interrupt(s,0);
  assert.ok(T.choices(s,0).some(x=>x.id==='draw'));
  T.act(s,0,'draw',seeded(506));
