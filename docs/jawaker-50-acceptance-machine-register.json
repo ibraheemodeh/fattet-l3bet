@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; Game42 Shesh Besh FINAL_ACCEPTED_OFFLINE_WEB on source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09 with 8/8 independent goldens, 500 complete seeded games, Chromium/Edge real full matches and 13 viewports; games43–50 pending, 8 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; Game42 Shesh Besh FINAL_ACCEPTED_OFFLINE_WEB on source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09 with 8/8 independent goldens, 500 complete seeded games, Chromium/Edge real full matches and 13 viewports; Game43 Seven of Diamonds FINAL_ACCEPTED_OFFLINE_WEB source SHA 404fafe6b6db4489581fb64de29eeb160a5c6a99 with 3/3 focused jobs, 500 seeded complete matches, Chromium/Edge 13 viewports, and npm test 996/996 PASS; games44–50 pending, 7 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1516,13 +1516,13 @@
     {
       "number": 43,
       "id": "sevens",
-      "name": "بنت السبعة",
+      "name": "سبعة الديمن",
       "referenceUrl": "https://blog.jawaker.com/7diamonds-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1537,12 +1537,23 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker Arabic/English 4 players 2 teams, 32 cards, random dealer and clockwise seat progression, double/triple, 7 diamonds opening, mandatory legal play, 20 ace/10 face scores, 200 seven-out bonus, 500 target. Name corrected; added 500 full independent scoring oracle, 2 complete real HTML games per Chromium/Edge, 13 viewport sizes, native localStorage. All CI gates PENDING on one source SHA.",
+      "offlineAccepted": true,
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA 404fafe6b6db4489581fb64de29eeb160a5c6a99: 3/3 Game43 focused jobs SUCCESS; 500 complete seeded matches/318795 actions/8127 rounds/7160 JSON restores, independent per-round score and move oracle; 2 complete real HTML matches each Chromium & Edge across 13 viewports, 2 localStorage reloads each; npm test 996/996 PASS; web build, independent audit and standalone preview PASS. Random initial dealer and official Seven of Diamonds name aligned. Online four-human and proprietary Jawaker parity explicitly unverified.",
       "unverifiedMechanics": [
         "Four real human multiplayer seats and draw/bid network interactions not part of offline acceptance.",
         "Public Jawaker does not publish a penalty for omitting the one-card declaration; local app shows announcement without inventing one."
-      ]
+      ],
+      "acceptanceSourceSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/7diamonds-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/7diamonds-rules-en/",
+        "independentRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533915042",
+        "offlineHtmlPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902015",
+        "verifiedSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+        "report": "docs/GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+      }
     },
     {
       "number": 44,
