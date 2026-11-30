@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–23 source-pinned FINAL_ACCEPTED_OFFLINE_WEB; game23 Egyptian Tarneeb success at SHA 3210d4fd2559ab2d5c2c5866f0a90fc8fb679db6, CI run 46354208096 (3/3 jobs, independent 500 full 31/41-point matches, 851/851 regressions, actual Chromium and Edge matches with native storage). Game24 Estimation next, Games25–50 pending. Game16 Kasra partnership remains local-scoped because Jawaker partner-specific official description unverified. Public online multiplayer/HTTPS/auth deferred.",
+  "policy": "Games 01–24 independently source-pinned FINAL_ACCEPTED_OFFLINE_WEB within explicit local-versus-bots scope. Game24 Estimation: SHA a421fce377ca297326b247720325ba6aac951d9f GitHub Actions 46358129602 SUCCESS 3/3, 500 complete x18-round = 9000 rounds/117000 tricks, 855/855 regression and actual Chromium/Edge full 18-round matches. Game25 Jackaroo next, Games26–50 unaudited. Original Jawaker intellectual property never copied, public multiplayer HTTPS/auth deferred. Game16 partner source-specific parity caveat remains.",
   "games": [
     {
       "number": 1,
@@ -719,11 +719,11 @@
       "id": "estimation",
       "name": "استيميشن",
       "referenceUrl": "https://blog.jawaker.com/estimation-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -738,8 +738,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker published rules: 4 solo seats, 52 cards, 18 ×13 trick rounds, 13 free-suit bids + last 5 fixed N,S,H,D,C (super 8+ override), dash call max2, estimates never total 13, risk 1..3, With/Call/sole-winner/sole-loser, no-winners score 0 carry×2/×4. New independent 500 complete matches x 18 rounds = 117000 verified tricks and real Chromium/Edge DOM QA created. Hold acceptance until all three CI jobs PASS at same SHA."
+      "offlineAccepted": true,
+      "reviewNotes": "All three GitHub Actions jobs SUCCESS on pinned SHA a421fce377ca297326b247720325ba6aac951d9f: 500 seeded 18-round Estimation matches / 9,000 rounds / 117,000 independently verified tricks, 855/855 npm test, 2 real 18-round Chromium games, 2 Edge games, Dash Call, risks, official scoring, native localStorage, 13 viewport widths. Source-bounded offline web, no online or 100% unpublished parity.",
+      "acceptanceSourceSha": "a421fce377ca297326b247720325ba6aac951d9f",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358129602"
     },
     {
       "number": 25,
