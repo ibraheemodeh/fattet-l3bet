@@ -58,6 +58,16 @@ def main():
       page.locator('[data-launch="chess"]').first.click()
       s=state(page);validate(s)
       assert s["moves"]==[] and s["turn"]==0 and s["clock"]["remaining"]==[600000,600000]
+      if match==1:
+       # Exercise an actual invalid human DOM destination: e2-e5 must not
+       # mutate chess FEN, SAN history, side-to-move or board occupancy.
+       opening=s["fen"]
+       page.locator('[data-square="e2"]').first.click()
+       page.locator('[data-square="e5"]').first.click()
+       rejected=state(page);validate(rejected)
+       assert rejected["fen"]==opening and rejected["moves"]==[] and rejected["turn"]==0,("illegal chess move accepted",rejected)
+       assert page.locator('.chess-board .square').count()==64
+       results["illegalMoveRejected"]={"from":"e2","to":"e5","PASS":True}
       # Published Jawaker limits draw requests to three for each player.
       # The opening position cannot be offered a strategic draw by the bot.
       if match==1:
@@ -170,7 +180,7 @@ def main():
     finally:ctx.close()
    finally:browser.close()
  finally:srv.shutdown();srv.server_close()
- assert len(results["matches"])==2 and len(results["viewports"])==13 and results["clockTimeout"]["PASS"] and results["drawOffers"]["PASS"] and results["resignation"]["PASS"] and not results["errors"]
+ assert len(results["matches"])==2 and len(results["viewports"])==13 and results["clockTimeout"]["PASS"] and results["drawOffers"]["PASS"] and results["resignation"]["PASS"] and results["illegalMoveRejected"]["PASS"] and not results["errors"]
  print(json.dumps(results,ensure_ascii=False,indent=2))
  print("PASS Chess 36 complete full DOM chess games, 13 responsive sizes, native localStorage")
 if __name__=="__main__":main()
