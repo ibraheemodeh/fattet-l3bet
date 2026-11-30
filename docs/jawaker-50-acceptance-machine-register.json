@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–16 source-pinned FINAL_ACCEPTED_OFFLINE_WEB with documented evidence. Game15 Kasra CI 46306757706 PASS and Game16 Kasra Partner CI 46307838794 PASS, each 3 jobs and independent 500 matches + browser/full regressions. Game16 partner rules not officially documented: local rules validation only. Latest generic CI 46308407346 failed human Hand DOM long-game test, under investigation. Games17–50 not accepted. No 100% source parity or general online networking claimed.",
+  "policy": "Games 01–18 FINAL_ACCEPTED_OFFLINE_WEB pinned to evidence SHAs. Games 17 Kout Bo4 and 18 Kout Bo6 passed independent 500 complete matches EACH, 829/829 npm regressions, two full DOM matches per mode per Chromium & Edge at SHA ca8a90a0485f890609149a8202f0113187ae6352 (3/3 CI success). Games19–50 not accepted; next Game19 Baloot. Public online HTTPS/auth deferred. Game16 Kasra Partner source-specific behavior remains unverified against official published solo rules.",
   "games": [
     {
       "number": 1,
@@ -516,11 +516,11 @@
       "id": "kout4",
       "name": "كوت بو أربعة",
       "referenceUrl": "https://blog.jawaker.com/koutbo4-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -535,19 +535,21 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker 4/6 Kout Bo comparison: nine cards each, deck 36 vs 54 with jokers; teams alternate seats; 5–9 bid, compelled 5; Joker red > hukm Ace > Joker black > other hukm; legal Joker opening, 9-trick target, scoring bid or double bid (Mulzum exception) + 36 Bawn, 51–0, 101 goal. Independent 500 matches each + Chromium/Edge browser full games pending CI."
+      "offlineAccepted": true,
+      "reviewNotes": "500 independent complete seeded Kout matches per variant, 829/829 regression tests, two full real games on each of Chromium and Edge plus 13 viewports per mode, source sha ca8a90a0485f890609149a8202f0113187ae6352. Scoped official rules, not general online or exact Jawaker visual parity.",
+      "acceptanceSourceSha": "ca8a90a0485f890609149a8202f0113187ae6352",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589"
     },
     {
       "number": 18,
       "id": "kout6",
       "name": "كوت بو ستة",
       "referenceUrl": "https://blog.jawaker.com/koutbo-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -562,8 +564,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker 4/6 Kout Bo comparison: nine cards each, deck 36 vs 54 with jokers; teams alternate seats; 5–9 bid, compelled 5; Joker red > hukm Ace > Joker black > other hukm; legal Joker opening, 9-trick target, scoring bid or double bid (Mulzum exception) + 36 Bawn, 51–0, 101 goal. Independent 500 matches each + Chromium/Edge browser full games pending CI."
+      "offlineAccepted": true,
+      "reviewNotes": "500 independent complete seeded Kout matches per variant, 829/829 regression tests, two full real games on each of Chromium and Edge plus 13 viewports per mode, source sha ca8a90a0485f890609149a8202f0113187ae6352. Scoped official rules, not general online or exact Jawaker visual parity.",
+      "acceptanceSourceSha": "ca8a90a0485f890609149a8202f0113187ae6352",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589"
     },
     {
       "number": 19,
