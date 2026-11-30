@@ -3,7 +3,7 @@
 Official: https://blog.jawaker.com/tonj-rules/
 Two complete matches through original UI buttons, native storage,
 104 physical cards, shared eight ascending foundations, 13 viewports.
-Unimplemented live opponent-interruption 'Tonj' is NOT falsely certified here.
+Live opponent-interruption (Tonj) must be exercised through the real button.
 """
 import http.server, json, os, pathlib, socketserver, threading
 from playwright.sync_api import sync_playwright
@@ -110,11 +110,21 @@ def run():
        page.set_viewport_size({'width':390,'height':844})
        page.screenshot(path=str(OUT/('%s-tonj-mobile.png'%BROWSER)),full_page=True)
        page.set_viewport_size({'width':1366,'height':900})
-      human=0;reloads=0;botTurns=0;tops=[]
+      human=0;reloads=0;botTurns=0;tops=[];interrupts=0
       for step in range(15000):
        s=state(page);check(s)
        if s['phase']=='over':break
        if s['turn']==1:
+        if interrupts==0:
+         interrupt_button=page.locator('[data-more-action="tonj-interrupt"]')
+         assert interrupt_button.count()==1,'Tonj official opponent-turn button must be visible'
+         before=s['moves']
+         interrupt_button.first.click()
+         stolen=state(page)
+         assert stolen['turn']==0 and stolen['interruptLocked'] is True
+         assert stolen['moves']==before and stolen['lastInterrupt']['by']==0
+         interrupts+=1
+         continue
         page.clock.fast_forward(1600);botTurns+=1
         continue
        if human>5 and reloads<2 and human%29==6:
@@ -139,11 +149,11 @@ def run():
       assert s['phase']=='over'
       assert bool(s.get('draw')) or s.get('winners') in ([0],[1])
       assert len(store(page).get('records',[]))==1
-      assert human>5 and botTurns>5 and reloads==2
+      assert human>5 and botTurns>5 and reloads==2 and interrupts==1
       assert not errors
       report['matches'].append({'number':number,'humanActions':human,'botTurns':botTurns,
          'moves':s['moves'],'foundationCount':sum(len(f) for f in s['foundations']),
-         'reloads':reloads,'winner':s.get('winners',[]),'draw':s.get('draw',False),'PASS':True})
+         'reloads':reloads,'interrupts':interrupts,'winner':s.get('winners',[]),'draw':s.get('draw',False),'PASS':True})
      finally:
       report['errors']+=errors
       ctx.close()
@@ -152,5 +162,5 @@ def run():
   srv.shutdown();srv.server_close()
  assert len(report['matches'])==2 and len(report['viewports'])==13 and not report['errors']
  print(json.dumps(report,ensure_ascii=False,indent=2))
- print('PASS Game28 Tonj two full real browser matches, 104-card conservation, 13 viewports, native storage')
+ print('PASS Game28 Tonj two real browser matches, official Tonj interrupt, 104 cards, 13 viewports, native storage')
 if __name__=='__main__':run()
