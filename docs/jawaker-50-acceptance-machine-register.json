@@ -1199,10 +1199,10 @@
       "number": 38,
       "id": "bank",
       "name": "بنك الحظ",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/bank-al7az-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1214,8 +1214,19 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "Game38 Bank El-Haz review initiated from official Arabic/English Jawaker rules; fixed dealer-first logic and kiosk/cafe labels; independent 500-match and real Chromium/Edge browser jobs staged for CI. No passing gameplay gates claimed before source-pinned workflows complete.",
+      "unverifiedMechanics": [
+        "The official published Bank El-Haz rules do not explicitly enumerate every physical card or constrain table size to 4 seats; the local 106-card four-seat setup is a documented project choice, not claimed as officially exhaustive.",
+        "The exact official cards/artwork, unpublished private deck composition, bot policy and automatic dealer selection algorithm are not verified.",
+        "Public online rooms, real remote players, hosted HTTPS and Windows release remain deferred."
+      ]
     },
     {
       "number": 39,

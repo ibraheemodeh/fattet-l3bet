@@ -491,3 +491,6 @@ body[data-page="game"][data-active-game="kasra-partner"] .result-scores b{
 .ludo-player-count{display:flex;flex-wrap:wrap;gap:6px;width:100%;min-width:0}
 .ludo-player-count>.ghost{flex:1 1 64px;min-width:0;font-size:11px;padding:8px 7px;min-height:36px;justify-content:center}
 .ludo-player-count>.ghost:disabled{opacity:.6;cursor:default}
+
+/* Game 38 Bank El-Haz: visible dealer without exposing private bank cards. */
+.deal-bank-turn{margin:0 0 12px;padding:10px 14px;border:1px solid #d7ded1;border-radius:10px;background:#f7f8f3;color:#234c39;font-size:12px;line-height:1.75}
