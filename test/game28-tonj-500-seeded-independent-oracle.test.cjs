@@ -38,6 +38,35 @@ test('Game28 Tonj: independent legal build directions, invalid action is atomic'
  assert.throws(()=>T.act(s,1,'draw'));
  assert.equal(JSON.stringify(s),before);
 });
+test('Game28 Tonj: automatic Tonj umpire forbids skipping compulsory foundation, no missed foundation challenge possible',()=>{
+ let foundReserve=false,foundHouse=false;
+ for(let seed=1;seed<=2000&&(!foundReserve||!foundHouse);seed++){
+  const s=T.create({variant:'tonj',rand:seeded(seed)});s.turn=0;
+  const raw=T.raw(s,0),reserve=raw.filter(m=>m.src.type==='reserve'&&m.to.type==='foundation');
+  const otherFoundation=raw.filter(m=>m.src.type!=='reserve'&&m.to.type==='foundation');
+  const other=raw.filter(m=>m.to.type!=='foundation');
+  if(!foundReserve&&reserve.length&&other.length){
+   const available=T.choices(s,0);
+   assert.ok(available.length>0&&available.every(x=>x.src.type==='reserve'&&x.to.type==='foundation'));
+   const wrong=other[0],id='move:'+wrong.src.type+':'+wrong.src.index+':'+wrong.to.type+':'+wrong.to.index;
+   const before=JSON.stringify(s);
+   assert.throws(()=>T.act(s,0,id),/إلزامي|تركيب/);
+   assert.equal(JSON.stringify(s),before);
+   foundReserve=true;
+  }
+  if(!foundHouse&&!reserve.length&&otherFoundation.length&&other.length){
+   const available=T.choices(s,0);
+   assert.ok(available.length>0&&available.every(x=>x.to.type==='foundation'));
+   const wrong=other[0],id='move:'+wrong.src.type+':'+wrong.src.index+':'+wrong.to.type+':'+wrong.to.index;
+   const before=JSON.stringify(s);
+   assert.throws(()=>T.act(s,0,id),/إلزامي|تركيب/);
+   assert.equal(JSON.stringify(s),before);
+   foundHouse=true;
+  }
+ }
+ assert.ok(foundReserve,'Fixture must cover compulsory reserve->foundation');
+ assert.ok(foundHouse,'Fixture must cover other compulsory foundation');
+});
 test('Game28 Tonj: 500 seeded full games must finish without infinite cycles',{timeout:450000},()=>{
  let matches=0,moves=0,draws=0,restores=0,maxSteps=0;const blocked=[];
  for(let seed=1;seed<=500;seed++){
