@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–20 FINAL_ACCEPTED_OFFLINE_WEB with individual pinning. Game20 Leekha on c2fcd1a18898d6a2c39234e67dd74fafd7378def passed 500 full games, 838/838 regressions, 2 real full matches per Chromium/Edge and official telliykh. Games21–50 next in order; source-specific exceptions (notably Kasra Partner) remain. Public multiplayer/auth/HTTPS deferred, no 100% unsupported Jawaker claim.",
+  "policy": "Games 01–21 FINAL_ACCEPTED_OFFLINE_WEB pinned to full 3-job CI per game. Game21 Bent Sabeet 500 full matches, 842/842 regressions, two complete Chromium/Edge UI matches each SHA 9382f6b056f4ad5d140aa81d4db9dbbab393584c. Game22 Basra next. Kasra Partner source-specific details unverified. Public multiplayer/HTTPS/login deferred until 50; do not claim absolute Jawaker match beyond official rules.",
   "games": [
     {
       "number": 1,
@@ -632,11 +632,11 @@
       "id": "bent",
       "name": "بنت السبيت",
       "referenceUrl": "https://blog.jawaker.com/bent-sabeet-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -651,8 +651,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Official Jawaker Bent Sabeet: 4 solo seats, 52 cards, 3-card pass alternation, Q spades 13/D10 10/hearts 1, revealed double either special and 2 hearts when both, announced Minus doubles loss or gives -20 if no trick, undeclared no-trick -10, threshold151 with lowest score winner and tie extension. 500 seeded independent full-game oracle+golden and Chromium/Edge real browser pending CI."
+      "offlineAccepted": true,
+      "reviewNotes": "500 complete seeded 151-point Jawaker Bent Sabeet matches, Q/D10/Hearts double and minus golden tests, 842/842 npm regression tests and two complete actual GUI matches on Chromium and Edge each with 13 viewports/save. 3/3 CI success at SHA 9382f6b056f4ad5d140aa81d4db9dbbab393584c.",
+      "acceptanceSourceSha": "9382f6b056f4ad5d140aa81d4db9dbbab393584c",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353280274"
     },
     {
       "number": 22,
