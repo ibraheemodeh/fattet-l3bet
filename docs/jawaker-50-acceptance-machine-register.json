@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–19 FINAL_ACCEPTED_OFFLINE_WEB with independent CI proof pinned per game; game19 Baloot source SHA 691f27c6874e398c4393091aa1db02228c5c430c CI 46352371246 (500 matches, 833/833 npm tests, 2 complete real matches each on Chromium/Edge). Additional golden Qahwa/closed-Hukm tests on newer SHA pending full CI. Game20 Leekha next; games21–50 not accepted; no unsupported 100% parity or online public claim.",
+  "policy": "Games 01–20 FINAL_ACCEPTED_OFFLINE_WEB with individual pinning. Game20 Leekha on c2fcd1a18898d6a2c39234e67dd74fafd7378def passed 500 full games, 838/838 regressions, 2 real full matches per Chromium/Edge and official telliykh. Games21–50 next in order; source-specific exceptions (notably Kasra Partner) remain. Public multiplayer/auth/HTTPS deferred, no 100% unsupported Jawaker claim.",
   "games": [
     {
       "number": 1,
@@ -603,11 +603,11 @@
       "id": "leekha",
       "name": "ليخة",
       "referenceUrl": "https://blog.jawaker.com/leekha-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -622,8 +622,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Leekha 4 partners, 13 cards, alternate 3-card pass, mandatory telliykh S12/D10 if void, -13/-10/-1 hearts penalties, first individual 101 loses team, two-team 101 tie resolved by lower combined score. 500 seeded independent match and Chromium/Edge real browser QA on GitHub pending CI; no acceptance yet."
+      "offlineAccepted": true,
+      "reviewNotes": "Official Jawaker Leekha: 500 seeded full partner matches + independent mandatory telliykh/36 score/101 winner, 838/838 general regressions, two complete GUI matches in each Chromium and Edge with 13 screens/save, 3/3 CI success at SHA c2fcd1a18898d6a2c39234e67dd74fafd7378def.",
+      "acceptanceSourceSha": "c2fcd1a18898d6a2c39234e67dd74fafd7378def",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352955474"
     },
     {
       "number": 21,
