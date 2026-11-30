@@ -660,10 +660,10 @@
       "number": 22,
       "id": "basra",
       "name": "بصرة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/basra-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -675,8 +675,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker Basra published: 2 player 52 cards, initial 4+4+4 excluding J and D7 exposed, matching rank/subset sums, J/D7 take all, basra10, 27 majority+30, 26:26 carry+30/0 points, 121 victory. 500 seeded full-game independent scoring oracle and original Chromium/Edge DOM matches added; CI pending, no offline acceptance yet."
     },
     {
       "number": 23,
