@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–27 source-pinned FINAL_ACCEPTED_OFFLINE_WEB local versus bots with independently verified full-match and real Chromium/Edge CI. Game27 Dama run 46359629378 SHA 704aad3ac1600ada37cb98f57872435fea9c84a1 PASS 3/3, 500 matches and 869/869 regression tests. Dama unpublished/simplified official draw and Kish details listed as unverified, no 100% parity claim. Game28 Tonj next; Games29–50 unaudited. No public online multiplayer HTTPS/login or Windows edits.",
+  "policy": "Games 01–28 FINAL_ACCEPTED_OFFLINE_WEB within source-pinned independently tested web-versus-bots scope; Game28 Tonj SHA cb6f2547cd4589db4fad4129fc1cd439a57715d1, GitHub Actions run 46362381813 PASS 3/3 (500 matches; 876/876 regressions; full Chromium/Edge game with real Tonj opponent turn interrupts, native save, 13 viewports). Game29 Concan next, Games30–50 queued. Social-network access, public multiplayer, HTTPS/auth/Windows are not yet accepted. Local Tonj anti-abuse/cycle safeguards not claimed to be official Jawaker behavior.",
   "games": [
     {
       "number": 1,
@@ -839,11 +839,11 @@
       "id": "tonj",
       "name": "تونج",
       "referenceUrl": "https://blog.jawaker.com/tonj-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -858,12 +858,14 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker two 52-card decks (104 total), 13 reserve and 4 house cards per player, eight A..K ascending same-suit foundations, descending alternating-color houses, opponent house/reserve/waste placement and interrupt 'Tonj' rule. Current engine missing user-triggered turn-steal Tonj. Preliminary deterministic 500 bot matches found 15 blocked at 6500 actions (seed38,41,72,91,...), not certified. Created test/game28-tonj-500-seeded-independent-oracle.test.cjs and failure-gated workflow; do not grant acceptance until fixed and both browsers fully pass.",
+      "offlineAccepted": true,
+      "reviewNotes": "Source-pinned 3/3 GitHub Actions success on SHA cb6f2547cd4589db4fad4129fc1cd439a57715d1. 500 full seeded 2-seat games with 104-card unique conservation, automated mandatory 8 A-K suit foundation oracle, 876/876 npm full regression, two completed native HTML matches on Chromium + two on Edge, real human Tonj interrupt via DOM once in each match, 13 viewports and native localStorage resume. Former 15/500 infinite loops fixed by legal bot exploration; runtime 3-cycle draw guard and once-per-turn interrupt cooldown are local safeguards, not documented Jawaker rules.",
       "unverifiedMechanics": [
-        "Official Jawaker Tonj ability to interrupt another player's turn and steal turn is not yet implemented in original local engine; core rule parity incomplete.",
-        "Original Tonj bot can cycle after thousands of moves, 15/500 sampled seeded games failed to terminate within 6500 actions."
-      ]
+        "Published Jawaker Tonj rules do not state limits/timing for interruptions. The once-per-turn anti-repeat guard is local, not independently documented official policy.",
+        "Published Jawaker Tonj rules do not define threefold position draw; local deadlock fallback remains as disclosed."
+      ],
+      "acceptanceSourceSha": "cb6f2547cd4589db4fad4129fc1cd439a57715d1",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362381813"
     },
     {
       "number": 29,
