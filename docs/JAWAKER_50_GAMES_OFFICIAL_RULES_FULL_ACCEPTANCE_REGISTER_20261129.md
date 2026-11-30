@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 30 نوفمبر 2026:** 37 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json` بعد اعتماد الشطرنج 36 واللودو 37 للويب المحلي فقط. الألعاب 38–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 30 نوفمبر 2026:** 38 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «بنك الحظ» رقم 38 للويب المحلي فقط. الألعاب 39–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -54,7 +54,7 @@
 | 35 | أونو (`oono`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/joono-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 1000 مباراة 2/3/4 لاعبين و913 اختبارات وChromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308) · SHA `ea84125625df` |
 | 36 | شطرنج (`chess`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/chess-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل الاعتماد المحلي](GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md)؛ الشبكة مؤجلة |
 | 37 | لودو (`ludo`) | [قوانين جواكر](https://blog.jawaker.com/ludo-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل الاختبارات: 11/11 + متصفحين و949/949](GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `8b4a0ad3339f` |
-| 38 | بنك الحظ (`bank`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 38 | بنك الحظ (`bank`) | [قواعد جواكر](https://blog.jawaker.com/bank-al7az-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير قبول الويب المحلي](GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `dc4d80f4fed` |
 | 39 | محبوسة (`mahbooseh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 40 | طاولة ٣١ (`tawla31`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 41 | الشايب (`oldmaid`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |

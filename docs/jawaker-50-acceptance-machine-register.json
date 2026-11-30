@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; games38–50 pending, 13 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; games39–50 pending, 12 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1200,11 +1200,11 @@
       "id": "bank",
       "name": "بنك الحظ",
       "referenceUrl": "https://blog.jawaker.com/bank-al7az-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1219,14 +1219,39 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "reviewedAt": "2026-11-30",
-      "reviewNotes": "Game38 Bank El-Haz review initiated from official Arabic/English Jawaker rules; fixed dealer-first logic and kiosk/cafe labels; independent 500-match and real Chromium/Edge browser jobs staged for CI. No passing gameplay gates claimed before source-pinned workflows complete.",
+      "reviewNotes": "OFFLINE WEB ONLY: independent Game38 13/13 Node tests PASS on exact source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228. 500 full seeded Bank El-Haz 4-seat games in CI with independent property-set count and 106-card uniqueness/stock-hand-bank-property-building conservation; random dealer, right-of-dealer seat, 5 opening cards, 2/5 draws, 3 actions, black building exclusions, kiosk-before-cafe, up to two rent doubles, bank privacy, no-change payments, Just Say No counter. Chromium and Edge each completed 2 real HTML human-vs-bots games, with 13 responsive viewports, bank payments, original localStorage resumes and no JS runtime errors. Additional 500 source-level V8 seeded games 501–1000 PASS, including 117967 actions and unique-card conservation; not CI. Full npm test and preview CI run IDs recorded separately; no false claim of official exact card deck, public multiplayer, Windows, or proprietary UI parity. After the focused CI source SHA, a later commit e1b4176eaff7c01e406ceb0fbdb1dedf052d123f changed only test/jawaker-syrian-cc-egyptian-shesh-deal.test.cjs to remove an incorrect fixed-seat Bank assumption; gameplay and Game38 focused test source were untouched. Full regression and preview references point to this corrected test-only HEAD. Preview workflow 46490179225 completed SUCCESS on e1b4176eaff7c01e406ceb0fbdb1dedf052d123f: npm test 962/962 PASS, 456935-byte standalone offline HTML published to rules-audit-preview commit 56b5f083e80657ebc16a666391675570310a451a; no runtime external dependencies. Independent PR workflow 46490189536 finished SUCCESS on test-corrected SHA e1b4176eaff7c01e406ceb0fbdb1dedf052d123f: npm run build:web, full npm test 962/962, npm audit PASS; Windows skipped.",
       "unverifiedMechanics": [
         "The official published Bank El-Haz rules do not explicitly enumerate every physical card or constrain table size to 4 seats; the local 106-card four-seat setup is a documented project choice, not claimed as officially exhaustive.",
         "The exact official cards/artwork, unpublished private deck composition, bot policy and automatic dealer selection algorithm are not verified.",
         "Public online rooms, real remote players, hosted HTTPS and Windows release remain deferred."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207",
+      "evidence": {
+        "sourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+        "officialArabic": "https://blog.jawaker.com/bank-al7az-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/bank-al7az-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490189536",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490179225",
+        "focusedRulesPass": 13,
+        "verifiedFullSeededGamesInCI": 500,
+        "additionalSourceLevelGamesOutsideCI": 500,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207/artifacts/15409964888",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207/artifacts/15409724701",
+        "report": "docs/GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "fullRegressionHeadSha": "e1b4176eaff7c01e406ceb0fbdb1dedf052d123f",
+        "focusedGameSourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+        "previewCommitSha": "56b5f083e80657ebc16a666391675570310a451a",
+        "previewHtmlBytes": 456935,
+        "previewRegressionPass": 962,
+        "fullRegressionPass": 962,
+        "fullRegressionConclusion": "success",
+        "previewConclusion": "success"
+      }
     },
     {
       "number": 39,

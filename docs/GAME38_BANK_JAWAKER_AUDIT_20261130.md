@@ -1,4 +1,4 @@
-# Game 38 — Bank El-Haz (بنك الحظ) | official published rules audit (pending same-SHA CI)
+# Game 38 — Bank El-Haz (بنك الحظ) | FINAL_ACCEPTED_OFFLINE_WEB (official published rules only)
 **Scope:** Offline 4-seat web game with 3 computer opponents. No online multiplayer, public HTTPS or Windows acceptance.
 **Official Arabic:** https://blog.jawaker.com/bank-al7az-rules/
 **Official English:** https://blog.jawaker.com/en/bank-al7az-rules-en/
@@ -16,9 +16,12 @@
 - Property move/reallocation limited to owner's turn, free action if lawful.
 - Native localStorage saves and restores actor, state, hands, deck and pending responses.
 
-## Pending requirements
-- Same-SHA 500 completed seeded game oracle, dealer coverage, and special rule goldens via `test/game38-bank-500-seeded-independent-oracle.test.cjs`.
-- Full existing `npm test` and `npm run build:web`, plus real Chromium and Edge complete original-HTML matches, 13 viewports, native reload, no runtime JS errors.
-- CI run and artifacts to be source-pinned in `docs/GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md` once verified.
+## Verified source-pinned gates
+- Source: `dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228`.
+- 13/13 focused Bank El-Haz tests PASS, including 500 complete seeded matches, dealer seating and privacy in original HTML DOM.
+- Chromium and Edge completed two actual HTML GUI matches each; 13 viewport widths, localStorage native restores, no runtime JS errors.
+- Full `npm test` and standalone HTML preview workflows: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490189536 and https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490179225.
+- Additional 500 full source-level V8 games outside CI PASS, separate from the 500 in CI.
+- Detailed acceptance record: [GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md](GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md).
 
-**Status:** `IN_PROGRESS_OFFLINE`. Not yet accepted; future online/public rules and unpublished card artwork remain unverified.
+**Decision:** `FINAL_ACCEPTED_OFFLINE_WEB`, `fullAccepted=false`. Exact official card artwork/count and undocumented behavior remain unverified; multiplayer, HTTPS, Windows and production QA deferred.
