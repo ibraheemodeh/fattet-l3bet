@@ -1069,10 +1069,10 @@
       "number": 35,
       "id": "oono",
       "name": "أونو",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/joono-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1084,8 +1084,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker OONO regular 2–4 seats, 108 cards, four colors, seven each, random dealer (not yet implemented; fixed seat0 local), first discard not wild, skip/draw2/reverse/draw4/wild cards, +2 regular no stacking (unlike OONO Plus), OONO announce when two to one, challenge penalty +2, zero winner points and remaining hand cards scored 0–9/20/50. New independent 500 seeded complete original OONO matches and golden reverse/skip/challenge, two real Chromium and Edge full games, 13 viewports and native localStorage pending 3 CI jobs.",
+      "unverifiedMechanics": [
+        "Jawaker chooses dealer randomly and player to dealer's left starts; local engine currently sets turn=0 without recording dealer; starting-seat parity not certified.",
+        "Published Jawaker OONO provides round-by-round score rules but does not specify a fixed total match round count; local version models a single played round as a game, not 100% multiplayer tournament parity."
+      ]
     },
     {
       "number": 36,
