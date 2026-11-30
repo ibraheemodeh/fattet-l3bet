@@ -37,10 +37,10 @@
 | 18 | كوت بو ستة (`kout6`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 19 | بلوت (`baloot`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 20 | ليخة (`leekha`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 21 | بنت السبيت (`bent`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 22 | بصرة (`basra`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 23 | طرنيب مصري (`egyptian`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 24 | استيميشن (`estimation`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 21 | بنت السبيت (`bent`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/bent-sabeet-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و842/842 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353280274) |
+| 22 | بصرة (`basra`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/basra-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و847/847 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353740588) |
+| 23 | طرنيب مصري (`egyptian`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/tarneeb-egyptian-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير 23](GAME23_EGYPTIAN_TARNEEB_FINAL_OFFLINE_ACCEPTANCE_20261130.md): 500 مباراة و851/851 اختبار Chromium/Edge PASS |
+| 24 | استيميشن (`estimation`) | [العربية](https://blog.jawaker.com/estimation-rules/) / [الإنجليزية](https://blog.jawaker.com/en/estimation-rules-en/) | `IN_PROGRESS_OFFLINE` | [تدقيق 24](GAME24_ESTIMATION_JAWAKER_AUDIT_20261130.md): 500 مباراة ×18 جولة، 117000 لمة؛ انتظار CI الثلاثي |
 | 25 | جاكارو (`jackaroo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 26 | جاكارو كمبلكس (`jackaroo-complex`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 27 | داما (`dama`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
