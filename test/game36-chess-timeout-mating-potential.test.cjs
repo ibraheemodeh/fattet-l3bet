@@ -21,13 +21,13 @@ test('Game36 flag fall: bare king and lone minor versus bare king are draws',()=
   assert.equal(s.draw,true);assert.deepEqual(s.winners,[]);
  }
 });
-test('Game36 flag fall: lone bishop can mate with enemy self-blocking pawn',()=>{
+test('Game36 Jawaker flag fall: lone bishop is insufficient even with enemy pawn',()=>{
  const s=timeout('7k/p7/8/8/8/8/8/KB6 b - - 0 1');
- assert.equal(s.draw,false);assert.deepEqual(s.winners,[0]);
+ assert.equal(s.draw,true);assert.deepEqual(s.winners,[]);
 });
-test('Game36 flag fall: two knights can mate with cooperative defender',()=>{
+test('Game36 Jawaker flag fall: two knights are insufficient under published Jawaker rule',()=>{
  const s=timeout('7k/8/8/8/8/8/8/KN4N1 b - - 0 1');
- assert.equal(s.draw,false);assert.deepEqual(s.winners,[0]);
+ assert.equal(s.draw,true);assert.deepEqual(s.winners,[]);
 });
 test('Game36 flag fall: rook can mate a bare king',()=>{
  const s=timeout('7k/8/8/8/8/8/8/KR6 b - - 0 1');
