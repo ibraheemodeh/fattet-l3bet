@@ -573,10 +573,10 @@
       "number": 19,
       "id": "baloot",
       "name": "بلوت",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/baloot-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -588,8 +588,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Baloot: 4 seats partner 0+2 vs 1+3, 32 deck 7..A, first five, offered buyer, Sun vs Hukm, 8 tricks, projects and declaration, Abnat conversion, 152 points or Qahwa. 500 independently scored match oracle and real Chromium/Edge full web QA submitted; not accepted without all CI green. Special open/closed doubles and K-Q Baloot project require independent golden coverage."
     },
     {
       "number": 20,
