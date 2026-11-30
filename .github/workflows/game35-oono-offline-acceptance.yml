@@ -7,6 +7,7 @@ on:
       - '.github/workflows/game35-oono-offline-acceptance.yml'
       - 'test/game35-oono-500-seeded-independent-oracle.test.cjs'
       - 'test/game35-oono-2-3-seat-independent-oracle.test.cjs'
+      - 'test/fifty.test.cjs'
       - 'scripts/qa/game35_oono_offline_browser_gate.py'
       - 'src/engines/oono.js'
       - 'src/app.js'
