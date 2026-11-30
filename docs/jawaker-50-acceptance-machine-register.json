@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–21 FINAL_ACCEPTED_OFFLINE_WEB pinned to full 3-job CI per game. Game21 Bent Sabeet 500 full matches, 842/842 regressions, two complete Chromium/Edge UI matches each SHA 9382f6b056f4ad5d140aa81d4db9dbbab393584c. Game22 Basra next. Kasra Partner source-specific details unverified. Public multiplayer/HTTPS/login deferred until 50; do not claim absolute Jawaker match beyond official rules.",
+  "policy": "Games 01–22 FINAL_ACCEPTED_OFFLINE_WEB, individually source-pinned. Game22 Basra 500 matches, 847/847 regression suite, two real full 121-point matches per Chromium/Edge on ba44cdcab0abb65c813b82b91c44c250bf6d83f5. Remaining games23–50 pending. No main or Windows modifications; public multiplayer HTTPS/auth deferred; original Jawaker intellectual property not copied.",
   "games": [
     {
       "number": 1,
@@ -661,11 +661,11 @@
       "id": "basra",
       "name": "بصرة",
       "referenceUrl": "https://blog.jawaker.com/basra-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -680,8 +680,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Basra published: 2 player 52 cards, initial 4+4+4 excluding J and D7 exposed, matching rank/subset sums, J/D7 take all, basra10, 27 majority+30, 26:26 carry+30/0 points, 121 victory. 500 seeded full-game independent scoring oracle and original Chromium/Edge DOM matches added; CI pending, no offline acceptance yet."
+      "offlineAccepted": true,
+      "reviewNotes": "500 seeded Jawaker Basra full 121-point matches + independent captures, 26:26 carry, D7 and Jack, 847/847 regressions, two full real Chromium and Edge DOM matches +13 viewport/native reload. CI 3/3 SUCCESS on SHA ba44cdcab0abb65c813b82b91c44c250bf6d83f5.",
+      "acceptanceSourceSha": "ba44cdcab0abb65c813b82b91c44c250bf6d83f5",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353740588"
     },
     {
       "number": 23,
