@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 30 نوفمبر 2026:** 34 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`. اللعبة 35 «أونو» قيد اختبارات الاعتماد، والبقية غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -40,18 +40,18 @@
 | 21 | بنت السبيت (`bent`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/bent-sabeet-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و842/842 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353280274) |
 | 22 | بصرة (`basra`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/basra-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و847/847 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353740588) |
 | 23 | طرنيب مصري (`egyptian`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/tarneeb-egyptian-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير 23](GAME23_EGYPTIAN_TARNEEB_FINAL_OFFLINE_ACCEPTANCE_20261130.md): 500 مباراة و851/851 اختبار Chromium/Edge PASS |
-| 24 | استيميشن (`estimation`) | [العربية](https://blog.jawaker.com/estimation-rules/) / [الإنجليزية](https://blog.jawaker.com/en/estimation-rules-en/) | `IN_PROGRESS_OFFLINE` | [تدقيق 24](GAME24_ESTIMATION_JAWAKER_AUDIT_20261130.md): 500 مباراة ×18 جولة، 117000 لمة؛ انتظار CI الثلاثي |
-| 25 | جاكارو (`jackaroo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 26 | جاكارو كمبلكس (`jackaroo-complex`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 27 | داما (`dama`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 28 | تونج (`tonj`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 29 | كونكان (`concan`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 30 | دومينو (`domino`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 31 | دومينو شراكة (`domino-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 32 | روندة (`ronda`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 33 | سعودي ديل (`saudi-deal`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 34 | مونوبو ديل (`monopo-deal`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 35 | أونو (`oono`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 24 | استيميشن (`estimation`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/estimation-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358129602) · SHA `a421fce377ca` (ويب محلي ضد البوت) |
+| 25 | جاكارو (`jackaroo`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/jackaroo-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358742970) · SHA `2f11391ae7b4` (ويب محلي ضد البوت) |
+| 26 | جاكارو كمبلكس (`jackaroo-complex`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/jackaroo-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359106958) · SHA `16e8ddf7a880` (ويب محلي ضد البوت) |
+| 27 | داما (`dama`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/dama-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359629378) · SHA `704aad3ac160` (ويب محلي ضد البوت) |
+| 28 | تونج (`tonj`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/tonj-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362381813) · SHA `cb6f2547cd45` (ويب محلي ضد البوت) |
+| 29 | كونكان (`concan`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/concan-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362995548) · SHA `a7af33202040` (ويب محلي ضد البوت) |
+| 30 | دومينو (`domino`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/dominoes-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46363544852) · SHA `f04b741735cd` (ويب محلي ضد البوت) |
+| 31 | دومينو شراكة (`domino-partner`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/dominoes-partner-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46363882634) · SHA `5a1fc1f7bfa9` (ويب محلي ضد البوت) |
+| 32 | روندة (`ronda`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/ronda-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46364347603) · SHA `43c2baf454de` (ويب محلي ضد البوت) |
+| 33 | سعودي ديل (`saudi-deal`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/saudi-deal-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46365244734) · SHA `a684648af02f` (ويب محلي ضد البوت) |
+| 34 | مونوبو ديل (`monopo-deal`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/monopo-deal-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46365780487) · SHA `5747b3a4d112` (ويب محلي ضد البوت) |
+| 35 | أونو (`oono`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/joono-rules/) | `IN_PROGRESS_OFFLINE` | اختبارات 500 مباراة + Chromium/Edge جارية؛ لا اعتماد حتى PASS 3/3 |
 | 36 | شطرنج (`chess`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 37 | لودو (`ludo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 38 | بنك الحظ (`bank`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
