@@ -1559,10 +1559,10 @@
       "number": 44,
       "id": "batak",
       "name": "باتاك",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/en/batak-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1574,8 +1574,18 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker official Batak İhale rules article (Turkish despite /en/ URL): four individual players, 52 cards, randomized first dealer and right rotation; 5 to 13 bidding or dealer forced four after four passes; follow suit and overtake highest followed card where possible, compulsory trump if void, trump cannot open until broken; default five rounds; winning bidder scores tricks won, failed bidder deducts bid; passed nonbidder with no trick loses bidder's bid. Fixed engine scoring x10 mismatch and bid/dealer rule regression. Pending 500 seeded independent full matches, Chromium/Edge complete real games and npm regressions at same SHA.",
+      "unverifiedMechanics": [
+        "Official article is Turkish; no separate fully verified Arabic and English Batak rules text has been found.",
+        "Options for changing round count from default five have not been implemented in the offline UI.",
+        "Four-real-human online play, hosted HTTPS, physical mobile UX, and proprietary Jawaker content are outside offline acceptance."
+      ]
     },
     {
       "number": 45,

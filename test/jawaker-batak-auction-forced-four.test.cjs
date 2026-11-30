@@ -10,7 +10,7 @@ test('Jawaker Batak: all four passes force dealer to bid four tricks (not five)'
  Auction.act(s,dealer,'trump:S');assert.equal(s.phase,'play');assert.equal(s.trump,'S');
 });
 test('Jawaker Batak: a passing player cannot re-enter the same auction',()=>{
- const s=Auction.create({variant:'batak'});
+ const s=Auction.create({variant:'batak',rand:()=>0.99});
  Auction.act(s,0,'pass');
  Auction.act(s,1,'bid:5:N');
  Auction.act(s,2,'bid:6:N');
@@ -28,7 +28,7 @@ test('Jawaker Batak: forced dealer bid four scores independently under success o
   s.taken=[0,0,0,0];s.taken[s.bidder]=got;s.taken[(s.bidder+1)%4]=13-got;
   Auction.end(s);
   const delta=s.history.at(-1).delta;
-  assert.equal(delta[s.bidder],got>=4?got*10:-40,'got='+got);
+  assert.equal(delta[s.bidder],got>=4?got:-4,'got='+got);
   assert.equal(s.history.at(-1).bid,4);
  }
 });
