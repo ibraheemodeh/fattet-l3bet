@@ -1102,10 +1102,10 @@
       "number": 36,
       "id": "chess",
       "name": "شطرنج",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/chess-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1117,8 +1117,18 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Chess AR/EN sources verified. Dedicated 500 seeded full chess.js matches, legal UCI move/FEN trace, independent python-chess replay, and web build/npm regression workflow introduced by game36 commits 958fe48,724671c,3cb808fa. CI execution and GUI browser full-match/13-viewports/native localStorage still PENDING; chess clock (10 minutes), draw offers (max 3 each), and resignation are NOT implemented/verified in offline human-vs-bot mode; no final acceptance.",
+      "unverifiedMechanics": [
+        "Official Jawaker timed chess (10-minute clocks) and timeout/insufficient-material adjudication are not implemented in the current offline game.",
+        "Draw offers and mutual agreement (up to three requests per player) are absent from the offline bot UI.",
+        "Real Chromium and Edge full matches, 13 viewports and native localStorage reload are pending successful CI evidence."
+      ]
     },
     {
       "number": 37,
