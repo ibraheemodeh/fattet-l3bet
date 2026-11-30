@@ -94,6 +94,9 @@ def main():
        options=sorted(position.legal_moves,key=lambda m:m.uci())
        assert options
        move=options[rng.randrange(len(options))]
+       expected_board=position.copy(stack=True)
+       expected_san=position.san(move)
+       expected_board.push(move)
        oldn=len(s["moves"])
        page.locator('[data-square="'+chess.square_name(move.from_square)+'"]').first.click()
        page.locator('[data-square="'+chess.square_name(move.to_square)+'"]').first.click()
@@ -101,6 +104,9 @@ def main():
         choice=chess.piece_symbol(move.promotion)
         page.locator('[data-promotion="'+choice+'"]').first.click()
        new=state(page);validate(new)
+       if new.get("timeoutLoser") is None:
+        assert new["fen"]==expected_board.fen(en_passant="legal"),("real DOM move diverged from independent python-chess",move.uci(),new["fen"],expected_board.fen(en_passant="legal"))
+        assert new["moves"][-1]==expected_san,("wrong SAN move from DOM",move.uci(),new["moves"][-1],expected_san)
        assert new["phase"]=="over" or len(new["moves"])==oldn+1,("human click not committed",move.uci(),new)
        human+=1
        assert not errors,errors
