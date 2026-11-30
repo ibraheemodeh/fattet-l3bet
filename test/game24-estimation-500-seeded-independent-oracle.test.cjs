@@ -69,7 +69,7 @@ test('Game24: maximum two Dash Call declarations and Dash estimates, no sum-of-b
  assert.ok(!A.choices(s).some(o=>o.id==='dash:yes'));
  A.act(s,s.turn,'dash:no');A.act(s,s.turn,'dash:no');
  assert.equal(s.phase,'auction');
- s.turn=0;s.bidder=0;s.bid=7;s.trump='H';s.bids=[7,4,2,null];s.phase='estimate';
+ s.turn=0;s.bidder=0;s.bid=7;s.trump='H';s.bids=[7,0,0,null];s.phase='estimate';
  s.turn=3;
  assert.ok(!A.choices(s).some(x=>x.id==='estimate:0:0'),'two existing Dash bids forbid another');
  assert.ok(!A.choices(s).some(x=>x.id==='estimate:0:1'),'zero estimate forbidden');
@@ -78,11 +78,11 @@ test('Game24: maximum two Dash Call declarations and Dash estimates, no sum-of-b
 test('Game24: solo winner scoring includes With/Call, sole winner/loser, Dash Call, Risk, cancelled saaydeh',()=>{
  const cases=[
   {bids:[4,3,3,2],taken:[4,3,3,3],bid:4,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[24,13,13,-11]},
-  {bids:[5,2,3,2],taken:[1,2,3,7],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[-14,12,13,-15]},
-  {bids:[8,0,2,1],taken:[5,0,4,4],bid:8,bidder:0,dash:[false,true,false,false],risk:[0,0,0,0],carry:2,expected:[-26,86,-2,-3]},
-  {bids:[6,3,2,1],taken:[5,2,4,2],bid:6,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:4,expected:[-44,-4,-2,-1]},
-  {bids:[7,3,2,1],taken:[7,1,4,1],bid:7,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[27,-2,-2,11]},
-  {bids:[5,3,2,1],taken:[5,2,4,2],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[25,-1,-2,-1]}
+  {bids:[5,2,3,2],taken:[1,2,3,7],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[-14,12,13,-5]},
+  {bids:[8,0,2,1],taken:[5,0,4,4],bid:8,bidder:0,dash:[false,true,false,false],risk:[0,0,0,0],carry:2,expected:[-26,86,-4,-6]},
+  {bids:[6,3,2,1],taken:[5,2,4,2],bid:6,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:4,expected:[-44,-4,-8,-4]},
+  {bids:[7,3,2,2],taken:[7,1,4,1],bid:7,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[37,-2,-2,-1]},
+  {bids:[5,3,2,1],taken:[5,2,4,2],bid:5,bidder:0,dash:[false,false,false,false],risk:[0,0,0,0],carry:1,expected:[35,-1,-2,-1]}
  ];
  for(const c of cases){
   const s=A.create({variant:'estimation',rand:seeded(42)});
@@ -96,12 +96,13 @@ test('Game24: solo winner scoring includes With/Call, sole winner/loser, Dash Ca
    const bonus=(p===old.bidder||n===old.bid?10:0)+(old.risk[p]*10)+(old.dash[p]?(over?25:33):0);
    return (n===old.taken[p]?10+n+bonus+(successes===1?10:0):-Math.abs(n-old.taken[p])-bonus-(successes===3?10:0))*old.carry;
   });
-  assert.deepEqual(s.history.at(-1).delta,expected,'Golden scoring mismatch case '+JSON.stringify(c));
+  assert.deepEqual(expected,c.expected,'Golden calculation mismatch '+JSON.stringify(c));
+  assert.deepEqual(s.history.at(-1).delta,c.expected,'Golden scoring mismatch case '+JSON.stringify(c));
  }
  const s=A.create({variant:'estimation',rand:seeded(10)});
- s.bids=[0,1,2,3];s.taken=[5,5,2,1];s.bid=3;s.bidder=3;s.phase='play';
+ s.bids=[0,1,2,3];s.taken=[5,5,1,2];s.bid=3;s.bidder=3;s.phase='play';
  A.end(s);assert.deepEqual(s.history.at(-1).delta,[0,0,0,0]);assert.equal(s.carry,2);
- s.bids=[1,2,3,4];s.taken=[2,3,4,4];s.phase='play';A.end(s);assert.equal(s.carry,4);
+ s.bids=[1,2,3,4];s.taken=[5,5,2,1];s.phase='play';A.end(s);assert.equal(s.carry,4);
 });
 test('Game24: 500 seeded full 18-round matches; 9000 rounds and 117000 independently checked tricks',{timeout:450000},()=>{
  let matches=0,rounds=0,tricks=0,actions=0,restores=0,carryDoubles=0,dashCalls=0;
