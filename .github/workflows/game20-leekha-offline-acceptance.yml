@@ -1,0 +1,89 @@
+name: Game 20 - Leekha Jawaker Full Offline Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/game20-leekha-offline-acceptance.yml'
+      - 'test/game20-leekha-500-seeded-independent-oracle.test.cjs'
+      - 'scripts/qa/game20_leekha_offline_browser_gate.py'
+      - 'src/engines/penalties.js'
+      - 'src/engines/cards.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/views/expanded.js'
+      - 'src/styles.css'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 full Leekha matches independent 101-point team scoring and mandatory telliykh
+        run: node --test test/game20-leekha-500-seeded-independent-oracle.test.cjs
+      - name: Build offline HTML before general regression
+        run: npm run build:web
+      - name: Test all previous games too
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium complete Leekha DOM games with exchange save and mobile
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game20_leekha_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game20-leekha-chromium
+          path: qa-evidence/leekha-20/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real Edge complete Leekha DOM games with exchange save and mobile
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game20_leekha_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game20-leekha-edge
+          path: qa-evidence/leekha-20/*.png
+          if-no-files-found: warn
