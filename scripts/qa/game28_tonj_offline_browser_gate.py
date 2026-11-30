@@ -79,10 +79,10 @@ def run():
      page=ctx.new_page()
      # Real UI and engine, with reproducible source RNG instead of flaky default.
      seed=1007+number*10009
-     page.add_init_script("""seed=>{
-       let n=seed>>>0;
-       Math.random=()=>((n=(Math.imul(n,1664525)+1013904223)>>>0)/4294967296);
-     }""",seed)
+     page.add_init_script(
+       "let __tonjSeed="+str(seed)+";"+
+       "Math.random=()=>((__tonjSeed=(Math.imul(__tonjSeed,1664525)+1013904223)>>>0)/4294967296);"
+     )
      page.clock.install()
      errors=[]
      page.on('pageerror',lambda exc:errors.append(str(exc)))
