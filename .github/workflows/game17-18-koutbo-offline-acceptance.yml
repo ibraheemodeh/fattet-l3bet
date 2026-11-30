@@ -31,3 +31,58 @@ jobs:
         run: npm run build:web
       - name: Full regression against existing offline library
         run: npm test
+
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Full Chromium Kout Bo 4 and 6 DOM games, 13 viewports and native storage
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game17_18_koutbo_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: games17-18-koutbo-chromium
+          path: qa-evidence/kout-17-18/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Full Edge Kout Bo 4 and 6 DOM games, 13 viewports and native storage
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game17_18_koutbo_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: games17-18-koutbo-edge
+          path: qa-evidence/kout-17-18/*.png
+          if-no-files-found: warn
