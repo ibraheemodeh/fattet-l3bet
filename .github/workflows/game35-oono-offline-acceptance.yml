@@ -6,6 +6,7 @@ on:
     paths:
       - '.github/workflows/game35-oono-offline-acceptance.yml'
       - 'test/game35-oono-500-seeded-independent-oracle.test.cjs'
+      - 'test/game35-oono-2-3-seat-independent-oracle.test.cjs'
       - 'scripts/qa/game35_oono_offline_browser_gate.py'
       - 'src/engines/oono.js'
       - 'src/app.js'
@@ -27,6 +28,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 complete Jawaker OONO 108-card seeded matches
         run: node --test test/game35-oono-500-seeded-independent-oracle.test.cjs
+      - name: 500 additional 2-and-3-seat complete OONO games and action goldens
+        run: node --test test/game35-oono-2-3-seat-independent-oracle.test.cjs
       - run: npm run build:web
       - name: Complete regression tests for prior accepted games
         run: npm test
