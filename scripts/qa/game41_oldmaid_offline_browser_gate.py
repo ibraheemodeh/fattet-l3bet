@@ -105,7 +105,7 @@ def main():
        page.set_viewport_size({'width':390,'height':844})
        page.screenshot(path=str(OUT/(BROWSER+'-oldmaid-mobile.png')),full_page=True)
        page.set_viewport_size({'width':1366,'height':900})
-      human=0,botTicks=0,reloads=0,draws=0,discards=0,roundsAdvanced=0
+      human=botTicks=reloads=draws=discards=roundsAdvanced=0
       for step in range(12000):
        s=state(page)
        if step%17==0:valid(s)
