@@ -58,6 +58,23 @@ test('Game36 Jawaker: insufficient mating material makes time expiration a draw'
   assert.deepEqual(s.winners,[],flag);
  }
 });
+test('Game36 Jawaker: minor-only opposing material still draws on flag even with extra losing-side pieces',()=>{
+ // Published Jawaker explicitly counts the *winner's* ability to mate;
+ // the losing side having a rook must not artificially make K+B or K+2N
+ // a sufficient winning force under the stated app-specific rules.
+ for(const [fen,turn,description] of [
+  ['4k3/8/8/8/8/8/8/R1b1K3 w - - 0 1',0,'black has only K+B; white has extra rook'],
+  ['1n2k2n/8/8/8/8/8/8/R3K3 w - - 0 1',0,'black has only K+2N; white has extra rook'],
+  ['r3k3/8/8/8/8/8/8/1N2K2N b - - 0 1',1,'white has only K+2N; black has extra rook'],
+  ['r3k3/8/8/8/8/8/8/2B1K3 b - - 0 1',1,'white has only K+B; black has extra rook']
+ ]){
+  const s=state(200,{turn,fen});
+  assert.equal(apply(s,600201),true,description);
+  assert.equal(s.draw,true,description);
+  assert.deepEqual(s.winners,[],description);
+  assert.equal(s.timeoutLoser,turn,description);
+ }
+});
 test('Game36 Jawaker: opponent with queen, rook or pawn can win on elapsed time',()=>{
  for(const fen of [
   '4k2q/8/8/8/8/8/8/4K3 w - - 0 1',
