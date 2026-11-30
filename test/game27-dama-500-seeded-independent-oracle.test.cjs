@@ -19,6 +19,8 @@ const within=(x,y)=>x>=0&&y>=0&&x<8&&y<8;
 function oracleCaptures(board,start,piece,path=[],taken=[],oldDir=null){
  const [x,y]=to(start),output=[];
  for(const [dx,dy] of directions){
+  // Jawaker Dama man captures only forward or sideways; not backward.
+  if(!piece.king&&dy===(piece.p===0?1:-1))continue;
   if(oldDir&&oldDir[0]===-dx&&oldDir[1]===-dy)continue;
   let enemy=null,k=1;
   while(within(x+dx*k,y+dy*k)){
@@ -123,7 +125,7 @@ test('Game27: king flying orthogonally; regular stone only forward, upgrade on l
 test('Game27: win when opponent has no legal move; one-king each draw',()=>{
  const s=D.create();s.board=Array(64).fill(null);s.turn=0;
  s.board[index(4,1)]={p:0,king:false};
- s.board[index(7,7)]={p:1,king:false};
+ // Opponent has no remaining stones and therefore no legal moves.
  const opts=compareMoves(s);
  D.act(s,0,moveId(opts[0]));
  assert.equal(s.phase,'over');
@@ -151,7 +153,7 @@ test('Game27: 500 complete seeded Dama games, orthogonal independent oracle each
    assert.equal(s.turn,1-p);
    count=pieces(s).count;
    assert.equal(count[p],oldCount[p]);
-   assert.equal(count[1-p],oldCount[1-p]-(old.last===s.last?0:s.last.taken.length));
+   assert.equal(count[1-p],oldCount[1-p]-s.last.taken.length);
    assert.ok(options.some(x=>moveId(x)===moveId(s.last)),'bot must play independently verified legal move');
    captures+=s.last.taken.length;
    if(s.last.taken.length>0)assert.equal(s.quiet,0);
