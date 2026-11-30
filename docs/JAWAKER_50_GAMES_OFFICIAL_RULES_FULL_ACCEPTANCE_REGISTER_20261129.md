@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 30 نوفمبر 2026:** 39 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «محبوسة» رقم 39 للويب المحلي فقط. الألعاب 40–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 30 نوفمبر 2026:** 40 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «طاولة ٣١» رقم 40 للويب المحلي فقط. الألعاب 41–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -56,7 +56,7 @@
 | 37 | لودو (`ludo`) | [قوانين جواكر](https://blog.jawaker.com/ludo-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل الاختبارات: 11/11 + متصفحين و949/949](GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `8b4a0ad3339f` |
 | 38 | بنك الحظ (`bank`) | [قواعد جواكر](https://blog.jawaker.com/bank-al7az-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير قبول الويب المحلي](GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `dc4d80f4fed` |
 | 39 | محبوسة (`mahbooseh`) | [القواعد الرسمية](https://blog.jawaker.com/mahboseh-rules/) و[تصحيح النرد](https://blog.jawaker.com/tawla-fix/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [نتائج الاعتماد المحلي](GAME39_MAHBOOSEH_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `e278178c747` |
-| 40 | طاولة ٣١ (`tawla31`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 40 | طاولة ٣١ (`tawla31`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/31-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير قبول الويب المحلي](GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `3e707042d6bf` |
 | 41 | الشايب (`oldmaid`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 42 | شيش بيش (`shesh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 43 | بنت السبعة (`sevens`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |

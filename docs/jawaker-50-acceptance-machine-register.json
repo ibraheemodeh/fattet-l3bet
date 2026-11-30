@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; games40–50 pending, 11 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; games41–50 pending, 10 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
   "games": [
     {
       "number": 1,
@@ -1318,11 +1318,11 @@
       "id": "tawla31",
       "name": "طاولة ٣١",
       "referenceUrl": "https://blog.jawaker.com/31-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1337,16 +1337,46 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "reviewedAt": "2026-11-30",
-      "reviewNotes": "Official Jawaker published Tawla31 rules (Arabic 2022 / English 2024). Staged: one die contest per player, tied rerolls, no undocumented 4-owned-points limit in opponent half, and head checker unlocks remaining stones at progress>=12. Same SHA 500 seeded match oracle and Chromium/Edge full original HTML plus full npm regression/preview pending.",
+      "reviewNotes": "OFFLINE WEB ONLY against documented subset of Jawaker published Tawla31 rules. Source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6; 9/9 specialized Node goldens PASS incl 500 seeded full games, 151978 actions, 4352 JSON reload simulation, 255 vs 245 initial seat contests. Opening 1-die each plus tied rerolls, 24 points/15 each, same-direction running, no hitting, single enemy stone blocks, first stone enters opposing half at progress>=12 before rest leave head, no undocumented Moultezim 4-occupied-point limit, four double moves, higher-only die priority, exact and oversize bearing off. Chromium and Edge original HTML two complete human-vs-bot matches each, 13 responsive viewports, native localStorage reload, zero JS runtime errors. Known rare closure of the six head points has ambiguous published details and remains UNVERIFIED; 31-point series not attested in Jawaker article; online multiplayer and Windows not accepted. Additional V8 source-level (not CI) 500 seeded games 501–1000 PASS with 151,496 actions and 2,586 JSON restores; the rare home-zone six-point closure was not observed in these simulations and is still unverified. PR workflow 46498287910 completed SUCCESS with 979/979 full npm tests and successful dependency audit on the exact game source SHA; Windows job intentionally skipped. Source-level 100 complete Shesh and 100 complete Mahbooseh matches also PASS outside CI. Web preview 46498269190 completed SUCCESS on source 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6 (979/979 npm tests, self-contained HTML 458033 bytes and no external JS/CSS/runtime requests), published to rules-audit-preview at commit 76610cdfe26ede5637517b63b2cd050e0f2925a1. Six of six tracked source-sha workflow runs finished SUCCESS; 40 games accepted for offline web, not public multiplayer.",
       "unverifiedMechanics": [
         "The official published rule says a rare closure of the first six points ends the game, but does not specify its winner or the complete exact trigger; no unpublished outcome is guessed.",
         "The earlier local restriction to four occupied points in the opposing starting quarter was not substantiated by the Jawaker Tawla31 public rules; tests verify five points are legal.",
         "Existing 200-consecutive-stalled-turn local emergency draw is not claimed as an official Tawla31 rule.",
         "No official public verification of a points-to-31 series was found in Jawaker's published page; local acceptance is a single 15-checker race, not a 31-point multi-round match.",
         "Online multiplayer/HTTPS, Windows, exact bot strategy, unpublished edge rules and production UX/security remain deferred."
-      ]
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "3e707042d6bf3b558d075e7c04f4f432fa8c1ea6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059",
+      "evidence": {
+        "sourceSha": "3e707042d6bf3b558d075e7c04f4f432fa8c1ea6",
+        "officialArabic": "https://blog.jawaker.com/31-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/31-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498287910",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269190",
+        "focusedRulesPass": 9,
+        "completeSeededGames": 500,
+        "seededActions": 151978,
+        "savedRestores": 4352,
+        "openingSeatCounts": [
+          255,
+          245
+        ],
+        "report": "docs/GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059/artifacts/15414108782",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059/artifacts/15416385108",
+        "additionalSourceLevelMatches": 500,
+        "additionalSourceLevelActions": 151496,
+        "fullRegressionPass": 979,
+        "fullRegressionConclusion": "success",
+        "webPreviewPass": 979,
+        "webPreviewConclusion": "success",
+        "webPreviewCommitSha": "76610cdfe26ede5637517b63b2cd050e0f2925a1",
+        "webPreviewHtmlBytes": 458033
+      }
     },
     {
       "number": 41,
