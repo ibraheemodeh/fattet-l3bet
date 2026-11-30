@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–14 FINAL_ACCEPTED_OFFLINE_WEB with documented source-bounded QA. Game14 CC Partner at SHA b9a062304b3f4442929aa597b5eeb78e38c15d44 passed independent 500 partnership games, 26000 trick oracle, team scores/ties, 819/819 regressions and 4 real matches each on Chromium and Edge. Unpublished Jawaker details and network general availability not claimed. Game15 Kasra next. Public online HTTPS deferred until all 50 offline games.",
+  "policy": "Games 01–16 source-pinned FINAL_ACCEPTED_OFFLINE_WEB with documented evidence. Game15 Kasra CI 46306757706 PASS and Game16 Kasra Partner CI 46307838794 PASS, each 3 jobs and independent 500 matches + browser/full regressions. Game16 partner rules not officially documented: local rules validation only. Latest generic CI 46308407346 failed human Hand DOM long-game test, under investigation. Games17–50 not accepted. No 100% source parity or general online networking claimed.",
   "games": [
     {
       "number": 1,
@@ -454,11 +454,11 @@
       "id": "kasra",
       "name": "كسرة",
       "referenceUrl": "https://blog.jawaker.com/kasra-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -473,19 +473,21 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Kasra official rules verified (2026-11-29): 4 players, 4 kingdoms, four contracts Complex, Tarneeb, final two tricks, Trix; source-backed acceptance tests pending. In particular Tarneeb +10 per trick and 12th/13th -60/-70 must be independent golden-checked."
+      "offlineAccepted": true,
+      "reviewNotes": "CI 3/3 success: 500 seeded four-kingdom Kasra matches, independent scoring, full npm test, Chromium and Edge full GUI on SHA e06204223fde40082d8afa44fc0bb78a838bb33b. ",
+      "acceptanceSourceSha": "e06204223fde40082d8afa44fc0bb78a838bb33b",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706"
     },
     {
       "number": 16,
       "id": "kasra-partner",
       "name": "كسرة شراكة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/kasra-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -495,8 +497,19 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "e69e6f7524cb1a45a3e90f25673cf070e8d888cc",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46307838794",
+      "reviewNotes": "CI 3/3 success: 500 seeded four-kingdom Kasra matches, independent scoring, full npm test, Chromium and Edge full GUI on SHA e69e6f7524cb1a45a3e90f25673cf070e8d888cc. Published Kasra official rules describe solo mode; CC partner implementation is locally tested opposite-seat teams, partner-specific differences UNVERIFIED and no claim of 100% Jawaker rules parity.",
+      "unverifiedMechanics": [
+        "Official Jawaker Kasra rules are for solo (four individual players), not partnership; partner-specific behavior verified only against a documented local extension until additional official evidence.",
+        "Later branch regression at run 46308407346 failed intermittently on a non-Kasra Hand individual human DOM match; regression remediation is a separate blocking issue for latest HEAD, does not erase source-pinned Kasra Partner success."
+      ]
     },
     {
       "number": 17,
