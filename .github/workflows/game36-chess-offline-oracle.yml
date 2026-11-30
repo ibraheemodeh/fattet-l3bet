@@ -2,6 +2,8 @@ name: Game 36 - Chess Independent Rules Oracle (Offline)
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
+    paths-ignore:
+      - 'docs/**'
   workflow_dispatch:
 concurrency:
   group: game36-chess-independent-oracle-${{ github.ref }}
@@ -30,4 +32,5 @@ jobs:
       - name: Independent python-chess move-by-move replay
         run: python scripts/qa/game36_chess_python_oracle.py chess-500.jsonl
       - run: npm run build:web
-      - run: npm test
+      # Full npm test is executed by the preview and pull-request CI on this SHA.
+      # This workflow uniquely verifies 500 complete games against python-chess.

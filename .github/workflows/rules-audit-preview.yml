@@ -3,6 +3,8 @@ on:
   push:
     branches:
       - feature/rules-audit-50-20261126
+    paths-ignore:
+      - 'docs/**'
   workflow_dispatch:
 permissions:
   contents: write
