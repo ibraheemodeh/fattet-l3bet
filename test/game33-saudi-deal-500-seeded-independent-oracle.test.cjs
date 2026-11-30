@@ -73,6 +73,21 @@ test('Game33: no change payment — transfer full 5M even when debt only 2M',()=
  D.act(s,1,'settle');
  assert.equal(s.phase,'action');assert.equal(s.turn,0);
 });
+test('Game33: paying with a property updates completed sets for both payer and creditor immediately',()=>{
+ const s=D.create({variant:'saudi-deal',rand:seeded(336)});
+ const land=id=>({id,type:'property',colors:['brown'],value:1,label:'brown land'});
+ s.plots[0].brown=[land('own-0')];
+ s.plots[1].brown=[land('paid-1'),land('paid-2')];
+ s.scores=[0,1,0,0];
+ s.actor=0;s.turn=1;s.phase='pay';
+ s.pending={type:'pay',targets:[1],target:1,amount:1,remaining:1,cancelled:false};
+ assert.ok(D.choices(s,1).some(x=>x.id==='pay:brown:paid-1'));
+ D.act(s,1,'pay:brown:paid-1');
+ assert.equal(s.plots[0].brown.length,2);
+ assert.equal(s.plots[1].brown.length,1);
+ assert.deepEqual(s.scores,[1,0,0,0],'debt transfer must immediately update both teams complete-set count');
+ assert.equal(s.pending.remaining,0);
+});
 test('Game33: 500 complete four-seat Saudi Deal matches, 106-card physical and three-land-set winning oracle',{timeout:450000},()=>{
  let games=0,actions=0,draws=0,pays=0,responses=0,restores=0,maxActions=0;
  for(let seed=1;seed<=500;seed++){
