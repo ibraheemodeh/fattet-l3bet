@@ -970,10 +970,10 @@
       "number": 32,
       "id": "ronda",
       "name": "روندة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/ronda-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -985,8 +985,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Ronda: 2 seats, 40 card four suits ranks 1–7,10–12; dealer 3+3 and 4 visible, opponent starts, 36 played actions, matching+consecutive capture including 7->10, Bwahad +1/Bkhamsa +5/Beshara +10, Maysa +1, last capture takes leftovers, dealer last play 12 or Ace special +5, winner by caught cards+bonuses. Independent 500 full matches, golden 4-card recapture fixture, 13 viewport native browser QA on Chromium/Edge CI in progress; do not accept before 3/3 success. Test oracle fixed to permit a new three-card deal after both hands empty. Static dealer seat1 is local simplification; official site doesn't require fixed dealer.",
+      "unverifiedMechanics": [
+        "Dealer is fixed at seat 1 in local engine rather than selecting/randomizing the dealer for each game; seat order and scoring rules tested.",
+        "In official text, Bwahad/Bkhamsa/Beshara consecutive matching bonus and final dealer '9a3a Rey/AS' interpretations can include subtleties; source-tested local implementation, no complete private Jawaker parity claim."
+      ]
     },
     {
       "number": 33,
