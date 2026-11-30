@@ -105,7 +105,7 @@ test('Game23: 500 seeded complete Egyptian Tarneeb matches with independent bid,
    }
    if(s.phase==='play'){
     assert.deepEqual([...A.legal(s,s.turn)].sort(),[...legal(s)].sort());
-    const hand=s.hands[s.turn],player=s.turn;
+    const hand=[...s.hands[s.turn]],player=s.turn;
     A.bot(s,rnd);
     const card=s.trick.at(-1)?.card;
     if(card)assert.ok(hand.some(c=>c.id===card.id));
