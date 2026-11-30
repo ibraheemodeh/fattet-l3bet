@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–22 FINAL_ACCEPTED_OFFLINE_WEB, individually source-pinned. Game22 Basra 500 matches, 847/847 regression suite, two real full 121-point matches per Chromium/Edge on ba44cdcab0abb65c813b82b91c44c250bf6d83f5. Remaining games23–50 pending. No main or Windows modifications; public multiplayer HTTPS/auth deferred; original Jawaker intellectual property not copied.",
+  "policy": "Games 01–23 source-pinned FINAL_ACCEPTED_OFFLINE_WEB; game23 Egyptian Tarneeb success at SHA 3210d4fd2559ab2d5c2c5866f0a90fc8fb679db6, CI run 46354208096 (3/3 jobs, independent 500 full 31/41-point matches, 851/851 regressions, actual Chromium and Edge matches with native storage). Game24 Estimation next, Games25–50 pending. Game16 Kasra partnership remains local-scoped because Jawaker partner-specific official description unverified. Public online multiplayer/HTTPS/auth deferred.",
   "games": [
     {
       "number": 1,
@@ -690,11 +690,11 @@
       "id": "egyptian",
       "name": "طرنيب مصري",
       "referenceUrl": "https://blog.jawaker.com/tarneeb-egyptian-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -709,8 +709,10 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker Egyptian Tarneeb: 4 partners, 52 cards 13 each, 7..13 tricks bid with suit ranking C>S>H>D, Dakak <5 face-value and OutOfCall >=9 same suit, optional doubling, 13 trick Kaboot 16/26, goal31/41. Added target UI selector, first dealer optional random, deterministic all-pass redeal; 500 independent matches and Chromium/Edge two full 31+41 matches pending CI."
+      "offlineAccepted": true,
+      "reviewNotes": "Independent 500 seeded complete 31/41 target matches, Egyptian suit-priority bids and Dakak/Out of Call rules, 851/851 full regressions, two complete actual Chromium matches (31/41), two Edge, 13 viewport widths, localStorage restore, CI 3/3 PASS. Source-scoped offline web against bots, not online.",
+      "acceptanceSourceSha": "3210d4fd2559ab2d5c2c5866f0a90fc8fb679db6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46354208096"
     },
     {
       "number": 24,
