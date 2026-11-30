@@ -1382,10 +1382,10 @@
       "number": 41,
       "id": "oldmaid",
       "name": "الشايب",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/shayeb-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1397,8 +1397,20 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "Game41 published official El Shayeb review. Fixed draw source from next acting player to preceding acting player (skip finished seats). Added discarded pairs to game state for exact 49-card conservation and Arabic status, initial pass order from dealer right. 500 complete five-round seeded oracle, browser full matches and project regression pending same-source SHA confirmation.",
+      "unverifiedMechanics": [
+        "Official Jawaker article says a chance to discard pairs is not obligatory; this offline app presents optional manual pair selection on each draw. Exact original timed opening selection and animation are not disclosed.",
+        "Source article's phrase '6 pairs' at round end is inconsistent with its own 49-card deck and three-player completion; no claim of strict 6-total-pairs interpretation.",
+        "Bots' card selection strategies, actual online player deception behaviors, proprietary game UI and animations not verified.",
+        "Online multiplayer/HTTPS, real network clients, Windows packaging, hardware touch UX, production security/load are deferred."
+      ]
     },
     {
       "number": 42,
