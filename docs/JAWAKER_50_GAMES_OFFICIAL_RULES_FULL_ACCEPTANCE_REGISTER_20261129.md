@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 30 نوفمبر 2026:** 34 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`. اللعبة 35 «أونو» قيد اختبارات الاعتماد، والبقية غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 30 نوفمبر 2026:** 35 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`. اللعبة 36 «شطرنج» قيد اختبارات الاعتماد، والبقية غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -51,8 +51,8 @@
 | 32 | روندة (`ronda`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/ronda-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46364347603) · SHA `43c2baf454de` (ويب محلي ضد البوت) |
 | 33 | سعودي ديل (`saudi-deal`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/saudi-deal-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46365244734) · SHA `a684648af02f` (ويب محلي ضد البوت) |
 | 34 | مونوبو ديل (`monopo-deal`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/monopo-deal-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS — Github 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46365780487) · SHA `5747b3a4d112` (ويب محلي ضد البوت) |
-| 35 | أونو (`oono`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/joono-rules/) | `IN_PROGRESS_OFFLINE` | اختبارات 500 مباراة + Chromium/Edge جارية؛ لا اعتماد حتى PASS 3/3 |
-| 36 | شطرنج (`chess`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 35 | أونو (`oono`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/joono-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 1000 مباراة 2/3/4 لاعبين و913 اختبارات وChromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308) · SHA `ea84125625df` |
+| 36 | شطرنج (`chess`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/chess-rules/) | `IN_PROGRESS_OFFLINE` | [فحص الشطرنج: 500 مباراة، مؤقت 10 دقائق، تعادل/استسلام، Chromium وEdge بانتظار نجاح CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game36-chess-offline-acceptance.yml) |
 | 37 | لودو (`ludo`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 38 | بنك الحظ (`bank`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
 | 39 | محبوسة (`mahbooseh`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
