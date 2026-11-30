@@ -208,6 +208,7 @@ test('Game38: 500 complete four-seat Bank El-Haz matches, 106-card physical and 
 
 test('Game38: opponent bank face-down cards are not visible in the original HTML DOM, only bank total',()=>{
  const h=harness();
+ h.click('[data-page="library"]');
  h.click('[data-launch="bank"]');
  assert.equal(h.state().variant,'bank');
  h.eval("active.state.banks[1].push({id:'private-other-bank',type:'action',action:'debt',value:7,label:'SECRET_OPPONENT_BANK_CONTENT'});save();render();");
