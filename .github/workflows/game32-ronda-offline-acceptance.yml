@@ -1,16 +1,5 @@
 name: Game 32 - Jawaker Moroccan Ronda 40 Card Independent Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game32-ronda-offline-acceptance.yml'
-      - 'test/game32-ronda-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game32_ronda_offline_browser_gate.py'
-      - 'src/engines/ronda.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

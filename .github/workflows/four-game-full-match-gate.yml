@@ -1,17 +1,5 @@
 name: Games 01-04 - Full Four-Human Network Match to Winner
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/four-game-full-match-gate.yml'
-      - 'test/network-four-full-matches.integration.cjs'
-      - 'test/network-mixed-full-matches.integration.cjs'
-      - 'server/multiplayer.cjs'
-      - 'src/engines/tarneeb.js'
-      - 'src/engines/individual.js'
-      - 'src/engines/trix.js'
-      - 'src/engines/cards.js'
   workflow_dispatch:
 permissions:
   contents: read

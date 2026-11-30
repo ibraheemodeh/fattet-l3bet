@@ -1,16 +1,5 @@
 name: Game 04 Trix Complex - Final Cross-Browser Gates
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/trix-complex-final-cross-browser.yml'
-      - 'scripts/qa/trix_real_doubling_browser_gate.py'
-      - 'scripts/qa/trix_latest_html_browser_gate.py'
-      - 'scripts/qa/check_trix_latest_html.cjs'
-      - 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
-      - 'src/engines/trix.js'
-      - 'src/app.js'
   workflow_dispatch:
 permissions:
   contents: read

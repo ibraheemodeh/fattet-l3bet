@@ -1,18 +1,5 @@
 name: Game 21 - Bent Sabeet Jawaker Full Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game21-bent-sabeet-offline-acceptance.yml'
-      - 'test/game21-bent-sabeet-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game21_bent_sabeet_offline_browser_gate.py'
-      - 'src/engines/penalties.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/views/expanded.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

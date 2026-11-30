@@ -1,17 +1,5 @@
 name: Game 28 - Tonj Independent Jawaker Offline Gate
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game28-tonj-offline-acceptance.yml'
-      - 'test/game28-tonj-500-seeded-independent-oracle.test.cjs'
-      - 'test/game28-tonj-interruption.test.cjs'
-      - 'src/views/expanded.js'
-      - 'src/app.js'
-      - 'src/engines/tonj.js'
-      - 'src/engines/cards.js'
-      - 'scripts/qa/game28_tonj_offline_browser_gate.py'
   workflow_dispatch:
 permissions:
   contents: read

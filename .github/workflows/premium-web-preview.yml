@@ -1,8 +1,5 @@
 name: Premium Web Preview
 on:
-  push:
-    branches:
-      - feature/premium-web-experience-20261119
   workflow_dispatch:
 permissions:
   contents: write

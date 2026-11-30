@@ -1,18 +1,5 @@
 name: Tarneeb Browser Acceptance (Manual Web QA)
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - 'src/app.js'
-      - 'src/engines/tarneeb.js'
-      - 'src/styles.css'
-      - 'src/catalog.js'
-      - 'test/tarneeb-*.test.cjs'
-      - 'test/e2e/tarneeb_chromium_smoke.py'
-      - 'test/e2e/tarneeb_viewport_gate.py'
-      - 'scripts/bundle.cjs'
-      - '.github/workflows/tarneeb-browser-acceptance.yml'
   workflow_dispatch:
 permissions:
   contents: read

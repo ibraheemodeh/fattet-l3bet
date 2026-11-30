@@ -1,17 +1,5 @@
 name: Games 01-03 - Actual Offline Final Browser Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/first-three-offline-final.yml'
-      - 'scripts/qa/first_three_offline_final_browser.py'
-      - 'scripts/qa/check_trix_latest_html.cjs'
-      - 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
-      - 'src/app.js'
-      - 'src/engines/tarneeb.js'
-      - 'src/engines/individual.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

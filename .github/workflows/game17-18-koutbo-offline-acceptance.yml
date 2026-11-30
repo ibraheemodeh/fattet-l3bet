@@ -1,16 +1,5 @@
 name: Games 17-18 - Jawaker Kout Bo 4 and 6 Independent Rules Oracle
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game17-18-koutbo-offline-acceptance.yml'
-      - 'test/game17-18-koutbo-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game17_18_koutbo_offline_browser_gate.py'
-      - 'src/engines/auction.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
   workflow_dispatch:
 permissions:
   contents: read

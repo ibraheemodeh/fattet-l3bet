@@ -1,23 +1,5 @@
 name: First Four Games - Real Online Room QA
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/network-four-games-acceptance.yml'
-      - 'server/multiplayer.cjs'
-      - 'Dockerfile.multiplayer'
-      - 'compose.multiplayer.yml'
-      - 'multiplayer/index.html'
-      - 'test/network-four-games-api.test.cjs'
-      - 'test/network-four-games-complete-matches.test.cjs'
-      - 'test/network-room-restart-persistence.test.cjs'
-      - 'scripts/qa/four_games_two_browser_network.py'
-      - 'scripts/qa/four_games_four_browser_network.py'
-      - 'src/engines/cards.js'
-      - 'src/engines/tarneeb.js'
-      - 'src/engines/individual.js'
-      - 'src/engines/trix.js'
   workflow_dispatch:
 permissions:
   contents: read

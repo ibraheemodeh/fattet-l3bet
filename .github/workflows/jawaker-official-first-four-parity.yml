@@ -1,19 +1,5 @@
 name: Jawaker Official Rules - Games 01 to 04 - Golden Acceptance Gates
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/jawaker-official-first-four-parity.yml'
-      - 'test/jawaker-official-first-four-golden-oracles.test.cjs'
-      - 'test/trix-complex-50-seeded-independent-trick-oracle.test.cjs'
-      - 'src/engines/cards.js'
-      - 'src/engines/tarneeb.js'
-      - 'src/engines/individual.js'
-      - 'src/engines/trix.js'
-      - 'docs/JAWAKER_50_GAMES_OFFICIAL_RULES_FULL_ACCEPTANCE_REGISTER_20261129.md'
-      - 'docs/jawaker-50-acceptance-machine-register.json'
-      - 'scripts/qa/check_jawaker_50_final_acceptance.cjs'
   workflow_dispatch:
 permissions:
   contents: read

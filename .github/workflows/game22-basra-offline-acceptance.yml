@@ -1,17 +1,5 @@
 name: Game 22 - Basra Jawaker Full Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game22-basra-offline-acceptance.yml'
-      - 'test/game22-basra-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game22_basra_offline_browser_gate.py'
-      - 'src/engines/basra.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

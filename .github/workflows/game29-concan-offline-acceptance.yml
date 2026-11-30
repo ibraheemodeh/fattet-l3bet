@@ -1,18 +1,5 @@
 name: Game 29 - Jawaker Concan Independent Offline Full Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game29-concan-offline-acceptance.yml'
-      - 'test/game29-concan-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game29_concan_offline_browser_gate.py'
-      - 'src/engines/rummy.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/views/expanded.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

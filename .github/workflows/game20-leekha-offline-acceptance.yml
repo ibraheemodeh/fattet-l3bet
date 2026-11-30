@@ -1,18 +1,5 @@
 name: Game 20 - Leekha Jawaker Full Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game20-leekha-offline-acceptance.yml'
-      - 'test/game20-leekha-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game20_leekha_offline_browser_gate.py'
-      - 'src/engines/penalties.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/views/expanded.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

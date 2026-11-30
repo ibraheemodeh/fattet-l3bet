@@ -1,8 +1,5 @@
 name: Phase 2 Local HTML Package
 on:
-  push:
-    branches:
-      - feature/phase2-qa-gui-20261126
   workflow_dispatch:
 permissions:
   contents: write

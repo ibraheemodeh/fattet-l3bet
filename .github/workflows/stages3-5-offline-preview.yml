@@ -1,8 +1,5 @@
 name: Stages 3-5 Offline QA Preview
 on:
-  push:
-    branches:
-      - feature/stages3-5-polish-rules-release-20261126
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,14 +1,5 @@
 name: Network Public HTTPS Deployment - Configuration Gate
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/network-https-deploy-validation.yml'
-      - 'compose.network-https.yml'
-      - 'deploy/Caddyfile.network'
-      - 'Dockerfile.network'
-      - 'server/multiplayer.cjs'
   workflow_dispatch:
 permissions:
   contents: read

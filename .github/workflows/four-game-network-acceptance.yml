@@ -1,23 +1,5 @@
 name: Games 01-04 - Four Human Network Browser Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/four-game-network-acceptance.yml'
-      - 'server/multiplayer.cjs'
-      - 'Dockerfile.network'
-      - '.dockerignore'
-      - 'multiplayer/index.html'
-      - 'scripts/qa/network_four_browser_clients.py'
-      - 'test/network-four-client-rounds.test.cjs'
-      - 'test/network-four-games-api.test.cjs'
-      - 'test/network-reboot-auth-race.test.cjs'
-      - 'test/network-production-security.test.cjs'
-      - 'test/network-adversarial-security.test.cjs'
-      - 'test/network-trix-closed-doubling-secrecy.test.cjs'
-      - 'test/network-multiroom-isolation-load.test.cjs'
-      - 'src/engines/**'
   workflow_dispatch:
 permissions:
   contents: read

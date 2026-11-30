@@ -1,22 +1,5 @@
 name: Games 07 and 08 - Real Offline Web Browser Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game07-08-browser-acceptance.yml'
-      - 'scripts/qa/game07_trix_solo_offline_browser_gate.py'
-      - 'scripts/qa/game07_trix_solo_open_doubling_browser_gate.py'
-      - 'scripts/qa/game08_hand_offline_browser_gate.py'
-      - 'scripts/qa/game08_hand_real_gui_opening_gate.py'
-      - 'src/styles.css'
-      - 'src/engines/trix.js'
-      - 'src/engines/rummy.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/views/expanded.js'
-      - 'src/catalog.js'
-      - 'scripts/bundle.cjs'
   workflow_dispatch:
 permissions:
   contents: read

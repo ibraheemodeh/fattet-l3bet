@@ -1,19 +1,5 @@
 name: Game 06 - Jawaker Trix Partner Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game06-trix-partner-offline-acceptance.yml'
-      - 'scripts/qa/game06_trix_partner_offline_browser_gate.py'
-      - 'scripts/qa/game06_trix_partner_open_doubling_browser_gate.py'
-      - 'test/game06-*.test.cjs'
-      - 'src/engines/trix.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/styles.css'
-      - 'src/catalog.js'
-      - 'scripts/bundle.cjs'
   workflow_dispatch:
 permissions:
   contents: read

@@ -1,16 +1,5 @@
 name: Game 30 - Jawaker Domino Two-Player Independent Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game30-domino-offline-acceptance.yml'
-      - 'test/game30-domino-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game30_domino_offline_browser_gate.py'
-      - 'src/engines/table.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

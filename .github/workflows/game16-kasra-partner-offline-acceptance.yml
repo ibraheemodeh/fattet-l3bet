@@ -1,18 +1,5 @@
 name: Game 16 - Kasra Partner Full Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game16-kasra-partner-offline-acceptance.yml'
-      - 'test/game16-kasra-partner-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game16_kasra_partner_offline_browser_gate.py'
-      - 'src/engines/trix.js'
-      - 'src/engines/cards.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
-      - 'scripts/bundle.cjs'
   workflow_dispatch:
 permissions:
   contents: read

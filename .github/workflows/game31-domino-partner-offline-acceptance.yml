@@ -1,16 +1,5 @@
 name: Game 31 - Jawaker Domino Partnership Four-Seat Independent Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game31-domino-partner-offline-acceptance.yml'
-      - 'test/game31-domino-partner-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game31_domino_partner_offline_browser_gate.py'
-      - 'src/engines/table.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

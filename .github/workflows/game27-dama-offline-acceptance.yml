@@ -1,17 +1,5 @@
 name: Game 27 - Jawaker Dama Independent Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game27-dama-offline-acceptance.yml'
-      - 'test/game27-dama-500-seeded-independent-oracle.test.cjs'
-      - 'scripts/qa/game27_dama_offline_browser_gate.py'
-      - 'src/engines/dama.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/views/expanded.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read

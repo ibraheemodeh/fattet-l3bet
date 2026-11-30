@@ -1,18 +1,5 @@
 name: Game 35 - Jawaker OONO 4-Seat Independent Offline Acceptance
 on:
-  push:
-    branches:
-      - feature/rules-audit-50-20261126
-    paths:
-      - '.github/workflows/game35-oono-offline-acceptance.yml'
-      - 'test/game35-oono-500-seeded-independent-oracle.test.cjs'
-      - 'test/game35-oono-2-3-seat-independent-oracle.test.cjs'
-      - 'test/fifty.test.cjs'
-      - 'scripts/qa/game35_oono_offline_browser_gate.py'
-      - 'src/engines/oono.js'
-      - 'src/app.js'
-      - 'src/catalog.js'
-      - 'src/styles.css'
   workflow_dispatch:
 permissions:
   contents: read
