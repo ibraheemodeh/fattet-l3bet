@@ -113,9 +113,28 @@ def main():
         "plies":len(s["moves"]),"draw":s.get("draw",False),"winners":s.get("winners"),"timeoutLoser":s.get("timeoutLoser"),"PASS":True})
      finally:
       results["errors"].extend(errors);ctx.close()
+    # Published Jawaker 10-minute-per-seat clock: test genuine active
+    # browser timer, not a direct state mutation or mocked timeout result.
+    ctx=browser.new_context(viewport={"width":1366,"height":900},locale="ar")
+    clock_page=ctx.new_page()
+    clock_page.clock.install()
+    try:
+     clock_page.goto(url,wait_until="domcontentloaded")
+     clock_page.locator('[data-page="library"]').first.click()
+     clock_page.locator('[data-launch="chess"]').first.click()
+     start=state(clock_page);validate(start)
+     assert start["clock"]["remaining"]==[600000,600000] and start["turn"]==0
+     assert clock_page.locator('.chess-clocks span').count()==2
+     clock_page.clock.fast_forward(601000)
+     expired=state(clock_page);validate(expired)
+     assert expired["phase"]=="over" and expired.get("timeoutLoser")==0
+     assert expired["winners"]==[1] and expired["clock"]["remaining"][0]==0
+     assert len(saved(clock_page)["records"])==1
+     results["clockTimeout"]={"seconds":600,"loser":0,"winner":1,"PASS":True}
+    finally:ctx.close()
    finally:browser.close()
  finally:srv.shutdown();srv.server_close()
- assert len(results["matches"])==2 and len(results["viewports"])==13 and not results["errors"]
+ assert len(results["matches"])==2 and len(results["viewports"])==13 and results["clockTimeout"]["PASS"] and not results["errors"]
  print(json.dumps(results,ensure_ascii=False,indent=2))
  print("PASS Chess 36 complete full DOM chess games, 13 responsive sizes, native localStorage")
 if __name__=="__main__":main()
