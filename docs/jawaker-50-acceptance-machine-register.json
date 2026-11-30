@@ -776,10 +776,10 @@
       "number": 26,
       "id": "jackaroo-complex",
       "name": "جاكارو كمبلكس",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/jackaroo-complex-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -791,8 +791,13 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Jawaker Jackaroo Complex: 4 seats 2 teams, 52 cards no joker, 16 stones, 4 cards each, Ace out or 1/11, King out OR 13 forward capturing on path, J swap, 7 split, 4 back, 5 may move others, protected base and linked pawn exceptions, all 8 team stones safe wins. Independent 500 complete game oracle and Chromium/Edge full browser QA now running; do not accept before CI 3/3 success."
     },
     {
       "number": 27,
