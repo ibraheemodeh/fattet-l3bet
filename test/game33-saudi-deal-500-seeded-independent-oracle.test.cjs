@@ -40,13 +40,22 @@ test('Game33: official 4-seat 5-card Saudi Deal and 3 different color complete-s
  assert.equal(originalSize,106,'local deck 106 physical cards');
  assert.deepEqual(s.hands.map(x=>x.length),[5,5,5,5]);
  assert.equal(s.stock.length,originalSize-20);
- assert.equal(s.turn,0);assert.equal(s.phase,'draw');
- const opts=D.choices(s,0);
+ assert.ok(s.turn>=0&&s.turn<4);assert.equal(s.phase,'draw');
+ const p=s.turn,opts=D.choices(s,p);
  assert.deepEqual(opts.map(x=>x.id),['draw']);
- D.act(s,0,'draw');
- assert.equal(s.phase,'action');assert.equal(s.hands[0].length,7);
+ D.act(s,p,'draw');
+ assert.equal(s.phase,'action');assert.equal(s.hands[p].length,7);
  assert.equal(s.left,3);
  physical(s);
+});
+test('Game33: random first player has all four seats across independent seeds',()=>{
+ const seats=new Set();
+ for(let i=1;i<=120;i++){
+  const s=D.create({variant:'saudi-deal',rand:seeded(i*7919)});
+  assert.equal(s.actor,s.turn);
+  seats.add(s.turn);
+ }
+ assert.deepEqual([...seats].sort(),[0,1,2,3]);
 });
 test('Game33: legal draw five when hand empty, optional three actions and no further action after limit',()=>{
  const s=D.create({variant:'saudi-deal',rand:seeded(334)});
