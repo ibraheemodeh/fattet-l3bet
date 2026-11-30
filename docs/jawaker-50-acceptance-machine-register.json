@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "scope": "50-game sequential offline acceptance against official published Jawaker rules. Network staging evidence is retained but public internet hosting and external-network acceptance are explicitly DEFERRED.",
-  "updatedDate": "2026-11-30",
+  "updatedDate": "2026-12-01",
   "finalAcceptanceRequires": [
     "officialRulesSource",
     "independentRulesOracle",
@@ -1517,10 +1517,10 @@
       "number": 43,
       "id": "sevens",
       "name": "بنت السبعة",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/7diamonds-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1532,8 +1532,17 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "reviewNotes": "Official Jawaker Arabic/English 4 players 2 teams, 32 cards, random dealer and clockwise seat progression, double/triple, 7 diamonds opening, mandatory legal play, 20 ace/10 face scores, 200 seven-out bonus, 500 target. Name corrected; added 500 full independent scoring oracle, 2 complete real HTML games per Chromium/Edge, 13 viewport sizes, native localStorage. All CI gates PENDING on one source SHA.",
+      "unverifiedMechanics": [
+        "Four real human multiplayer seats and draw/bid network interactions not part of offline acceptance.",
+        "Public Jawaker does not publish a penalty for omitting the one-card declaration; local app shows announcement without inventing one."
+      ]
     },
     {
       "number": 44,
