@@ -29,8 +29,9 @@ jobs:
       - name: Baloot 500 full games, independent Abnat/legality/project/score oracle
         run: node --test test/game19-baloot-500-seeded-independent-oracle.test.cjs test/jawaker-baloot-coffee-sweep-winner.test.cjs
       - run: npm run build:web
-      - name: Regression across all games
-        run: npm test
+      # Full npm test is a required gate in both the Web preview publisher
+      # and the PR workflow for the same source SHA. Do not run 50-game
+      # stress cases a third time in this focused Baloot/DOM browser gate.
   chromium-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 50
