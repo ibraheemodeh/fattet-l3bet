@@ -3,8 +3,22 @@ on:
   push:
     branches:
       - feature/rules-audit-50-20261126
-    paths-ignore:
-      - 'docs/**'
+    paths:
+      - 'src/engines/chess.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'src/views/**'
+      - 'src/vendor/**'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/game36_chess_*'
+      - 'test/game36-chess-*.test.cjs'
+      - 'test/jawaker-chess-*.test.cjs'
+      - 'test/ui.test.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/game36-chess-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
   group: game36-chess-browser-acceptance-${{ github.ref }}
