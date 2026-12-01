@@ -8,13 +8,43 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
-# Only the latest tested commit may publish to the shared offline-preview branch.
-# Without serialization, parallel workflow runs race on git push --force-with-lease.
+# Runs for different commits must never cancel one another out of order.
+# Stale executable sources are rejected by freshness and pre-publication checks.
+# GitHub's workflow-level concurrency alone does not guarantee newest-first order.
 concurrency:
-  group: rules-audit-preview-publication
+  group: rules-audit-preview-validation-${{ github.ref }}-${{ github.sha }}
   cancel-in-progress: true
 jobs:
+  freshness:
+    runs-on: ubuntu-latest
+    outputs:
+      build: ${{ steps.detect.outputs.build }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: detect
+        name: Skip obsolete executable sources before expensive test setup
+        shell: bash
+        run: |
+          current="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
+          if [ -z "$current" ]; then
+            echo "::error::Could not resolve current source branch HEAD"
+            exit 1
+          fi
+          if [ "$current" = "$GITHUB_SHA" ]; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git fetch --no-tags --depth=50 origin "$current"
+          if git diff --quiet "$GITHUB_SHA" "$current" -- . ':(exclude)docs/**'; then
+            echo "build=true" >> "$GITHUB_OUTPUT"
+            echo "Documentation-only updates do not invalidate tested source."
+          else
+            echo "build=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Newer executable source exists; skip this obsolete build."
+          fi
   build-test-publish:
+    needs: freshness
+    if: needs.freshness.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
