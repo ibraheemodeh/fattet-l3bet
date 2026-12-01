@@ -1892,11 +1892,12 @@
       "englishReferenceUrl": "https://blog.jawaker.com/en/minesweeper-rules-en/",
       "verifiedAt": "2026-12-01",
       "acceptanceSourceSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
-      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO five-minute Minesweeper training only. 500 complete independent sessions (250 timeouts/250 life exits), 14/14 focused tests; two real completed 5-minute HTML sessions per Chromium/Edge, 13 screen sizes, earlier combined 106/106 on SHA 509b81b2. This is NOT Jawaker's two-player shared-grid competitor and full npm regression PASSED 1023/1023. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO five-minute Minesweeper training only. 500 complete independent sessions (250 timeouts/250 life exits), 14/14 focused tests; two real completed 5-minute HTML sessions per Chromium/Edge, 13 screen sizes, earlier combined 106/106 on SHA 509b81b2. This is NOT Jawaker's two-player shared-grid competitor and full npm regression PASSED 1023/1023. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established. A separate experimental two-seat CPU mode was source-pinned at SHA a8d1420, with identical 40 mine coordinates and initial opening per seat; game50 focused 3/3 CI SUCCESS, 23/23 targeted tests, 250 seeded matches, real human/CPU moves and score on Chromium+Edge. This does NOT establish online client privacy or exact Jawaker tie/board-opening rules.",
       "unverifiedMechanics": [
-        "Official Jawaker requires 2 players with identical mine grids and an initially exposed shared opening; local mode is solo with safe-first-click map.",
-        "No real opponent comparison, winner scoring after one competitor exhausts lives, hosted network, HTTPS, or full competitive parity.",
-        "The optional 9x9 classic and untimed variant are local practice extras."
+        "A local two-seat CPU simulation now exists with identical 25x10 40-mine maps and independently scored boards, alongside legacy solo five-minute practice. It is NOT the official two-real-human synchronized Jawaker game.",
+        "Actual Jawaker initial exposed opening location and whether its initial safe squares score points, tie resolution, and exact premature match-completion timing are not verified via direct application comparison.",
+        "The bot is deliberately basic and does not implement actual remote human gameplay; shared secrets live on a single local client, which is not safe as a network authority.",
+        "Hosted HTTPS, separate real human sessions, cheat-proof hidden board, public ranking, physical mobile device UX and all full acceptance gates are deferred."
       ],
       "evidence": {
         "officialArabic": "https://blog.jawaker.com/minesweeper-rules/",
@@ -1910,7 +1911,13 @@
         "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408745",
         "fullRegressionTests": 1029,
         "fullRegressionStatus": "SUCCESS",
-        "combinedLogicTests": 112
+        "combinedLogicTests": 112,
+        "duelFocusedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46664156946",
+        "duelVerifiedSha": "a8d1420952cc02feb5c2ff5ebf5328f1722d799a",
+        "duelFocusedTests": 23,
+        "duelSeededMatches": 250,
+        "duelBrowsers": "Chromium and Edge: two real HTML sessions per browser, 13 viewport sizes, scoring move + bot action",
+        "duelAcceptanceScope": "LOCAL_TWO_SEAT_CPU_PROTOTYPE_TESTED; not Jawaker multiplayer parity"
       }
     }
   ],
