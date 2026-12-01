@@ -8,6 +8,11 @@ on:
       - src/engines/baloot.js
       - .github/workflows/game19-baloot-offline-acceptance.yml
   workflow_dispatch:
+# Cancel stale Baloot jobs when a newer source revision supersedes them.
+# Unrelated game workflows keep their own concurrency groups.
+concurrency:
+  group: game19-baloot-offline-acceptance-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
