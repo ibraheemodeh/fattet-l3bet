@@ -1,7 +1,7 @@
 # سجل تنفيذ 33 مهمة — فتّة لعبت
 
 **المرجع:** قائمة الـ33 بنداً في تقرير المحادثة، وليس 33 لعبة من القائمة. **التاريخ:** 2026-12-01.
-**فرع التطوير:** `feature/rules-audit-50-20261126` — **آخر مصدر تنفيذي نُشر باختبارات خضراء:** `65319960cc7ce81ca7e49d73a5f14c474dde75e5`. **مرشح أحدث يجمع اختبار Game39 وتصحيح التبعيات:** `884732fcb47058e7f8e161a5bb7f736f02d14a7b` (بانتظار نجاح بوابات PR والنشر).
+**فرع التطوير:** `feature/rules-audit-50-20261126` — **آخر مصدر تنفيذي نُشر باختبارات خضراء:** `765ab74743bef45376797ffc78260a706458d58a` ([Game39 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236223)، [PR PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755257473)، [Web release PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236227)). **مرشح أحدث لاختبار مسك الحجر في المحبوسة:** `bd7dd5b65397aa9291509ae13f9d8f4a469ea682` (بانتظار نتائج CI).
 **قرار النطاق:** Web محلي/HTML أولاً، لا دمج `main`، لا Windows ولا لعب شبكي في هذه المرحلة.
 **قاعدة التصنيف:** `مكتمل محلياً` ≠ قبول جواكر الشامل؛ `جزئي` يعني نجاح أجزاء فقط؛ `غير مكتمل` تعني بوابة أو إثباتاً حاسماً لم ينتهِ.
 
@@ -234,3 +234,11 @@
 - **ثغرة Dev مرتفعة أُغلقت:** [PR audit 46754093854](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46754093854) **SUCCESS**؛ كامل الحزم `Critical=0,High=0,Moderate=6`، الإنتاج فقط `0/0/0`. هذه نتيجة على lockfile `tar@8.0.4`. لا تعني صفر مخاطر أو مراجعة Windows.
 - **النشر المقفل:** إصدار Web بالمراجعة الأمنية الجديدة [46754084830](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46754084830) نجح في freshness و`npm audit --audit-level=high` ويجري `npm test` عند كتابة السطر؛ لا تعلن نشر المصدر `884732fc` قبل نجاح البوابة والتحقق من بصمة Pages/Preview.
 - **لا تغيير لتقسيم المهام:** 8 مكتمل محليًا / 18 جزئي / 2 غير مكتمل / 5 مؤجل، و0/50 fullAccepted.
+
+
+## متابعة Game39 — مسك الحجر والمقارنة مع المرجع الرسمي (2 ديسمبر 2026)
+
+- **مصدر القاعدة:** [Jawaker Mahbooseh Rules EN — Special Rules](https://blog.jawaker.com/en/mahboseh-rules-en/) يحدد الفوز الفوري عند حبس **آخر حجر ما زال على خانة بداية الخصم**، وليس مجرد حبس أي حجر منفرد على لوحة اللعب؛ و[تعديل أولوية النرد](https://blog.jawaker.com/tawla-fix/) يلزم النرد الأكبر عند تعذر استعمال النردين.
+- **إغلاق الدفعة السابقة:** المصدر `765ab74743bef45376797ffc78260a706458d58a` نجح في [Game39 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236223)، [PR](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755257473) و[Web preview/publish](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236227). أضاف 15 حالة إلزامية للنرد الأكبر للاعب الثاني وصحح عنوان عينة الاستقلال من «أكثر من 3000» إلى شرط الاختبار الحقيقي `>=2500`. على المصدر الأسبق قارن CI مستقل 2,985 حالة دون اختلاف؛ لا يجوز الادعاء بوجود أكثر من 3000 حالة في CI نفسه.
+- **اختبارات مسك الحجر الجديدة:** Commit [`bd7dd5b6`](https://github.com/ibraheemodeh/fattet-l3bet/commit/bd7dd5b65397aa9291509ae13f9d8f4a469ea682) أضاف اختبارًا متناظرًا للمقعدين: الحبس على **خانة بداية الخصم** يؤدي للفوز الفوري مع حفظ واستعادة الحالة؛ الحبس على **غير خانة البداية** لا يؤدي إلى فوز زائف. الاختبارات تؤكد حفظ مجموع الأحجار وتطابق النتيجة بعد JSON round-trip. **لا تُعتبر هذه الدفعة ناجحة حتى تثبت بوابة GitHub الخضراء على SHA نفسه**: [Game39](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46756853740)، [PR](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46756866704)، [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46756853661).
+- **الاعتماد:** تبقى المهمة #8 جزئية. `0/50 fullAccepted` ومجموع المهام `8/18/2/5`. لا دمج `main` ولا تبديل حالة الاعتماد دون دليل جديد.
