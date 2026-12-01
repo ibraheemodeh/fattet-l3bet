@@ -13,6 +13,7 @@ function snapshot(s){const {undos,...rest}=s;s.undos.push(JSON.stringify(rest));
 function tick(s,now=Date.now()){if(s.variant!=='jawaker-timed-practice'||s.phase!=='play')return s;if(!Number.isFinite(now)||!Number.isFinite(s.deadlineAt))throw Error('وقت العنكبوت غير صالح');s.timeRemaining=Math.max(0,Math.min(600,Math.ceil((s.deadlineAt-now)/1000)));if(s.timeRemaining===0){s.phase='over';s.winners=[];s.timedOut=true;}return s;}
 function stop(s,now=Date.now()){if(s.variant!=='jawaker-timed-practice')return s;tick(s,now);if(s.phase!=='play')return s;s.phase='over';s.winners=[];s.finishedEarly=true;return s;}
 function finish(s){
+ if(s.phase!=='play')return s;
  let changed;do{changed=false;for(const p of s.tableau){if(p.length)p.at(-1).up=true;const i=p.length-13;if(i>=0&&rank(p[i])===13&&movable(p,i)){s.completed.push(p.splice(i));changed=true;if(p.length)p.at(-1).up=true;}}}while(changed);
  if(s.completed.length===8){s.phase='over';s.winners=[0];}return s;
 }
