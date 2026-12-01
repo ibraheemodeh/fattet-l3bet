@@ -154,7 +154,7 @@ test('Game50 duel: a life-exhausted seat keeps its frozen time-bonused score whi
  assert.equal(s.phase,'play','equal scores do not prematurely end the match');
  const frozen=dead.totalScore;
  D.tick(s,START+110000);
- assert.equal(dead.totalScore,frozen,'the finished player's time bonus and score cannot decay');
+ assert.equal(dead.totalScore,frozen,"the finished player's time bonus and score cannot decay");
  assert.equal(s.phase,'play','the unfinished opponent can continue');
  const next=live.cells.findIndex(c=>!c.mine&&!c.open&&!c.flag);
  D.open(s,1,next,START+111000);
