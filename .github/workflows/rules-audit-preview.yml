@@ -54,6 +54,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Block release if production or development dependencies have high or critical advisories
+        run: npm audit --audit-level=high
       - name: Auction-variants JSON reload and Batak round-setting regression preflight
         run: node --test test/game44-batak-configurable-rounds.test.cjs test/full-match-auction-variants.test.cjs
       - run: npm run build:web
