@@ -28,6 +28,15 @@
 
 - نجاح الاختبارات والبناء يسمح **باعتماد نسخة HTML المحلية كمخرَج مختبر**، لكنه لا يعني المصادقة على التطابق الكامل مع جواكر.
 - لا يوجد اعتماد 50/50 للعب الشبكي أو حسابات جواكر الأصلية أو مطابقة واجهاتها وأصولها. يبقى `fullAccepted=false` لكل لعبة (0/50).
-- تحديث فرع `gh-pages` موثق وناجح، لكن **فتح الرابط العام للموقع لم نستطع تأكيده**؛ رابط `https://ibraheemodeh.github.io/fattet-l3bet/` يتطلب تأكيد خدمة Pages والإعدادات والتحميل الفعلي من متصفح خارجي.
+- **تم تأكيد الرابط العام فعلياً**: [فحص GitHub Actions للعنوان العام](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46719817876) أعاد HTTPS 200 و`text/html; charset=utf-8`، وأثبت مطابقة SHA ملف `index.html` العام مع GitHub؛ URL: https://ibraheemodeh.github.io/fattet-l3bet/. هذه شهادة توافر/تطابق ملف، لا مراجعة بشرية لتجربة الألعاب.
 - اختبارات الجوال الحقيقي، UX البشري النهائي، الأمان الشبكي، الإنتاج وWindows خارج اعتماد هذا التسليم، وبعضها مؤجل صراحةً حسب خطة 33 مهمة.
 - ملفات `docs/` الأحدث من SHA المصدر مخصصة للتوثيق فقط، ولا تغيّر بايتات الإصدار المختبَر.
+
+## تحقق مباشر من GitHub Pages بعد النشر
+
+- [تشغيل فحص HTTPS العام 46719817876](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46719817876): **SUCCESS** (3/3 فحوص وحدة + فحص HTTP حي).
+- العنوان المختبر: [https://ibraheemodeh.github.io/fattet-l3bet/](https://ibraheemodeh.github.io/fattet-l3bet/)
+- HTTP: **200 OK**، `Content-Type: text/html; charset=utf-8`؛ الحجم 490,614 بايت.
+- SHA1 لـGit blob المستنتج من بايتات HTTP: `75a9b0471da725852c1cd40311502a20242f812a`، وهو مطابق لـGit blob `gh-pages/index.html`.
+- [بناء ونشر GitHub Pages 46718794619](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46718794619): SUCCESS.
+- ما يزال الاعتماد البشري للـUX والمطابقة الكاملة مع جواكر خارج نطاق هذه الشهادة.
