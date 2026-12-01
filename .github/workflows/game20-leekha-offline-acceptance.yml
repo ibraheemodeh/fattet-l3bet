@@ -1,6 +1,16 @@
 name: Game 20 - Leekha Jawaker Full Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/penalties.js'
+      - 'scripts/qa/game20_leekha_offline_browser_gate.py'
+      - 'test/game20-*.test.cjs'
+      - '.github/workflows/game20-leekha-offline-acceptance.yml'
   workflow_dispatch:
+concurrency:
+  group: game20-leekha-focused-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -18,8 +28,7 @@ jobs:
         run: node --test test/game20-leekha-500-seeded-independent-oracle.test.cjs
       - name: Build offline HTML before general regression
         run: npm run build:web
-      - name: Test all previous games too
-        run: npm test
+      # The Web preview and PR gates run full npm test on the same source SHA.
   chromium-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 50

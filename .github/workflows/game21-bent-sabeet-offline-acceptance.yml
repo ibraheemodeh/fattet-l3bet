@@ -1,6 +1,16 @@
 name: Game 21 - Bent Sabeet Jawaker Full Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/penalties.js'
+      - 'scripts/qa/game21_bent_sabeet_offline_browser_gate.py'
+      - 'test/game21-*.test.cjs'
+      - '.github/workflows/game21-bent-sabeet-offline-acceptance.yml'
   workflow_dispatch:
+concurrency:
+  group: game21-bent-focused-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -17,8 +27,7 @@ jobs:
       - name: 500 full Bent Sabeet games with independent doubles and Minus oracle
         run: node --test test/game21-bent-sabeet-500-seeded-independent-oracle.test.cjs
       - run: npm run build:web
-      - name: Full regression for previously accepted games
-        run: npm test
+      # The Web preview and PR gates run full npm test on the same source SHA.
   chromium-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 50
