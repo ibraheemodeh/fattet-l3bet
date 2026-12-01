@@ -12,7 +12,19 @@ const jumps={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:1
 const snakePracticeObstacles={13:'thorn',27:'trap',39:'push',58:'thorn',74:'trap',89:'push'};
 const snakePracticePowers={7:'advance',18:'shield',32:'double',45:'storm',53:'reverse',69:'swap',83:'red'};
 const snakePowerNames={advance:'تقدّم',shield:'درع',double:'مضاعفة',storm:'عاصفة',reverse:'عكس الاتجاه',swap:'تبديل',red:'الزر الأحمر'};
-function snakeCreate(o={}){const practice=o.variant==='jawaker-practice',count=practice&&o.players===2?2:4;return {kind:'snakes',variant:practice?'jawaker-practice':'classic',phase:'play',turn:0,positions:Array(count).fill(0),names:['أنت','عمر','ليان','سامي'].slice(0,count),dice:null,moves:[],...(practice?{obstacles:{...snakePracticeObstacles},powerSpots:{...snakePracticePowers},held:Array(count).fill(null),usedPower:false,activePower:null,shield:false,storm:false,reverse:false,direction:1}:{} )};}
+function snakeFirstPlayer(count,rand=Math.random){
+ // Local dice-draw approximation; Jawaker publishes dice-determined start but
+ // not a precise tie-break specification. Always terminate on pathological RNG.
+ let candidates=Array.from({length:count},(_,i)=>i),rounds=[];
+ for(let attempt=0;attempt<24&&candidates.length>1;attempt++){
+  const throws=candidates.map(p=>({p,dice:1+Math.floor(rand()*6)}));
+  rounds.push(throws);
+  const top=Math.max(...throws.map(t=>t.dice));
+  candidates=throws.filter(t=>t.dice===top).map(t=>t.p);
+ }
+ return {starter:candidates[0],rounds,localTieFallback:candidates.length>1};
+}
+function snakeCreate(o={}){const practice=o.variant==='jawaker-practice',count=practice&&o.players===2?2:4,draw=practice&&o.randomStarter===true?snakeFirstPlayer(count,o.rand):null;return {kind:'snakes',variant:practice?'jawaker-practice':'classic',phase:'play',turn:draw?draw.starter:0,...(draw?{startingPlayer:draw.starter,startDiceRounds:draw.rounds,localTieFallback:draw.localTieFallback}:{}),positions:Array(count).fill(0),names:['أنت','عمر','ليان','سامي'].slice(0,count),dice:null,moves:[],...(practice?{obstacles:{...snakePracticeObstacles},powerSpots:{...snakePracticePowers},held:Array(count).fill(null),usedPower:false,activePower:null,shield:false,storm:false,reverse:false,direction:1}:{} )};}
 function snakeResolve(s,p,land){let to=land,obstacle=null,card=null;
  if(s.variant==='jawaker-practice'){
    if(!s.storm&&jumps[land]>land)to=jumps[land];
