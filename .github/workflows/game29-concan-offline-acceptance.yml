@@ -1,6 +1,17 @@
 name: Game 29 - Jawaker Concan Independent Offline Full Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/rummy.js'
+      - 'test/game29-concan-*.test.cjs'
+      - 'test/jawaker-concan-*.test.cjs'
+      - 'scripts/qa/game29_concan_offline_browser_gate.py'
+      - '.github/workflows/game29-concan-offline-acceptance.yml'
   workflow_dispatch:
+concurrency:
+  group: game29-concan-offline-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -15,10 +26,9 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete five-round Concan matches, independent physical and scoring oracles
-        run: node --test test/game29-concan-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game29-concan-500-seeded-independent-oracle.test.cjs test/jawaker-concan-declared-bot-completion.test.cjs
       - run: npm run build:web
-      - name: Full regression for all previous game acceptances
-        run: npm test
+      # Complete npm test still runs on this source in the Web release/PR gates.
   chromium-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 60
