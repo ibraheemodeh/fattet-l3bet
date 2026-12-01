@@ -56,7 +56,7 @@ function create(opts={}){
 }
 function sync(s){
  const self=s.boards[0];s.cells=self.cells;s.score=self.score;s.lives=self.lives;
- s.opened=self.opened;s.hits=self.hits;s.scores=s.boards.map(p=>p.totalScore||p.score);return s;
+ s.opened=self.opened;s.hits=self.hits;s.scores=s.boards.map(p=>p.done?p.totalScore:p.score);return s;
 }
 function decide(s){
  if(s.phase==='over')return s;
@@ -98,7 +98,7 @@ function open(s,p,i,now=Date.now()){
   if(player.lives===0)stop(s,p,'lives',now);
  }else{
   player.opened+=revealed(cells,i).length;
-  player.score+=(player.opened-player.initialOpened)*10-(player.score+player.hits*100);
+  player.score=(player.opened-player.initialOpened)*10-player.hits*100;
   if(player.opened===LENGTH-MINES)stop(s,p,'solved',now);
  }
  return sync(s);
