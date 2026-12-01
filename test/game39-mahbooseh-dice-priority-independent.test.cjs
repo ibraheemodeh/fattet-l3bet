@@ -96,6 +96,26 @@ test('Game39: every pair of distinct dice chooses higher if only one move is pos
  assert.equal(pairs,15);
 });
 
+test('Game39: seat 1 must also take larger die and rejected lower die cannot mutate state',()=>{
+ let pairs=0;
+ for(let low=1;low<=6;low++)for(let high=low+1;high<=6;high++){
+  const s=oneChecker(0,[low,high]);
+  s.points[0]=[1];s.off=[15,14];s.turn=1;
+  const legal=B.legal(s).map(m=>[m.from,m.to,m.die].join(':'));
+  assert.deepEqual(legal,['0:24:'+high],'seat 1 priority for '+low+','+high);
+  assert.deepEqual(legal,independentLegal(s));
+  const saved=JSON.stringify(s);
+  assert.throws(()=>B.act(s,1,'0:24:'+low),/استخدم أكبر عدد/);
+  assert.equal(JSON.stringify(s),saved,'rejected move must not change persistent state');
+  B.act(s,1,'0:24:'+high);
+  assert.equal(s.phase,'over');
+  assert.deepEqual(s.winners,[1]);
+  assert.equal(s.off[1],15);
+  pairs++;
+ }
+ assert.equal(pairs,15);
+});
+
 test('Game39: smaller die must play first if that permits both dice to be used',()=>{
  const s=oneChecker(19,[2,5]);
  const legal=B.legal(s);
@@ -113,7 +133,7 @@ test('Game39: smaller die must play first if that permits both dice to be used',
  assert.equal(s.phase,'over');
 });
 
-test('Game39: independent dice oracle on >3000 reachable turns with 24 fixed seeds',()=>{
+test('Game39: independent dice oracle on at least 2500 reachable turns with 24 fixed seeds',()=>{
  let compared=0,mixed=0,restored=0;
  for(let seed=1;seed<=24;seed++){
   const rand=seeded(390001+seed*313),savedRandom=Math.random;
