@@ -2,7 +2,7 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 30 نوفمبر 2026:** 42 لعبة معتمدة محليًا من أصل 50 وفق السجل الآلي `docs/jawaker-50-acceptance-machine-register.json`، وآخرها «شيش بيش» رقم 42 للويب المحلي فقط. الألعاب 43–50 غير معتمدة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 1 ديسمبر 2026:** سجّلنا **50/50 لعبة مقبولة في نطاق الويب المحلي فقط** بعد البوابات الموحدة واختبارات Chromium/Edge الموثقة على SHA `509b81b2d8a207b26985f430cff4cc20c0cdd04b`. هذا ليس اعتماد التطابق الكامل مع جواكر، ولا يوجد أي اعتماد `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` (0/50). الفحص العام `npm test` على المستودع لا يزال قيد التشغيل حين كتابة هذا التحديث، ولا يجوز الادعاء بأنه نجح بعد. ينطبق على الألعاب 48–50 نطاق التدريب المحلي المحدود فقط، لا الخريطة/التنافس الرسمي. يُرجع للتفاصيل في السجل الآلي وتقارير كل لعبة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -59,14 +59,14 @@
 | 40 | طاولة ٣١ (`tawla31`) | [قوانين جواكر الرسمية](https://blog.jawaker.com/31-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير قبول الويب المحلي](GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `3e707042d6bf` |
 | 41 | الشايب (`oldmaid`) | [قوانين جواكر](https://blog.jawaker.com/shayeb-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل اختبارات الشايب وخمس جولات](GAME41_OLDMAID_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `9e2e1219a1e` |
 | 42 | شيش بيش (`shesh`) | [قواعد جواكر](https://blog.jawaker.com/sheeshbeesh-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [دليل قبول شيش بيش للويب المحلي](GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md) · SHA `de174ad873ea` |
-| 43 | بنت السبعة (`sevens`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 44 | باتاك (`batak`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 45 | تيتو (`tito`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 46 | سوليتير (`solitaire`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 47 | أونو بلس (`oono-plus`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 48 | سوليتير العنكبوت (`spider`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 49 | الحية والسلم (`snakes`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 50 | كاسحة الألغام (`mines`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 43 | سبعة الديمن (`sevens`) | [القواعد المنشورة](https://blog.jawaker.com/7diamonds-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md) — محلي ضد الكمبيوتر؛ الشبكة مؤجلة |
+| 44 | باتاك (`batak`) | [القواعد المنشورة](https://blog.jawaker.com/en/batak-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md) — محلي ضد الكمبيوتر؛ تفاصيل غير منشورة غير محسومة |
+| 45 | تيتو (`tito`) | [القواعد المنشورة](https://blog.jawaker.com/tito-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md) — محلي ضد الكمبيوتر؛ بعض أحكام الإعلان غير محسومة |
+| 46 | سوليتير (`solitaire`) | [القواعد المنشورة](https://blog.jawaker.com/solitaire-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md) — تدريب فردي أربع دقائق؛ لا منافسة جواكر الثنائية |
+| 47 | أونو بلس (`oono-plus`) | [القواعد المنشورة](https://blog.jawaker.com/oonoplus-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md) — واجهة 4 مقاعد ضد الكمبيوتر؛ قواعد 2/3 مقاعد محرك فقط |
+| 48 | سوليتير العنكبوت (`spider`) | [القواعد المنشورة](https://blog.jawaker.com/spidersolitaire-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME48_SPIDER_JAWAKER_AUDIT_20261201.md) — تدريب فردي 10 دقائق؛ النقاط والمنافسة الرسمية غير منفذة |
+| 49 | الحية والسلم (`snakes`) | [القواعد المنشورة](https://blog.jawaker.com/snakes-ladders-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md) — تدريب 2/4 مقاعد ضد الكمبيوتر؛ مواقع العقبات والبطاقات تجريبية |
+| 50 | كانسة الألغام (`mines`) | [القواعد المنشورة](https://blog.jawaker.com/minesweeper-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME50_MINES_JAWAKER_OFFLINE_AUDIT_20261201.md) — تدريب فردي 5 دقائق؛ المنافسة الثنائية المشتركة غير منفذة |
 
 ## الفحوص الجديدة المرتبطة حرفيًا بالقواعد المنشورة
 
