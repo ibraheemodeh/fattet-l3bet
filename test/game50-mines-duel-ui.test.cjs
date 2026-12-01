@@ -194,8 +194,11 @@ test('Game50 solo classic, timed practice and flags have non-leaking mine button
  h.click('[data-mine="'+closed+'"]');
  assert.match(h.document.querySelector('[data-mine="'+closed+'"]').getAttribute('aria-label'),/عليه علم$/);
  h.click('[data-action="flag-mode"]');
- h.click('[data-mine="0"]');
+ const safeStart=(closed+1)%s.cells.length;
+ assert.notEqual(safeStart,closed,'first reveal cannot target a flagged cell');
+ h.click('[data-mine="'+safeStart+'"]');
  const after=h.state();
+ assert.equal(after.started,true,'first unflagged reveal must place the mine map');
  const mine=after.cells.findIndex(c=>!c.open&&c.mine&&!c.flag);
  assert.ok(mine>=0,'mines must be placed after the first safe reveal');
  for(let i=0;i<after.cells.length;i++){
