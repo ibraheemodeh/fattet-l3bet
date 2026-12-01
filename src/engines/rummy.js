@@ -69,10 +69,10 @@ function opening(s,p,hand=s.hands[p]){const cand=groups(s,hand),min=s.variant===
 function draw(s,p,from,rand){if(s.phase!=='draw'||s.turn!==p)throw Error('ليس وقت السحب');if(from!=='stock'&&from!=='discard')throw Error('مصدر السحب غير صالح');if(from==='discard'){
   const c=s.discard.at(-1);if(!c)throw Error('النار فارغة');const h=[...s.hands[p],c],declared=s.variant==='concan'&&s.concanDeclared?.[p];if(s.variant!=='banakil'&&!declared&&(s.variant==='concan'?!s.opened[p]?!opening(s,p,h)?.some(ids=>ids.includes(c.id)):!groups(s,h).some(g=>g.ids.includes(c.id)&&g.ids.length<h.length):!s.opened[p]?!opening(s,p,h):!groups(s,h).some(g=>g.ids.length<h.length)))throw Error('السحب من النار يتطلب تنزيل مجموعة');s.hands[p].push(s.discard.pop());s.mustMeld=s.variant!=='banakil'&&!declared;s.fireCardId=s.variant==='concan'&&!declared?c.id:null;
  }else{
-  if(!s.stock.length&&s.discard.length>1){// Jawaker does not publish a stock-recycle deadlock rule for Saudi Hand.
-  // Local safety fallback: after 3 complete recycles, finish this round as
-  // unresolved with zero points rather than let solo/partner bots loop forever.
-  if((s.variant==='concan'||s.variant.startsWith('hand-saudi')||s.variant==='banakil')&&(s.stockRecycles||0)>=3)return finish(s,null);const top=s.discard.pop();s.stock=C.shuffle(s.discard,rand);s.discard=[top];if(s.variant==='concan'||s.variant.startsWith('hand-saudi')||s.variant==='banakil')s.stockRecycles=(s.stockRecycles||0)+1;}
+  if(!s.stock.length&&s.discard.length>1){// Jawaker's published Hand rules do not define stock-recycle deadlock resolution.
+  // Local-only safety fallback for all Rummy variants: after 3 complete recycles,
+  // end an unresolved round with zero delta rather than loop indefinitely. NOT official scoring.
+  if((s.stockRecycles||0)>=3)return finish(s,null);const top=s.discard.pop();s.stock=C.shuffle(s.discard,rand);s.discard=[top];s.stockRecycles=(s.stockRecycles||0)+1;}
   if(!s.stock.length)return finish(s,null);
   s.hands[p].push(s.stock.pop());s.mustMeld=false;s.fireCardId=null;
  }s.phase='meld';s.melded=false;s.pending=[];C.sort(s.hands[p]);return s;

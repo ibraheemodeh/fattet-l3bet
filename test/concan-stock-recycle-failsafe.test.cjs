@@ -51,12 +51,55 @@ test('Concan exhaustion with one discard card ends the round with hand-value pen
  assert.equal(s.stockRecycles,0);
 });
 
-test('Ordinary Hand stock behavior is not affected by the Concan provisional recycle cap',()=>{
+test('Ordinary Hand shares the documented local-only 3-recycle no-progress safety cap',()=>{
  const s=Rummy.create({variant:'hand'});
  s.phase='draw';s.turn=0;s.stock=[];s.discard=[card('S5'),card('S6'),card('S7')];
  s.stockRecycles=3;
+ const before=s.discard.map(c=>c.id);
  Rummy.draw(s,0,'stock',seeded(2));
- assert.equal(s.phase,'meld');
- assert.equal(s.discard.length,1);
+ assert.equal(s.phase,'roundEnd');
+ assert.deepEqual(s.history.at(-1).delta,[0,0,0,0]);
+ assert.equal(s.history.at(-1).winner,null);
+ assert.deepEqual(s.discard.map(c=>c.id),before);
  assert.equal(s.stockRecycles,3);
+});
+
+test('Hand Partnership local no-progress cap completes five rounds, survives save/restart and keeps team score finite',()=>{
+ const s=Rummy.create({variant:'hand-partner',rand:seeded(93001)});
+ for(let round=1;round<=5;round++){
+  s.phase='draw';
+  s.turn=(s.dealer+1)%4;
+  s.stock=[];
+  s.discard=[card('S5'),card('S6'),card('S7')];
+  s.stockRecycles=3;
+  const prev=[...s.scores];
+  const beforeDiscard=s.discard.map(c=>c.id);
+  Rummy.draw(s,s.turn,'stock',seeded(round));
+  assert.equal(s.history.length,round);
+  assert.equal(s.history.at(-1).winner,null);
+  assert.deepEqual(s.history.at(-1).delta,[0,0,0,0]);
+  assert.deepEqual(s.scores,prev);
+  assert.deepEqual(s.discard.map(c=>c.id),beforeDiscard);
+  assert.equal(s.phase,round===5?'over':'roundEnd');
+  assert.deepEqual(JSON.parse(JSON.stringify(s)),s);
+  if(round<5){Rummy.next(s,seeded(round+50));assert.equal(s.stockRecycles,0);}
+ }
+ assert.equal(s.round,5);
+ assert.deepEqual(s.winners,[0,1,2,3]);
+ assert.equal(s.draw,true);
+});
+test('Hand and Hand Partnership recycle counter advances at each replenishment without discarding the fire top',()=>{
+ for(const variant of ['hand','hand-partner']){
+  const s=Rummy.create({variant,rand:seeded(94003)});
+  s.phase='draw';s.turn=0;s.stock=[];
+  s.discard=[card('S5'),card('H6'),card('D7'),card('C8')];
+  s.stockRecycles=2;
+  const top=s.discard.at(-1).id;
+  Rummy.draw(s,0,'stock',seeded(31));
+  assert.equal(s.phase,'meld');
+  assert.equal(s.stockRecycles,3);
+  assert.equal(s.discard.length,1);
+  assert.equal(s.discard[0].id,top);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)),s);
+ }
 });
