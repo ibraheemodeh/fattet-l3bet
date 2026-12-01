@@ -32,7 +32,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: All-50 startup and completion matrix plus 48-50 focused independent audits
-        run: node --test test/all-50-independent-startup-gates.test.cjs test/all-50-match-completion-matrix.test.cjs test/game48-spider-500-seeded-independent-oracle.test.cjs test/game48-spider-win-completion.test.cjs test/game49-snakes-500-seeded-independent-oracle.test.cjs test/game50-mines-500-seeded-independent-score.test.cjs
+        run: node --test test/all-50-independent-startup-gates.test.cjs test/all-50-match-completion-matrix.test.cjs test/game48-spider-500-seeded-independent-oracle.test.cjs test/game48-spider-win-completion.test.cjs test/game49-snakes-500-seeded-independent-oracle.test.cjs test/game49-snakes-starting-player-dice.test.cjs test/game50-mines-500-seeded-independent-score.test.cjs
       - run: npm run build:web
   chromium:
     runs-on: ubuntu-latest
