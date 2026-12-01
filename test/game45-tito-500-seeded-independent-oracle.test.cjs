@@ -80,13 +80,11 @@ test('Game45 Tito: only open doubles are offered at every multiplier step',()=>{
 });
 test('Game45 Tito: 500/600 projects belong only to the buying partnership',()=>{
  const c=(s,r)=>({id:s+r,s,r}),nine=['S','H','D','C'].map(s=>c(s,9)),jack=['S','H','D','C'].map(s=>c(s,11));
- const state={variant:'tito',mode:'tito',buyer:0,hands:[nine,jack,nine,jack]};
- for(const p of [0,2]){
-  const opts=B.projectOptions(state,p);
-  assert.ok(opts.some(x=>x.points===50&&x.cards.length===4));
-  assert.ok(opts.some(x=>x.points===60&&x.cards.length===4));
- }
- for(const p of [1,3])assert.ok(!B.projectOptions(state,p).some(x=>[50,60].includes(x.points)));
+ const state={variant:'tito',mode:'tito',buyer:0,hands:[nine,jack,jack,nine]};
+ assert.ok(B.projectOptions(state,0).some(x=>x.points===50&&x.cards.length===4),'buyer declares 500 with all four 9s');
+ assert.ok(B.projectOptions(state,2).some(x=>x.points===60&&x.cards.length===4),'buyer partner declares 600 with all four Jacks');
+ assert.ok(!B.projectOptions(state,1).some(x=>[50,60].includes(x.points)),'opponent with Jacks cannot declare 600');
+ assert.ok(!B.projectOptions(state,3).some(x=>[50,60].includes(x.points)),'opponent with 9s cannot declare 500');
 });
 test('Game45 Tito: published rank order, no trump cuts, follow suit and mandatory overtake only against opponents',()=>{
  const c=(s,r)=>({id:s+r,s,r}),s=B.create({variant:'tito',rand:seeded(4505)});
