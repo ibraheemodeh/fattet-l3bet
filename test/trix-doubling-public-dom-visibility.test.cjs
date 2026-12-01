@@ -52,21 +52,23 @@ function initial(variant,complex,closed){
   Trix.double(state,0,['H13']);
   return state;
 }
-test('Game06 open doubling appears immediately with owner identity, survives JSON reload, and clears on next contract',()=>{
-  const state=initial('trix-partner',false,false);
-  assert.equal(state.phase,'double');assert.equal(state.doubles.H13,0);
-  const ui=boot(JSON.parse(JSON.stringify(state)));
-  assert.match(ui.html(),/data-doubled-card="H13"/);
-  assert.match(ui.html(),/التدبيل المعلن/);
-  assert.match(ui.html(),/QA HUMAN/);
-  assert.match(boot(JSON.parse(JSON.stringify(ui.state()))).html(),/data-doubled-card="H13"/);
-  for(let i=1;i<4;i++)Trix.double(state,state.turn,[]);
-  assert.equal(state.phase,'play');
-  assert.match(boot(state).html(),/data-doubled-card="H13"/);
-  state.phase='roundEnd';Trix.next(state,()=>0.5);
-  assert.equal(state.phase,'contract');
-  assert.doesNotMatch(boot(state).html(),/data-doubled-card="H13"/);
-});
+for(const variant of ['trix-partner','trix']){
+  test(variant+' open doubling appears immediately with owner, survives JSON reload and clears on next contract',()=>{
+    const state=initial(variant,false,false);
+    assert.equal(state.phase,'double');assert.equal(state.doubles.H13,0);
+    const ui=boot(JSON.parse(JSON.stringify(state)));
+    assert.match(ui.html(),/data-doubled-card="H13"/);
+    assert.match(ui.html(),/التدبيل المعلن/);
+    assert.match(ui.html(),/QA HUMAN/);
+    assert.match(boot(JSON.parse(JSON.stringify(ui.state()))).html(),/data-doubled-card="H13"/);
+    for(let i=1;i<4;i++)Trix.double(state,state.turn,[]);
+    assert.equal(state.phase,'play');
+    assert.match(boot(state).html(),/data-doubled-card="H13"/);
+    state.phase='roundEnd';Trix.next(state,()=>0.5);
+    assert.equal(state.phase,'contract');
+    assert.doesNotMatch(boot(state).html(),/data-doubled-card="H13"/);
+  });
+}
 for(const variant of ['trix-complex','trix-complex-partner']){
   test(variant+' sealed doubling is absent from player-facing HTML before reveal, then announced on play',()=>{
     const state=initial(variant,true,true);
