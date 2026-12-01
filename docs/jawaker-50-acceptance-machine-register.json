@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 1–45 are FINAL_ACCEPTED_OFFLINE_WEB on their source-pinned commits. Game45 Tito 11/11 required CI checks PASS, 1007/1007 npm regression, 500 full seeded matches (3915 rounds, 31320 tricks), Chromium and Edge complete HTML games at 13 viewports and native localStorage, web build and security audit. Game46 Solitaire queued for standalone offline practice audit; games 46–50 not yet certified (5 remaining). No online multiplayer, public deployment, Windows, or claim of 100% unpublished Jawaker rules parity.",
+  "policy": "Games 1–46 are FINAL_ACCEPTED_OFFLINE_WEB at their individually source-pinned SHAs. Game46 scope is four-minute single-player Solitaire offline practice ONLY: 500 full timed sessions (496 timeouts, 4 solved), independent legal-card and conservation oracle, Chromium/Edge real HTML, native localStorage, 13 viewport sizes and 1011/1011 full regression tests. Games47–50 remain pending (4 not certified). Official competitive online Solitaire remains unimplemented; 46's offline acceptance does NOT constitute competitive Jawaker parity. No Windows, 100% proprietary parity, or public multiplayer certification.",
   "games": [
     {
       "number": 1,
@@ -1648,11 +1648,11 @@
       "id": "solitaire",
       "name": "سوليتير",
       "referenceUrl": "https://blog.jawaker.com/solitaire-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1667,14 +1667,27 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "englishReferenceUrl": "https://blog.jawaker.com/en/solitaire-rules-en/",
-      "reviewNotes": "Game46 Solitaire offline timed practice audit started: 52 cards, seven tableau stacks, draw three, three free stock recycles then -20, waste-top-only, foundation and tableau independent legal move oracle, 240-second expiry and irreversible timeout, seeded 500 complete four-minute practice sessions (timeouts are not falsely counted as solved deals), 13 responsive viewports and two complete real Chromium/Edge UI sessions with native localStorage. Official Jawaker regular mode is competitive 2-human; current implementation is ONLY local single-player practice, not network competition. Focused CI pending on new SHA.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB for Solitaire single-player OFFLINE four-minute timed practice ONLY, tested source SHA 0908cf9b1e581940b48b49ed4c67b1be1492ee26. 14/14 non-Windows GitHub checks success, 1011/1011 full npm tests passed, focused 500 complete sessions (496 timed out, 4 solved; not 500 wins), 79909 actions, 4494 undos, 2997 JSON state restores, 10750 stock recycles and 271819 legal move comparisons. Two complete timed UI sessions in both real Chromium and Edge, 13 viewport sizes, native localStorage restoration and screenshot evidence. Solitaire card layout overlap fixed. No second player, official multiplayer score/time comparison, remote network, HTTPS or Windows certification.",
       "unverifiedMechanics": [
-        "Public Jawaker regular Solitaire matches two human players and compares their scores/time bonuses; neither official competitive mode nor its scoring protocol is implemented in this local game.",
-        "Solitaire Solo is a distinct 15-minute/level-limited game and is not implemented by this 4-minute local practice.",
-        "No Windows, production HTTPS multiplayer, remote reconnection, physical mobile UX or proprietary Jawaker UI acceptance claimed."
-      ]
+        "Official Jawaker regular Solitaire is 2-human timed scoring competition; current implementation is single-player four-minute OFFLINE practice only, not an official competitive match.",
+        "No official time-bonus or move-point algorithm is implemented in the offline training; victory means arranging all 52 cards into foundations, and most training sessions time out.",
+        "Solitaire Solo 15-minute/level-limited game is a distinct unimplemented variant.",
+        "No remote multiplayer, production HTTPS, cross-device reconnect, Windows, physical mobile UX or exact unpublished Jawaker presentation parity claim."
+      ],
+      "acceptanceSourceSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/solitaire-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/solitaire-rules-en/",
+        "focusedOracleAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670",
+        "fullRegressionAndAudit": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589602640",
+        "standaloneWebBuildAndPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596772",
+        "independentChessRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596725",
+        "verifiedSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+        "report": "docs/GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md"
+      }
     },
     {
       "number": 47,
