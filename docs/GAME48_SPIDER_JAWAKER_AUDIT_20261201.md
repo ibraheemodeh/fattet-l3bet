@@ -32,3 +32,10 @@
 
 ## Decision gate
 Accept **only local offline timed practice**, and only once the latest source-pinned focused CI, both real browsers, and full regression are green. `fullAccepted=false` must remain. Do not update game49 until this game48 gate is source-pinned.
+
+## 2026-12-01 — actual browser-pointer eight-foundation completion
+- **Source SHA:** `f04ffd7e7405251e583d4e0abb36357b008d6830`.
+- [Focused Node + Chromium + Microsoft Edge 3/3 SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46672256459).
+- **14/14 Node tests PASS**: previous 500 full timed sessions (all timed out), plus 100 seeded *near-win* configurations, with an actual legal final move completing foundation eight and an immutable win. Conserves 104 distinct card IDs.
+- **Chromium and Edge PASS**: each browser executed the final legal move with Playwright pointer clicks on real standalone HTML (2 independently constructed legal near-win sessions per browser, desktop/mobile), saw `8/8` foundation indicators, winner seat 0, exactly one saved result and no browser error. Previous per-browser timeout-path + 13-viewport regression also PASS within the same focused run.
+- **Critical scope:** the near-win starting state was assembled by the test from the actual 104 deck cards and persisted before the pointer clicks. It **does not** establish that a human/bot naturally solves a random 104-card Spider deal from the start, nor Jawaker's undisclosed official competitive scoring. In the separately seeded 500 full sessions, **0 natural wins, 500 timeouts**. Keep `fullAccepted=false`.

@@ -1800,11 +1800,11 @@
       "englishReferenceUrl": "https://blog.jawaker.com/en/spidersolitaire-rules-en/",
       "verifiedAt": "2026-12-01",
       "acceptanceSourceSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
-      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO 10-minute Spider practice only. 500 timed-out seeded sessions and independent eight-foundation win fixture; 12/12 focused tests, Chromium and Edge two complete timed HTML sessions each, 13 screen sizes, 106/106 combined last-3 logic checks on SHA 509b81b2. Full npm regression 1023/1023 PASSED on tested SHA 509b81b2. No competitive score or second player verified. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO 10-minute Spider practice only. 500 timed-out seeded sessions and independent eight-foundation win fixture; 12/12 focused tests, Chromium and Edge two complete timed HTML sessions each, 13 screen sizes, 106/106 combined last-3 logic checks on SHA 509b81b2. Full npm regression 1023/1023 PASSED on tested SHA 509b81b2. No competitive score or second player verified. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established. Additional source-pinned late acceptance 2026-12-01 SHA f04ffd7e: 14/14 focused Node, Chromium and Edge all 3/3 successful, two browser-pointer last-move eight-foundation wins per browser from prearranged 104-card legal near-win fixtures. 500 standard random sessions still had zero natural wins; not official parity.",
       "unverifiedMechanics": [
         "Official Arabic vs English stock-deal conflict; follows documented English no-deal-on-empty restriction.",
         "No official timed scoring formula, opponent comparison, public network or proven Jawaker exact presentation; local ten-minute SOLO practice only.",
-        "500 seeded sessions all timed out; natural solved human games were not proven, though a full eight-foundation win invariant test passed."
+        "500 natural seeded games still produced zero real full-deal wins (500 timeouts). A real pointer-driven last legal move from test-assembled near-win state now PASSES in both Chromium and Edge with eight finished foundations. This fixture is not a naturally solved random match."
       ],
       "evidence": {
         "officialArabic": "https://blog.jawaker.com/spidersolitaire-rules/",
@@ -1818,7 +1818,10 @@
         "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408745",
         "fullRegressionTests": 1029,
         "fullRegressionStatus": "SUCCESS",
-        "combinedLogicTests": 112
+        "combinedLogicTests": 112,
+        "eighthFoundationPointerBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46672256459",
+        "eighthFoundationPointerBrowserSourceSha": "f04ffd7e7405251e583d4e0abb36357b008d6830",
+        "eighthFoundationPointerBrowserJobs": "3/3 SUCCESS; 14/14 Node; Chromium and Edge two final pointer moves each"
       }
     },
     {
