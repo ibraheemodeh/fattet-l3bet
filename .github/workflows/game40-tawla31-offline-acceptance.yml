@@ -27,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Official Tawla31 opening, head release and 500 full seeded legal matches
-        run: node --test test/game40-tawla31-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game40-tawla31-500-seeded-independent-oracle.test.cjs test/game40-tawla31-independent-legal-move-oracle.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
