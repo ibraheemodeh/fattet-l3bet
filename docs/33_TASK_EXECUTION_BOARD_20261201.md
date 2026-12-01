@@ -1,7 +1,7 @@
 # سجل تنفيذ 33 مهمة — فتّة لعبت
 
 **المرجع:** قائمة الـ33 بنداً في تقرير المحادثة، وليس 33 لعبة من القائمة. **التاريخ:** 2026-12-01.
-**فرع التطوير:** `feature/rules-audit-50-20261126` — **آخر مصدر تنفيذي نُشر باختبارات خضراء:** `765ab74743bef45376797ffc78260a706458d58a` ([Game39 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236223)، [PR PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755257473)، [Web release PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236227)). **مرشح أحدث لاختبار مسك الحجر في المحبوسة:** `bd7dd5b65397aa9291509ae13f9d8f4a469ea682` (بانتظار نتائج CI).
+**فرع التطوير:** `feature/rules-audit-50-20261126` — **آخر مصدر تنفيذي نُشر باختبارات خضراء:** `765ab74743bef45376797ffc78260a706458d58a` ([Game39 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236223)، [PR PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755257473)، [Web release PASS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46755236227)). **آخر مصدر تنفيذي قيد بوابات الإصدار:** `5006ab8d6ed2899bc22255c5a95a246c1c1ebf41` ([Game40 مستقلة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46758421438)، [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46758421486)، [PR](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46758439797)).
 **قرار النطاق:** Web محلي/HTML أولاً، لا دمج `main`، لا Windows ولا لعب شبكي في هذه المرحلة.
 **قاعدة التصنيف:** `مكتمل محلياً` ≠ قبول جواكر الشامل؛ `جزئي` يعني نجاح أجزاء فقط؛ `غير مكتمل` تعني بوابة أو إثباتاً حاسماً لم ينتهِ.
 
@@ -248,3 +248,10 @@
 - تنص [قوانين جواكر بالعربية](https://blog.jawaker.com/31-rules/) و[الإنجليزية](https://blog.jawaker.com/en/31-rules-en/) على حالة فوز نادرة بإغلاق الخانات الست الأولى قبل وصول الخصم. محرك `backgammon.js` الحالي لا يملك حالة النهاية هذه للنوع `tawla31`، واختبار Game40 يعترف بأن شروطها غير محسومة نصيًا.
 - فُتحت [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) لتثبيت مانع الاعتماد وإلزام الحصول على معيار قابل للتحقق قبل تعديل القاعدة، ثم اختبارات فوز صحيح/فوز زائف وحفظ/استعادة لكلا اللاعبين. لا يُستبدل هذا الغموض بقاعدة مخترعة.
 - **الحالة دون تغيير:** #8 جزئي؛ لا اعتماد شامل Game40، ولا دمج `main`.
+
+## Game40 — حساب مستقل للحركات القانونية (2 ديسمبر 2026)
+
+- على [قوانين جواكر المنشورة](https://blog.jawaker.com/31-rules/) أضفنا في [`2cc1a1d9`](https://github.com/ibraheemodeh/fattet-l3bet/commit/2cc1a1d9fca7f08a54ceb257f5ff59cb629e6886) ثلاثة اختبارات لكلا المقعدين: لا خروج من رأس البداية قبل عبور الحجر الأول، إلزام النرد الأعلى حين تتاح خطوة واحدة، وإلزام الأصغر أولاً حين يتيح استعمال النردين؛ تحقق عدم تعديل الحالة عند الحركات المرفوضة والحفظ/الاستعادة.
+- أضفنا في [`5006ab8d`](https://github.com/ibraheemodeh/fattet-l3bet/commit/5006ab8d6ed2899bc22255c5a95a246c1c1ebf41) `test/game40-tawla31-independent-legal-move-oracle.test.cjs`، الذي **لا يستدعي** `backgammon.raw` أو `sequences` أو `apply` لحساب القائمة المتوقعة، بل يعدد مسارات النرد وشروط الإغلاق والبيت المستقلة ثم يقارنها بالحركات الفعلية. رُبط الملف ببوابة `game40-tawla31-offline-acceptance.yml`.
+- **نتيجة موثقة من [Job مستقل داخل Game40](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46758421438): 13/13 PASS**؛ **4317** حالة مقارنة بلا فروقات، تشمل **1517** موقفًا بنردين مختلفين و**208** وضعيات رأس البداية المقفول و**120** فحص JSON reload. المقعدان: **2135 / 2182** حالات. يشمل نفس Job اختبارات 500 مباراة سابقة وبناء Web. لا تتطلب نتيجة Chromium/Edge أو PR/Preview التخمين؛ تحقق كل بوابة على حدة.
+- **الفجوة غير المغلقة:** [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) للانتهاء النادر بإغلاق الست خانات الأولى بحاجة تحقق دقيق من جواكر قبل التنفيذ. لذلك **#8 جزئي**، و**0/50 `fullAccepted=true`**، والمجموع **8/18/2/5**، ولا دمج إلى `main`.
