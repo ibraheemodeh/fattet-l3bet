@@ -131,3 +131,11 @@ The global scoreboard previously hard-coded the label "10 mines" for every Mines
 - On source/test SHA `c23591d5a6935a0da9b02d6894a8804091aba238`, combined Games48–50 workflow [46694693594](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693594) completed **3/3 SUCCESS**: independent logic, Chromium, and Edge.
 - This combined run includes the latest Game50 scoreboard-label correction and the hidden-number DOM fix, in addition to the prior Game48/49 regression/browser gates.
 - Whole-repository `npm test` and tested-preview publication are still running separately in [46694693527](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693527); do not treat the combined 48–50 pass as whole-repository release approval.
+
+
+## 2026-12-01 — final solo result panel source-pinned acceptance
+- **Tested code SHA:** `bf6651a95d9ea3616f3cf9f0587c7f4f9e464f7c`; [focused Game50 workflow 46697717285](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46697717285) finished **3/3 SUCCESS** (independent-rules, Chromium, Microsoft Edge).
+- **37/37 focused Node tests PASS; 0 failed.** Includes new solo timed score and result panel (actual `totalScore` including remaining seconds), untimed score toolbar, classic 10 vs local practice 40 mines, and local human-vs-CPU final score. Both real-browser jobs completed successfully with final-score HTML assertions.
+- The preceding source `1324358d250b791b5f0ad68cf94e40574cb4d7aa` had a confirmed **real** solo result-panel defect: the generic view omitted the score slot when `s.scores` was absent. Fix `bf6651a` now supports the solo Mines score fields without altering score calculation.
+- [Combined Game48–50 workflow 46697717359](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46697717359) on the same code SHA finished **3/3 SUCCESS** (logic, Chromium, Edge).
+- The separate full `npm test`, standalone download branch publication, physical-device UX, official Jawaker-specific rule ambiguities, security and real-human multiplayer remain outside this focused signoff. `fullAccepted=false`.
