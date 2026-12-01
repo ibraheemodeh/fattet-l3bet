@@ -1,7 +1,8 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {trace}=require('../scripts/qa/game48_spider_visible_replay.cjs');
+const {trace,maskedView}=require('../scripts/qa/game48_spider_visible_replay.cjs');
+const Spider=require('../src/engines/spider.js');
 
 test('Game48: ONE real shuffled 104-card Spider deal is legally solved from opening stock/tableau without setup or hidden-card inspection',()=>{
  const r=trace(111);
@@ -34,4 +35,22 @@ test('Game48: 20 additional shuffled deals exercise visible-only legal play with
   legalDecisions+=r.checked;
  }
  assert.ok(legalDecisions>1000,'nontrivial original-deal decisions');
+});
+
+test('Game48: masked decision input excludes stock contents, physical IDs and secret undo history',()=>{
+ const state=Spider.create({variant:'jawaker-timed-practice',now:1000000,rand:()=>0.42});
+ state.undos.push('PRIVATE_UNDO_SNAPSHOT');
+ const publiclyKnown=maskedView(state);
+ assert.equal(publiclyKnown.stock.length,50,'preserve public stock-card count');
+ assert.ok(publiclyKnown.stock.every(c=>Object.keys(c).join(',')==='up'&&c.up===false),
+  'do not expose card ranks/suits/IDs in the stock');
+ assert.ok(publiclyKnown.tableau.flat().some(c=>!c.up),'keep private tableau cards masked');
+ assert.ok(publiclyKnown.tableau.flat().some(c=>c.up),'keep visible tableau ranks available');
+ assert.ok(publiclyKnown.tableau.flat().every(c=>Object.keys(c).every(k=>['up','r','s'].includes(k))),
+  'never reveal physical identifiers or other concealed card metadata');
+ assert.deepEqual(publiclyKnown.undos,[],'do not expose serialized historical game states');
+ assert.equal(JSON.stringify(publiclyKnown).includes('sp-'),false,'no hidden physical card IDs');
+ assert.equal(JSON.stringify(publiclyKnown).includes('PRIVATE_UNDO_SNAPSHOT'),false);
+ assert.deepEqual(Spider.legal(publiclyKnown),Spider.legal(state),
+  'redacting private information must not change legal moves');
 });
