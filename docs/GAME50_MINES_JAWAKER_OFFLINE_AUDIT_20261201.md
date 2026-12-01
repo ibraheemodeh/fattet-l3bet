@@ -55,3 +55,24 @@
 
 ## Decision
 Only **local solo timed-practice** may pass the offline acceptance gate after tests on the latest source SHA are green. The published Jawaker competitive mode remains **unimplemented**, and `fullAccepted=false` is mandatory. Successful local tests must not be described as complete official parity.
+
+## 2026-12-01 — official score settlement and life-exit correction
+**Source-pinned code/test SHA:** `d7069738334499bdc03681a8abbc014f4cb10317`.
+
+The public Arabic rules explicitly say each safe square adds 10, each mine hit subtracts 100, each remaining second adds 1, and when a player exhausts all three lives their score is saved while the opponent continues until overtaking it or also running out of lives.
+
+### Changes implemented
+- The local two-seat mode now freezes the remaining-time bonus when a participant's run ends, including when their third life is exhausted. This applies the public article's unqualified +1-per-remaining-second rule literally; **the exact life-exit bonus timing still needs observation in the real Jawaker client**, so this is a documented implementation interpretation, not a claim of verified proprietary parity.
+- After every safe reveal, the engine immediately compares the live player's score with the finished opponent's saved total. If the live score overtakes it, the match ends on that same action instead of waiting for the next one-second clock tick.
+- The local UI now tells a player whose lives are exhausted that their score is saved and the computer opponent continues; the board remains disabled for that finished seat.
+
+### Source-pinned verification
+- Focused workflow [46691002007](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46691002007): **3/3 SUCCESS** — independent rules, Chromium, and Edge.
+- **26/26 Node tests PASS**, zero failures. Includes 500 seeded five-minute solo sessions and 250 seeded two-seat local bot matches, plus regressions for life-exit time bonus, frozen saved score, and same-action score overtaking.
+- Chromium and Edge each completed two local duel browser sessions, 13 viewport sizes, localStorage reload and CPU actions with **zero JavaScript errors**; each also ran the timed solo browser regression.
+- The combined games 48–50 and full web-preview workflows are tracked separately; their results must not be inferred from this focused Game50 run.
+
+### Still not accepted as full Jawaker parity
+- Verify the exact initially revealed common region and the precise in-app timing/eligibility of the +1-per-second bonus after life exhaustion.
+- Two real human clients, authoritative shared board, hidden-mine isolation, HTTPS, reconnect, anti-cheat/security/load tests and physical mobile UX remain outstanding.
+- Keep `fullAccepted=false`; the verified scope is a local two-seat CPU prototype only.
