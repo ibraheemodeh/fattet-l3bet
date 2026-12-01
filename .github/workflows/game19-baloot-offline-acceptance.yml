@@ -1,5 +1,9 @@
 name: Game 19 - Baloot Jawaker Full Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - test/game19-baloot-500-seeded-independent-oracle.test.cjs
   workflow_dispatch:
 permissions:
   contents: read

@@ -32,6 +32,11 @@ function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
 }
 function bought(s){const receiver=s.ashkal?(s.buyer+2)%4:s.buyer;s.hands[receiver].push(s.offer);for(let p=0;p<4;p++){s.hands[p].push(...s.stock.splice(0,8-s.hands[p].length));C.sort(s.hands[p]);}s.phase='double';s.turn=(s.buyer+1)%4;s.doubleAsked=0;const allow=s.variant==='tito'||s.mode==='hukm'||(s.scores[s.buyer%2]>100&&s.scores[1-s.buyer%2]<100);if(!allow)beginDeclarations(s);return s;}
 function beginDeclarations(s){s.phase='declare';s.turn=(s.dealer+1)%4;s.declared=0;if(s.mode==='hukm')for(let p=0;p<4;p++)if([12,13].every(r=>s.hands[p].some(c=>c.s===s.trump&&c.r===r)))s.baloot[p%2]+=2;return s;}
+function declarationSeatOrder(s,player){
+ if(s.variant==='tito')return (player-s.dealer+4)%4;
+ // Seats increase to the right. Count from the first seat on the dealer's left.
+ return (s.dealer+3-player)%4;
+}
 function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار غير متاح');const [type,value,suit]=id.split(':');
  if(s.phase==='buy'){
   if(type==='buy'){s.buyer=p;s.mode=value==='ashkal'?'sun':value;s.ashkal=value==='ashkal';s.trump=value==='hukm'?suit:null;if(s.mode==='tito'||s.mode==='sun'&&s.variant!=='tito')return bought(s);}
@@ -44,7 +49,7 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار �
  }
  if(s.phase==='declare'){
   const ids=value?value.split(','):[];s.declarations[p]=projectOptions(s,p).filter(x=>ids.includes(x.id));s.declared++;s.turn=(p+1)%4;
-  if(s.declared===4){const all=s.declarations.flatMap((a,p)=>a.map(x=>({...x,p}))).sort((a,b)=>b.rank-a.rank||b.high-a.high||((a.p-s.dealer+4)%4)-((b.p-s.dealer+4)%4));if(all.length){const t=all[0].p%2;s.projects[t]=s.declarations.reduce((n,a,p)=>n+(p%2===t?a.reduce((x,v)=>x+v.points,0):0),0);}s.phase='play';s.turn=s.buyer;}return s;
+  if(s.declared===4){const all=s.declarations.flatMap((a,p)=>a.map(x=>({...x,p}))).sort((a,b)=>b.rank-a.rank||b.high-a.high||declarationSeatOrder(s,a.p)-declarationSeatOrder(s,b.p));if(all.length){const t=all[0].p%2;s.projects[t]=s.declarations.reduce((n,a,p)=>n+(p%2===t?a.reduce((x,v)=>x+v.points,0):0),0);}s.phase='play';s.turn=s.buyer;}return s;
  }return s;
 }
 function power(s,c){return (s.mode==='tito'||s.mode==='hukm'&&c.s===s.trump?strong:normal).indexOf(c.r);}

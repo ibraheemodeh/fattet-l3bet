@@ -210,3 +210,26 @@ test('Game19: 500 seeded complete Baloot games, independently score all 8 tricks
  assert.equal(matches,500);assert.ok(rounds>=500);assert.ok(tricks>3000);assert.ok(bought>=0);assert.ok(restores>0);
  console.log(JSON.stringify({game:19,matches,rounds,tricks,actions,closed,sweeps,restores}));
 });
+
+test('equal Baloot sequences award project points from the dealer’s left across all dealer positions',()=>{
+ const deck=C.deck();
+ for(let dealer=0;dealer<4;dealer++){
+  const priority=[3,2,1,0].map(offset=>(dealer+offset)%4);
+  for(const [first,second] of [[0,1],[1,2],[2,3],[0,3]]){
+   const s=B.create();
+   Object.assign(s,{dealer,buyer:dealer,mode:'sun',phase:'declare',turn:(dealer+1)%4});
+   s.hands=[[],[],[],[]];
+   for(const [seat,suit] of [[priority[first],'H'],[priority[second],'S']]){
+    s.hands[seat]=deck.filter(c=>c.s===suit&&[7,8,9].includes(c.r));
+   }
+   for(let i=0;i<4;i++){
+    const options=B.choices(s);
+    B.act(s,s.turn,options.find(x=>x.id!=='declare:')?.id||'declare:');
+   }
+   const winningTeam=priority[first]%2;
+   assert.equal(s.projects[winningTeam],4);
+   assert.equal(s.projects[1-winningTeam],0);
+   assert.equal(s.turn,s.buyer);
+  }
+ }
+});
