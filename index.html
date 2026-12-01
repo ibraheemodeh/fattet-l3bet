@@ -528,6 +528,25 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
 .trix-double-announcements strong{font-size:11px;color:#34533b}
 .trix-double-announcements [data-doubled-card]{display:inline-block;padding:4px 7px;border-radius:7px;background:#fffaf0;border:1px solid #b7b197;unicode-bidi:isolate}
 @media(max-width:650px){.trix-double-announcements{gap:5px;padding:6px 7px;font-size:11px}}
+
+/* Game32 Ronda: put player capture/bonus totals in a separate accessible row.
+   Previously this unstyled paragraph visually touched the bottom edge of felt. */
+.expanded-game .ronda-score-summary{
+  box-sizing:border-box;display:flex;flex-wrap:wrap;gap:8px 12px;
+  align-items:stretch;justify-content:space-between;
+  margin:16px 0 15px;padding:10px 12px;
+  border:1px solid #d6e2d7;border-radius:12px;background:#f4f7f1;
+  color:#254934;font-size:13px;line-height:1.6;
+}
+.expanded-game .ronda-score-summary>span{
+  display:flex;align-items:center;gap:5px;flex:1 1 170px;
+  min-width:0;overflow-wrap:anywhere;
+}
+.expanded-game .ronda-score-summary b{font-weight:750;white-space:normal}
+@media(max-width:650px){
+ .expanded-game .ronda-score-summary{margin:14px 0 12px;padding:9px 10px;gap:7px}
+ .expanded-game .ronda-score-summary>span{flex-basis:100%;font-size:12px}
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -1586,7 +1605,7 @@ function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ليست ورقت
  if(chain&&chain.rank===c.r&&chain.p!==p&&chain.count<4){n=chain.count+1;const prior=chain.ids.map(id=>s.captured[chain.p].find(x=>x.id===id)).filter(Boolean);s.captured[chain.p]=s.captured[chain.p].filter(x=>!chain.ids.includes(x.id));s.bonus[chain.p]-=chain.bonus;picked=[...prior,c];bonus=n===3?5:10;}
  else{const ids=capture(s,c);if(ids.length){picked=[c,...s.table.filter(x=>ids.includes(x.id))];s.table=s.table.filter(x=>!ids.includes(x.id));if(s.last?.p!==p&&s.last?.card.r===c.r&&ids.includes(s.last.card.id)){n=2;bonus=1;}if(!s.table.length)bonus++;}else s.table.push(c);}
  if(picked.length){s.captured[p].push(...picked);s.bonus[p]+=bonus;s.lastCapture={p,card:c};s.chain=n?{p,rank:c.r,count:n,ids:picked.map(x=>x.id),bonus}:null;}else s.chain=null;
- s.last={p,card:c,picked:picked.map(x=>x.id),bonus};s.moves++;s.turn=1-p;if(s.hands.every(h=>!h.length)){if(s.stock.length)deal(s);else{const taker=s.lastCapture?.p??s.dealer;s.captured[taker].push(...s.table);s.table=[];if(s.last?.p===s.dealer&&s.last.card.r===12)s.bonus[s.dealer]+=5;else if(s.last?.p===s.dealer&&s.last.card.r===1)s.bonus[1-s.dealer]+=5;s.scores=s.captured.map((a,p)=>a.length+s.bonus[p]);s.phase='over';s.winners=s.scores[0]===s.scores[1]?[0,1]:[s.scores[0]>s.scores[1]?0:1];s.draw=s.winners.length===2;}}return s;}
+ s.last={p,card:c,picked:picked.map(x=>x.id),bonus};s.moves++;s.turn=1-p;if(s.hands.every(h=>!h.length)){if(s.stock.length)deal(s);else{const taker=s.lastCapture?.p??s.dealer;s.captured[taker].push(...s.table);s.table=[];if(s.last?.p===s.dealer){const didCapture=Boolean(s.last.picked?.length);if(didCapture&&s.last.card.r===12)s.bonus[s.dealer]+=5;else if(!didCapture||s.last.card.r===1)s.bonus[1-s.dealer]+=5;}s.scores=s.captured.map((a,p)=>a.length+s.bonus[p]);s.phase='over';s.winners=s.scores[0]===s.scores[1]?[0,1]:[s.scores[0]>s.scores[1]?0:1];s.draw=s.winners.length===2;}}return s;}
 function choices(s,p=s.turn){return legal(s,p).map(id=>{const c=s.hands[p].find(x=>x.id===id);return {id,label:c.r+' '+C.symbol[c.s]+' · '+(capture(s,c).length?'خذ '+capture(s,c).length+' أوراق':'ضع على الطاولة')};});}
 function act(s,p,id){return play(s,p,id);}
 function bot(s,rand){const h=s.hands[s.turn],score=c=>capture(s,c).length+(s.chain?.rank===c.r?10:0)+(rand?rand():Math.random())*.1;return play(s,s.turn,[...h].sort((a,b)=>score(b)-score(a))[0].id);}
@@ -1635,7 +1654,7 @@ function render(s,h){const {esc,name,card,E,selection}=h,C=root.Cards,sel=Array.
   };
   body=`<div class="race-layout">${boardHTML()}<aside>${!s.jack?`<div class="game-mode-selector"><strong>${s.quick?'لودو سريع':'لودو عادي'}</strong><button class="ghost" data-ludo-mode="${s.quick?'normal':'quick'}">${s.quick?'التحويل إلى العادي':'اللعب السريع'}</button><div class="ludo-player-count" aria-label="عدد لاعبي لودو">${[2,3,4].map(n=>`<button class="ghost" data-ludo-players="${n}" ${n===(s.players||4)?'disabled':''}>${n} لاعبين</button>`).join('')}</div></div>`:''}<h2>${s.jack?'اختار ورقة وحركة':'ارمِ النرد ثم اختار قطعتك'}</h2>${!s.jack?`<div class="ludo-die">${s.dice||'⚄'}</div>`:''}<p>${s.last?esc(s.last.label):'كل قطعة تحمل رقمًا، وألوان اللاعبين ثابتة.'}</p>${s.jack?own():''}${typeof selection==='string'?btn('كل الأوراق','data-action="clear-selection"'):''}${choices()}</aside></div>`;
  }else if(s.kind==='ronda'){
-  body=`<div class="more-felt"><h3>ورق الطاولة · الكومة ${s.stock.length}</h3>${cards(s.table)}<p>${s.last?'آخر حركة: '+name(s.last.p)+' لعب '+s.last.card.r+' '+C.symbol[s.last.card.s]+' · '+s.last.picked.length+' أوراق، مكافأة '+s.last.bonus:'طابق الرتبة لتأخذ معها الأرقام المتتابعة.'}</p></div><p>${s.captured.map((a,p)=>name(p)+': '+a.length+' ورقة + '+s.bonus[p]+' مكافآت').join(' · ')}</p><div class="hand-label">أوراقك</div><div class="more-cards">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||s.phase!=='play',attr:`data-card="${c.id}"`})).join('')}</div>`;
+  body=`<div class="more-felt"><h3>ورق الطاولة · الكومة ${s.stock.length}</h3>${cards(s.table)}<p>${s.last?'آخر حركة: '+name(s.last.p)+' لعب '+s.last.card.r+' '+C.symbol[s.last.card.s]+' · '+s.last.picked.length+' أوراق، مكافأة '+s.last.bonus:'طابق الرتبة لتأخذ معها الأرقام المتتابعة.'}</p></div><div class="ronda-score-summary" aria-label="حصيلة الروندا">${s.captured.map((a,p)=>`<span><b>${esc(name(p))}</b> · ${a.length} ورقة + ${s.bonus[p]} مكافآت</span>`).join('')}</div><div class="hand-label">أوراقك</div><div class="more-cards">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||s.phase!=='play',attr:`data-card="${c.id}"`})).join('')}</div>`;
  }
  return `<div class="expanded-game"><div class="seat-row">${players}</div><div class="phase-banner" role="status"><b>${esc(phases[s.phase]||s.phase)}</b><span>${h.phaseMessage(s)}</span></div>${body}</div>`;
 }
