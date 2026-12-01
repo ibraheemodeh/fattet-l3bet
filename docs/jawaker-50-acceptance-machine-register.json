@@ -1085,13 +1085,24 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "3/3 independent GitHub CI PASS pinned SHA 43c2baf454dee1c446867277553b0b0a0728a201: 500 complete x36-move 40-card Ronda matches (18000 actions), independent 7->10 capture oracle and Bwahad/Bkhamsa/Beshara/Maysa golden fixtures, 890/890 npm tests, two real original DOM Chromium and two Edge complete matches, 13 viewports and localStorage reload. Fixed false oracle after three-card redeal; independent user/dealer special bonus source caveats remain.",
+      "reviewNotes": "3/3 independent GitHub CI PASS pinned SHA 43c2baf454dee1c446867277553b0b0a0728a201: 500 complete x36-move 40-card Ronda matches (18000 actions), independent 7->10 capture oracle and Bwahad/Bkhamsa/Beshara/Maysa golden fixtures, 890/890 npm tests, two real original DOM Chromium and two Edge complete matches, 13 viewports and localStorage reload. Fixed false oracle after three-card redeal; independent user/dealer special bonus source caveats remain. 2026-12-01 latest Ronda source f333ec1ef2b6c1471deeab7cce34ad442c200071: Game32 focused 3/3 CI SUCCESS run 46728707761 (500 seeded full 36-move matches, 22 focused regressions, 1118/1118 npm tests, two complete GUI matches on each Chromium and Edge, 13 widths and native reload). Last-dealer 12/1/no-capture +5 bonus corrected to Jawaker published text, previously invalid old checkpoint rewritten, responsive score row separated from felt. 50-game HTML release run 46728707615 SUCCESS; public HTTPS sha 82867de verified and 50/50 live visual 102 screenshot CI SUCCESS. OfflineAccepted stays true, fullAccepted=false; no network/production/user human signoff claims.",
       "unverifiedMechanics": [
         "Dealer is fixed at seat 1 in local engine rather than selecting/randomizing the dealer for each game; seat order and scoring rules tested.",
-        "In official text, Bwahad/Bkhamsa/Beshara consecutive matching bonus and final dealer '9a3a Rey/AS' interpretations can include subtleties; source-tested local implementation, no complete private Jawaker parity claim."
+        "Final dealer 12/1/no-capture five-point cases and four-card Bwahad/Bkhamsa/Beshara chains are covered by public rules and local golden tests; exact unpublished Jawaker proprietary interaction nuances still cannot be certified."
       ],
-      "acceptanceSourceSha": "43c2baf454dee1c446867277553b0b0a0728a201",
-      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46364347603"
+      "acceptanceSourceSha": "f333ec1ef2b6c1471deeab7cce34ad442c200071",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707761",
+      "evidence": {
+        "latestAcceptedSourceSha": "f333ec1ef2b6c1471deeab7cce34ad442c200071",
+        "latestFocusedThreeJobRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707761",
+        "latestThreeJobResult": "SUCCESS: independent 500 seeded 40-card matches + 22 focused tests + 1118/1118 full npm regression; Chromium and Edge complete HTML matches with 13 viewports, two reloads",
+        "latestTestedWebRelease": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707615",
+        "latestPublishedGitBlobSha": "82867de08dbb9d769f463cddc4e71584a200acb5",
+        "latestPublicLiveSiteVerification": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46719817876",
+        "latestAll50LiveVisualVerification": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720321250",
+        "latestOfficialRulePage": "https://blog.jawaker.com/ronda-rules/",
+        "latestOfficialChange": "Dealer's last 12 captures earns +5; dealer's last 1 capture or any failed capture earns +5 opponent; score banner no longer touches felt; obsolete checkpoint corrected"
+      }
     },
     {
       "number": 33,
