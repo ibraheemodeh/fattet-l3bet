@@ -1,0 +1,47 @@
+name: Security - isolated tar 8 lockfile regeneration
+on:
+  push:
+    branches: [security-tar8-lockfile-regen-20261202]
+    paths:
+      - '.github/workflows/security-tar-lockfile-regen.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regenerate-and-validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Override vulnerable transitive tar with patched 8.0.4 and regenerate lock
+        run: |
+          npm pkg set 'overrides.tar=8.0.4'
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+      - name: Ensure locked installation works with scripts disabled
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Enforce unchanged high-severity vulnerability threshold
+        run: npm audit --audit-level=high
+      - name: Ensure web build still works with patched tar
+        run: npm run build:web
+      - name: Confirm locked tar version
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const lock=require('./package-lock.json');
+          const manifest=require('./package.json');
+          assert.equal(manifest.overrides.tar,'8.0.4');
+          assert.equal(lock.packages['node_modules/tar'].version,'8.0.4');
+          console.log('tar@8.0.4 override locked and npm ci successful');
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: patched-npm-tar8-manifest-and-lock
+          path: |
+            package.json
+            package-lock.json
+          retention-days: 3
