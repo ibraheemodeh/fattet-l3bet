@@ -1,4 +1,4 @@
-name: Trix 04-06 - Doubling DOM Reveal Regression
+name: Trix 04-07 - Doubling DOM Reveal Regression
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
