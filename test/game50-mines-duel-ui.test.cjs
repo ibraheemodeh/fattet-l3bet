@@ -105,3 +105,25 @@ test('Game50 solo UI: covered practice cells never expose hidden number metadata
  assert.ok([...h.document.querySelectorAll('.mine-grid .mine-cell:not(.opened)')].every(el=>!el.hasAttribute('data-n')));
  assert.deepEqual(h.errors,[]);
 });
+
+test('Mines scoreboard shows each mode actual 10 or 40 bomb count',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="mines"]');
+ assert.equal(h.state().bombs,10);
+ assert.match(h.document.querySelector('.scoreboard').textContent,/10 ألغام/);
+ h.click('[data-action="mines-mode"]');
+ assert.equal(h.state().variant,'jawaker-competitive');
+ assert.equal(h.state().bombs,40);
+ assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ h.click('[data-action="mines-timed"]');
+ h.click('[data-new-mines-mode="timed"]');
+ assert.equal(h.state().variant,'jawaker-timed-practice');
+ assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ h.click('[data-action="mines-duel"]');
+ h.click('[data-action="mines-confirm-duel"]');
+ assert.equal(h.state().variant,'jawaker-duel-local');
+ assert.equal(h.state().bombs,40);
+ assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ assert.deepEqual(h.errors,[]);
+});
