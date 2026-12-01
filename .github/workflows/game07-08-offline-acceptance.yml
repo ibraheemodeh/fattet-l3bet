@@ -1,6 +1,22 @@
 name: Games 07 and 08 - Jawaker Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'src/catalog.js'
+      - 'src/engines/cards.js'
+      - 'src/engines/trix.js'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/game07_trix_solo_*.py'
+      - 'test/game07-trix-solo-*.test.cjs'
+      - 'test/trix-doubling-public-dom-visibility.test.cjs'
+      - '.github/workflows/game07-08-offline-acceptance.yml'
   workflow_dispatch:
+concurrency:
+  group: game07-08-offline-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
@@ -14,6 +30,8 @@ jobs:
           node-version: '22'
       - name: 500 full solo Trix matches 20 contracts with independent rule oracles
         run: node --test test/game07-trix-solo-500-seeded-independent-oracle.test.cjs
+      - name: Verify player-facing Trix public and closed double announcements
+        run: node --test test/trix-doubling-public-dom-visibility.test.cjs
       - name: Build HTML current source
         run: npm run build:web
   game07-chromium:
