@@ -1,8 +1,14 @@
-name: Chess 36 - Cancel superseded rules-audit CI runs
+name: Chess 36 - Cancel superseded Chess runs only
 on:
   push:
     branches:
       - feature/rules-audit-50-20261126
+    paths:
+      - 'src/engines/chess.js'
+      - 'src/app.js'
+      - 'test/game36-chess-*.test.cjs'
+      - 'test/jawaker-chess-*.test.cjs'
+      - '.github/workflows/chess36-cancel-superseded-runs.yml'
   workflow_dispatch:
 permissions:
   actions: write
@@ -24,11 +30,19 @@ jobs:
             const branch = 'feature/rules-audit-50-20261126';
             const newest = (await github.rest.repos.getBranch({owner, repo, branch})).data.commit.sha;
             const statuses = ['queued', 'in_progress', 'waiting', 'pending', 'requested'];
+            // Do not cancel unrelated game QA, browsers or full preview just
+            // because a later docs/CI commit arrived while those jobs ran.
+            // Each other workflow owns its own concurrency policy.
+            const chessOnly = new Set([
+              'Game 36 - Chess Independent Rules Oracle (Offline)',
+              'Game 36 - Jawaker Chess Independent Offline Rules Acceptance'
+            ]);
             const stale = new Map();
             for (const status of statuses) {
               const runs = await github.paginate(github.rest.actions.listWorkflowRunsForRepo, {owner, repo, branch, status, per_page:100});
               for (const run of runs) {
                 if (run.id === context.runId || run.head_sha === newest || run.status === 'completed') continue;
+                if (!chessOnly.has(run.name)) continue;
                 if (run.head_branch !== branch) continue;
                 stale.set(run.id, {id:run.id, sha:run.head_sha, status:run.status});
               }
