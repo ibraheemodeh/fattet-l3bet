@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 1–46 are FINAL_ACCEPTED_OFFLINE_WEB at their individually source-pinned SHAs. Game46 scope is four-minute single-player Solitaire offline practice ONLY: 500 full timed sessions (496 timeouts, 4 solved), independent legal-card and conservation oracle, Chromium/Edge real HTML, native localStorage, 13 viewport sizes and 1011/1011 full regression tests. Games47–50 remain pending (4 not certified). Official competitive online Solitaire remains unimplemented; 46's offline acceptance does NOT constitute competitive Jawaker parity. No Windows, 100% proprietary parity, or public multiplayer certification.",
+  "policy": "Games 1–47 have FINAL_ACCEPTED_OFFLINE_WEB on their source-pinned locally implemented variants. Game47 OONO Plus 11/11 non-Windows CI checks PASS, 1015/1015 full npm tests, 500 complete 2/3/4-seat seeded full matches, 29,456 actions, 469 stacked debts, 7,447 draws, independent scores/moves/card-conservation, Chromium and Edge 2 complete four-seat HTML matches each with 13 viewports and native localStorage reloads. Games48–50 queued (3 not yet offline certified). Online real-human multiplayer, competitive public ranking, hosted HTTPS, Windows, physical-device UX and 100% undocumented proprietary Jawaker content are excluded.",
   "games": [
     {
       "number": 1,
@@ -1694,11 +1694,11 @@
       "id": "oono-plus",
       "name": "أونو بلس",
       "referenceUrl": "https://blog.jawaker.com/oonoplus-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1713,14 +1713,28 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "englishReferenceUrl": "https://blog.jawaker.com/en/oonoplus-rules-en/",
-      "reviewNotes": "OONO Plus Jawaker official Arabic/English published rules: 108 cards, 2–4 players, seven per seat, random dealer, valid non-wild opener, left-of-dealer first, reverse/skip (extra skip at two seats), debt stacking: draw2 over draw2, draw4 over draw2 or draw4, never draw2 over draw4; special two-seat draw2 followed by draw4 forces 8 per Arabic official rule. Announce OONO before penultimate, missed announcement +2 challenge, numeric score face value, actions 20, wild/draw4 50; winner 0. Fixed two-seat +2/+4 special without changing 4-seat ordinary accumulation or Game35 original OONO. Added 500 complete 2/3/4-seat seeded legal-move/card/score oracle, Chromium/Edge 2 full HTML games each, 13 viewports and native localStorage. PENDING same-SHA CI results.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on tested source SHA 9823851dbe164c5c79250b9d556f06aaa4d3e30a; 11/11 non-Windows CI checks SUCCESS, Windows skipped, full npm test 1015/1015 PASS twice, npm run build:web and audited standalone HTML PASS. Jawaker OONO Plus 108-card rule oracle: 500 seeded complete bot games (2 players=166, 3=167, 4=167), 29,456 actions, 469 stacked penalty cases, 7,447 draws, 827 JSON restores, 10/10 focused tests PASS. Real Chromium and Edge completed two 4-seat original HTML games per browser, 13 viewport sizes, 2 native localStorage reloads per game, evidence screenshots reviewed for desktop and mobile, no browser errors. Corrected official Arabic published 2-player draw2 followed by draw4 exception forcing 8, and corrected variable-match-length browser QA fixture. No 2-/3-seat GUI selector certified; those player counts only verified in engine. Four-human network mode, official online ranking, matchmaking, hosted HTTPS, device UX, Windows, proprietary pixel parity unverified. fullAccepted=false.",
       "unverifiedMechanics": [
-        "Public Jawaker two-player +2/+4 special describes 8 cards but English omits this scenario; the Arabic source was used for the explicit exception.",
-        "Browser UI currently defaults to four players. 2-/3-seat behavior is independently verified in the engine, but UI configuration to switch seats is not certified.",
-        "Human-to-human multiplayer, HTTPS, network reconnect, real opponents, production load and exact unpublished proprietary Jawaker content remain outside offline-web acceptance."
-      ]
+        "Jawaker Arabic OONO Plus rules specifically describe a 2-player draw2→draw4 special forcing 8; the public English rules omit that special, so the Arabic primary source is used for this tested local behavior.",
+        "The current HTML default UI is four-player human-versus-bots. The 2- and 3-seat variants have independent full engine oracle coverage, but a visible UI seat-count selector and those browser configurations have not been verified.",
+        "No real 2–4-human online multiplayer, matchmaking, remote synchronization/reconnect, public HTTPS, live ranking, production load/abuse, physical-mobile testing, Windows packaging or 100% unpublished Jawaker rules/design parity is claimed."
+      ],
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/oonoplus-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/oonoplus-rules-en/",
+        "testedGameplaySha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+        "focused500GamesAndBothBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291",
+        "fullRegressionAndAudit": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591469733",
+        "independentChessRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463303",
+        "webBuildAndPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463273",
+        "chromiumScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459377547",
+        "edgeScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459412419",
+        "report": "docs/GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+      }
     },
     {
       "number": 48,
