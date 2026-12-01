@@ -5,8 +5,11 @@ on:
       - feature/rules-audit-50-20261126
     paths:
       - 'src/engines/ronda.js'
+      - 'src/views/expanded.js'
+      - 'src/styles.css'
       - 'test/game32-ronda-500-seeded-independent-oracle.test.cjs'
       - 'test/game32-ronda-final-throw-bonus.test.cjs'
+      - 'test/game32-ronda-score-layout.test.cjs'
       - 'scripts/qa/game32_ronda_offline_browser_gate.py'
       - '.github/workflows/game32-ronda-offline-acceptance.yml'
   workflow_dispatch:
@@ -24,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete Jawaker Ronda 40-card seeded matches
-        run: node --test test/game32-ronda-500-seeded-independent-oracle.test.cjs test/game32-ronda-final-throw-bonus.test.cjs
+        run: node --test test/game32-ronda-500-seeded-independent-oracle.test.cjs test/game32-ronda-final-throw-bonus.test.cjs test/game32-ronda-score-layout.test.cjs
       - run: npm run build:web
       - name: Complete regression tests for prior accepted games
         run: npm test
