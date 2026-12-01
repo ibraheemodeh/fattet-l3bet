@@ -62,8 +62,10 @@ test('Game50 duel: three mine hits subtract 300, protect opponent score, and fre
  assert.equal(s.boards[0].score,-300);
  assert.equal(s.boards[0].reason,'lives');
  assert.equal(s.boards[0].done,true);
+ assert.equal(s.boards[0].bonus,297,'remaining seconds are included when the player run ends on life exhaustion');
+ assert.equal(s.boards[0].totalScore,-3,'-300 mine penalty plus 297 remaining-time points');
  assert.deepEqual(s.boards[1],before);
- assert.equal(s.phase,'over','opponent already leads a -300-point dead player');
+ assert.equal(s.phase,'over','opponent already leads the saved total score');
  assert.deepEqual(s.winners,[1]);
  const frozen=JSON.stringify(s);
  D.open(s,1,mines[0],START+4000);D.tick(s,START+300000);
@@ -121,4 +123,18 @@ test('Game50 duel regression: live unfinished opponent score determines early wi
  assert.deepEqual(s.scores,[-300,-200]);
  assert.deepEqual(s.winners,[1]);
  oracle(s);
+});
+
+test('Game50 duel: a safe move immediately ends the match when it overtakes a finished opponent score',()=>{
+ const s=D.create({now:START,rand:seeded(37)});
+ // A completed player's saved score is immutable while the other seat keeps playing.
+ Object.assign(s.boards[0],{done:true,reason:'lives',score:5,bonus:0,totalScore:5});
+ s.scores=[5,0];
+ const safe=s.boards[1].cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
+ assert.ok(safe>=0);
+ D.open(s,1,safe,START+1000);
+ assert.ok(s.boards[1].score>5,'the safe reveal overtakes the saved score');
+ assert.equal(s.phase,'over','resolve on the same action, not on a later clock tick');
+ assert.deepEqual(s.winners,[1]);
+ assert.deepEqual(s.scores,[5,s.boards[1].score]);
 });
