@@ -1,4 +1,4 @@
-name: Game 47 - Jawaker OONO Plus Offline Rules and Browsers
+name: Game 47 - Jawaker OONO Plus Offline Rules and All Seat Counts
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
@@ -27,6 +27,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 complete seeded OONO Plus matches, independent 108-card and score oracle
         run: node --test test/game47-oono-plus-500-seeded-independent-oracle.test.cjs test/jawaker-oono-plus-debt-regression.test.cjs test/oono-plus-stacking.test.cjs
+      - name: Verify actual app 2/3/4-seat selector, confirmation and save/resume
+        run: node --test test/game47-oono-plus-player-selector-ui.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
