@@ -126,3 +126,8 @@ The global scoreboard previously hard-coded the label "10 mines" for every Mines
 - Focused Game50 workflow [46694693603](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693603): **3/3 SUCCESS**, **30/30 Node tests**, Chromium and Edge, 13 viewport sizes each, zero browser JS errors.
 - The combined Games48–50 workflow [46694693594](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693594) has independent logic and Chromium green; Edge is still running.
 - Full repository `npm test` and latest HTML preview publication are running separately in [46694693527](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693527).
+
+### 2026-12-01 — final-three combined browser gate after scoreboard correction
+- On source/test SHA `c23591d5a6935a0da9b02d6894a8804091aba238`, combined Games48–50 workflow [46694693594](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693594) completed **3/3 SUCCESS**: independent logic, Chromium, and Edge.
+- This combined run includes the latest Game50 scoreboard-label correction and the hidden-number DOM fix, in addition to the prior Game48/49 regression/browser gates.
+- Whole-repository `npm test` and tested-preview publication are still running separately in [46694693527](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693527); do not treat the combined 48–50 pass as whole-repository release approval.
