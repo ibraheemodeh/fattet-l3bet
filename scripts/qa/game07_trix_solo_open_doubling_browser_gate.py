@@ -1,7 +1,7 @@
-"""Game05 partnership real Chromium / Edge UI: secret King double, reload, independent trick scoring.
+"""Game07 solo Trix real browser: PUBLIC King/Queen doubles, reload, trick scoring.
 
 Run after installing Python playwright browser:
-    python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
+    python scripts/qa/game07_trix_solo_open_doubling_browser_gate.py
 Use QA_BROWSER=edge for actual Microsoft Edge. No mocks, no JS game-engine patch.
 """
 import http.server
@@ -107,12 +107,19 @@ def one_case(contract, card_id):
                 s = state(page)
                 assert s['doubles'].get(card_id) == 0
                 assert s['pendingDoubles'] == {} and s['phase'] == 'double'
+                notice = page.locator(f'[data-doubled-card="{card_id}"]')
+                assert notice.count() == 1 and notice.is_visible(), (
+                    'Open Trix solo double is recorded but not displayed to the human')
+                assert 'التدبيل المعلن' in page.locator('.trix-double-announcements').inner_text()
+                assert 'QA' in notice.inner_text(), 'Public doubling notice missing owner name'
                 summary['public_before_play'] = True
                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                 page.reload(wait_until='domcontentloaded')
                 after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
-                assert after == before, 'Pending closed doubling lost on native reload'
+                assert after == before, 'Public King/Queen doubling lost on native reload'
                 page.locator('[data-action="resume"]').click()
+                assert page.locator(f'[data-doubled-card="{card_id}"]').is_visible(), (
+                    'Public doubling not visible after browser reload')
                 summary['native_reload'] = True
                 for turn in range(3):
                     page.clock.fast_forward(1700)
@@ -123,6 +130,8 @@ def one_case(contract, card_id):
                 assert s['phase'] == 'play' and s['doubledTurns'] == 4
                 assert s['doubles'].get(card_id) == 0
                 assert s['pendingDoubles'] == {}
+                assert page.locator(f'[data-doubled-card="{card_id}"]').is_visible(), (
+                    'Public doubling not shown when play starts')
                 expected = [0, 0, 0, 0]
                 tricks_checked = 0
                 for step in range(1, 2501):
@@ -161,7 +170,7 @@ def one_case(contract, card_id):
                         page.clock.fast_forward(1700)
                     assert not errors, errors
                 else:
-                    raise AssertionError('Doubled Trix Partner round stalled')
+                    raise AssertionError('Doubled Trix Solo round stalled')
                 final=state(page)
                 assert final['taken'] == tricks_checked == 13
                 assert final['delta'] == expected
