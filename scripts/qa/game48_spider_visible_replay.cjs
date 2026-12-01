@@ -37,7 +37,14 @@ function propose(s,seen,random){
 // A policy only gets masked hidden cards. If two identical RNG streams decide
 // the same moves from full state and masked state at EVERY step, no concealed
 // card data was needed to decide the path.
-function maskedView(s){return {...s,tableau:s.tableau.map(p=>p.map(c=>c.up?c:{up:false}))};}
+// Expose only what a player can see: face-up ranks/suits and pile sizes.
+// Stock faces, physical card IDs, and serialized undo snapshots are private.
+function maskedView(s){
+ const exposed=c=>({up:true,r:c.r,s:c.s});
+ return {...s,stock:s.stock.map(()=>({up:false})),
+  tableau:s.tableau.map(p=>p.map(c=>c.up?exposed(c):{up:false})),
+  completed:s.completed.map(p=>p.map(exposed)),undos:[]};
+}
 function trace(seed=111){
  let s=Spider.create({variant:'jawaker-timed-practice',now:START,rand:seeded(seed)});
  const initial=s.stock.concat(...s.tableau).map(c=>c.id).join('|');
@@ -45,8 +52,10 @@ function trace(seed=111){
  let seen=new Set(),draws=0,moves=0,checked=0;
  const actions=[];
  for(let step=0;step<550&&s.phase==='play';step++){
-  const m=propose(s,seen,random),fromPublic=propose(maskedView(s),seen,maskedRandom);
-  if(JSON.stringify(m)!==JSON.stringify(fromPublic))throw Error('hidden-card information leak at step '+step);
+  // Select the move from the PUBLIC state. Compare against the unrestricted
+  // state only as a regression oracle; never use it to drive player actions.
+  const m=propose(maskedView(s),seen,random),fromFull=propose(s,seen,maskedRandom);
+  if(JSON.stringify(m)!==JSON.stringify(fromFull))throw Error('hidden-card information leak at step '+step);
   checked++;
   const now=START+step*1000;
   if(!m){
