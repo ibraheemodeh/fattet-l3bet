@@ -78,3 +78,19 @@ test('Game44 GUI: switch to single and ten rounds, restart/replay keeps last sel
  assert.equal(h.state().round,1);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Regression: Batak-only roundLimit never contaminates other Auction variants or JSON restores',()=>{
+ for(const variant of ['kout4','kout6','egyptian','estimation']){
+  const s=Auction.create({variant,rand});
+  assert.equal(Object.hasOwn(s,'roundLimit'),false,'unexpected optional property on '+variant);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)),s,'roundtrip initial '+variant);
+  s.phase='roundEnd';Auction.next(s,rand);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)),s,'roundtrip next round '+variant);
+ }
+ for(const n of [1,3,5,10]){
+  const s=example(n);
+  assert.equal(Object.hasOwn(s,'roundLimit'),true);
+  assert.equal(JSON.parse(JSON.stringify(s)).roundLimit,n);
+  assert.deepEqual(JSON.parse(JSON.stringify(s)),s);
+ }
+});
