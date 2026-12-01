@@ -54,6 +54,14 @@ def main():
       assert state(page)['variant']=='classic'
       page.locator('[data-action="snakes-mode"]').first.click()
       if players==2:page.locator('[data-action="snakes-players"]').first.click()
+      if players==4:
+       page.locator('[data-action="snakes-start-draw"]').first.click()
+       assert page.locator('dialog').evaluate('(el)=>el.open')
+       page.locator('[data-action="snakes-confirm-start-draw"]').first.click()
+       start=state(page)
+       assert start['turn']==start['startingPlayer']
+       assert len(start['startDiceRounds'])>=1
+       assert page.locator('.snake-start-order').count()==1
       check(state(page),players)
       assert page.locator('.snakes-board .snake-cell').count()==100
       assert page.locator('.snake-practice-disclaimer').count()==1
@@ -106,7 +114,8 @@ def main():
       assert human>=4 and bot>=4 and reloads==2,(players,human,bot,reloads)
       assert not errors,errors
       report['matches'].append({'players':players,'humanRolls':human,'botCycles':bot,
-        'cardActivations':used,'reloads':reloads,'winner':s['winners'][0],'PASS':True})
+        'cardActivations':used,'reloads':reloads,'winner':s['winners'][0],
+        'diceStarter':s.get('startingPlayer'),'PASS':True})
      finally:
       report['errors']+=errors;ctx.close()
    finally:browser.close()
