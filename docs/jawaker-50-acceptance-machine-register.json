@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 01–35 verified FINAL_ACCEPTED_OFFLINE_WEB with source-pinned official rules and independent match, full regression and real Chromium/Edge acceptance. Game35 OONO official 2–4 players, SHA ea84125625df42061bee73d2fc8d0ae0b14c13da GitHub Actions 46367096308 3/3 SUCCESS, 1000 full 2/3/4-seat bot matches, 913/913 regressions, 4 real browser full matches. Game36 Chess FINAL_ACCEPTED_OFFLINE_WEB on source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 with 8/8 web/offline checks SUCCESS, 500 games independent python-chess oracle and 938/938 regression tests, Chromium/Edge and 13 viewports; Game37 Ludo FINAL_ACCEPTED_OFFLINE_WEB on source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 with 3/3 focused jobs and 949/949 npm regression, 2/3/4-seat quick games in Chromium and Edge, 13 viewports and published self-contained HTML; Game38 Bank El-Haz FINAL_ACCEPTED_OFFLINE_WEB at source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228 with 13/13 independent tests, Chromium/Edge complete GUI matches and full regression evidence; Game39 Mahbooseh FINAL_ACCEPTED_OFFLINE_WEB on e278178c747058118a345522fbf3caaaa3cf0c64 with independent 500 complete games, 8/8 focus tests, Chromium/Edge and 13 viewport browser acceptance; Game40 Tawla31 FINAL_ACCEPTED_OFFLINE_WEB on source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6, 9/9 goldens, 500 complete matches, Chromium/Edge and 13 viewports; Game41 El Shayeb FINAL_ACCEPTED_OFFLINE_WEB on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64 with 6/6 goldens, 500 complete five-round matches, Chromium/Edge and 13 viewport QA; Game42 Shesh Besh FINAL_ACCEPTED_OFFLINE_WEB on source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09 with 8/8 independent goldens, 500 complete seeded games, Chromium/Edge real full matches and 13 viewports; Game43 Seven of Diamonds FINAL_ACCEPTED_OFFLINE_WEB source SHA 404fafe6b6db4489581fb64de29eeb160a5c6a99 with 3/3 focused jobs, 500 seeded complete matches, Chromium/Edge 13 viewports, and npm test 996/996 PASS; games44–50 pending, 7 games not yet certified; no claim of 100% unpublished rules parity or public online/Windows acceptance.",
+  "policy": "Games 1–44 are FINAL_ACCEPTED_OFFLINE_WEB on their source-pinned commits. Game44 Batak passed 500 seeded full five-round matches (177237 actions, 32500 tricks, 5500 JSON restores), real Chromium and Edge complete matches over 13 viewports with native localStorage reloads, full npm test 1000/1000, security audit and web-only offline HTML contract. Games 45–50 pending, 6 games not yet certified. This is offline-web acceptance only; no online multiplayer, public deployment, Windows, or 100% proprietary Jawaker parity claim.",
   "games": [
     {
       "number": 1,
@@ -1560,11 +1560,11 @@
       "id": "batak",
       "name": "باتاك",
       "referenceUrl": "https://blog.jawaker.com/en/batak-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1579,13 +1579,24 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
-      "reviewNotes": "Jawaker official Batak İhale rules article (Turkish despite /en/ URL): four individual players, 52 cards, randomized first dealer and right rotation; 5 to 13 bidding or dealer forced four after four passes; follow suit and overtake highest followed card where possible, compulsory trump if void, trump cannot open until broken; default five rounds; winning bidder scores tricks won, failed bidder deducts bid; passed nonbidder with no trick loses bidder's bid. Fixed engine scoring x10 mismatch and bid/dealer rule regression. Pending 500 seeded independent full matches, Chromium/Edge complete real games and npm regressions at same SHA.",
+      "offlineAccepted": true,
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA a07e1950d245db617743232dd3985518299a94ea. Game44 independent oracle: 500 full five-round matches, 177237 actions, 2500 rounds, 32500 tricks, 5500 JSON restores, 1505 pass-penalty events; four dealer seats covered (120,127,128,125). Independent checks: forced dealer four, unscaled scoring, zero-trick pass penalty, follow suit and overtake. Real Chromium and Edge: two complete five-round matches per browser, 13 viewport sizes, 2 native localStorage reloads per match. Full npm test 1000/1000, security audit PASS, web build and offline HTML contract PASS (50 games, 460053 bytes, no external JS/CSS/runtime requests); chess cross-regression Chromium/Edge and independent 500-game suite PASS. Windows skipped by design. Four-human online, public hosted HTTPS, remote reconnect/load, physical mobile UX, and undocumented proprietary Jawaker behavior remain explicitly unaccepted.",
       "unverifiedMechanics": [
-        "Official article is Turkish; no separate fully verified Arabic and English Batak rules text has been found.",
-        "Options for changing round count from default five have not been implemented in the offline UI.",
-        "Four-real-human online play, hosted HTTPS, physical mobile UX, and proprietary Jawaker content are outside offline acceptance."
-      ]
+        "Official Jawaker rules article is Turkish (the URL path contains /en/); no independently verified Arabic-language official Batak rules article was located.",
+        "Changing the default five-round game length has not been verified or implemented in the offline UI.",
+        "Four-real-human online play, hosted HTTPS, remote synchronization/reconnect, external-network isolation, production abuse/load, physical-device UX, and proprietary Jawaker content parity are outside offline acceptance."
+      ],
+      "acceptanceSourceSha": "a07e1950d245db617743232dd3985518299a94ea",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialRules": "https://blog.jawaker.com/en/batak-rules/",
+        "focusedOracleAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046",
+        "fullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536517396",
+        "fullPreviewAndWebBuildRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511040",
+        "chessSharedEngineRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536510895",
+        "verifiedSha": "a07e1950d245db617743232dd3985518299a94ea",
+        "report": "docs/GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+      }
     },
     {
       "number": 45,
