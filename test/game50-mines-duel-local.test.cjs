@@ -139,3 +139,27 @@ test('Game50 duel: a safe move immediately ends the match when it overtakes a fi
  assert.deepEqual(s.winners,[1]);
  assert.deepEqual(s.scores,[5,s.boards[1].score]);
 });
+
+test('Game50 duel: a life-exhausted seat keeps its frozen time-bonused score while the opponent catches up',()=>{
+ const s=D.create({now:START,rand:seeded(41)});
+ const dead=s.boards[0],live=s.boards[1];
+ dead.cells.filter(c=>!c.mine&&!c.open).slice(0,40).forEach(c=>c.open=true);
+ dead.cells.filter(c=>c.mine).slice(0,3).forEach(c=>c.open=true);
+ Object.assign(dead,{opened:dead.initialOpened+40,hits:3,lives:0,score:100,done:true,reason:'lives',bonus:200,totalScore:300});
+ live.cells.filter(c=>!c.mine&&!c.open).slice(0,30).forEach(c=>c.open=true);
+ Object.assign(live,{opened:live.initialOpened+30,hits:0,lives:3,score:300,done:false,reason:null,bonus:0,totalScore:0});
+ s.scores=[300,300];
+ D.tick(s,START+100000);
+ assert.equal(s.timeRemaining,200);
+ assert.equal(s.phase,'play','equal scores do not prematurely end the match');
+ const frozen=dead.totalScore;
+ D.tick(s,START+110000);
+ assert.equal(dead.totalScore,frozen,'the finished player's time bonus and score cannot decay');
+ assert.equal(s.phase,'play','the unfinished opponent can continue');
+ const next=live.cells.findIndex(c=>!c.mine&&!c.open&&!c.flag);
+ D.open(s,1,next,START+111000);
+ assert.ok(live.score>frozen);
+ assert.equal(s.phase,'over','the match ends as soon as the live score exceeds the saved score');
+ assert.deepEqual(s.winners,[1]);
+ assert.equal(dead.totalScore,frozen);
+});
