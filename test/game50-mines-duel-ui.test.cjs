@@ -189,13 +189,15 @@ test('Game50 solo classic, timed practice and flags have non-leaking mine button
  h.click('[data-new-mines-mode="timed"]');
  const s=h.state();
  const closed=s.cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
- const mine=s.cells.findIndex(c=>!c.open&&c.mine);
+ // Timed solo places mines on the first reveal, so no mine coordinate exists yet.
  h.click('[data-action="flag-mode"]');
  h.click('[data-mine="'+closed+'"]');
  assert.match(h.document.querySelector('[data-mine="'+closed+'"]').getAttribute('aria-label'),/عليه علم$/);
  h.click('[data-action="flag-mode"]');
  h.click('[data-mine="0"]');
  const after=h.state();
+ const mine=after.cells.findIndex(c=>!c.open&&c.mine&&!c.flag);
+ assert.ok(mine>=0,'mines must be placed after the first safe reveal');
  for(let i=0;i<after.cells.length;i++){
   const c=after.cells[i],el=h.document.querySelector('[data-mine="'+i+'"]'),label=el.getAttribute('aria-label');
   if(c.open&&!c.mine)assert.equal(label,'مربع '+(i+1)+'، مفتوح، الألغام المجاورة '+c.n);
