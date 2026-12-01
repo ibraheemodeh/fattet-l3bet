@@ -117,3 +117,12 @@ A final DOM review found that covered cells in both the local duel and timed sol
 - One new four-mode DOM regression was included in the source change alongside the `src/app.js` fix, avoiding partial-release intermediate commits: SHA `c23591d5a6935a0da9b02d6894a8804091aba238`.
 - [Game50 focused Node + Chromium + Edge workflow 46694693603: **3/3 SUCCESS**](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693603); 30/30 focused Node tests PASS, including the board-count display and prior hidden-number redaction regressions.
 - Whole-repository `npm test`, the standalone HTML preview publication and physical device review must be tracked on their own source-pinned runs. `fullAccepted=false` and multiplayer remains deferred.
+
+### 2026-12-01 — scoreboard mine-count label corrected
+**Latest code/test SHA:** `c23591d5a6935a0da9b02d6894a8804091aba238`.
+
+The global scoreboard previously hard-coded the label "10 mines" for every Minesweeper mode, including the Jawaker 40-mine board. It now renders the actual configured `s.bombs` count. A DOM regression checks the classic 10-mine mode, 40-mine competitive mode, five-minute timed mode, and local two-seat mode.
+
+- Focused Game50 workflow [46694693603](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693603): **3/3 SUCCESS**, **30/30 Node tests**, Chromium and Edge, 13 viewport sizes each, zero browser JS errors.
+- The combined Games48–50 workflow [46694693594](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693594) has independent logic and Chromium green; Edge is still running.
+- Full repository `npm test` and latest HTML preview publication are running separately in [46694693527](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693527).
