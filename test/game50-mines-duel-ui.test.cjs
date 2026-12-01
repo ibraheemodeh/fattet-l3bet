@@ -106,7 +106,7 @@ test('Game50 solo UI: covered practice cells never expose hidden number metadata
  assert.deepEqual(h.errors,[]);
 });
 
-test('Mines scoreboard shows each mode actual 10 or 40 bomb count',()=>{
+test('Mines scoreboard shows classic mine count, solo earned points and duel competing totals',()=>{
  const h=harness();
  h.click('[data-page="library"]');
  h.click('[data-launch="mines"]');
@@ -115,11 +115,13 @@ test('Mines scoreboard shows each mode actual 10 or 40 bomb count',()=>{
  h.click('[data-action="mines-mode"]');
  assert.equal(h.state().variant,'jawaker-competitive');
  assert.equal(h.state().bombs,40);
- assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ assert.match(h.document.querySelector('.puzzle-heading').textContent,/40 ألغام/);
+ assert.equal(Number(h.document.querySelector('.scoreboard .score-team b').textContent),h.state().score,'practice toolbar displays earned score');
  h.click('[data-action="mines-timed"]');
  h.click('[data-new-mines-mode="timed"]');
  assert.equal(h.state().variant,'jawaker-timed-practice');
- assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ assert.match(h.document.querySelector('.puzzle-heading').textContent,/40 ألغام/);
+ assert.equal(Number(h.document.querySelector('.scoreboard .score-team b').textContent),h.state().score,'timed practice toolbar displays earned score');
  h.click('[data-action="mines-duel"]');
  h.click('[data-action="mines-confirm-duel"]');
  assert.equal(h.state().variant,'jawaker-duel-local');
