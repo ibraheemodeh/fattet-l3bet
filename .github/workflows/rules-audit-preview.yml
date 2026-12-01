@@ -39,6 +39,14 @@ jobs:
           if (!html.includes('snake-practice-disclaimer') || !html.includes('mine-practice-note')) throw new Error('Missing practice view');
           console.log('Offline HTML checks passed', Buffer.byteLength(html));
           NODE
+      - name: Verify source commit is still branch HEAD before publishing
+        shell: bash
+        run: |
+          head_sha="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
+          if [ -z "$head_sha" ] || [ "$head_sha" != "$GITHUB_SHA" ]; then
+            echo "::error::Refusing to publish stale source $GITHUB_SHA (current: $head_sha)"
+            exit 1
+          fi
       - name: Export standalone tested HTML to dedicated download branch
         shell: bash
         run: |
@@ -68,5 +76,10 @@ jobs:
             exit 0
           fi
           git commit -m "publish(pages): tested web preview from ${GITHUB_SHA}"
+          current_head="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
+          if [ -z "$current_head" ] || [ "$current_head" != "$GITHUB_SHA" ]; then
+            echo "::error::Source moved during publication; refusing to publish stale commit $GITHUB_SHA"
+            exit 1
+          fi
           git push origin HEAD:refs/heads/gh-pages
           echo "Updated gh-pages/index.html at source $GITHUB_SHA"
