@@ -23,11 +23,26 @@ CATALOG = json.loads(subprocess.check_output(
 SIZES = [('desktop', 1366, 900), ('mobile', 390, 844)]
 
 
+def reset_capture_origin(page):
+    """Prevent stale scroll/focus from shifting the sticky sidebar in full-page screenshots."""
+    page.evaluate("""()=>{
+      document.activeElement?.blur?.();
+      window.scrollTo(0, 0);
+      document.documentElement.scrollTop=0;
+      document.body.scrollTop=0;
+    }""")
+    page.wait_for_timeout(120)
+
+
 def inspect(page):
     return page.evaluate("""()=>{
       const all=JSON.parse(localStorage.getItem('fattet-l3bet-v1')||'null');
       const el=document.documentElement;
       const play=document.querySelector('.play-surface');
+      const nav=document.querySelector('.sidebar')?.getBoundingClientRect();
+      const title=document.querySelector('.topbar h1')?.getBoundingClientRect();
+      const overlap=(a,b)=>!!a&&!!b&&Math.min(a.right,b.right)>Math.max(a.left,b.left)
+                                   &&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
       return {
         title:document.title,
         activeId:all?.active?.id??null,
@@ -36,7 +51,10 @@ def inspect(page):
         overflow:Math.max(0,el.scrollWidth-window.innerWidth),
         mounted:!!play,
         playVisible:!!play&&!!(play.offsetWidth||play.offsetHeight||play.getClientRects().length),
-        bodyHeight:el.scrollHeight
+        bodyHeight:el.scrollHeight,
+        scrollY:window.scrollY,
+        navTop:nav?.top??null,
+        headingOverlapsNav:overlap(nav,title)
       };
     }""")
 
@@ -61,6 +79,7 @@ def main():
                 page.locator('[data-page="library"]').first.click()
                 for name,w,h in SIZES:
                     page.set_viewport_size({'width':w,'height':h})
+                    reset_capture_origin(page)
                     page.screenshot(path=str(OUT/('00-library-'+name+'.png')),
                                     full_page=True,animations='disabled')
                     result['screenshots'].append('00-library-'+name+'.png')
@@ -79,20 +98,29 @@ def main():
                              'viewports':[],'errors':[]}
                         for name,w,h in SIZES:
                             page.set_viewport_size({'width':w,'height':h})
-                            page.wait_for_timeout(80)
+                            reset_capture_origin(page)
                             st=inspect(page)
                             assert st['activeId']==gamename,(
                                 'wrong persisted game',gamename,st['activeId'])
                             assert st['mounted'] and st['playVisible'],(
                                 'play surface hidden',gamename,name)
                             assert st['width']==w,('unexpected viewport',gamename,name)
+                            assert abs(st['scrollY'])<=1,('capture did not start at page top',gamename,name,st)
+                            if name=='mobile':
+                                assert st['navTop'] is not None and abs(st['navTop'])<=2,(
+                                    'mobile sticky navigation displaced before screenshot',gamename,st)
+                                assert not st['headingOverlapsNav'],(
+                                    'mobile navigation covers game title',gamename,st)
                             file=f'{index:02d}-{gamename}-{name}.png'
                             page.screenshot(path=str(OUT/file),full_page=True,
                                             animations='disabled')
                             result['screenshots'].append(file)
                             row['viewports'].append({'view':name,'width':w,
                                 'height':h,'overflow':st['overflow'],
-                                'bodyHeight':st['bodyHeight']})
+                                'bodyHeight':st['bodyHeight'],
+                                'scrollY':st['scrollY'],
+                                'navTop':st['navTop'],
+                                'headingOverlapsNav':st['headingOverlapsNav']})
                             if st['overflow']>2:
                                 result['issues'].append({'game':gamename,
                                     'viewport':name,'type':'horizontal-overflow',
