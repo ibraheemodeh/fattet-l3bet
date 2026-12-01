@@ -82,6 +82,51 @@ test('Game39: holding last opposing checker on original start ends game even if 
  assert.equal(s.off[0],13,'must win without bearing off all 15');
  conserve(s);
 });
+test('Game39: held-start sudden win and non-start pinning are symmetric for both seats',()=>{
+ for(const p of [0,1]){
+  const q=1-p;
+  const setup=(progressFrom,opponentProgress)=>{
+   const s=B.create({variant:'mahbooseh',rand:seeded(39071+p)});
+   s.points=Array.from({length:24},()=>[]);
+   s.off=[14,14];s.bar=[0,0];s.turn=p;s.phase='move';
+   s.dice=[1];s.remaining=[1];
+   s.points[B.index(s,p,progressFrom)].push(p);
+   s.points[B.index(s,q,opponentProgress)].push(q);
+   conserve(s);
+   return s;
+  };
+  const held=setup(22,0),start=B.index(held,q,0);
+  const before=JSON.stringify(held),capture=B.choices(held,p)
+   .find(m=>m.to===start&&m.die===1);
+  assert.ok(capture,'last start checker should be trappable for seat '+p);
+  assert.equal(held.phase,'move');
+  assert.equal(JSON.stringify(held),before,'listing moves must not mutate state');
+  // Persistence just before the winning action must produce the same result.
+  const resumed=JSON.parse(JSON.stringify(held));
+  B.act(held,p,capture.id);
+  B.act(resumed,p,capture.id);
+  assert.deepEqual(resumed,held);
+  assert.equal(held.phase,'over');
+  assert.deepEqual(held.winners,[p]);
+  assert.equal(held.heldStart,q);
+  assert.equal(held.pointsWon,2);
+  assert.equal(held.off[p],14,'sudden victory must not require bearing all 15 off');
+  conserve(held);
+
+  const ordinary=setup(21,1),nonStart=B.index(ordinary,q,1);
+  assert.notEqual(nonStart,B.index(ordinary,q,0));
+  const pin=B.choices(ordinary,p).find(m=>m.to===nonStart&&m.die===1);
+  assert.ok(pin,'ordinary lone opponent checker must be trappable');
+  B.act(ordinary,p,pin.id);
+  assert.notEqual(ordinary.phase,'over',
+   'a checker trapped away from its start must not award sudden victory');
+  assert.deepEqual(ordinary.points[nonStart],[q,p]);
+  assert.equal(ordinary.heldStart,undefined);
+  assert.equal(ordinary.winners,undefined);
+  conserve(ordinary);
+ }
+});
+
 test('Game39: double dice yield 4 legal steps; higher die mandatory if only 1 can move',()=>{
  const s=B.create({variant:'mahbooseh',rand:seeded(39)});
  const p=s.turn;
