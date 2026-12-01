@@ -100,3 +100,13 @@ A further regression was found while reviewing the life-exit path: the participa
 - [Source-pinned Game50 focused CI: 3/3 SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583795). **29/29 Node focused tests PASS**, including the two new DOM metadata tests. Chromium and Edge both passed the updated gates.
 - **Scope limit:** the local saved state and JavaScript memory still retain the full mine map; this is **not** a secure online human-vs-human anti-cheat implementation. Only a server-authoritative per-client redaction model could address that future network requirement. `fullAccepted=false`.
 - Full repository tests, release preview publication and public-host verification are separate acceptance gates; a focused Game50 pass does not assert they have completed.
+
+### 2026-12-01 — concealed clue metadata removed from rendered HTML
+**Latest focused test SHA:** `9ac86a38ce3967cddef4150ac74c2fc45d5c7829`.
+
+A final DOM review found that covered cells in both the local duel and timed solo views carried a `data-n` attribute containing the hidden adjacent-mine count. The visible cell was blank, but inspecting the DOM exposed a clue before reveal. The HTML now emits `data-n` only for opened safe cells; covered cells and opened mine cells do not carry it. This removes the accidental UI metadata leak. It does **not** claim protection from inspecting localStorage or bundled local game state; a local CPU prototype is not an authoritative multiplayer security boundary.
+
+- Added Node/DOM tests for concealed cells in both duel and solo modes, plus real-browser assertions in Chromium and Edge.
+- Focused Game50 workflow [46693583795](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583795): **3/3 SUCCESS**, **29/29 Node tests**, Chromium and Edge, 13 viewports each, zero browser JavaScript errors.
+- Combined Games48–50 last passed 3/3 on SHA `15ee73f4862d52997c914d7a1555d03fc872804d`; the latest DOM-specific change is covered by the focused Game50 workflow above.
+- Whole-repository `npm test` and latest standalone preview publication are still running under [46693583823](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583823).
