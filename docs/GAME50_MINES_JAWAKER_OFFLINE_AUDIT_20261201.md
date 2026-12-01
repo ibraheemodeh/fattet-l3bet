@@ -91,3 +91,12 @@ A further regression was found while reviewing the life-exit path: the participa
 - On the same code/test SHA `15ee73f4862d52997c914d7a1555d03fc872804d`, combined run [46692344856](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46692344856) completed **3/3 SUCCESS**: independent logic, Chromium, and Edge.
 - Both real browser jobs replayed the local HTML flows for Games48, 49 and 50 successfully. This does not convert any local-practice result into full official/network parity.
 - Whole-repository `npm test` and the final standalone preview publish are tracked in separate run [46692345291](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46692345291); at this point `npm ci` and `npm run build:web` passed and `npm test` was still running.
+
+
+## 2026-12-01 — covered-cell number metadata privacy regression
+- **Source/test SHA:** `9ac86a38ce3967cddef4150ac74c2fc45d5c7829`.
+- Confirmed local UI information disclosure: unopened cells in the Mines duel and solo HTML contained `data-n` attributes with the hidden adjacent-mine count. This attribute was not displayed as text but could be inspected through the DOM.
+- Fixed `src/app.js` so `data-n` appears **only for opened non-mine cells**, and it is absent for unopened cells in both the two-seat local and solo-practice modes. Implemented regression assertions in `test/game50-mines-duel-ui.test.cjs` and real Chromium/Edge browser scripts in `scripts/qa/game50_mines_duel_browser_gate.py`.
+- [Source-pinned Game50 focused CI: 3/3 SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583795). **29/29 Node focused tests PASS**, including the two new DOM metadata tests. Chromium and Edge both passed the updated gates.
+- **Scope limit:** the local saved state and JavaScript memory still retain the full mine map; this is **not** a secure online human-vs-human anti-cheat implementation. Only a server-authoritative per-client redaction model could address that future network requirement. `fullAccepted=false`.
+- Full repository tests, release preview publication and public-host verification are separate acceptance gates; a focused Game50 pass does not assert they have completed.
