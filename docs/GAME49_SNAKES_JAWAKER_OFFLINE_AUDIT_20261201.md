@@ -47,3 +47,19 @@ Initial code SHA `711fb103929967a4ce64426a71da83959c0c9543`:
 The current evidence supports **an offline local practice game** with tested 2/4-seat mechanics. It does NOT justify claiming full official Jawaker gameplay parity until a reproducible public board source, exact card semantics, the official dice tie-break procedure, and verified obstacle values are available. Even if the local-mode CI is green, `fullAccepted=false` remains mandatory.
 
 The tracked acceptance registry should separate local-practice acceptance from full competitive / official rule matching. No change is permitted to `main` or Windows before user-approved web sign-off.
+
+
+## December 1 independent official obstacle spot-check (thorn / bouncer / reverse)
+Official primary references checked 2026-12-01:
+- Arabic Jawaker article: https://blog.jawaker.com/snakes-ladders-rules/
+- English Jawaker article: https://blog.jawaker.com/en/snakes-ladders-rules-en/
+
+| Published Jawaker behavior | Local practice behavior verified in source and tests | Parity decision |
+|---|---|---|
+| Spikes / `الشوك`: move **one square backward** | `snakeResolve` uses `kind==='thorn' ? Math.max(1,to-1)`; `test/jawaker-snakes-practice.test.cjs` tests a thorn landing at 13 → 12 | **MATCH at rule level**; exact official spike tile placement unknown |
+| Bouncer / `الدافع`: move **one square forward** | `snakeResolve` uses `kind==='push' ? Math.min(100,to+1)`; same test covers landing at 39 → 40 | **MATCH at rule level**; exact official bouncer tile placement unknown |
+| Trap / `صندوق الفخ`: player falls | Local prototype moves backward **five squares** (`to-5`), which is not specified by the official article | **UNVERIFIED**, not official parity |
+| Reverse / `التراجع`: flips player movement for one turn | Local prototype changes *turn order* by setting `s.reverse` for a single roll | **UNVERIFIED**; official published wording is not specific enough to establish turn order vs. board movement |
+| Dice selects opening player | A local dice-based draw is automatic on the 2/4-player practice UI; original official tie algorithm remains unknown | **PARTIAL** |
+
+This is a **source-to-implementation review** of explicit mechanics, not proof of the official board geometry, competitive networking, or 100% gameplay parity. Earlier focused Game49 [Node, Chromium and Edge workflow 46697716867](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46697716867) completed successfully on source SHA `bf6651a95d9ea3616f3cf9f0587c7f4f9e464f7c`. Keep `fullAccepted=false`; no speculative rule changes, no Windows or `main` merge.
