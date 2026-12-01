@@ -49,7 +49,9 @@ function oracleLegal(s,p=s.turn){
   for(const move of oracleCaptures(s.board,from,piece))attacks.push({...move,from});
   const [x,y]=to(from);
   for(const [dx,dy] of directions){
-   if(!piece.king&&dy===(p===0?1:-1))continue;
+   // Published Jawaker normal move: only one square forward for non-kings.
+   // Sideways is permissible only on a capture (oracleCaptures above).
+   if(!piece.king&&(dy===0||dy===(p===0?1:-1)))continue;
    for(let z=1;within(x+z*dx,y+z*dy);z++){
     const dest=index(x+z*dx,y+z*dy);
     if(s.board[dest])break;
