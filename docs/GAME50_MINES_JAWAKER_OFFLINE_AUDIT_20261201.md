@@ -86,3 +86,8 @@ A further regression was found while reviewing the life-exit path: the participa
 - **27/27 Node tests PASS**, zero failures; includes the new persisted-aggregate-score regression.
 - Chromium and Edge: two local duel browser sessions each, 13 viewports, native reload and bot actions, zero JavaScript errors; timed solo browser regressions also passed.
 - The combined Games48–50 and full repository web-preview workflows are running separately on this SHA. Do not infer their completion from the focused Game50 success.
+
+### 2026-12-01 — combined Games48–50 source-pinned browser acceptance
+- On the same code/test SHA `15ee73f4862d52997c914d7a1555d03fc872804d`, combined run [46692344856](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46692344856) completed **3/3 SUCCESS**: independent logic, Chromium, and Edge.
+- Both real browser jobs replayed the local HTML flows for Games48, 49 and 50 successfully. This does not convert any local-practice result into full official/network parity.
+- Whole-repository `npm test` and the final standalone preview publish are tracked in separate run [46692345291](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46692345291); at this point `npm ci` and `npm run build:web` passed and `npm test` was still running.
