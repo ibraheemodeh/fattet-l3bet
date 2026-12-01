@@ -44,8 +44,10 @@ function tick(s,now=Date.now()){
  return finalize(s);
 }
 function valid(s,seat,now){
+ // Rejected seats must not tick or mutate the clock/state.
+ if(s.variant!=='jawaker-duel-local'||s.phase!=='play'||(seat!==0&&seat!==1)||s.boards[seat].done)return false;
  tick(s,now);
- return s.phase==='play'&&(seat===0||seat===1)&&!s.boards[seat].done;
+ return s.phase==='play'&&!s.boards[seat].done;
 }
 function stop(s,seat,reason,now=Date.now()){
  if(!valid(s,seat,now))return s;
