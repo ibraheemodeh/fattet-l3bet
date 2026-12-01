@@ -1,0 +1,110 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const D=require('../src/engines/mines-duel');
+const START=1000000,clone=x=>JSON.parse(JSON.stringify(x));
+const seeded=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+function oracle(s){
+ assert.equal(s.variant,'jawaker-duel-local');
+ assert.equal(s.width,10);assert.equal(s.height,25);assert.equal(s.bombs,40);
+ assert.equal(s.boards.length,2);assert.equal(s.cells,s.boards[0].cells);
+ assert.ok(s.timeRemaining>=0&&s.timeRemaining<=300);
+ for(const [seat,b] of s.boards.entries()){
+  assert.equal(b.cells.length,250);
+  assert.equal(b.cells.filter(x=>x.mine).length,40,'mine count '+seat);
+  assert.equal(b.cells.filter(x=>x.open&&!x.mine).length,b.opened);
+  assert.equal(b.cells.filter(x=>x.open&&x.mine).length,b.hits);
+  assert.equal(b.lives,3-b.hits);
+  assert.equal(b.score,10*(b.opened-b.initialOpened)-100*b.hits);
+  assert.equal(b.initialOpened,s.sharedOpening.length);
+  for(let i=0;i<250;i++){
+   const c=b.cells[i],near=D.adjacent(i);
+   assert.equal(c.n,near.filter(j=>b.cells[j].mine).length,'mine number '+seat+'/'+i);
+  }
+  if(b.done)assert.equal(b.totalScore,b.score+b.bonus);
+  assert.equal(s.scores[seat],b.done?b.totalScore:b.score);
+ }
+ for(let i=0;i<250;i++)assert.equal(s.boards[0].cells[i].mine,s.boards[1].cells[i].mine);
+ for(const i of s.sharedOpening)assert.ok(s.boards.every(p=>p.cells[i].open&&!p.cells[i].mine));
+ if(s.phase==='over'){
+  assert.equal(s.draw,s.scores[0]===s.scores[1]);
+  assert.deepEqual(s.winners,s.draw?[]:[s.scores[0]>s.scores[1]?0:1]);
+ }
+}
+test('Game50 duel: seeded identical mines and identical shared opening; two boards are independent',()=>{
+ const s=D.create({now:START,rand:seeded(7)});oracle(s);
+ assert.ok(s.sharedOpening.length>=9);
+ const index=s.boards[0].cells.findIndex(c=>!c.open&&!c.mine);
+ assert.ok(index>=0);
+ const old=clone(s.boards[1]);
+ D.open(s,0,index,START+1000);
+ assert.deepEqual(s.boards[1],old,'opponent board must not be changed');
+ assert.ok(s.boards[0].score>=10);
+ oracle(s);
+});
+test('Game50 duel: flags and chord operate only on the chosen seat',()=>{
+ const s=D.create({now:START,rand:seeded(11)});
+ const i=s.boards[0].cells.findIndex(c=>!c.open);
+ const before=clone(s.boards[1]);
+ D.flag(s,0,i,START+1000);assert.equal(s.boards[0].cells[i].flag,true);
+ assert.deepEqual(s.boards[1],before);
+ D.open(s,0,i,START+1100);assert.equal(s.boards[0].cells[i].flag,true);
+ D.flag(s,0,i,START+1200);assert.equal(s.boards[0].cells[i].flag,false);
+ assert.deepEqual(s.boards[1],before);
+ oracle(s);
+});
+test('Game50 duel: three mine hits subtract 300, protect opponent score, and freeze dead seat',()=>{
+ const s=D.create({now:START,rand:seeded(13)});
+ const mines=s.boards[0].cells.flatMap((c,i)=>c.mine?[i]:[]).slice(0,3);
+ const before=clone(s.boards[1]);
+ mines.forEach((i,j)=>D.open(s,0,i,START+(j+1)*1000));
+ assert.equal(s.boards[0].lives,0);
+ assert.equal(s.boards[0].score,-300);
+ assert.equal(s.boards[0].reason,'lives');
+ assert.equal(s.boards[0].done,true);
+ assert.deepEqual(s.boards[1],before);
+ assert.equal(s.phase,'over','opponent already leads a -300-point dead player');
+ assert.deepEqual(s.winners,[1]);
+ const frozen=JSON.stringify(s);
+ D.open(s,1,mines[0],START+4000);D.tick(s,START+300000);
+ assert.equal(JSON.stringify(s),frozen,'terminal must be immutable');
+ oracle(s);
+});
+test('Game50 duel: simultaneous deadline compares points, determines tie, never grants timeout bonus',()=>{
+ const s=D.create({now:START,rand:seeded(17)});
+ D.tick(s,START+300000);
+ assert.equal(s.phase,'over');assert.equal(s.draw,true);
+ assert.deepEqual(s.winners,[]);assert.deepEqual(s.scores,[0,0]);
+ assert.deepEqual(s.boards.map(b=>b.reason),['timeout','timeout']);
+ const old=JSON.stringify(s);D.bot(s,START+301000);assert.equal(JSON.stringify(s),old);
+ oracle(s);
+});
+test('Game50 duel: 250 seeded full 5-minute local bot sessions, independent score oracle and save/resume',()=>{
+ let matches=0,draws=0,playerWins=0,botWins=0,saves=0;
+ for(let seed=1;seed<=250;seed++){
+  const random=seeded(5000+seed*71),botRand=seeded(8000+seed*89);
+  let s=D.create({now:START,rand:random});
+  for(let step=1;step<=305&&s.phase==='play';step++){
+   const t=START+1000*step;
+   const candidates=s.boards[0].cells.flatMap((c,i)=>!c.open&&!c.flag?[i]:[]);
+   if(candidates.length&&!s.boards[0].done){
+    const choice=candidates[Math.floor(random()*candidates.length)];
+    D.open(s,0,choice,t);
+   }
+   if(s.phase==='play')D.bot(s,t,botRand);
+   if(step%35===0){s=clone(s);s.cells=s.boards[0].cells;saves++;}
+   D.tick(s,t);
+  }
+  if(s.phase==='play')D.tick(s,START+300000);
+  assert.equal(s.phase,'over','full game terminal '+seed);
+  assert.equal(s.scores.length,2);
+  oracle(s);
+  const old=JSON.stringify(s);
+  D.flag(s,0,12,START+400000);D.bot(s,START+400000,botRand);
+  assert.equal(JSON.stringify(s),old);
+  matches++;if(s.draw)draws++;else if(s.winners.includes(0))playerWins++;else botWins++;
+ }
+ assert.equal(matches,250);
+ assert.ok(playerWins+botWins+draws===250);
+ console.log(JSON.stringify({mode:'shared-seed-two-board-local',matches,playerWins,botWins,draws,saves,scope:'not online Jawaker parity'}));
+});
