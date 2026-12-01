@@ -92,13 +92,14 @@ def main():
            const top=rect(c.querySelector('.card-corner'));
            const bottom=rect(c.querySelector('.card-corner.bottom'));
            const overlap=(a,b)=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
-           const result={centerWidth:center.width,topOverlap:overlap(center,top),bottomOverlap:overlap(center,bottom),crownDisplay:getComputedStyle(c.querySelector('.royal-crown')).display};
+           const result={centerWidth:center.width,topOverlap:overlap(center,top),bottomOverlap:overlap(center,bottom),crownDisplay:getComputedStyle(c.querySelector('.royal-crown')).display,bottomDisplay:getComputedStyle(c.querySelector('.card-corner.bottom')).display};
            c.remove();
            return result;
          }""")
          assert royal and royal['centerWidth']>=10,('royal center rank unreadable',w,royal)
          assert not royal['topOverlap'] and not royal['bottomOverlap'],('royal rank overlaps corners',w,royal)
          assert royal['crownDisplay']=='none',('compact royal crown crowds rank',w,royal)
+         if w<=650:assert royal['bottomDisplay']=='none',('compact face must not duplicate bottom rank',w,royal)
         result['viewports'].append({'width':w,'pass':True})
        page.set_viewport_size({'width':1366,'height':900})
        EVIDENCE.mkdir(parents=True,exist_ok=True)
