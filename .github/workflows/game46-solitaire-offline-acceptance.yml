@@ -4,10 +4,13 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - 'src/engines/puzzles.js'
+      - 'src/engines/solitaire-race.js'
+      - 'src/index.html'
       - 'src/app.js'
       - 'src/styles.css'
       - 'test/game46-solitaire-*.test.cjs'
       - 'scripts/qa/game46_solitaire_offline_browser_gate.py'
+      - 'scripts/qa/game46_solitaire_race_browser_gate.py'
       - '.github/workflows/game46-solitaire-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
@@ -27,7 +30,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete timed practice sessions, independent move oracle, card and undo invariants
-        run: node --test test/game46-solitaire-500-timed-independent-oracle.test.cjs test/solitaire-four-minute-timed-practice.test.cjs test/solitaire-draw-three.test.cjs test/solitaire-50-seeds-recycling-regression.test.cjs
+        run: node --test test/game46-solitaire-500-timed-independent-oracle.test.cjs test/solitaire-four-minute-timed-practice.test.cjs test/solitaire-draw-three.test.cjs test/solitaire-50-seeds-recycling-regression.test.cjs test/game46-solitaire-race-local.test.cjs test/game46-solitaire-race-ui.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
@@ -49,7 +52,9 @@ jobs:
       - name: Two complete 4-minute UI sessions, 13 sizes and native localStorage (Chromium)
         env:
           QA_BROWSER: chromium
-        run: python scripts/qa/game46_solitaire_offline_browser_gate.py
+        run: |
+          python scripts/qa/game46_solitaire_offline_browser_gate.py
+          python scripts/qa/game46_solitaire_race_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -76,7 +81,9 @@ jobs:
       - name: Two complete 4-minute UI sessions, 13 sizes and native localStorage (Edge)
         env:
           QA_BROWSER: edge
-        run: python scripts/qa/game46_solitaire_offline_browser_gate.py
+        run: |
+          python scripts/qa/game46_solitaire_offline_browser_gate.py
+          python scripts/qa/game46_solitaire_race_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
