@@ -22,6 +22,23 @@ function concanShape(s,parts){
   if(first?.type==='run'&&second&&(short.length!==4||short.filter(c=>wild(s,c)).length<=1))return true;
  }return false;
 }
+// A final-round Concan commitment may only be opened with the exact 14-card
+// structure: a 10/11-card run plus a disjoint 4/3-card group. Ordinary
+// 51/71-point opening packs are not valid after the commitment.
+function committedConcanOpening(s,hand){
+ if(s.variant!=='concan'||hand.length<15)return null;
+ const candidates=groups(s,hand),byId=new Map(hand.map(c=>[c.id,c]));
+ for(const long of candidates){
+  if(long.type!=='run'||(long.ids.length!==10&&long.ids.length!==11))continue;
+  const occupied=new Set(long.ids);
+  for(const short of candidates){
+   if(long.ids.length+short.ids.length!==14||short.ids.some(id=>occupied.has(id)))continue;
+   const packs=[long,short].map(g=>g.ids.map(id=>byId.get(id)));
+   if(concanShape(s,packs))return [long.ids,short.ids];
+  }
+ }
+ return null;
+}
 function legacyBanakilGroups(s,hand){const out=[],seen=new Set(),w=hand.filter(c=>wild(s,c));function add(cards){if(cards.length<3)return;const id=cards.map(c=>c.id).sort().join(',');if(seen.has(id))return;const model=analyze(s,cards);if(model){seen.add(id);out.push({ids:cards.map(c=>c.id),...model});}}
  for(let r=2;r<=14;r++){let natural=C.suits.map(su=>hand.find(c=>!wild(s,c)&&c.r===r&&c.s===su)).filter(Boolean);for(let mask=1;mask<1<<natural.length;mask++){const a=natural.filter((_,i)=>mask&(1<<i));for(let j=0;j<=Math.min(w.length,4-a.length);j++)add([...a,...w.slice(0,j)]);}}
  for(const su of C.suits)for(const order of [ranks,[2,3,4,5,6,7,8,9,10,11,12,13,14]])for(let i=0;i<order.length;i++){let a=[],wi=0;for(let j=i;j<order.length;j++){const c=hand.find(c=>!wild(s,c)&&c.s===su&&c.r===order[j])||w[wi++];if(!c)break;a.push(c);if(a.length>=3)add([...a]);}}
@@ -101,7 +118,7 @@ function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم ت�
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[],declared=s.variant==='concan'&&s.concanDeclared?.[p];if(s.variant==='concan'&&s.round===5&&!s.opened[p]&&!declared&&['draw','discardFirst'].includes(s.phase))out.push({id:'declare-concan',label:'أطلب تجميع الكونكان'});if(s.phase==='draw'){out.push({id:'draw:stock',label:'اسحب من الكومة'});const c=s.discard.at(-1);if(c&&(s.variant==='banakil'||declared||(s.variant==='concan'?(s.opened[p]?groups(s,[...s.hands[p],c]).some(g=>g.ids.includes(c.id)&&g.ids.length<s.hands[p].length+1):opening(s,p,[...s.hands[p],c])?.some(ids=>ids.includes(c.id))):(s.opened[p]?groups(s,[...s.hands[p],c]).some(g=>g.ids.length<s.hands[p].length+1):opening(s,p,[...s.hands[p],c])))))out.push({id:'draw:discard',label:s.variant==='banakil'?'خذ من النار':declared?'خذ من النار':'خذ من النار · يلزم تنزيل مجموعة'});return out;}if(s.phase==='meld'){if(s.pending.length){out.push({id:'cancel',label:'أعد المجموعات إلى يدك'});if((s.variant==='banakil'||s.pending.reduce((n,g)=>n+g.model.value,0)>=thresholdFor(s,p))&&(s.variant!=='concan'||s.pending.some(g=>g.model.type==='run'))&&(!declared||concanShape(s,s.pending.map(g=>g.cards)))&&(s.variant!=='concan'||!s.fireCardId||s.pending.some(g=>g.cards.some(c=>c.id===s.fireCardId))))out.push({id:'commit',label:'ثبّت التنزيل'});}else if(!s.opened[p]&&!declared&&opening(s,p))out.push({id:'auto-open',label:'نزّل افتتاحًا صالحًا تلقائيًا'});}return out;}
 function act(s,p,id,rand){if(!choices(s,p).some(x=>x.id===id))throw Error('خيار غير متاح');if(id==='declare-concan'){s.concanDeclared??=[false,false,false,false];s.concanDeclared[p]=true;return s;}if(id.startsWith('draw:'))return draw(s,p,id.split(':')[1],rand);if(id==='commit')return commit(s,p);if(id==='cancel')return cancel(s,p);const openingGroups=opening(s,p);openingGroups.forEach(ids=>stage(s,p,ids));return commit(s,p);}
 function bot(s,rand){const p=s.turn;if(s.phase==='draw'){const c=s.discard.at(-1),options=choices(s,p);const pickup=s.variant==='banakil'?!!c&&(groups(s,[...s.hands[p],c]).some(g=>g.ids.includes(c.id))||s.opened[p]&&s.melds.some(g=>g.owner%2===p%2&&analyze(s,[...g.cards,c]))):options.some(x=>x.id==='draw:discard');return act(s,p,pickup?'draw:discard':'draw:stock',rand);}if(s.phase==='discardFirst')return discard(s,p,s.hands[p].at(-1).id);if(s.phase==='meld'){
- if(!s.opened[p]&&!(s.variant==='concan'&&s.concanDeclared?.[p])){const packs=opening(s,p);if(packs){packs.forEach(ids=>stage(s,p,ids));commit(s,p);}}
+ if(!s.opened[p]){const declared=s.variant==='concan'&&s.concanDeclared?.[p];const packs=declared?committedConcanOpening(s,s.hands[p]):opening(s,p);if(packs){packs.forEach(ids=>stage(s,p,ids));commit(s,p);}}
  if(s.phase==='roundEnd'||s.phase==='over')return s;
  if(s.opened[p]){
   let group=groups(s,s.hands[p]).find(g=>s.variant==='banakil'?![2].includes(s.hands[p].length-g.ids.length):g.ids.length<s.hands[p].length);if(group){stage(s,p,group.ids);return s;}
