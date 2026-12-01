@@ -63,6 +63,19 @@ def main():
         assert page.locator('.sol-pile').count()==7
         assert page.locator('.foundation').count()==4
         assert page.locator('[data-action="sol-draw"]').count()==1
+        # Every face-up tableau card must stay inside the felt board at all
+        # screen sizes; clickability alone hides the historical CSS overlap.
+        metrics=page.evaluate("""()=>{
+          const board=document.querySelector('.solitaire-board').getBoundingClientRect();
+          const controls=document.querySelector('.sol-controls').getBoundingClientRect();
+          const visible=[...document.querySelectorAll('.sol-pile .playing-card')]
+            .map(c=>c.getBoundingClientRect());
+          return {bottom:board.bottom,controlsTop:controls.top,
+            lowestCard:Math.max(...visible.map(r=>r.bottom)),visible:visible.length};
+        }""")
+        assert metrics['visible']>=7,('missing face-up tableau cards',w,metrics)
+        assert metrics['lowestCard']<=metrics['bottom']+1,('tableau overlaps controls',w,metrics)
+        assert metrics['controlsTop']>=metrics['bottom']-2,('controls overlap board',w,metrics)
         result['viewports'].append({'width':w,'height':h,'PASS':True})
        OUT.mkdir(parents=True,exist_ok=True)
        for w,h,name in [(1366,900,'desktop'),(390,844,'mobile')]:

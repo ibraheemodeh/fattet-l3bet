@@ -500,3 +500,9 @@ body[data-page="game"][data-active-game="kasra-partner"] .result-scores b{
  * real Chromium/Edge, not merely via forced automation clicks. */
 .solitaire-board{position:relative;z-index:0}
 .solitaire-board + .sol-controls{position:relative;z-index:2;isolation:isolate}
+
+/* An intentionally generic later rule sets body[data-page=game] .playing-card
+ * to position:relative. Solitaire tableau cards MUST override it; otherwise
+ * their inline top offsets become static-position offsets after the empty-pile
+ * button and the last column spills over the action controls. */
+body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;left:0}
