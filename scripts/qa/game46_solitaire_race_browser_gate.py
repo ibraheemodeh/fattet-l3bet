@@ -53,7 +53,7 @@ def main():
       page.locator('[data-new-sol-mode="duel"]').click()
       s=state(page);verify(s)
       assert '04:00' in page.locator('.sol-timer').inner_text()
-      assert 'معادلة جواكر' in page.locator('.sol-mode-note').inner_text()
+      assert 'نظام نقاط جواكر' in page.locator('.sol-mode-note').inner_text()
       if number==1:
        for w,h in SIZES:
         page.set_viewport_size({'width':w,'height':h})
