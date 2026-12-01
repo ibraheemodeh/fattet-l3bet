@@ -35,16 +35,33 @@ jobs:
             }
             core.info('Latest protected SHA: ' + newest);
             core.info('Superseded runs found: ' + stale.size);
-            let requested = 0, skipped = 0, failed = 0;
+            let requested = 0, skipped = 0, deferred = 0, failed = 0;
             for (const run of stale.values()) {
-              try {
-                await github.rest.actions.cancelWorkflowRun({owner, repo, run_id:run.id});
-                requested++;
-              } catch (error) {
-                if ([404,409,422].includes(error.status)) { skipped++; }
-                else { failed++; core.warning('Cancel ' + run.id + ': ' + error.message); }
+              for (let attempt=0;attempt<3;attempt++) {
+                try {
+                  await github.rest.actions.cancelWorkflowRun({owner, repo, run_id:run.id});
+                  requested++;break;
+                } catch (error) {
+                  const status = Number(error.status)||0;
+                  if ([404,409,422].includes(status)) { skipped++;break; }
+                  if (status===429 || status>=500) {
+                    if (attempt<2) {
+                      core.warning('Retry transient GitHub cancellation '+run.id+' after HTTP '+status);
+                      await new Promise(resolve => setTimeout(resolve, 700*(attempt+1)));
+                      continue;
+                    }
+                    deferred++;
+                    core.warning('Temporary GitHub API failure cancelling '+run.id+': '+error.message+
+                      '; defer this cleanup, do not fail validated code CI.');
+                    break;
+                  }
+                  failed++;
+                  core.warning('Non-retriable cancellation problem for '+run.id+
+                    ' HTTP '+status+': '+error.message);
+                  break;
+                }
               }
               await new Promise(resolve => setTimeout(resolve, 220));
             }
-            core.info(JSON.stringify({newest, examined:stale.size, cancelRequested:requested, skipped, failed}));
-            if (failed) core.setFailed('Some stale runs could not be cancelled; check Actions permissions and logs.');
+            core.info(JSON.stringify({newest, examined:stale.size, cancelRequested:requested, skipped, deferred, failed}));
+            if (failed) core.setFailed('Non-transient cancellation failure; inspect Actions permissions.');
