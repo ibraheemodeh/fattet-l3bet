@@ -83,9 +83,8 @@ function tick(s,now=Date.now()){
 function stop(s,p,reason,now){
  const player=s.boards[p];if(player.done)return s;
  player.done=true;player.reason=reason;
- // Only a completed board receives the remaining-second bonus.
- // The published scoring rule awards one point per remaining second.
- // Freeze that bonus when the player's run ends, including life exhaustion.
+ // The published rule awards one point per second still available.
+ // Freeze the bonus when this participant's run ends (solved or out of lives).
  player.bonus=s.timeRemaining;
  player.totalScore=player.score+player.bonus;
  return decide(s);
