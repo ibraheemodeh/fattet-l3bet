@@ -4,9 +4,12 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - 'src/engines/puzzles.js'
+      - 'src/engines/mines-duel.js'
+      - 'src/index.html'
       - 'src/app.js'
       - 'test/game50-mines-*.test.cjs'
       - 'scripts/qa/game50_mines_offline_browser_gate.py'
+      - 'scripts/qa/game50_mines_duel_browser_gate.py'
       - '.github/workflows/game50-mines-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
@@ -26,7 +29,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 independent Mines score sessions, board invariants and time rules
-        run: node --test test/game50-mines-500-seeded-independent-score.test.cjs test/mines-five-minute-timed-practice.test.cjs test/jawaker-minesweeper-core.test.cjs test/jawaker-minesweeper-invariants.test.cjs
+        run: node --test test/game50-mines-500-seeded-independent-score.test.cjs test/mines-five-minute-timed-practice.test.cjs test/jawaker-minesweeper-core.test.cjs test/jawaker-minesweeper-invariants.test.cjs test/game50-mines-duel-local.test.cjs test/game50-mines-duel-ui.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
@@ -48,7 +51,9 @@ jobs:
       - name: Two complete five-minute HTML sessions, 13 screens and native persistence (Chromium)
         env:
           QA_BROWSER: chromium
-        run: python scripts/qa/game50_mines_offline_browser_gate.py
+        run: |
+          python scripts/qa/game50_mines_offline_browser_gate.py
+          python scripts/qa/game50_mines_duel_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -75,7 +80,9 @@ jobs:
       - name: Two complete five-minute HTML sessions, 13 screens and native persistence (Edge)
         env:
           QA_BROWSER: edge
-        run: python scripts/qa/game50_mines_offline_browser_gate.py
+        run: |
+          python scripts/qa/game50_mines_offline_browser_gate.py
+          python scripts/qa/game50_mines_duel_browser_gate.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
