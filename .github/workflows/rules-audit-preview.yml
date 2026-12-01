@@ -24,6 +24,8 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Auction-variants JSON reload and Batak round-setting regression preflight
+        run: node --test test/game44-batak-configurable-rounds.test.cjs test/full-match-auction-variants.test.cjs
       - run: npm run build:web
       - run: npm test
       - name: Validate standalone HTML and 50 catalog entries
@@ -42,7 +44,7 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/game"
           cp dist/Fattet-L3bet.html "$RUNNER_TEMP/game/Fattet-L3bet.html"
-          printf '%s\n' '# فتة لعبت — نسخة تدريب القواعد' 'افتح Fattet-L3bet.html في Chrome أو Edge بدون اتصال إنترنت.' 'هذا الإصدار تجريبي ولا يدعي مطابقة كل قواعد جواكر بنسبة 100%.' > "$RUNNER_TEMP/game/README.md"
+          printf '%s\n' '# فتة لعبت — نسخة تدريب القواعد' 'افتح Fattet-L3bet.html في Chrome أو Edge بدون اتصال إنترنت.' 'هذا الإصدار تجريبي ولا يدعي مطابقة كل قواعد جواكر بنسبة 100%.' "Tested source SHA: $GITHUB_SHA" "GitHub Actions run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" > "$RUNNER_TEMP/game/README.md"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin rules-audit-preview:refs/remotes/origin/rules-audit-preview || true
@@ -52,3 +54,19 @@ jobs:
           git add Fattet-L3bet.html README.md
           git commit -m "Tested 50-game rules-audit offline preview"
           git push --force-with-lease origin HEAD:refs/heads/rules-audit-preview
+
+      - name: Publish only fully tested HTML to existing gh-pages branch
+        shell: bash
+        run: |
+          # Never touch main; preserve gh-pages history and refuse a non-fast-forward publish.
+          git fetch origin gh-pages:refs/remotes/origin/gh-pages
+          git switch --detach refs/remotes/origin/gh-pages
+          cp "$RUNNER_TEMP/game/Fattet-L3bet.html" index.html
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "Published site already matches verified offline HTML."
+            exit 0
+          fi
+          git commit -m "publish(pages): tested web preview from ${GITHUB_SHA}"
+          git push origin HEAD:refs/heads/gh-pages
+          echo "Updated gh-pages/index.html at source $GITHUB_SHA"
