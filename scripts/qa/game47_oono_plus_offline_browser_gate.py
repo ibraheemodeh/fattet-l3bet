@@ -1,7 +1,7 @@
-"""Game47 Jawaker OONO Plus HTML 4-seat Chromium/Edge acceptance.
+"""Game47 Jawaker OONO Plus 2/3/4-seat Chromium/Edge acceptance.
 https://blog.jawaker.com/oonoplus-rules/
 https://blog.jawaker.com/en/oonoplus-rules-en/
-Two complete original DOM matches in both browsers, 108 cards,
+Three complete original DOM matches (4, 2 and 3 seats) in both browsers, 108 cards,
 7 cards each, announce, color picker, native localStorage, 13 viewports.
 """
 import http.server,json,os,pathlib,socketserver,threading
@@ -28,8 +28,8 @@ def score(c):
  return int(v) if v.isdigit() else 50 if c['color']=='wild' else 20
 def check(s):
  assert s and s['kind']=='oono' and s['variant']=='oono-plus'
- assert len(s['hands'])==4 and s['turn'] in (0,1,2,3)
- assert s['dealer'] in (0,1,2,3) and s['turn'] in (0,1,2,3)
+ assert len(s['hands']) in (2,3,4) and 0<=s['turn']<len(s['hands'])
+ assert 0<=s['dealer']<len(s['hands']) and 0<=s['turn']<len(s['hands'])
  assert s['phase'] in ('play','color','over')
  assert s['color'] in COLORS and s['direction'] in (-1,1)
  assert s['debt']>=0 and s['debt']%2==0
@@ -51,7 +51,7 @@ def main():
   with sync_playwright() as pw:
    browser=pw.chromium.launch(channel='msedge',headless=True) if BROWSER=='edge' else pw.chromium.launch(headless=True)
    try:
-    for match,part in ((1,7),(2,13)):
+    for match,part,players in ((1,7,4),(2,13,2),(3,17,3)):
      ctx=browser.new_context(viewport={'width':1366,'height':900},locale='ar')
      page=ctx.new_page();page.clock.install()
      seed=4701+part*1009
@@ -62,9 +62,18 @@ def main():
       page.locator('[data-page="library"]').first.click()
       page.locator('[data-launch="oono-plus"]').first.click()
       s=state(page);check(s)
-      assert s['phase']=='play' and s['turn']==(s['dealer']+1)%4
-      assert [len(h) for h in s['hands']]==[7]*4
-      assert len(s['stock'])==79 and len(s['discard'])==1
+      assert len(s['hands'])==4, 'default still four seats'
+      if players!=4:
+       # Change seats using actual visible UI and explicit confirmation.
+       page.locator('[data-oono-players="%d"]'%players).click()
+       assert page.locator('#dialog').is_visible()
+       assert len(state(page)['hands'])==4, 'confirmation bypassed active match preservation'
+       page.locator('[data-new-oono-players="%d"]'%players).click()
+       s=state(page);check(s)
+       assert page.locator('[data-oono-players="%d"]'%players).get_attribute('aria-pressed')=='true'
+      assert s['phase']=='play' and s['turn']==(s['dealer']+1)%players
+      assert [len(h) for h in s['hands']]==[7]*players
+      assert len(s['stock'])==108-7*players-1 and len(s['discard'])==1
       assert s['discard'][0]['color']!='wild'
       if match==1:
        for w,h in VIEWPORTS:
@@ -138,7 +147,7 @@ def main():
       assert s['phase']=='over' and len(saved(page).get('records',[]))==1
       assert human>=3 and botTurns>=3 and reloads==2,(human,botTurns,reloads,match)
       assert not errors,errors
-      result['games'].append({'match':match,'humanClicks':human,'botTurns':botTurns,
+      result['games'].append({'match':match,'players':players,'humanClicks':human,'botTurns':botTurns,
        'announced':announces,'draws':draws,'wildColorPicks':colorPickers,
        'challenges':challenges,'reloads':reloads,'scores':s['scores'],
        'winners':s['winners'],'PASS':True})
@@ -146,7 +155,7 @@ def main():
       result['errors']+=errors;ctx.close()
    finally:browser.close()
  finally:srv.shutdown();srv.server_close()
- assert len(result['games'])==2 and len(result['viewports'])==13 and not result['errors']
+ assert len(result['games'])==3 and len(result['viewports'])==13 and not result['errors']
  print(json.dumps(result,ensure_ascii=False,indent=2))
- print('PASS Game47 OONO Plus four-seat Chromium Edge 108-card games with 13 viewports and native save')
+ print('PASS Game47 OONO Plus 4/2/3-seat Chromium Edge 108-card games with 13 viewports and native save')
 if __name__=='__main__':main()
