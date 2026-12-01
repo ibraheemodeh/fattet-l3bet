@@ -88,7 +88,7 @@ function endOracle(s,beforeScores,roundInfo){
  const shouldEnd=s.multiplier===5||Math.max(...s.scores)>=152;
  assert.equal(s.phase,shouldEnd?'over':'roundEnd');
  if(shouldEnd){
-  const w=s.multiplier===5?winner:s.scores[0]===s.scores[1]?null:s.scores[0]>s.scores[1]?0:1;
+  const w=s.multiplier===5?(sweep>=0?sweep:winner):s.scores[0]===s.scores[1]?null:s.scores[0]>s.scores[1]?0:1;
   assert.deepEqual(s.winners,w===null?[0,1,2,3]:[w,w+2]);
   assert.equal(s.draw,w===null);
  }
