@@ -76,3 +76,13 @@ The public Arabic rules explicitly say each safe square adds 10, each mine hit s
 - Verify the exact initially revealed common region and the precise in-app timing/eligibility of the +1-per-second bonus after life exhaustion.
 - Two real human clients, authoritative shared board, hidden-mine isolation, HTTPS, reconnect, anti-cheat/security/load tests and physical mobile UX remain outstanding.
 - Keep `fullAccepted=false`; the verified scope is a local two-seat CPU prototype only.
+
+## 2026-12-01 — persisted scoreboard regression closure
+**Latest code/test SHA:** `15ee73f4862d52997c914d7a1555d03fc872804d`.
+
+A further regression was found while reviewing the life-exit path: the participant's `boards[p].totalScore` was frozen correctly, but the derived persisted `s.scores` array could remain stale while the other participant continued. The engine now synchronizes the aggregate score before deciding whether the match is over. A seeded fixture verifies a player with two mine hits and 40 safe squares reaches a frozen total of 300 after the third hit and 200-second bonus; the other player remains active, the saved total does not decay, and the aggregate scoreboard remains `[300, 0]`.
+
+- Focused workflow [46692344904](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46692344904): **3/3 SUCCESS** (independent-rules, Chromium, Edge).
+- **27/27 Node tests PASS**, zero failures; includes the new persisted-aggregate-score regression.
+- Chromium and Edge: two local duel browser sessions each, 13 viewports, native reload and bot actions, zero JavaScript errors; timed solo browser regressions also passed.
+- The combined Games48–50 and full repository web-preview workflows are running separately on this SHA. Do not infer their completion from the focused Game50 success.
