@@ -33,7 +33,24 @@ All required non-Windows checks on source SHA `a07e1950d245db617743232dd39855182
 ## Explicit exclusions
 - Four-human online sessions, hosted HTTPS, external-network play, synchronization/reconnect, and production load/abuse testing.
 - Physical mobile-device UX sign-off.
-- Non-default round-count configuration.
+- 100% fidelity of the exact **Jawaker UI round-count choices**: the official published rule allows settings changes but does not specify which numeric choices appear in its app. The local UI offers 1, 3, 5, 10 with explicit user confirmation.
 - A claim of 100% parity with proprietary or undocumented Jawaker behavior.
 
 **Decision:** `FINAL_ACCEPTED_OFFLINE_WEB` for source SHA `a07e1950d245db617743232dd3985518299a94ea` only. `fullAccepted=false` remains intentional.
+
+## December 1 continuation — selectable round count
+
+Source code/test SHA **`dae92ece2126a07e36474345bff39e98a0accc09`**, [focused Game44 workflow 46714549502](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46714549502).
+
+The official Turkish article above explicitly says the default is **five rounds** and that this can be changed in settings. Previously `src/engines/auction.js` hard-coded `round>=5` at finish. The current engine uses `s.roundLimit??5` at the sole Batak endpoint, preserves the default, validates integer counts 1–20, and retains the setting in JSON save/resume.
+
+The original `src/app.js` now exposes local selection of **1, 3, 5, or 10 rounds**, requires confirmation before replacing a saved game, shows the progress as `round / total`, and preserves the selected count after Restart. The concrete buttons are local design choices, *not* claims of pixel-for-pixel Jawaker settings parity.
+
+- `test/game44-batak-configurable-rounds.test.cjs`: passed source-pinned engine+DOM tests for both selected and legacy saves, round endpoints, full hand conservation, confirmation/cancel and restart.
+- Legacy Batak games without `roundLimit` still use 5.
+- Existing 500 full five-round seeded independent rules tests and forced-four-bid regressions succeeded in the same workflow.
+- Real **Edge** actual HTML: **5-round default** and **3-round selected** sessions both completed; 13 viewport sizes and browser-native localStorage reload checks passed.
+- Real **Chromium** actual HTML: pending when this section was first authored; inspect the linked workflow and do not claim success if incomplete.
+- 50-game standalone HTML download publication is separately gated by full all-repository tests, not this Game44-only success.
+
+**Explicitly not certified:** entire Jawaker app appearance, its exact selectable round-count list, multiplayer infrastructure, real-device UX, and unpublished or proprietary mechanics. `fullAccepted=false` throughout the 50-game ledger.
