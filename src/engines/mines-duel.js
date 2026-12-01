@@ -84,7 +84,9 @@ function stop(s,p,reason,now){
  const player=s.boards[p];if(player.done)return s;
  player.done=true;player.reason=reason;
  // Only a completed board receives the remaining-second bonus.
- player.bonus=reason==='solved'?s.timeRemaining:0;
+ // The published scoring rule awards one point per remaining second.
+ // Freeze that bonus when the player's run ends, including life exhaustion.
+ player.bonus=s.timeRemaining;
  player.totalScore=player.score+player.bonus;
  return decide(s);
 }
@@ -101,7 +103,9 @@ function open(s,p,i,now=Date.now()){
   player.score=(player.opened-player.initialOpened)*10-player.hits*100;
   if(player.opened===LENGTH-MINES)stop(s,p,'solved',now);
  }
- return sync(s);
+ // A finished opponent's saved score can be overtaken by this very move.
+ // Resolve immediately rather than waiting for the next one-second clock tick.
+ return decide(sync(s));
 }
 function flag(s,p,i,now=Date.now()){
  tick(s,now);
