@@ -4,6 +4,8 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
       - 'src/app.js'
       - 'src/index.html'
       - 'src/styles.css'
