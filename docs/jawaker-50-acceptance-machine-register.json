@@ -1223,11 +1223,11 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "OFFLINE WEB ONLY: 8/8 non-Windows GitHub check-runs SUCCESS at exact source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 (Windows skipped). 500 seeded full chess games and separate independent python-chess 500-match legal move-by-move oracle passed; Jawaker 600-second time/insufficient-material golden fixtures PASS; Chromium and Edge real DOM complete matches, 13 viewport sizes, native localStorage PASS; npm run build:web PASS; 938/938 npm test PASS in three independent CI routes. Official Jawaker Arabic and English references pinned. No 100% unpublished-rules, online multiplayer, HTTPS, external-network, public multiplayer draw negotiation, or Windows acceptance claim.",
+      "reviewNotes": "OFFLINE WEB ONLY: 8/8 non-Windows GitHub check-runs SUCCESS at exact source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 (Windows skipped). 500 seeded full chess games and separate independent python-chess 500-match legal move-by-move oracle passed; Jawaker 600-second time/insufficient-material golden fixtures PASS; Chromium and Edge real DOM complete matches, 13 viewport sizes, native localStorage PASS; npm run build:web PASS; 938/938 npm test PASS in three independent CI routes. Official Jawaker Arabic and English references pinned. No 100% unpublished-rules, online multiplayer, HTTPS, external-network, public multiplayer draw negotiation, or Windows acceptance claim. 2026-12-01 source check: Chess original 3/3 browser/rules CI SUCCESS run 46722812150 and separate oracle SUCCESS run 46722812167, both exact 72f55a32. Prior 'no source-pinned 3/3' caveat was stale and corrected; online mutual human draw and server timers are still unverified.",
       "unverifiedMechanics": [
         "Chess local bot acceptance of a draw offer uses a documented heuristic (only when materially behind late in the game), not a published official Jawaker computer policy.",
         "Official Jawaker public human-to-human draw offer mutual confirmation and online timers are not within offline bot acceptance; 3 offer maximum enforced on local human.",
-        "No source-pinned 3/3 GitHub CI pass yet on final clock/draw-offer/resignation GUI source."
+        "Three-job cross-browser offline Chess CI and independent Chess Oracle passed on source SHA 72f55a32fb8eec6ba692ea42bbd56f3bce668bb6; this does not prove the unimplemented online human draw negotiation, live server clock synchronization or proprietary UX."
       ],
       "verifiedAt": "2026-11-30",
       "acceptanceSourceSha": "47e2b152ed2ae55670af67aab70fbb37b7595ae1",
@@ -1242,7 +1242,11 @@
         "independentFullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413253924",
         "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15375697311",
         "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15374782908",
-        "report": "docs/GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+        "report": "docs/GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "latestThreeJobCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812150",
+        "latestIndependentOracleCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812167",
+        "latestOfflineCIExactSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+        "latestOfflineCIStatus": "3/3 Chess Chromium, Edge and independent rules SUCCESS; separate Chess independent oracle SUCCESS"
       }
     },
     {
@@ -1684,10 +1688,10 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA a07e1950d245db617743232dd3985518299a94ea. Game44 independent oracle: 500 full five-round matches, 177237 actions, 2500 rounds, 32500 tricks, 5500 JSON restores, 1505 pass-penalty events; four dealer seats covered (120,127,128,125). Independent checks: forced dealer four, unscaled scoring, zero-trick pass penalty, follow suit and overtake. Real Chromium and Edge: two complete five-round matches per browser, 13 viewport sizes, 2 native localStorage reloads per match. Full npm test 1000/1000, security audit PASS, web build and offline HTML contract PASS (50 games, 460053 bytes, no external JS/CSS/runtime requests); chess cross-regression Chromium/Edge and independent 500-game suite PASS. Windows skipped by design. Four-human online, public hosted HTTPS, remote reconnect/load, physical mobile UX, and undocumented proprietary Jawaker behavior remain explicitly unaccepted.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA a07e1950d245db617743232dd3985518299a94ea. Game44 independent oracle: 500 full five-round matches, 177237 actions, 2500 rounds, 32500 tricks, 5500 JSON restores, 1505 pass-penalty events; four dealer seats covered (120,127,128,125). Independent checks: forced dealer four, unscaled scoring, zero-trick pass penalty, follow suit and overtake. Real Chromium and Edge: two complete five-round matches per browser, 13 viewport sizes, 2 native localStorage reloads per match. Full npm test 1000/1000, security audit PASS, web build and offline HTML contract PASS (50 games, 460053 bytes, no external JS/CSS/runtime requests); chess cross-regression Chromium/Edge and independent 500-game suite PASS. Windows skipped by design. Four-human online, public hosted HTTPS, remote reconnect/load, physical mobile UX, and undocumented proprietary Jawaker behavior remain explicitly unaccepted. 2026-12-01 correction to stale caveat: browser GUI options 1/3/5/10 are implemented, selected duration persists through restart/JSON save. Focused 3/3 run 46714549502 SUCCESS at dae92ece; complete web build run 46722812211 SUCCESS 1108/1108 at 72f55a32. This is local configurable-duration acceptance, NOT certified exact Jawaker settings selector.",
       "unverifiedMechanics": [
         "Official Jawaker rules article is Turkish (the URL path contains /en/); no independently verified Arabic-language official Batak rules article was located.",
-        "Changing the default five-round game length has not been verified or implemented in the offline UI.",
+        "Five-round default is preserved, while 1/3/5/10-round settings now work in the local HTML; their exact correspondence to Jawaker's proprietary selectable values/menu is not independently verified.",
         "Four-real-human online play, hosted HTTPS, remote synchronization/reconnect, external-network isolation, production abuse/load, physical-device UX, and proprietary Jawaker content parity are outside offline acceptance."
       ],
       "acceptanceSourceSha": "a07e1950d245db617743232dd3985518299a94ea",
@@ -1708,7 +1712,10 @@
           "result": "3/3 focused GitHub workflow jobs SUCCESS",
           "url": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46714549502",
           "covered": "Batak 1/3/5/10-round setting, legacy default five, original GUI restart, real Chromium and Edge full 5- and 3-round HTML matches with save/reload",
-          "disclaimer": "Does not certify Jawaker's proprietary settings list or network multiplayer."
+          "disclaimer": "Does not certify Jawaker's proprietary settings list or network multiplayer.",
+          "releaseVerifiedSourceSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+          "releaseGate": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812211",
+          "releaseGateResult": "SUCCESS: 1108/1108 npm tests, 50-game standalone HTML published to gh-pages and offline-preview"
         }
       },
       "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046"
