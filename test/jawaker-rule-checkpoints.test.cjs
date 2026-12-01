@@ -79,13 +79,18 @@ test('Jawaker Baloot: 100 project K-Q-J-10 is valid in hukm only and five-card 1
 });
 
 
-test('Jawaker Ronda: final dealer 12 rewards dealer, final 1 rewards opponent, and ordinary throw has no special bonus',()=>{
- const example=(rank)=>{const s=Ronda.create();s.turn=s.dealer;s.stock=[];s.hands=[[],[]];s.hands[s.dealer]=[{id:'H'+rank,s:'H',r:rank}];s.table=[{id:'C6',s:'C',r:6}];s.captured=[[],[]];s.lastCapture=null;s.last=null;s.chain=null;s.bonus=[0,0];return s;};
- let s=example(12);Ronda.play(s,s.dealer,'H12');assert.equal(s.phase,'over');assert.equal(s.bonus[s.dealer],5);assert.equal(s.bonus[1-s.dealer],0);
+test('Jawaker Ronda: last dealer 12 must capture for Rey +5; AS capture and ANY miss give rival +5',()=>{
+ const example=(rank,tableRank=rank)=>{const s=Ronda.create();s.turn=s.dealer;s.stock=[];s.hands=[[],[]];s.hands[s.dealer]=[{id:'H'+rank,s:'H',r:rank}];s.table=[{id:'C'+tableRank,s:'C',r:tableRank},{id:'D4',s:'D',r:4}];s.captured=[[],[]];s.lastCapture=null;s.last=null;s.chain=null;s.bonus=[0,0];return s;};
+ // A 12 must actually capture something: a discarded 12 does not earn Rey.
+ let s=example(12);Ronda.play(s,s.dealer,'H12');assert.equal(s.phase,'over');assert.equal(s.last.picked.length,2);assert.equal(s.bonus[s.dealer],5);assert.equal(s.bonus[1-s.dealer],0);
+ // A last capture with Ace awards the opponent +5, no Maysa with 4 left on table.
  s=example(1);Ronda.play(s,s.dealer,'H1');assert.equal(s.phase,'over');assert.equal(s.bonus[1-s.dealer],5);assert.equal(s.bonus[s.dealer],0);
+ // An ordinary last CAPTURE does not earn either special five-point bonus.
  s=example(5);Ronda.play(s,s.dealer,'H5');assert.equal(s.phase,'over');assert.deepEqual(s.bonus,[0,0]);
+ // ANY last dealer throw which fails to capture gives the opponent +5.
+ s=example(12,6);Ronda.play(s,s.dealer,'H12');assert.equal(s.phase,'over');assert.deepEqual(s.bonus,[5,0]);
+ s=example(5,6);Ronda.play(s,s.dealer,'H5');assert.equal(s.phase,'over');assert.deepEqual(s.bonus,[5,0]);
 });
-
 
 test('Jawaker Tarneeb: score contract success, failed contract, and announced/unannounced sweeps',()=>{
  const sample=(bid,tricks)=>({kind:'tarneeb',phase:'collect',turn:0,bidder:0,bid,target:61,tricks:[tricks,13-tricks],scores:[0,0],history:[],round:1,trump:'S'});
