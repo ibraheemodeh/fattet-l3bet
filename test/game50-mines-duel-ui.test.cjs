@@ -151,3 +151,59 @@ test('Game50 duel final result panel shows actual scores of both players, not on
  assert.match(panel.textContent,/الكمبيوتر/);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Game50 Mines accessible descriptions distinguish closed, open, flagged and end-of-game mines',()=>{
+ const h=harness();startDuel(h);
+ const s=h.state();
+ const closedIdx=s.boards[0].cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
+ const mineIdx=s.boards[0].cells.findIndex(c=>!c.open&&c.mine);
+ const openIdx=s.boards[0].cells.findIndex(c=>c.open&&!c.mine);
+ assert.ok(closedIdx>=0&&mineIdx>=0&&openIdx>=0);
+ const label=i=>h.document.querySelector('[data-mine="'+i+'"]').getAttribute('aria-label');
+ const hidden=label(closedIdx);
+ assert.match(hidden,/مربع \d+، مغلق/);
+ assert.doesNotMatch(hidden,/الألغام المجاورة|لغم مكشوف|لغم ظاهر/,'do not leak hidden numbers or mine locations');
+ assert.equal(label(openIdx),'مربع '+(openIdx+1)+'، مفتوح، الألغام المجاورة '+s.boards[0].cells[openIdx].n);
+ h.click('[data-action="flag-mode"]');
+ h.click('[data-mine="'+closedIdx+'"]');
+ assert.equal(label(closedIdx),'مربع '+(closedIdx+1)+'، عليه علم');
+ h.click('[data-action="flag-mode"]');
+ h.click('[data-mine="'+s.boards[0].cells.findIndex((c,i)=>i!==closedIdx&&!c.open&&!c.mine&&!c.flag)+'"]');
+ const after=h.state();
+ const newly=after.boards[0].cells.findIndex((c,i)=>i!==openIdx&&c.open&&!c.mine);
+ assert.ok(newly>=0);
+ assert.equal(label(newly),'مربع '+(newly+1)+'، مفتوح، الألغام المجاورة '+after.boards[0].cells[newly].n);
+ h.eval('active.state.deadlineAt=Date.now()-1100;save();render();');
+ assert.equal(h.tick(),true);
+ assert.match(label(mineIdx),/لغم ظاهر بعد انتهاء المباراة/);
+ assert.deepEqual(h.errors,[]);
+});
+test('Game50 solo classic, timed practice and flags have non-leaking mine button accessibility labels',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="mines"]');
+ assert.equal(h.state().variant,'classic');
+ assert.ok([...h.document.querySelectorAll('.mine-grid .mine-cell')].every(e=>/، مغلق$/.test(e.getAttribute('aria-label'))));
+ h.click('[data-action="mines-mode"]');
+ h.click('[data-action="mines-timed"]');
+ h.click('[data-new-mines-mode="timed"]');
+ const s=h.state();
+ const closed=s.cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
+ const mine=s.cells.findIndex(c=>!c.open&&c.mine);
+ h.click('[data-action="flag-mode"]');
+ h.click('[data-mine="'+closed+'"]');
+ assert.match(h.document.querySelector('[data-mine="'+closed+'"]').getAttribute('aria-label'),/عليه علم$/);
+ h.click('[data-action="flag-mode"]');
+ h.click('[data-mine="0"]');
+ const after=h.state();
+ for(let i=0;i<after.cells.length;i++){
+  const c=after.cells[i],el=h.document.querySelector('[data-mine="'+i+'"]'),label=el.getAttribute('aria-label');
+  if(c.open&&!c.mine)assert.equal(label,'مربع '+(i+1)+'، مفتوح، الألغام المجاورة '+c.n);
+  else if(c.flag)assert.match(label,/عليه علم$/);
+  else assert.match(label,/، مغلق$/);
+ }
+ h.eval('active.state.deadlineAt=Date.now()-1100;save();render();');
+ assert.equal(h.tick(),true);
+ assert.match(h.document.querySelector('[data-mine="'+mine+'"]').getAttribute('aria-label'),/لغم ظاهر بعد انتهاء المباراة/);
+ assert.deepEqual(h.errors,[]);
+});

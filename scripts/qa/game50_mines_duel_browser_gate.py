@@ -55,6 +55,8 @@ def main():
       assert page.locator('.mine-grid-practice .mine-cell').count()==250
       assert page.locator('.mine-grid-practice .mine-cell:not(.opened)[data-n]').count()==0, 'hidden cell metadata leaks numbers'
       assert page.locator('.mine-grid-practice .mine-cell.opened:not([data-n])').count()==0, 'opened numbers missing'
+      assert page.locator('.mine-grid-practice .mine-cell:not(.opened):not([aria-label$="، مغلق"])').count()==0, 'closed cell label must be blind'
+      assert page.locator('.mine-grid-practice .mine-cell.opened:not([aria-label*="الألغام المجاورة"])').count()==0, 'opened cells need spoken clue'
       if attempt==1:
        for w,h in SIZES:
         page.set_viewport_size({'width':w,'height':h})
