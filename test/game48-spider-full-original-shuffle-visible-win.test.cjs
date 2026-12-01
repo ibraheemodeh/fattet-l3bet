@@ -26,7 +26,7 @@ test('Game48: 20 additional shuffled deals exercise visible-only legal play with
  for(let seed=1;seed<=20;seed++){
   const r=trace(seed);
   assert.equal(new Set(r.initial.split('|')).size,104);
-  assert.equal(r.actions.length,r.checked);
+  assert.ok(r.checked>=r.actions.length&&r.checked<=r.actions.length+1,'one final no-legal-action check may terminate a stuck deal without adding an action');
   assert.ok(r.completed>=0&&r.completed<=8);
   assert.equal(r.unique,104);
   assert.ok(r.moves>=0&&r.draws>=0&&r.draws<=5);
