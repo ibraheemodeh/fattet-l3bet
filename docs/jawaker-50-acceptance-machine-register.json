@@ -1586,8 +1586,12 @@
         "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533915042",
         "offlineHtmlPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902015",
         "verifiedSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
-        "report": "docs/GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
-      }
+        "report": "docs/GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184",
+        "pinnedAcceptanceRunVerifiedSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184"
     },
     {
       "number": 44,
@@ -1629,8 +1633,19 @@
         "fullPreviewAndWebBuildRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511040",
         "chessSharedEngineRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536510895",
         "verifiedSha": "a07e1950d245db617743232dd3985518299a94ea",
-        "report": "docs/GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
-      }
+        "report": "docs/GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046",
+        "pinnedAcceptanceRunVerifiedSha": "a07e1950d245db617743232dd3985518299a94ea",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "configurableRoundLocalRegression": {
+          "testSha": "dae92ece2126a07e36474345bff39e98a0accc09",
+          "result": "3/3 focused GitHub workflow jobs SUCCESS",
+          "url": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46714549502",
+          "covered": "Batak 1/3/5/10-round setting, legacy default five, original GUI restart, real Chromium and Edge full 5- and 3-round HTML matches with save/reload",
+          "disclaimer": "Does not certify Jawaker's proprietary settings list or network multiplayer."
+        }
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046"
     },
     {
       "number": 45,
@@ -1674,8 +1689,12 @@
         "independentChessRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776109",
         "browserEvidenceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
         "verifiedSha": "33068729fea6fac7441fd188f329069144dfc5c7",
-        "report": "docs/GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
-      }
+        "report": "docs/GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "pinnedAcceptanceRunVerifiedSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162"
     },
     {
       "number": 46,
@@ -1728,8 +1747,12 @@
         "latestRaceUiFocusedStatus": "SUCCESS",
         "localCpuNoPlayFixSourceSha": "9176e43e94a712c7b919ced617769370734228fe",
         "localCpuNoPlayFixFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46670470904",
-        "localCpuNoPlayFixStatus": "SUCCESS"
-      }
+        "localCpuNoPlayFixStatus": "SUCCESS",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670",
+        "pinnedAcceptanceRunVerifiedSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670"
     },
     {
       "number": 47,
@@ -1779,8 +1802,12 @@
         "localTwoThreeFourSeatSourceSha": "21e88ba7321150708f22379dca751eb8e198a076",
         "localSeatSelectorTests": "3/3 PASS, original app DOM, confirmation/cancel, 108-card conservation, 2-seat persisted reload",
         "localSeatModeChromium": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation",
-        "localSeatModeEdge": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation"
-      }
+        "localSeatModeEdge": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291",
+        "pinnedAcceptanceRunVerifiedSha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291"
     },
     {
       "number": 48,
@@ -1840,8 +1867,12 @@
         "visiblePolicy256All3Green": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46679006718",
         "visiblePolicy256Combined484950": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46679006413",
         "visiblePolicy256Artifact": "game48-spider-visible-policy-seed256",
-        "visiblePolicy256Summary": "1 of 256 consecutive PRNG seeds won by a simple face-up-only QA policy (111), 134280 actions, 134306 masked decision checks, histogram [32,54,67,67,29,2,4,0,1]. It is NOT a solvability rate or official score parity."
-      }
+        "visiblePolicy256Summary": "1 of 256 consecutive PRNG seeds won by a simple face-up-only QA policy (111), 134280 actions, 134306 masked decision checks, histogram [32,54,67,67,29,2,4,0,1]. It is NOT a solvability rate or official score parity.",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
     },
     {
       "number": 49,
@@ -1892,8 +1923,12 @@
         "fullRegressionStatus": "SUCCESS",
         "combinedLogicTests": 112,
         "focusedDiceDrawAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46667124163",
-        "automaticPracticeUIDiceSha": "6b77e1df8a8cab1c7731842727ec0913a84df6dd"
-      }
+        "automaticPracticeUIDiceSha": "6b77e1df8a8cab1c7731842727ec0913a84df6dd",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
     },
     {
       "number": 50,
@@ -1948,8 +1983,12 @@
         "duelFocusedTests": 23,
         "duelSeededMatches": 250,
         "duelBrowsers": "Chromium and Edge: two real HTML sessions per browser, 13 viewport sizes, scoring move + bot action",
-        "duelAcceptanceScope": "LOCAL_TWO_SEAT_CPU_PROTOTYPE_TESTED; not Jawaker multiplayer parity"
-      }
+        "duelAcceptanceScope": "LOCAL_TWO_SEAT_CPU_PROTOTYPE_TESTED; not Jawaker multiplayer parity",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
     }
   ],
   "decisionDate": "2026-11-30"
