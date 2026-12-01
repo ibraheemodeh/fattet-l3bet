@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Syrian 41 offline acceptance; no server.
+"""Syrian 41 offline acceptance; no game server (Chromium and Edge).
 Usage: python test/e2e/syrian41_browser_gate.py dist/Fattet-L3bet.html
 Install: pip install playwright; python -m playwright install chromium
 Optional: CHROMIUM_BIN=/usr/bin/chromium
@@ -106,6 +106,8 @@ def main():
         options={'headless':True,'args':['--no-sandbox']}
         if os.environ.get('CHROMIUM_BIN'):
             options['executable_path']=os.environ['CHROMIUM_BIN']
+        if os.environ.get('QA_BROWSER')=='edge' and not os.environ.get('CHROMIUM_BIN'):
+            options['channel']='msedge'
         browser=p.chromium.launch(**options)
         try:
             page,errors=new_page(browser,html,seed=817)
@@ -127,7 +129,7 @@ def main():
                 page.close()
         finally:
             browser.close()
-    print(json.dumps({'Syrian41 Chromium':'PASS','responsiveWidths':len(WIDTHS),
+    print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
                       'resume':'PASS','games':results},ensure_ascii=False))
 
 if __name__=='__main__':
