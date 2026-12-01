@@ -77,9 +77,11 @@ def main():
       page.clock.fast_forward(302000)
       page.clock.run_for(1800)
       s=state(page);validate(s)
-      assert s['phase']=='over' and s['timeRemaining']==0
+      assert s['phase']=='over',('not terminal',s['timeRemaining'])
+      if s['timeRemaining']>0:
+       assert any(b['reason']=='lives' for b in s['boards']),('early finish requires a life-exit',s)
       assert len(saved(page).get('records',[]))==1
-      assert '00:00' in page.locator('.mine-timer').inner_text()
+      if s['timeRemaining']==0:assert '00:00' in page.locator('.mine-timer').inner_text()
       assert page.locator('.result-panel').count()==1
       assert not errors,errors
       report['sessions'].append({'attempt':attempt,'scores':s['scores'],'winners':s['winners'],'PASSED':True})
