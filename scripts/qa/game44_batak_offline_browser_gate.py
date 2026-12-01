@@ -1,4 +1,4 @@
-"""Game44 Jawaker Batak offline HTML QA: Chromium and Edge, two complete matches
+"""Game44 Jawaker Batak HTML QA: each browser plays default 5 and custom 3 rounds
 per browser, all 13 viewports, native localStorage restoration.
 Official published Turkish rules: https://blog.jawaker.com/en/batak-rules/
 """
@@ -44,6 +44,15 @@ def main():
       page.locator('[data-page="library"]').first.click()
       page.locator('[data-launch="batak"]').first.click()
       verify(state(page))
+      expected_rounds=5 if match==1 else 3
+      assert state(page).get('roundLimit',5)==5
+      if match==2:
+       page.locator('[data-batak-rounds="3"]').first.click()
+       assert page.locator('#dialog').is_visible()
+       assert state(page)['roundLimit']==5, 'Batak changing duration bypassed confirmation'
+       page.locator('[data-new-batak-rounds="3"]').first.click()
+       assert state(page)['roundLimit']==3
+       assert page.locator('[data-batak-rounds="3"]').get_attribute('aria-pressed')=='true'
       if match==1:
        for w,h in SIZES:
         page.set_viewport_size({'width':w,'height':h})
@@ -85,13 +94,13 @@ def main():
        assert not errors,errors
       else:raise AssertionError('Game44 real browser match did not finish')
       s=state(page);verify(s)
-      assert s['phase']=='over' and s['round']==5 and reloads==2
+      assert s['phase']=='over' and s['round']==expected_rounds and s['roundLimit']==expected_rounds and reloads==2
       assert len(stored(page).get('records',[]))==1 and not errors
-      result['games'].append({'match':match,'actions':actions,'botSteps':bots,'reloads':reloads,'scores':s['scores'],'PASS':True})
+      result['games'].append({'match':match,'rounds':expected_rounds,'actions':actions,'botSteps':bots,'reloads':reloads,'scores':s['scores'],'PASS':True})
      finally:result['errors']+=errors;ctx.close()
    finally:browser.close()
  finally:server.shutdown();server.server_close()
  assert len(result['games'])==2 and len(result['viewports'])==13 and not result['errors']
  print(json.dumps(result,ensure_ascii=False,indent=2))
- print('PASS Game44 two complete Batak HTML matches, 13 viewports, localStorage in '+BROWSER)
+ print('PASS Game44 Batak full default-five and GUI-selected three-round HTML matches, 13 viewports, localStorage in '+BROWSER)
 if __name__=='__main__':main()
