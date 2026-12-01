@@ -7,6 +7,8 @@ on:
       - 'src/engines/dama.js'
       - 'test/game27-dama-500-seeded-independent-oracle.test.cjs'
       - 'test/game27-dama-forward-only-moves.test.cjs'
+      - 'test/game27-dama-two-kings-win.test.cjs'
+      - 'test/fifty.test.cjs'
       - 'scripts/qa/game27_dama_offline_browser_gate.py'
       - '.github/workflows/game27-dama-offline-acceptance.yml'
   workflow_dispatch:
@@ -24,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete Dama games with independent mandatory-max-capture and king oracle
-        run: node --test test/game27-dama-500-seeded-independent-oracle.test.cjs test/game27-dama-forward-only-moves.test.cjs
+        run: node --test test/game27-dama-500-seeded-independent-oracle.test.cjs test/game27-dama-forward-only-moves.test.cjs test/game27-dama-two-kings-win.test.cjs
       - run: npm run build:web
       - name: Full prior-game regression suite
         run: npm test
