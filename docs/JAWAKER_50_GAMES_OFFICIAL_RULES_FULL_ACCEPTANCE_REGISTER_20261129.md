@@ -2,7 +2,9 @@
 
 **قرار النطاق الأحدث 29 نوفمبر 2026:** الاعتماد النهائي المسموح الآن هو قبول الويب المحلي ضد الكمبيوتر لكل لعبة، وتأجيل HTTPS العام حتى بعد 50؛ فتح اللعبة 05 وترتيب الألعاب لاحقًا بعد إتمام اعتمادها المحلي. المتطلبات الشبكية أدناه محفوظة للمستقبل ولا تمنع التقدم. [الخطة الحالية](OFFLINE_50_GAMES_EXECUTION_PLAN_20261129.md).
 
-**تحديث 1 ديسمبر 2026:** سجّلنا **50/50 لعبة مقبولة في نطاق الويب المحلي فقط** بعد البوابات الموحدة واختبارات Chromium/Edge الموثقة على SHA `509b81b2d8a207b26985f430cff4cc20c0cdd04b`. هذا ليس اعتماد التطابق الكامل مع جواكر، ولا يوجد أي اعتماد `FULL_ACCEPTED_MULTIPLAYER_AND_BOTS` (0/50). الفحص العام `npm test` على المستودع لا يزال قيد التشغيل حين كتابة هذا التحديث، ولا يجوز الادعاء بأنه نجح بعد. ينطبق على الألعاب 48–50 نطاق التدريب المحلي المحدود فقط، لا الخريطة/التنافس الرسمي. يُرجع للتفاصيل في السجل الآلي وتقارير كل لعبة. لا تخلط قبول الويب المحلي ضد الكمبيوتر مع قبول شبكة المستخدمين العامة.\n\n**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126` بتاريخ 29 نوفمبر 2026. الوجود في القائمة أو كلمة `ready` يعني وجود مدخل بالواجهة، **ولا يعني مطابقة قوانين جواكر أو الاعتماد النهائي**.
+**تحديث 1 ديسمبر 2026 (مراجعة أدلة GitHub):** 50/50 لعبة مسجلة **معتمدة محليًا في النسخ التي اختُبرت فقط**، مقابل **0/50 اعتماد كامل لقواعد جواكر والشبكة العامة**. بوابة الألعاب 48–50 على SHA `703c15c7b0a4768580028068c54be47b3c1e1adc`: **112/112** اختبارًا منطقيًا وChromium/Edge جميعها PASS؛ الاختبارات الشاملة على SHA نفسه **1029/1029 PASS** وWeb Preview SUCCESS. تفاصيل القواعد غير المنشورة، مواقع الحية والسلم التجريبية، وأوضاع الفردي غير التنافسية لم تُعتمد كمطابقة 100%. [السجل الآلي](jawaker-50-acceptance-machine-register.json) هو مرجع الحالات والمصادر المثبتة. لا دمج في `main` ولا تعديل Windows.
+
+**المرجع:** سجل أسماء الألعاب مستخرج من `src/catalog.js` على فرع `feature/rules-audit-50-20261126`. كلمة `ready` تعني وجود مدخل بالواجهة فقط، وليس اعتمادًا إضافيًا لمطابقة القواعد.
 
 **المرجع التنفيذي الإلزامي لكل القواعد وتجربة اللعب:** [سياسة مطابقة جواكر التفصيلية](JAWAKER_COMPREHENSIVE_RULES_PARITY_POLICY_20261129.md). لا يُستبدل اختبار المصدر الرسمي بمجرد نجاح المحرك أو وجود زر لعبة.\n\n## معايير موحّدة لا يمكن اختصارها
 
@@ -17,10 +19,10 @@
 
 | # | اللعبة | مرجع قواعد جواكر المتحقق | نطاق الاعتماد الحالي | بوابة الاعتماد الكلي |
 |---:|---|---|---|---|
-| 01 | طرنيب (`tarneeb`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
-| 02 | طرنيب سوري ٤١ (`syrian`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-syrian41-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
-| 03 | ٤٠٠ (`400`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb400-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` (ضد الكمبيوتر فقط) | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
-| 04 | تركس كمبلكس (`trix-complex`) | [قواعد جواكر](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_SOLO` | `IN_PROGRESS` — الشبكة العامة HTTPS والأمان |
+| 01 | طرنيب (`tarneeb`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [أدلة الألعاب 01–03](FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md) — ويب محلي؛ الشبكة العامة غير معتمدة |
+| 02 | طرنيب سوري ٤١ (`syrian`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb-syrian41-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [أدلة الألعاب 01–03](FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md) — ويب محلي؛ الشبكة العامة غير معتمدة |
+| 03 | ٤٠٠ (`400`) | [قواعد جواكر](https://blog.jawaker.com/tarneeb400-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [أدلة الألعاب 01–03](FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md) — ويب محلي؛ الشبكة العامة غير معتمدة |
+| 04 | تركس كمبلكس (`trix-complex`) | [قواعد جواكر](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](TRIX_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261129.md) — ضد الكمبيوتر فقط، وليس اعتماد شبكة أو قواعد غير منشورة |
 | 05 | تركس كمبلكس شراكة (`trix-complex-partner`) | [قواعد تركس كمبلكس والشراكة](https://blog.jawaker.com/trix-complex-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 500 محرك + Chromium/Edge + تدبيل + 768 CI](GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 06 | تركس شراكة (`trix-partner`) | [قواعد تركس الشراكة في جواكر](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS: 500 مباراة/10,000 طلبة + Chromium/Edge 4 مباريات لكل واحد + H13/Q تدبيل + 771 CI](GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
 | 07 | تركس (`trix`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/trix-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [PASS 500 مباراة/10,000 عقد + Chromium/Edge + 788 CI](GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md) |
@@ -31,12 +33,12 @@
 | 12 | بناكل (`banakil`) | [القواعد العربية](https://blog.jawaker.com/banakil-rules/) / [الإنجليزية](https://blog.jawaker.com/en/banakil-rules-en/) | `FINAL_ACCEPTED_OFFLINE_WEB` — **12/50 ضمن نطاق عربي معلن** | [اعتماد 12](GAME12_BANAKIL_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة و**812/812** وChromium/Edge؛ اختلاف تفسير +51/+102 بين النصّين الرسميين موثّق دون ادعاء 100% |
 | 13 | كمبلكس سي سي (`complex-cc`) | [العربية](https://blog.jawaker.com/complex-cc-rules/) / [الإنجليزية](https://blog.jawaker.com/en/complex-cc-rules-en/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 13](GAME13_COMPLEX_CC_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة و26,000 لمة مستقلة و**815/815** CI وChromium/Edge، SHA `27eec77752994774b51c80e5a3f1ed251aa672b2` |
 | 14 | سي سي شراكة (`cc-partner`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/complex-cc-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [اعتماد 14](GAME14_CC_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md): 500 مباراة و26,000 لمة، فوز وتعادل الفريقين، 819/819 CI + Chromium/Edge PASS |
-| 15 | كسرة (`kasra`) | [قواعد كسرة جواكر](https://blog.jawaker.com/kasra-rules/) | `IN_PROGRESS_OFFLINE` — تدقيق 4 عقود ×4 ممالك | فحص Tarneeb +10 ولطشين −60/−70 والتركس والتدبيل، مع Node + Chromium/Edge قيد إعداد الاختبار |
-| 16 | كسرة شراكة (`kasra-partner`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 17 | كوت بو أربعة (`kout4`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 18 | كوت بو ستة (`kout6`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 19 | بلوت (`baloot`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
-| 20 | ليخة (`leekha`) | لم يُتحقق من المصدر بعد | `NOT_AUDITED_FOR_FINAL_ACCEPTANCE` | `QUEUED_AFTER_01_04` |
+| 15 | كسرة (`kasra`) | [القواعد المنشورة](https://blog.jawaker.com/kasra-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [3/3 CI — 500 مباراة ومحاكاة Chromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706) — اعتماد محلي فقط |
+| 16 | كسرة شراكة (`kasra-partner`) | [قواعد كسرة المنشورة للنمط الفردي](https://blog.jawaker.com/kasra-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [3/3 CI و500 مباراة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46307838794) — **الشراكة توسعة محلية؛ لا مرجع منشور يثبت تطابقها** |
+| 17 | كوت بو أربعة (`kout4`) | [قواعد جواكر](https://blog.jawaker.com/koutbo4-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [500 مباراة وChromium/Edge و829 فحصًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589) — اعتماد محلي |
+| 18 | كوت بو ستة (`kout6`) | [قواعد جواكر](https://blog.jawaker.com/koutbo-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [500 مباراة وChromium/Edge و829 فحصًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589) — اعتماد محلي |
+| 19 | بلوت (`baloot`) | [قواعد جواكر](https://blog.jawaker.com/baloot-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [500 مباراة وChromium/Edge و833 فحصًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352371246) — اعتماد محلي |
+| 20 | ليخة (`leekha`) | [قواعد جواكر](https://blog.jawaker.com/leekha-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [500 مباراة وChromium/Edge و838 فحصًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352955474) — اعتماد محلي |
 | 21 | بنت السبيت (`bent`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/bent-sabeet-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و842/842 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353280274) |
 | 22 | بصرة (`basra`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/basra-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | 500 مباراة و847/847 اختبار، Chromium/Edge: [دليل الاعتماد](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353740588) |
 | 23 | طرنيب مصري (`egyptian`) | [قواعد جواكر الرسمية](https://blog.jawaker.com/tarneeb-egyptian-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير 23](GAME23_EGYPTIAN_TARNEEB_FINAL_OFFLINE_ACCEPTANCE_20261130.md): 500 مباراة و851/851 اختبار Chromium/Edge PASS |
@@ -65,7 +67,7 @@
 | 46 | سوليتير (`solitaire`) | [القواعد المنشورة](https://blog.jawaker.com/solitaire-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md) — تدريب فردي أربع دقائق؛ لا منافسة جواكر الثنائية |
 | 47 | أونو بلس (`oono-plus`) | [القواعد المنشورة](https://blog.jawaker.com/oonoplus-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md) — واجهة 4 مقاعد ضد الكمبيوتر؛ قواعد 2/3 مقاعد محرك فقط |
 | 48 | سوليتير العنكبوت (`spider`) | [القواعد المنشورة](https://blog.jawaker.com/spidersolitaire-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME48_SPIDER_JAWAKER_AUDIT_20261201.md) — تدريب فردي 10 دقائق؛ النقاط والمنافسة الرسمية غير منفذة |
-| 49 | الحية والسلم (`snakes`) | [القواعد المنشورة](https://blog.jawaker.com/snakes-ladders-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md) — تدريب 2/4 مقاعد ضد الكمبيوتر؛ مواقع العقبات والبطاقات تجريبية |
+| 49 | الحية والسلم (`snakes`) | [القواعد المنشورة](https://blog.jawaker.com/snakes-ladders-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [التقرير](GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md) — اختيار 2/4 مقاعد وقرعة بداية اختيارية، خريطة عقبات تجريبية؛ [بوابة Chromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408899) |
 | 50 | كانسة الألغام (`mines`) | [القواعد المنشورة](https://blog.jawaker.com/minesweeper-rules/) | `FINAL_ACCEPTED_OFFLINE_WEB` | [تقرير الاعتماد المحلي](GAME50_MINES_JAWAKER_OFFLINE_AUDIT_20261201.md) — تدريب فردي 5 دقائق؛ المنافسة الثنائية المشتركة غير منفذة |
 
 ## الفحوص الجديدة المرتبطة حرفيًا بالقواعد المنشورة
