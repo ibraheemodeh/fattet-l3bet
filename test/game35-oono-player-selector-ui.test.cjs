@@ -61,3 +61,14 @@ test('Game47 retains same 2/3/4 seat picker after sharing Game35 controls',()=>{
  assert.equal(h.state().hands.length,3);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Game35 restart keeps selected two-player OONO mode instead of silently resetting to four',()=>{
+ const h=enter();h.click('[data-oono-players="2"]');h.click('[data-new-oono-players="2"]');
+ verify(h.state(),2);
+ h.click('[data-action="restart"]');
+ assert.equal(h.document.querySelector('dialog').open,true);
+ h.click('[data-new-game="oono"]');
+ verify(h.state(),2);
+ assert.equal(h.document.querySelector('[data-oono-players="2"]').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(h.errors,[]);
+});
