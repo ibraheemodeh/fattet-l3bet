@@ -27,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Published official Mahbooseh goldens and 500 full seeded matches
-        run: node --test test/game39-mahbooseh-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game39-mahbooseh-500-seeded-independent-oracle.test.cjs test/game39-mahbooseh-dice-priority-independent.test.cjs
       - run: npm run build:web
       # Full npm test is checked in PR and preview workflows on the game source SHA.
   chromium-browser:
