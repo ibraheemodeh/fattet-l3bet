@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete 2/4 seat practice games and independent power oracle
-        run: node --test test/game49-snakes-500-seeded-independent-oracle.test.cjs test/game49-snakes-starting-player-dice.test.cjs test/snakes-all-powers-100-full-matches.test.cjs test/snakes-atomic-roll-and-save.test.cjs test/jawaker-snakes-practice.test.cjs
+        run: node --test test/game49-snakes-500-seeded-independent-oracle.test.cjs test/game49-snakes-starting-player-dice.test.cjs test/game49-snakes-auto-start-ui.test.cjs test/snakes-all-powers-100-full-matches.test.cjs test/snakes-atomic-roll-and-save.test.cjs test/jawaker-snakes-practice.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
