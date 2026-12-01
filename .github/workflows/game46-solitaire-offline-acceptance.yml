@@ -5,6 +5,7 @@ on:
     paths:
       - 'src/engines/puzzles.js'
       - 'src/app.js'
+      - 'src/styles.css'
       - 'test/game46-solitaire-*.test.cjs'
       - 'scripts/qa/game46_solitaire_offline_browser_gate.py'
       - '.github/workflows/game46-solitaire-offline-acceptance.yml'
