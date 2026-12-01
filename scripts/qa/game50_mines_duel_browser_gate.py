@@ -53,6 +53,8 @@ def main():
       page.locator('[data-action="mines-confirm-duel"]').click()
       s=state(page);validate(s)
       assert page.locator('.mine-grid-practice .mine-cell').count()==250
+      assert page.locator('.mine-grid-practice .mine-cell:not(.opened)[data-n]').count()==0, 'hidden cell metadata leaks numbers'
+      assert page.locator('.mine-grid-practice .mine-cell.opened:not([data-n])').count()==0, 'opened numbers missing'
       if attempt==1:
        for w,h in SIZES:
         page.set_viewport_size({'width':w,'height':h})
@@ -75,6 +77,8 @@ def main():
       page.locator('[data-mine="%d"]'%safe).click()
       s=state(page);validate(s)
       assert s['boards'][0]['score']>=10,'actual human safe move must score'
+      assert page.locator('.mine-grid-practice .mine-cell:not(.opened)[data-n]').count()==0
+      assert page.locator('.mine-grid-practice .mine-cell.opened:not([data-n])').count()==0
       page.reload(wait_until='domcontentloaded')
       page.locator('[data-action="resume"]').first.click()
       s=state(page);validate(s)
