@@ -1,0 +1,36 @@
+# Game 49 — Snakes and Ladders / الحية والسلم — Offline local-practice audit
+
+**Source of public Jawaker rules:** https://blog.jawaker.com/snakes-ladders-rules/  
+**English official wording:** https://blog.jawaker.com/en/snakes-ladders-rules-en/  
+**Branch:** `feature/rules-audit-50-20261126`  
+**Review date:** 2026-12-01
+
+## Officially documented public behaviors
+- Two or four seats; automated dice determines order of players before the game.
+- Dice-driven moves, snakes/ladders, and first player who reaches the finish wins.
+- Special obstacle categories: spikes (move back), trap (fall), and bouncer (one square forward).
+- Seven action cards/powers: switch, multiplier, advancement 1–3, red button, blizzard, shield, and reverse.
+- A player can hold only one card at a time, use one card only **before** rolling, and should use the existing held card before taking a new one.
+
+## What the Fattet L3bet app actually covers
+- Local HTML mode with 2 or 4 participants (one human, remaining seats AI), distinct from separately available classic mode.
+- Card pickup, one-card inventory, activation before rolling, all seven powers, and all three obstacle types.
+- Custom, **unverified** fixed obstacle and power-up square locations. These are demonstration placements and must not be presented as Jawaker's real board.
+- The current local engine always makes player 0 the first participant. Official Jawaker first-player dice draw is **not implemented**.
+- The local engine requires an exact move to 100. That exact-roll requirement is **not established by the official public rules**.
+- 'Reverse' currently reverses turn order for one turn; the published wording does not precisely define whether this is turn order or movement direction.
+- Trap moves back five spaces locally, and the source does not state a numerical landing result. This is an unverified local interpretation.
+- No public multiplayer match or external-network proof; no real 2/4-human lobbies, production security, actual official Jawaker obstacle map, or exact visual parity.
+
+## Source-pinned CI checks
+Initial code SHA `711fb103929967a4ce64426a71da83959c0c9543`:
+- **16/16** focused Node tests PASS, including 500 newly simulated full matches plus 100 prior complete practice matches.
+- The 500 new matches: **32,834 dice rolls, 2,634 power activations, 511 JSON saves**; all seven power types exercised with an independent local-layout movement oracle.
+- **Chromium and Edge PASS**, each completing a local two-player and four-player HTML match with one human against bots, state restoration and 13 viewport sizes, and desktop/mobile screenshots.
+- Focused test run: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46625435585
+- Latest UI correction explicitly labels the mode local/Jawaker-inspired and explains that mapped square positions are experimental. Any later source changes require fresh green checks on their own source SHA.
+
+## Acceptance decision
+The current evidence supports **an offline local practice game** with tested 2/4-seat mechanics. It does NOT justify claiming full official Jawaker gameplay parity until a reproducible public board source, exact card semantics, first-player dice procedure, and verified obstacle values are available. Even if the local-mode CI is green, `fullAccepted=false` remains mandatory.
+
+The tracked acceptance registry should separate local-practice acceptance from full competitive / official rule matching. No change is permitted to `main` or Windows before user-approved web sign-off.
