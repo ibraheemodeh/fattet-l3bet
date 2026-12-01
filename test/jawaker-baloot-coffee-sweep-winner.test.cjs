@@ -55,3 +55,14 @@ test('Baloot: a non-coffee Kaboot awards the sweeping team without premature mat
  assert.equal(s.phase,'roundEnd');
  assert.equal(s.winners,undefined);
 });
+
+test('Tito: shared Baloot coffee adjudication also honors its 88-point sweep',()=>{
+ const s=finishedRound({mode:'tito',projects:[0,60]});
+ s.variant='tito';
+ s.raw=[248,0]; // 258 Tito abnat including last-trick bonus
+ Baloot.end(s);
+ assert.deepEqual(s.history[0].delta,[88,0]);
+ assert.deepEqual(s.scores,[88,0]);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[0,2]);
+});
