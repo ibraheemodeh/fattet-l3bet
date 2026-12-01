@@ -904,7 +904,7 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer. 2026-12-01 correction: official Jawaker expressly says one square forward for ordinary non-capturing stones; prior local engine wrongly permitted lateral quiet moves. Fixed engine and independent move oracle plus four targeted regressions, source SHA fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f. 500 complete full-game seeded oracle and Edge original HTML two full matches PASSED in run 46720954120; Chromium and same-source full npm regression still pending as this note is created. Historic acceptanceSourceSha remains unchanged until all jobs finish. No full Jawaker certification.",
+      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer. 2026-12-01 correction: official Jawaker expressly says one square forward for ordinary non-capturing stones; prior local engine wrongly permitted lateral quiet moves. Fixed engine and independent move oracle plus four targeted regressions, source SHA fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f. 500 complete full-game seeded oracle and Edge original HTML two full matches PASSED in run 46720954120; Chromium and same-source full npm regression still pending as this note is created. Historic acceptanceSourceSha remains unchanged until all jobs finish. No full Jawaker certification. 2026-12-01 second official-rule fix: if all remaining pieces are two kings versus one opposing king, stronger side wins. Implemented kingMajorityWinner after confirming no premature win when other stones remain; new four scenario regressions. Legacy fifty.test.cjs now places opponent one square ahead of rear rank so its turn is legal under the official forward-only movement. New source SHA 72f55a32fb8eec6ba692ea42bbd56f3bce668bb6, CI 46722812125. Do not change fullAccepted until all three jobs complete.",
       "acceptanceSourceSha": "704aad3ac1600ada37cb98f57872435fea9c84a1",
       "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359629378",
       "unverifiedMechanics": [
@@ -915,7 +915,11 @@
         "forwardOnlyQuietMoveSourceSha": "fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f",
         "forwardOnlyQuietMoveCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720954120",
         "forwardOnlyQuietMoveEvidence": "500 seeded matches and 4 rule regressions passed, Edge two original HTML matches passed; Chromium and full npm suite pending at documentation time",
-        "forwardOnlyQuietMoveOfficialRule": "https://blog.jawaker.com/dama-rules/"
+        "forwardOnlyQuietMoveOfficialRule": "https://blog.jawaker.com/dama-rules/",
+        "officialKingMajoritySource": "https://blog.jawaker.com/dama-rules/",
+        "kingMajorityEngineAndFixturesSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+        "kingMajorityFullCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125",
+        "kingMajorityValidationStatus": "Focused game27 seeded/oracle tests PASS; awaiting full npm test, Chromium/Edge and preview publication on latest source"
       }
     },
     {
