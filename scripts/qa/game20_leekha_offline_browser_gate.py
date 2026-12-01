@@ -78,6 +78,27 @@ def main():
           return felt&&hint?hint.getBoundingClientRect().top-felt.getBoundingClientRect().bottom:-1;
         }""")
         assert hint_gap>=12,('exchange prompt must be separated from table',w,hint_gap)
+        if w in (320,390,1366):
+         royal=page.evaluate("""()=>{
+           const host=document.querySelector('.more-cards');
+           if(!host)return null;
+           const c=document.createElement('button');
+           c.className='playing-card card-royal red';
+           c.disabled=true;
+           c.innerHTML='<span class="card-corner">Q<i>♥</i></span><b><span class="royal-face"><span class="royal-crown">♛</span><strong>Q</strong><span class="royal-suit">♥</span></span></b><span class="card-corner bottom">Q<i>♥</i></span>';
+           host.appendChild(c);
+           const rect=el=>el.getBoundingClientRect();
+           const center=rect(c.querySelector('.royal-face>strong'));
+           const top=rect(c.querySelector('.card-corner'));
+           const bottom=rect(c.querySelector('.card-corner.bottom'));
+           const overlap=(a,b)=>Math.min(a.right,b.right)>Math.max(a.left,b.left)&&Math.min(a.bottom,b.bottom)>Math.max(a.top,b.top);
+           const result={centerWidth:center.width,topOverlap:overlap(center,top),bottomOverlap:overlap(center,bottom),crownDisplay:getComputedStyle(c.querySelector('.royal-crown')).display};
+           c.remove();
+           return result;
+         }""")
+         assert royal and royal['centerWidth']>=10,('royal center rank unreadable',w,royal)
+         assert not royal['topOverlap'] and not royal['bottomOverlap'],('royal rank overlaps corners',w,royal)
+         assert royal['crownDisplay']=='none',('compact royal crown crowds rank',w,royal)
         result['viewports'].append({'width':w,'pass':True})
        page.set_viewport_size({'width':1366,'height':900})
        EVIDENCE.mkdir(parents=True,exist_ok=True)

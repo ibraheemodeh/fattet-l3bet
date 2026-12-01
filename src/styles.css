@@ -162,6 +162,17 @@ body[data-card-style=luxury] .playing-card .royal-face{--royal-center-bg:#192640
 body[data-card-style=minimal] .playing-card .royal-face{--royal-center-bg:#fff}
 @media(max-width:650px){.playing-card.card-royal>b{inset:14% 20%}.playing-card .royal-face>strong{font-size:21px}.playing-card .royal-crown{font-size:11px}.playing-card .royal-suit{font-size:13px}}
 
+/* Small hand cards: keep their J/Q/K names clear of the corner ranks.
+   Retain the original full decorative royal motif on larger/table cards. */
+.more-cards .playing-card.card-royal>b{inset:28% 25%}
+.more-cards .playing-card.card-royal .card-corner{font-size:12px;line-height:1.05}
+.more-cards .playing-card.card-royal .card-corner i{font-size:10px;line-height:1}
+.more-cards .playing-card.card-royal .royal-face{background:transparent;border:1px solid currentColor}
+.more-cards .playing-card.card-royal .royal-face:before,
+.more-cards .playing-card.card-royal .royal-crown,
+.more-cards .playing-card.card-royal .royal-suit{display:none}
+.more-cards .playing-card.card-royal .royal-face>strong{font-size:clamp(18px,2vw,22px);line-height:1.1;min-width:0;border-radius:0;background:transparent;box-shadow:none}
+
 /* Phase 3: readable match status, flexible personal hand sorting, responsive action targets. */
 .session-status{display:flex;align-items:center;gap:9px;margin:10px 0 14px;padding:10px 16px;border:1px solid #d6e2e3;border-radius:12px;background:linear-gradient(110deg,#f8fffc,#f2f7fb);color:#204539}
 .session-status strong{font-size:14px}
