@@ -54,6 +54,11 @@ def main():
       assert state(page)['variant']=='classic'
       page.locator('[data-action="snakes-mode"]').first.click()
       if players==2:page.locator('[data-action="snakes-players"]').first.click()
+      initial=state(page)
+      assert len(initial.get('startDiceRounds',[]))>=1,('missing automatic starting dice',players)
+      assert initial['turn']==initial['startingPlayer']
+      assert len(initial['startDiceRounds'][0])==players
+      assert page.locator('.snake-start-order').count()==1
       if players==4:
        page.locator('[data-action="snakes-start-draw"]').first.click()
        assert page.locator('dialog').evaluate('(el)=>el.open')
