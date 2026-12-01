@@ -517,3 +517,9 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
 .sol-race-header .sol-controls{display:flex;flex-wrap:wrap;gap:8px}
 .sol-race-done{border:1px solid #dae4d6;background:#f7f8f3;padding:14px;border-radius:12px;text-align:center;line-height:1.8}
 @media(max-width:650px){.sol-race-header{padding:12px;gap:9px}.sol-race-header h2{font-size:15px}.sol-race-header>.individual-scores{gap:6px}.sol-race-header>.individual-scores>span{padding:8px 7px;font-size:11px}.sol-race-header .sol-mode-note{font-size:11px}}
+
+/* Public Trix double declarations: readable at 320px without table/hand overflow. */
+.trix-double-announcements{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;max-width:calc(100% - 24px);margin:8px auto 0;padding:7px 10px;border:1px solid #c7b68166;border-radius:10px;background:#e8e3ce;color:#304c3b;font-size:12px;text-align:center;overflow-wrap:anywhere}
+.trix-double-announcements strong{font-size:11px;color:#34533b}
+.trix-double-announcements [data-doubled-card]{display:inline-block;padding:4px 7px;border-radius:7px;background:#fffaf0;border:1px solid #b7b197;unicode-bidi:isolate}
+@media(max-width:650px){.trix-double-announcements{gap:5px;padding:6px 7px;font-size:11px}}
