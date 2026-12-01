@@ -163,3 +163,25 @@ test('Game50 duel: a life-exhausted seat keeps its frozen time-bonused score whi
  assert.deepEqual(s.winners,[1]);
  assert.equal(dead.totalScore,frozen);
 });
+
+test('Game50 duel: life-exit score and remaining-time bonus are persisted while the opponent continues',()=>{
+ const s=D.create({now:START,rand:seeded(43)});
+ const dead=s.boards[0];
+ dead.cells.filter(c=>!c.mine&&!c.open).slice(0,40).forEach(c=>c.open=true);
+ dead.cells.filter(c=>c.mine).slice(0,2).forEach(c=>c.open=true);
+ Object.assign(dead,{opened:dead.initialOpened+40,hits:2,lives:1,score:200});
+ const finalMine=dead.cells.findIndex(c=>c.mine&&!c.open);
+ assert.ok(finalMine>=0);
+ D.open(s,0,finalMine,START+100000);
+ assert.equal(dead.done,true);
+ assert.equal(dead.score,100);
+ assert.equal(dead.bonus,200);
+ assert.equal(dead.totalScore,300);
+ assert.equal(s.phase,'play','the opponent still has a chance to beat the saved total');
+ assert.deepEqual(s.scores,[300,0],'the aggregate scoreboard must be saved immediately');
+ oracle(s);
+ D.tick(s,START+110000);
+ assert.equal(dead.totalScore,300,'time passing cannot change a finished seat');
+ assert.deepEqual(s.scores,[300,0],'the saved aggregate total remains frozen');
+ oracle(s);
+});
