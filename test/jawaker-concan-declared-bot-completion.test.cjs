@@ -62,3 +62,31 @@ for(const [name,hand] of [
   assert.deepEqual(s.pending,[]);
  });
 }
+
+
+test('Concan final-round declaration announces exact 14-card commitment in the local GUI',()=>{
+ const {harness}=require('./harness.cjs');
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="concan"]');
+ h.eval(`{
+  const s=active.state;
+  s.round=5;
+  s.phase='draw';
+  s.turn=0;
+  s.opened[0]=false;
+  s.concanDeclared[0]=false;
+  save();render();
+ }`);
+ assert.equal(h.document.querySelector('.rummy-concan-commitment'),null);
+ h.click('[data-game-choice="declare-concan"]');
+ const note=h.document.querySelector('.rummy-concan-commitment');
+ assert.ok(note,'declaration must be visible after selecting Concan');
+ assert.equal(note.getAttribute('role'),'status');
+ assert.match(note.textContent,/١٠.*٤/);
+ assert.match(note.textContent,/١١.*٣/);
+ assert.equal(h.state().concanDeclared[0],true);
+ h.eval(`{active.state.opened[0]=true;save();render();}`);
+ assert.equal(h.document.querySelector('.rummy-concan-commitment'),null,'notice must clear after opening');
+ assert.deepEqual(h.errors,[]);
+});
