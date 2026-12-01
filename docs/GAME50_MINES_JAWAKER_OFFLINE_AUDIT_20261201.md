@@ -110,3 +110,10 @@ A final DOM review found that covered cells in both the local duel and timed sol
 - Focused Game50 workflow [46693583795](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583795): **3/3 SUCCESS**, **29/29 Node tests**, Chromium and Edge, 13 viewports each, zero browser JavaScript errors.
 - Combined Games48–50 last passed 3/3 on SHA `15ee73f4862d52997c914d7a1555d03fc872804d`; the latest DOM-specific change is covered by the focused Game50 workflow above.
 - Whole-repository `npm test` and latest standalone preview publication are still running under [46693583823](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46693583823).
+
+
+## 2026-12-01 — classic vs 40-mine scoreboard UI regression
+- A confirmed display bug in the common game-toolbar score label showed **10 mines** for all Mines variants, even though solo timed, untimed Jawaker-inspired practice and local two-seat CPU competition use 40 mines. Fixed the display to derive the number from the actual engine board `s.bombs` (10 classic / 40 practice / 40 duel).
+- One new four-mode DOM regression was included in the source change alongside the `src/app.js` fix, avoiding partial-release intermediate commits: SHA `c23591d5a6935a0da9b02d6894a8804091aba238`.
+- [Game50 focused Node + Chromium + Edge workflow 46694693603: **3/3 SUCCESS**](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46694693603); 30/30 focused Node tests PASS, including the board-count display and prior hidden-number redaction regressions.
+- Whole-repository `npm test`, the standalone HTML preview publication and physical device review must be tracked on their own source-pinned runs. `fullAccepted=false` and multiplayer remains deferred.
