@@ -1693,10 +1693,10 @@
       "number": 47,
       "id": "oono-plus",
       "name": "أونو بلس",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/oonoplus-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1708,8 +1708,19 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/oonoplus-rules-en/",
+      "reviewNotes": "OONO Plus Jawaker official Arabic/English published rules: 108 cards, 2–4 players, seven per seat, random dealer, valid non-wild opener, left-of-dealer first, reverse/skip (extra skip at two seats), debt stacking: draw2 over draw2, draw4 over draw2 or draw4, never draw2 over draw4; special two-seat draw2 followed by draw4 forces 8 per Arabic official rule. Announce OONO before penultimate, missed announcement +2 challenge, numeric score face value, actions 20, wild/draw4 50; winner 0. Fixed two-seat +2/+4 special without changing 4-seat ordinary accumulation or Game35 original OONO. Added 500 complete 2/3/4-seat seeded legal-move/card/score oracle, Chromium/Edge 2 full HTML games each, 13 viewports and native localStorage. PENDING same-SHA CI results.",
+      "unverifiedMechanics": [
+        "Public Jawaker two-player +2/+4 special describes 8 cards but English omits this scenario; the Arabic source was used for the explicit exception.",
+        "Browser UI currently defaults to four players. 2-/3-seat behavior is independently verified in the engine, but UI configuration to switch seats is not certified.",
+        "Human-to-human multiplayer, HTTPS, network reconnect, real opponents, production load and exact unpublished proprietary Jawaker content remain outside offline-web acceptance."
+      ]
     },
     {
       "number": 48,
