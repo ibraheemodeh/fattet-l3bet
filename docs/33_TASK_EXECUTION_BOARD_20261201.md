@@ -150,3 +150,12 @@
 - **#24 أمان**: `main` غير محمي (`protected=false`) وGitHub Rulesets فارغة (`[]`) حسب فحص API. جرى توثيق ذلك في [Issue #30](https://github.com/ibraheemodeh/fattet-l3bet/issues/30)؛ يجب تفعيل Branch Protection/Ruleset قبل الدمج. لم يجر أي دمج إلى `main`.
 - **التصنيف ثابت** **8 مكتمل محلياً / 18 جزئي / 2 غير مكتمل / 5 مؤجل** و**0/50 `fullAccepted=true`**. اعتماد الإنسان للبند #22 والتطابق الشامل للبند #28 غير متحققين.
 
+
+
+## متابعة الكونكان Game29 — 2 ديسمبر 2026
+
+- **#6/#15 (قواعد الكونكان):** بعد إعلان تجميع الكونكان في الجولة الخامسة يجب منع `opening()` العادي قبل تجهيز تجميع الـ14 ورقة القانوني. عولج السبب في `src/engines/rummy.js` عبر `committedConcanOpening()` لفحص **10 + 4** أو **11 + 3** فقط، والبحث عن مجموعتين دون تكرار بطاقة. Commit [`161583aa`](https://github.com/ibraheemodeh/fattet-l3bet/commit/161583aa684e0c9c0314833aea6028d3a1b6ef8e).
+- **#16/#17 (اختبارات رجوعية):** أضيفت حالات `test/jawaker-concan-declared-bot-completion.test.cjs` لمنع الإعلان ثم تنزيل خاطئ، ولإنهاء كونكان طبيعي **10 + 4** و**11 + 3 مع جوكرين** دون إفساد نتيجة الجولة. Commit [`f10f76fa`](https://github.com/ibraheemodeh/fattet-l3bet/commit/f10f76fa8797aa6eb95adb2811959ed84b258fc8).
+- **#1 (CI):** `.github/workflows/game29-concan-offline-acceptance.yml` صار يتشغل آلياً على تعديل محرك الكونكان/اختباراته، مع إلغاء التشغيلات القديمة. يبقى فحص `npm test` الشامل في بوابتي الويب وPR، لتجنب تكرار الحمل داخل بوابة Game29. Commit [`323ad610`](https://github.com/ibraheemodeh/fattet-l3bet/commit/323ad610c0d44fc19d899980ea6f0c6ea90a6243).
+- **نتيجة تأكدت مباشرة:** في [Game29 Run 46744647362](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46744647362) اكتملت `independent-rules-and-regressions` بنجاح (500 مباراة/5 جولات × أوضاع)، واكتملت `chromium-full-ui` بنجاح. فحص `edge-full-ui` ظل جارياً عند كتابة التقرير. [بوابة HTML](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46744647270) و[بوابة PR](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46744664505) لم تصدرا حكم نجاح نهائياً بعد.
+- **النطاق والحالة:** 0/50 مطابقة جواكر كاملة، وتصنيف المهام **8 مكتمل محلياً / 18 جزئي / 2 غير مكتمل / 5 مؤجل**. يبقى `main` دون دمج، مع فصل اعتماد الويب المحلي عن الاعتماد الرسمي الكامل.
