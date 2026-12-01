@@ -69,7 +69,7 @@ function decide(s){
  if(hitDeadline){
   for(const p of s.boards)if(!p.done){p.done=true;p.reason='timeout';p.totalScore=p.score;}
  }
- s.phase='over';s.scores=s.boards.map(p=>p.totalScore);
+ s.phase='over';s.scores=s.boards.map(p=>p.done?p.totalScore:p.score);
  s.draw=s.scores[0]===s.scores[1];
  s.winners=s.draw?[]:[s.scores[0]>s.scores[1]?0:1];
  return sync(s);
