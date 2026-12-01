@@ -1751,10 +1751,9 @@
       ],
       "offlineAccepted": true,
       "englishReferenceUrl": "https://blog.jawaker.com/en/oonoplus-rules-en/",
-      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on tested source SHA 9823851dbe164c5c79250b9d556f06aaa4d3e30a; 11/11 non-Windows CI checks SUCCESS, Windows skipped, full npm test 1015/1015 PASS twice, npm run build:web and audited standalone HTML PASS. Jawaker OONO Plus 108-card rule oracle: 500 seeded complete bot games (2 players=166, 3=167, 4=167), 29,456 actions, 469 stacked penalty cases, 7,447 draws, 827 JSON restores, 10/10 focused tests PASS. Real Chromium and Edge completed two 4-seat original HTML games per browser, 13 viewport sizes, 2 native localStorage reloads per game, evidence screenshots reviewed for desktop and mobile, no browser errors. Corrected official Arabic published 2-player draw2 followed by draw4 exception forcing 8, and corrected variable-match-length browser QA fixture. No 2-/3-seat GUI selector certified; those player counts only verified in engine. Four-human network mode, official online ranking, matchmaking, hosted HTTPS, device UX, Windows, proprietary pixel parity unverified. fullAccepted=false.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on tested source SHA 9823851dbe164c5c79250b9d556f06aaa4d3e30a; 11/11 non-Windows CI checks SUCCESS, Windows skipped, full npm test 1015/1015 PASS twice, npm run build:web and audited standalone HTML PASS. Jawaker OONO Plus 108-card rule oracle: 500 seeded complete bot games (2 players=166, 3=167, 4=167), 29,456 actions, 469 stacked penalty cases, 7,447 draws, 827 JSON restores, 10/10 focused tests PASS. Real Chromium and Edge completed two 4-seat original HTML games per browser, 13 viewport sizes, 2 native localStorage reloads per game, evidence screenshots reviewed for desktop and mobile, no browser errors. Corrected official Arabic published 2-player draw2 followed by draw4 exception forcing 8, and corrected variable-match-length browser QA fixture. The formerly missing OONO Plus 2/3/4-player visible selector, explicit restart confirmation, native storage restoration, and three full original-HTML games in EACH Chromium and Edge (4, 2, 3 seats) are now VERIFIED on code SHA 21e88ba7321150708f22379dca751eb8e198a076 in successful 3/3-job run 46711092771. Latest all-50 npm test / HTML export is a separate gate. Four-human network mode, official online ranking, matchmaking, hosted HTTPS, device UX, Windows, proprietary pixel parity unverified. fullAccepted=false.",
       "unverifiedMechanics": [
         "Jawaker Arabic OONO Plus rules specifically describe a 2-player draw2→draw4 special forcing 8; the public English rules omit that special, so the Arabic primary source is used for this tested local behavior.",
-        "The current HTML default UI is four-player human-versus-bots. The 2- and 3-seat variants have independent full engine oracle coverage, but a visible UI seat-count selector and those browser configurations have not been verified.",
         "No real 2–4-human online multiplayer, matchmaking, remote synchronization/reconnect, public HTTPS, live ranking, production load/abuse, physical-mobile testing, Windows packaging or 100% unpublished Jawaker rules/design parity is claimed."
       ],
       "verifiedAt": "2026-12-01",
@@ -1769,7 +1768,12 @@
         "webBuildAndPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463273",
         "chromiumScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459377547",
         "edgeScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459412419",
-        "report": "docs/GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+        "report": "docs/GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "localTwoThreeFourSeatFullBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46711092771",
+        "localTwoThreeFourSeatSourceSha": "21e88ba7321150708f22379dca751eb8e198a076",
+        "localSeatSelectorTests": "3/3 PASS, original app DOM, confirmation/cancel, 108-card conservation, 2-seat persisted reload",
+        "localSeatModeChromium": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation",
+        "localSeatModeEdge": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation"
       }
     },
     {
