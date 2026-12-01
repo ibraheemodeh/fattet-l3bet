@@ -3,6 +3,7 @@
 Run after installing Python playwright browser:
     python scripts/qa/trix_real_doubling_browser_gate.py
 Use QA_BROWSER=edge for actual Microsoft Edge. No mocks, no JS game-engine patch.
+Set QA_HTML_PATH=dist/Fattet-L3bet.html to exercise the freshly built version.
 """
 import http.server
 import json
@@ -13,7 +14,9 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HTML = ROOT / 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html'
+HTML_OVERRIDE = os.environ.get('QA_HTML_PATH')
+HTML = (pathlib.Path(HTML_OVERRIDE).resolve() if HTML_OVERRIDE else
+        ROOT / 'gh-pages/Fattet_L3bet_Offline_Latest_Game04_20261129.html')
 KEY = 'fattet-l3bet-v1'
 SHA = 'e5fb01642fd53acca04f60c53892550d2b53c161'
 
@@ -29,7 +32,7 @@ def state(page):
 
 def main():
     html = HTML.read_text('utf-8')
-    assert SHA in html and 'pendingDoubles' in html
+    assert (HTML_OVERRIDE or SHA in html) and 'pendingDoubles' in html
     class Server(socketserver.ThreadingTCPServer):
         allow_reuse_address = True
     server = Server(('127.0.0.1', 0), lambda *args, **kw:
@@ -37,7 +40,7 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = 'http://127.0.0.1:%d/%s' % (server.server_address[1], HTML.name)
     errors = []
-    summary = {'source_sha': SHA, 'browser': None, 'contract': 'complex',
+    summary = {'source_sha': os.environ.get('GITHUB_SHA', SHA) if HTML_OVERRIDE else SHA, 'browser': None, 'contract': 'complex',
                'native_reload': False, 'private_before_reveal': False,
                'doubled_card': 'H13', 'played_cards': 0, 'steps': 0,
                'first_contract_score_sum': None, 'errors': []}
