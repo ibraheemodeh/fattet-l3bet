@@ -68,8 +68,10 @@ test('Machine register: full parity may never be inferred from offline gates',()
 test('Machine register: current scoped policy cannot claim queued final games or online parity',()=>{
  assert.equal(games.filter(g=>g.offlineAccepted).length,50);
  assert.equal(games.filter(g=>g.fullAccepted).length,0);
- assert.match(machine.policy,/all 50 named game variants/i);
- assert.match(machine.policy,/fullAccepted remains false for all 50/i);
+ // Historical and current wording must both describe the same audited scope.
+ // The structured ledger counts and gate assertions above remain authoritative.
+ assert.match(machine.policy,/(?:all 50 named game variants|50\/50 historical scoped local\/offline web variants accepted)/i);
+ assert.match(machine.policy,/(?:fullAccepted remains false for all 50|All 50 fullAccepted values remain false)/i);
  assert.doesNotMatch(machine.policy,/Games48.?50 queued|Games48.?50 not yet/i);
  for(const n of [48,49,50]){
   const g=games[n-1];
