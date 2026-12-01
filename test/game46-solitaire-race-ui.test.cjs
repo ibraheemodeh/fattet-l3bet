@@ -14,6 +14,7 @@ function startRace(h){
  assert.equal(s.boards.length,2);
  assert.equal(s.timeRemaining,240);
  assert.ok(h.document.querySelector('.sol-race-header'));
+ assert.equal(h.document.querySelector('[data-action="sol-race-start"]'),null,'launch-again control must not be present inside a live race');
  assert.match(h.document.querySelector('.sol-mode-note').textContent,/ليس نظام نقاط جواكر/);
  assert.match(h.document.querySelector('.sol-timer').textContent,/04:00/);
  return s;

@@ -506,3 +506,14 @@ body[data-page="game"][data-active-game="kasra-partner"] .result-scores b{
  * their inline top offsets become static-position offsets after the empty-pile
  * button and the last column spills over the action controls. */
 body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;left:0}
+
+/* Game 46: keep competitive Solitaire score/timer separate from the cards. */
+.sol-race-header{box-sizing:border-box;max-width:100%;min-width:0;display:flex;flex-direction:column;gap:11px;padding:16px 18px;margin:0 0 14px;border:1px solid #d7ded1;border-radius:16px;background:#f7f8f3;color:#234c39}
+.sol-race-header h2{margin:0;font-size:18px;font-weight:750}
+.sol-race-header>.sol-timer{align-self:flex-start;font-variant-numeric:tabular-nums;font-weight:800}
+.sol-race-header>.individual-scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%;min-width:0}
+.sol-race-header>.individual-scores>span{box-sizing:border-box;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid #dae4d6;overflow-wrap:anywhere}
+.sol-race-header .sol-mode-note{font-size:12px;line-height:1.8;overflow-wrap:anywhere;white-space:normal}
+.sol-race-header .sol-controls{display:flex;flex-wrap:wrap;gap:8px}
+.sol-race-done{border:1px solid #dae4d6;background:#f7f8f3;padding:14px;border-radius:12px;text-align:center;line-height:1.8}
+@media(max-width:650px){.sol-race-header{padding:12px;gap:9px}.sol-race-header h2{font-size:15px}.sol-race-header>.individual-scores{gap:6px}.sol-race-header>.individual-scores>span{padding:8px 7px;font-size:11px}.sol-race-header .sol-mode-note{font-size:11px}}
