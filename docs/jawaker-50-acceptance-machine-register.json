@@ -1697,10 +1697,10 @@
       ],
       "offlineAccepted": true,
       "englishReferenceUrl": "https://blog.jawaker.com/en/solitaire-rules-en/",
-      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB for the existing solo four-minute offline practice, tested source SHA 0908cf9b1e581940b48b49ed4c67b1be1492ee26. 14/14 non-Windows GitHub checks success, 1011/1011 full npm tests passed, focused 500 complete sessions (496 timed out, 4 solved; not 500 wins), 79909 actions, 4494 undos, 2997 JSON state restores, 10750 stock recycles and 271819 legal move comparisons. Two complete timed UI sessions in both real Chromium and Edge, 13 viewport sizes, native localStorage restoration and screenshot evidence. Solitaire card layout overlap fixed. A NEW optional two-seat local human-vs-CPU race is implemented/tested on focused CI SHA 627327406c72 (120 seeded matches, DOM, Chromium and Edge), with a provisional publicly disclosed local score formula; no official move/bonus scoring, real human network opponent, HTTPS or Windows certification.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB for the existing solo four-minute offline practice, tested source SHA 0908cf9b1e581940b48b49ed4c67b1be1492ee26. 14/14 non-Windows GitHub checks success, 1011/1011 full npm tests passed, focused 500 complete sessions (496 timed out, 4 solved; not 500 wins), 79909 actions, 4494 undos, 2997 JSON state restores, 10750 stock recycles and 271819 legal move comparisons. Two complete timed UI sessions in both real Chromium and Edge, 13 viewport sizes, native localStorage restoration and screenshot evidence. Solitaire card layout overlap fixed. A NEW optional two-seat local human-vs-CPU race is implemented/tested on focused CI SHA 627327406c72 (120 seeded matches, DOM, Chromium and Edge), with a provisional publicly disclosed local score formula; no official move/bonus scoring, real human network opponent, HTTPS or Windows certification. Later local-score no-play exploit fixed: no remaining-time bonus for zero foundation progress, source SHA 9176e43e94a712c7b919ced617769370734228fe; focused game46 Node+Chromium+Edge 3/3 SUCCESS run 46670470904. Full Jawaker parity NOT established.",
       "unverifiedMechanics": [
         "Jawaker official Solitaire is timed 2-human score competition. Project now has a LOCAL two-seat human-versus-CPU prototype only, not a real two-human online match or official score parity.",
-        "Official Jawaker move-point and time-bonus formulas are not published. Local CPU duel uses a NON-OFFICIAL score proxy (+10 foundation, stock recycle penalty, +1 per remaining second on early submit); solo training has no Jawaker competitive score system.",
+        "Jawaker official move-point and time-bonus formula remains undisclosed. LOCAL CPU duel uses a NON-OFFICIAL proxy: 10 points per foundation card, published stock-recycle penalty, plus floor(remainingSeconds * foundationCards / 52) upon early submission. Zero-progress submissions receive zero time bonus; no claim of Jawaker point parity.",
         "Solitaire Solo 15-minute/level-limited game is a distinct unimplemented variant.",
         "No remote multiplayer, production HTTPS, cross-device reconnect, Windows, physical mobile UX or exact unpublished Jawaker presentation parity claim."
       ],
@@ -1719,7 +1719,10 @@
         "localCpuRaceVerifiedSha": "627327406c721b139a72ece4b61a2cdc5c1032f3",
         "latestRaceUiPolishSourceSha": "5930f7d0298aba379a2d431054cd8350be1e40d6",
         "latestRaceUiFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669604420",
-        "latestRaceUiFocusedStatus": "SUCCESS"
+        "latestRaceUiFocusedStatus": "SUCCESS",
+        "localCpuNoPlayFixSourceSha": "9176e43e94a712c7b919ced617769370734228fe",
+        "localCpuNoPlayFixFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46670470904",
+        "localCpuNoPlayFixStatus": "SUCCESS"
       }
     },
     {
