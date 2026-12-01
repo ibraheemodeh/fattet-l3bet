@@ -11,13 +11,13 @@ const assert=require('node:assert/strict');
 function gitBlobSha(bytes){
   const body=Buffer.isBuffer(bytes)?bytes:Buffer.from(bytes);
   return createHash('sha1')
-    .update(Buffer.from('blob '+body.length+'\\0'))
+    .update(Buffer.from('blob '+body.length+String.fromCharCode(0)))
     .update(body).digest('hex');
 }
 function validateResponse(response,body,expectedSha){
   assert.equal(response.status,200,'Pages HTTP status must be 200, not a missing page or redirect');
   const ct=response.headers.get('content-type')||'';
-  assert.match(ct,/text\\/html/i,'public endpoint must serve an HTML document');
+  assert.match(ct,new RegExp('text/html','i'),'public endpoint must serve an HTML document');
   assert.match(body.toString('utf8'),/^<!doctype html>/i,'public endpoint is not the standalone game HTML');
   const got=gitBlobSha(body);
   assert.equal(got,expectedSha,'PUBLIC Pages content differs from gh-pages/index.html; deployment/caching/source setting is wrong');
