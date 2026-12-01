@@ -43,9 +43,17 @@ jobs:
         shell: bash
         run: |
           head_sha="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
-          if [ -z "$head_sha" ] || [ "$head_sha" != "$GITHUB_SHA" ]; then
-            echo "::error::Refusing to publish stale source $GITHUB_SHA (current: $head_sha)"
+          if [ -z "$head_sha" ]; then
+            echo "::error::Unable to identify the current feature branch HEAD"
             exit 1
+          fi
+          if [ "$head_sha" != "$GITHUB_SHA" ]; then
+            git fetch --no-tags --depth=50 origin "$head_sha"
+            if ! git diff --quiet "$GITHUB_SHA" "$head_sha" -- . ':(exclude)docs/**'; then
+              echo "::error::Source changed since $GITHUB_SHA; refusing stale HTML"
+              exit 1
+            fi
+            echo "Only documentation changed; exact web source still matches tested commit."
           fi
       - name: Export standalone tested HTML to dedicated download branch
         shell: bash
@@ -77,9 +85,17 @@ jobs:
           fi
           git commit -m "publish(pages): tested web preview from ${GITHUB_SHA}"
           current_head="$(git ls-remote origin "refs/heads/$GITHUB_REF_NAME" | cut -f1)"
-          if [ -z "$current_head" ] || [ "$current_head" != "$GITHUB_SHA" ]; then
-            echo "::error::Source moved during publication; refusing to publish stale commit $GITHUB_SHA"
+          if [ -z "$current_head" ]; then
+            echo "::error::Unable to identify feature branch HEAD before Pages publish"
             exit 1
+          fi
+          if [ "$current_head" != "$GITHUB_SHA" ]; then
+            git fetch --no-tags --depth=50 origin "$current_head"
+            if ! git diff --quiet "$GITHUB_SHA" "$current_head" -- . ':(exclude)docs/**'; then
+              echo "::error::Source changed before Pages push; refusing stale HTML"
+              exit 1
+            fi
+            echo "Docs-only changes do not invalidate the tested HTML."
           fi
           git push origin HEAD:refs/heads/gh-pages
           echo "Updated gh-pages/index.html at source $GITHUB_SHA"
