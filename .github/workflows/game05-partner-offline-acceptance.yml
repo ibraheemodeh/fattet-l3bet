@@ -1,6 +1,25 @@
 name: Game 05 - Jawaker Trix Complex Partnership Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
+      - 'src/app.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'src/views/**'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/game05_partner_offline_browser_gate.py'
+      - 'scripts/qa/game05_partner_nonzero_doubling_browser_gate.py'
+      - 'test/game05-trix-complex-partner-*.test.cjs'
+      - 'test/trix-complex-original-app-draw-record-regression.test.cjs'
+      - '.github/workflows/game05-partner-offline-acceptance.yml'
   workflow_dispatch:
+concurrency:
+  group: game05-partner-current-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
