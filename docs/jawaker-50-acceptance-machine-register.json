@@ -1118,13 +1118,19 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "Verified 3/3 GitHub CI on SHA ea84125625df42061bee73d2fc8d0ae0b14c13da: 500 complete seeded 4-seat OONO matches, plus 250 complete 2-seat and 250 complete 3-seat matches (1000 total), 108 physical cards, independent legal/score oracles, dealer random and seat left starts, reverse/skip/draw2/draw4, announce/challenge. Full npm regression 913/913 PASS; Chromium and Microsoft Edge each ran 2 complete actual DOM matches with 13 screen sizes, original localStorage resume, random first seat. Full online multiplayer and unspecified tournament rules not certified.",
+      "reviewNotes": "Verified 3/3 GitHub CI on SHA ea84125625df42061bee73d2fc8d0ae0b14c13da: 500 complete seeded 4-seat OONO matches, plus 250 complete 2-seat and 250 complete 3-seat matches (1000 total), 108 physical cards, independent legal/score oracles, dealer random and seat left starts, reverse/skip/draw2/draw4, announce/challenge. Full npm regression 913/913 PASS; Chromium and Microsoft Edge each ran 2 complete actual DOM matches with 13 screen sizes, original localStorage resume, random first seat. Full online multiplayer and unspecified tournament rules not certified. 2026-12-01 GUI extension: Confirmed actual two/three/four-seat selector and explicit restart confirmation; same choice retained after restart and resume. Source SHA 86795cbba7ce058953c1dba666ca6f772ee60a23; independent 500+500 matches and focused dual-variant DOM restart tests passed; 3 actual full 4/2/3-seat matches on EACH Chromium and Edge, 13 viewport checks and native localStorage recovery PASS. Latest all-50 release-build gate is separately tracked and not implied by this focused evidence.",
       "unverifiedMechanics": [
         "Published OONO article gives scoring per round but does not specify a mandatory full multi-round tournament length; local OONO plays a single complete round then ends, not a certified multi-round online competition.",
         "Real private online lobbies, authentic multiplayer challenge timing, anti-abuse and load tests remain outside offline acceptance and are not claimed."
       ],
       "acceptanceSourceSha": "ea84125625df42061bee73d2fc8d0ae0b14c13da",
-      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308"
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308",
+      "evidence": {
+        "verifiedSeatUiSourceSha": "86795cbba7ce058953c1dba666ca6f772ee60a23",
+        "verifiedSeatUiBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46712906609",
+        "verifiedSeatUiNotes": "Chromium and Edge 3 completed matches each at 4,2,3 seats; 108-card full deck and 13 responsive widths; OONO and OONO Plus restarted at selected seat count",
+        "verifiedSeatUiReport": "docs/GAME35_OONO_JAWAKER_AUDIT_20261130.md"
+      }
     },
     {
       "number": 36,
