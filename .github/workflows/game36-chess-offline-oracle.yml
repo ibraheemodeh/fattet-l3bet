@@ -2,8 +2,16 @@ name: Game 36 - Chess Independent Rules Oracle (Offline)
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
-    paths-ignore:
-      - 'docs/**'
+    paths:
+      - 'src/engines/chess.js'
+      - 'src/app.js'
+      - 'src/vendor/**'
+      - 'scripts/qa/game36_chess_python_oracle.py'
+      - 'test/game36-chess-*.test.cjs'
+      - 'test/jawaker-chess-*.test.cjs'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/game36-chess-offline-oracle.yml'
   workflow_dispatch:
 concurrency:
   group: game36-chess-independent-oracle-${{ github.ref }}
