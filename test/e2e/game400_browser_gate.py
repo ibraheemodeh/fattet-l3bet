@@ -109,6 +109,8 @@ def main():
         options={'headless':True,'args':['--no-sandbox']}
         if os.environ.get('CHROMIUM_BIN'):
             options['executable_path']=os.environ['CHROMIUM_BIN']
+        if os.environ.get('QA_BROWSER')=='edge' and not os.environ.get('CHROMIUM_BIN'):
+            options['channel']='msedge'
         browser=p.chromium.launch(**options)
         try:
             page,errors=new_page(browser,html,seed=817)
@@ -130,7 +132,7 @@ def main():
                 page.close()
         finally:
             browser.close()
-    print(json.dumps({'400 Chromium':'PASS','responsiveWidths':len(WIDTHS),
+    print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'400 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
                       'resume':'PASS','games':results},ensure_ascii=False))
 
 if __name__=='__main__':
