@@ -26,7 +26,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 seeded full Tito matches and independent Jawaker rules oracle
-        run: node --test test/game45-tito-500-seeded-independent-oracle.test.cjs test/jawaker-banakil-tito-kasra-checkpoints.test.cjs test/jawaker-baloot-official-auction-rounding-web.test.cjs
+        run: node --test test/game45-tito-500-seeded-independent-oracle.test.cjs test/jawaker-banakil-tito-kasra-checkpoints.test.cjs test/jawaker-baloot-official-auction-rounding-web.test.cjs test/jawaker-baloot-four-kind-correction.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest

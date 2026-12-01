@@ -16,7 +16,7 @@ test('Official Baloot: four-of-kind project is restricted to four aces in Hukm a
  }
 });
 test('Tito special declarations: four nines 500 and four Jacks 600 remain valid',()=>{
- const s={mode:'tito',variant:'tito',hands:[[],[],[],[]]};
+ const s={mode:'tito',variant:'tito',buyer:0,hands:[[],[],[],[]]};
  for(const [rank,points] of [[9,50],[11,60]]){
   s.hands[0]=four(rank);
   assert.ok(Baloot.projectOptions(s,0).some(p=>p.points===points&&p.cards.length===4));
