@@ -190,3 +190,12 @@
 - **#21 إصلاح ثانٍ:** [`65319960`](https://github.com/ibraheemodeh/fattet-l3bet/commit/65319960cc7ce81ca7e49d73a5f14c474dde75e5) يخفي تكرار الرتبة السفلى للبطاقات الملكية الصغيرة بعرض شاشة ≤650px، ويحافظ على الرتبة والرمز أعلى البطاقة والرتبة الواضحة وسطها. اختبار المتصفح يؤكد عدم التداخل عند 320/390/1366 وغياب التكرار السفلي على الهاتف. [Run 46749100493](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46749100493) بدأ ولم يثبت نجاحه النهائي بعد.
 - **#1/#25 فحص الإصدار النهائي:** [Web Preview 46749100541](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46749100541) اجتاز freshness في بدء تشغيل آخر نسخة كود `65319960`، لكنه لم يثبت `npm test` أو النشر أو تطابق GitHub Pages عند كتابة التقرير. يُحظر وصف الإصدار الجديد منشورًا حتى النجاح والبصمة.
 - **التصنيف الرسمي لم يتغير:** **8 مكتمل محليًا / 18 جزئي / 2 غير مكتمل / 5 مؤجل**، `0/50 fullAccepted`، ولا دمج إلى `main`.
+
+
+## إغلاق فحص Mobile J/Q/K — 2 ديسمبر 2026
+
+- **#21/#20 (قبول آلي للعرض):** [Run 46749100493](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46749100493) على SHA `65319960cc7ce81ca7e49d73a5f14c474dde75e5` نجح **3/3**: `independent-rules-and-regressions` (500 مباراة لّيخة)، `chromium-full-ui`، `edge-full-ui`، بما فيها اختبار geometry الذي فشل قبل الإصلاح عند 320px.
+- **Game21/Bent 3/3:** [Run 46747831691](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46747831691) نجح على `15370d88` (500 مباراة، Chromium وEdge، 13 عرض شاشة للابتعاد عن حافة طاولة اللعب).
+- **أرشيف صورة تحقق:** [Game20 artifacts](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46749100493) يتضمن Screenshot Chromium/Edge بعد الإصلاح، لكن الصورة المُلتقطة ضمن الاختبار هي Desktop فقط؛ لا يُستنتج منها قبول Mobile بصري بشري حتى إعادة فحص الأرشيف العام.
+- **الاعتماد العام:** إغلاق هذا الخلل الآلي لا يغلق #21 أو #22 أو #28 نهائياً؛ تبقى حالة الـ33 `8 مكتمل محلياً / 18 جزئي / 2 غير مكتمل / 5 مؤجل` و`0/50 fullAccepted`.
+- **إصدار الويب SHA الأحدث:** [Run 46749100541](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46749100541) قيد التنفيذ، ولم يثبت بعد أن `gh-pages` يحتوي نسخة `65319960`. لا تدمج `main`.
