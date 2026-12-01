@@ -108,3 +108,17 @@ test('Game50 duel: 250 seeded full 5-minute local bot sessions, independent scor
  assert.ok(playerWins+botWins+draws===250);
  console.log(JSON.stringify({mode:'shared-seed-two-board-local',matches,playerWins,botWins,draws,saves,scope:'not online Jawaker parity'}));
 });
+
+test('Game50 duel regression: live unfinished opponent score determines early winner',()=>{
+ const s=D.create({now:START,rand:seeded(31)});
+ const mines=s.boards[0].cells.flatMap((c,i)=>c.mine?[i]:[]).slice(0,3);
+ D.open(s,1,mines[0],START+1000);
+ D.open(s,1,mines[1],START+2000);
+ assert.equal(s.boards[1].score,-200);
+ assert.equal(s.boards[1].done,false);
+ mines.forEach((i,j)=>D.open(s,0,i,START+3000+j*1000));
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[-300,-200]);
+ assert.deepEqual(s.winners,[1]);
+ oracle(s);
+});
