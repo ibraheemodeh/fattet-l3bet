@@ -6,7 +6,7 @@ on:
       - '.github/workflows/security-tar-lockfile-regen.yml'
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   regenerate-and-validate:
     runs-on: ubuntu-latest
@@ -37,6 +37,31 @@ jobs:
           assert.equal(lock.packages['node_modules/tar'].version,'8.0.4');
           console.log('tar@8.0.4 override locked and npm ci successful');
           NODE
+      - name: Publish audited manifest and lock to feature branch only
+        shell: bash
+        env:
+          TARGET_SHA: d43b7a70de56f4bf15b2a0bac2a04b25a3e7ccc8
+        run: |
+          set -euo pipefail
+          branch=feature/rules-audit-50-20261126
+          actual="$(git ls-remote origin "refs/heads/$branch" | cut -f1)"
+          if [ "$actual" != "$TARGET_SHA" ]; then
+            echo "::error::Feature branch advanced from expected $TARGET_SHA to $actual; refusing unreviewed push."
+            exit 1
+          fi
+          cp package.json "$RUNNER_TEMP/patched-package.json"
+          cp package-lock.json "$RUNNER_TEMP/patched-package-lock.json"
+          git fetch origin "$branch"
+          git switch --detach FETCH_HEAD
+          cp "$RUNNER_TEMP/patched-package.json" package.json
+          cp "$RUNNER_TEMP/patched-package-lock.json" package-lock.json
+          git add package.json package-lock.json
+          git diff --cached --check
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "fix(security): override vulnerable dev-only tar with audited 8.0.4 lockfile"
+          git push origin HEAD:"refs/heads/$branch"
+          echo "Pushed audited package manifest and regenerated npm lock onto $branch; main untouched"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
