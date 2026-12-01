@@ -32,8 +32,8 @@ jobs:
         run: node --test test/game35-oono-500-seeded-independent-oracle.test.cjs
       - name: 500 additional 2-and-3-seat complete OONO games and action goldens
         run: node --test test/game35-oono-2-3-seat-independent-oracle.test.cjs
-      - name: Verify OONO 2-4-seat original HTML picker and saved-state recovery
-        run: node --test test/game35-oono-player-selector-ui.test.cjs
+      - name: Verify both OONO variants 2-4-seat picker, saved-state recovery and restart retention
+        run: node --test test/game35-oono-player-selector-ui.test.cjs test/game47-oono-plus-player-selector-ui.test.cjs
       - run: npm run build:web
       - name: Complete regression tests for prior accepted games
         run: npm test
