@@ -95,7 +95,10 @@ def main():
       assert '00:00' in page.locator('.sol-timer').inner_text()
       assert len(stored(page).get('records',[]))==1,'timeout must record the session once'
       frozen=json.dumps(s,sort_keys=True,ensure_ascii=False)
-      page.locator('[data-action="sol-draw"]').first.click()
+      # A finished match deliberately has a result surface that blocks all
+      # further pointer interaction. Never force-click a post-game draw button.
+      # The engine's draw/undo immutability is tested separately in Node.
+      page.clock.run_for(1200)
       assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==frozen
       assert not errors,errors
       result['sessions'].append({'number':number,'completed':'TIMEOUT',
