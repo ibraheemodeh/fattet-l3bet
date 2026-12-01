@@ -97,6 +97,74 @@ test('Game40: bearing off requires all checkers in final quarter; oversize only 
  assert.equal(B.allHome(outside,0),false);
  assert.ok(!B.choices(outside,0).some(x=>x.to===24));
 });
+test('Game40: both seats must not unlock head before crossing half, including after JSON reload',()=>{
+ for(const p of [0,1]){
+  const q=1-p,s=fixture({turn:p,die:1});
+  const head=B.index(s,p,0),advanced=B.index(s,p,11),entry=B.index(s,p,12);
+  s.points[head]=Array(14).fill(p);
+  s.points[advanced]=[p];
+  s.points[B.index(s,q,11)]=Array(15).fill(q);
+  s.released=[false,false];
+  valid(s);
+  assert.equal(s.released[p],false);
+  assert.ok(!B.choices(s,p).some(m=>m.from===head),'head still locked for seat '+p);
+  const snap=JSON.stringify(s),forbidden=[head,B.index(s,p,1),1].join(':');
+  assert.throws(()=>B.act(s,p,forbidden),/استخدم أكبر عدد/);
+  assert.equal(JSON.stringify(s),snap,'blocked head move must not alter saved state');
+  const advancing=B.choices(s,p).find(m=>m.from===advanced&&m.to===entry);
+  assert.ok(advancing,'the first stone should be able to cross for seat '+p);
+  B.act(s,p,advancing.id);
+  assert.equal(s.released[p],true);
+  let resumed=JSON.parse(JSON.stringify(s));
+  assert.equal(resumed.released[p],true);
+  resumed.turn=p;resumed.phase='move';resumed.dice=[1];resumed.remaining=[1];
+  assert.ok(B.choices(resumed,p).some(m=>m.from===head),
+   'the 14 remaining head stones must unlock after first reaches opposite half');
+  valid(resumed);
+ }
+});
+
+test('Game40: both seats must play larger die when only one move can be used',()=>{
+ for(const p of [0,1]){
+  const s=fixture({turn:p,die:5}),from=B.index(s,p,23);
+  s.off=[15,15];s.off[p]=14;s.points[from]=[p];s.released=[true,true];
+  s.dice=[2,5];s.remaining=[2,5];
+  valid(s);
+  const choices=B.choices(s,p);
+  assert.deepEqual(choices.map(m=>m.die),[5],'forced larger die for seat '+p);
+  const snap=JSON.stringify(s);
+  assert.throws(()=>B.act(s,p,[from,24,2].join(':')),/استخدم أكبر عدد/);
+  assert.equal(JSON.stringify(s),snap,'smaller die rejection must be atomic');
+  B.act(s,p,choices[0].id);
+  assert.equal(s.phase,'over');
+  assert.deepEqual(s.winners,[p]);assert.equal(s.off[p],15);
+  valid(s);
+ }
+});
+
+test('Game40: both seats must use smaller die first when it enables both moves',()=>{
+ for(const p of [0,1]){
+  const s=fixture({turn:p,die:2}),from=B.index(s,p,19);
+  s.off=[15,15];s.off[p]=14;s.points[from]=[p];s.released=[true,true];
+  s.dice=[2,5];s.remaining=[2,5];
+  valid(s);
+  const choices=B.choices(s,p);
+  assert.deepEqual(choices.map(m=>m.die),[2],
+   'the first move must permit both dice for seat '+p);
+  const saved=JSON.stringify(s);
+  assert.throws(()=>B.act(s,p,[from,24,5].join(':')),/استخدم أكبر عدد/);
+  assert.equal(JSON.stringify(s),saved,'invalid direct bear-off must not alter state');
+  B.act(s,p,choices[0].id);
+  assert.deepEqual(s.remaining,[5]);
+  const second=B.choices(s,p);
+  assert.equal(second.length,1);assert.equal(second[0].die,5);
+  B.act(s,p,second[0].id);
+  assert.equal(s.phase,'over');assert.deepEqual(s.winners,[p]);
+  assert.equal(s.off[p],15);
+  valid(s);
+ }
+});
+
 test('Game40: original DOM presents initiative, 24 points and persists exact game state',()=>{
  const store=new Map(),h=harness(store);
  h.click('[data-page="library"]');h.click('[data-launch="tawla31"]');
