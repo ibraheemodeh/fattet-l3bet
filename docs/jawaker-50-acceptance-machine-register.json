@@ -1740,12 +1740,12 @@
       "number": 48,
       "id": "spider",
       "name": "سوليتير العنكبوت",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/spidersolitaire-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1755,19 +1755,43 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/spidersolitaire-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO 10-minute Spider practice only. 500 timed-out seeded sessions and independent eight-foundation win fixture; 12/12 focused tests, Chromium and Edge two complete timed HTML sessions each, 13 screen sizes, 106/106 combined last-3 logic checks on SHA 509b81b2. Full repository npm test still pending at registry edit. No competitive score or second player verified.",
+      "unverifiedMechanics": [
+        "Official Arabic vs English stock-deal conflict; follows documented English no-deal-on-empty restriction.",
+        "No official timed scoring formula, opponent comparison, public network or proven Jawaker exact presentation; local ten-minute SOLO practice only.",
+        "500 seeded sessions all timed out; natural solved human games were not proven, though a full eight-foundation win invariant test passed.",
+        "Full npm test on SHA 509b81b2 is pending separately at GitHub Actions run 46626236681."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/spidersolitaire-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/spidersolitaire-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46623489545",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626229678",
+        "verifiedSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+        "report": "docs/GAME48_SPIDER_JAWAKER_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626236681",
+        "fullRepoRegressionStatus": "PENDING"
+      }
     },
     {
       "number": 49,
       "id": "snakes",
       "name": "الحية والسلم",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/snakes-ladders-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1777,19 +1801,43 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/snakes-ladders-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means LOCAL Jawaker-inspired 2/4 seat training against bots, with experimental layout and strictly limited rule-parity claim. 500 full seeded matches/32,834 rolls/2,634 power actions and 16/16 initial focused tests; two completed 2/4-seat HTML games on each Chromium/Edge with 13 screen sizes, combined 106/106 checks on latest SHA. Full npm test pending.",
+      "unverifiedMechanics": [
+        "Experimental snake/ladders/obstacle/power tile positions have NOT been verified against proprietary Jawaker map.",
+        "First-player official dice draw missing; local starts at player 0.",
+        "Reverse semantic, five-space trap penalty, and exact-100 finish condition are local assumptions without published detailed Jawaker validation.",
+        "Public real-human network, HTTPS, production UX and full npm test on SHA 509b81b2 remain pending."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/snakes-ladders-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/snakes-ladders-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46625435585",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626229678",
+        "verifiedSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+        "report": "docs/GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626236681",
+        "fullRepoRegressionStatus": "PENDING"
+      }
     },
     {
       "number": 50,
       "id": "mines",
       "name": "كاسحة الألغام",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/minesweeper-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
-        "officialRulesSource": false,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1799,8 +1847,32 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/minesweeper-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO five-minute Minesweeper training only. 500 complete independent sessions (250 timeouts/250 life exits), 14/14 focused tests; two real completed 5-minute HTML sessions per Chromium/Edge, 13 screen sizes, latest combined 106/106 on SHA 509b81b2. This is NOT Jawaker's two-player shared-grid competitor and full npm test remains pending.",
+      "unverifiedMechanics": [
+        "Official Jawaker requires 2 players with identical mine grids and an initially exposed shared opening; local mode is solo with safe-first-click map.",
+        "No real opponent comparison, winner scoring after one competitor exhausts lives, hosted network, HTTPS, or full competitive parity.",
+        "The optional 9x9 classic and untimed variant are local practice extras.",
+        "Full npm test on latest SHA 509b81b2 remains pending."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/minesweeper-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/minesweeper-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46625936887",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626229678",
+        "verifiedSha": "509b81b2d8a207b26985f430cff4cc20c0cdd04b",
+        "report": "docs/GAME50_MINES_JAWAKER_OFFLINE_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46626236681",
+        "fullRepoRegressionStatus": "PENDING"
+      }
     }
   ],
   "decisionDate": "2026-11-30"
