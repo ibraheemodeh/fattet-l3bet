@@ -494,3 +494,9 @@ body[data-page="game"][data-active-game="kasra-partner"] .result-scores b{
 
 /* Game 38 Bank El-Haz: visible dealer without exposing private bank cards. */
 .deal-bank-turn{margin:0 0 12px;padding:10px 14px;border:1px solid #d7ded1;border-radius:10px;background:#f7f8f3;color:#234c39;font-size:12px;line-height:1.75}
+
+/* Solitaire long tableau cards must never block controls under the board.
+ * Keep both as separate stacking contexts; the controls are clickable in
+ * real Chromium/Edge, not merely via forced automation clicks. */
+.solitaire-board{position:relative;z-index:0}
+.solitaire-board + .sol-controls{position:relative;z-index:2;isolation:isolate}
