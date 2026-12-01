@@ -68,10 +68,15 @@ def main():
         screen=page.evaluate("""()=>({
          viewport:innerWidth,doc:document.documentElement.scrollWidth,
          hand:document.querySelectorAll('.expanded-game .more-cards [data-card]').length,
-         ronda:document.querySelectorAll('.expanded-game .more-felt').length
+         ronda:document.querySelectorAll('.expanded-game .more-felt').length,
+         scoreItems:document.querySelectorAll('.expanded-game .ronda-score-summary>span').length,
+         feltBottom:document.querySelector('.expanded-game .more-felt')?.getBoundingClientRect().bottom||0,
+         scoreTop:document.querySelector('.expanded-game .ronda-score-summary')?.getBoundingClientRect().top||0
         })""")
         assert screen['doc']-screen['viewport']<=2,('horizontal scroll',w,screen)
         assert screen['hand']==3 and screen['ronda']>0,('Ronda UI missing',w,screen)
+        assert screen['scoreItems']==2,('Ronda score labels missing',w,screen)
+        assert screen['scoreTop']-screen['feltBottom']>=10,('Ronda score overlaps green felt',w,screen)
         report['viewports'].append({'width':w,'PASS':True})
        page.set_viewport_size({'width':1366,'height':900})
        OUT.mkdir(parents=True,exist_ok=True)
