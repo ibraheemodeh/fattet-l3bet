@@ -72,6 +72,12 @@ def main():
         })""")
         assert view['page']-view['inner']<=2,('Leekha horizontal overflow',w,view)
         assert view['hand']==13 and view['score']==4,('Leekha hand/score render',w,view)
+        hint_gap=page.evaluate("""()=>{
+          const felt=document.querySelector('.more-felt');
+          const hint=document.querySelector('.penalty-exchange-hint');
+          return felt&&hint?hint.getBoundingClientRect().top-felt.getBoundingClientRect().bottom:-1;
+        }""")
+        assert hint_gap>=12,('exchange prompt must be separated from table',w,hint_gap)
         result['viewports'].append({'width':w,'pass':True})
        page.set_viewport_size({'width':1366,'height':900})
        EVIDENCE.mkdir(parents=True,exist_ok=True)

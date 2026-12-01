@@ -61,6 +61,12 @@ def main():
         })""")
         assert view['width']-view['inner']<=2,('horizontal overflow',w,view)
         assert view['hand']==13 and view['scores']==4
+        hint_gap=page.evaluate("""()=>{
+          const felt=document.querySelector('.more-felt');
+          const hint=document.querySelector('.penalty-exchange-hint');
+          return felt&&hint?hint.getBoundingClientRect().top-felt.getBoundingClientRect().bottom:-1;
+        }""")
+        assert hint_gap>=12,('exchange prompt must be separated from table',w,hint_gap)
         proof['viewports'].append({'width':w,'pass':True})
        page.set_viewport_size({'width':1366,'height':900})
        EVIDENCE.mkdir(parents=True,exist_ok=True)
