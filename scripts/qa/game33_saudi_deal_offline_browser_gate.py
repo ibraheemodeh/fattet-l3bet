@@ -29,7 +29,7 @@ def check(s):
  assert s and s['kind']=='deal' and s['variant']=='saudi-deal'
  assert len(s['hands'])==4 and len(s['plots'])==4 and len(s['banks'])==4
  assert 0<=s['turn']<4 and 0<=s['actor']<4 and 0<=s['left']<=3
- assert s['phase'] in ('draw','action','discard','respond','pay','over')
+ assert s['phase'] in ('draw','action','discard','respond','pay','placePayment','over')
  cards=[*s['stock'],*s['discard'],*(c for h in s['hands'] for c in h),
   *(c for h in s['banks'] for c in h)]
  for p in range(4):
@@ -53,6 +53,9 @@ def choose(ids,s):
   return 'accept'
  if phase=='pay':
   return next((x for x in ids if x.startswith('pay:bank:')),ids[0])
+ if phase=='placePayment':
+  assert len(ids)==2 and all(x.startswith('place:') for x in ids)
+  return ids[0]
  if phase=='discard':
   return ids[0]
  if phase!='action':raise AssertionError('illegal turn phase '+phase)

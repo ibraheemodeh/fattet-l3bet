@@ -1,13 +1,13 @@
 (function(root){'use strict';
 const supported=['auction','baloot','penalties','rummy','concan','oono','tonj','deal','dama','backgammon','race','ronda'];
-const phases={auction:'المزايدة',dash:'إعلان الداش',estimate:'توقّع لماتك',trump:'اختيار الطرنيب',buy:'شراء اللعب',confirm:'تثبيت الشراء',double:'المضاعفة',declare:'الإعلانات',exchange:'تبادل ثلاث أوراق',draw:'اسحب لتبدأ دورك',meld:'نزّل أو ركّب ثم ارمِ',discardFirst:'ارمِ الورقة الزائدة',offer:'الورقة المعروضة',discard:'اختار ورقة للرمي',color:'اختار اللون',respond:'ردّ على الطلب',pay:'ادفع من ممتلكاتك',action:'حتى ثلاث حركات',roll:'ارمِ النرد',move:'اختار حركة',play:'اللعب',collect:'جمع اللمة',over:'انتهت المباراة',roundEnd:'انتهت الجولة'};
+const phases={auction:'المزايدة',dash:'إعلان الداش',estimate:'توقّع لماتك',trump:'اختيار الطرنيب',buy:'شراء اللعب',confirm:'تثبيت الشراء',double:'المضاعفة',declare:'الإعلانات',exchange:'تبادل ثلاث أوراق',draw:'اسحب لتبدأ دورك',meld:'نزّل أو ركّب ثم ارمِ',discardFirst:'ارمِ الورقة الزائدة',offer:'الورقة المعروضة',discard:'اختار ورقة للرمي',color:'اختار اللون',respond:'ردّ على الطلب',placePayment:'اختر لون الأرض التي استلمتها',pay:'ادفع من ممتلكاتك',action:'حتى ثلاث حركات',roll:'ارمِ النرد',move:'اختار حركة',play:'اللعب',collect:'جمع اللمة',over:'انتهت المباراة',roundEnd:'انتهت الجولة'};
 function render(s,h){const {esc,name,card,E,selection}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;
  const cards=(a,interactive=false)=>`<div class="more-cards">${(a||[]).map(c=>card(c,{disabled:!interactive||s.turn!==0,selected:sel.includes(c.id)||selection===c.id,attr:interactive?`data-more-card="${c.id}"`:''})).join('')}</div>`;
  const ludoSeats=s.kind==='race'&&!s.jack&&s.players===2?[0,2]:s.kind==='race'&&!s.jack&&s.players===3?[0,1,2]:[0,1,2,3];
  const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b><small>${s.hands?s.hands[p].length+' أوراق':s.off?s.off[p]+' خارج اللوح':''}${s.taken?' · '+(s.taken.length===(s.hands?.length||4)?s.taken[p]:s.taken[p%2])+' لمات':''}${s.bids&&s.bids[p]!==null?' · طلب '+s.bids[p]:''}</small></div>`).join('');
  let options=s.turn===0?(E.choices?.(s,0)||[]):[];
- if(typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
+ if(s.phase!=='placePayment'&&typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
  const choices=()=>`<div class="action-grid" aria-label="الحركات المتاحة">${options.map(x=>btn(x.label,`data-game-choice="${esc(x.id)}"`,false,'choice-button')).join('')}</div>`;
  const own=(interactive=true)=>`<div class="hand-label">أوراقك${s.kind==='rummy'?' · اضغط لاختيار عدة أوراق':''}</div>${cards(s.hands?.[0],interactive)}`;
  let body='';

@@ -136,3 +136,29 @@ test('Game33: 500 complete four-seat Saudi Deal matches, 106-card physical and t
  assert.equal(games,500);assert.ok(actions>25000&&restores>=500);
  console.log(JSON.stringify({game:33,games,actions,draws,pays,responses,restores,maxActions}));
 });
+test('creditor chooses the color of a dual-color debt payment before deciding victory',()=>{
+ const state=D.create({variant:'saudi-deal',rand:seeded(337)});
+ const land={id:'dual',type:'property',label:'أرض',colors:['brown','sky'],value:2};
+ state.plots[1].brown.push(land);
+ for(const color of ['blue','utility','sky']){
+  for(let i=0;i<2;i++)state.plots[0][color].push({id:color+i,colors:[color],type:'property'});
+ }
+ Object.assign(state,{actor:0,turn:1,phase:'pay',scores:[2,0,0,0],
+  pending:{type:'pay',targets:[1,2],target:1,amount:3,remaining:3}});
+ D.act(state,1,'pay:brown:dual');
+ const restored=JSON.parse(JSON.stringify(state));
+ assert.deepEqual(D.choices(restored,0).map(x=>x.id),['place:brown','place:sky']);
+ assert.deepEqual(D.choices(restored,1),[]);
+ assert.throws(()=>D.act(restored,0,'place:red'));
+ D.act(restored,0,'place:sky');
+ assert.equal(restored.phase,'over');
+ assert.deepEqual(restored.winners,[0]);
+ assert.deepEqual(restored.plots[0].sky.at(-1),land);
+ assert.equal(restored.plots[1].brown.length,0);
+ D.act(state,0,'place:brown');
+ assert.equal(state.pending.remaining,1);
+ assert.equal(state.turn,1);
+ D.act(state,1,'settle');
+ assert.equal(state.turn,2);
+ assert.equal(state.phase,'respond');
+});
