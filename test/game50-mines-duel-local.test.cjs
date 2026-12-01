@@ -118,9 +118,10 @@ test('Game50 duel regression: live unfinished opponent score determines early wi
  D.open(s,1,mines[1],START+2000);
  assert.equal(s.boards[1].score,-200);
  assert.equal(s.boards[1].done,false);
- mines.forEach((i,j)=>D.open(s,0,i,START+3000+j*1000));
+ mines.forEach((i,j)=>D.open(s,0,i,START+299000+j));
+ assert.equal(s.boards[0].bonus,1,'the exhausted seat receives only the one second still available');
  assert.equal(s.phase,'over');
- assert.deepEqual(s.scores,[-300,-200]);
+ assert.deepEqual(s.scores,[-299,-200]);
  assert.deepEqual(s.winners,[1]);
  oracle(s);
 });
