@@ -16,7 +16,7 @@
 | 5 | قواعد الهاند | **جزئي** | فحص محرك 08 ناجح؛ خصائص الشبكة غير مختبرة | [تشغيل CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46710448749) |
 | 6 | الكونكان والبناكل | **جزئي** | قبول محلي مع استثناءات موثقة لقواعد غير منشورة | [سجل الألعاب](./jawaker-50-acceptance-machine-register.json) |
 | 7 | تركس وكسرة | **جزئي** | بوابات قواعد محلية ناجحة؛ التطابق الكامل غير مثبت | [سجل الألعاب](./jawaker-50-acceptance-machine-register.json) |
-| 8 | الداما والطاولة والمحبوسة | **جزئي** | اكتُشف وصُحّح خطأ حركة الدامة الجانبية بلا أكل وفق جواكر؛ 500 مباراة مستقلة وEdge ناجحة؛ Chromium والاختبارات الشاملة لأحدث SHA قيد التنفيذ. تبقى قواعد نادرة للطاولة والمحبوسة | [تدقيق الدامة](./GAME27_DAMA_JAWAKER_AUDIT_20261130.md) |
+| 8 | الداما والطاولة والمحبوسة | **جزئي** | أُغلقت فروقات الدامة المؤكدة (حركة للأمام فقط + فوز شيخين/شيخ) واختبرت 500 مباراة، 1108/1108 regression وChromium/Edge، 3/3 أخضر. لا تزال قواعد الطاولة/المحبوسة وبعض حالات التعادل/كش غير معتمدة | [Game27 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125) |
 | 9 | الدومينو والروندة | **جزئي** | بوابات محلية؛ الحالات الخاصة غير مختومة | [سجل الألعاب](./jawaker-50-acceptance-machine-register.json) |
 | 10 | سعودي ديل ومونوبو ديل وبنك الحظ | **جزئي** | نطاق محلي فقط، فجوات مرجعية بحاجة إغلاق | [سجل الألعاب](./jawaker-50-acceptance-machine-register.json) |
 | 11 | أونو وأونو بلس | **مكتمل محلياً** | 2/3/4 لاعبين، حفظ، Restart، مباريات كاملة على Chromium/Edge | [تشغيل CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46712906609) |
@@ -96,3 +96,10 @@
 - [CI فحص 50 لعبة بصرياً](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720321250): **SUCCESS**؛ 50/50 واجهة محمّلة، **102 لقطة شاشة** لمكتبة الألعاب والخمسين لعبة على سطح المكتب/الهاتف، **0 JavaScript errors**، **0 document horizontal overflow**.
 - الصور المتاحة في Artifact `public-50-games-desktop-mobile-visual-qa` ضمن التشغيل أعلاه، وبداخلها `summary.json`. الفحص البصري الآلي لا يحل محل مراجعة المستخدم للقطات.
 - [Game27 Dama CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720954120): تطابق الحركة الأمامية وفق جواكر، 500 مباراة seeded oracle و4 Golden regressions اجتازت؛ Edge مع مباراتين كاملتين PASS؛ بقية فحوص SHA الجديد ما زالت قيد العمل حين كُتب هذا السطر.
+
+## إغلاق بوابة الدامة المصححة — 1 ديسمبر 2026
+
+- [Game27 3/3 CI SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125)، مصدر `72f55a32`.
+- `npm test`: **1108/1108 PASS**؛ 500 seeded matches، 13 focused tests، مباراتان كاملتان لكل Chrome/Edge مع 13 viewport واستعادة الحفظ.
+- نجاح اللعب المحلي للدامة لا يرفع مهمة **#8** فوق «جزئي» لأن الطاولة والمحبوسة وفروقات دامة غير المنشورة لم تُحسم. ولا يرفع **#22** أو **#28** إلى مكتمل بسبب شرط اعتماد UX البشري.
+- شهادة إصدار HTML العام الجديد منفصلة عن شهادة Game27، وتُراجع في Run 46722812211.
