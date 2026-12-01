@@ -107,6 +107,8 @@ def main():
                 s = state(page)
                 assert s['pendingDoubles'].get('H13') == 0
                 assert s['doubles'] == {} and s['phase'] == 'double'
+                assert page.locator('[data-doubled-card="H13"]').count() == 0, (
+                    'Closed doubled King leaked in player-facing HTML before reveal')
                 summary['private_before_reveal'] = True
                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                 page.reload(wait_until='domcontentloaded')
@@ -123,6 +125,8 @@ def main():
                 assert s['phase'] == 'play' and s['doubledTurns'] == 4
                 assert s['doubles'].get('H13') == 0
                 assert s['pendingDoubles'] == {}
+                assert page.locator('[data-doubled-card="H13"]').is_visible(), (
+                    'Closed doubled King not revealed to players when bidding ends')
                 expected = [0, 0, 0, 0]
                 tricks_checked = 0
                 for step in range(1, 2501):
