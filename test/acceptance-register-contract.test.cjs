@@ -1,0 +1,80 @@
+'use strict';
+const { test }=require('node:test');
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const catalog=require('../src/catalog');
+const machine=require('../docs/jawaker-50-acceptance-machine-register.json');
+const games=machine.games;
+const shaRE=/^[0-9a-f]{40}$/;
+const gates=['officialRulesSource','independentRulesOracle','realBotWebOnChromiumAndEdge'];
+const evidenceSHA=g=>[
+ g.acceptanceSourceSha,
+ g.evidence?.verifiedSha,g.evidence?.browserSourceSha,g.evidence?.sourceBrowserSha,
+ g.evidence?.sourceSha,g.evidence?.testedGameplaySha
+].find(x=>typeof x==='string'&&shaRE.test(x));
+test('Machine register: exactly the 50 distinct catalog variants in stable order',()=>{
+ assert.equal(games.length,50);
+ assert.equal(catalog.length,50);
+ assert.deepEqual(games.map(g=>g.number),Array.from({length:50},(_,i)=>i+1));
+ assert.deepEqual(games.map(g=>g.id),catalog.map(g=>g.id));
+ assert.equal(new Set(games.map(g=>g.id)).size,50);
+});
+test('Machine register: offline approval is backed by all required local gates and a reference',()=>{
+ for(const g of games){
+  assert.equal(typeof g.offlineAccepted,'boolean','offlineAccepted type '+g.number);
+  assert.equal(typeof g.fullAccepted,'boolean','fullAccepted type '+g.number);
+  assert.equal(typeof g.checks,'object','checks missing '+g.number);
+  assert.match(g.referenceUrl,/^https:\/\/blog\.jawaker\.com\/(?:en\/)?[^?# ]+\/$/,'official url '+g.number);
+  assert.ok(Array.isArray(g.requiredGates)&&g.requiredGates.length>0,'required gates missing '+g.number);
+  for(const gate of gates)assert.ok(Object.hasOwn(g.checks,gate),'local gate missing '+g.number+' '+gate);
+  if(g.offlineAccepted){
+   assert.equal(g.status,'FINAL_ACCEPTED_OFFLINE_WEB','misleading status '+g.number);
+   for(const gate of g.requiredGates)assert.equal(g.checks[gate],true,'failed offline gate '+g.number+' '+gate);
+  }
+  if(g.status==='FINAL_ACCEPTED_OFFLINE_WEB')assert.equal(g.offlineAccepted,true);
+ }
+});
+test('Machine register: acceptance has a reproducible SHA and named actual QA proof',()=>{
+ for(const g of games){
+  if(!g.offlineAccepted)continue;
+  const pinned=evidenceSHA(g);
+  assert.ok(pinned,'historical acceptance lacks source SHA '+g.number+' '+g.id);
+  const references=JSON.stringify({evidence:g.evidence||{},acceptanceWorkflow:g.acceptanceWorkflow||null});
+  assert.match(references,/https:\/\/github\.com\/ibraheemodeh\/fattet-l3bet\/actions\/runs\/\d+/,'missing CI run '+g.number);
+  if(g.evidence?.report){
+   assert.ok(!path.isAbsolute(g.evidence.report),'report must be a relative path');
+   const report=path.resolve(__dirname,'..',g.evidence.report);
+   assert.ok(report.startsWith(path.resolve(__dirname,'..')+path.sep),'report traverses repository');
+   assert.ok(fs.existsSync(report),'missing report '+g.number+' '+g.evidence.report);
+  }
+ }
+});
+test('Machine register: full parity may never be inferred from offline gates',()=>{
+ assert.deepEqual(machine.finalAcceptanceRequires,[
+  'officialRulesSource','independentRulesOracle','realBotWebOnChromiumAndEdge',
+  'fourHumanCompleteMatchStaging','oneToThreeHumanMixedMatchesStaging',
+  'stagingRebootReconnect','secureHostedHttpsPublic','externalNetworkFourClients',
+  'productionAbuseAndLoadQA','finalHumanUXSignoff'
+ ]);
+ for(const g of games){
+  if(g.fullAccepted){
+   for(const gate of machine.finalAcceptanceRequires)assert.equal(g.checks[gate],true,'full false positive '+g.number+' '+gate);
+  }else if(machine.finalAcceptanceRequires.every(gate=>g.checks[gate]===true)){
+   assert.fail('all full gates complete but game not accepted '+g.number);
+  }
+ }
+});
+test('Machine register: current scoped policy cannot claim queued final games or online parity',()=>{
+ assert.equal(games.filter(g=>g.offlineAccepted).length,50);
+ assert.equal(games.filter(g=>g.fullAccepted).length,0);
+ assert.match(machine.policy,/all 50 named game variants/i);
+ assert.match(machine.policy,/fullAccepted remains false for all 50/i);
+ assert.doesNotMatch(machine.policy,/Games48.?50 queued|Games48.?50 not yet/i);
+ for(const n of [48,49,50]){
+  const g=games[n-1];
+  assert.match(g.acceptanceSourceSha,shaRE);
+  assert.equal(g.evidence.fullRepoRegressionStatus,'SUCCESS');
+  assert.ok(g.unverifiedMechanics?.length>=2,'unverified rule caveat missing '+n);
+ }
+});
