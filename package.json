@@ -41,5 +41,8 @@
     },
     "afterPack": "scripts/after-pack.cjs",
     "compression": "normal"
+  },
+  "overrides": {
+    "cross-spawn": "7.1.1"
   }
 }
