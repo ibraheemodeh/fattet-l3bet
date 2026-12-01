@@ -93,3 +93,33 @@ test('Human acceptance matrix must match the machine ledger for all 50 entries',
   assert.ok(cols[4].includes('\x60'+game.status+'\x60'),'human register status contradicts machine '+game.number);
  }
 });
+
+test('Registry freshness: Batak configurable rounds are implemented, evidenced, and not labelled missing',()=>{
+ const Auction=require('../src/engines/auction.js');
+ const {harness}=require('./harness.cjs');
+ const game=games[43];
+ assert.equal(game.id,'batak');
+ assert.equal(game.fullAccepted,false,'local Batak duration does not prove online Jawaker parity');
+ assert.ok(game.unverifiedMechanics.every(x=>!/has not been verified or implemented|not implemented in the offline UI/i.test(x)),
+  'Batak machine register falsely claims selectable rounds are not built');
+ assert.match(game.evidence.configurableRoundLocalRegression.url,/\/actions\/runs\/46714549502$/);
+ assert.match(game.evidence.configurableRoundLocalRegression.testSha,shaRE);
+ assert.match(game.evidence.configurableRoundLocalRegression.releaseGate,/\/actions\/runs\/46722812211$/);
+ for(const rounds of [1,3,5,10])assert.equal(Auction.create({variant:'batak',roundLimit:rounds,rand:()=>0.42}).roundLimit,rounds);
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="batak"]');
+ assert.equal(h.state().roundLimit,5);
+ for(const n of [1,3,5,10])assert.ok(h.document.querySelector('[data-batak-rounds="'+n+'"]'),'missing Batak UI selector '+n);
+ assert.deepEqual(h.errors,[]);
+});
+test('Registry freshness: Chess latest source-pinned browsers and oracle must not claim pending proof',()=>{
+ const game=games[35];
+ assert.equal(game.id,'chess');
+ assert.equal(game.fullAccepted,false,'Chess local CPU CI is not online multiplayer acceptance');
+ assert.ok(game.unverifiedMechanics.every(x=>!/No source-pinned 3\/3 GitHub CI pass yet/i.test(x)),
+  'Chess CI was proven successful and must not be misreported as missing');
+ assert.match(game.evidence.latestOfflineCIExactSha,shaRE);
+ assert.match(game.evidence.latestThreeJobCI,/\/actions\/runs\/46722812150$/);
+ assert.match(game.evidence.latestIndependentOracleCI,/\/actions\/runs\/46722812167$/);
+});
