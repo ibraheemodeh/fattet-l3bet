@@ -7,7 +7,9 @@ function projectOptions(s,p){const h=s.hands[p],out=[];let k=0;
  for(const suit of C.suits)for(let start=0;start<sequence.length;start++)for(let n=3;n<=5&&start+n<=sequence.length;n++){if(n===5&&s.mode!=='hukm')continue;const run=sequence.slice(start,start+n);if(run.every(r=>h.some(c=>c.s===suit&&c.r===r)))out.push({id:'p'+k++,cards:run.map(r=>suit+r),points:(n===3?2:n===4?5:10)*(s.mode==='hukm'?1:2),rank:n===5?100:n===4?50:20,high:run.at(-1),label:(n===3?'سرا':n===4?'خمسين':'مية')+' '+C.symbol[suit]+' '+C.label({r:run[0]})+'–'+C.label({r:run.at(-1)})});}
  // Jawaker: K-Q-J-10 of one suit is also a 100 project, but only in Hukm.
  if(s.mode==='hukm')for(const suit of C.suits){const ranks=[10,11,12,13];if(ranks.every(r=>h.some(c=>c.s===suit&&c.r===r)))out.push({id:'p'+k++,cards:ranks.map(r=>suit+r),points:10,rank:100,high:13,label:'مية '+C.symbol[suit]+' · ١٠ J Q K'});}
- for(const r of (s.mode==='tito'?[9,11,14]:[14]))if(h.filter(c=>c.r===r).length===4){let points=s.mode==='tito'&&r===11?60:s.mode==='tito'&&r===9?50:s.mode!=='hukm'&&r===14?40:s.mode==='hukm'?10:20;out.push({id:'p'+k++,cards:h.filter(c=>c.r===r).map(c=>c.id),points,rank:points*10,high:r,label:points===60?'ستمية':points===50?'خمسمية':points===40?'أربعمية':'مية'});}return out;
+ for(const r of [14])if(h.filter(c=>c.r===r).length===4){let points=s.mode!=='hukm'&&r===14?40:s.mode==='hukm'?10:20;out.push({id:'p'+k++,cards:h.filter(c=>c.r===r).map(c=>c.id),points,rank:points*10,high:r,label:points===40?'أربعمية':'مية'});}
+ // Jawaker Tito's 500/600 projects belong only to the buying partnership.
+ if(s.mode==='tito'&&s.buyer!==null&&p%2===s.buyer%2)for(const r of [9,11])if(h.filter(c=>c.r===r).length===4){const points=r===9?50:60;out.push({id:'p'+k++,cards:h.filter(c=>c.r===r).map(c=>c.id),points,rank:points*10,high:r,label:r===9?'خمسمية':'ستمية'});}return out;
 }
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='buy'){
@@ -21,7 +23,7 @@ function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='double'){
   out.push({id:'double:no',label:'بدون تصعيد'});
   const next=s.multiplier+1;
-  if(next===2||next===4){out.push({id:'double:open',label:(next===2?'دبل':'فور')+' مفتوح'},{id:'double:closed',label:(next===2?'دبل':'فور')+' مقفّل'});}else out.push({id:'double:open',label:next===3?'ثري':'قهوة · الفائز يحسم المباراة'});return out;
+  if(next===2||next===4){out.push({id:'double:open',label:(next===2?'دبل':'فور')+' مفتوح'});if(s.variant!=='tito')out.push({id:'double:closed',label:(next===2?'دبل':'فور')+' مقفّل'});}else out.push({id:'double:open',label:next===3?'ثري':'قهوة · الفائز يحسم المباراة'});return out;
  }
  if(s.phase==='declare'){
   out.push({id:'declare:',label:'بدون مشاريع'});const all=projectOptions(s,p);
@@ -51,7 +53,7 @@ function legal(s,p=s.turn){if(s.phase!=='play'||p!==s.turn)return [];let h=s.han
 function value(s,c){return (s.mode==='tito'||s.mode==='hukm'&&c.s===s.trump?{9:14,10:10,11:20,12:3,13:4,14:11}:{10:10,11:2,12:3,13:4,14:11})[c.r]||0;}
 function play(s,p,id){if(!legal(s,p).includes(id))throw Error('اتبع نوع الورقة وقواعد الحكم');const c=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];s.trick.push({p,card:c});if(s.trick.length===4){s.turn=win(s);s.taken[s.turn%2]++;s.raw[s.turn%2]+=s.trick.reduce((n,x)=>n+value(s,x.card),0);s.phase='collect';}else s.turn=(p+1)%4;return s;}
 function rounded(s,n){const r=n%10;if(s.mode==='hukm')return Math.floor(n/10)+(r>5?1:0);const half=s.mode==='tito'?4:5;return Math.floor(n/10)*2+(r===half?1:r>half?2:0);}
-function end(s){s.raw[s.turn%2]+=10;const t=s.buyer%2,bonus=s.projects.map((v,i)=>v+s.baloot[i]),strength=s.raw.map((v,i)=>v+bonus[i]*(s.mode==='hukm'?10:5));const won=strength[t]>strength[1-t],winner=won?t:1-t;const total=s.mode==='hukm'?16:s.mode==='tito'?52:26;let delta=s.raw.map((n,i)=>rounded(s,n)+bonus[i]);
+function end(s){s.raw[s.turn%2]+=10;const t=s.buyer%2,bonus=s.projects.map((v,i)=>v+s.baloot[i]),strength=s.raw.map((v,i)=>v+bonus[i]*(s.mode==='hukm'?10:5));const won=s.mode==='tito'?strength[t]>=strength[1-t]:strength[t]>strength[1-t],winner=won?t:1-t;const total=s.mode==='hukm'?16:s.mode==='tito'?52:26;let delta=s.raw.map((n,i)=>rounded(s,n)+bonus[i]);
  if(!won||s.multiplier>1){delta=[0,0];delta[winner]=(total+bonus.reduce((a,b)=>a+b,0))*(s.multiplier===5?1:s.multiplier);}
  const sweep=s.taken.findIndex(n=>n===8);if(sweep>=0){delta=[0,0];delta[sweep]=((s.mode==='tito'?88:s.mode==='hukm'?25:44)+bonus[sweep])*(s.multiplier===5?1:s.multiplier);}
  s.scores=s.scores.map((v,i)=>v+delta[i]);s.history.push({round:s.round,delta,mode:s.mode,raw:[...s.raw],projects:[...s.projects],multiplier:s.multiplier});s.phase=s.multiplier===5||Math.max(...s.scores)>=(s.variant==='tito'?252:152)?'over':'roundEnd';if(s.phase==='over'){const w=s.multiplier===5?winner:s.scores[0]===s.scores[1]?null:s.scores[0]>s.scores[1]?0:1;s.winners=w===null?[0,1,2,3]:[w,w+2];s.draw=w===null;}return s;}

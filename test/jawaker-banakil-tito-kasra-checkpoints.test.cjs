@@ -21,12 +21,15 @@ test('Jawaker Tito: 32 cards, 8 each after purchase, special 9 and Jack projects
  assert.equal(all.length,32);
  assert.equal(new Set(all.map(c=>c.id)).size,32);
  const sample=(rank)=>[...['S','H','D','C']].map(suit=>({id:suit+rank,s:suit,r:rank}));
- const nine=Baloot.projectOptions({hands:[sample(9),[],[],[]],mode:'tito',variant:'tito'},0);
- const jacks=Baloot.projectOptions({hands:[sample(11),[],[],[]],mode:'tito',variant:'tito'},0);
+ const nine=Baloot.projectOptions({hands:[sample(9),[],[],[]],mode:'tito',variant:'tito',buyer:0},0);
+ const jacks=Baloot.projectOptions({hands:[sample(11),[],[],[]],mode:'tito',variant:'tito',buyer:0},0);
+ const partner=Baloot.projectOptions({hands:[[],[],sample(11),[]],mode:'tito',variant:'tito',buyer:0},2);
+ const opponent=Baloot.projectOptions({hands:[[],sample(9),[],[]],mode:'tito',variant:'tito',buyer:0},1);
  assert.ok(nine.some(p=>p.points===50));
  assert.ok(jacks.some(p=>p.points===60));
- assert.equal(Baloot.rounded({mode:'tito'},124),25);
- assert.equal(Baloot.rounded({mode:'tito'},125),26);
+ assert.ok(partner.some(p=>p.points===60),'buyer partner may declare the 600 project');
+ assert.ok(!opponent.some(p=>[50,60].includes(p.points)),'non-buying team cannot declare Tito 500/600');
+ for(const [n,expected] of [[120,24],[123,24],[124,25],[125,26],[129,26],[258,52]])assert.equal(Baloot.rounded({mode:'tito'},n),expected);
 });
 
 test('Jawaker Kasra: four kingdoms with Complex, Tarneeb, last two tricks and Trix',()=>{

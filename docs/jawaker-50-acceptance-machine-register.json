@@ -1602,10 +1602,10 @@
       "number": 45,
       "id": "tito",
       "name": "تيتو",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/tito-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1617,8 +1617,18 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/tito-rules-en/",
+      "reviewNotes": "Auditing against official Jawaker Arabic and English Tito articles. Confirmed published mechanics: Tito outranks Hukm and Sun; no trump suit to cut, rank order like trump (J strongest); follow suit and overtake opponent's current highest if possible unless partner is winning; open double only; no Ashkal in second; abnat values 7/8=0, Q=3,K=4,10=10,A=11,9=14,J=20; total 258 incl ground 10; rounding midpoint at 4; non-buyer needs 130 to break; Kabout=88; target 252; 500 (all 9s)=50 and 600 (all Jacks)=60 projects restricted to buying partnership. Found engine gaps: 500/600 offered to opponents; closed double offered in Tito; tie 129/129 incorrectly failed buyer due strict > instead of 130-break threshold. Fixes and 500-match independent oracle plus Chromium/Edge gates are being added.",
+      "unverifiedMechanics": [
+        "The official rules article specifies default Baloot-like deal and some inherited mechanics by reference; verify only explicit Tito deltas unless separate Jawaker game options are inspected.",
+        "Four-human online play, hosted HTTPS, remote reconnect, physical mobile UX and undocumented proprietary implementation are outside offline acceptance."
+      ]
     },
     {
       "number": 46,
