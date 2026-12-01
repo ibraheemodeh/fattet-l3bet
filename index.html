@@ -1469,6 +1469,11 @@ function check(s){s.scores=[0,1,2,3].map(p=>complete(s,p));if(s.scores[s.actor]>
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='draw')return [{id:'draw',label:'اسحب '+(s.hands[p].length?2:5)+' أوراق وابدأ دورك'}];
  if(s.phase==='respond'){out.push({id:'accept',label:s.pending.cancelled?'اقبل إلغاء الطلب':'اقبل الطلب'});s.hands[p].filter(c=>c.action==='no').forEach(c=>out.push({id:'no:'+c.id,label:'لا! · '+(s.pending.cancelled?'ارفض الإلغاء':'ألغِ الطلب')}));return out;}
+ if(s.phase==='placePayment'){
+  const payment=s.pending.property;
+  const card=s.plots[s.pending.target][payment.area].find(c=>c.id===payment.id);
+  return card.colors.map(color=>({id:'place:'+color,label:'ضع '+card.label+' في المجموعة '+meta[color].name}));
+ }
  if(s.phase==='pay'){if(s.pending.remaining<=0||!assets(s,p).length)return [{id:'settle',label:s.pending.remaining<=0?'تم الدفع':'لا أملك أصولًا إضافية'}];return assets(s,p).map(({area,c})=>({id:`pay:${area}:${c.id}`,label:'ادفع '+c.label+' · '+c.value+' مليون'}));}
  if(s.phase==='discard')return s.hands[p].map(c=>({id:'discard:'+c.id,label:'تخلّص من '+c.label}));
  if(s.phase!=='action')return [];
@@ -1495,7 +1500,7 @@ function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
 function removeHand(s,p,id,discard=true){const i=s.hands[p].findIndex(c=>c.id===id);if(i<0)throw Error('بطاقة غير موجودة');const c=s.hands[p].splice(i,1)[0];if(discard)s.discard.push(c);return c;}
 function request(s,effect,targets){s.pending={...effect,targets:[...targets],target:targets[0],cancelled:false};s.turn=targets[0];s.phase='respond';return s;}
 function finishRequest(s){const pending=s.pending;pending.targets.shift();if(pending.targets.length){pending.target=pending.targets[0];pending.cancelled=false;s.turn=pending.target;s.phase='respond';return s;}delete s.pending;s.turn=s.actor;s.phase='action';return check(s);}
-function moveProperty(s,from,to,color,id){const i=s.plots[from][color].findIndex(c=>c.id===id);if(i<0)throw Error('العقار غير موجود');s.plots[to][color].push(s.plots[from][color].splice(i,1)[0]);if(!full(s,from,color)&&s.buildings[from][color].length){s.banks[from].push(...s.buildings[from][color]);s.buildings[from][color]=[];}}
+function moveProperty(s,from,to,color,id,destination=color){const i=s.plots[from][color].findIndex(c=>c.id===id);if(i<0)throw Error('العقار غير موجود');s.plots[to][destination].push(s.plots[from][color].splice(i,1)[0]);if(!full(s,from,color)&&s.buildings[from][color].length){s.banks[from].push(...s.buildings[from][color]);s.buildings[from][color]=[];}}
 function resolve(s){const e=s.pending,p=s.actor,t=e.target;if(e.cancelled)return finishRequest(s);if(e.type==='pay'){s.phase='pay';s.turn=t;e.remaining=e.amount;return s;}if(e.type==='breaker'){s.plots[p][e.color].push(...s.plots[t][e.color]);s.plots[t][e.color]=[];s.buildings[p][e.color].push(...s.buildings[t][e.color]);s.buildings[t][e.color]=[];}
  if(e.type==='sly'||e.type==='swap')moveProperty(s,t,p,e.color,e.property);
  if(e.type==='swap')moveProperty(s,p,t,e.ownColor,e.ownProperty);
@@ -1504,7 +1509,21 @@ function resolve(s){const e=s.pending,p=s.actor,t=e.target;if(e.cancelled)return
 function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('الحركة غير متاحة');const [type,a,b,c,d,e,f]=id.split(':');
  if(s.phase==='draw'){draw(s,p,s.hands[p].length?2:5);s.actor=p;s.left=3;s.phase='action';return check(s);}
  if(s.phase==='respond'){if(type==='no'){removeHand(s,p,a);s.pending.cancelled=!s.pending.cancelled;s.turn=p===s.actor?s.pending.target:s.actor;return s;}return resolve(s);}
- if(s.phase==='pay'){if(type==='settle')return finishRequest(s);const area=a,card=assets(s,p).find(x=>x.area===area&&x.c.id===b).c;if(area==='bank'){s.banks[p]=s.banks[p].filter(c=>c.id!==b);s.banks[s.actor].push(card);}else moveProperty(s,p,s.actor,area,b);s.pending.remaining-=card.value;return check(s);}
+ if(s.phase==='placePayment'){
+  const {area,id:cardId}=s.pending.property;
+  moveProperty(s,s.pending.target,p,area,cardId,a);
+  delete s.pending.property;
+  s.turn=s.pending.target;
+  s.phase='pay';
+  return check(s);
+ }
+ if(s.phase==='pay'){if(type==='settle')return finishRequest(s);const area=a,card=assets(s,p).find(x=>x.area===area&&x.c.id===b).c;if(area==='bank'){s.banks[p]=s.banks[p].filter(c=>c.id!==b);s.banks[s.actor].push(card);}else if(s.variant==='saudi-deal'&&card.colors.length===2){
+  s.pending.property={area,id:card.id};
+  s.pending.remaining-=card.value;
+  s.turn=s.actor;
+  s.phase='placePayment';
+  return s;
+ }else moveProperty(s,p,s.actor,area,b);s.pending.remaining-=card.value;return check(s);}
  if(s.phase==='discard'){removeHand(s,p,a);if(s.hands[p].length<=7)return nextTurn(s);return s;}
  if(type==='end'){if(s.hands[p].length>7){s.phase='discard';return s;}return nextTurn(s);}
  if(type==='move'){const i=s.plots[p][a].findIndex(x=>x.id===b);s.plots[p][c].push(s.plots[p][a].splice(i,1)[0]);return check(s);}
@@ -1520,7 +1539,13 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('الحرك
  return request(s,{type,color:c,property:d,ownColor:e,ownProperty:f},[+b]);
 }
 function nextTurn(s){s.turn=(s.actor+1)%4;s.actor=s.turn;s.phase='draw';if(!s.stock.length&&!s.discard.length&&s.hands.every(h=>!h.length)){s.phase='over';s.draw=true;s.winners=[];}return s;}
-function bot(s){const opts=choices(s),p=s.turn;if(!opts.length)throw Error('لا توجد حركة');if(s.phase==='respond')return act(s,p,opts.find(x=>x.id.startsWith('no:'))?.id||'accept');if(s.phase==='pay'){const payments=opts.filter(x=>x.id.startsWith('pay:')).sort((a,b)=>Number(!a.id.startsWith('pay:bank:'))-Number(!b.id.startsWith('pay:bank:')));return act(s,p,payments[0]?.id||opts[0].id);}if(s.phase==='discard')return act(s,p,opts[0].id);if(s.phase==='draw')return act(s,p,'draw');
+function bot(s){const opts=choices(s),p=s.turn;if(!opts.length)throw Error('لا توجد حركة');if(s.phase==='placePayment'){
+  const progress=option=>{
+   const color=option.id.split(':')[1];
+   return full(s,p,color)?-1:(s.plots[p][color].length+1)/meta[color].need;
+  };
+  return act(s,p,opts.reduce((best,next)=>progress(next)>progress(best)?next:best).id);
+ }if(s.phase==='respond')return act(s,p,opts.find(x=>x.id.startsWith('no:'))?.id||'accept');if(s.phase==='pay'){const payments=opts.filter(x=>x.id.startsWith('pay:')).sort((a,b)=>Number(!a.id.startsWith('pay:bank:'))-Number(!b.id.startsWith('pay:bank:')));return act(s,p,payments[0]?.id||opts[0].id);}if(s.phase==='discard')return act(s,p,opts[0].id);if(s.phase==='draw')return act(s,p,'draw');
  const property=opts.filter(x=>x.id.startsWith('property:')).sort((a,b)=>{const ca=a.id.split(':')[2],cb=b.id.split(':')[2];return s.plots[p][cb].length/meta[cb].need-s.plots[p][ca].length/meta[ca].need;});const priority=['breaker:','property:','sly:','swap:','go:','build:','rent:','debt:','birthday:','bank:'];for(const prefix of priority){const choice=prefix==='property:'?property[0]:opts.find(x=>x.id.startsWith(prefix));if(choice)return act(s,p,choice.id);}return act(s,p,'end');}
 const api={create,deck,groups,meta,actions,choices,act,bot,full,complete,assets,rent};root.PropertyDeal=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
@@ -1613,14 +1638,14 @@ const api={create,deck,capture,legal,play,choices,act,bot};root.Ronda=api;if(typ
 })(globalThis);
 </script><script>(function(root){'use strict';
 const supported=['auction','baloot','penalties','rummy','concan','oono','tonj','deal','dama','backgammon','race','ronda'];
-const phases={auction:'المزايدة',dash:'إعلان الداش',estimate:'توقّع لماتك',trump:'اختيار الطرنيب',buy:'شراء اللعب',confirm:'تثبيت الشراء',double:'المضاعفة',declare:'الإعلانات',exchange:'تبادل ثلاث أوراق',draw:'اسحب لتبدأ دورك',meld:'نزّل أو ركّب ثم ارمِ',discardFirst:'ارمِ الورقة الزائدة',offer:'الورقة المعروضة',discard:'اختار ورقة للرمي',color:'اختار اللون',respond:'ردّ على الطلب',pay:'ادفع من ممتلكاتك',action:'حتى ثلاث حركات',roll:'ارمِ النرد',move:'اختار حركة',play:'اللعب',collect:'جمع اللمة',over:'انتهت المباراة',roundEnd:'انتهت الجولة'};
+const phases={auction:'المزايدة',dash:'إعلان الداش',estimate:'توقّع لماتك',trump:'اختيار الطرنيب',buy:'شراء اللعب',confirm:'تثبيت الشراء',double:'المضاعفة',declare:'الإعلانات',exchange:'تبادل ثلاث أوراق',draw:'اسحب لتبدأ دورك',meld:'نزّل أو ركّب ثم ارمِ',discardFirst:'ارمِ الورقة الزائدة',offer:'الورقة المعروضة',discard:'اختار ورقة للرمي',color:'اختار اللون',respond:'ردّ على الطلب',placePayment:'اختر لون الأرض التي استلمتها',pay:'ادفع من ممتلكاتك',action:'حتى ثلاث حركات',roll:'ارمِ النرد',move:'اختار حركة',play:'اللعب',collect:'جمع اللمة',over:'انتهت المباراة',roundEnd:'انتهت الجولة'};
 function render(s,h){const {esc,name,card,E,selection}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;
  const cards=(a,interactive=false)=>`<div class="more-cards">${(a||[]).map(c=>card(c,{disabled:!interactive||s.turn!==0,selected:sel.includes(c.id)||selection===c.id,attr:interactive?`data-more-card="${c.id}"`:''})).join('')}</div>`;
  const ludoSeats=s.kind==='race'&&!s.jack&&s.players===2?[0,2]:s.kind==='race'&&!s.jack&&s.players===3?[0,1,2]:[0,1,2,3];
  const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b><small>${s.hands?s.hands[p].length+' أوراق':s.off?s.off[p]+' خارج اللوح':''}${s.taken?' · '+(s.taken.length===(s.hands?.length||4)?s.taken[p]:s.taken[p%2])+' لمات':''}${s.bids&&s.bids[p]!==null?' · طلب '+s.bids[p]:''}</small></div>`).join('');
  let options=s.turn===0?(E.choices?.(s,0)||[]):[];
- if(typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
+ if(s.phase!=='placePayment'&&typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
  const choices=()=>`<div class="action-grid" aria-label="الحركات المتاحة">${options.map(x=>btn(x.label,`data-game-choice="${esc(x.id)}"`,false,'choice-button')).join('')}</div>`;
  const own=(interactive=true)=>`<div class="hand-label">أوراقك${s.kind==='rummy'?' · اضغط لاختيار عدة أوراق':''}</div>${cards(s.hands?.[0],interactive)}`;
  let body='';
