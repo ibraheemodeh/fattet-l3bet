@@ -1,7 +1,7 @@
-"""Game05 partnership real Chromium / Edge UI: secret King double, reload, independent trick scoring.
+"""Game06 Trix Partner real Chromium / Edge UI: PUBLIC King/Queen doubling and scoring.
 
 Run after installing Python playwright browser:
-    python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
+    python scripts/qa/game06_trix_partner_open_doubling_browser_gate.py
 Use QA_BROWSER=edge for actual Microsoft Edge. No mocks, no JS game-engine patch.
 """
 import http.server
@@ -107,12 +107,20 @@ def one_case(contract, card_id):
                 s = state(page)
                 assert s['doubles'].get(card_id) == 0
                 assert s['pendingDoubles'] == {} and s['phase'] == 'double'
+                # The card and its owner must be visible in the ACTUAL DOM
+                # immediately after open doubling, not merely in saved engine state.
+                notice = page.locator(f'[data-doubled-card="{card_id}"]')
+                assert notice.count() == 1 and notice.is_visible(), (
+                    'Open doubling missing from actual player-facing HTML')
+                assert 'التدبيل المعلن' in page.locator('.trix-double-announcements').inner_text()
                 summary['public_before_play'] = True
                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                 page.reload(wait_until='domcontentloaded')
                 after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
-                assert after == before, 'Pending closed doubling lost on native reload'
+                assert after == before, 'Visible open doubling lost from native saved state'
                 page.locator('[data-action="resume"]').click()
+                assert page.locator(f'[data-doubled-card="{card_id}"]').is_visible(), (
+                    'Open doubling owner/card disappeared from UI after reload')
                 summary['native_reload'] = True
                 for turn in range(3):
                     page.clock.fast_forward(1700)
