@@ -9,6 +9,7 @@ on:
       - 'scripts/qa/game48_spider_offline_browser_gate.py'
       - 'scripts/qa/game48_spider_eight_foundations_browser_gate.py'
       - 'scripts/qa/game48_spider_visible_replay.cjs'
+      - 'scripts/qa/game48_spider_seed_survey.cjs'
       - 'scripts/qa/game48_spider_natural_full_browser_gate.py'
       - '.github/workflows/game48-spider-offline-acceptance.yml'
   workflow_dispatch:
@@ -29,7 +30,15 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 independently checked complete timed Spider sessions
-        run: node --test test/game48-spider-500-seeded-independent-oracle.test.cjs test/game48-spider-win-completion.test.cjs test/game48-spider-eight-foundation-final-move.test.cjs test/game48-spider-full-original-shuffle-visible-win.test.cjs test/spider-ten-minute-timed-practice.test.cjs test/unlimited-solitaire-spider-undo.test.cjs
+        run: node --test test/game48-spider-500-seeded-independent-oracle.test.cjs test/game48-spider-win-completion.test.cjs test/game48-spider-eight-foundation-final-move.test.cjs test/game48-spider-full-original-shuffle-visible-win.test.cjs test/game48-spider-256-visible-strategy-survey.test.cjs test/spider-ten-minute-timed-practice.test.cjs test/unlimited-solitaire-spider-undo.test.cjs
+      - name: Export seeded-256 visible-only policy survey (NOT deal solvability rate)
+        run: node scripts/qa/game48_spider_seed_survey.cjs 256 qa-evidence/spider-48/visible-policy-seed256.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game48-spider-visible-policy-seed256
+          path: qa-evidence/spider-48/visible-policy-seed256.json
+          if-no-files-found: warn
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
