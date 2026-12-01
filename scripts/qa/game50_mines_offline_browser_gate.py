@@ -101,6 +101,9 @@ def main():
       s=state(page);check(s)
       assert s['phase']=='over' and s['timedOut'] and s['timeRemaining']==0
       assert s['totalScore']==s['score'] and s['timeBonus']==0
+      assert page.locator('.result-panel .score-team b').count()==1, 'solo score missing from results'
+      shown=int(page.locator('.result-panel .score-team b').inner_text())
+      assert shown==s['totalScore'], ('HTML solo points mismatch',shown,s['totalScore'])
       assert '00:00' in page.locator('.mine-timer').inner_text()
       assert len(saved(page).get('records',[]))==1,'one recorded timed match'
       frozen=json.dumps(s,sort_keys=True,ensure_ascii=False)
