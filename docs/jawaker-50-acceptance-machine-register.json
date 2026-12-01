@@ -45,9 +45,13 @@
       "evidence": {
         "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
         "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
-        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md"
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
     },
     {
       "number": 2,
@@ -78,9 +82,13 @@
       "evidence": {
         "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
         "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
-        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md"
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
     },
     {
       "number": 3,
@@ -111,9 +119,13 @@
       "evidence": {
         "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
         "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
-        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md"
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
     },
     {
       "number": 4,
@@ -144,9 +156,13 @@
       "evidence": {
         "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287",
         "verifiedSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
-        "report": "docs/TRIX_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        "report": "docs/TRIX_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287",
+        "pinnedAcceptanceRunVerifiedSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287"
     },
     {
       "number": 5,
@@ -178,8 +194,13 @@
         "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
         "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244986817",
         "report": "docs/GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
-        "browserSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88"
-      }
+        "browserSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+        "pinnedAcceptanceRunVerifiedSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+      "acceptanceSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88"
     },
     {
       "number": 6,
@@ -211,9 +232,14 @@
         "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
         "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46246019268",
         "sourceBrowserSha": "edba06b495cb427b1266869da9600c2f4693b54b",
-        "report": "docs/GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        "report": "docs/GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+        "pinnedAcceptanceRunVerifiedSha": "edba06b495cb427b1266869da9600c2f4693b54b",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+      "acceptanceSourceSha": "edba06b495cb427b1266869da9600c2f4693b54b"
     },
     {
       "number": 7,
@@ -246,9 +272,16 @@
         "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
         "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
         "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
-        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "pinnedAcceptanceRunVerifiedSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "recentTargetedOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46710448749",
+        "recentTargetedOracleSourceSha": "96c80d2c44c4c5f0665e9ecdb450b3c3afb3289a"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+      "acceptanceSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
     },
     {
       "number": 8,
@@ -282,9 +315,16 @@
         "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
         "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247844034",
         "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
-        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "pinnedAcceptanceRunVerifiedSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "recentTargetedOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46710448749",
+        "recentTargetedOracleSourceSha": "96c80d2c44c4c5f0665e9ecdb450b3c3afb3289a"
       },
-      "verifiedAt": "2026-11-29"
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+      "acceptanceSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
     },
     {
       "number": 9,
@@ -319,8 +359,13 @@
         "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
         "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
         "browserSourceSha": "77e5071762940244dc42b47fe5b665583456fdf1",
-        "report": "docs/GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
-      }
+        "report": "docs/GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+        "pinnedAcceptanceRunVerifiedSha": "77e5071762940244dc42b47fe5b665583456fdf1",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+      "acceptanceSourceSha": "77e5071762940244dc42b47fe5b665583456fdf1"
     },
     {
       "number": 10,
@@ -356,8 +401,13 @@
         "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
         "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
         "browserSourceSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72",
-        "report": "docs/GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
-      }
+        "report": "docs/GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "pinnedAcceptanceRunVerifiedSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+      "acceptanceSourceSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72"
     },
     {
       "number": 11,
