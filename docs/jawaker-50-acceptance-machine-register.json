@@ -904,13 +904,19 @@
         "realBotWebOnChromiumAndEdge"
       ],
       "offlineAccepted": true,
-      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer.",
+      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer. 2026-12-01 correction: official Jawaker expressly says one square forward for ordinary non-capturing stones; prior local engine wrongly permitted lateral quiet moves. Fixed engine and independent move oracle plus four targeted regressions, source SHA fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f. 500 complete full-game seeded oracle and Edge original HTML two full matches PASSED in run 46720954120; Chromium and same-source full npm regression still pending as this note is created. Historic acceptanceSourceSha remains unchanged until all jobs finish. No full Jawaker certification.",
       "acceptanceSourceSha": "704aad3ac1600ada37cb98f57872435fea9c84a1",
       "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359629378",
       "unverifiedMechanics": [
         "Published Jawaker rules mention a 15-stones-each draw but engine instead terminates on one king each, 80 quiet moves or threefold repetition; the latter fallbacks are local and not explicitly published.",
-        "Full official parity of sideways non-capturing man movement and the Kish signaling rule is not separately established; acceptance covers implemented Turkish-style local rules."
-      ]
+        "The ordinary stone's sideways non-capturing movement was identified as an actual contradiction to the official Jawaker source and corrected in the 2026-12-01 source; Kish warning/signaling and other undocumented interactions remain unverified."
+      ],
+      "evidence": {
+        "forwardOnlyQuietMoveSourceSha": "fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f",
+        "forwardOnlyQuietMoveCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720954120",
+        "forwardOnlyQuietMoveEvidence": "500 seeded matches and 4 rule regressions passed, Edge two original HTML matches passed; Chromium and full npm suite pending at documentation time",
+        "forwardOnlyQuietMoveOfficialRule": "https://blog.jawaker.com/dama-rules/"
+      }
     },
     {
       "number": 28,
