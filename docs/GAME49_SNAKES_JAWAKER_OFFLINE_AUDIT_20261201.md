@@ -16,7 +16,7 @@
 - Local HTML mode with 2 or 4 participants (one human, remaining seats AI), distinct from separately available classic mode.
 - Card pickup, one-card inventory, activation before rolling, all seven powers, and all three obstacle types.
 - Custom, **unverified** fixed obstacle and power-up square locations. These are demonstration placements and must not be presented as Jawaker's real board.
-- The original default mode still starts player 0, but a **user-triggered optional dice-based starting-player draw** is now available in practice mode, with deterministic tie rerolls, a bounded fallback for pathological ties, an on-screen result and persistence across restart. Jawaker's exact unpublished tie procedure is **not independently verified**, and the draw is not yet automatic for every practice match.
+- The **classic** extra mode still begins with seat 0, but every new **Jawaker-inspired practice UI** game with 2/4 seats now automatically uses a dice-based opening-player draw, including seat-count changes and restarting a match. The UI also allows a confirmed re-draw. The engine's explicit no-draw legacy API remains available for test fixtures; it is not the practice UI default. The local tie re-roll algorithm and 24-attempt fallback are **not independently verified Jawaker rules**.
 - The local engine requires an exact move to 100. That exact-roll requirement is **not established by the official public rules**.
 - 'Reverse' currently reverses turn order for one turn; the published wording does not precisely define whether this is turn order or movement direction.
 - Trap moves back five spaces locally, and the source does not state a numerical landing result. This is an unverified local interpretation.
@@ -35,6 +35,13 @@ Initial code SHA `711fb103929967a4ce64426a71da83959c0c9543`:
 - New deterministic dice/tie/DOM/restart tests plus 500-match local-oracle suite passed under the combined 48–50 CI: **112/112** on source SHA `703c15c7b0a4768580028068c54be47b3c1e1adc`.
 - Focused game49 browser/rules gate fully green at the same source SHA: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408899
 - Latest aggregate browser and full repository checks should be consulted separately before inferring all-50 HEAD acceptance. The dice draw supports local practice; it does not prove Jawaker's unpublished tie-break implementation or exact map.
+
+## December 1 automatic opening-dice UI parity correction
+- Official Arabic and English Jawaker articles both say a dice draw determines the starting player. The prior practice UI made this opt-in, which was a confirmed source mismatch.
+- The local practice UI now performs the dice draw automatically for 2/4 seats; restart regenerates the draw, while classic remains unchanged. Human can explicitly confirm another draw.
+- **Source SHA:** `6b77e1df8a8cab1c7731842727ec0913a84df6dd`.
+- Focused game49 Node/Chromium/Edge workflow: https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46667124163 (**3/3 SUCCESS**) with two complete real-browser 2- and 4-seat matches per browser, opening dice, state reload, and 13 viewport widths.
+- This closes only the documented automatic-start difference. Jawaker's exact tie handling, official board tile map, Reverse movement semantics, trap depth and finish policy are still **unverified**. Keep `fullAccepted=false`.
 
 ## Acceptance decision
 The current evidence supports **an offline local practice game** with tested 2/4-seat mechanics. It does NOT justify claiming full official Jawaker gameplay parity until a reproducible public board source, exact card semantics, the official dice tie-break procedure, and verified obstacle values are available. Even if the local-mode CI is green, `fullAccepted=false` remains mandatory.
