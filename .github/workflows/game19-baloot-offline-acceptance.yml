@@ -4,6 +4,9 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - test/game19-baloot-500-seeded-independent-oracle.test.cjs
+      - test/jawaker-baloot-coffee-sweep-winner.test.cjs
+      - src/engines/baloot.js
+      - .github/workflows/game19-baloot-offline-acceptance.yml
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +22,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Baloot 500 full games, independent Abnat/legality/project/score oracle
-        run: node --test test/game19-baloot-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game19-baloot-500-seeded-independent-oracle.test.cjs test/jawaker-baloot-coffee-sweep-winner.test.cjs
       - run: npm run build:web
       - name: Regression across all games
         run: npm test
