@@ -8,6 +8,9 @@ Run from repository root:
   python scripts/qa/trix_latest_html_browser_gate.py
 
 For installed Firefox, WebKit or Edge use QA_BROWSER=firefox/webkit/edge.
+Set QA_HTML_PATH=dist/Fattet-L3bet.html to test the current build instead
+of the historically pinned Game 04 artifact. Only pinned mode requires
+its embedded snapshot SHA; both modes run real browser assertions.
 This requires navigation to 127.0.0.1 to be allowed. Unlike V8/mock-DOM
 checks, this exercises REAL browser events, DOM, and native localStorage.
 Do not mark PASS if the browser is not installed or localhost is blocked.
@@ -21,7 +24,9 @@ import threading
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HTML = ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html'
+HTML_OVERRIDE = os.environ.get('QA_HTML_PATH')
+HTML = (pathlib.Path(HTML_OVERRIDE).resolve() if HTML_OVERRIDE else
+        ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html')
 SOURCE_SHA = 'e5fb01642fd53acca04f60c53892550d2b53c161'
 KEY = 'fattet-l3bet-v1'
 VIEWPORTS = [
@@ -70,7 +75,7 @@ def main():
     if not HTML.is_file():
         raise RuntimeError('Offline HTML file missing: ' + str(HTML))
     html = HTML.read_text(encoding='utf-8')
-    if SOURCE_SHA not in html:
+    if not HTML_OVERRIDE and SOURCE_SHA not in html:
         raise AssertionError('HTML was not built from the required source snapshot')
     if 'تعادل، انتهت المباراة' not in html or 'pendingDoubles' not in html:
         raise AssertionError('Offline HTML is missing required current fixes')
@@ -85,8 +90,8 @@ def main():
     threading.Thread(target=server.serve_forever, daemon=True).start()
     url = 'http://127.0.0.1:%d/%s' % (server.server_address[1], HTML.name)
     report = {
-        'source_commit': SOURCE_SHA,
-        'file': str(HTML.relative_to(ROOT)),
+        'source_commit': os.environ.get('GITHUB_SHA', SOURCE_SHA) if HTML_OVERRIDE else SOURCE_SHA,
+        'file': str(HTML.relative_to(ROOT)) if HTML.is_relative_to(ROOT) else str(HTML),
         'browser': None,
         'native_storage': True,
         'viewport_results': [],
