@@ -14,7 +14,7 @@
     "productionAbuseAndLoadQA",
     "finalHumanUXSignoff"
   ],
-  "policy": "Games 1–44 are FINAL_ACCEPTED_OFFLINE_WEB on their source-pinned commits. Game44 Batak passed 500 seeded full five-round matches (177237 actions, 32500 tricks, 5500 JSON restores), real Chromium and Edge complete matches over 13 viewports with native localStorage reloads, full npm test 1000/1000, security audit and web-only offline HTML contract. Games 45–50 pending, 6 games not yet certified. This is offline-web acceptance only; no online multiplayer, public deployment, Windows, or 100% proprietary Jawaker parity claim.",
+  "policy": "Games 1–45 are FINAL_ACCEPTED_OFFLINE_WEB on their source-pinned commits. Game45 Tito 11/11 required CI checks PASS, 1007/1007 npm regression, 500 full seeded matches (3915 rounds, 31320 tricks), Chromium and Edge complete HTML games at 13 viewports and native localStorage, web build and security audit. Game46 Solitaire queued for standalone offline practice audit; games 46–50 not yet certified (5 remaining). No online multiplayer, public deployment, Windows, or claim of 100% unpublished Jawaker rules parity.",
   "games": [
     {
       "number": 1,
@@ -1603,11 +1603,11 @@
       "id": "tito",
       "name": "تيتو",
       "referenceUrl": "https://blog.jawaker.com/tito-rules/",
-      "status": "IN_PROGRESS_OFFLINE",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
       "checks": {
         "officialRulesSource": true,
-        "independentRulesOracle": false,
-        "realBotWebOnChromiumAndEdge": false,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
         "fourHumanCompleteMatchStaging": false,
         "oneToThreeHumanMixedMatchesStaging": false,
         "stagingRebootReconnect": false,
@@ -1622,13 +1622,26 @@
         "independentRulesOracle",
         "realBotWebOnChromiumAndEdge"
       ],
-      "offlineAccepted": false,
+      "offlineAccepted": true,
       "englishReferenceUrl": "https://blog.jawaker.com/en/tito-rules-en/",
-      "reviewNotes": "Auditing against official Jawaker Arabic and English Tito articles. Confirmed published mechanics: Tito outranks Hukm and Sun; no trump suit to cut, rank order like trump (J strongest); follow suit and overtake opponent's current highest if possible unless partner is winning; open double only; no Ashkal in second; abnat values 7/8=0, Q=3,K=4,10=10,A=11,9=14,J=20; total 258 incl ground 10; rounding midpoint at 4; non-buyer needs 130 to break; Kabout=88; target 252; 500 (all 9s)=50 and 600 (all Jacks)=60 projects restricted to buying partnership. Found engine gaps: 500/600 offered to opponents; closed double offered in Tito; tie 129/129 incorrectly failed buyer due strict > instead of 130-break threshold. Fixes and 500-match independent oracle plus Chromium/Edge gates are being added.",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source SHA 33068729fea6fac7441fd188f329069144dfc5c7: all 11 non-Windows GitHub checks SUCCESS, 1007/1007 npm test, Tito specific 21/21 checks and 500 full seeded matches (3915 rounds, 31320 tricks, 187420 actions, 4853 state restores), real Chromium and Edge two full HTML games each with 13 screen sizes and localStorage, web preview and dependency audit PASS. Explicit exclusion: 100% unpublished Jawaker parity, remote 4-human play, mobile hardware, Windows and competitive scoring policies not independently published. Tito 500/600 buyer-only declaration restriction is locally tested but the publicly available source is not fully explicit about opponent eligibility; do not claim independent source confirmation for this nuance.",
       "unverifiedMechanics": [
-        "The official rules article specifies default Baloot-like deal and some inherited mechanics by reference; verify only explicit Tito deltas unless separate Jawaker game options are inspected.",
-        "Four-human online play, hosted HTTPS, remote reconnect, physical mobile UX and undocumented proprietary implementation are outside offline acceptance."
-      ]
+        "Official public Jawaker Tito text does not unambiguously specify if the opposing partnership can announce special 500/600 projects; current local engine restricts those to buyer's partnership. This detail remains a rule-parity caveat.",
+        "Four-human online play, hosted HTTPS, remote synchronization/reconnect, physical mobile UX, Windows build and undocumented proprietary Jawaker behavior are outside offline acceptance."
+      ],
+      "acceptanceSourceSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/tito-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/tito-rules-en/",
+        "focused500GameOracleAndBothBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "sameShaFullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586783264",
+        "webBuildAndPublishRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776069",
+        "independentChessRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776109",
+        "browserEvidenceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "verifiedSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+        "report": "docs/GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+      }
     },
     {
       "number": 46,
