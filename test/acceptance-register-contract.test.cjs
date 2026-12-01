@@ -78,3 +78,16 @@ test('Machine register: current scoped policy cannot claim queued final games or
   assert.ok(g.unverifiedMechanics?.length>=2,'unverified rule caveat missing '+n);
  }
 });
+
+test('Human acceptance matrix must match the machine ledger for all 50 entries',()=>{
+ const document=fs.readFileSync(path.resolve(__dirname,'../docs/JAWAKER_50_GAMES_OFFICIAL_RULES_FULL_ACCEPTANCE_REGISTER_20261129.md'),'utf8');
+ const lines=document.split(/\r?\n/).filter(line=>/^\|\s*(?:0?[1-9]|[1-4]\d|50)\s*\|/.test(line));
+ assert.equal(lines.length,50,'human register is missing or duplicating named game rows');
+ for(const game of games){
+  const line=lines[game.number-1];
+  const cols=line.split('|');
+  assert.equal(Number(cols[1].trim()),game.number,'human register has unsorted games');
+  assert.ok(cols[2].includes('(\x60'+game.id+'\x60)'),'human register ID mismatch '+game.number);
+  assert.ok(cols[4].includes('\x60'+game.status+'\x60'),'human register status contradicts machine '+game.number);
+ }
+});
