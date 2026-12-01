@@ -1,10 +1,11 @@
 # Game 47 — OONO Plus (أونو بلس) | FINAL_ACCEPTED_OFFLINE_WEB
 
-**Verified source gameplay SHA:** `9823851dbe164c5c79250b9d556f06aaa4d3e30a`  
+**Original four-seat gameplay baseline SHA:** `9823851dbe164c5c79250b9d556f06aaa4d3e30a`
+**Updated 2/3/4-seat player-selector SHA:** `21e88ba7321150708f22379dca751eb8e198a076`  
 **Feature branch:** `feature/rules-audit-50-20261126`  
 **Verification date:** 2026-12-01
 
-**Scope:** Local standalone HTML with one human against bots in the current four-seat UI. Two-/three-player engine modes tested but no separate seat-count GUI acceptance. Not a public 2–4-human multiplayer certification.
+**Scope:** Local standalone HTML with one human against bots and visible **2/3/4-player modes**. All three seat counts now have full-match Chromium/Edge evidence. Not a public 2–4-human multiplayer certification.
 
 ## Official public Jawaker sources
 - Arabic: https://blog.jawaker.com/oonoplus-rules/
@@ -15,9 +16,23 @@
 - Match current color or top-card value; wild color picker; only the newly drawn card may be played in that turn; declare OONO before penultimate card or risk a +2 challenge.
 - OONO Plus asymmetric stacked penalties: +2 over +2, +4 over +2 or +4, **never +2 over +4**. Full accumulated debt is drawn when player declines to stack, then turn advances. Specific public Arabic two-seat +2→+4 wording is interpreted as 8, distinct from ordinary 4-seat accumulation.
 - Independently verified hand penalty scoring: card digits face value, colored action cards 20, wild/+4 cards 50, finished player's score 0. Result winner by empty hand.
-- Browser covers default four-seat UI against bots. 2-/3-seat matches are verified at engine level only.
+- Updated Chromium and Microsoft Edge browser runs each complete one actual-UI match at **4, 2, and 3 seats** using the visible selector, plus independent 2–4-seat engine checks.
 
-## Same source SHA CI evidence
+## 2026-12-01: verified 2/3/4-seat local UI upgrade
+
+**Official Jawaker rules explicitly support 2–4 players** and a 108-card deck with seven cards per participant: [Arabic](https://blog.jawaker.com/oonoplus-rules/) / [English](https://blog.jawaker.com/en/oonoplus-rules-en/).
+
+**[Focused upgraded CI 46711092771](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46711092771) — SUCCESS, 3/3 jobs.** Verified code/test SHA **`21e88ba7321150708f22379dca751eb8e198a076`**. This closes the previously noted 2/3-seat *UI* gap, **not** general online-multiplayer parity.
+
+- `src/app.js`: visible 2/3/4-seat buttons, `aria-pressed`, confirmation before overwriting the active saved game, and correct `players` option passed to the original `Oono.create` engine. The original four-player default is unchanged.
+- `test/game47-oono-plus-player-selector-ui.test.cjs`: 3/3 PASS verifying selector buttons, cancellation without losing saved data, a real 2-seat saved/reloaded session, sequential 4→3→2→4 switches, 108 unique physical cards and seven cards per player.
+- Existing 500-seeded independent game-oracle and rule regressions: PASS in the same focused workflow's independent-rules job.
+- Chromium browser: **3/3 full matches PASS**, one each at four, two and three seats, 13 screen widths checked, genuine DOM input, native state reloads and game-end score validation.
+- Microsoft Edge: **3/3 full matches PASS**, same configurations and checks; the real Edge job log independently confirms each 4-, 2- and 3-seat match.
+- Browser screenshots remain evidence of the default 4-seat responsive table. The 2/3-seat flows are verified through actual DOM clicks and completed games; new screenshots of those modes have not been independently reviewed on physical devices.
+- The [latest all-50 web preview gate](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46711092696) is **separate** from this successful focused acceptance. It must finish successfully before claiming that SHA has been republished to the tested download branch.
+
+## Original four-seat acceptance evidence (historical source SHA)
 
 | Check | Result | Workflow |
 |---|---|---|
@@ -41,8 +56,8 @@ Real UI image evidence:
 - Screenshots from the successfully built HTML were inspected for desktop/mobile overlap; no known layout interception was found.
 
 ## Explicitly NOT accepted
-- Four-human internet gameplay, 2-/3-seat GUI configuration, network matchmaking and live competitive ranking.
+- Real two-to-four HUMAN internet gameplay, network matchmaking and live competitive ranking.
 - Hosted HTTPS, remote state sync/reconnect, production security/load/abuse, physical-device sign-off, Windows packaging, proprietary Jawaker graphics or unpublished rule parity.
 - `fullAccepted=false` is intentional.
 
-**Decision:** `FINAL_ACCEPTED_OFFLINE_WEB` only for verified local-web behavior on source SHA `9823851dbe164c5c79250b9d556f06aaa4d3e30a`. The report commit is documentation-only, not a newly tested source. Game48 remains `QUEUED_NOT_AUDITED`.
+**Decision:** `FINAL_ACCEPTED_OFFLINE_WEB` for the verified local 2/3/4-seat OONO Plus behavior on source SHA `21e88ba7321150708f22379dca751eb8e198a076`, with the historical four-seat baseline retained above. This remains **not** full Jawaker or network acceptance; `fullAccepted=false`. The report update is documentation-only and does not assert all-50 latest-build preview success.
