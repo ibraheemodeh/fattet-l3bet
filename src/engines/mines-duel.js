@@ -61,7 +61,7 @@ function sync(s){
 function decide(s){
  if(s.phase==='over')return s;
  const p0=s.boards[0],p1=s.boards[1];
- const a=p0.totalScore,b=p1.totalScore;
+ const a=p0.done?p0.totalScore:p0.score,b=p1.done?p1.totalScore:p1.score;
  const finished=p0.done&&p1.done;
  const hitDeadline=s.timeRemaining===0;
  const surpassed=(p0.done&&!p1.done&&b>a)||(p1.done&&!p0.done&&a>b);
