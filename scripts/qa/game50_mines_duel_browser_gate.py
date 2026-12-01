@@ -70,10 +70,19 @@ def main():
       s=state(page);validate(s)
       assert s['boards'][0]['cells'][i]['flag'] and not s['boards'][1]['cells'][i]['flag']
       page.locator('[data-action="flag-mode"]').click()
+      current=state(page)
+      safe=next(i for i,c in enumerate(current['boards'][0]['cells']) if not c['open'] and not c['mine'] and not c['flag'])
+      page.locator('[data-mine="%d"]'%safe).click()
+      s=state(page);validate(s)
+      assert s['boards'][0]['score']>=10,'actual human safe move must score'
       page.reload(wait_until='domcontentloaded')
       page.locator('[data-action="resume"]').first.click()
       s=state(page);validate(s)
       assert s['boards'][0]['cells'][i]['flag']
+      assert s['boards'][0]['score']>=10
+      page.clock.run_for(2200)
+      s=state(page);validate(s)
+      assert s['botActions']>=1,'CPU must actually make a move in browser'
       page.clock.fast_forward(302000)
       page.clock.run_for(1800)
       s=state(page);validate(s)
