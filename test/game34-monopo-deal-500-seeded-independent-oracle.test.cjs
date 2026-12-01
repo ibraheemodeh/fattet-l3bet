@@ -184,3 +184,38 @@ test('Game34: 500 complete four-seat Monopo Deal matches, 106-card physical and 
  assert.equal(games,500);assert.ok(actions>25000&&restores>=500);
  console.log(JSON.stringify({game:34,games,actions,draws,pays,responses,restores,maxActions}));
 });
+test('Monopo opening and subsequent draws follow all four seats to the right of the dealer',()=>{
+ const dealers=new Set();
+ for(let seed=1;seed<=32;seed++){
+  const s=D.create({variant:'monopo-deal',rand:seeded(seed)});
+  dealers.add(s.dealer);
+  for(let offset=1;offset<=4;offset++){
+   const seat=(s.dealer+offset)%4;
+   assert.equal(s.turn,seat);
+   D.act(s,seat,'draw');
+   D.act(s,seat,'end');
+  }
+ }
+ assert.deepEqual([...dealers].sort(),[0,1,2,3]);
+});
+test('Monopo exchange completes an opponent set but victory waits until their turn starts',()=>{
+ const s=D.create({variant:'monopo-deal',rand:seeded(78)});
+ const land=(color,id)=>({type:'property',colors:[color],value:1,id,label:id});
+ Object.assign(s,{phase:'action',actor:0,turn:0});
+ s.plots[1].blue=[land('blue','b1'),land('blue','b2')];
+ s.plots[1].utility=[land('utility','u1'),land('utility','u2')];
+ s.plots[1].brown=[land('brown','a')];
+ s.plots[1].pink=[land('pink','offered')];
+ s.plots[0].brown=[land('brown','received')];
+ s.hands[0]=[{id:'swap',type:'action',action:'swap',value:3,label:'swap'}];
+ D.act(s,0,'swap:swap:1:pink:offered:brown:received');
+ D.act(s,1,'accept');
+ assert.equal(s.scores[1],3);
+ assert.equal(s.phase,'action');
+ const stock=s.stock.length;
+ D.act(s,0,'end');
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[1]);
+ assert.equal(s.stock.length,stock);
+ assert.deepEqual(D.choices(s,1),[]);
+});

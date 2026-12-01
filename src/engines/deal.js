@@ -8,7 +8,9 @@ function deck(){let d=[],n=0;const add=c=>d.push({id:'d'+n++,...c});for(const [v
  for(const [action,count,value] of [['no',3,4],['breaker',2,5],['sly',3,3],['swap',3,3],['debt',3,3],['birthday',3,2],['go',10,1],['double',2,1],['house',3,3],['hotel',2,4]])for(let i=0;i<count;i++)add({type:'action',action,value,label:actions[action]});
  for(const colors of [['brown','sky'],['pink','orange'],['red','yellow'],['green','blue'],['rail','utility']])for(let i=0;i<2;i++)add({type:'rent',colors,value:1,label:'إيجار '+colors.map(c=>meta[c].name).join('/')});for(let i=0;i<3;i++)add({type:'rent',colors:groups.map(g=>g[0]),value:3,label:'إيجار أي لون · لاعب واحد'});return d;
 }
-function create(o={}){const stock=C.shuffle(deck().map(c=>o.variant==='bank'?{...c,label:c.action==='house'?'كشك':c.action==='hotel'?'قهوة':c.label}:c),o.rand);const dealer=o.variant==='bank'?Math.floor((o.rand||Math.random)()*4):null;const first=o.variant==='bank'?(dealer+1)%4:o.variant==='saudi-deal'&&o.randomFirst!==false?Math.floor((o.rand||Math.random)()*4):0;return {kind:'deal',variant:o.variant||'monopo-deal',...(dealer===null?{}:{dealer}),phase:'draw',turn:first,actor:first,hands:Array.from({length:4},()=>stock.splice(0,5)),stock,discard:[],banks:[[],[],[],[]],plots:Array.from({length:4},()=>Object.fromEntries(groups.map(g=>[g[0],[]]))),buildings:Array.from({length:4},()=>Object.fromEntries(groups.map(g=>[g[0],[]]))),left:3,scores:[0,0,0,0],moves:0};}
+function create(o={}){const stock=C.shuffle(deck().map(c=>o.variant==='bank'?{...c,label:c.action==='house'?'كشك':c.action==='hotel'?'قهوة':c.label}:c),o.rand);const variant=o.variant||'monopo-deal';
+ const dealer=['monopo-deal','bank'].includes(variant)?Math.floor((o.rand||Math.random)()*4):null;
+ const first=dealer!==null?(dealer+1)%4:o.variant==='saudi-deal'&&o.randomFirst!==false?Math.floor((o.rand||Math.random)()*4):0;return {kind:'deal',variant,...(dealer===null?{}:{dealer}),phase:'draw',turn:first,actor:first,hands:Array.from({length:4},()=>stock.splice(0,5)),stock,discard:[],banks:[[],[],[],[]],plots:Array.from({length:4},()=>Object.fromEntries(groups.map(g=>[g[0],[]]))),buildings:Array.from({length:4},()=>Object.fromEntries(groups.map(g=>[g[0],[]]))),left:3,scores:[0,0,0,0],moves:0};}
 function full(s,p,color){return s.plots[p][color].length>=meta[color].need;}
 function complete(s,p){return groups.filter(g=>full(s,p,g[0])).length;}
 function draw(s,p,n){while(n--){if(!s.stock.length&&s.discard.length){s.stock=C.shuffle(s.discard);s.discard=[];}if(!s.stock.length)break;s.hands[p].push(s.stock.pop());}}
@@ -87,7 +89,9 @@ function act(s,p,id){if(!choices(s,p).some(x=>x.id===id))throw Error('الحرك
  if(type==='rent'){const k=+d;for(let i=0;i<k;i++){removeHand(s,p,s.hands[p].find(c=>c.action==='double').id);s.left--;}return request(s,{type:'pay',amount:rent(s,p,c)*2**k},b==='all'?[0,1,2,3].filter(t=>t!==p):[+b]);}
  return request(s,{type,color:c,property:d,ownColor:e,ownProperty:f},[+b]);
 }
-function nextTurn(s){s.turn=(s.actor+1)%4;s.actor=s.turn;s.phase='draw';if(!s.stock.length&&!s.discard.length&&s.hands.every(h=>!h.length)){s.phase='over';s.draw=true;s.winners=[];}return s;}
+function nextTurn(s){s.turn=(s.actor+1)%4;s.actor=s.turn;s.phase='draw';
+ if(s.variant==='monopo-deal'&&complete(s,s.actor)>=3)return check(s);
+ if(!s.stock.length&&!s.discard.length&&s.hands.every(h=>!h.length)){s.phase='over';s.draw=true;s.winners=[];}return s;}
 function bot(s){const opts=choices(s),p=s.turn;if(!opts.length)throw Error('لا توجد حركة');if(s.phase==='placePayment'){
   const progress=option=>{
    const color=option.id.split(':')[1];

@@ -1,5 +1,10 @@
 name: Game 34 - Jawaker Monopo Deal 4-Seat Independent Offline Acceptance
 on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - test/game34-monopo-deal-500-seeded-independent-oracle.test.cjs
+      - scripts/qa/game34_monopo_deal_offline_browser_gate.py
   workflow_dispatch:
 permissions:
   contents: read
@@ -45,7 +50,7 @@ jobs:
         with:
           name: game34-monopo-deal-chromium
           path: qa-evidence/monopo-deal-34/*.png
-          if-no-files-found: warn
+          if-no-files-found: error
   edge-full-ui:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -72,4 +77,4 @@ jobs:
         with:
           name: game34-monopo-deal-edge
           path: qa-evidence/monopo-deal-34/*.png
-          if-no-files-found: warn
+          if-no-files-found: error

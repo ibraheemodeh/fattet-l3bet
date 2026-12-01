@@ -12,7 +12,7 @@ HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
 BROWSER=os.environ.get('QA_BROWSER','chromium')
 SHA=os.environ.get('GITHUB_SHA','LOCAL_UNPINNED')
-OUT=ROOT/'qa-evidence'/'monopo-deal-33'
+OUT=ROOT/'qa-evidence'/'monopo-deal-34'
 VIEWPORTS=[(320,740),(360,800),(375,812),(390,844),(414,896),
  (560,850),(650,850),(651,850),(700,850),(768,900),
  (850,900),(1366,768),(1920,1080)]
@@ -82,7 +82,8 @@ def main():
       page.locator('[data-page="library"]').first.click()
       page.locator('[data-launch="monopo-deal"]').first.click()
       s=state(page);check(s)
-      assert s['phase']=='draw' and s['left']==3 and s['turn'] in (0,1,2,3)
+      assert s['phase']=='draw' and s['left']==3 and s['turn']==(s['dealer']+1)%4
+      assert 'الموزّع' in page.locator('.deal-bank-turn').inner_text()
       assert [len(h) for h in s['hands']]==[5]*4 and len(s['stock'])==86
       if match==1:
        for w,h in VIEWPORTS:

@@ -50,7 +50,6 @@ test('Jawaker Monopo Deal and Bank El Haz: four players with five cards and 3-ac
   assert.deepEqual(s.hands.map(h=>h.length),[5,5,5,5]);
   assert.equal(s.left,3);assert.equal(s.phase,'draw');
   assert.equal(Deal.choices(s,s.turn)[0].id,'draw');
-  if(variant==='bank')assert.equal(s.turn,(s.dealer+1)%4,'bank starts right of dealer');
-  else assert.equal(s.turn,0,'existing Monopo Deal opening unchanged');
+  assert.equal(s.turn,(s.dealer+1)%4,'player to the right of the dealer starts');
  }
 });
