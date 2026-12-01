@@ -52,6 +52,7 @@ test('Game46 local race UI: first bot action, score, finish dialog cancellation 
  const s=h.state();
  assert.equal(s.boards[0].done,true);
  assert.equal(s.boards[0].reason,'submitted');
+ assert.equal(s.boards[0].timeBonus,0,'early no-progress submission must not exploit time bonus');
  assert.equal(s.phase,'play');
  assert.equal(h.document.querySelector('[data-action="sol-draw"]'),null);
  assert.ok(h.tick(),'CPU continues after human submission');

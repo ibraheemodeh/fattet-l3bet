@@ -45,7 +45,7 @@ All **14 non-Windows checks** associated with source SHA `0908cf9b1e581940b48b49
 **Public official basis:** Arabic and English rules describe two players, 52 cards for each, 4 minutes, foundation game, stock recycling and early score submission. Neither public article gives a complete independent numerical table of official move points or exact time-bonus calculations; no claim of exact Jawaker scores is made.
 
 - New `src/engines/solitaire-race.js` uses two isolated Solitaire deck/stock/tableau/foundation states, one shared four-minute deadline, independently submitted or timed-out results, and a basic non-cheating offline CPU. `src/app.js` exposes a confirmed opt-in race and a return to the existing solo mode, with localStorage/restart and a score/time display.
-- **LOCAL score model, not Jawaker:** +10 per foundation card, minus published existing stock recycle penalty after three free passes, plus **one local point per remaining second** on early submission. The 10 and 1 coefficients are invented local proxies; they may not be attributed to Jawaker.
+- **LOCAL score model, not Jawaker:** +10 per foundation card, minus published existing stock recycle penalty after three free passes, plus a **progress-weighted provisional time bonus**: `floor(secondsRemaining * foundationCards / 52)` on early submission. Without foundation progress, there is zero time reward. This arithmetic is a local invention and NOT Jawaker's official scoring.
 - 120 independent seeded complete 4-minute engine sessions, 52-card conservation per competitor, rejection/termination guards, separate scores, submission, undo, bot play, and 3 local DOM tests included.
 - Source SHA `627327406c721b139a72ece4b61a2cdc5c1032f3`: [focused Node + Chromium + Edge CI 3/3 SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669114392). New two-seat race executed two complete real-browser sessions per browser, 13 viewport widths, CPU actions, reload and match result. The original timed solo mode remains covered in the same workflow.
 - Responsive scoreboard and redundant-button UI polish at SHA `5930f7d0298aba379a2d431054cd8350be1e40d6`: [focused local race and legacy practice CI 3/3 SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669604420), with 120 seeded full four-minute local CPU simulations, real Chromium/Edge sessions, 13 viewports and DOM regression. This is focused evidence only; full new-HEAD `npm test` and published HTML may have different completion times.
@@ -56,3 +56,8 @@ All **14 non-Windows checks** associated with source SHA `0908cf9b1e581940b48b49
 3. Verify physical phone UI/accessibility and match results under production security and load checks.
 
 **Full status remains `fullAccepted=false`.** The original solo mode remains locally accepted, and the new local CPU mode is separately tested, not official multiplayer parity.
+
+## December 1 local-score anti-exploit correction
+- The prior CPU-race proxy granted all remaining time seconds even if a player submitted instantly with zero completed foundation cards, allowing no-play wins.
+- The revised local-only rule scales time bonus by `foundationCards/52` and awards zero for a no-progress submission. **It is not verified Jawaker scoring.**
+- Regression tests for early submission and 53 foundation counts were added. The previous source-pinned CI does not apply to changed scoring: await the new source SHA tests.

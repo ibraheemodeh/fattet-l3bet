@@ -9,6 +9,8 @@ if(!S)throw Error('Solitaire engine required before SolitaireRace');
 const LIMIT=240;
 function foundationCount(board){return board.foundations.reduce((n,p)=>n+p.length,0);}
 function localScore(board){return foundationCount(board)*10-(board.penalty||0);}
+// Provisional LOCAL rule only: no free time reward without foundation progress.
+function localTimeBonus(board,remaining){return Math.floor(Math.max(0,remaining)*foundationCount(board)/52);}
 function create(opts={}){
  const now=opts.now??Date.now();
  if(!Number.isFinite(now))throw Error('Invalid race start clock');
@@ -17,7 +19,7 @@ function create(opts={}){
   timeRemaining:LIMIT,boards:boards.map(b=>({board:b,done:false,reason:null,
    score:localScore(b),timeBonus:0,totalScore:0})),
   scores:[0,0],winners:[],draw:false,botActions:0,
-  scoringPolicy:'LOCAL_PROXY_FOUNDATION_10_EACH_RECYCLE_PENALTY_TIME_1_PER_SECOND',
+  scoringPolicy:'LOCAL_PROXY_FOUNDATION_10_EACH_RECYCLE_PENALTY_TIME_WEIGHTED_BY_PROGRESS',
   scope:'Local CPU versus human, not official Jawaker points or network'};
  return sync(state);
 }
@@ -54,7 +56,7 @@ function stop(s,seat,reason,now=Date.now()){
  const x=s.boards[seat];x.score=localScore(x.board);
  x.done=true;x.reason=reason;x.board.phase='over';
  // Local proxy; Jawaker's official time-bonus formula is NOT published.
- x.timeBonus=s.timeRemaining;x.totalScore=x.score+x.timeBonus;
+ x.timeBonus=localTimeBonus(x.board,s.timeRemaining);x.totalScore=x.score+x.timeBonus;
  return finalize(s);
 }
 function move(s,seat,from,to,now=Date.now()){
@@ -66,7 +68,7 @@ function move(s,seat,from,to,now=Date.now()){
 }
 function stopAfterAutoSolve(s,seat){
  const x=s.boards[seat];x.done=true;x.reason='solved';x.score=localScore(x.board);
- x.timeBonus=s.timeRemaining;x.totalScore=x.score+x.timeBonus;
+ x.timeBonus=localTimeBonus(x.board,s.timeRemaining);x.totalScore=x.score+x.timeBonus;
  return finalize(s);
 }
 function draw(s,seat,now=Date.now()){
@@ -121,7 +123,7 @@ function bot(s,now=Date.now()){
  s.botActions++;
  return sync(s);
 }
-const SolitaireRace={create,move,draw,undo,finish,tick,bot,localScore,foundationCount};
+const SolitaireRace={create,move,draw,undo,finish,tick,bot,localScore,foundationCount,localTimeBonus};
 root.SolitaireRace=SolitaireRace;
 if(typeof module!=='undefined')module.exports=SolitaireRace;
 })(typeof globalThis!=='undefined'?globalThis:this);

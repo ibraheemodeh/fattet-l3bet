@@ -61,8 +61,8 @@ test('Game46: early human submission freezes own board and bot continues to dead
  Race.finish(s,0,START+120000);
  assert.equal(s.boards[0].done,true);
  assert.equal(s.boards[0].reason,'submitted');
- assert.equal(s.boards[0].timeBonus,120);
- assert.equal(s.boards[0].totalScore,120);
+ assert.equal(s.boards[0].timeBonus,0,'zero foundations must earn zero time bonus');
+ assert.equal(s.boards[0].totalScore,0);
  assert.equal(s.phase,'play','other contestant must be allowed to finish');
  const frozen=clone(s.boards[0]);
  for(let step=1;step<=8;step++)Race.bot(s,START+120000+step*1000);
@@ -80,9 +80,9 @@ test('Game46: early double submission closes immediately with an objective point
  Race.finish(s,0,START+30000);
  Race.finish(s,1,START+45000);
  assert.equal(s.phase,'over');
- assert.deepEqual(s.scores,[210,195]);
- assert.deepEqual(s.winners,[0]);
- assert.equal(s.draw,false);
+ assert.deepEqual(s.scores,[0,0],'instant no-progress submission cannot win by time');
+ assert.deepEqual(s.winners,[]);
+ assert.equal(s.draw,true);
  const before=JSON.stringify(s);
  Race.tick(s,START+500000);Race.bot(s,START+500000);Race.draw(s,1,START+500000);
  assert.equal(JSON.stringify(s),before,'completed race cannot be changed');
@@ -119,4 +119,18 @@ test('Game46: 120 complete seeded four-minute local CPU sessions, card conservat
  assert.ok(submissions>=35);
  assert.ok(nonzeroScores>0,'bot must sometimes score');
  console.log(JSON.stringify({game:46,sessions,botActions,submissions,nonzeroScores,mode:'local-proxy-not-official-Jawaker-scoring'}));
+});
+
+test('Game46 anti-exploit: time bonus never rewards zero foundations or exceeds elapsed remaining budget',()=>{
+ const shape=n=>({foundations:[Array(n),[],[],[]]});
+ assert.equal(Race.localTimeBonus(shape(0),240),0);
+ assert.equal(Race.localTimeBonus(shape(1),240),4);
+ assert.equal(Race.localTimeBonus(shape(1),120),2);
+ assert.equal(Race.localTimeBonus(shape(52),240),240);
+ assert.equal(Race.localTimeBonus(shape(52),0),0);
+ for(let n=0;n<=52;n++)for(const remaining of [0,1,23,120,240]){
+  const b=Race.localTimeBonus(shape(n),remaining);
+  assert.ok(Number.isInteger(b)&&b>=0&&b<=remaining);
+  if(n===0)assert.equal(b,0);
+ }
 });
