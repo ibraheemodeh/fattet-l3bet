@@ -139,3 +139,12 @@ The global scoreboard previously hard-coded the label "10 mines" for every Mines
 - The preceding source `1324358d250b791b5f0ad68cf94e40574cb4d7aa` had a confirmed **real** solo result-panel defect: the generic view omitted the score slot when `s.scores` was absent. Fix `bf6651a` now supports the solo Mines score fields without altering score calculation.
 - [Combined Game48–50 workflow 46697717359](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46697717359) on the same code SHA finished **3/3 SUCCESS** (logic, Chromium, Edge).
 - The separate full `npm test`, standalone download branch publication, physical-device UX, official Jawaker-specific rule ambiguities, security and real-human multiplayer remain outside this focused signoff. `fullAccepted=false`.
+
+
+## 2026-12-01 — Arabic screen-reader cell label regression
+- Source SHA `866a86c2cdd85e252287be89d1a479c42c935518`: covered cells now announce only position and closed status, flags announce flagged state, opened safe squares announce actual adjacent-mine count, and revealed mines after the result announce their appearance. A single `mineCellAccessibleLabel` supplies all local Game50 modes.
+- Privacy property: covered cells retain **no** `data-n` attribute and their `aria-label` contains neither the adjacent-mine count nor location (the actual board still resides in client JavaScript, so this is **not** network-level anti-cheat).
+- New solo and local-duel DOM regression cases and a real browser assertion cover the accessible labels; test setup was corrected to make the first reveal from an **unflagged** square, after which 40 mines exist.
+- [Focused Game50 run 46701211727: **3/3 SUCCESS**](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46701211727), **39/39 Node PASS**, Chromium and Edge complete.
+- The full-repository test and latest standalone download export are separate [preview run 46701211396](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46701211396); do not imply that HTML has been refreshed until that run succeeds.
+- Accessibility automation does **not** substitute for a manual screen-reader review on actual end-user devices. `fullAccepted=false`, Windows and `main` unchanged.
