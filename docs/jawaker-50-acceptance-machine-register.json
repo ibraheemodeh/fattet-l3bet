@@ -1844,7 +1844,7 @@
       "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means LOCAL Jawaker-inspired 2/4 seat training against bots, with experimental layout and strictly limited rule-parity claim. 500 full seeded matches/32,834 rolls/2,634 power actions and 16/16 initial focused tests; two completed 2/4-seat HTML games on each Chromium/Edge with 13 screen sizes, combined 106/106 checks on initial source SHA 509b81b2. Full npm regression 1023/1023 PASSED on tested SHA 509b81b2. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established.",
       "unverifiedMechanics": [
         "Experimental snake/ladders/obstacle/power tile positions have NOT been verified against proprietary Jawaker map.",
-        "A reproducible dice-based first-player draw exists as an optional local-practice action; non-draw practice still begins at player 0. Official Jawaker automatic-start and exact tie-breaking behavior are not fully certified.",
+        "Jawaker-practice UI now automatically draws the first player on every new 2/4-seat match, seat-count change and restart (focused 3/3 CI on SHA 6b77e1df); classic extra still starts seat 0. Exact official dice tie resolution remains unverified and direct engine legacy no-draw fixtures remain supported.",
         "Reverse semantic, five-space trap penalty, and exact-100 finish condition are local assumptions without published detailed Jawaker validation.",
         "Public real-human network, HTTPS, production UX and hosted multiplayer parity remains unverified."
       ],
@@ -1861,7 +1861,8 @@
         "fullRegressionTests": 1029,
         "fullRegressionStatus": "SUCCESS",
         "combinedLogicTests": 112,
-        "focusedDiceDrawAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408899"
+        "focusedDiceDrawAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46667124163",
+        "automaticPracticeUIDiceSha": "6b77e1df8a8cab1c7731842727ec0913a84df6dd"
       }
     },
     {
