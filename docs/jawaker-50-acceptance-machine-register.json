@@ -1717,7 +1717,9 @@
         "report": "docs/GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md",
         "localCpuRaceFocusedBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669114392",
         "localCpuRaceVerifiedSha": "627327406c721b139a72ece4b61a2cdc5c1032f3",
-        "latestRaceUiPolishSourceSha": "5930f7d0298aba379a2d431054cd8350be1e40d6"
+        "latestRaceUiPolishSourceSha": "5930f7d0298aba379a2d431054cd8350be1e40d6",
+        "latestRaceUiFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669604420",
+        "latestRaceUiFocusedStatus": "SUCCESS"
       }
     },
     {
