@@ -30,3 +30,22 @@ The underlying `src/engines/trix.js` already tracks `s.doubles` (public/revealed
 - [Game 04 browser + 500-match oracle](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game04-trix-complex-current-offline-acceptance.yml)
 - [Game 05 closed doubling + partner oracles](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game05-partner-offline-acceptance.yml)
 - [Game 06 open doubling + partner oracles](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game06-trix-partner-offline-acceptance.yml)
+
+## Automated continuation — same date, current HTML correctness
+
+**Source-pinned proof for visibility regression:** [GitHub Actions run 46709861588](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46709861588) on SHA `7730c329c716058b4a04f774a9a9fed445f6bfab`: **SUCCESS**, **4/4 tests PASS, 0 FAIL**. The `test/trix-doubling-public-dom-visibility.test.cjs` suite boots the real production `src/app.js` (not a static string search) and checks:
+
+- Game 06 `trix-partner`: H13 public owner-and-card announcement immediately on a double, after serialized reload, and disappearance when the next contract resets declarations.
+- Game 07 `trix`: same public H13 double lifecycle in the solo variant.
+- Game 04 `trix-complex`: pending sealed H13 never appears in rendered player DOM during the bidding phase; announcement appears after all four declarations.
+- Game 05 `trix-complex-partner`: same hidden-before-reveal and visible-after-reveal assertions.
+
+**Current-build browser CI already successful:**
+- Game 04 Chromium + Edge + 500-match independent oracle: [run 46708398990](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46708398990), **3/3 SUCCESS**, source `c097cd5a`.
+- Game 05 Chromium + Edge + independent partnership oracle: [run 46708373318](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46708373318), **3/3 SUCCESS**, source `4d9023a8`.
+- Game 06 Chromium + Edge + independent 500-match partnership oracle: [run 46708340559](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46708340559), **3/3 SUCCESS**, source `276d24f4`.
+- Game 07 browser+oracle workflow is now wired to changes in source/QA: [run 46709999972](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46709999972) on `206ff0face17984ab5592157fff087fa4d2fedc4`. Oracle jobs succeeded; **do not assume browser jobs succeeded until completed**.
+
+These source SHA variants differ in tests/workflows, not an assertion that all independently test the same complete release build. The currently targeted [all-repository web preview CI 46709999913](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46709999913) requires a separate final SUCCESS before advertising that SHA as a downloadable tested preview.
+
+**Scope remains:** 50/50 named offline variants available; 0/50 full official Jawaker parity. No online server production acceptance, Windows release, or merge to `main`.
