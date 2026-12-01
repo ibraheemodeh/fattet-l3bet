@@ -1647,10 +1647,10 @@
       "number": 46,
       "id": "solitaire",
       "name": "سوليتير",
-      "referenceUrl": null,
-      "status": "QUEUED_NOT_AUDITED",
+      "referenceUrl": "https://blog.jawaker.com/solitaire-rules/",
+      "status": "IN_PROGRESS_OFFLINE",
       "checks": {
-        "officialRulesSource": false,
+        "officialRulesSource": true,
         "independentRulesOracle": false,
         "realBotWebOnChromiumAndEdge": false,
         "fourHumanCompleteMatchStaging": false,
@@ -1662,8 +1662,19 @@
         "finalHumanUXSignoff": false
       },
       "fullAccepted": false,
-      "requiredGates": null,
-      "offlineAccepted": false
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": false,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/solitaire-rules-en/",
+      "reviewNotes": "Game46 Solitaire offline timed practice audit started: 52 cards, seven tableau stacks, draw three, three free stock recycles then -20, waste-top-only, foundation and tableau independent legal move oracle, 240-second expiry and irreversible timeout, seeded 500 complete four-minute practice sessions (timeouts are not falsely counted as solved deals), 13 responsive viewports and two complete real Chromium/Edge UI sessions with native localStorage. Official Jawaker regular mode is competitive 2-human; current implementation is ONLY local single-player practice, not network competition. Focused CI pending on new SHA.",
+      "unverifiedMechanics": [
+        "Public Jawaker regular Solitaire matches two human players and compares their scores/time bonuses; neither official competitive mode nor its scoring protocol is implemented in this local game.",
+        "Solitaire Solo is a distinct 15-minute/level-limited game and is not implemented by this 4-minute local practice.",
+        "No Windows, production HTTPS multiplayer, remote reconnection, physical mobile UX or proprietary Jawaker UI acceptance claimed."
+      ]
     },
     {
       "number": 47,
