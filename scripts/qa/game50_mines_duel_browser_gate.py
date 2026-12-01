@@ -96,6 +96,9 @@ def main():
       assert len(saved(page).get('records',[]))==1
       if s['timeRemaining']==0:assert '00:00' in page.locator('.mine-timer').inner_text()
       assert page.locator('.result-panel').count()==1
+      assert page.locator('.result-panel .individual-scores b').count()==2, 'final scores for both seats are missing'
+      shown=[int(x) for x in page.locator('.result-panel .individual-scores b').all_text_contents()]
+      assert shown==s['scores'], ('final HTML scoreboard mismatches engine',shown,s['scores'])
       assert not errors,errors
       report['sessions'].append({'attempt':attempt,'scores':s['scores'],'winners':s['winners'],'PASSED':True})
      finally:

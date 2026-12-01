@@ -124,6 +124,28 @@ test('Mines scoreboard shows each mode actual 10 or 40 bomb count',()=>{
  h.click('[data-action="mines-confirm-duel"]');
  assert.equal(h.state().variant,'jawaker-duel-local');
  assert.equal(h.state().bombs,40);
- assert.match(h.document.querySelector('.scoreboard').textContent,/40 ألغام/);
+ assert.equal(h.document.querySelectorAll('.scoreboard .individual-scores b').length,2,'duel shows both current scores');
+ assert.deepEqual([...h.document.querySelectorAll('.scoreboard .individual-scores b')].map(el=>Number(el.textContent)),h.state().scores);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Game50 duel final result panel shows actual scores of both players, not only the mine count',()=>{
+ const h=harness();startDuel(h);
+ const s=h.state();
+ const safe=s.boards[0].cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
+ assert.ok(safe>=0);
+ h.click('[data-mine="'+safe+'"]');
+ assert.ok(h.state().scores[0]>=10,'actual safe click must score');
+ const before=[...h.document.querySelectorAll('.scoreboard .individual-scores b')].map(e=>Number(e.textContent));
+ assert.deepEqual(before,h.state().scores,'live scoreboard reflects both totals');
+ h.eval('active.state.deadlineAt=Date.now()-1100;save();render();');
+ assert.equal(h.tick(),true);
+ const final=h.state();
+ assert.equal(final.phase,'over');
+ const panel=h.document.querySelector('.result-panel .individual-scores');
+ assert.ok(panel,'terminal dialog must contain two competing scores');
+ assert.deepEqual([...panel.querySelectorAll('b')].map(e=>Number(e.textContent)),final.scores);
+ assert.match(panel.textContent,/أنت/);
+ assert.match(panel.textContent,/الكمبيوتر/);
  assert.deepEqual(h.errors,[]);
 });
