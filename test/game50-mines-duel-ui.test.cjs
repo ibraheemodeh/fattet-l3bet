@@ -68,3 +68,11 @@ test('Game50 duel UI: player can exit to old solo mode without corrupting solo e
  assert.equal(h.state().cells.filter(c=>c.mine).length,40);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Game50 duel UI: frozen human result is explained while the computer continues',()=>{
+ const h=harness();startDuel(h);
+ h.eval(`const s=active.state;s.boards[0].done=true;s.boards[0].reason='lives';s.boards[0].score=5;s.boards[0].bonus=0;s.boards[0].totalScore=5;s.scores=[5,0];save();render();`);
+ assert.match(h.document.querySelector('.mine-time-status').textContent,/انتهيت؛ نتيجتك محفوظة والكمبيوتر يكمل/);
+ assert.equal(h.document.querySelectorAll('[data-mine]:not([disabled])').length,0);
+ assert.deepEqual(h.errors,[]);
+});
