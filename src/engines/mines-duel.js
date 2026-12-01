@@ -87,7 +87,8 @@ function stop(s,p,reason,now){
  // Freeze the bonus when this participant's run ends (solved or out of lives).
  player.bonus=s.timeRemaining;
  player.totalScore=player.score+player.bonus;
- return decide(s);
+ // Keep the persisted aggregate scoreboard in sync even if the opponent continues.
+ return decide(sync(s));
 }
 function open(s,p,i,now=Date.now()){
  tick(s,now);
