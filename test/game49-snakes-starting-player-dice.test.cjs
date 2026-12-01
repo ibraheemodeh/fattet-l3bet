@@ -55,3 +55,28 @@ test('Game49 real DOM: draw confirmation, cancel, saved dice and active first tu
  assert.deepEqual(h.errors,[]);
  assert.deepEqual(restart.errors,[]);
 });
+
+test('Game49 DOM restart retains optional dice draw, training mode and seat count',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="snakes"]');
+ h.click('[data-action="snakes-mode"]');
+ h.click('[data-action="snakes-players"]');
+ assert.equal(h.state().positions.length,2);
+ h.click('[data-action="snakes-start-draw"]');
+ h.click('[data-action="snakes-confirm-start-draw"]');
+ const before=JSON.parse(h.storage.get('fattet-l3bet-v1')).active;
+ assert.equal(before.state.variant,'jawaker-practice');
+ assert.equal(before.state.positions.length,2);
+ assert.ok(before.state.startDiceRounds.length>=1);
+ h.click('[data-action="restart"]');
+ h.click('[data-new-game="snakes"]');
+ const after=JSON.parse(h.storage.get('fattet-l3bet-v1')).active;
+ assert.equal(after.state.variant,'jawaker-practice');
+ assert.equal(after.state.positions.length,2);
+ assert.ok(after.state.startDiceRounds.length>=1);
+ assert.equal(after.state.turn,after.state.startingPlayer);
+ assert.notEqual(after.key,before.key,'new session must use a new storage key');
+ assert.equal(after.recorded,false,'new session is not already recorded');
+ assert.deepEqual(h.errors,[]);
+});
