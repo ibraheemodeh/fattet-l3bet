@@ -76,3 +76,32 @@ test('Game50 duel UI: frozen human result is explained while the computer contin
  assert.equal(h.document.querySelectorAll('[data-mine]:not([disabled])').length,0);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Game50 duel UI: concealed mine cells never expose data-n before reveal',()=>{
+ const h=harness();startDuel(h);
+ const hidden=[...h.document.querySelectorAll('.mine-grid .mine-cell:not(.opened)')];
+ const open=[...h.document.querySelectorAll('.mine-grid .mine-cell.opened')];
+ assert.ok(hidden.length>0&&open.length>0);
+ for(const el of hidden)assert.equal(el.hasAttribute('data-n'),false,'hidden numbers must not leak into DOM');
+ for(const el of open)assert.ok(el.hasAttribute('data-n'),'opened numbers remain accessible');
+ const s=h.state(),i=s.boards[0].cells.findIndex(c=>!c.open&&!c.mine&&!c.flag);
+ assert.ok(i>=0);
+ h.click('[data-mine="'+i+'"]');
+ assert.equal(h.state().boards[0].cells[i].open,true);
+ assert.equal(h.document.querySelector('[data-mine="'+i+'"]').hasAttribute('data-n'),true);
+ assert.deepEqual(h.errors,[]);
+});
+test('Game50 solo UI: covered practice cells never expose hidden number metadata',()=>{
+ const h=harness();startDuel(h);
+ h.click('[data-action="mines-duel-exit"]');
+ h.click('[data-new-mines-mode="timed"]');
+ let closed=[...h.document.querySelectorAll('.mine-grid .mine-cell:not(.opened)')];
+ assert.equal(closed.length,250);
+ assert.ok(closed.every(el=>!el.hasAttribute('data-n')));
+ h.click('[data-mine="0"]');
+ const opened=[...h.document.querySelectorAll('.mine-grid .mine-cell.opened')];
+ assert.ok(opened.length>0);
+ assert.ok(opened.every(el=>el.hasAttribute('data-n')));
+ assert.ok([...h.document.querySelectorAll('.mine-grid .mine-cell:not(.opened)')].every(el=>!el.hasAttribute('data-n')));
+ assert.deepEqual(h.errors,[]);
+});
