@@ -60,3 +60,15 @@ test('Game47: switch 4 -> 3 -> 2 -> 4 seats with fresh 108-card deals',()=>{
   }
   assert.deepEqual(h.errors,[]);
 });
+
+test('Game47 restart preserves three-seat OONO Plus mode',()=>{
+ const h=enter();
+ h.click('[data-oono-players="3"]');h.click('[data-new-oono-players="3"]');
+ assertDeck(h.state(),3);
+ h.click('[data-action="restart"]');
+ assert.equal(h.document.querySelector('dialog').open,true);
+ h.click('[data-new-game="oono-plus"]');
+ assertDeck(h.state(),3);
+ assert.equal(h.document.querySelector('[data-oono-players="3"]').getAttribute('aria-pressed'),'true');
+ assert.deepEqual(h.errors,[]);
+});
