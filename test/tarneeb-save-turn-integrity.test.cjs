@@ -165,3 +165,29 @@ test('Tarneeb saved state remains valid through every step of 36 complete seeded
  assert.equal(total,36);
  assert.ok(steps>1000);
 });
+
+test('Tarneeb saved auction rejects an explicitly empty transcript after bidding',()=>{
+ const copy=s=>JSON.parse(JSON.stringify(s));
+ const fresh=Tarneeb.create({dealer:3,rand:random});
+ assert.deepEqual(fresh.auction,[]);
+ assert.equal(Tarneeb.validSaved(copy(fresh)),true,
+  'a truly untouched auction must remain restorable');
+ Tarneeb.bid(fresh,0,7);
+ Tarneeb.bid(fresh,1,null);
+ assert.equal(Tarneeb.validSaved(copy(fresh)),true);
+ const forged=copy(fresh);
+ forged.auction=[];
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'provided empty transcript cannot contradict a recorded bid and pass');
+ const legacy=copy(fresh);
+ delete legacy.auction;
+ assert.equal(Tarneeb.validSaved(legacy),true,
+  'absent auction field remains supported for legacy saves');
+
+ const kaboot=kabootAuction();
+ assert.equal(Tarneeb.validSaved(copy(kaboot)),true);
+ const missingKaboot=copy(kaboot);
+ missingKaboot.auction=[];
+ assert.equal(Tarneeb.validSaved(missingKaboot),false,
+  'an explicit empty transcript cannot explain a winning 13 contract');
+});
