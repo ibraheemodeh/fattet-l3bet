@@ -9,6 +9,7 @@ on:
       - 'docs/jawaker-50-acceptance-machine-register.json'
       - 'src/catalog.js'
       - 'test/brian-tracker-integrity.test.cjs'
+      - 'scripts/brian-flowchart.cjs'
       - '.github/workflows/brian-tracker-integrity.yml'
   workflow_dispatch:
 permissions:

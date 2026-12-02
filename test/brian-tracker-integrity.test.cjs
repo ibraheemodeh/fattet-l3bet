@@ -78,3 +78,23 @@ test('Brian: flowchart source must match live 33 tasks and 50 games trackers',()
  assert.deepEqual(expected.taskColors,{green:tasks.counts.DONE_LOCAL,red:tasks.counts.PARTIAL,white:tasks.counts.NOT_DONE+tasks.counts.DEFERRED});
  assert.match(actual,/```mermaid\nflowchart TD/);
 });
+
+test('Brian: flowchart displays unique task nodes and verified per-task colors',()=>{
+ const chart=fs.readFileSync(path.join(root,'docs/BRIAN_FLOWCHART.md'),'utf8');
+ const matches=[...chart.matchAll(/^  T(\d{2})\["/gm)];
+ const ids=matches.map(m=>Number(m[1]));
+ assert.equal(matches.length,33,'diagram must render exactly 33 tasks');
+ assert.deepEqual(ids.sort((a,b)=>a-b),tasks.tasks.map(t=>t.number),
+  'diagram omitted or duplicated one or more tasks');
+ const colors={DONE_LOCAL:'green',PARTIAL:'red',NOT_DONE:'white',DEFERRED:'white'};
+ for(const t of tasks.tasks){
+  const id='T'+String(t.number).padStart(2,'0');
+  assert.match(chart,new RegExp('^  class '+id+' '+colors[t.status]+'$', 'm'),
+   'incorrect diagram color on task '+t.number);
+ }
+ assert.match(chart,/^  class M1,p68,p9,p10,p11,END white$/m,
+  'unfinished web gate and project END cannot appear as completed');
+ assert.match(chart,/^  class FINAL,p12,p3,p4,p5 red$/m);
+ assert.match(chart,/^  class START,OFFLINE green$/m,
+  'only verified start and scoped offline games can be green');
+});
