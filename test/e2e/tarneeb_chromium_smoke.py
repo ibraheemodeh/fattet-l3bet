@@ -176,6 +176,12 @@ def main():
         args = {"headless": True, "args": ["--no-sandbox"]}
         if chromium:
             args["executable_path"] = chromium
+        channel = os.environ.get("TARNEEB_BROWSER_CHANNEL", "chromium")
+        if channel not in ("chromium", "msedge"):
+            raise SystemExit("Unsupported TARNEEB_BROWSER_CHANNEL: " + channel)
+        if channel == "msedge":
+            args.pop("executable_path", None)
+            args["channel"] = "msedge"
         browser = p.chromium.launch(**args)
         try:
             result = [
@@ -184,7 +190,7 @@ def main():
             ]
         finally:
             browser.close()
-    print(json.dumps({"Tarneeb Chromium browser QA": "PASS", "results": result}, ensure_ascii=False))
+    print(json.dumps({"Tarneeb browser QA": "PASS", "browser": channel, "results": result}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
