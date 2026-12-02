@@ -1,5 +1,15 @@
 # لوحة براين — مشروع فتّة لعبت
 
+## أحدث تقدم M1 — 2 ديسمبر 2026 (إصلاح لودو)
+
+- **منجز ومُدمج:** [PR #57](https://github.com/ibraheemodeh/fattet-l3bet/pull/57) — إصلاح لوح لودو الصغير على الهاتف؛ مصدر فرع التطوير `ea21b9fdf446a6a70f3c40cf8080ec47bf6bcfa4`. **1,311/1,311 فحص شامل ناجح** وفحص أمان ناجح [46851428473](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46851428473). Chromium وEdge فحصا 2/3/4 لاعبين و4 مقاسات ونجحا [46851428811](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46851428811). عرض اللوح على 390px أصبح **332px** بدل نحو 191px في الصورة السابقة.
+- **إصدار هذه النسخة للعموم:** [Web publish 46853222912](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46853222912) **قيد التنفيذ عند التوثيق**. لا يعتبر رابط Pages العام حاملاً لإصلاح لودو حتى نجاح هذا التشغيل ومطابقة SHA العام. [فحص لودو العام التالي مُعدّ على فرع QA](https://github.com/ibraheemodeh/fattet-l3bet/tree/qa/m1-public-ludo-visual-regression-20261202) ولم يُدمج بعد.
+- **إغلاق فحص الويب العام:** [PR #56](https://github.com/ibraheemodeh/fattet-l3bet/pull/56) دُمج في فرع الويب فقط، و[اختبار النشر العام للألعاب الـ50](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46851046381) نجح: 50/50 فتح، 102 صورة، 50/50 استئناف للجلسة من إعدادات الجوال، صفر أخطاء ضمن ذلك النطاق.
+- **حدود الاعتماد:** رقم القبول المحلي 50/50 لا يساوي **الاعتماد النهائي لجواكر (0/50)** ولا توقيع تجربة المالك (0/50). لا تغييرات في `main` أو Windows أو اللعب الشبكي. قواعد [طاولة 31، Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) ما زالت غير محسومة.
+
+---
+
+
 ## إثبات رابط اللعبة واختبار الـ50 — 2 ديسمبر 2026
 
 - **رابط اللعب العام:** [فتّة لعبت على GitHub Pages](https://ibraheemodeh.github.io/fattet-l3bet/) — [الدليل: HTTPS 200 مع بصمة مطابقة للملف المنشور](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742).
