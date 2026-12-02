@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Check exact-SHA Chromium/Edge and Node/HTML gates after saved round chronology guard b9fcb445, mobile sidebar CSS 3eda3f13 and viewport gate f7cfa888; inspect screenshot and failures. Do not count cancelled runs.",
-    "secondary": "Game01 only. Locally reconstructed engine validated 100 full bot matches, 93,142 saved states and 1,304 scored rounds; mobile nav locally tested at 320/390/650/651/1366px. New exact-SHA CI still to be confirmed. Owner acceptance and post-signoff function audit pending.",
-    "firstStepNextChat": "Verify latest HEAD, read closure log, check Tarneeb browser push/PR and full general CI for source f7cfa888 or later; fix any confirmed failure without touching Game02."
+    "description": "Automated Chromium/Edge, mobile/tablet, restore, web preview and general Node CI now SUCCESS on tested executable f7cfa888 (docs-only head 58528d9b also passed PR). Remaining: independent Jawaker four-pass parity, manual owner UAT/signoff, then separate function audit and modularization.",
+    "secondary": "No owner approval. No full acceptance. Windows job skipped. Cancelled runs excluded. Evidence in Game01 closure log.",
+    "firstStepNextChat": "Read current HEAD and Game01 closure log. Review browser artifact screenshots and owner-review HTML for source f7cfa888; independently resolve Issue #49 all-pass behavior. Keep Game02 blocked."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "SAVED_CHRONOLOGY_AND_TARNEEB_MOBILE_DOCK_FIXED_PENDING_EXACT_SHA_ACCEPTANCE",
+    "status": "CI_GATES_GREEN_OWNER_UAT_JAWAKER_PARITY_AND_POST_APPROVAL_AUDIT_BLOCKED",
     "sourceSha": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
     "testCommit": "6c858bdf7e270ddd71944c09406416255d359443",
     "engineCommit": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
     "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923129",
-    "generalCiStatusAtCheck": "PENDING_ON_LATEST_CSS_AND_VIEWPORT_SHA",
+    "generalCiStatusAtCheck": "SUCCESS_PR_46987045056_DOC_ONLY_HEAD_58528D9B_AUDIT_TEST_PASS_WINDOWS_SKIPPED",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
     "change": "Fixed invalid persisted round/history chronology in engine and removed mobile navigation overlay from Game01 felt, with focused Node regression and Chromium/Edge viewport test added.",
-    "browserAcceptanceStatus": "PENDING_EXACT_SHA_F7CFA888_NEW_VIEWPORT_ASSERTIONS",
+    "browserAcceptanceStatus": "SUCCESS_EXACT_EXECUTABLE_SHA_F7CFA888_PUSH_46986941469_PR_46986951517_AND_DOC_HEAD_58528D9B_PR_46987045140",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Check Chromium/Edge and Node pass on current executable source, inspect new mobile screenshot, verify owner four-pass rule status and obtain explicit UAT; only then function-by-function post-signoff audit/module separation.",
+    "next": "Review current exact-source screenshots and owner HTML on mobile/desktop, independently verify Jawaker four-pass/redeal; request explicit owner signoff; only after that start full per-function audit, module split and exact-final-SHA retest.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -228,7 +228,20 @@
       "sourceFile": "dist/SOURCE_SHA.txt",
       "htmlSha256": "1f6424c764a5ef178eec9824ca071dec1479e70691d5ec8d88d8da6be5bdda0a",
       "screenshotReview": "18 screenshots inspected for desktop 1366 and mobile 320/390 in three phases on Chromium/Edge; 17/18 pixel-identical to prior b496 capture and 1 differs by 28 edge pixels with max RGB delta 6. This is not owner visual signoff.",
-      "note": "Both push and PR source artifacts pin true branch f507a920, unlike older synthetic PR merge SHA. Pending separate General CI and Web Preview cannot be counted successful; owner UX signoff and post-acceptance audit remain pending."
+      "note": "Both push and PR source artifacts pin true branch f507a920, unlike older synthetic PR merge SHA. Pending separate General CI and Web Preview cannot be counted successful; owner UX signoff and post-acceptance audit remain pending.",
+      "latestExecutableSha": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
+      "latestBrowserPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986941469",
+      "latestBrowserPushConclusion": "SUCCESS",
+      "latestBrowserPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986951517",
+      "latestBrowserPrConclusion": "SUCCESS",
+      "latestWebPreviewPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986941472",
+      "latestWebPreviewPushConclusion": "SUCCESS",
+      "latestDocumentationOnlyHead": "58528d9b389cbccf45756f1e3059ca363a02d92b",
+      "latestGeneralPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46987045056",
+      "latestGeneralPrConclusion": "SUCCESS",
+      "latestGeneralWindowsJob": "SKIPPED",
+      "latestTarneebPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46987045140",
+      "latestTarneebPrConclusion": "SUCCESS"
     },
     "latestTestCommit": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
     "keyboardAccessibility": {
@@ -239,9 +252,9 @@
       "artifact": "tarneeb-owner-review-148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
       "note": "Workflow tarneeb-chromium succeeded including engine, viewport, Chromium, Edge, restore and owner HTML artifact. Screenshot artifact exists but images not manually inspected. PR desktop workflow on synthetic merge was cancelled and is NOT counted."
     },
-    "latestBrowserVerifiedSourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
-    "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980909150",
-    "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569651",
+    "latestBrowserVerifiedSourceSha": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
+    "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986941469",
+    "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986941472",
     "roundHistoryChronology": {
       "sourceSha": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
       "testCommit": "6c858bdf7e270ddd71944c09406416255d359443",
@@ -264,7 +277,7 @@
       "viewportTestCommit": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
       "scope": "Only Game01 mobile game <651px. Hide fixed sidebar overlay, preserve game-toolbar home button. Desktop navigation unchanged.",
       "directBrowserTest": "Chromium 320,390,650 hidden; 651,1366 visible; all with home button and no horizontal overflow",
-      "exactShaCI": "PENDING_ON_NEW_SOURCE"
+      "exactShaCI": "SUCCESS_BROWSER_PUSH_46986941469_PR_46986951517"
     }
   },
   "game01LatestEvidence": {
