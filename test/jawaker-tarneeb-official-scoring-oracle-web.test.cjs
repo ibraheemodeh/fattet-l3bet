@@ -12,7 +12,7 @@ const cases=[
  {bid:7,tricks:[13,0],personal:[13,0,0,0],scores:[26,0],label:'solo 13 with bid 7 = 26'},
  {bid:13,tricks:[13,0],personal:[13,0,0,0],scores:[26,0],label:'solo 13 with bid 13 = 26'},
  {bid:13,tricks:[13,0],personal:[9,0,4,0],scores:[16,0],label:'shared 13 with bid 13 = 16'},
- {bid:13,tricks:[12,1],personal:[9,1,3,0],scores:[-16,1],label:'failed 13 bid keeps current -16 rule'},
+ {bid:13,tricks:[12,1],personal:[9,1,3,0],scores:[-13,1],label:'owner-approved failed 13 bid costs 13'},
  {bid:9,tricks:[8,5],personal:[6,3,2,2],scores:[-9,5],label:'failed nine bid = -9 plus rivals five'},
  {bid:7,tricks:[0,13],personal:[0,8,0,5],scores:[-7,16],label:'defense partners share 13 = 16'},
  {bid:7,tricks:[0,13],personal:[0,13,0,0],scores:[-7,26],label:'one defender takes 13 = 26'}
