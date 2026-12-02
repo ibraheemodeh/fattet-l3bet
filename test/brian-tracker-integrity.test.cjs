@@ -68,3 +68,13 @@ test('Brian: plan and handoff files referenced by state all exist',()=>{
  assert.equal(state.summary.fullProjectComplete,false);
  assert.ok(state.nextAction.description.length>20);
 });
+
+test('Brian: flowchart source must match live 33 tasks and 50 games trackers',()=>{
+ const {makeFlowchart}=require('../scripts/brian-flowchart.cjs');
+ const actual=fs.readFileSync(path.join(root,'docs/BRIAN_FLOWCHART.md'),'utf8');
+ const expected=makeFlowchart(state,tasks,games);
+ assert.equal(actual,expected.markdown,'Run: node scripts/brian-flowchart.cjs --write');
+ assert.equal(expected.taskCount,33);assert.equal(expected.gameCount,50);
+ assert.deepEqual(expected.taskColors,{green:tasks.counts.DONE_LOCAL,red:tasks.counts.PARTIAL,white:tasks.counts.NOT_DONE+tasks.counts.DEFERRED});
+ assert.match(actual,/```mermaid\nflowchart TD/);
+});
