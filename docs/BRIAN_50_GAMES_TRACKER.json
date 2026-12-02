@@ -1151,10 +1151,18 @@
       },
       "humanUXSignoff": false,
       "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "nextAction": "Check Game49 Chromium/Edge run and then verify owner UX acceptance, Jawaker edge cases and later multiplayer",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity",
+      "lastTargetedGameWork": {
+        "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
+        "testsPassed": 28,
+        "browserStatus": "PENDING",
+        "change": "Added confirmation dialogs when an active Snakes game changes variant or seats; cancel retains saved moves",
+        "humanUXSignoff": false
+      }
     },
     {
       "number": 50,

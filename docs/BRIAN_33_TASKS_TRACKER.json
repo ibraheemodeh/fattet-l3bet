@@ -174,7 +174,15 @@
       "blockers": [],
       "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
       "owner": "Brian",
-      "lastVerifiedAt": null
+      "lastVerifiedAt": null,
+      "latestEvidence": {
+        "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
+        "passed": 28,
+        "total": 28,
+        "browserStatus": "PENDING",
+        "scope": "offline local variant/seat switch user-protection check"
+      }
     },
     {
       "number": 14,

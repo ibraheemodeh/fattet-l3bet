@@ -27,7 +27,7 @@
 | المهام الجزئية | **18** |
 | المهام غير المكتملة | **2** |
 | المهام المؤجلة باتفاق النطاق | **5** |
-| كاسحة الألغام (#50) — مباريات HTML كاملة | **6/6 ناجحة** · **45/45 فحص مستقل** · **Chromium وEdge ناجحان** · إصلاح وضع الأعلام عند إعادة اللعب · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734) |
+| الحية والسلم (#49) — حماية تقدّم اللاعب | **28/28 اختبارًا ناجحًا**، تأكيد تغيير اللاعبين/النمط عند وجود حركات، اختبارات المتصفحات قيد التنفيذ · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355) |\n| كاسحة الألغام (#50) — مباريات HTML كاملة | **6/6 ناجحة** · **45/45 فحص مستقل** · **Chromium وEdge ناجحان** · إصلاح وضع الأعلام عند إعادة اللعب · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734) |
 | الحفظ والاستعادة | **138/138 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973) |
 | الاختبارات العامة | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) |
 | إصدار HTML | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504) |

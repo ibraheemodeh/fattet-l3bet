@@ -44,6 +44,18 @@
       "chromium": "SUCCESS",
       "edge": "SUCCESS",
       "scope": "offline local only; no owner physical UAT or hosted parity"
+    },
+    "game49ConfirmAfterMove": {
+      "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
+      "independentRules": {
+        "status": "SUCCESS",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
+        "passing": 28,
+        "total": 28
+      },
+      "chromium": "PENDING",
+      "edge": "PENDING",
+      "scope": "Prevent loss of local Snakes game progress when changing rules or player count"
     }
   },
   "summary": {
@@ -79,7 +91,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Game50 browser and 45/45 tests green on fdd94104; all-50 persistence 138/138 also green on the same code SHA. Verify queued general and Web Preview release, then inspect next actual game rule/UX defect.",
+    "secondary": "Game49 source 80625f79: 28/28 independent-rule tests successful; Chrome and Edge not yet completed. Verify remaining gates before claiming full local browser pass; continue one game bug at a time.",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -103,32 +115,31 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "fdd94104f80847af618768f7979c4866c7418964",
-    "description": "Game50 new sessions reset flag selection; six end-to-end DOM paths checked by Game50 CI; entire web release and general suite pending",
-    "persistence": {
-      "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
-      "passing": 138
+    "sha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
+    "description": "Game49 modal confirmation for active Snakes matches with midgame cancellation persistence",
+    "game49": {
+      "status": "RULES_SUCCESS_BROWSERS_PENDING",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
+      "passing": 28
     },
-    "game50": {
-      "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
-      "passed": 45
+    "persistence": {
+      "status": "PENDING",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806538"
     },
     "webPreview": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746800"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806820"
     },
     "general": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825752146"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826812918"
     }
   },
   "latestGameDevelopment": {
-    "game": 50,
-    "id": "mines",
-    "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
-    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
-    "description": "Fixed stuck flagging on new Mines match; 6 DOM game flows including win/loss and reset across classic/practice/timed; 45 dedicated tests and Chromium/Edge green"
+    "game": 49,
+    "id": "snakes",
+    "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
+    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
+    "description": "Confirm-before-discard for Snakes variant/seat changes after a played move; undo cancel preserves the active game; 28/28 test checks passed"
   }
 }
