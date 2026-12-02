@@ -36,6 +36,10 @@ test('Tarneeb save validator accepts all real bid, trump, play, collect, roundEn
  }
  assert.equal(s.phase,'over','full saved match must terminate');
  assert.equal(Tarneeb.validSaved(copy(s)),true,'finished match');
+ const wrongWinner=copy(s);
+ wrongWinner.winners=s.winners[0]===0?[1,3]:[0,2];
+ assert.equal(Tarneeb.validSaved(wrongWinner),false,
+  'forged terminal winner must not be restored');
  assert.ok(rounds>=1);
 });
 
@@ -118,6 +122,8 @@ test('Tarneeb saved state rejects forged seat ownership, turn, trick order and d
  assert.equal(Tarneeb.validSaved(copy(s)),true,'completed round is valid');
  for(const change of [
   o=>{o.history[0].delta=null;},
+  o=>{o.history[0].delta[0]+=1;},
+  o=>{o.history[0].scores[0]+=1;},
   o=>{o.history[0].trump='INVALID';}
  ]){
   const bad=copy(s);change(bad);
