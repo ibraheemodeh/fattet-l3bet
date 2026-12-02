@@ -14,10 +14,11 @@
   "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
   "testedEvidence": {
     "persistence": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011630",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287886",
       "result": "SUCCESS",
-      "passing": 118,
-      "total": 118
+      "passing": 119,
+      "total": 119,
+      "sourceSha": "4c5515a68b501e58dcefad6fdd9b8b329b4cd2ef"
     },
     "webRelease": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
@@ -67,7 +68,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Perform human UAT checklist 50/50 and investigate official rule mismatches",
+    "secondary": "Verify latest candidate 4c5515a6 Web Preview and general CI before promoting full tested SHA; Issue #49 remains blocked for official ambiguity; continue high-priority offline tests",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -89,5 +90,22 @@
     "firstScheduledAt": "2026-12-02T09:43:58+03:00",
     "executionModel": "single scheduled iteration; actual GitHub tool availability is checked per run",
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
+  },
+  "latestCandidate": {
+    "sha": "4c5515a68b501e58dcefad6fdd9b8b329b4cd2ef",
+    "description": "Recover valid saved game when profile or record sections are missing / malformed",
+    "persistence": {
+      "status": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287886",
+      "passing": 119
+    },
+    "webPreview": {
+      "status": "PENDING",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287818"
+    },
+    "general": {
+      "status": "PENDING",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820294211"
+    }
   }
 }

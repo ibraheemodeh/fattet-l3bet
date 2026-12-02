@@ -23,10 +23,10 @@
 | المهام الجزئية | **18** |
 | المهام غير المكتملة | **2** |
 | المهام المؤجلة باتفاق النطاق | **5** |
-| الحفظ والاستعادة | **118/118 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011630) |
+| الحفظ والاستعادة | **119/119 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287886) |
 | الاختبارات العامة | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) |
 | إصدار HTML | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504) |
-| Pull Request #23 | **Draft / لم يدمج في main** |
+| إصلاح تلف بيانات الحفظ | **4c5515a6: 119/119 ناجح؛ Web وGeneral على نفس Commit قيد الفحص** |\n| Pull Request #23 | **Draft / لم يدمج في main** |
 | مانع قانوني موثق | **[Issue #49 — طاولة 31](https://github.com/ibraheemodeh/fattet-l3bet/issues/49)** |
 
 ## خريطة المراحل والبوابات

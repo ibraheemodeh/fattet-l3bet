@@ -36,3 +36,7 @@
 لا دمج `main`، ولا Windows، ولا شبكي أو حسابات حتى اعتماد الويب المحلي وفق الخطة. `50 offlineAccepted` لا تعني `50 fullAccepted`. لا تحسب محادثة أو وعدًا دليلاً؛ الأدلة GitHub CI وUAT. عند وجود غموض في قانون جواكر افتح/واصل Issue بدلاً من التخمين.
 
 **إجراء فوري أولي:** تأكد من [اختبارات المشروع الشاملة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) للمصدر `2b1cf530`، ثم تابع فحص القواعد وIssue #49 والفحص البصري/البشري بحسب الأولوية.
+
+## آخر دفعة موثقة (2 ديسمبر 2026)
+
+إصلاح `4c5515a68b501e58dcefad6fdd9b8b329b4cd2ef`: يمنع ضياع المباراة بسبب حقول الحفظ المفقودة أو الفاسدة؛ [اختبار 119/119 أخضر](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287886). تأكد من [Web Release](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287818) و[General CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820294211) قبل إعلان المصدر الجديد أخضر بجميع البوابات؛ لا تقبل حالة تسجيل قديمة بديلاً عن GitHub حي.
