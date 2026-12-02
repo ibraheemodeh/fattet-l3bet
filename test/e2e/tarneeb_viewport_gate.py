@@ -126,6 +126,18 @@ def main():
                 if (width,height) in ((390,844),(1366,768)):
                     page.screenshot(path=str(out/f"{channel}-trump-{width}x{height}.png"),
                                     full_page=True)
+                # Complete the third real interaction: choose trump and reveal
+                # the playable hand without changing any game-engine functions.
+                page.locator('.suit-options [data-trump="S"]').first.click()
+                play_state=page.evaluate("""() => JSON.parse(
+                  localStorage.getItem('fattet-l3bet-v1')).active.state""")
+                assert play_state["phase"]=="play" and play_state["trump"]=="S", (
+                    f"Tarneeb trump confirmation failed at {width}: {play_state['phase']}")
+                assert page.locator('.hand [data-card]').count()==13, (
+                    f"Playable hand missing after trump at {width}")
+                if (width,height) in ((390,844),(1366,768)):
+                    page.screenshot(path=str(out/f"{channel}-play-{width}x{height}.png"),
+                                    full_page=True)
                 assert not errors, f"JavaScript errors at {width}: {errors}"
                 findings.append({"viewport":f"{width}x{height}","result":"PASS",
                                  "auction_buttons":7,"trump_buttons":4})
