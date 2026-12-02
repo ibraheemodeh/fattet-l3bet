@@ -11,7 +11,7 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
+  "sourceCodeTestedSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
   "testedEvidence": {
     "persistence": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
@@ -21,12 +21,21 @@
       "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980"
     },
     "webRelease": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
-      "result": "SUCCESS"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239",
+      "result": "SUCCESS",
+      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "branchDownload": "rules-audit-preview",
+      "branchPages": "gh-pages",
+      "verifiedBuildAndPush": true
     },
     "general": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855",
-      "result": "SUCCESS"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837970746",
+      "result": "SUCCESS",
+      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "passing": 1303,
+      "total": 1303,
+      "audit": "SUCCESS",
+      "windows": "SKIPPED"
     },
     "projectManagerIntegrity": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823822509",
@@ -57,6 +66,13 @@
       "chromium": "SUCCESS",
       "edge": "SUCCESS",
       "scope": "Offline GUI; does not certify online/Jawaker parity"
+    },
+    "publishedHtmlParity": {
+      "status": "GITHUB_ARTIFACTS_MATCH",
+      "gitBlobSha": "5f73cc1dce857ec0bef0186288e94ca428a9bd7d",
+      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "publicHTTPS": "PENDING_CURRENT_RELEASE_RECHECK",
+      "scope": "gh-pages/index.html equals rules-audit-preview/Fattet-L3bet.html exactly; public HTTP proof not yet refreshed"
     }
   },
   "summary": {
@@ -80,6 +96,12 @@
   },
   "openIssues": [
     {
+      "number": 33,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/33",
+      "title": "Confirm current public GitHub Pages URL and complete human review",
+      "status": "LIVE_HTTPS_RECHECK_PENDING_PR_53"
+    },
+    {
       "number": 49,
       "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/49",
       "title": "Tawla31 six-point rare closure finishing rule",
@@ -92,7 +114,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Game50 new session/record fix 262d4c2c verified by dedicated Game50 gate 48/48 on test SHA 3b286c27 (Chrome/Edge green); all-50 persistence 138/138 on runtime SHA 262d4c2c. Confirm Web Preview/general releases; continue confirmed gameplay defects. Game49 28/28 Chromium and Edge pass.",
+    "secondary": "Public Pages/HTML branch artifacts match on SHA 3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4; latest Web 46837963239 and general 46837970746 SUCCESS. New PR #53 checks live HTTPS + downloadable HTML + tested source provenance; review CI and run after merge. Then perform external 50-game UI visual QA and owner UAT; Game40 official rare six-point rule remains blocked (#49).",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -116,9 +138,9 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
-    "runtimeSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
-    "description": "Game50 distinct saved-session mode switches and player-confirmed discard, 48/48 Game50 and 138/138 all-50 DOM",
+    "sha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+    "runtimeSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+    "description": "Latest tested and GitHub-published M1 Web HTML after PR #51 backup/mobile Settings and PR #52 Solitaire terminal undo regression. 1303/1303 general tests pass; public live HTTPS independently pending PR #53.",
     "game50": {
       "status": "SUCCESS",
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
@@ -132,11 +154,14 @@
       "passing": 138
     },
     "webPreview": {
-      "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737354"
+      "status": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239"
     },
     "general": {
-      "status": "NOT_YET_VERIFIED_FOR_TEST_SHA"
+      "status": "SUCCESS",
+      "passing": 1303,
+      "total": 1303,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837970746"
     }
   },
   "latestGameDevelopment": {
