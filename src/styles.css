@@ -1049,3 +1049,42 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
     justify-content:center;
   }
 }
+
+
+/* Tarneeb: all 13 cards must remain independently tappable on mobile.
+ * The old negative-margin fan made underlying card centers unclickable:
+ * clicking an overlapped card could hit the card above it. This is a
+ * horizontally scrollable hand only for Game 01 (other games unchanged). */
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .hand{
+    display:flex;
+    justify-content:flex-start;
+    align-items:flex-end;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    gap:8px;
+    scroll-snap-type:x proximity;
+    box-sizing:border-box;
+    max-width:100%;
+    padding:10px 12px 16px;
+    scrollbar-width:thin;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .hand>.playing-card{
+    flex:0 0 60px;
+    width:60px;
+    height:90px;
+    margin:0!important;
+    scroll-snap-align:start;
+    transform:none;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .hand-label::after{
+    content:"↔ اسحب الأوراق لعرض كل ورقة واختيارها";
+    display:block;
+    flex-basis:100%;
+    font-size:11px;
+    text-align:center;
+    color:#486b5b;
+    font-weight:650;
+  }
+}
