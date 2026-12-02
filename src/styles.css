@@ -1014,3 +1014,38 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
 body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
   display:none;
 }
+
+
+/* Tarneeb target controls at 320px: keep 31, 41, 61 on one row.
+ * The previous flex-wrap pushed 61 into a lonely second line. */
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="tarneeb"] .game-footnote .concan-modes[aria-label="هدف نقاط الطرنيب"]{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:6px;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    padding:7px;
+    align-items:center;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .game-footnote .concan-modes[aria-label="هدف نقاط الطرنيب"]>[data-tarneeb-dealer]{
+    grid-column:span 2;
+    min-width:0;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .game-footnote .concan-modes[aria-label="هدف نقاط الطرنيب"]>span{
+    margin:0;
+    text-align:center;
+    white-space:normal;
+    font-size:11px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .game-footnote .concan-modes[aria-label="هدف نقاط الطرنيب"]>[data-tarneeb-target]{
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    min-height:44px;
+    padding:6px 2px;
+    text-align:center;
+    justify-content:center;
+  }
+}
