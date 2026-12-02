@@ -129,7 +129,7 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Check exact SHA 46b870a6 and current HEAD for general Node CI, Chromium/Edge, mobile/desktop and save/reload evidence; fix any failures before owner UAT.",
+    "description": "Inspect successful exact-branch-SHA Tarneeb browser screenshot artifact and owner HTML, review UX with owner and unresolved Jawaker all-pass parity; do not set fullAccepted before owner approval and subsequent code audit.",
     "secondary": "Latest RNG correction verified directly in isolated JS 15/15 but no matching green GitHub CI. Last confirmed general CI 1344/1344 on 993ee1b1. Owner decisions bids 7-13, failed 13=-13, solo13=26, shared13=16. No Game02/main/Windows/network.",
     "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and GitHub HEAD; check matching workflow run SHA, then Chromium/Edge acceptance and HTML SOURCE_SHA."
   },
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "RANDOM_DEALER_RNG_VALIDATION_COMMITTED_PENDING_CURRENT_SHA_CI",
-    "sourceSha": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
+    "status": "EXACT_SOURCE_NODE_CHROMIUM_EDGE_GATES_PASSED_OWNER_UAT_PENDING",
+    "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
     "testCommit": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
     "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
-    "generalCiRun": null,
-    "generalCiStatusAtCheck": "NOT_VERIFIED_ON_NEW_RNG_FIX_SHA",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707993",
+    "generalCiStatusAtCheck": "SUCCESS_ON_PR_MERGE_SHA_D2EB342F",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
     "change": "Validated non-callable RNG before random dealer selection; explicit invalid RNG no longer falls back to Math.random; four dealer seats tested. Prior atomic shuffle/deal fix retained.",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_NEW_RNG_FIX_SHA",
+    "browserAcceptanceStatus": "SUCCESS_ON_EXACT_BRANCH_SHA_95FFB1CF",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Obtain exact-source GitHub Node and Chromium/Edge browser acceptance, mobile/desktop viewport and saved HTML SOURCE_SHA evidence; owner UAT; only then post-acceptance code audit and module separation.",
+    "next": "Download and inspect screenshot artifacts; owner human UX acceptance and unresolved Jawaker all-pass parity; then post-acceptance audit and modularization on final same SHA.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -216,7 +216,19 @@
       "forgedInitialTurnRejectedForDealers": 4
     },
     "directV8RngChecks": 15,
-    "directV8RngFailures": 0
+    "directV8RngFailures": 0,
+    "verifiedGateEvidence": {
+      "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
+      "tarneebPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946674748",
+      "tarneebPushConclusion": "SUCCESS",
+      "tarneebPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707944",
+      "tarneebPrConclusion": "SUCCESS",
+      "prTestRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707993",
+      "prTestConclusion": "SUCCESS",
+      "ownerReviewArtifact": "tarneeb-owner-review-95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
+      "screenshotsArtifact": "tarneeb-gui-chromium-edge",
+      "note": "Tarneeb push run and artifacts have exact branch SHA 95ffb1cf; PR run artifact reports synthetic PR merge SHA d2eb342f. PR general npm test passed, but it is not literally the same SHA as the push run. Human screenshot review and owner approval remain pending."
+    }
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
