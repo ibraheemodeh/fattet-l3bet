@@ -620,6 +620,8 @@ body[data-page="game"][data-active-game="chess"] .chess-clocks>span{
   justify-content:center;
   align-items:center;
   min-width:0;
+  min-height:44px;
+  box-sizing:border-box;
   gap:5px;
   padding:10px 7px;
   border:1px solid #d8e1d6;
