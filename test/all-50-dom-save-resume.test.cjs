@@ -250,3 +250,45 @@ test('mid-match HTML reload for the four non-bot game engines', {timeout:90000},
   assert.equal(h.state().cells[i].flag,true);
  });
 });
+
+test('missing or invalid saved profile and record sections cannot erase a valid match',()=>{
+ const variants=[
+  {label:'records missing',change:s=>{delete s.records;}},
+  {label:'records null',change:s=>{s.records=null;}},
+  {label:'records string',change:s=>{s.records='not-an-array';}},
+  {label:'records object',change:s=>{s.records={id:'fake'};}},
+  {label:'profile missing',change:s=>{delete s.profile;},oneRecord:true},
+  {label:'profile null',change:s=>{s.profile=null;},oneRecord:true},
+  {label:'profile array',change:s=>{s.profile=['bad'];},oneRecord:true},
+  {label:'profile number',change:s=>{s.profile=42;},oneRecord:true}
+ ];
+ for(const v of variants){
+  const storage=new Map(),first=harness(storage);
+  first.eval("createGame('tarneeb')");
+  const saved=snapshot(storage);
+  if(v.oneRecord)saved.records=[{
+   id:'tarneeb',key:'completed-game-1',at:'2026-12-02T05:00:00.000Z',
+   won:true,draw:false,summary:'31 / 12'
+  }];
+  const expectedState=JSON.parse(JSON.stringify(saved.active.state));
+  v.change(saved);
+  storage.set(KEY,JSON.stringify(saved));
+  const next=harness(storage);
+  assert.deepEqual(next.errors,[],v.label+' crashed during startup');
+  assert.ok(next.document.querySelector('[data-action="resume"]'),
+   v.label+' silently discarded the saved match');
+  assert.equal(next.eval('data.profile.name'),'إبراهيم',
+   v.label+' should retain or safely recover display name');
+  assert.equal(next.eval('data.records.length'),v.oneRecord?1:0,
+   v.label+' unexpectedly discarded valid records or retained malformed data');
+  next.click('[data-action="resume"]');
+  assert.deepEqual(next.errors,[],v.label+' crashed during resume');
+  assert.equal(next.document.body.dataset.activeGame,'tarneeb');
+  assert.deepEqual(next.state(),expectedState,
+   v.label+' changed valid progress after restoring');
+  next.eval('save()');
+  const repaired=snapshot(storage);
+  assert.ok(Array.isArray(repaired.records),v.label+' did not repair record type');
+  assert.equal(repaired.profile.name,'إبراهيم',v.label+' did not repair profile');
+ }
+});
