@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {harness}=require('./harness.cjs');
 
-test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal tricks',()=>{
+test('Tarneeb HTML bids show literal 7-13 with matching engine trick counts',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
  // Keep a deterministic dealer for this human-first interaction scenario.
@@ -11,11 +11,11 @@ test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal trick
  const controls=[...h.document.querySelectorAll('.tarneeb-bid-options [data-bid]')];
  assert.equal(controls.length,7);
  assert.deepEqual(controls.map(b=>b.getAttribute('data-bid')),['7','8','9','10','11','12','13']);
- assert.deepEqual(controls.map(b=>b.querySelector('strong').textContent),['1','2','3','4','5','6','7']);
- assert.deepEqual(controls.map(b=>b.querySelector('small').textContent),[7,8,9,10,11,12,13].map(n=>n+' لمات'));
+ assert.deepEqual(controls.map(b=>b.querySelector('strong').textContent),['7','8','9','10','11','12','13']);
+ assert.deepEqual(controls.map(b=>b.querySelector('small').textContent),[7,8,9,10,11,12,13].map(n=>n===13?'كبّوت':'لمّات'));
  assert.match(controls.at(-1).getAttribute('aria-label'),/كبّوت/);
  h.click('[data-action="rules"]');
- assert.match(h.document.querySelector('dialog').textContent,/اختر رقم طلب من ١ إلى ٧/);
+ assert.match(h.document.querySelector('dialog').textContent,/اختر عدد اللمات مباشرة من ٧ إلى ١٣/);
  h.click('[data-action="close-dialog"]');
  h.click('[data-bid="13"]');
  assert.equal(h.state().bid,13);assert.equal(h.state().bidder,0);
@@ -23,7 +23,7 @@ test('Jawaker Tarneeb HTML bidding uses 1-7 labels but keeps 7-13 internal trick
  h.click('[data-trump="H"]');
  assert.equal(h.state().trump,'H');assert.equal(h.state().phase,'play');
  const toolbar=h.document.querySelector('.round-label').textContent;
- assert.match(toolbar,/طلب 7 \(13 لمات\)/);
+ assert.match(toolbar,/طلب 13 لمات/);
  assert.match(toolbar,/اللمات 0 : 0/);
  assert.deepEqual(h.errors,[]);
 });
@@ -124,7 +124,7 @@ test('Tarneeb GUI: round HUD updates from bidding to trump to playable cards',()
  h.click('[data-bid="13"]');
  assert.equal(h.state().phase,'trump');
  assert.match(value('phase'),/اختيار الطرنيب/);
- assert.match(value('bid'),/طلب 7.*13 لمات/);
+ assert.match(value('bid'),/طلب 13 لمات/);
  h.click('[data-trump="S"]');
  assert.equal(h.state().phase,'play');
  assert.match(value('phase'),/لعب الأوراق/);
