@@ -14,7 +14,7 @@ function deal(s,rand,dealer=s.dealer){
     return n;
   });
   s.dealer=dealer;s.round++;s.hands=hands;s.trick=[];s.lastTrick=[];
-  s.tricks=[0,0];s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
+  s.tricks=[0,0];s.personalTricks=[0,0,0,0];s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
   s.trump=null;s.phase='bid';s.turn=(s.dealer+1)%4;return s;
 }
 function legal(s,p=s.turn){if(s.phase==='play'&&p===s.turn)return C.legal(s.hands[p],s.trick).map(c=>c.id);return [];}
@@ -25,8 +25,36 @@ function bid(s,p,n,rand){if(s.phase!=='bid'||p!==s.turn)throw Error('ليس دو
     return deal(s,rand,(s.dealer+1)%4);
   s.auction??=[];s.auction.push({p,bid:n});if(n===null){s.passed.push(p);}else{s.bid=n;s.bidder=p;}if(s.passed.length===4)return deal(s,rand,(s.dealer+1)%4);if(s.bid===13||(s.bidder!==null&&s.passed.length===3)){s.turn=s.bidder;s.phase='trump';return s;}do{s.turn=(s.turn+1)%4;}while(s.passed.includes(s.turn));return s;}
 function trump(s,p,suit){if(s.phase!=='trump'||p!==s.turn||!C.suits.includes(suit))throw Error('اختيار غير مسموح');s.trump=suit;s.phase='play';return s;}
-function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع نوع الورقة المطلوبة');const idx=s.hands[p].findIndex(c=>c.id===id);const card=s.hands[p].splice(idx,1)[0];s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn%2]++;s.phase='collect';}else s.turn=(p+1)%4;return s;}
-function scoreRound(s){const team=s.bidder%2,other=1-team,n=s.tricks[team];let delta=[0,0];if(n>=s.bid)delta[team]=n===13?(s.bid===13?26:16):n;else{delta[team]=s.bid===13?-16:-s.bid;delta[other]=s.tricks[other]===13?16:s.tricks[other];}s.scores=s.scores.map((v,i)=>v+delta[i]);s.history.push({round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],delta,scores:[...s.scores]});s.phase=s.scores.some(x=>x>=s.target)?'over':'roundEnd';if(s.phase==='over')s.winners=s.scores[0]>s.scores[1]?[0,2]:[1,3];return s;}
+function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع نوع الورقة المطلوبة');const idx=s.hands[p].findIndex(c=>c.id===id);const card=s.hands[p].splice(idx,1)[0];s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn%2]++;if(Array.isArray(s.personalTricks))s.personalTricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;}
+// Owner-confirmed Jawaker scoring: an individual taking all 13 tricks
+// scores 26; partners sharing the team's 13 tricks score 16.
+// This applies to either contracting or defending team. An older saved
+// round without personal counts cannot prove a solo sweep; score it as
+// a shared sweep (16) rather than inventing an individual winner.
+function fullSweepPoints(state,team){
+ if(state.tricks[team]!==13)return state.tricks[team];
+ return Array.isArray(state.personalTricks)&&
+  state.personalTricks.some((count,p)=>p%2===team&&count===13)?26:16;
+}
+function scoreRound(s){
+ const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
+ if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
+ else{
+  delta[team]=s.bid===13?-16:-s.bid;
+  delta[other]=fullSweepPoints(s,other);
+ }
+ s.scores=s.scores.map((v,i)=>v+delta[i]);
+ const record={
+  round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
+  auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
+  scoringRule:'individual-13-v2',delta,scores:[...s.scores]
+ };
+ if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
+ s.history.push(record);
+ s.phase=s.scores.some(x=>x>=s.target)?'over':'roundEnd';
+ if(s.phase==='over')s.winners=s.scores[0]>s.scores[1]?[0,2]:[1,3];
+ return s;
+}
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');return deal(s,rand,(s.dealer+1)%4);}
 function estimate(hand){let best={s:'S',value:0};for(const suit of C.suits){const h=hand.filter(c=>c.s===suit),honors=hand.filter(c=>c.r===14||c.r===13).length;const v=h.length+Math.max(0,h.filter(c=>c.r>=11).length-1)*.45+honors*.5;if(v>best.value)best={s:suit,value:v};}return {s:best.s,n:Math.max(6,Math.min(13,Math.floor(best.value+1.4)))};}
@@ -78,6 +106,13 @@ function validSaved(s){
        high!==s.bid||alreadyPassed.size!==s.passed.length||
        s.passed.some(p=>!alreadyPassed.has(p))))return false;
   }
+  // Optional for pre-upgrade saves: earlier Tarneeb sessions tracked
+  // only team totals and cannot reconstruct individual winners.
+  if(s.personalTricks!==undefined&&(
+      !Array.isArray(s.personalTricks)||s.personalTricks.length!==4||
+      !s.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
+      s.personalTricks[0]+s.personalTricks[2]!==s.tricks[0]||
+      s.personalTricks[1]+s.personalTricks[3]!==s.tricks[1]))return false;
   const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
   if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
   if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
@@ -112,13 +147,23 @@ function validSaved(s){
       row.tricks[0]+row.tricks[1]!==13||
       !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer)||
       !Array.isArray(row.delta)||row.delta.length!==2||!row.delta.every(integer)||
-      !C.suits.includes(row.trump))return false;
+      !C.suits.includes(row.trump)||
+      !(row.scoringRule===undefined||row.scoringRule==='individual-13-v2'))return false;
+   if(row.personalTricks!==undefined&&(
+      !Array.isArray(row.personalTricks)||row.personalTricks.length!==4||
+      !row.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
+      row.personalTricks[0]+row.personalTricks[2]!==row.tricks[0]||
+      row.personalTricks[1]+row.personalTricks[3]!==row.tricks[1]))return false;
    // Recompute every recorded contract independently of persisted deltas.
    const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
-   if(w>=row.bid)delta[team]=w===13?(row.bid===13?26:16):w;
+   if(w>=row.bid)delta[team]=w===13?(
+     row.scoringRule==='individual-13-v2'?fullSweepPoints(row,team):
+     (row.bid===13?26:16)):w;
    else{
     delta[team]=row.bid===13?-16:-row.bid;
-    delta[other]=row.tricks[other]===13?16:row.tricks[other];
+    delta[other]=row.tricks[other]===13?(
+      row.scoringRule==='individual-13-v2'?fullSweepPoints(row,other):16
+    ):row.tricks[other];
    }
    totals=totals.map((score,i)=>score+delta[i]);
    if(delta.some((v,i)=>v!==row.delta[i])||
