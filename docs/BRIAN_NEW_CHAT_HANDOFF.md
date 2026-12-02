@@ -40,3 +40,7 @@
 ## آخر دفعة موثقة (2 ديسمبر 2026)
 
 إصلاح `4c5515a68b501e58dcefad6fdd9b8b329b4cd2ef`: يمنع ضياع المباراة بسبب حقول الحفظ المفقودة أو الفاسدة؛ [اختبار 119/119 أخضر](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287886). تأكد من [Web Release](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820287818) و[General CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46820294211) قبل إعلان المصدر الجديد أخضر بجميع البوابات؛ لا تقبل حالة تسجيل قديمة بديلاً عن GitHub حي.
+
+## إصلاح إعدادات الحفظ (2 ديسمبر 2026)
+
+Commit `dbd98a4cc234202bd85b9ca0682d4179acbf1676`: تطبيع سرعة البوت ومظهر الواجهة في ملف الحفظ مع الحفاظ على المباراة. [120/120 اختبار DOM ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505). بوابتا Web وGeneral على نفس SHA: [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648518) و[General](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821657494) قيد المراجعة ولا يجوز وصفهما بالنجاح دون GitHub API.
