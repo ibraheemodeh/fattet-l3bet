@@ -24,6 +24,12 @@ def main():
         options={"headless":True,"args":["--no-sandbox"]}
         if os.environ.get("CHROMIUM_BIN"):
             options["executable_path"]=os.environ["CHROMIUM_BIN"]
+        channel=os.environ.get("TARNEEB_BROWSER_CHANNEL","chromium")
+        if channel not in ("chromium","msedge"):
+            raise SystemExit("Unsupported TARNEEB_BROWSER_CHANNEL: "+channel)
+        if channel=="msedge":
+            options.pop("executable_path",None)
+            options["channel"]="msedge"
         browser=p.chromium.launch(**options)
         try:
             for width,height in SIZES:
@@ -75,11 +81,15 @@ def main():
                            and card["width"]>0 and card["height"]>0 and card["visible"]
                            for card in result["cardBounds"]), f"Card hidden or clipped at {width}: {result}"
                 assert not errors, f"JavaScript errors at {width}: {errors}"
+                if (width,height) in ((390,844),(1366,768)):
+                    out=Path("artifacts/tarneeb-gui")
+                    out.mkdir(parents=True,exist_ok=True)
+                    page.screenshot(path=str(out/f"{channel}-{width}x{height}.png"),full_page=True)
                 findings.append({"viewport":f"{width}x{height}","result":"PASS"})
                 page.close()
         finally:
             browser.close()
-    print(json.dumps({"Tarneeb responsive UI":"PASS","viewport_count":len(findings),
+    print(json.dumps({"Tarneeb responsive UI":"PASS","browser":channel,"viewport_count":len(findings),
                       "results":findings},ensure_ascii=False))
 
 if __name__=="__main__":
