@@ -3,14 +3,20 @@ const Tarneeb=require('../src/engines/tarneeb');
 const Cards=require('../src/engines/cards');
 
 const seeded=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-function independentScore(bid,tricks){const opposite=13-tricks;if(tricks>=bid)return [tricks===13?(bid===13?26:16):tricks,0];return [bid===13?-16:-bid,opposite===13?16:opposite];}
+function independentScore(bid,tricks,solo){const opposite=13-tricks;if(tricks>=bid)return [tricks===13?(solo?26:16):tricks,0];return [bid===13?-16:-bid,opposite===13?(solo?26:16):opposite];}
 
-test('Tarneeb: exhaustive score oracle for all 98 bid / trick combinations',()=>{
- for(let bid=7;bid<=13;bid++)for(let got=0;got<=13;got++)for(const bidder of [0,1]){
-   const s=Tarneeb.create();s.target=999;s.bid=bid;s.bidder=bidder;s.phase='collect';s.tricks=bidder===0?[got,13-got]:[13-got,got];s.scores=[0,0];
-   const expected=independentScore(bid,got);
+test('Tarneeb: exhaustive bid / trick / solo versus shared 13 scoring combinations',()=>{
+ for(let bid=7;bid<=13;bid++)for(let got=0;got<=13;got++)
+  for(const bidder of [0,1])for(const solo of [true,false]){
+   const s=Tarneeb.create();s.target=999;s.bid=bid;s.bidder=bidder;s.phase='collect';
+   s.tricks=bidder===0?[got,13-got]:[13-got,got];s.scores=[0,0];
+   const seats=bidder===0?[0,2]:[1,3],opponents=bidder===0?[1,3]:[0,2];
+   const distribute=(pair,n)=>{s.personalTricks[pair[0]]=n===13&&!solo?7:n;s.personalTricks[pair[1]]=n===13&&!solo?6:0;};
+   distribute(seats,got);distribute(opponents,13-got);
+   const expected=independentScore(bid,got,solo);
    Tarneeb.scoreRound(s);
-   assert.deepEqual(s.scores,bidder===0?expected:expected.slice().reverse(),`bid=${bid} got=${got} bidder=${bidder}`);
+   assert.deepEqual(s.scores,bidder===0?expected:expected.slice().reverse(),
+    `bid=${bid} got=${got} bidder=${bidder} solo=${solo}`);
    assert.equal(s.history.at(-1).delta.reduce((a,b)=>a+b,0),expected[0]+expected[1]);
    assert.equal(s.phase,'roundEnd');
  }
@@ -45,6 +51,11 @@ test('Tarneeb: 80 deterministic full deals preserve all cards and exactly 13 tri
    assert.equal(s.lastTrick.length,4);
    assert.equal(s.history.length,1);
    assert.equal(s.history[0].tricks.reduce((a,b)=>a+b,0),13);
+   assert.equal(s.history[0].personalTricks.reduce((a,b)=>a+b,0),13);
+   assert.equal(s.history[0].personalTricks[0]+s.history[0].personalTricks[2],
+    s.history[0].tricks[0]);
+   assert.equal(s.history[0].personalTricks[1]+s.history[0].personalTricks[3],
+    s.history[0].tricks[1]);
  }
 });
 test('Tarneeb: all-pass redeals and excluded bidder cannot bid again',()=>{
