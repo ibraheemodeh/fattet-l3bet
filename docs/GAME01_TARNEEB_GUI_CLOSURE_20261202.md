@@ -177,3 +177,13 @@ Full Game01 signoff still depends on practical user acceptance, final detailed c
 - Independent simulated engine check on source `b7ab58f` completed **96 full matches, 92,194 valid snapshots** with no observed false-rejection. Browser + Node gates on the latest subsequent SHA must still finish before signoff.
 - Owner confirmation of the *failure penalty* for a 13 bid is still outstanding. Current implementation continues to deduct 16 on failure. Do not infer acceptance of this rule from the confirmed +26/+16 successful sweep behavior.
 - `fullAccepted=false`: owner visual/play acceptance and post-acceptance module audit still required; do not merge `main` or start Game02.
+
+
+### Final same-SHA test evidence for owner-confirmed 13-trick scoring
+
+- Executable/test commit: [`1a2545a138f98617474b54516ad6cba7df6f526b`](https://github.com/ibraheemodeh/fattet-l3bet/commit/1a2545a138f98617474b54516ad6cba7df6f526b). This includes the solo/shared scoring engine, updated independent oracles, fixed synthetic fixture, and new saved-personal-count tests.
+- [GitHub Actions run #46891507668](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46891507668) completed **SUCCESS** on exactly the executable/test SHA. Node Tarneeb tests passed, Chromium and Microsoft Edge complete-match, viewport, and interrupted-save tests all passed.
+- Offline owner-review artifact ID **15609895566** from the same SHA was downloaded and independently inspected. Its `SOURCE_SHA.txt` is `1a2545a138f98617474b54516ad6cba7df6f526b`; extracted self-contained `Fattet-L3bet.html` has SHA-256 **83939a27b0c7482aa636d17de1e5ef136126892e20b0f5f6adbb0fb1aeccb1d7**, size **529004 bytes**. Earlier Chromium/Edge screenshots are in the separate GUI artifact ID **15609640876**.
+- **User-confirmed rule:** 13 tricks earned by one person = +26; 13 earned jointly by partner pair = +16; no difference based on the bid 13 versus a lower winning bid. This now applies both for the contracting team and defending team if it takes the sweep.
+- **Pending rule question:** the existing penalty for a failed bid of 13 is -16; the user has **not yet confirmed** that detail. Do not silently treat it as accepted.
+- **Still not full game signoff**: owner hands-on UX/gameplay acceptance and post-acceptance code audit/refactor remain before Game02.
