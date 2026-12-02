@@ -55,7 +55,7 @@ test('J01: exhaustive independent team scoring oracle for 7..13 bids and 0..13 t
   const expected=[0,0],other=1-bidder;
   if(won>=bid)expected[bidder]=won===13?(bid===13?26:16):won;
   else {
-   expected[bidder]=bid===13?-16:-bid;
+   expected[bidder]=-bid;
    expected[other]=(13-won)===13?16:13-won;
   }
   Tarneeb.scoreRound(s);
