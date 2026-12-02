@@ -59,3 +59,19 @@ The following changes were **committed to the Web development branch**, not publ
 **CI observed:** a generic `Test and build desktop` run for SHA `90092dfe` was queued at inspection; no completed verdict was observed for the current `282d434a` code. The GitHub connector returns only PR-triggered runs in the limited query, so `tarneeb-browser-acceptance.yml` push runs cannot be declared successful or absent from that result.
 
 **Open before game closure:** latest exact-SHA full npm/browser tests, screenshots and usability review, official Jawaker all-pass behavior verification, and owner approval. Until then **`fullAccepted=false`** and no move to Game 02.
+
+
+## Owner decision: display Tarneeb bids as 7–13 (2 Dec 2026)
+
+**Binding UI decision from project owner:** show bids **7, 8, 9, 10, 11, 12, 13**, not 1–7, in Game 01 Tarneeb. Label **13 = كبّوت**. The user explicitly corrected this during closure. Keep the game engine and persisted bidding/score values at the existing **7–13** values. Apply direct numbers consistently to the seven buttons, spoken/accessibility descriptions, current leading bid, auction transcript, round HUD, end-of-round summary and in-app rules.
+
+**Official-source nuance / parity exception:** Jawaker's *published regular Tarneeb rules* at https://blog.jawaker.com/tarneeb-rules/ use **1–7 as displayed bid labels** mapped to **7–13 tricks**, whereas their Syrian 41 article at https://blog.jawaker.com/tarneeb-syrian41-rules/ mentions **7–13** in a different mode. The project's **owner-selected numeric display is intentional and must not be falsely certified as a literal match to the published regular-game labeling**. Bid *semantics*, legal constraints and scoring remain 7–13. Record this as a known presentation difference for full-parity acceptance, not a changed scoring rule.
+
+Implemented:
+- `src/app.js`: buttons, labels, status HUD, auction transcript, prior-round results, current bid
+- `src/catalog.js`: player-facing rules dialog
+- `test/tarneeb-pure-html-render-contract.test.cjs`, `test/tarneeb-jawaker-complete-html-playthrough.test.cjs`, `test/tarneeb-auction-history-ui-web.test.cjs`: updated test assertions
+
+Commits: [UI](https://github.com/ibraheemodeh/fattet-l3bet/commit/329d1692c1fae72da96bd9c6b382707d87f48235), [rules](https://github.com/ibraheemodeh/fattet-l3bet/commit/2d4af8b6eb1fe0b94d786a5577c0169e4988367d), [tests](https://github.com/ibraheemodeh/fattet-l3bet/commit/968b3953f14f3cab826051236956c4a3d893b93f).
+
+**Execution evidence as of this note:** a direct V8 execution of the current actual `Cards`, `Tarneeb` and extracted HTML-render functions verified seven buttons labelled 7 through 13, bid 13 selecting trump, auction bid 7, HUD bid 13, round-result bid 7 and a score of [7,0]. This is **not** a successful full Node/browser/CI run. Those acceptance gates remain open. **Game 01 `fullAccepted=false`**.
