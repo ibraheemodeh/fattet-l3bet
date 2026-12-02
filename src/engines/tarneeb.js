@@ -40,14 +40,16 @@ function scoreRound(s){
  const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
  if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
  else{
-  delta[team]=s.bid===13?-16:-s.bid;
+  // Owner-confirmed: a failed 13 kaboot loses thirteen points, not sixteen.
+  delta[team]=-s.bid;
   delta[other]=fullSweepPoints(s,other);
  }
  s.scores=s.scores.map((v,i)=>v+delta[i]);
  const record={
   round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
   auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
-  scoringRule:'individual-13-v2',delta,scores:[...s.scores]
+  // v3 keeps historical v2 saves (failed 13 = -16) verifiable.
+  scoringRule:'individual-13-v3',delta,scores:[...s.scores]
  };
  if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
  s.history.push(record);
@@ -168,7 +170,9 @@ function validSaved(s){
       !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer)||
       !Array.isArray(row.delta)||row.delta.length!==2||!row.delta.every(integer)||
       !C.suits.includes(row.trump)||
-      !(row.scoringRule===undefined||row.scoringRule==='individual-13-v2'))return false;
+      !(row.scoringRule===undefined||
+        row.scoringRule==='individual-13-v2'||
+        row.scoringRule==='individual-13-v3'))return false;
    if(row.personalTricks!==undefined&&(
       !Array.isArray(row.personalTricks)||row.personalTricks.length!==4||
       !row.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
@@ -177,12 +181,15 @@ function validSaved(s){
    // Recompute every recorded contract independently of persisted deltas.
    const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
    if(w>=row.bid)delta[team]=w===13?(
-     row.scoringRule==='individual-13-v2'?fullSweepPoints(row,team):
+     (row.scoringRule==='individual-13-v2'||
+      row.scoringRule==='individual-13-v3')?fullSweepPoints(row,team):
      (row.bid===13?26:16)):w;
    else{
-    delta[team]=row.bid===13?-16:-row.bid;
+    // Preserve historical -16 from v2/legacy rows; new v3 rounds use -13.
+    delta[team]=row.bid===13&&row.scoringRule!=='individual-13-v3'?-16:-row.bid;
     delta[other]=row.tricks[other]===13?(
-      row.scoringRule==='individual-13-v2'?fullSweepPoints(row,other):16
+      (row.scoringRule==='individual-13-v2'||
+       row.scoringRule==='individual-13-v3')?fullSweepPoints(row,other):16
     ):row.tricks[other];
    }
    totals=totals.map((score,i)=>score+delta[i]);
