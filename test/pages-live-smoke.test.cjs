@@ -50,6 +50,8 @@ test('Pages provenance permits non-runtime HEAD drift but rejects changed execut
   });
   assert.equal(assertNoRuntimeDiff({status:'ahead',files:[{filename:'docs/new.md'},{filename:'test/qa.test.cjs'},{filename:'scripts/qa/check.cjs'}]},sourceSha,currentSha).nonRuntimeFiles,3);
   assert.equal(assertNoRuntimeDiff({status:'ahead',files:[{filename:'.github/workflows/all-50-public-visual-audit.yml'}]},sourceSha,currentSha).nonRuntimeFiles,1);
+  assert.equal(assertNoRuntimeDiff({status:'ahead',files:[{filename:'.github/workflows/m1-public-50-desktop-qa.yml'}]},sourceSha,currentSha).nonRuntimeFiles,1);
+  assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'.github/workflows/unknown-ci.yml'}]},sourceSha,currentSha),/unverified runtime/);
   assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'.github/workflows/rules-audit-preview.yml'}]},sourceSha,currentSha),/unverified runtime/);
   assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'src/app.js'}]},sourceSha,currentSha),/unverified runtime/);
   assert.throws(()=>assertNoRuntimeDiff({status:'behind',files:[{filename:'docs/foo.md'}]},sourceSha,currentSha),/must precede/);
