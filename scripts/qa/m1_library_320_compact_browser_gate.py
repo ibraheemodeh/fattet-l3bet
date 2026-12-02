@@ -48,7 +48,12 @@ def main():
                   hr=h.getBoundingClientRect();
             return {id:el.dataset.launch,name:h.innerText,aria:el.getAttribute('aria-label'),
               x:r.x,y:r.y,w:r.width,h:r.height,textWidth:hr.width,
-              titleScroll:h.scrollWidth,titleClient:h.clientWidth};
+              titleScroll:h.scrollWidth,titleClient:h.clientWidth,
+              gridColumns:getComputedStyle(el).gridTemplateColumns,
+              bodyWidth:el.querySelector('.game-card-body').getBoundingClientRect().width,
+              artWidth:el.querySelector('.game-art').getBoundingClientRect().width,
+              bodyX:el.querySelector('.game-card-body').getBoundingClientRect().x,
+              artX:el.querySelector('.game-art').getBoundingClientRect().x};
           }),
           overflow:document.documentElement.scrollWidth-innerWidth,
           bodyPage:document.body.dataset.page
@@ -60,6 +65,8 @@ def main():
        width,'game names/accessible names missing')
       assert result['overflow']<=2,(width,'page horizontal overflow',result['overflow'])
       if width<=360:
+       print('DEBUG first cards geometry',width,json.dumps(cards[:4],ensure_ascii=False),flush=True)
+       page.screenshot(path=str(OUT/(f'library-{BROWSER}-{width}-debug.png')),full_page=True,animations='disabled')
        assert all(c['w']>=width*.78 and c['textWidth']>=width*.4 and c['h']>=88 for c in cards),(
         width,'compact cards or names still too narrow',cards[:4])
        assert all(cards[i]['y']>cards[i-1]['y']+60 for i in range(1,50)),(
