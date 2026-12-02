@@ -104,3 +104,36 @@ test('Tarneeb HTML table layout: four seats, hand, active player, score and cent
  assert.equal(h.document.querySelectorAll('.trick-pos').length,1);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('Tarneeb GUI: round HUD updates from bidding to trump to playable cards',()=>{
+ const h=harness();
+ h.click('[data-launch="tarneeb"]');
+ h.eval("createGame('tarneeb',{randomDealer:false})");
+ const value=key=>{
+  const field=h.document.querySelector('[data-tarneeb-hud="'+key+'"]');
+  assert.ok(field,'missing Tarneeb HUD field: '+key);
+  return field.textContent;
+ };
+ assert.equal(h.document.querySelectorAll('.tarneeb-round-hud [data-tarneeb-hud]').length,5);
+ assert.match(value('round'),/الجولة\s*1/);
+ assert.match(value('phase'),/المزايدة/);
+ assert.match(value('bid'),/لم يُحدّد/);
+ assert.match(value('trump'),/لم يُحدّد/);
+ assert.match(value('tricks'),/0\s*:\s*0/);
+ h.click('[data-bid="13"]');
+ assert.equal(h.state().phase,'trump');
+ assert.match(value('phase'),/اختيار الطرنيب/);
+ assert.match(value('bid'),/طلب 7.*13 لمات/);
+ h.click('[data-trump="S"]');
+ assert.equal(h.state().phase,'play');
+ assert.match(value('phase'),/لعب الأوراق/);
+ assert.match(value('trump'),/♠/);
+ assert.match(value('tricks'),/0\s*:\s*0/);
+ const card=h.document.querySelector('.hand [data-card]:not([disabled])');
+ assert.ok(card,'expected a selectable card in human hand');
+ h.click('[data-card="'+card.getAttribute('data-card')+'"]');
+ assert.equal(h.document.querySelectorAll('.trick-pos').length,1);
+ assert.equal(h.document.querySelectorAll('.tarneeb-round-hud').length,1);
+ assert.deepEqual(h.errors,[]);
+});
