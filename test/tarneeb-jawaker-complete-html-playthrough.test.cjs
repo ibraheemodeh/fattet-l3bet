@@ -156,3 +156,41 @@ test('Tarneeb GUI: round HUD updates from bidding to trump to playable cards',()
  assert.match(value('phase'),/لعب الأوراق/);
  assert.deepEqual(h.errors,[]);
 });
+
+test('Tarneeb HTML: owner-approved failed kaboot shows -13 and survives a fresh-page reload',()=>{
+ const h=harness();
+ h.click('[data-launch="tarneeb"]');
+ // Fix the deal at its creation, then use only real bidding/trump/card
+ // controls and scheduled bots to test the displayed result.
+ h.eval("active.state=Tarneeb.create({dealer:3,target:61,rand:()=>0.42});save();render()");
+ assert.equal(h.state().turn,0);
+ h.click('[data-bid="13"]');
+ assert.equal(h.state().phase,'trump');
+ h.click('[data-trump="S"]');
+ let actions=0;
+ while(h.state().phase!=='roundEnd'&&actions++<150){
+  const s=h.state();
+  if(s.phase==='play'&&s.turn===0){
+   const available=h.document.querySelector('.hand [data-card]:not([disabled])');
+   assert.ok(available,'human must be offered a legal card');
+   h.click('[data-card="'+available.getAttribute('data-card')+'"]');
+  }else{
+   assert.ok(h.tick(),'Tarneeb must schedule bot/collection at phase '+s.phase);
+  }
+ }
+ const s=h.state();
+ assert.equal(s.phase,'roundEnd','a full 13-trick deal must finish');
+ assert.equal(s.history.length,1);
+ assert.equal(s.history[0].bid,13);
+ assert.ok(s.tricks[0]<13,'the deterministic human match must fail kaboot');
+ assert.equal(s.scores[0],-13);
+ assert.equal(s.history[0].delta[0],-13);
+ assert.equal(s.history[0].scoringRule,'individual-13-v3');
+ assert.match(h.document.querySelector('.result-panel').textContent,/آخر جولة:[\s\S]*طلب 13 لمات[\s\S]*-13/);
+ assert.match(h.document.querySelector('.scoreboard').textContent,/-13/);
+ const restored=harness(h.storage);
+ assert.deepEqual(restored.state(),s,'fresh-page reload must preserve the round and penalty');
+ assert.match(restored.document.querySelector('.result-panel').textContent,/-13/);
+ assert.deepEqual(h.errors,[]);
+ assert.deepEqual(restored.errors,[]);
+});
