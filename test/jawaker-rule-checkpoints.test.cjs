@@ -96,7 +96,8 @@ test('Jawaker Tarneeb: score contract success, failed contract, and announced/un
  const sample=(bid,tricks)=>({kind:'tarneeb',phase:'collect',turn:0,bidder:0,bid,target:61,tricks:[tricks,13-tricks],scores:[0,0],history:[],round:1,trump:'S'});
  let x=sample(7,9);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[9,0]);
  x=sample(9,8);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-9,5]);
- x=sample(13,13);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[26,0]);
+ x=sample(13,13);x.personalTricks=[13,0,0,0];Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[26,0]);
+ x=sample(13,13);x.personalTricks=[7,0,6,0];Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[16,0]);
  x=sample(13,12);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-16,1]);
  x=sample(8,13);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[16,0]);
  x=sample(7,0);Tarneeb.scoreRound(x);assert.deepEqual(x.scores,[-7,16]);
