@@ -995,13 +995,15 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
   }
   body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{
     right:-29px;
-    min-width:50px;
-    padding:5px 4px;
+    /* At 320px, 50px+padding+border touched the rightmost bid button. */
+    min-width:44px;
+    padding:3px;
   }
   body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
     left:-29px;
-    min-width:50px;
-    padding:5px 4px;
+    /* Symmetric left-seat fix: keep at least a 3px gap from bid 7. */
+    min-width:44px;
+    padding:3px;
   }
 }
 /* The top session status already announces whose turn it is. The duplicate
