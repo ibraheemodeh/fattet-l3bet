@@ -77,6 +77,10 @@ def main():
                 assert result["pageWidth"]<=width and result["bodyWidth"]<=width, f"Horizontal overflow at {width}: {result}"
                 assert result["cardCount"]==13, f"Missing cards at {width}: {result}"
                 assert result["seats"]==4, f"Missing players at {width}: {result}"
+                assert page.locator(".tarneeb-round-hud [data-tarneeb-hud]").count()==5, (
+                    f"Five round summary fields missing at {width}")
+                assert "المزايدة" in page.locator('[data-tarneeb-hud="phase"]').inner_text(), (
+                    f"Auction phase not shown in round summary at {width}")
                 assert all(seat["left"]>=-0.5 and seat["right"]<=width+0.5
                            and seat["width"]>0 and seat["height"]>0 and seat["visible"]
                            for seat in result["seatBounds"]), f"Player seat hidden or clipped at {width}: {result}"
@@ -114,6 +118,10 @@ def main():
                   return saved?JSON.parse(saved).active.state.phase:null;
                 }""")
                 assert check_phase=="trump", f"Kabbout did not open trump choice at {width}: {check_phase}"
+                assert "اختيار الطرنيب" in page.locator('[data-tarneeb-hud="phase"]').inner_text(), (
+                    f"Trump selection phase missing in HUD at {width}")
+                assert "13 لمات" in page.locator('[data-tarneeb-hud="bid"]').inner_text(), (
+                    f"Kabbout bid missing in HUD at {width}")
                 trump_rects=page.evaluate("""() => [...document.querySelectorAll(
                   '.suit-options [data-trump]')].map(el=>{
                     const r=el.getBoundingClientRect();
@@ -135,6 +143,10 @@ def main():
                     f"Tarneeb trump confirmation failed at {width}: {play_state['phase']}")
                 assert page.locator('.hand [data-card]').count()==13, (
                     f"Playable hand missing after trump at {width}")
+                assert "لعب الأوراق" in page.locator('[data-tarneeb-hud="phase"]').inner_text(), (
+                    f"Play phase missing from HUD at {width}")
+                assert "♠" in page.locator('[data-tarneeb-hud="trump"]').inner_text(), (
+                    f"Selected spade trump not shown in HUD at {width}")
                 if (width,height) in ((390,844),(1366,768)):
                     page.screenshot(path=str(out/f"{channel}-play-{width}x{height}.png"),
                                     full_page=True)
