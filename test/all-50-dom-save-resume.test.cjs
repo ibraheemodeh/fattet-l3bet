@@ -185,3 +185,68 @@ for(const g of catalog.filter(g=>!['chess','mines','solitaire','spider'].include
     'resumed mid-match table missing '+g.id);
   });
 }
+
+test('mid-match HTML reload for the four non-bot game engines', {timeout:90000},()=>{
+ function reopen(id, options, firstAction, secondAction){
+  const storage=new Map(),first=harness(storage);
+  first.eval('createGame('+JSON.stringify(id)+','+JSON.stringify(options||{})+')');
+  const start=JSON.stringify(first.state());
+  firstAction(first);
+  assert.deepEqual(first.errors,[],'first action crashed '+id);
+  const progressed=first.state();
+  assert.notEqual(JSON.stringify(progressed),start,'first action made no persistent change '+id);
+  assert.equal(progressed.phase,'play','first action ended '+id+' unexpectedly');
+  const saved=snapshot(storage).active;
+  assert.equal(saved.id,id);
+  const second=harness(storage);
+  assert.deepEqual(second.errors,[],'reload failed '+id);
+  assert.ok(second.document.querySelector('[data-action="resume"]'),'resume missing '+id);
+  second.click('[data-action="resume"]');
+  assert.deepEqual(second.state(),progressed,'restored midgame state differs '+id);
+  assert.deepEqual(snapshot(storage).active,saved,'reopening changed saved JSON '+id);
+  assert.ok(second.document.querySelector('.game-toolbar'),'table toolbar missing '+id);
+  secondAction(second);
+  assert.deepEqual(second.errors,[],'next action after resume crashed '+id);
+  assert.notEqual(JSON.stringify(second.state()),JSON.stringify(progressed),
+   'next action after resume had no persistent effect '+id);
+  const third=harness(storage);
+  assert.ok(third.document.querySelector('[data-action="resume"]'),
+   'second progression was not saved '+id);
+  third.click('[data-action="resume"]');
+  assert.deepEqual(third.state(),second.state(),'second reload lost progressed state '+id);
+ }
+ reopen('chess',{},h=>{
+  h.click('[data-square="e2"]');
+  h.click('[data-square="e4"]');
+  assert.equal(h.state().moves.length,1);
+ },h=>{
+  assert.equal(h.state().turn,1);
+  assert.ok(h.tick(),'Black computer move should be scheduled after restoring chess');
+  assert.equal(h.state().moves.length,2);
+ });
+ reopen('solitaire',{},h=>{
+  h.click('[data-action="sol-draw"]');
+  assert.equal(h.state().waste.length,3);
+ },h=>{
+  h.click('[data-action="sol-draw"]');
+  assert.equal(h.state().waste.length,6);
+ });
+ reopen('spider',{},h=>{
+  h.click('[data-action="spider-draw"]');
+  assert.equal(h.state().stock.length,40);
+ },h=>{
+  h.click('[data-action="spider-draw"]');
+  assert.equal(h.state().stock.length,30);
+ });
+ reopen('mines',{variant:'jawaker-timed-practice'},h=>{
+  h.click('[data-mine="0"]');
+  assert.equal(h.state().started,true);
+  assert.equal(h.state().cells[0].mine,false);
+ },h=>{
+  const i=h.state().cells.findIndex(c=>!c.open);
+  assert.ok(i>=0,'should have a closed cell for subsequent flag move');
+  h.click('[data-action="flag-mode"]');
+  h.click('[data-mine="'+i+'"]');
+  assert.equal(h.state().cells[i].flag,true);
+ });
+});
