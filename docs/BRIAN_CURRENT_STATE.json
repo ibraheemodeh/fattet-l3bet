@@ -71,8 +71,24 @@
       "status": "GITHUB_ARTIFACTS_MATCH",
       "gitBlobSha": "5f73cc1dce857ec0bef0186288e94ca428a9bd7d",
       "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
-      "publicHTTPS": "PENDING_CURRENT_RELEASE_RECHECK",
-      "scope": "gh-pages/index.html equals rules-audit-preview/Fattet-L3bet.html exactly; public HTTP proof not yet refreshed"
+      "publicHTTPS": "PASS_HTTP_200_EXACT_SHA",
+      "scope": "gh-pages/index.html equals rules-audit-preview/Fattet-L3bet.html exactly; public HTTP proof not yet refreshed",
+      "liveRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742",
+      "httpStatus": 200,
+      "liveContentType": "text/html; charset=utf-8",
+      "liveBytes": 502069
+    },
+    "publicVisual50": {
+      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "qaHeadSha": "d1cd077e45fa5d5d0a74adcf494b707c8fed2a67",
+      "result": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742",
+      "gamesMounted": 50,
+      "screenshots": 102,
+      "mobileSettingsAndResume": 50,
+      "issues": 0,
+      "humanUXSignoff": "PENDING",
+      "scope": "Actual public GitHub Pages browser at desktop 1366x900/mobile 390x844; QA script on PR #54 not merged at checkpoint"
     }
   },
   "summary": {
@@ -114,7 +130,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Public Pages/HTML branch artifacts match on SHA 3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4; latest Web 46837963239 and general 46837970746 SUCCESS. New PR #53 checks live HTTPS + downloadable HTML + tested source provenance; review CI and run after merge. Then perform external 50-game UI visual QA and owner UAT; Game40 official rare six-point rule remains blocked (#49).",
+    "secondary": "Public GitHub Pages HTTPS GET PASS 200 exact published blob SHA, and public Chrome visual QA PASS for 50 games / 102 screenshots / 50 mobile Settings+resume checks; run 46843244742. Review/merge PR #53 provenance verifier and PR #54 public visual gate after general CI. Human UAT and Game40 rare Jawaker rule remain open; do not declare full parity.",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
