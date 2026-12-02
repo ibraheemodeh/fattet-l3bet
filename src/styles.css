@@ -680,3 +680,32 @@ body[data-page="game"][data-active-game="chess"] .chess-board .square{
     line-height:1;
   }
 }
+
+/* M1 Spider: ten columns intentionally scroll horizontally on phones.
+   Show that interaction explicitly and provide keyboard-visible focus. */
+body[data-page="game"][data-active-game="spider"] .spider-scroll{
+  direction:ltr;
+  scroll-behavior:auto;
+}
+body[data-page="game"][data-active-game="spider"] .spider-scroll:focus-visible{
+  outline:3px solid #a9cfae;
+  outline-offset:3px;
+  border-radius:9px;
+}
+body[data-page="game"][data-active-game="spider"] .spider-scroll-hint{
+  display:none;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="spider"] .spider-scroll-hint{
+    display:block;
+    margin:5px 13px 0;
+    padding:8px 12px;
+    border:1px solid #bdd7ca;
+    border-radius:8px;
+    background:#f0f7f2;
+    color:#245a45;
+    font-size:12px;
+    line-height:1.5;
+    text-align:center;
+  }
+}
