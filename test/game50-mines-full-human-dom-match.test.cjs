@@ -167,6 +167,8 @@ test('Game50 fresh match always resets flag mode after restart or switching rule
  h.click('[data-action="flag-mode"]');
  assert.equal(h.eval('flagMode'),true);
  h.click('[data-action="mines-mode"]');
+ assert.equal(h.document.querySelector('dialog').open,true,'active board now requires confirmation');
+ h.click('[data-action="mines-confirm-mode"]');
  assert.equal(h.state().variant,'jawaker-competitive');
  assert.equal(h.eval('flagMode'),false,'switching to untimed practice must reset flagging');
  h.click('[data-action="flag-mode"]');
