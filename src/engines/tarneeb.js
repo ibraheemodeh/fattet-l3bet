@@ -94,7 +94,8 @@ function validSaved(s){
    // An explicitly present, empty transcript is valid only before any
    // action in this deal. Legacy saves with no auction field remain loadable.
    if(s.auction.length===0&&
-      (s.bid!==6||s.bidder!==null||s.passed.length!==0))return false;
+      (s.bid!==6||s.bidder!==null||s.passed.length!==0||
+       s.turn!==(s.dealer+1)%4))return false;
    let high=6,leadingSeat=null,expectedTurn=(s.dealer+1)%4,closed=false;
    const alreadyPassed=new Set();
    for(const entry of s.auction){
