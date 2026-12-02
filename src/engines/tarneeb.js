@@ -142,6 +142,10 @@ function validSaved(s){
   if(['bid','trump'].includes(s.phase)&&taken!==0)return false;
   if(['play','collect','roundEnd','over'].includes(s.phase)&&
      (!seat(s.bidder)||s.bid<7||!C.suits.includes(s.trump)))return false;
+  // Auction-phase saves cannot already have a trump suit. The current
+  // contract and bidder are either both unset, or both established.
+  if(s.phase==='bid'&&(
+     s.trump!==null||(s.bid===6)!==(s.bidder===null)))return false;
   if(s.phase==='trump'&&s.trump!==null)return false;
   if(['roundEnd','over'].includes(s.phase)&&(taken!==13||!s.history.length))return false;
   let last=0,totals=[0,0];
