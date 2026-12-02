@@ -1,0 +1,57 @@
+name: Game50 Restore-Safe Chord PR QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'test/game50-mines-duel-ui.test.cjs'
+      - 'scripts/qa/game50_duel_chord_restore_gate.py'
+      - '.github/workflows/game50-duel-chord-pr-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: game50-restore-chord-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  dom-unit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test test/game50-mines-duel-ui.test.cjs
+      - run: npm run build:web
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = chromium ]; then
+            python -m playwright install chromium
+          else
+            command -v microsoft-edge || command -v microsoft-edge-stable
+          fi
+      - name: Restore a saved local duel and chord through actual browser DOM
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/game50_duel_chord_restore_gate.py
