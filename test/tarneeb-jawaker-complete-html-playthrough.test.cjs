@@ -75,8 +75,12 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
  for(const row of s.history){
   const team=row.bidder%2,other=1-team,delta=[0,0],taken=row.tricks[team];
   assert.equal(row.tricks[0]+row.tricks[1],13);
-  if(taken>=row.bid)delta[team]=taken===13?(row.bid===13?26:16):taken;
-  else{delta[team]=row.bid===13?-16:-row.bid;delta[other]=row.tricks[other]===13?16:row.tricks[other];}
+  const sweepPoints=t=>row.tricks[t]!==13?row.tricks[t]:
+   (Array.isArray(row.personalTricks)&&
+    row.personalTricks.some((count,p)=>p%2===t&&count===13)?26:16);
+  assert.equal(row.scoringRule,'individual-13-v3','new rounds use owner-approved -13 penalty');
+  if(taken>=row.bid)delta[team]=sweepPoints(team);
+  else{delta[team]=-row.bid;delta[other]=sweepPoints(other);}
   assert.deepEqual(row.delta,delta,'score mismatch round '+row.round);
  }
  const resultPanel=h.document.querySelector('.result-panel');
