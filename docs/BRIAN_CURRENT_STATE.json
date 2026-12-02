@@ -29,10 +29,11 @@
       "result": "SUCCESS"
     },
     "projectManagerIntegrity": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46818765880",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823822509",
       "status": "SUCCESS",
-      "passing": 4,
-      "total": 4
+      "passing": 6,
+      "total": 6,
+      "sourceSha": "8cf8a1fcbfabfd7ff93323362a993603e92b3883"
     }
   },
   "summary": {
@@ -68,7 +69,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Confirm Web Preview and general CI on bd32ee180b; investigate official Jawaker rule gaps and human acceptance. New QA: 18 variants now checked after DOM moves and 2 cold reloads.",
+    "secondary": "Verify latest Web Preview and general CI on bd32ee18; continue independent rules audit excluding ambiguous Game40 until official clarification; Brian flowchart CI is now 6/6",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
