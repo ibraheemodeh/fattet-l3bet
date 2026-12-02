@@ -79,6 +79,24 @@ def main():
                 assert result["pageWidth"]<=width and result["bodyWidth"]<=width, f"Horizontal overflow at {width}: {result}"
                 assert result["cardCount"]==13, f"Missing cards at {width}: {result}"
                 assert result["seats"]==4, f"Missing players at {width}: {result}"
+                # The smallest phones previously wrapped only target 61 below
+                # targets 31/41, creating a confusing stray button.
+                if width<=360:
+                    target_controls=page.evaluate("""() => [31,41,61].map(n=>{
+                      const el=document.querySelector('[data-tarneeb-target="'+n+'"]');
+                      if(!el) return null;
+                      const r=el.getBoundingClientRect();
+                      return {n,left:r.left,right:r.right,top:r.top,
+                              width:r.width,height:r.height};
+                    })""")
+                    assert all(target_controls), f"Target-score controls absent at {width}"
+                    assert all(r["width"]>=44 and r["height"]>=44 and
+                               r["left"]>=-0.5 and r["right"]<=width+0.5
+                               for r in target_controls), (
+                        f"Target-score control too small/clipped at {width}: {target_controls}")
+                    assert max(r["top"] for r in target_controls)-min(
+                        r["top"] for r in target_controls)<1, (
+                        f"Target scores must be on one row at {width}: {target_controls}")
                 assert page.locator(".tarneeb-round-hud [data-tarneeb-hud]").count()==5, (
                     f"Five round summary fields missing at {width}")
                 assert "المزايدة" in page.locator('[data-tarneeb-hud="phase"]').inner_text(), (
