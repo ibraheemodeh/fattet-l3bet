@@ -99,3 +99,39 @@ test('Tarneeb saved auction phase respects immediate kaboot and three-pass closu
  assert.equal(Tarneeb.validSaved(invalid),false,
   'trump selection requires a real bid of at least seven');
 });
+
+test('Tarneeb saved auction transcript must follow dealer order and stop after kaboot',()=>{
+ const clone=s=>JSON.parse(JSON.stringify(s));
+ const s=Tarneeb.create({dealer:3,rand:random});
+ Tarneeb.bid(s,0,7);
+ Tarneeb.bid(s,1,null);
+ assert.equal(s.turn,2);
+ assert.equal(Tarneeb.validSaved(clone(s)),true);
+ const wrongTurn=clone(s);
+ wrongTurn.turn=3; // Still an eligible seat, but not the immediate successor.
+ assert.equal(Tarneeb.validSaved(wrongTurn),false,
+  'an eligible seat cannot play out of sequence after a saved pass');
+ const wrongTranscript=clone(s);
+ wrongTranscript.auction[1].p=3;
+ wrongTranscript.passed=[3];
+ assert.equal(Tarneeb.validSaved(wrongTranscript),false,
+  'a fabricated seat in the transcript must not be accepted');
+ const noLead=clone(s);
+ noLead.auction[0].p=2;
+ assert.equal(Tarneeb.validSaved(noLead),false,
+  'the first recorded bid must come from the dealer successor');
+
+ const kaboot=kabootAuction();
+ const extraAfterKaboot=clone(kaboot);
+ extraAfterKaboot.auction.push({p:1,bid:null});
+ extraAfterKaboot.passed.push(1);
+ assert.equal(Tarneeb.validSaved(extraAfterKaboot),false,
+  'auction cannot continue after the immediately closing bid of 13');
+ const validLaterKaboot=Tarneeb.create({dealer:3,rand:random});
+ Tarneeb.bid(validLaterKaboot,0,null);
+ Tarneeb.bid(validLaterKaboot,1,7);
+ Tarneeb.bid(validLaterKaboot,2,13);
+ assert.equal(validLaterKaboot.phase,'trump');
+ assert.equal(Tarneeb.validSaved(clone(validLaterKaboot)),true,
+  'a legitimate late bid of 13 must still resume at trump selection');
+});
