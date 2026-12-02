@@ -30,8 +30,13 @@ for(const target of [31,41,61]){
     if(s.history.length>scored){
      const h=s.history.at(-1),team=h.bidder%2,rival=1-team,expected=[0,0],won=h.tricks[team];
      assert.equal(h.tricks[0]+h.tricks[1],13);
-     if(won>=h.bid)expected[team]=won===13?(h.bid===13?26:16):won;
-     else{expected[team]=h.bid===13?-16:-h.bid;expected[rival]=h.tricks[rival]===13?16:h.tricks[rival];}
+     assert.ok(Array.isArray(h.personalTricks)&&h.personalTricks.length===4);
+     assert.equal(h.personalTricks[0]+h.personalTricks[2],h.tricks[0]);
+     assert.equal(h.personalTricks[1]+h.personalTricks[3],h.tricks[1]);
+     const sweep=t=>h.tricks[t]===13?
+      (h.personalTricks.some((n,p)=>p%2===t&&n===13)?26:16):h.tricks[t];
+     if(won>=h.bid)expected[team]=sweep(team);
+     else{expected[team]=h.bid===13?-16:-h.bid;expected[rival]=sweep(rival);}
      assert.deepEqual(h.delta,expected);
      scored++;
     }
