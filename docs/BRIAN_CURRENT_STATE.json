@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Verify complete Game01 Tarneeb exact-SHA Node, Chromium and Edge plus mobile/desktop, restored sessions and source-linked offline HTML for SHA e11d30ec; fix any CI regression, get owner UX/gameplay signoff, then separate post-signoff code audit/refactor and same-SHA test gate.",
-    "secondary": "36 complete matches/22771 steps passed in isolated V8 on e11d30ec; not CI proof. Last proven GitHub test 1344/1344 at older 993ee1b1. Owner rules: UI bid 7-13, failed 13 -13, solo sweep 26, shared sweep 16. No main/Windows/network/Game02.",
-    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and current HEAD, inspect exact matching GitHub Actions & Tarneeb Browser Acceptance artifacts; do not promote old or cancelled runs."
+    "description": "Verify exact-SHA GitHub Actions for latest initial-auction-turn validator, inspect Chromium+Edge screenshot/viewport and full matches, save/reload and offline HTML SOURCE_SHA; repair any failures.",
+    "secondary": "Do not mark Game01 accepted: owner UX signoff missing; post-approval audit and modularization pending. Owner labels 7-13, failed 13=-13, solo sweep +26/shared +16. 33/50 counts unchanged, no flowchart regeneration needed.",
+    "firstStepNextChat": "Check branch HEAD and exact SHA workflow runs for Tarneeb browser and general CI. Confirm no cancelled or old SHA runs counted."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,31 +192,28 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "EMPTY_AUCTION_TRANSCRIPT_CORRUPTION_FIXED_PENDING_EXACT_SHA_CI",
-    "sourceSha": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
-    "testCommit": "b21cb867a676c9d949ad27ac02232a5d064185ca",
-    "engineCommit": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
+    "status": "INITIAL_AUCTION_TURN_VALIDATION_FIXED_PENDING_EXACT_SHA_CI",
+    "sourceSha": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
+    "testCommit": "4a1612a18250e9fff1852bdde968bdc844e7acb9",
+    "engineCommit": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
     "generalCiRun": null,
-    "generalCiStatusAtCheck": "NO_PASSING_RUN_CONFIRMED_ON_THIS_SHA",
+    "generalCiStatusAtCheck": "NO_MATCHING_SUCCESSFUL_RUN_YET",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Reject explicitly empty saved auction transcript when bid, bidder or passed seats show actions, while preserving absent transcript compatibility for old saves",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_THIS_SHA",
+    "change": "Confirmed validSaved accepted a forged turn in explicitly untouched auction; enforce dealer successor for auction:[] and test all four dealer seats.",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_SHA",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Check latest GitHub Actions for exact SHA Node tests, Tarneeb Chromium+Edge full matches, responsive/mobile/desktop, save/reload, screenshots and SOURCE_SHA. Then request owner UAT; only after explicit approval audit and separate Game01 modules and rerun tests.",
+    "next": "Run exact-SHA GitHub Node and Tarneeb Chromium/Edge browser acceptance and SOURCE_SHA owner HTML. Owner signoff before code modularization and post-signoff audit.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
-      "sourceSha": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
-      "basis": "Loaded actual cards.js and tarneeb.js sources into isolated V8; not GitHub Actions, Chromium or Edge.",
+      "sourceSha": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
+      "basis": "Actual GitHub cards.js and tarneeb.js evaluated in isolated JavaScript V8, not Node/Chromium/Edge GitHub CI",
       "fullMatches": 36,
       "actions": 22771,
-      "roundTransitions": 281,
       "invalidLegitimateStates": 0,
-      "forgedEmptyAuctionRejected": true,
-      "forgedKabootTranscriptRejected": true,
-      "legacyAbsentTranscriptStillAccepted": true
+      "forgedInitialTurnRejectedForDealers": 4
     }
   },
   "game01LatestEvidence": {
