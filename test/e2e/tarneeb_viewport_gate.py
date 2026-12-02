@@ -61,6 +61,8 @@ def main():
                   seatBounds:[...document.querySelectorAll('.felt-table .player')].map(el=>({
                     left:el.getBoundingClientRect().left,
                     right:el.getBoundingClientRect().right,
+                    top:el.getBoundingClientRect().top,
+                    bottom:el.getBoundingClientRect().bottom,
                     width:el.getBoundingClientRect().width,
                     height:el.getBoundingClientRect().height,
                     visible:getComputedStyle(el).visibility!=="hidden" && getComputedStyle(el).display!=="none" && Number(getComputedStyle(el).opacity)>0
@@ -118,6 +120,18 @@ def main():
                            r["left"]>=-0.5 and r["right"]<=width+0.5 and
                            r["bottom"]>r["top"] for r in bid_rects), (
                     f"Tarneeb auction controls too small or clipped at {width}: {bid_rects}")
+                # The 390px screenshot caught bid buttons physically underneath
+                # player badges. Zero document overflow cannot detect this.
+                for bid_button in bid_rects:
+                    for seat in result["seatBounds"]:
+                        overlap_x=min(bid_button["right"],seat["right"])-max(
+                            bid_button["left"],seat["left"])
+                        overlap_y=min(bid_button["bottom"],seat["bottom"])-max(
+                            bid_button["top"],seat["top"])
+                        assert overlap_x<0.5 or overlap_y<0.5, (
+                            f"Bid button overlaps player seat at {width}: {bid_button} / {seat}")
+                assert page.locator('.session-status[role="status"]').count()==1, (
+                    f"Current-turn status absent at {width}")
                 for i,a in enumerate(bid_rects):
                     for b in bid_rects[i+1:]:
                         overlap_x=min(a["right"],b["right"])-max(a["left"],b["left"])
