@@ -26,6 +26,12 @@
     "general": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855",
       "result": "SUCCESS"
+    },
+    "projectManagerIntegrity": {
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46818765880",
+      "status": "SUCCESS",
+      "passing": 4,
+      "total": 4
     }
   },
   "summary": {
@@ -62,7 +68,7 @@
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
     "secondary": "Perform human UAT checklist 50/50 and investigate official rule mismatches",
-    "firstStepNextChat": "Check live branch SHA, latest CI and Issue #49 before editing"
+    "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
     "Web HTML/local first",
@@ -73,5 +79,6 @@
     "No self-starting new chat or continuing indefinitely without an active session"
   ],
   "lastKnownProjectFilesSha": null,
-  "policy": "Treat this as a snapshot; refresh live GitHub before new work; update upon completed work, do not assume background activity"
+  "policy": "Treat this as a snapshot; refresh live GitHub before new work; update upon completed work, do not assume background activity",
+  "dashboard": "docs/BRIAN_DASHBOARD.md"
 }

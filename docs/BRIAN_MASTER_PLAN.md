@@ -2,7 +2,7 @@
 > **Brian — Project Manager Operating Plan v1.0** · 2 ديسمبر 2026  
 > **المالك وصاحب القرار:** صاحب مشروع فتّة لعبت. **مدير التنفيذ والمتابعة:** «براين» (ChatGPT).  
 > **المستودع:** [ibraheemodeh/fattet-l3bet](https://github.com/ibraheemodeh/fattet-l3bet) · **الفرع:** `feature/rules-audit-50-20261126` · **PR:** [#23 (Draft)](https://github.com/ibraheemodeh/fattet-l3bet/pull/23).  
-> **مصادر الحقيقة:** [حالة براين](./BRIAN_CURRENT_STATE.json) ← [متتبع الألعاب الـ50](./BRIAN_50_GAMES_TRACKER.json) ← [متتبع البنود الـ33](./BRIAN_33_TASKS_TRACKER.json) ← [سجل الاعتماد القائم](./jawaker-50-acceptance-machine-register.json) ← [سجل الـ33 الأصلي](./33_TASK_EXECUTION_BOARD_20261201.md).
+> **لوحة المتابعة للمستخدم:** [افتح لوحة براين](./BRIAN_DASHBOARD.md) — مداخل كل الملفات وتقرير المراحل والألعاب والمهام.\n\n**مصادر الحقيقة:** [حالة براين](./BRIAN_CURRENT_STATE.json) ← [متتبع الألعاب الـ50](./BRIAN_50_GAMES_TRACKER.json) ← [متتبع البنود الـ33](./BRIAN_33_TASKS_TRACKER.json) ← [سجل الاعتماد القائم](./jawaker-50-acceptance-machine-register.json) ← [سجل الـ33 الأصلي](./33_TASK_EXECUTION_BOARD_20261201.md).
 
 ## 1. المهمة والهدف
 
