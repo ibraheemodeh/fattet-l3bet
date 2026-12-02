@@ -92,3 +92,35 @@ test('Tarneeb validator accepts legal fourth-pass redeal as a fresh unscored rou
  assert.equal(s.round,2);assert.deepEqual(s.history,[]);
  assert.equal(Tarneeb.validSaved(copy(s)),true);
 });
+
+
+test('Tarneeb saved state rejects forged seat ownership, turn, trick order and damaged score rows',()=>{
+ const s=game();
+ Tarneeb.bid(s,0,13);Tarneeb.trump(s,0,'S');
+ Tarneeb.play(s,0,Tarneeb.legal(s,0)[0]);
+ assert.equal(Tarneeb.validSaved(copy(s)),true,'untouched one-card trick');
+ const changes=[
+  o=>o.hands[0].push(o.hands[1].pop()),
+  o=>{o.turn=0;},
+  o=>{o.trick[0].p=1;},
+  o=>{o.lastTrick=[{p:0,card:null}];}
+ ];
+ for(const change of changes){
+  const bad=copy(s);change(bad);
+  assert.equal(Tarneeb.validSaved(bad),false,
+   'forged partial-trick save must be discarded: '+change);
+ }
+ let steps=0;
+ while(s.phase!=='roundEnd'&&s.phase!=='over'&&steps++<300){
+  Tarneeb.bot(s,rnd);
+ }
+ assert.ok(['roundEnd','over'].includes(s.phase),'first scored round should terminate');
+ assert.equal(Tarneeb.validSaved(copy(s)),true,'completed round is valid');
+ for(const change of [
+  o=>{o.history[0].delta=null;},
+  o=>{o.history[0].trump='INVALID';}
+ ]){
+  const bad=copy(s);change(bad);
+  assert.equal(Tarneeb.validSaved(bad),false,'damaged historical score must be rejected');
+ }
+});
