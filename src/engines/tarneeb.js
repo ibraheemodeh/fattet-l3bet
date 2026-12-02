@@ -54,14 +54,25 @@ function validSaved(s){
      !Array.isArray(s.trick)||s.trick.length>4||
      !s.trick.every(x=>x&&seat(x.p)&&card(x.card))||
      !Array.isArray(s.history)||s.history.length>s.round||
-     !Array.isArray(s.lastTrick)||s.lastTrick.length>4)return false;
+     !Array.isArray(s.lastTrick)||s.lastTrick.length>4||
+     !s.lastTrick.every(x=>x&&seat(x.p)&&card(x.card)))return false;
   const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
   if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
+  if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
+  if(s.trick.length&&s.phase==='play'&&
+     s.turn!==(s.trick[0].p+s.trick.length)%4)return false;
+  if(s.phase==='collect'&&s.turn!==C.winner(s.trick,s.trump))return false;
   const taken=s.tricks[0]+s.tricks[1];
   if(taken>13)return false;
   // The trick's four cards are already counted among 'tricks' during collect,
   // but remain in 's.trick' until collected. In 'play', they are not yet counted.
   if(cards.length!==52-4*taken+(s.phase==='collect'?4:0))return false;
+  // Every completed trick removes one card from every hand. During 'play'
+  // the seats already in the active trick have played one extra card.
+  for(let p=0;p<4;p++){
+   const inPlay=s.phase==='play'&&s.trick.some(x=>x.p===p);
+   if(s.hands[p].length!==13-taken-(inPlay?1:0))return false;
+  }
   if(s.phase==='collect'&&(s.trick.length!==4||taken<1))return false;
   if(s.phase==='play'&&s.trick.length>3)return false;
   if(['bid','trump','roundEnd','over'].includes(s.phase)&&s.trick.length)return false;
@@ -77,7 +88,9 @@ function validSaved(s){
       !Array.isArray(row.tricks)||row.tricks.length!==2||
       !row.tricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
       row.tricks[0]+row.tricks[1]!==13||
-      !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer))return false;
+      !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer)||
+      !Array.isArray(row.delta)||row.delta.length!==2||!row.delta.every(integer)||
+      !C.suits.includes(row.trump))return false;
    last=row.round;
   }
   if(s.history.length&&s.history.at(-1).scores.some((n,i)=>n!==s.scores[i]))return false;
