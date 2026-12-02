@@ -135,5 +135,20 @@ test('Tarneeb GUI: round HUD updates from bidding to trump to playable cards',()
  h.click('[data-card="'+card.getAttribute('data-card')+'"]');
  assert.equal(h.document.querySelectorAll('.trick-pos').length,1);
  assert.equal(h.document.querySelectorAll('.tarneeb-round-hud').length,1);
+ let steps=0;
+ while(h.state().phase!=='collect'&&steps++<16){
+  const s=h.state();
+  if(s.turn===0){
+   const next=h.document.querySelector('.hand [data-card]:not([disabled])');
+   assert.ok(next,'human must have a legal card before trick collection');
+   h.click('[data-card="'+next.getAttribute('data-card')+'"]');
+  }else assert.ok(h.tick(),'computer failed to play in current trick');
+ }
+ assert.equal(h.state().phase,'collect','four-card trick was not completed');
+ assert.equal(h.state().tricks[0]+h.state().tricks[1],1,'exactly one trick must be counted');
+ assert.match(value('tricks'),new RegExp(h.state().tricks[0]+'\\s*:\\s*'+h.state().tricks[1]));
+ assert.ok(h.tick(),'scheduled collection did not run');
+ assert.equal(h.state().phase,'play');
+ assert.match(value('phase'),/لعب الأوراق/);
  assert.deepEqual(h.errors,[]);
 });
