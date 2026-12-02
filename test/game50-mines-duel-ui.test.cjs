@@ -212,3 +212,42 @@ test('Game50 solo classic, timed practice and flags have non-leaking mine button
  assert.match(h.document.querySelector('[data-mine="'+mine+'"]').getAttribute('aria-label'),/لغم ظاهر بعد انتهاء المباراة/);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('Game50 duel DOM: restored board without redundant cells alias still supports a real numbered-cell chord',()=>{
+ const D=require('../src/engines/mines-duel');
+ const seeded=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ const around=i=>D.adjacent(i);
+ let fixture,clue=-1;
+ for(let seed=1;seed<=40;seed++){
+  const candidate=D.create({rand:seeded(seed),now:Date.now()});
+  const cells=candidate.boards[0].cells;
+  const i=cells.findIndex((c,j)=>c.open&&c.n>0&&around(j).some(k=>!cells[k].open&&!cells[k].mine));
+  if(i>=0){fixture=candidate;clue=i;break;}
+ }
+ assert.ok(clue>=0,'a revealed numbered clue must have at least one unopened safe neighbor');
+ const storage=new Map(),first=harness(storage);
+ startDuel(first);
+ first.eval('active.state='+JSON.stringify(fixture)+';save();render();');
+ const cells=first.state().boards[0].cells;
+ const neighbors=around(clue);
+ const mines=neighbors.filter(i=>cells[i].mine);
+ assert.equal(mines.length,cells[clue].n,'the fixture must have the correct displayed clue');
+ first.click('[data-action="flag-mode"]');
+ for(const i of mines)first.click('[data-mine="'+i+'"]');
+ first.click('[data-action="flag-mode"]');
+ const before=first.state(),opened=before.boards[0].opened;
+ const rival=JSON.stringify(before.boards[1]);
+ first.eval('delete active.state.cells;save();render();');
+ const resumed=harness(storage);
+ resumed.click('[data-action="resume"]');
+ assert.equal(resumed.state().cells,undefined,'simulate a partial saved duel without its redundant view alias');
+ const button=resumed.document.querySelector('[data-mine="'+clue+'"]');
+ assert.ok(button,'restored numbered cell should be visible');
+ button.dispatchEvent(new resumed.context.window.Event('dblclick',{bubbles:true}));
+ const after=resumed.state();
+ assert.ok(after.boards[0].opened>opened,'double-click must actually open the neighboring safe cells');
+ assert.equal(after.boards[0].score,(after.boards[0].opened-after.boards[0].initialOpened)*10);
+ assert.equal(JSON.stringify(after.boards[1]),rival,'human chord must not change the computer board');
+ assert.deepEqual(resumed.errors,[]);
+});
