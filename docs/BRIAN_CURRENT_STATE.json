@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Validate exact SHA for Game01 Tarneeb on Node general CI, Chromium+Edge full match+viewport+midtrick restore and owner-review HTML SOURCE_SHA after auction replay regression; investigate failure if any.",
-    "secondary": "Most recent proven general 1344/1344 on old 993ee1b1. Direct V8 source 89e54992 completed 36 matches/22771 actions (not CI). Owner direct bids 7-13, failed 13=-13, solo13=26/shared13=16. Owner UX acceptance and post-approval full code audit/refactor still required. No main, Windows, network or Game02.",
-    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and branch HEAD; find matching browser acceptance workflow run and artifacts, do not mark complete from previous SHA."
+    "description": "Verify complete Game01 Tarneeb exact-SHA Node, Chromium and Edge plus mobile/desktop, restored sessions and source-linked offline HTML for SHA e11d30ec; fix any CI regression, get owner UX/gameplay signoff, then separate post-signoff code audit/refactor and same-SHA test gate.",
+    "secondary": "36 complete matches/22771 steps passed in isolated V8 on e11d30ec; not CI proof. Last proven GitHub test 1344/1344 at older 993ee1b1. Owner rules: UI bid 7-13, failed 13 -13, solo sweep 26, shared sweep 16. No main/Windows/network/Game02.",
+    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and current HEAD, inspect exact matching GitHub Actions & Tarneeb Browser Acceptance artifacts; do not promote old or cancelled runs."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,29 +192,31 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "AUCTION_REPLAY_AND_COMPLETE_MATCH_REGRESSION_COMMITTED_PENDING_GITHUB_BROWSER_CI",
-    "sourceSha": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
-    "testCommit": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
-    "engineCommit": "e0e4a8dcb892635f8de453bb2ca0cf498411a4cb",
+    "status": "EMPTY_AUCTION_TRANSCRIPT_CORRUPTION_FIXED_PENDING_EXACT_SHA_CI",
+    "sourceSha": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
+    "testCommit": "b21cb867a676c9d949ad27ac02232a5d064185ca",
+    "engineCommit": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
     "generalCiRun": null,
-    "generalCiStatusAtCheck": "NOT_VERIFIED_FOR_CURRENT_HEAD",
+    "generalCiStatusAtCheck": "NO_PASSING_RUN_CONFIRMED_ON_THIS_SHA",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Saved auction replay now rejects out-of-turn bidding, fabricated previous seat and any post-kaboot action. Regressions include 36 complete seeded human-vs-bots matches across target 31/41/61 with validSaved tested at every step.",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_HEAD",
+    "change": "Reject explicitly empty saved auction transcript when bid, bidder or passed seats show actions, while preserving absent transcript compatibility for old saves",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_THIS_SHA",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Get exact-source Tarneeb Chromium/Edge browser acceptance and Node 1345+ CI evidence; inspect screenshots and owner HTML SOURCE_SHA; request owner UX signoff; after approval audit+modularize Game01 and rerun.",
+    "next": "Check latest GitHub Actions for exact SHA Node tests, Tarneeb Chromium+Edge full matches, responsive/mobile/desktop, save/reload, screenshots and SOURCE_SHA. Then request owner UAT; only after explicit approval audit and separate Game01 modules and rerun tests.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
-      "sourceSha": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
-      "basis": "Fetched actual src/engines/cards.js and tarneeb.js executed in isolated V8. Not Node/Chromium/Edge CI.",
+      "sourceSha": "e11d30ec1c08cf08cb59462b1967e33b056f036f",
+      "basis": "Loaded actual cards.js and tarneeb.js sources into isolated V8; not GitHub Actions, Chromium or Edge.",
       "fullMatches": 36,
       "actions": 22771,
       "roundTransitions": 281,
       "invalidLegitimateStates": 0,
-      "postKabootForgeryRejected": true
+      "forgedEmptyAuctionRejected": true,
+      "forgedKabootTranscriptRejected": true,
+      "legacyAbsentTranscriptStillAccepted": true
     }
   },
   "game01LatestEvidence": {
