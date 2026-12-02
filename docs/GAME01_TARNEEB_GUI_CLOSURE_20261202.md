@@ -75,3 +75,21 @@ Implemented:
 Commits: [UI](https://github.com/ibraheemodeh/fattet-l3bet/commit/329d1692c1fae72da96bd9c6b382707d87f48235), [rules](https://github.com/ibraheemodeh/fattet-l3bet/commit/2d4af8b6eb1fe0b94d786a5577c0169e4988367d), [tests](https://github.com/ibraheemodeh/fattet-l3bet/commit/968b3953f14f3cab826051236956c4a3d893b93f).
 
 **Execution evidence as of this note:** a direct V8 execution of the current actual `Cards`, `Tarneeb` and extracted HTML-render functions verified seven buttons labelled 7 through 13, bid 13 selecting trump, auction bid 7, HUD bid 13, round-result bid 7 and a score of [7,0]. This is **not** a successful full Node/browser/CI run. Those acceptance gates remain open. **Game 01 `fullAccepted=false`**.
+
+
+## Direct executable Tarneeb engine QA and redeal-aware browser gate — Dec 2
+
+**Actual direct JS execution** of `src/engines/cards.js` and `src/engines/tarneeb.js` fetched from the branch, via the V8 tool in this conversation:
+- **300 / 300 complete human-seat-vs-bot engine matches** terminated at target points, **100 each** for **31 / 41 / 61**.
+- **4,156 scored deals** checked with an independent reimplementation of the current scoring arithmetic, **0 score mismatches** and **0 stalled matches**.
+- **24 all-pass auctions** caused an unscored redeal and were observed to increase `s.round` without adding an entry to `s.history`. This is how **the current project engine** behaves; the official Jawaker all-pass handling is **still unverified**.
+- **3 winning auctions bid 13**, confirming the high bid appears in seeded match simulation (not human UX acceptance).
+
+**Discovered real browser-QA logic error:** `test/e2e/tarneeb_chromium_smoke.py` required `history[i].round == i+1` for every scored history row. That is false after unscored redeals: valid engine state can have history rounds `[2,3]` or `[1,3,...]`. Its false-negative was corrected to require **strictly increasing unique IDs, within the final round**, instead of consecutive IDs. A deterministic regression using the actual engine demonstrated `[2,3]` after a first all-pass deal.
+
+Commits:
+- [Redeal-aware browser scoring history gate `6018b8c4`](https://github.com/ibraheemodeh/fattet-l3bet/commit/6018b8c4c93c5c02b539739a500ffb44d55692f6)
+- [Two scored rounds following an all-pass redeal, deterministic unit regression `c882a7de`](https://github.com/ibraheemodeh/fattet-l3bet/commit/c882a7deff1debb4aea50782a6503445b5cf510d)
+- [13-viewport Chromium/Edge assertion for **visible 7–13**, accessible labels and 13 كبّوت `9dbb8805`](https://github.com/ibraheemodeh/fattet-l3bet/commit/9dbb8805d54dc0ca37bbe0e65ad20683071051db)
+
+**Not yet proven:** success of Node test runner / Playwright Chromium & Edge / screenshot or human UX verification at the above latest SHA. The V8 engine run is significant but is **not** a browser E2E pass. Full final acceptance remains blocked: `fullAccepted=false`; never merge `main` or advance to Game 02 for this.
