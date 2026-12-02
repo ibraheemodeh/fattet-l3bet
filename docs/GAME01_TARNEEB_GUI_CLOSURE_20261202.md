@@ -40,3 +40,22 @@
 5. Record signed acceptance and exact source/preview hash. Only then set Game 01 `fullAccepted=true`; otherwise keep **PARTIAL**.
 
 Original Fattet L3bet visuals are deliberate: game-play/rule parity with Jawaker is the target, not copying Jawaker copyrighted art, screens or trademarks.
+
+
+## Implementation continuation — 2 December 2026 (live HUD)
+
+The following changes were **committed to the Web development branch**, not published or accepted:
+
+| Actual change | Commit |
+|---|---|
+| Add a live in-table-context round HUD (round, phase, bid, trump, tricks) to Tarneeb only | [`44f7f78b`](https://github.com/ibraheemodeh/fattet-l3bet/commit/44f7f78be5ba5e7f602c730ecfdf1599adefaeba) |
+| Responsive original visual design and readable Arabic HUD | [`12947da6`](https://github.com/ibraheemodeh/fattet-l3bet/commit/12947da60feac8234c06624abc8bc6452b34fb9a) |
+| Four-column auction layout on narrow tablets (651–950px) to avoid tiny bid hit targets | [`716022ab`](https://github.com/ibraheemodeh/fattet-l3bet/commit/716022aba41f48e172f7dc973dbb6833657a08d2) |
+| Chromium/Edge check for the changing HUD in bid, trump and play phases | [`fe056ff4`](https://github.com/ibraheemodeh/fattet-l3bet/commit/fe056ff4a057ac95417423f63f124a51c2487d01) |
+| Real DOM harness contract for round HUD plus first complete four-card trick counter | [`282d434a`](https://github.com/ibraheemodeh/fattet-l3bet/commit/282d434a44a631023b99ee4d52e25f6fce97060a) |
+
+**Validation available in this session:** the new `tarneebRoundHud` function was executed directly in a V8 JavaScript sandbox for `bid`, `trump`, and `play`, and returned all five labelled HTML fields in each case. Full `src/app.js` and the added Node test file passed isolated JavaScript syntax parsing. These are **static/function-level checks** and must not be presented as successful Node, Chromium, Edge, or end-to-end tests.
+
+**CI observed:** a generic `Test and build desktop` run for SHA `90092dfe` was queued at inspection; no completed verdict was observed for the current `282d434a` code. The GitHub connector returns only PR-triggered runs in the limited query, so `tarneeb-browser-acceptance.yml` push runs cannot be declared successful or absent from that result.
+
+**Open before game closure:** latest exact-SHA full npm/browser tests, screenshots and usability review, official Jawaker all-pass behavior verification, and owner approval. Until then **`fullAccepted=false`** and no move to Game 02.
