@@ -978,3 +978,35 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
     gap:6px;
   }
 }
+
+
+/* Tarneeb screenshot QA (2 Dec 2026): at 390px the full-width seven-bid
+ * panel overlapped the left/right opponent badges. Keep four usable touch
+ * columns without moving player seating out of its familiar positions.
+ * Desktop retains the wide 7-column layout fixed in eaec5e7a. */
+@media(max-width:450px){
+  body[data-page="game"][data-active-game="tarneeb"] .center-panel{
+    width:min(100%,236px);
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="tarneeb"] .center-panel{
+    width:min(100%,196px);
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{
+    right:-29px;
+    min-width:50px;
+    padding:5px 4px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
+    left:-29px;
+    min-width:50px;
+    padding:5px 4px;
+  }
+}
+/* The top session status already announces whose turn it is. The duplicate
+ * felt-table status pill visually covered the player's bottom-seat identity
+ * in both the mobile and desktop screenshot captures. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
+  display:none;
+}
