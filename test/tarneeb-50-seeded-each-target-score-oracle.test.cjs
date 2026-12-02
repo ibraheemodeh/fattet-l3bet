@@ -9,12 +9,17 @@ function independentDelta(row){
  const tricks=row.tricks;
  assert.equal(tricks.length,2);
  assert.equal(tricks[0]+tricks[1],13,'one round must have exactly 13 tricks');
+ assert.ok(Array.isArray(row.personalTricks)&&row.personalTricks.length===4);
+ assert.equal(row.personalTricks[0]+row.personalTricks[2],tricks[0]);
+ assert.equal(row.personalTricks[1]+row.personalTricks[3],tricks[1]);
+ const sweep=team=>tricks[team]===13?
+  (row.personalTricks.some((n,p)=>p%2===team&&n===13)?26:16):tricks[team];
  const result=[0,0];
  if(tricks[contractTeam]>=row.bid){
-  result[contractTeam]=tricks[contractTeam]===13?(row.bid===13?26:16):tricks[contractTeam];
+  result[contractTeam]=sweep(contractTeam);
  }else{
   result[contractTeam]=row.bid===13?-16:-row.bid;
-  result[opponent]=tricks[opponent]===13?16:tricks[opponent];
+  result[opponent]=sweep(opponent);
  }
  return result;
 }
