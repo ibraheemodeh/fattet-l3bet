@@ -158,6 +158,8 @@ def main():
                         }""")
                         assert restored['id']==saved['id'] and restored['key']==saved['key'],(
                             'reload/resume changed the current game session',gamename,saved,restored)
+                        assert page.locator('body').get_attribute('data-active-game')==gamename,(
+                            'resumed body still displays a different game',gamename)
                         page.locator('.play-surface').first.wait_for(state='visible')
                         row['mobileSettingsBackupAndResume']='PASS'
                         if errors[start_errors:]:
