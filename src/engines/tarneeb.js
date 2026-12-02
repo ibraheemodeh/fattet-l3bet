@@ -31,5 +31,58 @@ function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');return deal(s,rand,(s.dealer+1)%4);}
 function estimate(hand){let best={s:'S',value:0};for(const suit of C.suits){const h=hand.filter(c=>c.s===suit),honors=hand.filter(c=>c.r===14||c.r===13).length;const v=h.length+Math.max(0,h.filter(c=>c.r>=11).length-1)*.45+honors*.5;if(v>best.value)best={s:suit,value:v};}return {s:best.s,n:Math.max(6,Math.min(13,Math.floor(best.value+1.4)))};}
 function bot(s,rand){const p=s.turn;if(s.phase==='bid'){const e=estimate(s.hands[p]);return bid(s,p,e.n>s.bid?e.n:null,rand);}if(s.phase==='trump')return trump(s,p,estimate(s.hands[p]).s);if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,true,false,p).id);if(s.phase==='collect')return collect(s);return s;}
-const api={create,legal,bid,trump,play,collect,next,bot,scoreRound};root.Tarneeb=api;if(typeof module!=='undefined')module.exports=api;
+function validSaved(s){
+ try{
+  if(!s||typeof s!=='object'||Array.isArray(s)||s.kind!=='tarneeb')return false;
+  const phases=['bid','trump','play','collect','roundEnd','over'];
+  const seat=n=>Number.isInteger(n)&&n>=0&&n<4;
+  const integer=n=>Number.isSafeInteger(n);
+  const card=c=>!!c&&typeof c==='object'&&!Array.isArray(c)&&
+    C.suits.includes(c.s)&&Number.isInteger(c.r)&&c.r>=2&&c.r<=14&&c.id===c.s+c.r;
+  if(!phases.includes(s.phase)||!seat(s.turn)||!seat(s.dealer)||
+     !integer(s.round)||s.round<1||![31,41,61].includes(s.target)||
+     !Array.isArray(s.scores)||s.scores.length!==2||!s.scores.every(integer)||
+     !Array.isArray(s.tricks)||s.tricks.length!==2||
+     !s.tricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
+     !Number.isInteger(s.bid)||s.bid<6||s.bid>13||
+     !(s.bidder===null||seat(s.bidder))||
+     !(s.trump===null||C.suits.includes(s.trump))||
+     !Array.isArray(s.passed)||s.passed.length>4||
+     !s.passed.every(seat)||new Set(s.passed).size!==s.passed.length||
+     !Array.isArray(s.hands)||s.hands.length!==4||
+     !s.hands.every(h=>Array.isArray(h)&&h.length<=13&&h.every(card))||
+     !Array.isArray(s.trick)||s.trick.length>4||
+     !s.trick.every(x=>x&&seat(x.p)&&card(x.card))||
+     !Array.isArray(s.history)||s.history.length>s.round||
+     !Array.isArray(s.lastTrick)||s.lastTrick.length>4)return false;
+  const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
+  if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
+  const taken=s.tricks[0]+s.tricks[1];
+  if(taken>13)return false;
+  // The trick's four cards are already counted among 'tricks' during collect,
+  // but remain in 's.trick' until collected. In 'play', they are not yet counted.
+  if(cards.length!==52-4*taken+(s.phase==='collect'?4:0))return false;
+  if(s.phase==='collect'&&(s.trick.length!==4||taken<1))return false;
+  if(s.phase==='play'&&s.trick.length>3)return false;
+  if(['bid','trump','roundEnd','over'].includes(s.phase)&&s.trick.length)return false;
+  if(['bid','trump'].includes(s.phase)&&taken!==0)return false;
+  if(['play','collect','roundEnd','over'].includes(s.phase)&&
+     (!seat(s.bidder)||s.bid<7||!C.suits.includes(s.trump)))return false;
+  if(s.phase==='trump'&&s.trump!==null)return false;
+  if(['roundEnd','over'].includes(s.phase)&&(taken!==13||!s.history.length))return false;
+  let last=0;
+  for(const row of s.history){
+   if(!row||!integer(row.round)||row.round<=last||row.round>s.round||
+      !Number.isInteger(row.bid)||row.bid<7||row.bid>13||!seat(row.bidder)||
+      !Array.isArray(row.tricks)||row.tricks.length!==2||
+      !row.tricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
+      row.tricks[0]+row.tricks[1]!==13||
+      !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer))return false;
+   last=row.round;
+  }
+  if(s.history.length&&s.history.at(-1).scores.some((n,i)=>n!==s.scores[i]))return false;
+  return true;
+ }catch{return false;}
+}
+const api={create,legal,bid,trump,play,collect,next,bot,scoreRound,validSaved};root.Tarneeb=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
