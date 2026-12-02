@@ -65,8 +65,6 @@ def main():
        width,'game names/accessible names missing')
       assert result['overflow']<=2,(width,'page horizontal overflow',result['overflow'])
       if width<=360:
-       print('DEBUG first cards geometry',width,json.dumps(cards[:4],ensure_ascii=False),flush=True)
-       page.screenshot(path=str(OUT/(f'library-{BROWSER}-{width}-debug.png')),full_page=True,animations='disabled')
        assert all(c['w']>=width*.78 and c['textWidth']>=width*.4 and c['h']>=88 for c in cards),(
         width,'compact cards or names still too narrow',cards[:4])
        assert all(cards[i]['y']>cards[i-1]['y']+60 for i in range(1,50)),(
@@ -82,6 +80,12 @@ def main():
       # Both first and final catalog tiles must launch an actual playable game.
       for card in (cards[0],cards[-1]):
        page.locator('.game-grid [data-launch="'+card['id']+'"]').first.click()
+       # Starting a second game while one is saved correctly asks for confirmation.
+       # Exercise the confirmation rather than falsely expecting instant replacement.
+       confirm=page.locator('[data-new-game="'+card['id']+'"]')
+       if confirm.count():
+        assert confirm.is_visible(),(width,'new-game confirmation is hidden')
+        confirm.click()
        assert page.locator('body').get_attribute('data-active-game')==card['id'],(
         width,'library tile failed to launch',card['id'])
        assert page.locator('.play-surface').count()==1,(
