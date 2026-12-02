@@ -890,3 +890,75 @@ body[data-page="game"][data-active-game="tarneeb"] .suit-options button{
     font-size:10px;
   }
 }
+
+
+/* Tarneeb live-round HUD: contract, trump and team tricks stay readable across
+ * auction -> trump -> play, with no changes to the other 49 games. */
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  box-sizing:border-box;
+  width:100%;
+  gap:7px;
+  margin:0 0 16px;
+  direction:rtl;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud>span{
+  display:flex;
+  box-sizing:border-box;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  min-width:0;
+  min-height:49px;
+  padding:7px 9px;
+  background:#f5f4ed;
+  color:#174736;
+  border:1px solid #d3dfd3;
+  border-radius:11px;
+  text-align:center;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud small{
+  font-size:11px;
+  font-weight:600;
+  color:#607b6f;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud strong{
+  display:block;
+  max-width:100%;
+  line-height:1.35;
+  font-size:13px;
+  font-weight:750;
+  overflow-wrap:anywhere;
+  unicode-bidi:plaintext;
+}
+body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="phase"]{
+  background:#eaf5ec;
+  border-color:#98c2a3;
+}
+body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
+  background:#fff7e4;
+  border-color:#d5c18a;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+    margin-bottom:11px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud>span{
+    min-height:43px;
+    padding:5px 7px;
+    gap:1px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud>span:last-child{
+    grid-column:span 2;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud small{
+    font-size:10px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud strong{
+    font-size:12px;
+  }
+}
