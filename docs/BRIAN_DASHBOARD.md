@@ -1,5 +1,12 @@
 # لوحة براين — مشروع فتّة لعبت
 
+## إثبات رابط اللعبة واختبار الـ50 — 2 ديسمبر 2026
+
+- **رابط اللعب العام:** [فتّة لعبت على GitHub Pages](https://ibraheemodeh.github.io/fattet-l3bet/) — [الدليل: HTTPS 200 مع بصمة مطابقة للملف المنشور](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742).
+- **فحص متصفح فعلي على الموقع العام:** **50/50 لعبة فتحت**، **102 صورة** (كمبيوتر وجوال)، **50/50 تنقل للإعدادات/إظهار النسخ الاحتياطي/إعادة تحميل واستئناف نفس الجلسة**، **صفر أخطاء JavaScript أو تجاوز أفقي**. [صور الاختبارات في GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742). كود الفاحص الجديد في [PR #54](https://github.com/ibraheemodeh/fattet-l3bet/pull/54) **لم يدمج بعد وقت الرصد**.
+- **إثبات أن فرعي Pages والتحميل يطابقان المصدر المختبر:** [PR #53](https://github.com/ibraheemodeh/fattet-l3bet/pull/53) تحت الاختبار، وليس مدموجًا وقت الرصد.
+- **ما لا يزال ناقصًا:** تجربة المالك وتوقيعه على واجهات الـ50، سد غموض القواعد الرسمية لا سيما [طاولة 31 #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49)، وعدم الخلط بين اختبار Web محلي و `fullAccepted` (لا يزال **0/50**). **M1 ليست معتمدة نهائيًا.**
+
 ## آخر حالة تشغيل موثّقة — 2 ديسمبر 2026 (تحديث نشر M1)
 
 > **ما تم فعليًا:** نجح اختبار وبناء ونشر HTML من Commit `3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4` إلى فرع `rules-audit-preview` وفرع `gh-pages` في [تشغيل GitHub 46837963239](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239)؛ ملف [README المنشور](https://github.com/ibraheemodeh/fattet-l3bet/blob/rules-audit-preview/README.md) يثبت SHA ذاته. نجاح النشر لا يكفي وحده لإثبات أن رابط Pages العام يعمل من كل جهاز؛ لم يتم التحقق من استجابة الرابط خارج GitHub.
