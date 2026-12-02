@@ -72,3 +72,30 @@ test('Tarneeb saved auction cannot reassign turn or winning bid to a passed play
  assert.equal(Tarneeb.validSaved(s),false,
   'winning bidder must equal the seat of the latest raised bid');
 });
+
+test('Tarneeb saved auction phase respects immediate kaboot and three-pass closure',()=>{
+ // Bidding 13 is terminal for the auction: the winner selects trump at once.
+ const kaboot=kabootAuction();
+ assert.equal(Tarneeb.validSaved(kaboot),true);
+ kaboot.phase='bid';
+ assert.equal(Tarneeb.validSaved(kaboot),false,
+  'an impossible saved bid phase must not continue after a 13 kaboot');
+
+ // With three passes against a live winning bid, the auction is finished.
+ const passed=Tarneeb.create({dealer:3,rand:random});
+ Tarneeb.bid(passed,0,7);
+ for(const p of [1,2,3])Tarneeb.bid(passed,p,null);
+ assert.equal(passed.phase,'trump');
+ assert.equal(Tarneeb.validSaved(passed),true);
+ passed.phase='bid';
+ assert.equal(Tarneeb.validSaved(passed),false,
+  'a resolved three-pass auction cannot resume as an open auction');
+
+ // A trump-selection state must have a legitimate raised bid, not six.
+ const invalid=Tarneeb.create({dealer:3,rand:random});
+ invalid.bidder=0;
+ invalid.turn=0;
+ invalid.phase='trump';
+ assert.equal(Tarneeb.validSaved(invalid),false,
+  'trump selection requires a real bid of at least seven');
+});
