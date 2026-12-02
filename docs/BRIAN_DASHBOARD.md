@@ -1,4 +1,20 @@
 # لوحة براين — مشروع فتّة لعبت
+
+## آخر حالة تشغيل موثّقة — 2 ديسمبر 2026 (تحديث نشر M1)
+
+> **ما تم فعليًا:** نجح اختبار وبناء ونشر HTML من Commit `3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4` إلى فرع `rules-audit-preview` وفرع `gh-pages` في [تشغيل GitHub 46837963239](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239)؛ ملف [README المنشور](https://github.com/ibraheemodeh/fattet-l3bet/blob/rules-audit-preview/README.md) يثبت SHA ذاته. نجاح النشر لا يكفي وحده لإثبات أن رابط Pages العام يعمل من كل جهاز؛ لم يتم التحقق من استجابة الرابط خارج GitHub.
+
+**الوصلات التشغيلية:** [تحميل ملف HTML](https://github.com/ibraheemodeh/fattet-l3bet/blob/rules-audit-preview/Fattet-L3bet.html) · [معاينة Pages (بحاجة لفحص مباشر)](https://ibraheemodeh.github.io/fattet-l3bet/) · [Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions) · [سجل التنفيذ #34](https://github.com/ibraheemodeh/fattet-l3bet/issues/34).
+
+- **M1 — ويب محلي:** نسخة HTML المختبرة منشورة؛ لا يزال اختبار واجهة مستخدم بشرية على الجوال والحاسب، مراجعة الفروقات المرجعية غير المحسومة، وقرار الاعتماد البشري مفتوحًا. **M1 ليست مغلقة نهائيًا.**
+- **اختبارات النسخة المنشورة:** [بناء/اختبار/نشر SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239) على SHA `3e6bdbd`. الإصلاح السابق [PR #52](https://github.com/ibraheemodeh/fattet-l3bet/pull/52) اختُبر قبل الدمج بـ**1303/1303 نجاح، صفر فشل، وفحص أمان ناجح** في [46836908052](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46836908052).
+- **حفظ وتصدير البيانات:** [PR #51](https://github.com/ibraheemodeh/fattet-l3bet/pull/51) مدموج، دعم نسخ JSON الاحتياطية واستيرادها بتأكيد المستخدم، وإصلاح ظهور الإعدادات على الهاتف؛ [Chromium وEdge وجميع اختبارات النسخ المركزة SUCCESS](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46833087892).
+- **سجل الألعاب:** 50/50 قبول محلي محدود النطاق؛ **0/50 اعتماد نهائي شامل**، و0/50 توقيع UX بشري. **المهام الـ33:** 8 مكتملة محليًا، 18 جزئية، 2 غير مكتملة، 5 مؤجلة. هذه أرقام السجل الحالي وليست نتيجة حساب تلقائي من آخر الـcommits.
+- **النطاق المجمد:** لا دمج في `main`، لا تعديل Windows ولا لعب شبكي قبل الموافقة على الويب. مانع قواعد [طاولة 31 — Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) مفتوح.
+- **ملاحظة التحديث:** المعلومات في الأقسام التاريخية أدناه قد تعرض أرقام تشغيل وSHAs أقدم؛ هذا المربع هو مرجع أحدث اختبار ونشر موثق، أما الحالات الحية فافحصها من GitHub Actions.
+
+---
+
 > **آخر تحديث موثّق: 2 ديسمبر 2026** · المدير: **براين** · المرحلة الحالية: **M1 ويب محلي**  
 > ⚠️ هذه لقطة تشغيلية؛ راجع [الحالة الحية](./BRIAN_CURRENT_STATE.json) ثم أحدث GitHub Actions قبل الاعتماد.
 
