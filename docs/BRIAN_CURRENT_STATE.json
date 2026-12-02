@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Review Game01 UI screenshots and offline HTML from exact tested source f507a920; independently settle Jawaker all-pass behavior and complete owner UAT before acceptance. Confirm pending general CI and web preview without counting cancelled or merge-only runs.",
-    "secondary": "Game01 browser acceptance push 46980909150 and PR 46980923210 SUCCESS; checkout, owner HTML archive name and SOURCE_SHA.txt all pin the real feature SHA f507a920. 18 screenshots present, 17 pixel-identical to prior b496 capture; one has only 28 low-delta edge pixels. Owner labels 7–13; failed 13=-13; solo13=26, shared13=16. No Game02/main/Windows/network.",
-    "firstStepNextChat": "Inspect current GitHub HEAD and General/Web CI; continue owner UAT and rule comparison for Game01 only. Post-acceptance function audit and module split must wait for explicit owner signoff."
+    "description": "Recheck exact executable SHA b9fcb445 (with doc-only HEAD) for Chromium, Edge, general Node and Web Preview. Inspect any failing logs; then owner UAT screenshots and published-rule all-pass parity before explicit Game01 approval.",
+    "secondary": "Confirmed round/history persisted-state chronology defect fixed with engine b9fcb445 and regression 6c858bdf. Direct Node reconstructed-source 2/2 focused checks, 100 seeded bot games, 93,142 valid snapshots, 1,304 scored rounds; exact source CI had HTML save/resume SUCCESS while other runs pending at first check. No full acceptance.",
+    "firstStepNextChat": "Read Game01 closure log and branch HEAD, get exact-source browser and general CI conclusions for round/history fix b9fcb445. Do not count cancelled or synthetic SHA as branch-head success."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "TARNEEB_EXACT_BRANCH_SHA_BROWSER_ACCEPTANCE_SUCCESS_PENDING_OWNER_UAT",
-    "sourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
-    "testCommit": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
-    "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
+    "status": "SAVED_ROUND_HISTORY_CHRONOLOGY_REPAIRED_CI_PENDING",
+    "sourceSha": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
+    "testCommit": "6c858bdf7e270ddd71944c09406416255d359443",
+    "engineCommit": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
     "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923129",
-    "generalCiStatusAtCheck": "IN_PROGRESS_ON_F507A920_PR_RUN_46980923129",
+    "generalCiStatusAtCheck": "IN_PROGRESS_AT_FIRST_CHECK",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Corrected PR browser workflow source identity: checkout actual feature head rather than synthetic PR merge; SHA stamped from git rev-parse HEAD and matched against expected SHA; two regression tests guard workflow source provenance.",
-    "browserAcceptanceStatus": "SUCCESS_ON_F507A920_PUSH_AND_PR_CHROMIUM_EDGE",
+    "change": "Tarneeb.validSaved now rejects forged round counter: roundEnd/over must reference last scored round; active deal must have a strictly newer round ID. Preserves legitimate all-pass redeals.",
+    "browserAcceptanceStatus": "CI_IN_PROGRESS_ON_B9FCB445_AT_FIRST_CHECK",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Review screenshots and real owner HTML UX, verify Jawaker all-pass behavior, obtain explicit owner acceptance, then separate audit and module split with exact SHA regression.",
+    "next": "Await current exact-SHA CI; review owner mobile/desktop UAT and Jawaker four-pass parity; receive explicit approval before complete per-function audit and module split.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -241,7 +241,24 @@
     },
     "latestBrowserVerifiedSourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
     "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980909150",
-    "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569651"
+    "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569651",
+    "roundHistoryChronology": {
+      "sourceSha": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
+      "testCommit": "6c858bdf7e270ddd71944c09406416255d359443",
+      "verifiedDefect": "Three forged snapshots accepted by old engine: roundEnd later ID, over later ID, bid using previously scored round ID",
+      "directNodeScope": "2 targeted test cases on extracted engine with exact guard applied, plus 100 deterministic full bot games; not GitHub CI",
+      "directNodeTargetedPassed": 2,
+      "directNodeTargetedFailed": 0,
+      "fullBotMatches": 100,
+      "validSavedChecks": 93142,
+      "scoredRounds": 1304,
+      "htmlSaveResumeRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986516423",
+      "htmlSaveResumeStatus": "SUCCESS",
+      "browserPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986516504",
+      "browserPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986526277",
+      "generalPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986527526",
+      "webPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986516383"
+    }
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
