@@ -37,3 +37,19 @@ test('Tarneeb saved opening lead belongs to the winning bidder; later moves rema
  assert.equal(Tarneeb.validSaved(JSON.parse(JSON.stringify(s))),true,
   'the legitimate next player must still be accepted after the opening card');
 });
+
+test('Tarneeb rejects impossible auction-phase saved trump and contract state',()=>{
+ const s=Tarneeb.create({dealer:3,rand:random});
+ assert.equal(Tarneeb.validSaved(s),true);
+ s.trump='S';
+ assert.equal(Tarneeb.validSaved(s),false,
+  'no trump suit may be selected before the auction has a winner');
+ s.trump=null;
+ s.bid=7;
+ assert.equal(Tarneeb.validSaved(s),false,
+  'an opening auction cannot have a raised bid without a bidder');
+ s.bid=6;
+ s.bidder=0;
+ assert.equal(Tarneeb.validSaved(s),false,
+  'a bidder must not exist before a bid above six');
+});
