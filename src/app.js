@@ -17,7 +17,14 @@ function restoreData(raw){
   records:(Array.isArray(raw.records)?raw.records:[]).filter(r=>r&&typeof r==='object'&&!Array.isArray(r)&&typeof r.id==='string'),
   favorites:(Array.isArray(raw.favorites)?raw.favorites:[]).filter(id=>typeof id==='string'&&Catalog.some(g=>g.id===id)).slice(0,50)
  };
- if(raw.active&&!Catalog.some(g=>g.id===raw.active.id&&g.engine===raw.active.state?.kind&&typeof raw.active.state.phase==='string'))clean.active=null;
+ // An imported or locally stored session can be corrupted or edited.
+ // Do not let an invalid Tarneeb hand crash the bot/render loop on resume.
+ // Preserve settings, favorites and match records when discarding only
+ // the damaged active session. Other games retain their existing policy.
+ if(raw.active&&(
+    !Catalog.some(g=>g.id===raw.active.id&&g.engine===raw.active.state?.kind&&typeof raw.active.state.phase==='string')||
+    (raw.active.id==='tarneeb'&&!Tarneeb.validSaved(raw.active.state))
+ ))clean.active=null;
  return clean;
 }
 try{const raw=localStorage.getItem(KEY);if(raw!==null){const parsed=JSON.parse(raw);if(parsed?.version===1&&typeof parsed==='object'&&!Array.isArray(parsed))data=restoreData(parsed);}}catch{storageOK=false;}
