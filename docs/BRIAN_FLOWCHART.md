@@ -230,5 +230,5 @@ flowchart TD
 ## 5. دليل الاختبارات الحالي
 
 - حفظ/استئناف HTML: [138/138 ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211).
-- المصدر التنفيذي المرشح: `3b286c270c7e`. بوابات الويب والعامة افحصها [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions) قبل ترقية الاعتماد.
+- المصدر التنفيذي المرشح: `3e6bdbd677cc`. بوابات الويب والعامة افحصها [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions) قبل ترقية الاعتماد.
 - لا يبرهن هذا المخطط وحده مطابقة قواعد جواكر أو نجاح تجربة المستخدم النهائية.
