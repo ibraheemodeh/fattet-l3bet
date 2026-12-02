@@ -57,3 +57,20 @@ jobs:
           name: tarneeb-gui-chromium-edge
           path: artifacts/tarneeb-gui/*.png
           if-no-files-found: warn
+
+      - name: Preserve exact successful source SHA for offline owner review
+        if: success()
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > dist/SOURCE_SHA.txt
+          printf 'Open Fattet-L3bet.html directly in Chromium or Edge. No web server or sign-in is needed. Source SHA is recorded in SOURCE_SHA.txt.\n' > dist/START_HERE.txt
+      - name: Upload tested offline Tarneeb owner-review HTML
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-owner-review-${{ github.sha }}
+          path: |
+            dist/Fattet-L3bet.html
+            dist/SOURCE_SHA.txt
+            dist/START_HERE.txt
+          if-no-files-found: error
+          retention-days: 14
