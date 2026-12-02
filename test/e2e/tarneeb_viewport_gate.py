@@ -185,7 +185,16 @@ def main():
                     out.mkdir(parents=True,exist_ok=True)
                     page.screenshot(path=str(out/f"{channel}-auction-{width}x{height}.png"),
                                     full_page=True)
-                page.locator('.tarneeb-bid-options [data-bid="13"]').first.click()
+                # Verify that a keyboard-only player can submit the owner-approved
+                # 13 Kabbout bid; pointer tests still cover the other viewports.
+                if (width,height)==(390,844):
+                    keyboard_bid=page.locator('.tarneeb-bid-options [data-bid="13"]').first
+                    keyboard_bid.focus()
+                    assert keyboard_bid.evaluate('(el) => document.activeElement === el'), (
+                        'Tarneeb Kabbout bid cannot receive keyboard focus')
+                    page.keyboard.press('Enter')
+                else:
+                    page.locator('.tarneeb-bid-options [data-bid="13"]').first.click()
                 check_phase=page.evaluate("""() => {
                   const saved=localStorage.getItem('fattet-l3bet-v1');
                   return saved?JSON.parse(saved).active.state.phase:null;
