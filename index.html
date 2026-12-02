@@ -1154,14 +1154,16 @@ function scoreRound(s){
  const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
  if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
  else{
-  delta[team]=s.bid===13?-16:-s.bid;
+  // Owner-confirmed: a failed 13 kaboot loses thirteen points, not sixteen.
+  delta[team]=-s.bid;
   delta[other]=fullSweepPoints(s,other);
  }
  s.scores=s.scores.map((v,i)=>v+delta[i]);
  const record={
   round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
   auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
-  scoringRule:'individual-13-v2',delta,scores:[...s.scores]
+  // v3 keeps historical v2 saves (failed 13 = -16) verifiable.
+  scoringRule:'individual-13-v3',delta,scores:[...s.scores]
  };
  if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
  s.history.push(record);
@@ -1203,7 +1205,7 @@ function validSaved(s){
   // legacy saves where this optional field is absent.
   if(s.auction!==undefined){
    if(!Array.isArray(s.auction)||s.auction.length>16)return false;
-   let high=6;
+   let high=6,leadingSeat=null;
    const alreadyPassed=new Set();
    for(const entry of s.auction){
     if(!entry||!seat(entry.p))return false;
@@ -1213,13 +1215,18 @@ function validSaved(s){
     }else{
      if(!Number.isInteger(entry.bid)||entry.bid<=high||
         entry.bid>13||alreadyPassed.has(entry.p))return false;
-     high=entry.bid;
+     high=entry.bid;leadingSeat=entry.p;
     }
    }
    if(s.auction.length&&(
-       high!==s.bid||alreadyPassed.size!==s.passed.length||
+       high!==s.bid||leadingSeat!==s.bidder||
+       alreadyPassed.size!==s.passed.length||
        s.passed.some(p=>!alreadyPassed.has(p))))return false;
   }
+  // Passing permanently excludes a seat from this auction. Restoring an
+  // impossible turn or contract owner can otherwise dead-end the game.
+  if(s.bidder!==null&&s.passed.includes(s.bidder))return false;
+  if(s.phase==='bid'&&s.passed.includes(s.turn))return false;
   // Optional for pre-upgrade saves: earlier Tarneeb sessions tracked
   // only team totals and cannot reconstruct individual winners.
   if(s.personalTricks!==undefined&&(
@@ -1259,8 +1266,13 @@ function validSaved(s){
   // Auction-phase saves cannot already have a trump suit. The current
   // contract and bidder are either both unset, or both established.
   if(s.phase==='bid'&&(
-     s.trump!==null||(s.bid===6)!==(s.bidder===null)))return false;
-  if(s.phase==='trump'&&s.trump!==null)return false;
+     s.trump!==null||(s.bid===6)!==(s.bidder===null)||
+     s.bid===13||(s.bidder!==null&&s.passed.length===3)))return false;
+  // Bid thirteen ends the auction immediately; three passed opponents
+  // also close an auction with a standing bidder. A persisted trump-choice
+  // phase cannot be entered before a real bid has been made.
+  if(s.phase==='trump'&&(
+     s.trump!==null||s.bidder===null||s.bid<7))return false;
   if(['roundEnd','over'].includes(s.phase)&&(taken!==13||!s.history.length))return false;
   let last=0,totals=[0,0];
   for(const row of s.history){
@@ -1272,7 +1284,9 @@ function validSaved(s){
       !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer)||
       !Array.isArray(row.delta)||row.delta.length!==2||!row.delta.every(integer)||
       !C.suits.includes(row.trump)||
-      !(row.scoringRule===undefined||row.scoringRule==='individual-13-v2'))return false;
+      !(row.scoringRule===undefined||
+        row.scoringRule==='individual-13-v2'||
+        row.scoringRule==='individual-13-v3'))return false;
    if(row.personalTricks!==undefined&&(
       !Array.isArray(row.personalTricks)||row.personalTricks.length!==4||
       !row.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
@@ -1281,12 +1295,15 @@ function validSaved(s){
    // Recompute every recorded contract independently of persisted deltas.
    const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
    if(w>=row.bid)delta[team]=w===13?(
-     row.scoringRule==='individual-13-v2'?fullSweepPoints(row,team):
+     (row.scoringRule==='individual-13-v2'||
+      row.scoringRule==='individual-13-v3')?fullSweepPoints(row,team):
      (row.bid===13?26:16)):w;
    else{
-    delta[team]=row.bid===13?-16:-row.bid;
+    // Preserve historical -16 from v2/legacy rows; new v3 rounds use -13.
+    delta[team]=row.bid===13&&row.scoringRule!=='individual-13-v3'?-16:-row.bid;
     delta[other]=row.tricks[other]===13?(
-      row.scoringRule==='individual-13-v2'?fullSweepPoints(row,other):16
+      (row.scoringRule==='individual-13-v2'||
+       row.scoringRule==='individual-13-v3')?fullSweepPoints(row,other):16
     ):row.tricks[other];
    }
    totals=totals.map((score,i)=>score+delta[i]);
@@ -2518,7 +2535,7 @@ const readyRules={
  '400':'الكبة طرنيب دائمًا. كل لاعب يطلب من ٢ إلى ١٣. الحد الأدنى الشخصي ٣ عند رصيد ٣٠، و٤ عند ٤٠، و٥ عند ٥٠؛ والحد الأدنى لمجموع الطلبات ١١ ثم ١٢ أو ١٣ أو ١٤ بحسب أعلى رصيد. دون الحد تعاد القسمة. قيمة طلب ٢–٤ كما هي؛ ٥–٨ مضاعفة؛ ٩ تساوي ٢٧؛ و١٠–١٣ تساوي ٤٠. عند رصيد ٣٠ فأكثر تصبح قيمة ٥ و٦ كما هي. تحقق طلبك لتكسب قيمته وإلا تخصم. الفوز: ٤١ لأحد الشريكين والآخر فوق الصفر؛ تحقق الفريقين معًا تعادل.',
  basra:'أنت والكمبيوتر، أربع أوراق لكل لاعب. طابق الرتبة أو مجموع الأرقام؛ الآس ١، والبنت والملك يؤخذان بمثلهما فقط. الولد و٧ الديناري يجمعان الطاولة. تؤخذ تلقائيًا أكبر مجموعة قانونية، وتظهر قبل التأكيد. إفراغ الطاولة باصرة +١٠ باستثناء الولد؛ ٧ الديناري يحتسب باصرة إن كان مجموع الأرقام ١٠ أو أقل. آخر آخذ يأخذ الباقي دون باصرة. الأغلبية ٣٠، وكل آس وولد ١، و٢ السنك ٢، و١٠ الديناري ٣. تعادل ٢٦–٢٦ يؤجل مكافأة الأغلبية فقط. أول رصيد منفرد عند ١٢١ يفوز.',
  spider:'العنكبوت بنوع واحد: ١٠ أعمدة و١٠٤ أوراق. انقل ورقة مكشوفة أو سلسلة متتابعة هابطة إلى ورقة أعلى بواحد، أو إلى عمود فارغ. الآس أدنى رتبة. السلسلة الكاملة من K إلى A تزال تلقائيًا؛ أكمل ثماني سلاسل للفوز. لديك خمسة توزيعات، ورقة لكل عمود؛ لا توزيع مع عمود فارغ. التراجع متاح دون حد ثابت لعدد الحركات، مع مراعاة مساحة الحفظ المحلية. يوجد تحدي تدريب محلي اختياري مدته عشر دقائق مع عداد وختام مبكر، ولا يمثل منافسة جواكر الرسمية أو احتساب نقاطها. التوزيعات عشوائية ولا نضمن قابلية كل توزيع للحل.',
- tarneeb:'فريقك أنت وليان. اختر عدد اللمات مباشرة من ٧ إلى ١٣، والطلب ١٣ هو الكبّوت. إذا مررت (باس)، تخرج من مزايدة هذه الجولة. صاحب أعلى طلب يختار الطرنيب ويبدأ. يمكنك الضغط على «قرعة الموزّع» لاختيار الموزّع الأول عشوائيًا قبل البدء، وإذا قال الجميع باس تُعاد التوزيعة تلقائيًا. اتبع نوع الورقة إن توفر. أعلى طرنيب يفوز وإلا أعلى ورقة من النوع المطلوب. النجاح يمنح عدد اللمات، والفشل يخصم الطلب ويمنح الخصم لماته. كبوت غير مطلوب: ١٦؛ كبوت مطلوب وناجح: ٢٦؛ فشل طلب ١٣: −١٦. الفوز عند ٣١ أو ٤١ أو ٦١ نقطة حسب إعداد المباراة.',
+ tarneeb:'فريقك أنت وليان. اختر عدد اللمات مباشرة من ٧ إلى ١٣، والطلب ١٣ هو الكبّوت. إذا مررت (باس)، تخرج من مزايدة هذه الجولة. صاحب أعلى طلب يختار الطرنيب ويبدأ. يمكنك الضغط على «قرعة الموزّع» لاختيار الموزّع الأول عشوائيًا قبل البدء، وإذا قال الجميع باس تُعاد التوزيعة تلقائيًا. اتبع نوع الورقة إن توفر. أعلى طرنيب يفوز وإلا أعلى ورقة من النوع المطلوب. النجاح يمنح عدد اللمات، والفشل يخصم الطلب ويمنح الخصم لماته. إذا جمع لاعب واحد اللمّات الـ١٣ بنفسه يحصل فريقه على ٢٦ نقطة، وإذا تقاسم الشريكان اللمّات الـ١٣ يحصل فريقهما على ١٦ نقطة، سواء كان الطلب ١٣ أو أقل. فشل طلب ١٣ يخصم ١٣ نقطة من فريق صاحب الطلب. الفوز عند ٣١ أو ٤١ أو ٦١ نقطة حسب إعداد المباراة.',
  trix:'أربع ممالك، وخمس طلبات لكل مملكة؛ في الكمبلكس طلبتان فقط. صاحب المملكة يختار الترتيب. شيخ الكبة −٧٥، كل بنت −٢٥، كل ديناري −١٠، كل لطش −١٥. الكمبلكس يجمع الأربع. يمكنك تدبيل الملك والبنات قبل اللعب. طلبة التركس تركيب من J حتى 2 وA؛ ترتيب النهاية يمنح ٢٠٠، ١٥٠، ١٠٠، ٥٠. أعلى مجموع يفوز. في الشراكة تجمع نقاطك ونقاط ليان.',
  domino:'سبعة أحجار لكل لاعب. يبدأ صاحب أعلى دبل به في أول جولة، ثم الفائز بالجولة السابقة. طابق أحد طرفي السلسلة. في اللعب الثنائي اسحب حتى تملك حجرًا صالحًا؛ في الشراكة مرر إن لم تستطع. نهاية اليد تكسبك نقاط أحجار الخصوم. عند الانغلاق يحسم أقل رصيد أحجار الجولة؛ التعادل بلا نقاط. الفوز عند ١٠٠. الشراكة هنا بقاعدة جمع أحجار الفريق المنافس.',
  sevens:'سبعة الديمن: أربعة لاعبين بشراكة المتقابلين و٣٢ ورقة من ٧ إلى الآس، ثماني ورقات لكل لاعب. تبدأ الجولة بمزايدة دبل/ثري، ثم يلعب حامل ٧ الديناري أولًا. رتّب تصاعديًا حتى الآس، واللعب إلزامي إن توفر؛ وإلا أعلن «جلى». أعلن «باقي ورقة» عند لعب الورقة قبل الأخيرة. يحتسب لفريق الفائز ما بيد الخصمين فقط: الآس ٢٠، الولد والبنت والشايب ١٠، والبقية صفر. إنهاء الجولة بورقة ٧ يمنح ٢٠٠ إضافية، ثم تطبّق المضاعفة. أول فريق يبلغ ٥٠٠ نقطة يفوز.',
