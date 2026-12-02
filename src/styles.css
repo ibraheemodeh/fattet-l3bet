@@ -1088,3 +1088,15 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
     font-weight:650;
   }
 }
+
+/* Game01 only: the fixed mobile sidebar dock covered the felt and trick
+ * cards while playing. The game toolbar already offers a return-to-lobby
+ * button, so free this screen space without changing other games. */
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .sidebar{
+    display:none;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] main{
+    padding-bottom:18px;
+  }
+}
