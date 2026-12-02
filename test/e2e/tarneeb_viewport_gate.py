@@ -98,6 +98,13 @@ def main():
                     return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,
                             width:r.width,height:r.height,disabled:el.disabled};
                   })""")
+                # Snapshot the smallest phone BEFORE overlap assertions. On a
+                # failure this image survives via actions/upload-artifact(always).
+                if (width,height)==(320,700):
+                    out=Path("artifacts/tarneeb-gui")
+                    out.mkdir(parents=True,exist_ok=True)
+                    page.screenshot(path=str(out/f"{channel}-auction-{width}x{height}.png"),
+                                    full_page=True)
                 assert len(bid_rects)==7, f"Expected seven Tarneeb bids at {width}: {bid_rects}"
                 # Owner-approved direct bid values. Do not regress to the 1–7
                 # presentation (the engine has always used seven through 13).
@@ -162,7 +169,7 @@ def main():
                     r["width"]>=44 and r["height"]>=44 and
                     r["left"]>=-0.5 and r["right"]<=width+0.5
                     for r in trump_rects), f"Trump choice clipped or too small at {width}: {trump_rects}"
-                if (width,height) in ((390,844),(1366,768)):
+                if (width,height) in ((320,700),(390,844),(1366,768)):
                     page.screenshot(path=str(out/f"{channel}-trump-{width}x{height}.png"),
                                     full_page=True)
                 # Complete the third real interaction: choose trump and reveal
@@ -178,7 +185,7 @@ def main():
                     f"Play phase missing from HUD at {width}")
                 assert "♠" in page.locator('[data-tarneeb-hud="trump"]').inner_text(), (
                     f"Selected spade trump not shown in HUD at {width}")
-                if (width,height) in ((390,844),(1366,768)):
+                if (width,height) in ((320,700),(390,844),(1366,768)):
                     page.screenshot(path=str(out/f"{channel}-play-{width}x{height}.png"),
                                     full_page=True)
                 assert not errors, f"JavaScript errors at {width}: {errors}"
