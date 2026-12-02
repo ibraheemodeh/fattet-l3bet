@@ -576,6 +576,40 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
     justify-self:center;
   }
 }
+
+
+/* M1 Deal/Bank mobile UX: keep four property summaries visible in a compact
+   2x2 arrangement, so the playable hand isn't buried below four empty rows.
+   At the narrowest phones (<360px) retain one column for legible card names.
+   No properties, bank totals or interactive actions are hidden. */
+@media (min-width:360px) and (max-width:650px){
+  body[data-page="game"][data-active-game="saudi-deal"] .property-tables,
+  body[data-page="game"][data-active-game="monopo-deal"] .property-tables,
+  body[data-page="game"][data-active-game="bank"] .property-tables{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  body[data-page="game"][data-active-game="saudi-deal"] .property-player,
+  body[data-page="game"][data-active-game="monopo-deal"] .property-player,
+  body[data-page="game"][data-active-game="bank"] .property-player{
+    min-width:0;
+    padding:9px;
+  }
+  body[data-page="game"][data-active-game="saudi-deal"] .property-player h3,
+  body[data-page="game"][data-active-game="monopo-deal"] .property-player h3,
+  body[data-page="game"][data-active-game="bank"] .property-player h3{
+    font-size:12px;
+    line-height:1.35;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"][data-active-game="saudi-deal"] .property-set,
+  body[data-page="game"][data-active-game="monopo-deal"] .property-set,
+  body[data-page="game"][data-active-game="bank"] .property-set{
+    min-width:0;
+    max-width:100%;
+    overflow-wrap:anywhere;
+  }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
