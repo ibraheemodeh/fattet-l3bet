@@ -98,6 +98,7 @@ test('Tarneeb scored deal IDs may start after an all-pass redeal without losing 
  Tarneeb.trump(s,s.turn,'S');
  const team=s.bidder%2;
  s.tricks=team===0?[13,0]:[0,13];
+ s.personalTricks=[0,0,0,0];s.personalTricks[s.bidder]=13;
  Tarneeb.scoreRound(s);
  assert.equal(s.phase,'roundEnd');
  assert.deepEqual(s.history.map(row=>row.round),[2]);
@@ -108,6 +109,7 @@ test('Tarneeb scored deal IDs may start after an all-pass redeal without losing 
  Tarneeb.trump(s,s.turn,'H');
  const nextTeam=s.bidder%2;
  s.tricks=nextTeam===0?[13,0]:[0,13];
+ s.personalTricks=[0,0,0,0];s.personalTricks[s.bidder]=13;
  Tarneeb.scoreRound(s);
  assert.deepEqual(s.history.map(row=>row.round),[2,3],
   'scored rounds retain strictly increasing dealt-round IDs');
