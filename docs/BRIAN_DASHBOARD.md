@@ -10,6 +10,7 @@
 - [سجل البنود الـ33](./BRIAN_33_TASKS_TRACKER.json)
 - [الدروس وقرارات براين](./BRIAN_DECISIONS_LESSONS.md)
 - [استئناف العمل في أي محادثة جديدة](./BRIAN_NEW_CHAT_HANDOFF.md)
+- [التشغيل الآلي خارج المحادثة](./BRIAN_AUTOMATION_OPERATIONS.md)
 
 ## مؤشرات القرار
 

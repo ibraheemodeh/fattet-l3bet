@@ -11,6 +11,7 @@
 يمكنك أيضاً كتابة **«براين اكمل»** إن كانت المحادثة ضمن المشروع وبقي الاتصال بالمستودع متاحاً.
 
 ## روابط المصدر الدقيقة\n\n- [اللوحة الرئيسية — ابدأ من هنا](./BRIAN_DASHBOARD.md)
+- [إعداد براين المجدول وحدوده](./BRIAN_AUTOMATION_OPERATIONS.md)
 
 - [Master plan](./BRIAN_MASTER_PLAN.md)
 - [Current state](./BRIAN_CURRENT_STATE.json)

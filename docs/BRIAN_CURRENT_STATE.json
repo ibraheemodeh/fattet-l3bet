@@ -80,5 +80,14 @@
   ],
   "lastKnownProjectFilesSha": null,
   "policy": "Treat this as a snapshot; refresh live GitHub before new work; update upon completed work, do not assume background activity",
-  "dashboard": "docs/BRIAN_DASHBOARD.md"
+  "dashboard": "docs/BRIAN_DASHBOARD.md",
+  "automation": {
+    "title": "براين — تطوير فتّة لعبت",
+    "enabled": true,
+    "schedule": "FREQ=HOURLY;INTERVAL=1",
+    "timezone": "Asia/Riyadh",
+    "firstScheduledAt": "2026-12-02T09:43:58+03:00",
+    "executionModel": "single scheduled iteration; actual GitHub tool availability is checked per run",
+    "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
+  }
 }
