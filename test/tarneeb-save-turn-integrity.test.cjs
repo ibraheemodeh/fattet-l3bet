@@ -53,3 +53,22 @@ test('Tarneeb rejects impossible auction-phase saved trump and contract state',(
  assert.equal(Tarneeb.validSaved(s),false,
   'a bidder must not exist before a bid above six');
 });
+
+test('Tarneeb saved auction cannot reassign turn or winning bid to a passed player',()=>{
+ const s=Tarneeb.create({dealer:3,rand:random});
+ Tarneeb.bid(s,0,7);
+ Tarneeb.bid(s,1,null);
+ assert.equal(s.turn,2);
+ assert.equal(Tarneeb.validSaved(JSON.parse(JSON.stringify(s))),true);
+ s.turn=1;
+ assert.equal(Tarneeb.validSaved(s),false,
+  'a player who passed cannot act again in the same auction');
+ s.turn=2;
+ s.bidder=1;
+ assert.equal(Tarneeb.validSaved(s),false,
+  'winning bidder cannot also be recorded as having passed');
+ s.bidder=0;
+ s.auction[0].p=3;
+ assert.equal(Tarneeb.validSaved(s),false,
+  'winning bidder must equal the seat of the latest raised bid');
+});
