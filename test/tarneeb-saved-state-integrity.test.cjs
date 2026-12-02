@@ -130,3 +130,24 @@ test('Tarneeb saved state rejects forged seat ownership, turn, trick order and d
   assert.equal(Tarneeb.validSaved(bad),false,'damaged historical score must be rejected');
  }
 });
+
+test('Tarneeb saved auction rejects objects, fake entries, repeated passes and non-rising bids',()=>{
+ const s=game();
+ const mutations=[
+  o=>{o.auction={length:1};},
+  o=>{o.auction=[null];},
+  o=>{o.auction=[{p:0,bid:7},{p:1,bid:7}];},
+  o=>{o.auction=[{p:0,bid:7},{p:1,bid:null},{p:1,bid:8}];},
+  o=>{o.auction=[{p:0,bid:50}];}
+ ];
+ for(const mutate of mutations){
+  const wrong=copy(s);mutate(wrong);
+  assert.equal(Tarneeb.validSaved(wrong),false,
+   'corrupted auction must not crash UI map(): '+mutate);
+ }
+ Tarneeb.bid(s,0,7);Tarneeb.bid(s,1,null);Tarneeb.bid(s,2,8);
+ assert.equal(Tarneeb.validSaved(copy(s)),true,'real increasing auction');
+ const older=copy(s);delete older.auction;
+ assert.equal(Tarneeb.validSaved(older),true,
+  'legacy saved rounds without auction transcript are still supported');
+});
