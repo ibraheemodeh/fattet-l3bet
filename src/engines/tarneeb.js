@@ -150,8 +150,13 @@ function validSaved(s){
   // Auction-phase saves cannot already have a trump suit. The current
   // contract and bidder are either both unset, or both established.
   if(s.phase==='bid'&&(
-     s.trump!==null||(s.bid===6)!==(s.bidder===null)))return false;
-  if(s.phase==='trump'&&s.trump!==null)return false;
+     s.trump!==null||(s.bid===6)!==(s.bidder===null)||
+     s.bid===13||(s.bidder!==null&&s.passed.length===3)))return false;
+  // Bid thirteen ends the auction immediately; three passed opponents
+  // also close an auction with a standing bidder. A persisted trump-choice
+  // phase cannot be entered before a real bid has been made.
+  if(s.phase==='trump'&&(
+     s.trump!==null||s.bidder===null||s.bid<7))return false;
   if(['roundEnd','over'].includes(s.phase)&&(taken!==13||!s.history.length))return false;
   let last=0,totals=[0,0];
   for(const row of s.history){
