@@ -3,7 +3,7 @@
   "project": "Fattet L3bet",
   "manager": "Brian",
   "owner": "Project owner",
-  "checkedAt": "2026-12-02",
+  "checkedAt": "2026-12-03",
   "repo": "ibraheemodeh/fattet-l3bet",
   "branch": "feature/rules-audit-50-20261126",
   "plan": "docs/BRIAN_MASTER_PLAN.md",
@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Check exact-SHA GitHub Actions for keyboard Kabbout test on 148bcd98 and Chromium/Edge/mobile/desktop. Inspect artifacts; do not claim owner UAT.",
-    "secondary": "Latest RNG correction verified directly in isolated JS 15/15 but no matching green GitHub CI. Last confirmed general CI 1344/1344 on 993ee1b1. Owner decisions bids 7-13, failed 13=-13, solo13=26, shared13=16. No Game02/main/Windows/network.",
-    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and GitHub HEAD; check matching workflow run SHA, then Chromium/Edge acceptance and HTML SOURCE_SHA."
+    "description": "Review Game01 UI screenshots and offline HTML from exact tested source f507a920; independently settle Jawaker all-pass behavior and complete owner UAT before acceptance. Confirm pending general CI and web preview without counting cancelled or merge-only runs.",
+    "secondary": "Game01 browser acceptance push 46980909150 and PR 46980923210 SUCCESS; checkout, owner HTML archive name and SOURCE_SHA.txt all pin the real feature SHA f507a920. 18 screenshots present, 17 pixel-identical to prior b496 capture; one has only 28 low-delta edge pixels. Owner labels 7–13; failed 13=-13; solo13=26, shared13=16. No Game02/main/Windows/network.",
+    "firstStepNextChat": "Inspect current GitHub HEAD and General/Web CI; continue owner UAT and rule comparison for Game01 only. Post-acceptance function audit and module split must wait for explicit owner signoff."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "KEYBOARD_KABBOUT_E2E_EXACT_SHA_BROWSER_SUCCESS_PENDING_OWNER_REVIEW",
-    "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
-    "testCommit": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
+    "status": "TARNEEB_EXACT_BRANCH_SHA_BROWSER_ACCEPTANCE_SUCCESS_PENDING_OWNER_UAT",
+    "sourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
+    "testCommit": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
     "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
-    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707993",
-    "generalCiStatusAtCheck": "SUCCESS_ON_PR_MERGE_SHA_D2EB342F",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923129",
+    "generalCiStatusAtCheck": "IN_PROGRESS_ON_F507A920_PR_RUN_46980923129",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Validated non-callable RNG before random dealer selection; explicit invalid RNG no longer falls back to Math.random; four dealer seats tested. Prior atomic shuffle/deal fix retained.",
-    "browserAcceptanceStatus": "SUCCESS_ON_148BCD98_CHROMIUM_EDGE",
+    "change": "Corrected PR browser workflow source identity: checkout actual feature head rather than synthetic PR merge; SHA stamped from git rev-parse HEAD and matched against expected SHA; two regression tests guard workflow source provenance.",
+    "browserAcceptanceStatus": "SUCCESS_ON_F507A920_PUSH_AND_PR_CHROMIUM_EDGE",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Inspect uploaded Chromium/Edge screenshots visually; verify Jawaker all-pass behavior; owner UAT approval. Do not start post-acceptance audit until explicit owner signoff.",
+    "next": "Review screenshots and real owner HTML UX, verify Jawaker all-pass behavior, obtain explicit owner acceptance, then separate audit and module split with exact SHA regression.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -218,16 +218,17 @@
     "directV8RngChecks": 15,
     "directV8RngFailures": 0,
     "verifiedGateEvidence": {
-      "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
-      "tarneebPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946674748",
+      "sourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
+      "tarneebPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980909150",
       "tarneebPushConclusion": "SUCCESS",
-      "tarneebPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707944",
+      "tarneebPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923210",
       "tarneebPrConclusion": "SUCCESS",
-      "prTestRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46946707993",
-      "prTestConclusion": "SUCCESS",
-      "ownerReviewArtifact": "tarneeb-owner-review-95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
+      "ownerReviewArtifact": "tarneeb-owner-review-f507a920acf37cbd8e2fd8804bf3966e7232fb56",
       "screenshotsArtifact": "tarneeb-gui-chromium-edge",
-      "note": "Tarneeb push run and artifacts have exact branch SHA 95ffb1cf; PR run artifact reports synthetic PR merge SHA d2eb342f. PR general npm test passed, but it is not literally the same SHA as the push run. Human screenshot review and owner approval remain pending."
+      "sourceFile": "dist/SOURCE_SHA.txt",
+      "htmlSha256": "1f6424c764a5ef178eec9824ca071dec1479e70691d5ec8d88d8da6be5bdda0a",
+      "screenshotReview": "18 screenshots inspected for desktop 1366 and mobile 320/390 in three phases on Chromium/Edge; 17/18 pixel-identical to prior b496 capture and 1 differs by 28 edge pixels with max RGB delta 6. This is not owner visual signoff.",
+      "note": "Both push and PR source artifacts pin true branch f507a920, unlike older synthetic PR merge SHA. Pending separate General CI and Web Preview cannot be counted successful; owner UX signoff and post-acceptance audit remain pending."
     },
     "latestTestCommit": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
     "keyboardAccessibility": {
@@ -238,8 +239,8 @@
       "artifact": "tarneeb-owner-review-148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
       "note": "Workflow tarneeb-chromium succeeded including engine, viewport, Chromium, Edge, restore and owner HTML artifact. Screenshot artifact exists but images not manually inspected. PR desktop workflow on synthetic merge was cancelled and is NOT counted."
     },
-    "latestBrowserVerifiedSourceSha": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
-    "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569692",
+    "latestBrowserVerifiedSourceSha": "f507a920acf37cbd8e2fd8804bf3966e7232fb56",
+    "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980909150",
     "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569651"
   },
   "game01LatestEvidence": {
