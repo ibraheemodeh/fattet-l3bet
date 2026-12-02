@@ -819,6 +819,11 @@ body[data-page="game"][data-active-game="tarneeb"] .center-panel{
   box-sizing:border-box;
   min-width:0;
   max-width:100%;
+  /* .table-center is a centered grid; without an explicit width its child
+     shrinks to the min-content width (~238px at 1366), turning seven bid
+     controls into 28px targets. Preserve 44px+ hit areas by giving the
+     panel an actual responsive inline size before sizing bid columns. */
+  width:min(100%,520px);
 }
 body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
   display:grid;
