@@ -132,3 +132,56 @@ test('corrupt profile name does not prevent restoration of a valid saved game',(
   'imported names cannot bypass the 24-character display limit');
  assert.deepEqual(loaded.errors,[]);
 });
+
+test('corrupt records do not crash the main screen or delete valid match history',()=>{
+ const storage=new Map(),seed=harness(storage);
+ seed.eval("createGame('tarneeb')");
+ const saved=snapshot(storage),ok={
+  id:'tarneeb',key:'completed-game-1',at:'2026-12-02T05:00:00.000Z',
+  won:true,draw:false,summary:'31 / 12'
+ };
+ saved.records=[null,12,'bad',[],{id:null,won:false},ok];
+ storage.set(KEY,JSON.stringify(saved));
+ const fixed=harness(storage);
+ assert.deepEqual(fixed.errors,[],'invalid historic results must not break home screen');
+ assert.ok(fixed.document.querySelector('[data-action="resume"]'),
+  'valid saved game must survive record recovery');
+ assert.equal(fixed.eval('data.records.length'),1,'reject only malformed entries');
+ assert.equal(fixed.eval('data.records[0].key'),'completed-game-1');
+ fixed.click('[data-page="records"]');
+ assert.equal(fixed.document.querySelectorAll('.record').length,1);
+ fixed.click('[data-page="home"]');
+ fixed.click('[data-action="resume"]');
+ assert.equal(fixed.document.body.dataset.activeGame,'tarneeb');
+ assert.deepEqual(fixed.state(),saved.active.state);
+});
+
+for(const g of catalog.filter(g=>!['chess','mines','solitaire','spider'].includes(g.engine))){
+ test('mid-match HTML reload after legal engine actions: '+String(g.index).padStart(2,'0')+' '+g.id,
+  {timeout:30000},()=>{
+   const storage=new Map(),first=harness(storage);
+   first.eval('createGame('+JSON.stringify(g.id)+')');
+   const initial=JSON.stringify(first.state());
+   for(let n=0;n<3;n++){
+    if(first.state().phase==='over')break;
+    first.eval("(function(){const s=active.state; if(s.phase==='roundEnd') ENGINES[s.kind].next(s); else ENGINES[s.kind].bot(s); after();})()");
+    assert.deepEqual(first.errors,[],'DOM error after move '+n+' '+g.id);
+    assert.ok(!first.document.querySelector('.empty-state h2')?.textContent.includes('تعذر'),
+     'table rendered recovery error after move '+n+' '+g.id);
+   }
+   const expected=first.state();
+   assert.notEqual(JSON.stringify(expected),initial,'no move was persisted '+g.id);
+   const before=snapshot(storage).active;
+   assert.equal(before.id,g.id,'wrong stored game after moves');
+   const second=harness(storage);
+   assert.deepEqual(second.errors,[],'reopened app crashed '+g.id);
+   assert.ok(second.document.querySelector('[data-action="resume"]'),
+    'no resume action after moves '+g.id);
+   second.click('[data-action="resume"]');
+   assert.deepEqual(second.state(),expected,
+    'mid-match state changed while reloading '+g.id);
+   assert.deepEqual(snapshot(storage).active,before,'resume modified persisted progress');
+   assert.ok(second.document.querySelector('.game-toolbar'),
+    'resumed mid-match table missing '+g.id);
+  });
+}
