@@ -91,10 +91,12 @@ function validSaved(s){
   // legacy saves where this optional field is absent.
   if(s.auction!==undefined){
    if(!Array.isArray(s.auction)||s.auction.length>16)return false;
-   let high=6,leadingSeat=null;
+   let high=6,leadingSeat=null,expectedTurn=(s.dealer+1)%4,closed=false;
    const alreadyPassed=new Set();
    for(const entry of s.auction){
-    if(!entry||!seat(entry.p))return false;
+    // Replay each recorded bid in the actual seat order. Previously a
+    // falsified or post-kaboot entry could pass the high-bid-only checks.
+    if(!entry||!seat(entry.p)||entry.p!==expectedTurn||closed)return false;
     if(entry.bid===null){
      if(alreadyPassed.has(entry.p))return false;
      alreadyPassed.add(entry.p);
@@ -103,11 +105,18 @@ function validSaved(s){
         entry.bid>13||alreadyPassed.has(entry.p))return false;
      high=entry.bid;leadingSeat=entry.p;
     }
+    closed=high===13||(leadingSeat!==null&&alreadyPassed.size===3)||
+      alreadyPassed.size===4;
+    if(!closed){
+     do{expectedTurn=(expectedTurn+1)%4;}
+     while(alreadyPassed.has(expectedTurn));
+    }
    }
    if(s.auction.length&&(
        high!==s.bid||leadingSeat!==s.bidder||
        alreadyPassed.size!==s.passed.length||
-       s.passed.some(p=>!alreadyPassed.has(p))))return false;
+       s.passed.some(p=>!alreadyPassed.has(p))||
+       (s.phase==='bid'?(closed||s.turn!==expectedTurn):!closed)))return false;
   }
   // Passing permanently excludes a seat from this auction. Restoring an
   // impossible turn or contract owner can otherwise dead-end the game.
