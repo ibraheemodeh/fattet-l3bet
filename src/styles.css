@@ -680,3 +680,31 @@ body[data-page="game"][data-active-game="chess"] .chess-board .square{
     line-height:1;
   }
 }
+
+/* M1 Solitaire 320px: seven tableau columns previously overflowed internally
+   and clipped the seventh exposed card, despite zero document-wide overflow.
+   Use zero-min CSS grid tracks and shrink-to-fit cards on narrow phones. */
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="solitaire"] .sol-top,
+  body[data-page="game"][data-active-game="solitaire"] .sol-columns{
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:3px;
+  }
+  body[data-page="game"][data-active-game="solitaire"] .sol-top>*,
+  body[data-page="game"][data-active-game="solitaire"] .sol-columns>*{
+    min-width:0;
+  }
+  body[data-page="game"][data-active-game="solitaire"] .solitaire-board .playing-card,
+  body[data-page="game"][data-active-game="solitaire"] .solitaire-board .card-back,
+  body[data-page="game"][data-active-game="solitaire"] .solitaire-board .empty-pile{
+    box-sizing:border-box;
+    min-width:0;
+    max-width:100%;
+  }
+  body[data-page="game"][data-active-game="solitaire"] .solitaire-board .playing-card>b{
+    font-size:18px;
+  }
+  body[data-page="game"][data-active-game="solitaire"] .solitaire-board .card-corner{
+    font-size:10px;
+  }
+}
