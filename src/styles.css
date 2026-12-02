@@ -993,15 +993,17 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
   body[data-page="game"][data-active-game="tarneeb"] .center-panel{
     width:min(100%,196px);
   }
+  /* 320px browser geometry at the previous SHA: first bid left=62px,
+   * left-seat right=64.98px. Moving that seat 5px OUTWARD, not inward,
+   * restores >2px clearance without shrinking the 44px bid targets.
+   * Keep both seats symmetric and in the visible viewport. */
   body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{
-    right:-29px;
-    /* At 320px, 50px+padding+border touched the rightmost bid button. */
+    right:-34px;
     min-width:44px;
     padding:3px;
   }
   body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
-    left:-29px;
-    /* Symmetric left-seat fix: keep at least a 3px gap from bid 7. */
+    left:-34px;
     min-width:44px;
     padding:3px;
   }
