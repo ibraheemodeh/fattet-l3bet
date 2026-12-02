@@ -82,3 +82,67 @@ for(const c of cases)test('Game50 full human DOM victory + save/reload + exactly
  assert.deepEqual(snapshot(storage).active.state,won,'finished game changed on records page');
  assert.deepEqual(final.errors,[]);
 });
+
+/* A deliberate loss is made by clicking actual mine buttons after the first
+ * safe opening. The test oracle, not the player application, reads the mines. */
+for(const mode of [
+ {title:'classic single explosion',options:{},hits:1},
+ {title:'untimed 40-mine practice three lives',options:{variant:'jawaker-competitive'},hits:3},
+ {title:'timed 40-mine practice three lives',options:{variant:'jawaker-timed-practice'},hits:3}
+])test('Game50 full human DOM loss + accurate lives, points and unique record: '+mode.title,
+ {timeout:60000},()=>{
+ const storage=new Map(),h=harness(storage);
+ h.eval('createGame("mines",'+JSON.stringify(mode.options)+')');
+ h.click('[data-mine="0"]');
+ const started=h.state();
+ assert.equal(started.started,true);
+ const mines=started.cells.flatMap((c,i)=>c.mine&&!c.open?[i]:[]).slice(0,mode.hits);
+ assert.equal(mines.length,mode.hits,'must have enough covered mines for a loss fixture');
+ const originalSafe=started.cells.filter(c=>c.open&&!c.mine).length;
+ for(let i=0;i<mode.hits;i++){
+  const index=mines[i];
+  assert.ok(!h.document.querySelector('[data-mine="'+index+'"]').disabled);
+  h.click('[data-mine="'+index+'"]');
+  const s=h.state();
+  assert.equal(s.cells[index].open,true,'clicked mine must open');
+  assert.equal(s.cells.filter(c=>c.open&&c.mine).length,i+1);
+  if(i<mode.hits-1){
+   assert.equal(s.phase,'play','match ended before final remaining life');
+   assert.equal(s.lives,3-(i+1));
+  }
+ }
+ const lost=h.state();
+ assert.equal(lost.phase,'over','last mine must end match');
+ assert.deepEqual(lost.winners,[],'losing does not produce winners');
+ assert.equal(lost.cells.filter(c=>c.open&&!c.mine).length,originalSafe,
+  'mine clicks must not open additional safe squares');
+ assert.equal(lost.cells.filter(c=>c.open&&c.mine).length,mode.hits);
+ if(mode.hits===3){
+  assert.equal(lost.lives,0);
+  assert.equal(lost.hits,3);
+  assert.equal(lost.opened,originalSafe);
+  assert.equal(lost.score,10*originalSafe-300,'three explosions should subtract 300');
+  if(mode.options.variant==='jawaker-timed-practice'){
+   assert.equal(lost.totalScore,lost.score+lost.timeBonus);
+   assert.equal(lost.timeBonus,lost.timeRemaining);
+  }
+ }
+ assert.equal(snapshot(storage).records.length,1,'loss should be recorded only once');
+ assert.equal(snapshot(storage).records[0].won,false);
+ assert.equal(snapshot(storage).records[0].draw,false);
+ assert.match(h.document.querySelector('.result-panel h2').textContent,/خلصت المباراة/);
+ assert.equal(h.document.querySelector('[data-mine="'+mines.at(-1)+'"]').disabled,true,
+  'all cells must be disabled after defeat');
+ h.eval('render();render();save()');
+ assert.equal(snapshot(storage).records.length,1,'render must never duplicate the loss');
+ const cold=harness(storage);
+ assert.deepEqual(cold.errors,[],'reopen after a loss failed');
+ assert.equal(cold.document.querySelector('[data-action="resume"]'),null,
+  'finished loss must not be offered as active game');
+ cold.click('[data-page="records"]');
+ assert.equal(cold.document.querySelectorAll('.record').length,1);
+ assert.match(cold.document.querySelector('.record .result').textContent,/خسارة/);
+ assert.deepEqual(snapshot(storage).active.state,lost,'reloading lost the last terminal state');
+ assert.deepEqual(h.errors,[]);
+ assert.deepEqual(cold.errors,[]);
+});
