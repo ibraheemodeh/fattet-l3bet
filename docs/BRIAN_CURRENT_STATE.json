@@ -129,7 +129,7 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Inspect successful exact-branch-SHA Tarneeb browser screenshot artifact and owner HTML, review UX with owner and unresolved Jawaker all-pass parity; do not set fullAccepted before owner approval and subsequent code audit.",
+    "description": "Check exact-SHA GitHub Actions for keyboard Kabbout test on 148bcd98 and Chromium/Edge/mobile/desktop. Inspect artifacts; do not claim owner UAT.",
     "secondary": "Latest RNG correction verified directly in isolated JS 15/15 but no matching green GitHub CI. Last confirmed general CI 1344/1344 on 993ee1b1. Owner decisions bids 7-13, failed 13=-13, solo13=26, shared13=16. No Game02/main/Windows/network.",
     "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and GitHub HEAD; check matching workflow run SHA, then Chromium/Edge acceptance and HTML SOURCE_SHA."
   },
@@ -192,7 +192,7 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "EXACT_SOURCE_NODE_CHROMIUM_EDGE_GATES_PASSED_OWNER_UAT_PENDING",
+    "status": "KEYBOARD_KABBOUT_E2E_ADDED_PENDING_EXACT_SHA_CI",
     "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
     "testCommit": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
     "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
@@ -201,10 +201,10 @@
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
     "change": "Validated non-callable RNG before random dealer selection; explicit invalid RNG no longer falls back to Math.random; four dealer seats tested. Prior atomic shuffle/deal fix retained.",
-    "browserAcceptanceStatus": "SUCCESS_ON_EXACT_BRANCH_SHA_95FFB1CF",
+    "browserAcceptanceStatus": "PENDING_ON_148BCD98",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Download and inspect screenshot artifacts; owner human UX acceptance and unresolved Jawaker all-pass parity; then post-acceptance audit and modularization on final same SHA.",
+    "next": "Verify new keyboard-only Enter bid test and complete Tarneeb Chromium/Edge acceptance on 148bcd98; inspect screenshots, owner UX signoff and all-pass rule; then post-signoff audit.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -228,6 +228,12 @@
       "ownerReviewArtifact": "tarneeb-owner-review-95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
       "screenshotsArtifact": "tarneeb-gui-chromium-edge",
       "note": "Tarneeb push run and artifacts have exact branch SHA 95ffb1cf; PR run artifact reports synthetic PR merge SHA d2eb342f. PR general npm test passed, but it is not literally the same SHA as the push run. Human screenshot review and owner approval remain pending."
+    },
+    "latestTestCommit": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
+    "keyboardAccessibility": {
+      "testSha": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
+      "scope": "Playwright mobile 390x844: focus 13 Kabbout bid and press Enter, then existing assertions verify trump transition",
+      "result": "COMMITTED_NOT_YET_VERIFIED_IN_CI"
     }
   },
   "game01LatestEvidence": {
