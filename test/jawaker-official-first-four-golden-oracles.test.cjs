@@ -49,6 +49,9 @@ test('J01: exhaustive independent team scoring oracle for 7..13 bids and 0..13 t
   const s=Tarneeb.create({target:61,rand});
   s.bidder=bidder;s.bid=bid;
   s.tricks=bidder===0?[won,13-won]:[13-won,won];
+  // The 26-point sweep requires one player to take all thirteen tricks.
+  // Shared team sweeps are worth 16; set individual counts explicitly.
+  if(won===13&&bid===13)s.personalTricks=bidder===0?[13,0,0,0]:[0,13,0,0];
   const expected=[0,0],other=1-bidder;
   if(won>=bid)expected[bidder]=won===13?(bid===13?26:16):won;
   else {
