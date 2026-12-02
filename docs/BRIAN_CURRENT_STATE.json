@@ -192,7 +192,7 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "KEYBOARD_KABBOUT_E2E_ADDED_PENDING_EXACT_SHA_CI",
+    "status": "KEYBOARD_KABBOUT_E2E_EXACT_SHA_BROWSER_SUCCESS_PENDING_OWNER_REVIEW",
     "sourceSha": "95ffb1cfeb3c0b01f758a89c70129f1ea17395ec",
     "testCommit": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
     "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
@@ -201,10 +201,10 @@
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
     "change": "Validated non-callable RNG before random dealer selection; explicit invalid RNG no longer falls back to Math.random; four dealer seats tested. Prior atomic shuffle/deal fix retained.",
-    "browserAcceptanceStatus": "PENDING_ON_148BCD98",
+    "browserAcceptanceStatus": "SUCCESS_ON_148BCD98_CHROMIUM_EDGE",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify new keyboard-only Enter bid test and complete Tarneeb Chromium/Edge acceptance on 148bcd98; inspect screenshots, owner UX signoff and all-pass rule; then post-signoff audit.",
+    "next": "Inspect uploaded Chromium/Edge screenshots visually; verify Jawaker all-pass behavior; owner UAT approval. Do not start post-acceptance audit until explicit owner signoff.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -233,8 +233,14 @@
     "keyboardAccessibility": {
       "testSha": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
       "scope": "Playwright mobile 390x844: focus 13 Kabbout bid and press Enter, then existing assertions verify trump transition",
-      "result": "COMMITTED_NOT_YET_VERIFIED_IN_CI"
-    }
+      "result": "CI_SUCCESS_EXACT_SHA_148BCD98",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569692",
+      "artifact": "tarneeb-owner-review-148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
+      "note": "Workflow tarneeb-chromium succeeded including engine, viewport, Chromium, Edge, restore and owner HTML artifact. Screenshot artifact exists but images not manually inspected. PR desktop workflow on synthetic merge was cancelled and is NOT counted."
+    },
+    "latestBrowserVerifiedSourceSha": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
+    "latestBrowserVerifiedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569692",
+    "latestWebPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46966569651"
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
