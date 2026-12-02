@@ -1,0 +1,434 @@
+{
+  "schemaVersion": "1.0",
+  "manager": "Brian",
+  "project": "Fattet L3bet",
+  "snapshotDate": "2026-12-02",
+  "sourceFile": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+  "counts": {
+    "total": 33,
+    "DONE_LOCAL": 8,
+    "PARTIAL": 18,
+    "NOT_DONE": 2,
+    "DEFERRED": 5
+  },
+  "statusMeaning": {
+    "DONE_LOCAL": "Local only; does not imply full Jawaker parity",
+    "PARTIAL": "Some evidence but unfulfilled criteria",
+    "NOT_DONE": "Missing acceptance proof",
+    "DEFERRED": "Out of current Web-first scope"
+  },
+  "tasks": [
+    {
+      "number": 1,
+      "name": "CI وGitHub Actions",
+      "status": "DONE_LOCAL",
+      "workstream": "P00",
+      "exitCriteria": "Current tested code and release CI success with security audit and source SHA match",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 2,
+      "name": "مطابقة قوانين 50 لعبة مع جواكر",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "50 official-rules source comparisons and all delta classifications closed or blocked with explicit exception",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 3,
+      "name": "تدقيق التدبيل في تركس",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Trix doubling variants legal and scoring edge tests pass both browsers",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 4,
+      "name": "فروقات البلوت",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Baloot bidding, projects, scoring and outcomes independently validated",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 5,
+      "name": "قواعد الهاند",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Hand variants, team and solo initial deal, melding, joker use, endings proven",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 6,
+      "name": "الكونكان والبناكل",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Concan and Banakil official-rule gaps resolved and tested",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 7,
+      "name": "تركس وكسرة",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Trix and Kasra all variants official and special-case parity verified",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 8,
+      "name": "الداما والطاولة والمحبوسة",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Dama, Mahbooseh, Tawla31 and Shesh scoring, movement and rare case confirmed",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Tawla31 Issue #49"
+      ],
+      "nextAction": "Resolve Issue #49 and final comparison",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 9,
+      "name": "الدومينو والروندة",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Domino and Ronda stock, closure, team and scores verified",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 10,
+      "name": "سعودي ديل ومونوبو ديل وبنك الحظ",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Deal variants and Bank El Haz interactions, hand conservation and scores verified",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 11,
+      "name": "أونو وأونو بلس",
+      "status": "DONE_LOCAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "OONO and Plus all seating and rules verified on Chrome and Edge",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 12,
+      "name": "سوليتير وسبايدر",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Solitaire and Spider finish, scoring, timer, moves, undo, UI accepted",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 13,
+      "name": "الحية والسلم",
+      "status": "DONE_LOCAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Snakes rules, start, powers, finishes, visual audit approved",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 14,
+      "name": "كاسحة الألغام",
+      "status": "DONE_LOCAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "Mines all modes opening, bombs, timer, points and end test approved",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 15,
+      "name": "إصلاح كافة فروقات الألعاب",
+      "status": "PARTIAL",
+      "workstream": "P01/P02",
+      "exitCriteria": "All confirmed rules deviations fixed with regression fixtures and issues",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 16,
+      "name": "اختبارات محركات 50 لعبة",
+      "status": "DONE_LOCAL",
+      "workstream": "P03",
+      "exitCriteria": "Every 50 catalog game has independent and integration engine test evidence",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 17,
+      "name": "مباريات كاملة",
+      "status": "PARTIAL",
+      "workstream": "P03",
+      "exitCriteria": "Complete match and rare-case tests across each game with valid final outcome",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 18,
+      "name": "اختبارات HTML في المتصفحات",
+      "status": "PARTIAL",
+      "workstream": "P03",
+      "exitCriteria": "Browser E2E action flows for 50/50 without console errors and with screenshots",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 19,
+      "name": "الحفظ والاستعادة",
+      "status": "PARTIAL",
+      "workstream": "P03",
+      "exitCriteria": "All 50 games + variants save/reload/recover after moves and corrupt data test pass",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Expand from 118/118 successful HTML reload tests to old-save migrations and crash recovery",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 20,
+      "name": "كل أحجام الشاشات",
+      "status": "PARTIAL",
+      "workstream": "P04",
+      "exitCriteria": "Mobile and desktop screen widths incl touch and physical UAT approved",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 21,
+      "name": "تصميم GUI",
+      "status": "PARTIAL",
+      "workstream": "P04",
+      "exitCriteria": "Original consistent GUI, accessible feedback and readable cards accepted",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 22,
+      "name": "اختبار بشري نهائي",
+      "status": "NOT_DONE",
+      "workstream": "P04",
+      "exitCriteria": "Human user acceptance signed for 50/50 game flows with fixed blocking defects",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Human/owner signoff"
+      ],
+      "nextAction": "Perform 50-game human visual play acceptance",
+      "owner": "Brian + owner",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 23,
+      "name": "الأداء والاستقرار",
+      "status": "PARTIAL",
+      "workstream": "P05/P10",
+      "exitCriteria": "Web stability, CPU/memory metrics, load test and limits established",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 24,
+      "name": "الأمان",
+      "status": "PARTIAL",
+      "workstream": "P05/P10",
+      "exitCriteria": "Dependency, license, content, storage and backend security review green",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 25,
+      "name": "نسخة HTML النهائية",
+      "status": "DONE_LOCAL",
+      "workstream": "P05",
+      "exitCriteria": "Standalone tested HTML built, downloadable and user-approved",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 26,
+      "name": "نشر GitHub Pages",
+      "status": "DONE_LOCAL",
+      "workstream": "P05",
+      "exitCriteria": "Github Pages correctly shows source SHA, smoke check, rollback verified",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 27,
+      "name": "سجل قبول 50 لعبة",
+      "status": "DONE_LOCAL",
+      "workstream": "P00",
+      "exitCriteria": "50 evidence records audited against same-source CI and dates",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 28,
+      "name": "اعتماد Web النهائي",
+      "status": "NOT_DONE",
+      "workstream": "P05",
+      "exitCriteria": "Explicit owner M1 Web sign-off; rule and visual exceptions resolved",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Human/owner signoff"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian + owner",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 29,
+      "name": "اللعب الشبكي",
+      "status": "DEFERRED",
+      "workstream": "P06/P07/P08",
+      "exitCriteria": "Authorized authoritative multiplayer for each applicable player-count variant",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Owner approval after M1"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 30,
+      "name": "الأمان الشبكي",
+      "status": "DEFERRED",
+      "workstream": "P06/P07/P08",
+      "exitCriteria": "Server-side security, rate-limits, permissions, session tamper/reconnect tests",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Owner approval after M1"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 31,
+      "name": "الخادم والنشر الشبكي",
+      "status": "DEFERRED",
+      "workstream": "P06/P07/P08",
+      "exitCriteria": "Hosted backend, backups, observability, recovery and rollback drills",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Owner approval after M1"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 32,
+      "name": "تطبيق Windows",
+      "status": "DEFERRED",
+      "workstream": "P09",
+      "exitCriteria": "Windows artifact after M1, installer and security/signing acceptance",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Owner approval after M1"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    },
+    {
+      "number": 33,
+      "name": "الحسابات والهواتف",
+      "status": "DEFERRED",
+      "workstream": "P06/P07/P08",
+      "exitCriteria": "Accounts and mobile apps after M1/M2 with device/store testing and privacy",
+      "evidenceSource": "docs/33_TASK_EXECUTION_BOARD_20261201.md",
+      "blockers": [
+        "Owner approval after M1"
+      ],
+      "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
+      "owner": "Brian",
+      "lastVerifiedAt": null
+    }
+  ]
+}

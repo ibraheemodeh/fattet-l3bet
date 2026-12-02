@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "project": "Fattet L3bet",
+  "manager": "Brian",
+  "owner": "Project owner",
+  "checkedAt": "2026-12-02",
+  "repo": "ibraheemodeh/fattet-l3bet",
+  "branch": "feature/rules-audit-50-20261126",
+  "plan": "docs/BRIAN_MASTER_PLAN.md",
+  "handoff": "docs/BRIAN_NEW_CHAT_HANDOFF.md",
+  "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
+  "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
+  "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
+  "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
+  "testedEvidence": {
+    "persistence": {
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011630",
+      "result": "SUCCESS",
+      "passing": 118,
+      "total": 118
+    },
+    "webRelease": {
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
+      "result": "SUCCESS"
+    },
+    "general": {
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855",
+      "result": "SUCCESS"
+    }
+  },
+  "summary": {
+    "games": {
+      "games": 50,
+      "offlineAccepted": 50,
+      "fullAccepted": 0,
+      "humanUXSignoff": 0
+    },
+    "taskCounts": {
+      "total": 33,
+      "DONE_LOCAL": 8,
+      "PARTIAL": 18,
+      "NOT_DONE": 2,
+      "DEFERRED": 5
+    },
+    "mainMerged": false,
+    "prDraft": true,
+    "milestone": "M1_WEB_LOCAL_IN_PROGRESS",
+    "fullProjectComplete": false
+  },
+  "openIssues": [
+    {
+      "number": 49,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/49",
+      "title": "Tawla31 six-point rare closure finishing rule",
+      "status": "BLOCKED_RULE_VERIFICATION"
+    }
+  ],
+  "nextAction": {
+    "priority": "P1",
+    "kind": "rule_oracle_gap",
+    "game": 40,
+    "task": 8,
+    "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
+    "secondary": "Perform human UAT checklist 50/50 and investigate official rule mismatches",
+    "firstStepNextChat": "Check live branch SHA, latest CI and Issue #49 before editing"
+  },
+  "constraints": [
+    "Web HTML/local first",
+    "No main merge",
+    "No Windows editing until owner Web approval",
+    "No multiplayer deployment until M1",
+    "Do not claim 50 fullAccepted",
+    "No self-starting new chat or continuing indefinitely without an active session"
+  ],
+  "lastKnownProjectFilesSha": null,
+  "policy": "Treat this as a snapshot; refresh live GitHub before new work; update upon completed work, do not assume background activity"
+}
