@@ -57,8 +57,8 @@ test('M1 backup: confirmed import restores mid-game session, results, profile an
  next.click('[data-action="resume"]');
  assert.equal(next.document.body.dataset.activeGame,'tarneeb');
  assert.deepEqual(next.state(),expected.active.state);
- assert.deepEqual(next.eval('data.records'),expected.records);
- assert.deepEqual(next.eval('data.favorites'),expected.favorites);
+ assert.deepEqual(JSON.parse(next.eval('JSON.stringify(data.records)')),expected.records);
+ assert.deepEqual(JSON.parse(next.eval('JSON.stringify(data.favorites)')),expected.favorites);
  assert.deepEqual(next.errors,[]);
 });
 test('M1 backup: cancel and malformed, unsupported or oversized imports never erase current game',async()=>{
