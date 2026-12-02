@@ -14,11 +14,11 @@
   "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
   "testedEvidence": {
     "persistence": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
       "result": "SUCCESS",
       "passing": 138,
       "total": 138,
-      "sourceSha": "bd32ee180bb2d6b684485c8ba23b7e75987737c2"
+      "sourceSha": "fdd94104f80847af618768f7979c4866c7418964"
     },
     "webRelease": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
@@ -79,7 +79,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Latest Game50 fix fdd94104 passed 45/45 dedicated tests, Chromium & Edge; check full DOM persistence and Web Preview/general CI on same SHA; then resume Jawaker official rule audit",
+    "secondary": "Game50 browser and 45/45 tests green on fdd94104; all-50 persistence 138/138 also green on the same code SHA. Verify queued general and Web Preview release, then inspect next actual game rule/UX defect.",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -106,8 +106,9 @@
     "sha": "fdd94104f80847af618768f7979c4866c7418964",
     "description": "Game50 new sessions reset flag selection; six end-to-end DOM paths checked by Game50 CI; entire web release and general suite pending",
     "persistence": {
-      "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973"
+      "status": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
+      "passing": 138
     },
     "game50": {
       "status": "SUCCESS",

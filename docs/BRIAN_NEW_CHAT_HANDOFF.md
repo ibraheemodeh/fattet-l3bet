@@ -58,3 +58,7 @@ Commit `da5793b4ed0beb7a12bfb710dbb850198b5b66e4`: [44/44 فحصًا ناجحً�
 ## Game50 — تصحيح وضع الأعلام بعد إعادة اللعب
 
 Commit `fdd94104f80847af618768f7979c4866c7418964`: يعيد وضع الكشف تلقائيًا عند إنشاء مباراة كاسحة ألغام جديدة. [45/45 اختبارًا ناجحًا، بما فيها 6 اختبارات من واجهة HTML، وChromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734). لا ترفع الاعتماد النهائي؛ تحقق من [بوابة الحفظ العامة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973) و[Web Preview](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746800) على نفس SHA.
+
+## تحقق الحفظ على أحدث إصلاح Game50
+
+[138/138 اختبارًا ناجحًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973) على SHA `fdd94104f80847af618768f7979c4866c7418964` نفسه الذي اجتاز [Game50 Chromium/Edge + 45/45](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734). النشر العام واختبارات المشروع العامة ما زالت تحتاج التأكد من GitHub؛ لا تُرقّ الاعتماد النهائي تلقائيًا.

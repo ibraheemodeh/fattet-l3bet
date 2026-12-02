@@ -259,7 +259,14 @@
       "blockers": [],
       "nextAction": "Expand from 118/118 successful HTML reload tests to old-save migrations and crash recovery",
       "owner": "Brian",
-      "lastVerifiedAt": null
+      "lastVerifiedAt": null,
+      "latestPersistenceEvidence": {
+        "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
+        "pass": 138,
+        "total": 138,
+        "scope": "DOM save and reload, not hardware/production UAT"
+      }
     },
     {
       "number": 20,
