@@ -211,6 +211,11 @@ function validSaved(s){
       totals.some((v,i)=>v!==row.scores[i]))return false;
    last=row.round;
   }
+  // A scored round is recorded exactly when the current deal finishes.
+  // In an ongoing deal, its number must be newer than every scored row.
+  // Otherwise a forged saved round counter could misrepresent a finished
+  // game or reuse a previously scored round as an active auction.
+  if(['roundEnd','over'].includes(s.phase)?last!==s.round:last>=s.round)return false;
   if(totals.some((n,i)=>n!==s.scores[i]))return false;
   if(s.phase==='over'){
    if(!s.scores.some(n=>n>=s.target))return false;
