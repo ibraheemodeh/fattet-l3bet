@@ -11,7 +11,7 @@ function seededMatch(){
  return {h,storage,expected:JSON.parse(storage.get(KEY))};
 }
 function fauxFile(text,size=text.length){
- return '{size:'+size+',text:()=>Promise.resolve('+JSON.stringify(text)+'}';
+ return '{size:'+size+',text:()=>Promise.resolve('+JSON.stringify(text)+')}';
 }
 async function chooseImport(h,text,size=text.length){
  return h.eval('readBackup('+fauxFile(text,size)+')');
