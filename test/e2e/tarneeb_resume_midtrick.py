@@ -96,13 +96,36 @@ def main():
             check(len(after["hands"][0])==12,
                   "Resume/bot activity altered human's remaining hand")
             check(not errors,"JavaScript errors after resume: "+repr(errors))
+            page.close()
+
+            # Malformed imported/localStorage data must never enter the bot
+            # loop or discard previously earned match results. Test it in a
+            # fresh browser context through the real app's restoreData.
+            damaged=json.loads(saved)
+            damaged["records"]=[{
+                "id":"tarneeb","key":"previous-result",
+                "at":"2026-12-01T12:00:00.000Z","won":True,
+                "draw":False,"summary":"7 / 0"
+            }]
+            damaged["active"]["state"]["hands"][1]=None
+            bad_json=json.dumps(damaged,ensure_ascii=False)
+            page,errors=open_page(browser,html,bad_json)
+            check(page.locator('[data-action="resume"]').count()==0,
+                  "Corrupt Tarneeb session incorrectly offered as resumable")
+            page.locator('[data-page="records"]').first.click()
+            check(page.locator('.records-list .record').count()==1,
+                  "Corrupted session must not wipe valid historical results")
+            check(not errors,"JavaScript errors with corrupt saved game: "+repr(errors))
+            page.close()
+
             print(json.dumps({"Tarneeb mid-trick resume":"PASS",
                               "browser":channel,"saved_phase":before["phase"],
                               "saved_turn":before["turn"],
                               "cards_after_resume":len(after["hands"][0]),
-                              "completed_tricks":sum(after["tricks"])},
+                              "completed_tricks":sum(after["tricks"]),
+                              "corrupted_save_rejected":True,
+                              "prior_records_preserved":True},
                              ensure_ascii=False))
-            page.close()
         finally:
             browser.close()
 
