@@ -13,7 +13,7 @@ test('M1 Chess: both clocks are accessible and running white clock is highlighte
  assert.equal(clocks.length,2);
  assert.equal(clocks[0].getAttribute('aria-label'),'الوقت المتبقي للأبيض');
  assert.equal(clocks[1].getAttribute('aria-label'),'الوقت المتبقي للأسود');
- assert.match(clocks[0].textContent,/10:00/);
+ assert.match(clocks[0].textContent,/♔ (?:09:\d{2}|10:00)/,'white timed clock must display a legal running mm:ss value');
  assert.match(clocks[1].textContent,/10:00/);
  assert.equal(clocks[0].classList.contains('active-clock'),true);
  assert.equal(clocks[1].classList.contains('active-clock'),false);
