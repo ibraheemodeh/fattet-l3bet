@@ -46,6 +46,9 @@ def main():
                       setItem:(k,v)=>cache.set(k,String(v))
                     }
                   });
+                  // Keep the human at the first auction turn for geometry QA.
+                  let seed=99999;
+                  Math.random=()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296};
                 }""")
                 page.set_content(html,wait_until="load")
                 page.locator('[data-launch="tarneeb"]').first.click()
@@ -80,12 +83,52 @@ def main():
                 assert all(card["left"]>=-0.5 and card["right"]<=width+0.5
                            and card["width"]>0 and card["height"]>0 and card["visible"]
                            for card in result["cardBounds"]), f"Card hidden or clipped at {width}: {result}"
-                assert not errors, f"JavaScript errors at {width}: {errors}"
+                # The general page-overflow check used to miss tiny, difficult-to-tap
+                # bids on phones. Verify all seven auction buttons are on-screen,
+                # distinct, and usable with a finger before leaving the bid stage.
+                bid_rects=page.evaluate("""() => [...document.querySelectorAll(
+                  '.tarneeb-bid-options [data-bid]')].map(el=>{
+                    const r=el.getBoundingClientRect();
+                    return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,
+                            width:r.width,height:r.height,disabled:el.disabled};
+                  })""")
+                assert len(bid_rects)==7, f"Expected seven Tarneeb bids at {width}: {bid_rects}"
+                assert all(r["width"]>=43.5 and r["height"]>=44 and
+                           r["left"]>=-0.5 and r["right"]<=width+0.5 and
+                           r["bottom"]>r["top"] for r in bid_rects), (
+                    f"Tarneeb auction controls too small or clipped at {width}: {bid_rects}")
+                for i,a in enumerate(bid_rects):
+                    for b in bid_rects[i+1:]:
+                        overlap_x=min(a["right"],b["right"])-max(a["left"],b["left"])
+                        overlap_y=min(a["bottom"],b["bottom"])-max(a["top"],b["top"])
+                        assert overlap_x<0.5 or overlap_y<0.5, (
+                            f"Overlapping Tarneeb bid buttons at {width}: {a} / {b}")
                 if (width,height) in ((390,844),(1366,768)):
                     out=Path("artifacts/tarneeb-gui")
                     out.mkdir(parents=True,exist_ok=True)
-                    page.screenshot(path=str(out/f"{channel}-{width}x{height}.png"),full_page=True)
-                findings.append({"viewport":f"{width}x{height}","result":"PASS"})
+                    page.screenshot(path=str(out/f"{channel}-auction-{width}x{height}.png"),
+                                    full_page=True)
+                page.locator('.tarneeb-bid-options [data-bid="13"]').first.click()
+                check_phase=page.evaluate("""() => {
+                  const saved=localStorage.getItem('fattet-l3bet-v1');
+                  return saved?JSON.parse(saved).active.state.phase:null;
+                }""")
+                assert check_phase=="trump", f"Kabbout did not open trump choice at {width}: {check_phase}"
+                trump_rects=page.evaluate("""() => [...document.querySelectorAll(
+                  '.suit-options [data-trump]')].map(el=>{
+                    const r=el.getBoundingClientRect();
+                    return {left:r.left,right:r.right,width:r.width,height:r.height};
+                  })""")
+                assert len(trump_rects)==4 and all(
+                    r["width"]>=44 and r["height"]>=44 and
+                    r["left"]>=-0.5 and r["right"]<=width+0.5
+                    for r in trump_rects), f"Trump choice clipped or too small at {width}: {trump_rects}"
+                if (width,height) in ((390,844),(1366,768)):
+                    page.screenshot(path=str(out/f"{channel}-trump-{width}x{height}.png"),
+                                    full_page=True)
+                assert not errors, f"JavaScript errors at {width}: {errors}"
+                findings.append({"viewport":f"{width}x{height}","result":"PASS",
+                                 "auction_buttons":7,"trump_buttons":4})
                 page.close()
         finally:
             browser.close()
