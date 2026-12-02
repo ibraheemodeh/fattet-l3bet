@@ -962,3 +962,14 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
     font-size:12px;
   }
 }
+
+
+/* The seven-column auction becomes less than 44px per button at 651–950px,
+ * even when the document itself has no horizontal overflow. */
+@media(min-width:651px) and (max-width:950px){
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    width:min(100%,360px);
+    gap:6px;
+  }
+}
