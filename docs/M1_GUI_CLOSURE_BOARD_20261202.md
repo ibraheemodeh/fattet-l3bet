@@ -12,7 +12,8 @@
 | لودو Game37 على 390px | **مُصلح ومنشور ومختبر**؛ لوحة 332px من شاشة 390px | [PR #57](https://github.com/ibraheemodeh/fattet-l3bet/pull/57) و[public Ludo regression #58](https://github.com/ibraheemodeh/fattet-l3bet/pull/58) | لا يثبت تطابق قوانين اللعب |
 | سعودي ديل/مونوبو ديل/بنك الحظ على 390px | **مُصلح ومنشور ومختبر**؛ 4 ملخصات ممتلكات بصفّين، ارتفاعها 181px | [PR #55](https://github.com/ibraheemodeh/fattet-l3bet/pull/55) و[PR #59](https://github.com/ibraheemodeh/fattet-l3bet/pull/59)؛ [Chrome/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46855823748) | لا يغطي تداولًا كاملاً وبطاقات نادرة |
 | الشطرنج Game36 على 320/390/560/1366 | **مُصلح ومُدمج في التطوير؛ النشر العام قيد التحقق**؛ جميع الخانات ظاهرة، ساعتان ملونتان بوضوح، أزرار 44px | [PR #60](https://github.com/ibraheemodeh/fattet-l3bet/pull/60)، [1,315 اختبارًا](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46861310891)، [Chrome/Edge screenshots](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46861310840) | الموقع العام لن يحمل إصلاح الشطرنج إلا بعد نجاح [Web publish 46862852202](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46862852202) |
-| واجهات جميع الألعاب الـ50 على 1366×768 و1920×1080 | **نجاح متصفح Chrome وEdge؛ PR الفحص غير مدموج حتى اكتمال CI** | [PR #61](https://github.com/ibraheemodeh/fattet-l3bet/pull/61)، [تشغيل فعلي: 50/50 لكل مقاس والمتصفحين](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46862318137)، 204 صور | صور البداية ليست اختبارات مبارة كاملة |
+| واجهات جميع الألعاب الـ50 على 1366×768 و1920×1080 | **مدمج في فرع الويب ومختبر آليًا (PR #61)** | [PR #61](https://github.com/ibraheemodeh/fattet-l3bet/pull/61)، [تشغيل فعلي: 50/50 لكل مقاس والمتصفحين](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46862318137)، 204 صور | صور البداية ليست اختبارات مبارة كاملة |
+| فحص عرض الجوال 320/390 لكامل المكتبة | **نجاح مركّز Chrome/Edge؛ PR #62 لم يُدمج بعد** | [PR #62](https://github.com/ibraheemodeh/fattet-l3bet/pull/62) و[Chrome/Edge CI 46863579692](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46863579692)؛ 102 صورة لكل متصفح | لا يثبت مطابقة قواعد الألعاب أو تجربة هاتف فعلي |
 | المراجعة البشرية الفعلية للواجهة على كمبيوتر وجوال | **مفتوح — 0/50 اعتماد مالك** | [مهمة الواجهة #28](https://github.com/ibraheemodeh/fattet-l3bet/issues/28) | لا يمكن أن تحل الاختبارات الآلية محل تجربة المستخدم |
 | مطابقة قواعد جواكر بالكامل لكل الـ50 | **مفتوح — 0/50 اعتماد شامل** | [Issue #34](https://github.com/ibraheemodeh/fattet-l3bet/issues/34)، [طاولة 31 #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) | واجهة سليمة لا تعني قواعد متطابقة |
 
@@ -26,8 +27,8 @@
 ## العمل التنفيذي التالي
 
 1. التأكد من النشر العام لإصلاح الشطرنج، ومقارنة البصمة مع مصدره `1a856605`.
-2. دمج فحص الكمبيوتر الشامل [PR #61](https://github.com/ibraheemodeh/fattet-l3bet/pull/61) فقط بعد نجاح الاختبارات الكاملة، ثم إعادة فحصه على النسخة المنشورة الأحدث.
-3. إضافة فحص جديد عند عرض 320px للألعاب الـ50 يراجع *المكونات الداخلية* (كالخانات والأزرار)، لا مجرد غياب تمرير أفقي.
+2. **تم دمج** فحص الكمبيوتر [PR #61](https://github.com/ibraheemodeh/fattet-l3bet/pull/61) عند Commit `238d507f9d9fab7eb93d03e0b1ee8b589b08762c` بعد **1313/1313 اختبار ناجح** ونجاح متصفحي Chrome/Edge؛ إعادة التأكد من آخر نسخة منشورة بعد إصلاح الشطرنج ما تزال مطلوبة.
+3. [PR #62](https://github.com/ibraheemodeh/fattet-l3bet/pull/62) **أُنشئ ونُفذ** فحص كل الـ50 على 320/390px ضد HTML محلي؛ Chromium وEdge 50/50 ناجحان مع 102 صورة لكل متصفح وصحة الخانات الداخلية للشطرنج/الداما ولودو؛ الدمج ينتظر الفحص الشامل.
 4. تسليم صور الواجهة للمالك للاختبار البشري وتوثيق ملاحظاته، مع إبقاء اعتماد قواعد جواكر منفصلًا.
 
 **آخر تثبيت في جدول الإغلاق:** 2 ديسمبر 2026. تُحدَّث الحالات حسب الدليل عند كل دمج/نشر؛ لا تُحوّل «قيد التنفيذ» إلى «مكتمل» بالافتراض.
