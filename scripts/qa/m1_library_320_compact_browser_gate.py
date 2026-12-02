@@ -71,6 +71,8 @@ def main():
         width,'mobile rows still overlap or use two columns')
        assert all(c['titleScroll']<=c['titleClient']+2 for c in cards),(
         width,'Arabic title clipped internally')
+       assert all(c['bodyX']+c['bodyWidth']<=c['artX']+2 for c in cards),(
+        width,'thumbnail overlaps the Arabic text region',cards[:4])
       else:
        assert abs(cards[0]['y']-cards[1]['y'])<=3 and abs(cards[0]['x']-cards[1]['x'])>25,(
         width,'normal two/multi column layout accidentally changed')
