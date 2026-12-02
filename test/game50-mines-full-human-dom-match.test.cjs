@@ -146,3 +146,38 @@ for(const mode of [
  assert.deepEqual(h.errors,[]);
  assert.deepEqual(cold.errors,[]);
 });
+
+test('Game50 fresh match always resets flag mode after restart or switching rule mode',()=>{
+ const h=harness();
+ h.eval('createGame("mines")');
+ assert.equal(h.eval('flagMode'),false);
+ h.click('[data-action="flag-mode"]');
+ assert.equal(h.eval('flagMode'),true);
+ h.click('[data-mine="0"]');
+ assert.equal(h.state().cells[0].flag,true);
+ assert.equal(h.state().started,false,'flagging should not start the mine game');
+ h.click('[data-action="restart"]');
+ h.click('[data-new-game="mines"]');
+ assert.equal(h.eval('flagMode'),false,'restart must not inherit flag mode');
+ assert.match(h.document.querySelector('[data-action="flag-mode"]').textContent,/وضع الكشف/);
+ h.click('[data-mine="0"]');
+ assert.equal(h.state().started,true,'first click after restart must open a square');
+ assert.equal(h.state().cells[0].open,true);
+ assert.equal(h.state().cells[0].flag,false);
+ h.click('[data-action="flag-mode"]');
+ assert.equal(h.eval('flagMode'),true);
+ h.click('[data-action="mines-mode"]');
+ assert.equal(h.state().variant,'jawaker-competitive');
+ assert.equal(h.eval('flagMode'),false,'switching to untimed practice must reset flagging');
+ h.click('[data-action="flag-mode"]');
+ assert.equal(h.eval('flagMode'),true);
+ h.click('[data-action="mines-timed"]');
+ h.click('[data-new-mines-mode="timed"]');
+ assert.equal(h.state().variant,'jawaker-timed-practice');
+ assert.equal(h.eval('flagMode'),false,'switching to timed mode must reset flagging');
+ h.click('[data-mine="0"]');
+ assert.equal(h.state().started,true);
+ assert.equal(h.state().cells[0].open,true);
+ assert.equal(h.state().cells[0].flag,false);
+ assert.deepEqual(h.errors,[]);
+});
