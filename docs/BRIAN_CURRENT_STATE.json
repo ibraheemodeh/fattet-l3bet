@@ -36,14 +36,14 @@
       "sourceSha": "8cf8a1fcbfabfd7ff93323362a993603e92b3883"
     },
     "game50FullHumanDOM": {
-      "sourceSha": "da5793b4ed0beb7a12bfb710dbb850198b5b66e4",
+      "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
       "result": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338",
-      "independentRulesTests": 44,
-      "fullHumanDOMCases": 5,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
+      "independentRulesTests": 45,
+      "fullHumanDOMCases": 6,
       "chromium": "SUCCESS",
       "edge": "SUCCESS",
-      "scope": "offline local only; no human UAT or hosted Jawaker parity"
+      "scope": "offline local only; no owner physical UAT or hosted parity"
     }
   },
   "summary": {
@@ -79,7 +79,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Game50 independent rules 44/44 green including five complete real UI matches; Chromium and Edge green. Review other offline rule/UI gaps; verify Web Preview release on da5793b4",
+    "secondary": "Latest Game50 fix fdd94104 passed 45/45 dedicated tests, Chromium & Edge; check full DOM persistence and Web Preview/general CI on same SHA; then resume Jawaker official rule audit",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -103,28 +103,31 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "bd32ee180bb2d6b684485c8ba23b7e75987737c2",
-    "runtimeSha": "dbd98a4cc234202bd85b9ca0682d4179acbf1676",
-    "description": "Same offline runtime as dbd98a4c with 18 tested mid-match alternative modes",
+    "sha": "fdd94104f80847af618768f7979c4866c7418964",
+    "description": "Game50 new sessions reset flag selection; six end-to-end DOM paths checked by Game50 CI; entire web release and general suite pending",
     "persistence": {
+      "status": "PENDING",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973"
+    },
+    "game50": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746",
-      "passing": 138
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
+      "passed": 45
     },
     "webPreview": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092747"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746800"
     },
     "general": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823100332"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825752146"
     }
   },
   "latestGameDevelopment": {
     "game": 50,
     "id": "mines",
-    "sourceSha": "da5793b4ed0beb7a12bfb710dbb850198b5b66e4",
-    "description": "5 complete HTML win/loss flows; unique terminal records and save/reload; dedicated browser CI executes them",
-    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338"
+    "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
+    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
+    "description": "Fixed stuck flagging on new Mines match; 6 DOM game flows including win/loss and reset across classic/practice/timed; 45 dedicated tests and Chromium/Edge green"
   }
 }

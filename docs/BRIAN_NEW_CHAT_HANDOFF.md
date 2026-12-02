@@ -54,3 +54,7 @@ Commit `bd32ee180bb2d6b684485c8ba23b7e75987737c2`: [138/138 اختبار DOM ن�
 ## Game50 — تغطية الفوز والخسارة الكاملة عبر HTML
 
 Commit `da5793b4ed0beb7a12bfb710dbb850198b5b66e4`: [44/44 فحصًا ناجحًا مع Chromium وEdge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338)، منها 5 سيناريوهات مباريات كاملة من أزرار المستخدم، تشمل الحفظ والاستئناف والخسارة ونفاد الأرواح وسجل نتائج واحد. ما تزال `fullAccepted=false`. راجع Web Preview الحية قبل اعتبار النشر ناجحًا.
+
+## Game50 — تصحيح وضع الأعلام بعد إعادة اللعب
+
+Commit `fdd94104f80847af618768f7979c4866c7418964`: يعيد وضع الكشف تلقائيًا عند إنشاء مباراة كاسحة ألغام جديدة. [45/45 اختبارًا ناجحًا، بما فيها 6 اختبارات من واجهة HTML، وChromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734). لا ترفع الاعتماد النهائي؛ تحقق من [بوابة الحفظ العامة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973) و[Web Preview](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746800) على نفس SHA.

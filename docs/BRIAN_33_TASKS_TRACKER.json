@@ -188,14 +188,15 @@
       "owner": "Brian",
       "lastVerifiedAt": null,
       "latestEvidence": {
-        "sourceSha": "da5793b4ed0beb7a12bfb710dbb850198b5b66e4",
-        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338",
-        "fullHumanDOMCasesPassed": 5,
-        "independentRulesTestsPassed": 44,
+        "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
+        "fullHumanDOMCasesPassed": 6,
+        "independentRulesTestsPassed": 45,
         "browsers": [
           "Chromium",
           "Edge"
         ],
+        "newBehavior": "new Minesweeper game always starts in reveal mode",
         "scope": "local"
       }
     },
@@ -234,7 +235,7 @@
       "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
       "owner": "Brian",
       "lastVerifiedAt": null,
-      "latestGame50Evidence": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338"
+      "latestGame50Evidence": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734"
     },
     {
       "number": 18,
