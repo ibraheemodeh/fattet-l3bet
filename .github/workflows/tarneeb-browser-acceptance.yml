@@ -28,8 +28,23 @@ jobs:
       - name: Install Chromium browser test prerequisites
         run: |
           python -m pip install --disable-pip-version-check playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium msedge
       - name: Execute offline Tarneeb Chromium acceptance at 1366 and 1920
         run: python test/e2e/tarneeb_chromium_smoke.py dist/Fattet-L3bet.html
       - name: Assert no mobile and tablet horizontal overflow
         run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - name: Execute offline Tarneeb Microsoft Edge acceptance
+        env:
+          TARNEEB_BROWSER_CHANNEL: msedge
+        run: python test/e2e/tarneeb_chromium_smoke.py dist/Fattet-L3bet.html
+      - name: Check Tarneeb responsive GUI in Microsoft Edge
+        env:
+          TARNEEB_BROWSER_CHANNEL: msedge
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - name: Upload Tarneeb GUI screenshots (Chromium and Edge)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-gui-chromium-edge
+          path: artifacts/tarneeb-gui/*.png
+          if-no-files-found: warn
