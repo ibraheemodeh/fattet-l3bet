@@ -132,16 +132,34 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
                   all(type(n) is int and 0 <= n <= 13 for n in entry["tricks"]),
                   "Invalid team trick counts")
             check(sum(entry["tricks"]) == 13, "Round did not use thirteen tricks")
+            # Owner-approved Game01 v3: a solo 13-trick sweep earns 26;
+            # a shared team sweep earns 16, regardless of the bid amount.
+            # A failed bid of 13 deducts 13, not the former 16.
+            check(entry.get("scoringRule") == "individual-13-v3",
+                  "Newly played browser round must use scoring v3")
+            personal = entry.get("personalTricks")
+            check(isinstance(personal, list) and len(personal) == 4
+                  and all(type(n) is int and 0 <= n <= 13 for n in personal),
+                  "Missing or invalid individual trick totals")
+            check(personal[0] + personal[2] == entry["tricks"][0]
+                  and personal[1] + personal[3] == entry["tricks"][1],
+                  "Individual trick totals do not reconcile with team totals")
+            def sweep_or_tricks(t):
+                taken = entry["tricks"][t]
+                if taken != 13:
+                    return taken
+                return 26 if any(personal[p] == 13 for p in range(t, 4, 2)) else 16
+
             team = entry["bidder"] % 2
             other = 1 - team
             won = entry["tricks"][team]
             expected = [0, 0]
             if won >= entry["bid"]:
-                expected[team] = (26 if entry["bid"] == 13 else 16) if won == 13 else won
+                expected[team] = sweep_or_tricks(team)
             else:
-                expected[team] = -16 if entry["bid"] == 13 else -entry["bid"]
-                expected[other] = 16 if entry["tricks"][other] == 13 else entry["tricks"][other]
-            check(entry["delta"] == expected, "Jawaker scoring oracle mismatch")
+                expected[team] = -entry["bid"]
+                expected[other] = sweep_or_tricks(other)
+            check(entry["delta"] == expected, "Owner-approved Tarneeb scoring oracle mismatch")
             running_scores = [running_scores[i] + expected[i] for i in range(2)]
             check(entry["scores"] == running_scores,
                   "Recorded cumulative score does not equal round deltas")
