@@ -125,3 +125,27 @@ Commits:
 **Official-source nuance:** [Jawaker official Tarneeb article](https://blog.jawaker.com/tarneeb-rules/) confirms that a bidder who passes is excluded from that auction but does not explicitly define the all-four-pass case. Independent public guides (not Jawaker-specific official game behavior) describe immediate redeal; current project implementation does this. This remains an **explicit official-parity unknown**, not grounds for claiming 100% matching. Direct 7–13 bid labels remain the owner's deliberate project variation.
 
 **Remaining blockers:** user/owner actual UI/gameplay sign-off; official all-four-pass behavior parity; post-acceptance source-code review/modularization followed by a fresh exact-SHA full regression. **Game 01 remains `fullAccepted=false` and Game 02 has not been opened.**
+
+
+## Corrupt-save protection and scored-history integrity — 2 December 2026
+
+**Confirmed functional bug, reproducible on the actual current source:** the app accepted a Tarneeb save solely by matching game ID / engine kind / phase string; a saved `hands[1]=null` crashed the bot and `auction={length:1}` crashed the bidding HTML on `.map()`. A corrupted hand could also transfer cards between players or forge the next turn while retaining 52 unique cards. These were real integrity gaps, not just hypothetical extra assertions.
+
+### Scoped code changes
+
+- [`7f35243e`](https://github.com/ibraheemodeh/fattet-l3bet/commit/7f35243ec72b47754ab9968892f7008e024b7c91): `Tarneeb.validSaved()` guards phases, dealer, turn, 52-card identity/conservation, scores, target and parsed history.
+- [`ea4724ba`](https://github.com/ibraheemodeh/fattet-l3bet/commit/ea4724ba2aef40164ab271eba92bdbfa0aca61dc): `src/app.js` restore hook checks Tarneeb active state and discards **only** invalid active game, preserving profile, settings, previous results and all other game restore policies.
+- [`3a467771`](https://github.com/ibraheemodeh/fattet-l3bet/commit/3a467771580481b6779b64e0e81d58d77c316f46): validate **per-seat 13 minus played tricks** conservation, current trick seat order and expected next turn, collect-phase winner, most recent trick cards and historical delta types.
+- [`c5c7c7c7`](https://github.com/ibraheemodeh/fattet-l3bet/commit/c5c7c7c751203264f1692e0ab8a2194851c9e1b9): independently recompute every historical contract's delta, cumulative scores, final threshold and winning seats. Do not trust the stored scoreboard alone.
+- [`26770272`](https://github.com/ibraheemodeh/fattet-l3bet/commit/2677027216daa4d0a58d9fdc2b60b27e7eef720d): reject malformed auction objects/rows, non-rising bids, duplicate passes and post-pass bids. Legacy saves without an auction transcript remain supported.
+- [`test/tarneeb-saved-state-integrity.test.cjs`](../test/tarneeb-saved-state-integrity.test.cjs): tests real mid-trick, last-trick, scored-round and terminal-match states, deliberate corruption, historical score forgeries, and unaffected other-game restoration.
+- [`test/e2e/tarneeb_resume_midtrick.py`](../test/e2e/tarneeb_resume_midtrick.py): full browser resume test also checks **two** tampered saved records (missing player hand and malformed auction), ensuring prior records remain available instead of a UI crash.
+
+### Execution evidence and remaining gates
+
+- Direct V8 validation covered **70,508** normal in-progress/terminal snapshots across simulated matches with 0 false rejections; stricter per-seat/turn gate covered **210 complete matches, 200,169 snapshots**; score-history gate covered **105 complete matches, 90,969 snapshots**; auction gate covered **90 complete matches, 81,000 snapshots**. These are distinct runs of evolving validators, **not additive evidence of one immutable source SHA**.
+- Exact committed `test/tarneeb-saved-state-integrity.test.cjs` callbacks passed **7/7** in a V8 environment with a minimal compatible assertion shim. This is not the formal Node runner.
+- Earlier browser workflow [#46884514482](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46884514482) was **SUCCESS** on `63bd276e` (score-integrity tests), but does **not** prove later auction validator changes.
+- **Final executable/test candidate** for this pass is [`5f3649223266aa20defcaca3bd2b7ffa543574e1`](https://github.com/ibraheemodeh/fattet-l3bet/commit/5f3649223266aa20defcaca3bd2b7ffa543574e1), with browser workflow [#46884984155](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46884984155). Record this workflow's actual final conclusion before claiming a same-SHA acceptance pass or distributing its artifact.
+- **No acceptance upgrade**: the owner has not explicitly accepted a final full Tarneeb match/UX; published Jawaker rules do not settle the all-four-pass handling; the owner's 7–13 visible bid numbers are a documented UI difference from published ordinary Jawaker 1–7 labels. `fullAccepted=false`. Do not refactor into modules until owner acceptance, then run the post-acceptance code audit and same-SHA regressions before Game 02.
+
