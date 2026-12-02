@@ -55,7 +55,9 @@ def inspect(page):
         bodyHeight:el.scrollHeight,
         scrollY:window.scrollY,
         navTop:nav?.top??null,
-        headingOverlapsNav:overlap(nav,title)
+        headingOverlapsNav:overlap(nav,title),
+        ludoWidth:document.querySelector('.ludo-board')?.getBoundingClientRect().width??null,
+        ludoHeight:document.querySelector('.ludo-board')?.getBoundingClientRect().height??null
       };
     }""")
 
@@ -122,6 +124,13 @@ def main():
                                 'scrollY':st['scrollY'],
                                 'navTop':st['navTop'],
                                 'headingOverlapsNav':st['headingOverlapsNav']})
+                            if gamename=='ludo' and name=='mobile':
+                                assert st['ludoWidth'] is not None and st['ludoWidth']>=w*.77,(
+                                    'Ludo mobile board shrank below 77% of available viewport',
+                                    gamename,w,st['ludoWidth'])
+                                assert abs(st['ludoWidth']-st['ludoHeight'])<=3,(
+                                    'Ludo board no longer square',st['ludoWidth'],st['ludoHeight'])
+                                row['ludoMobileBoardWidth']=round(st['ludoWidth'],1)
                             if st['overflow']>2:
                                 result['issues'].append({'game':gamename,
                                     'viewport':name,'type':'horizontal-overflow',
