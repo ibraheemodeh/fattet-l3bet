@@ -97,6 +97,23 @@ def main():
                             width:r.width,height:r.height,disabled:el.disabled};
                   })""")
                 assert len(bid_rects)==7, f"Expected seven Tarneeb bids at {width}: {bid_rects}"
+                # Owner-approved direct bid values. Do not regress to the 1–7
+                # presentation (the engine has always used seven through 13).
+                bid_ui=page.evaluate("""() => [...document.querySelectorAll(
+                  '.tarneeb-bid-options [data-bid]')].map(el=>({
+                    id:el.dataset.bid,
+                    shown:el.querySelector('strong')?.textContent.trim(),
+                    aria:el.getAttribute('aria-label')
+                  }))""")
+                expected=[str(n) for n in range(7,14)]
+                assert [v["id"] for v in bid_ui]==expected, (
+                    f"Tarneeb bid data values changed at {width}: {bid_ui}")
+                assert [v["shown"] for v in bid_ui]==expected, (
+                    f"Tarneeb visible bids must be 7–13, not 1–7, at {width}: {bid_ui}")
+                assert all(("طلب "+v["id"]) in (v["aria"] or "")
+                           for v in bid_ui), f"Accessible bid names mismatch at {width}"
+                assert "كبّوت" in (bid_ui[-1]["aria"] or ""), (
+                    f"13 must be announced as Kabbout at {width}")
                 assert all(r["width"]>=43.5 and r["height"]>=44 and
                            r["left"]>=-0.5 and r["right"]<=width+0.5 and
                            r["bottom"]>r["top"] for r in bid_rects), (
