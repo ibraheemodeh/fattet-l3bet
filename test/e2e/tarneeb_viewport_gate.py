@@ -104,9 +104,26 @@ def main():
                 assert all(seat["left"]>=-0.5 and seat["right"]<=width+0.5
                            and seat["width"]>0 and seat["height"]>0 and seat["visible"]
                            for seat in result["seatBounds"]), f"Player seat hidden or clipped at {width}: {result}"
-                assert all(card["left"]>=-0.5 and card["right"]<=width+0.5
-                           and card["width"]>0 and card["height"]>0 and card["visible"]
-                           for card in result["cardBounds"]), f"Card hidden or clipped at {width}: {result}"
+                if width<=650:
+                    # On mobile the 13 cards are intentionally reachable via an
+                    # internal horizontal hand scroller, not by overlapping.
+                    hand_info=page.evaluate("""() => {
+                      const el=document.querySelector('.hand');
+                      const r=el.getBoundingClientRect();
+                      return {scroll:el.scrollWidth,client:el.clientWidth,
+                        left:r.left,right:r.right};
+                    }""")
+                    assert hand_info["scroll"]>hand_info["client"] and (
+                        hand_info["left"]>=-0.5 and hand_info["right"]<=width+0.5
+                    ), f"Mobile hand must scroll internally at {width}: {hand_info}"
+                    assert all(card["width"]>=44 and card["height"]>=44
+                               and card["visible"] for card in result["cardBounds"]), (
+                        f"Mobile card hit areas too small at {width}: {result}")
+                else:
+                    assert all(card["left"]>=-0.5 and card["right"]<=width+0.5
+                               and card["width"]>0 and card["height"]>0 and card["visible"]
+                               for card in result["cardBounds"]), (
+                        f"Card hidden or clipped at {width}: {result}")
                 # The general page-overflow check used to miss tiny, difficult-to-tap
                 # bids on phones. Verify all seven auction buttons are on-screen,
                 # distinct, and usable with a finger before leaving the bid stage.
@@ -203,6 +220,20 @@ def main():
                     f"Play phase missing from HUD at {width}")
                 assert "♠" in page.locator('[data-tarneeb-hud="trump"]').inner_text(), (
                     f"Selected spade trump not shown in HUD at {width}")
+                if width<=650:
+                    # Trial clicks perform native Playwright hit testing and
+                    # horizontal scrolling without changing the match.
+                    # The previous overlapped fan failed this gate at 390px.
+                    for ix in (0,6,12):
+                        card=page.locator('.hand [data-card]').nth(ix)
+                        assert card.is_enabled(), (
+                            f"New-round card unexpectedly disabled at {width}, card {ix}")
+                        card.click(trial=True,timeout=4000)
+                    page.locator('.hand [data-card]').first.click(timeout=4000)
+                    updated=page.evaluate("""() => JSON.parse(
+                      localStorage.getItem('fattet-l3bet-v1')).active.state""")
+                    assert len(updated["trick"])==1 and len(updated["hands"][0])==12, (
+                        f"Touchable card failed to play at {width}")
                 if (width,height) in ((320,700),(390,844),(1366,768)):
                     page.screenshot(path=str(out/f"{channel}-play-{width}x{height}.png"),
                                     full_page=True)
