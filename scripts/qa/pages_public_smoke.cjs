@@ -52,7 +52,8 @@ function assertNoRuntimeDiff(compare,sourceSha,currentSha){
   // Do not broadly allow arbitrary CI or release workflow changes.
   const safe=f=>typeof f.filename==='string'&&
     (['docs/','test/','scripts/qa/'].some(prefix=>f.filename.startsWith(prefix))||
-     f.filename==='.github/workflows/all-50-public-visual-audit.yml');
+     ['.github/workflows/all-50-public-visual-audit.yml',
+      '.github/workflows/m1-public-50-desktop-qa.yml'].includes(f.filename));
   const bad=compare.files.filter(f=>!safe(f));
   assert.equal(bad.length,0,'current HEAD has unverified runtime/build differences from tested source: '+bad.map(f=>f.filename).join(','));
   return {sourceSha,currentSha,nonRuntimeFiles:compare.files.length};
