@@ -101,22 +101,28 @@ def main():
             # Malformed imported/localStorage data must never enter the bot
             # loop or discard previously earned match results. Test it in a
             # fresh browser context through the real app's restoreData.
-            damaged=json.loads(saved)
-            damaged["records"]=[{
-                "id":"tarneeb","key":"previous-result",
-                "at":"2026-12-01T12:00:00.000Z","won":True,
-                "draw":False,"summary":"7 / 0"
-            }]
-            damaged["active"]["state"]["hands"][1]=None
-            bad_json=json.dumps(damaged,ensure_ascii=False)
-            page,errors=open_page(browser,html,bad_json)
-            check(page.locator('[data-action="resume"]').count()==0,
-                  "Corrupt Tarneeb session incorrectly offered as resumable")
-            page.locator('[data-page="records"]').first.click()
-            check(page.locator('.records-list .record').count()==1,
-                  "Corrupted session must not wipe valid historical results")
-            check(not errors,"JavaScript errors with corrupt saved game: "+repr(errors))
-            page.close()
+            for corruption in ("missing_hand","malformed_auction"):
+                damaged=json.loads(saved)
+                damaged["records"]=[{
+                    "id":"tarneeb","key":"previous-result",
+                    "at":"2026-12-01T12:00:00.000Z","won":True,
+                    "draw":False,"summary":"7 / 0"
+                }]
+                if corruption=="missing_hand":
+                    damaged["active"]["state"]["hands"][1]=None
+                else:
+                    # Formerly accepted by the restore guard and caused
+                    # s.auction.map() to throw during a bidding render.
+                    damaged["active"]["state"]["auction"]={"length":1}
+                bad_json=json.dumps(damaged,ensure_ascii=False)
+                page,errors=open_page(browser,html,bad_json)
+                check(page.locator('[data-action="resume"]').count()==0,
+                      "Corrupt Tarneeb session offered as resumable: "+corruption)
+                page.locator('[data-page="records"]').first.click()
+                check(page.locator('.records-list .record').count()==1,
+                      "Corrupted session wiped historical results: "+corruption)
+                check(not errors,"JavaScript errors with "+corruption+": "+repr(errors))
+                page.close()
 
             print(json.dumps({"Tarneeb mid-trick resume":"PASS",
                               "browser":channel,"saved_phase":before["phase"],
