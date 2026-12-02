@@ -182,7 +182,7 @@ test('Tarneeb history records individual 13-sweep scoring version without changi
  }
  assert.ok(s.history.length===1);
  const h=s.history[0];
- assert.equal(h.scoringRule,'individual-13-v2');
+ assert.equal(h.scoringRule,'individual-13-v3');
  assert.deepEqual(h.personalTricks,s.personalTricks);
  assert.equal(h.personalTricks.reduce((a,b)=>a+b,0),13);
  assert.equal(Tarneeb.validSaved(copy(s)),true);
