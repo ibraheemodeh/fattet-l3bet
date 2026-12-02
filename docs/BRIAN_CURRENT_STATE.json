@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Run exact-source Tarneeb Node and Chromium/Edge browser full matches, mobile/desktop 13 viewports and save/reload on Game01 auction replay fix e0e4a8dc, inspect screenshots and SOURCE_SHA; fix any failures and request owner game/UI acceptance, then post-acceptance function audit/refactor with all tests rerun before Game02.",
-    "secondary": "Owner-approved bid display 7–13, immediate 13 kaboot, failed bid13 = -13, solo 13-trick sweep +26 vs shared team sweep +16. Last confirmed general success 1344/1344 on prior SHA 993ee1b1; new auction replay fix NOT YET CI VERIFIED. No main, Windows, multiplayer, Game02.",
-    "firstStepNextChat": "Check feature/rules-audit-50-20261126 HEAD and exact-SHA Actions, especially Tarneeb Browser Acceptance; never reuse cancelled or older runs."
+    "description": "Validate exact SHA for Game01 Tarneeb on Node general CI, Chromium+Edge full match+viewport+midtrick restore and owner-review HTML SOURCE_SHA after auction replay regression; investigate failure if any.",
+    "secondary": "Most recent proven general 1344/1344 on old 993ee1b1. Direct V8 source 89e54992 completed 36 matches/22771 actions (not CI). Owner direct bids 7-13, failed 13=-13, solo13=26/shared13=16. Owner UX acceptance and post-approval full code audit/refactor still required. No main, Windows, network or Game02.",
+    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and branch HEAD; find matching browser acceptance workflow run and artifacts, do not mark complete from previous SHA."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,21 +192,30 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "AUCTION_REPLAY_FIX_COMMITTED_PENDING_EXACT_SHA_TESTS",
-    "sourceSha": "e0e4a8dcb892635f8de453bb2ca0cf498411a4cb",
-    "testCommit": "0590a47a13470d91e3833d66b720fb337e0c436a",
+    "status": "AUCTION_REPLAY_AND_COMPLETE_MATCH_REGRESSION_COMMITTED_PENDING_GITHUB_BROWSER_CI",
+    "sourceSha": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
+    "testCommit": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
     "engineCommit": "e0e4a8dcb892635f8de453bb2ca0cf498411a4cb",
     "generalCiRun": null,
-    "generalCiStatusAtCheck": "NOT_CONFIRMED_FOR_NEW_AUCTION_REPLAY_SOURCE",
+    "generalCiStatusAtCheck": "NOT_VERIFIED_FOR_CURRENT_HEAD",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Saved auction history now replays in dealer successor order, refuses out-of-turn bidder/pass and any entry after a closing 13 kaboot; new regression includes legitimate late 13 acceptance.",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_NEW_SHA",
+    "change": "Saved auction replay now rejects out-of-turn bidding, fabricated previous seat and any post-kaboot action. Regressions include 36 complete seeded human-vs-bots matches across target 31/41/61 with validSaved tested at every step.",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_HEAD",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify Node 1345+ tests and Chromium/Edge/viewport/full-match/persistence/HTML SOURCE_SHA on exact latest SHA; then owner UAT; post-signoff module audit.",
+    "next": "Get exact-source Tarneeb Chromium/Edge browser acceptance and Node 1345+ CI evidence; inspect screenshots and owner HTML SOURCE_SHA; request owner UX signoff; after approval audit+modularize Game01 and rerun.",
     "ownerConfirmedFailed13Penalty": -13,
-    "lastVerifiedPassedGeneralCount": "1344/1344"
+    "lastVerifiedPassedGeneralCount": "1344/1344",
+    "directV8Evidence": {
+      "sourceSha": "89e5499240453ae1445022b513fa8a8f9b9e8dfd",
+      "basis": "Fetched actual src/engines/cards.js and tarneeb.js executed in isolated V8. Not Node/Chromium/Edge CI.",
+      "fullMatches": 36,
+      "actions": 22771,
+      "roundTransitions": 281,
+      "invalidLegitimateStates": 0,
+      "postKabootForgeryRejected": true
+    }
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
