@@ -151,3 +151,39 @@ test('Tarneeb saved auction rejects objects, fake entries, repeated passes and n
  assert.equal(Tarneeb.validSaved(older),true,
   'legacy saved rounds without auction transcript are still supported');
 });
+
+test('Tarneeb personal trick counts survive save and reject forged ownership or impossible totals',()=>{
+ const s=game();
+ Tarneeb.bid(s,0,13);Tarneeb.trump(s,0,'H');
+ while(s.tricks[0]+s.tricks[1]<1){
+  if(s.phase==='collect')throw Error('Unexpected collection before first check');
+  Tarneeb.bot(s,rnd);
+ }
+ assert.equal(s.phase,'collect');
+ assert.equal(s.personalTricks.reduce((a,b)=>a+b,0),1);
+ assert.equal(Tarneeb.validSaved(copy(s)),true);
+ const restored=restore(wrap(copy(s)));
+ assert.deepEqual(restored.active.state.personalTricks,s.personalTricks);
+ const forged=copy(s);
+ forged.personalTricks=[13,0,0,0];
+ assert.equal(Tarneeb.validSaved(forged),false,'forged solo sweep must be rejected');
+ const legacy=copy(s);
+ delete legacy.personalTricks;
+ assert.equal(Tarneeb.validSaved(legacy),true,
+  'pre-upgrade saved rounds without personal counts must still open');
+});
+
+test('Tarneeb history records individual 13-sweep scoring version without changing old history format',()=>{
+ const s=game();
+ Tarneeb.bid(s,0,13);Tarneeb.trump(s,0,'H');
+ let steps=0;
+ while(!['roundEnd','over'].includes(s.phase)&&steps++<300){
+  Tarneeb.bot(s,rnd);
+ }
+ assert.ok(s.history.length===1);
+ const h=s.history[0];
+ assert.equal(h.scoringRule,'individual-13-v2');
+ assert.deepEqual(h.personalTricks,s.personalTricks);
+ assert.equal(h.personalTricks.reduce((a,b)=>a+b,0),13);
+ assert.equal(Tarneeb.validSaved(copy(s)),true);
+});
