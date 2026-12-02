@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Verify exact-SHA GitHub Actions for latest initial-auction-turn validator, inspect Chromium+Edge screenshot/viewport and full matches, save/reload and offline HTML SOURCE_SHA; repair any failures.",
-    "secondary": "Do not mark Game01 accepted: owner UX signoff missing; post-approval audit and modularization pending. Owner labels 7-13, failed 13=-13, solo sweep +26/shared +16. 33/50 counts unchanged, no flowchart regeneration needed.",
-    "firstStepNextChat": "Check branch HEAD and exact SHA workflow runs for Tarneeb browser and general CI. Confirm no cancelled or old SHA runs counted."
+    "description": "Check exact SHA 46b870a6 and current HEAD for general Node CI, Chromium/Edge, mobile/desktop and save/reload evidence; fix any failures before owner UAT.",
+    "secondary": "Latest RNG correction verified directly in isolated JS 15/15 but no matching green GitHub CI. Last confirmed general CI 1344/1344 on 993ee1b1. Owner decisions bids 7-13, failed 13=-13, solo13=26, shared13=16. No Game02/main/Windows/network.",
+    "firstStepNextChat": "Read docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md and GitHub HEAD; check matching workflow run SHA, then Chromium/Edge acceptance and HTML SOURCE_SHA."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "INITIAL_AUCTION_TURN_VALIDATION_FIXED_PENDING_EXACT_SHA_CI",
-    "sourceSha": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
-    "testCommit": "4a1612a18250e9fff1852bdde968bdc844e7acb9",
-    "engineCommit": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
+    "status": "RANDOM_DEALER_RNG_VALIDATION_COMMITTED_PENDING_CURRENT_SHA_CI",
+    "sourceSha": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
+    "testCommit": "46b870a6bb017c3c4ce3c0f785a525b69b46be4c",
+    "engineCommit": "06e6cc1d27f342627fb0a59e0f86a58b9337eb0f",
     "generalCiRun": null,
-    "generalCiStatusAtCheck": "NO_MATCHING_SUCCESSFUL_RUN_YET",
+    "generalCiStatusAtCheck": "NOT_VERIFIED_ON_NEW_RNG_FIX_SHA",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Confirmed validSaved accepted a forged turn in explicitly untouched auction; enforce dealer successor for auction:[] and test all four dealer seats.",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_SHA",
+    "change": "Validated non-callable RNG before random dealer selection; explicit invalid RNG no longer falls back to Math.random; four dealer seats tested. Prior atomic shuffle/deal fix retained.",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_NEW_RNG_FIX_SHA",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Run exact-SHA GitHub Node and Tarneeb Chromium/Edge browser acceptance and SOURCE_SHA owner HTML. Owner signoff before code modularization and post-signoff audit.",
+    "next": "Obtain exact-source GitHub Node and Chromium/Edge browser acceptance, mobile/desktop viewport and saved HTML SOURCE_SHA evidence; owner UAT; only then post-acceptance code audit and module separation.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -214,7 +214,9 @@
       "actions": 22771,
       "invalidLegitimateStates": 0,
       "forgedInitialTurnRejectedForDealers": 4
-    }
+    },
+    "directV8RngChecks": 15,
+    "directV8RngFailures": 0
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
