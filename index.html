@@ -1093,6 +1093,18 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
     font-weight:650;
   }
 }
+
+/* Game01 only: the fixed mobile sidebar dock covered the felt and trick
+ * cards while playing. The game toolbar already offers a return-to-lobby
+ * button, so free this screen space without changing other games. */
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .sidebar{
+    display:none;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] main{
+    padding-bottom:18px;
+  }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -1325,6 +1337,11 @@ function validSaved(s){
       totals.some((v,i)=>v!==row.scores[i]))return false;
    last=row.round;
   }
+  // A scored round is recorded exactly when the current deal finishes.
+  // In an ongoing deal, its number must be newer than every scored row.
+  // Otherwise a forged saved round counter could misrepresent a finished
+  // game or reuse a previously scored round as an active auction.
+  if(['roundEnd','over'].includes(s.phase)?last!==s.round:last>=s.round)return false;
   if(totals.some((n,i)=>n!==s.scores[i]))return false;
   if(s.phase==='over'){
    if(!s.scores.some(n=>n>=s.target))return false;
