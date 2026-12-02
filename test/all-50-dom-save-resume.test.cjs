@@ -89,8 +89,13 @@ for(const [id,options] of modes){
    if(options.target!==undefined)assert.equal(state.target,options.target);
    if(options.roundLimit!==undefined)assert.equal(state.roundLimit,options.roundLimit);
    if(options.players!==undefined){
-    const seats=state.hands?.length??state.positions?.length;
+    const seats=id==='ludo'?state.players:(state.hands?.length??state.positions?.length);
     assert.equal(seats,options.players,'selected seat count not persisted');
+    if(id==='ludo'){
+     assert.equal(state.positions.length,4,'Ludo keeps fixed four-slot board');
+     assert.ok(state.positions[3].every(pos=>pos===-1),
+      'inactive fourth seat must not receive a quick-start piece');
+    }
    }
    if(options.variant?.startsWith('jawaker-'))assert.equal(state.variant,options.variant);
    if(id==='concan')assert.equal(state.threshold,options.openingThreshold);
