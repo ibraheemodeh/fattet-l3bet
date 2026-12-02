@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Recheck exact executable SHA b9fcb445 (with doc-only HEAD) for Chromium, Edge, general Node and Web Preview. Inspect any failing logs; then owner UAT screenshots and published-rule all-pass parity before explicit Game01 approval.",
-    "secondary": "Confirmed round/history persisted-state chronology defect fixed with engine b9fcb445 and regression 6c858bdf. Direct Node reconstructed-source 2/2 focused checks, 100 seeded bot games, 93,142 valid snapshots, 1,304 scored rounds; exact source CI had HTML save/resume SUCCESS while other runs pending at first check. No full acceptance.",
-    "firstStepNextChat": "Read Game01 closure log and branch HEAD, get exact-source browser and general CI conclusions for round/history fix b9fcb445. Do not count cancelled or synthetic SHA as branch-head success."
+    "description": "Check exact-SHA Chromium/Edge and Node/HTML gates after saved round chronology guard b9fcb445, mobile sidebar CSS 3eda3f13 and viewport gate f7cfa888; inspect screenshot and failures. Do not count cancelled runs.",
+    "secondary": "Game01 only. Locally reconstructed engine validated 100 full bot matches, 93,142 saved states and 1,304 scored rounds; mobile nav locally tested at 320/390/650/651/1366px. New exact-SHA CI still to be confirmed. Owner acceptance and post-signoff function audit pending.",
+    "firstStepNextChat": "Verify latest HEAD, read closure log, check Tarneeb browser push/PR and full general CI for source f7cfa888 or later; fix any confirmed failure without touching Game02."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "SAVED_ROUND_HISTORY_CHRONOLOGY_REPAIRED_CI_PENDING",
-    "sourceSha": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
+    "status": "SAVED_CHRONOLOGY_AND_TARNEEB_MOBILE_DOCK_FIXED_PENDING_EXACT_SHA_ACCEPTANCE",
+    "sourceSha": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
     "testCommit": "6c858bdf7e270ddd71944c09406416255d359443",
     "engineCommit": "b9fcb44583866793f8e46d20b8fe98162f97a6fb",
     "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923129",
-    "generalCiStatusAtCheck": "IN_PROGRESS_AT_FIRST_CHECK",
+    "generalCiStatusAtCheck": "PENDING_ON_LATEST_CSS_AND_VIEWPORT_SHA",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Tarneeb.validSaved now rejects forged round counter: roundEnd/over must reference last scored round; active deal must have a strictly newer round ID. Preserves legitimate all-pass redeals.",
-    "browserAcceptanceStatus": "CI_IN_PROGRESS_ON_B9FCB445_AT_FIRST_CHECK",
+    "change": "Fixed invalid persisted round/history chronology in engine and removed mobile navigation overlay from Game01 felt, with focused Node regression and Chromium/Edge viewport test added.",
+    "browserAcceptanceStatus": "PENDING_EXACT_SHA_F7CFA888_NEW_VIEWPORT_ASSERTIONS",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Await current exact-SHA CI; review owner mobile/desktop UAT and Jawaker four-pass parity; receive explicit approval before complete per-function audit and module split.",
+    "next": "Check Chromium/Edge and Node pass on current executable source, inspect new mobile screenshot, verify owner four-pass rule status and obtain explicit UAT; only then function-by-function post-signoff audit/module separation.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -230,7 +230,7 @@
       "screenshotReview": "18 screenshots inspected for desktop 1366 and mobile 320/390 in three phases on Chromium/Edge; 17/18 pixel-identical to prior b496 capture and 1 differs by 28 edge pixels with max RGB delta 6. This is not owner visual signoff.",
       "note": "Both push and PR source artifacts pin true branch f507a920, unlike older synthetic PR merge SHA. Pending separate General CI and Web Preview cannot be counted successful; owner UX signoff and post-acceptance audit remain pending."
     },
-    "latestTestCommit": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
+    "latestTestCommit": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
     "keyboardAccessibility": {
       "testSha": "148bcd9818d0521bc5ed398ed0f4d2ae019522c1",
       "scope": "Playwright mobile 390x844: focus 13 Kabbout bid and press Enter, then existing assertions verify trump transition",
@@ -258,6 +258,13 @@
       "browserPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986526277",
       "generalPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986527526",
       "webPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46986516383"
+    },
+    "mobileDockFix": {
+      "cssCommit": "3eda3f13b49df1b5e34f6687fe86b755ee9950bc",
+      "viewportTestCommit": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
+      "scope": "Only Game01 mobile game <651px. Hide fixed sidebar overlay, preserve game-toolbar home button. Desktop navigation unchanged.",
+      "directBrowserTest": "Chromium 320,390,650 hidden; 651,1366 visible; all with home button and no horizontal overflow",
+      "exactShaCI": "PENDING_ON_NEW_SOURCE"
     }
   },
   "game01LatestEvidence": {
