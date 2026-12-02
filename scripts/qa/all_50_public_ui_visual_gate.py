@@ -1,8 +1,9 @@
 """
 Screenshot-based public-site QA for ALL 50 games.
 Creates 50 desktop + 50 mobile game screenshots and two library screenshots.
-Checks real original website DOM, mounted play surface, saved game ID, runtime
-errors, and document-level horizontal overflow. This is not human UX signoff.
+Checks live website DOM, mounted play surface, saved game ID, runtime errors,
+mobile Settings / local-backup accessibility, browser reload / session resume,
+and horizontal overflow. This is NOT human UX signoff.
 """
 import json
 import os
@@ -125,6 +126,40 @@ def main():
                                 result['issues'].append({'game':gamename,
                                     'viewport':name,'type':'horizontal-overflow',
                                     'pixels':st['overflow']})
+                        # Every locally launched game must keep its exact
+                        # saved session when Settings is reached from the REAL
+                        # 390px mobile navigation, then the browser reloads.
+                        # This additionally checks that M1 backup controls are
+                        # reachable on mobile without forcing a hidden click.
+                        saved=page.evaluate("""()=>{
+                          const d=JSON.parse(localStorage.getItem('fattet-l3bet-v1')||'null');
+                          return {id:d?.active?.id,key:d?.active?.key,phase:d?.active?.state?.phase};
+                        }""")
+                        assert saved['id']==gamename and saved['key'],(
+                            'active session not saved before Settings navigation',gamename,saved)
+                        assert saved['phase']!='over',(
+                            'game unexpectedly terminated before resume QA',gamename,saved)
+                        settings=page.locator('[data-page="settings"]').first
+                        assert settings.is_visible(),(
+                            'Settings navigation item hidden on mobile',gamename)
+                        settings.click()
+                        assert page.locator('.backup-panel').count()==1,(
+                            'backup panel missing from mobile Settings',gamename)
+                        assert page.locator('[data-action="backup-export"]').is_visible(),(
+                            'backup export control hidden on mobile',gamename)
+                        page.reload(wait_until='domcontentloaded')
+                        resume=page.locator('[data-action="resume"]')
+                        assert resume.count()==1 and resume.is_visible(),(
+                            'saved game cannot be resumed after browser reload',gamename)
+                        resume.click()
+                        restored=page.evaluate("""()=>{
+                          const d=JSON.parse(localStorage.getItem('fattet-l3bet-v1')||'null');
+                          return {id:d?.active?.id,key:d?.active?.key};
+                        }""")
+                        assert restored['id']==saved['id'] and restored['key']==saved['key'],(
+                            'reload/resume changed the current game session',gamename,saved,restored)
+                        page.locator('.play-surface').first.wait_for(state='visible')
+                        row['mobileSettingsBackupAndResume']='PASS'
                         if errors[start_errors:]:
                             row['errors']=errors[start_errors:]
                             result['issues'].append({'game':gamename,'type':'javascript-error',
@@ -154,7 +189,7 @@ def main():
         print(json.dumps(result['issues'],ensure_ascii=False,indent=2))
         raise AssertionError('Public visual QA found issues; review screenshot artifact')
     assert len(result['games'])==50 and len(result['screenshots'])==102
-    print('PASS all 50 public-game screens + catalog on desktop/mobile, zero JS errors/overflow')
+    print('PASS 50 live public games with 102 desktop/mobile screenshots, mobile Settings/backup access, 50 reload/resume checks, zero JS errors/overflow')
 
 
 if __name__=='__main__':
