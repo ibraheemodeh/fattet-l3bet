@@ -27,10 +27,12 @@
 | المهام الجزئية | **18** |
 | المهام غير المكتملة | **2** |
 | المهام المؤجلة باتفاق النطاق | **5** |
+| كاسحة الألغام (#50) — مباريات HTML كاملة | **5/5 ناجحة** · **44/44 فحص مستقل** · **Chromium وEdge ناجحان** · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338) |
 | الحفظ والاستعادة | **138/138 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746) |
 | الاختبارات العامة | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) |
 | إصدار HTML | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504) |
-| إصلاح تلف بيانات الحفظ | **dbd98a4c + bd32ee18: 138/138 ناجح؛ 18 نمطًا إضافيًا استُؤنفت بعد حركات حقيقية؛ Web وGeneral على bd32ee18 قيد الفحص** |\n| Pull Request #23 | **Draft / لم يدمج في main** |
+| إصلاح تلف بيانات الحفظ | **dbd98a4c + bd32ee18: 138/138 ناجح؛ 18 نمطًا إضافيًا استُؤنفت بعد حركات حقيقية؛ Web وGeneral على bd32ee18 قيد الفحص** |
+| Pull Request #23 | **Draft / لم يدمج في main** |
 | مانع قانوني موثق | **[Issue #49 — طاولة 31](https://github.com/ibraheemodeh/fattet-l3bet/issues/49)** |
 
 ## خريطة المراحل والبوابات

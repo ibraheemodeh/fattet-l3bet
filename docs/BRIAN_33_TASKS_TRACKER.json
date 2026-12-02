@@ -186,7 +186,18 @@
       "blockers": [],
       "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
       "owner": "Brian",
-      "lastVerifiedAt": null
+      "lastVerifiedAt": null,
+      "latestEvidence": {
+        "sourceSha": "da5793b4ed0beb7a12bfb710dbb850198b5b66e4",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338",
+        "fullHumanDOMCasesPassed": 5,
+        "independentRulesTestsPassed": 44,
+        "browsers": [
+          "Chromium",
+          "Edge"
+        ],
+        "scope": "local"
+      }
     },
     {
       "number": 15,
@@ -222,7 +233,8 @@
       "blockers": [],
       "nextAction": "Use detailed board evidence, target nearest blocker and close with pinned CI evidence",
       "owner": "Brian",
-      "lastVerifiedAt": null
+      "lastVerifiedAt": null,
+      "latestGame50Evidence": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338"
     },
     {
       "number": 18,

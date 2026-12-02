@@ -33,3 +33,5 @@
 | L-008 | بيانات محلية تالفة تجعل سرعة البوت غير معقولة أو ثيمات UI غير معروفة | تطبيع `speed` إلى 350/850/1400 وtheme/cardStyle/handOrder وsound/largeCards، مع دعم سرعة نصية قديمة | [120/120 DOM](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505) |
 
 | L-009 | استئناف 18 إعدادًا بعد الإنشاء فقط لا يختبر حفظ الأفعال أثناء اللعب | 18 اختبار DOM إضافيًا: حركتان تفصل بينهما جلسات باردة لكل نمط (بما في ذلك تدريب سوليتير/عنكبوت ومنافسات محلية) | [138/138 DOM](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746) |
+
+| L-010 | تشغيل Game50 CI عند تغيير ملف الاختبار لم يكن يعني تنفيذ الملف نفسه | تضمين اختبار DOM الخمسي في أمر الاختبارات الخاص باللعبة بدل الاعتماد على CI العام فقط | [44/44 وChromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338) |

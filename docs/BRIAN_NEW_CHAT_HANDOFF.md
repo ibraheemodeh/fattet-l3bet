@@ -50,3 +50,7 @@ Commit `dbd98a4cc234202bd85b9ca0682d4179acbf1676`: تطبيع سرعة البو�
 ## تدقيق 18 نمطًا بديلًا بعد الحركة (2 ديسمبر 2026)
 
 Commit `bd32ee180bb2d6b684485c8ba23b7e75987737c2`: [138/138 اختبار DOM ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746)، منها 18 اختبارًا جديدًا يعيد التحميل مرتين بعد التقدم الفعلي. تحقق من [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092747) و[General](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823100332) قبل رفع اعتماد المصدر. اقرأ الفلو شارت المحدث من `docs/BRIAN_FLOWCHART.md`.
+
+## Game50 — تغطية الفوز والخسارة الكاملة عبر HTML
+
+Commit `da5793b4ed0beb7a12bfb710dbb850198b5b66e4`: [44/44 فحصًا ناجحًا مع Chromium وEdge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825311338)، منها 5 سيناريوهات مباريات كاملة من أزرار المستخدم، تشمل الحفظ والاستئناف والخسارة ونفاد الأرواح وسجل نتائج واحد. ما تزال `fullAccepted=false`. راجع Web Preview الحية قبل اعتبار النشر ناجحًا.
