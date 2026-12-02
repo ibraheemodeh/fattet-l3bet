@@ -120,6 +120,12 @@ function validSaved(s){
      s.turn!==(s.trick[0].p+s.trick.length)%4)return false;
   if(s.phase==='collect'&&s.turn!==C.winner(s.trick,s.trump))return false;
   const taken=s.tricks[0]+s.tricks[1];
+  // The auction winner must pick trump and lead the first trick.
+  // Reject damaged persisted turns instead of silently allowing the wrong
+  // player to select trump or open a restored game.
+  if(s.phase==='trump'&&s.turn!==s.bidder)return false;
+  if(s.phase==='play'&&taken===0&&s.trick.length===0&&
+     s.turn!==s.bidder)return false;
   if(taken>13)return false;
   // The trick's four cards are already counted among 'tricks' during collect,
   // but remain in 's.trick' until collected. In 'play', they are not yet counted.
