@@ -78,3 +78,22 @@ test('Tarneeb successful next-round and all-pass redeals rotate dealer once',()=
  assert.equal(all.history.length,0,'unscored all-pass redeal is not a scored round');
  assert.equal(all.phase,'bid');
 });
+
+
+test('Tarneeb random-dealer rejects non-callable and invalid random sources consistently',()=>{
+ for(const value of ['not-a-function',null,0,false,{}]){
+  assert.throws(()=>Tarneeb.create({randomDealer:true,rand:value}),
+   /مولد خلط الأوراق غير صالح/,'invalid random-dealer RNG: '+String(value));
+ }
+ for(const value of [-0.01,1,NaN,Infinity,-Infinity,'bad']){
+  assert.throws(()=>Tarneeb.create({randomDealer:true,rand:()=>value}),
+   /نتيجة القرعة غير صالحة/,'invalid random-dealer draw: '+String(value));
+ }
+ for(let seat=0;seat<4;seat++){
+  const s=Tarneeb.create({randomDealer:true,rand:()=>((seat+0.5)/4)});
+  assert.equal(s.dealer,seat);
+  assert.equal(s.turn,(seat+1)%4);
+  assert.equal(s.hands.flat().length,52);
+  assert.equal(new Set(s.hands.flat().map(c=>c.id)).size,52);
+ }
+});
