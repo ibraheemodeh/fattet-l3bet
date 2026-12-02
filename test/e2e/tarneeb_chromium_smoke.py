@@ -115,8 +115,15 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
         check(bool(finished.get("winners")), "No winning team")
         check(len(finished.get("history", [])) > 0, "No scored rounds")
         running_scores = [0, 0]
-        for expected_round, entry in enumerate(finished["history"], start=1):
-            check(entry["round"] == expected_round, "Round numbering skipped or repeated")
+        # A four-player all-pass auction triggers a fresh deal without a
+        # scored round. Deal identifiers may therefore skip in history.
+        # Require strict chronological order, not consecutive numbers.
+        last_scored_round = 0
+        for entry in finished["history"]:
+            check(type(entry["round"]) is int
+                  and last_scored_round < entry["round"] <= finished["round"],
+                  "Scored deal identifiers are repeated, out of order, or out of range")
+            last_scored_round = entry["round"]
             check(type(entry["bid"]) is int and 7 <= entry["bid"] <= 13,
                   "Illegal winning auction bid")
             check(type(entry["bidder"]) is int and 0 <= entry["bidder"] < 4,
