@@ -737,3 +737,49 @@ body[data-page="game"][data-active-game="spider"] .spider-scroll-hint{
     text-align:center;
   }
 }
+
+/* M1 library at 320px: two narrow square tiles clipped Arabic game names
+   and made the card subtitle unreadable. Use compact full-width rows only
+   on the smallest phones. Home and >=361px layouts stay unchanged. */
+@media (max-width:360px){
+  body[data-page="library"] .game-grid{
+    grid-template-columns:minmax(0,1fr);
+    gap:9px;
+  }
+  body[data-page="library"] .game-grid .game-card{
+    display:flex;
+    flex-direction:row;
+    direction:rtl;
+    min-width:0;
+    min-height:102px;
+    align-items:stretch;
+  }
+  body[data-page="library"] .game-grid .game-art{
+    height:100%;
+    min-height:102px;
+    width:94px;
+    border-radius:0;
+    flex:0 0 94px;
+  }
+  body[data-page="library"] .game-grid .game-card-body{
+    min-width:0;
+    padding:11px 12px;
+    align-self:center;
+    flex:1 1 0;
+  }
+  body[data-page="library"] .library-game-item>.favorite-toggle{
+    right:6px;
+    left:auto;
+    top:6px;
+  }
+  body[data-page="library"] .game-grid .card-title h3{
+    font-size:14px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="library"] .game-grid .game-card p{
+    font-size:11px;
+    line-height:1.5;
+    overflow-wrap:anywhere;
+  }
+}
