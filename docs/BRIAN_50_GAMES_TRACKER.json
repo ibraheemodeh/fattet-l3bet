@@ -1082,10 +1082,19 @@
       },
       "humanUXSignoff": false,
       "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "nextAction": "Verify new terminal UI lock regression in Game46 independent-rules CI and browser jobs; then owner UX and final Jawaker parity",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity",
+      "latestTargetedGameWork": {
+        "sourceSha": "069d0e27b5f543e53c8996e261f112170a079ab9",
+        "ciWiringSha": "5bd4f4000e60f3d82b27750ec32c03446327bdc4",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46863640088",
+        "testsAdded": 2,
+        "status": "PENDING_CI",
+        "scope": "Prevent selection and stock draws after Solitaire game over",
+        "humanUXSignoff": false
+      }
     },
     {
       "number": 47,

@@ -74,3 +74,8 @@ Runtime `262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980` واختبار `3b286c270c7e9
 ## آخر تعديل كاسحة الألغام (#50) — 2 ديسمبر 2026
 
 [`52d5b6f1`](https://github.com/ibraheemodeh/fattet-l3bet/commit/52d5b6f13c43ce0f9ecddc4694105bd48a986440): منع right-click flag وdouble-click chord من تعديل لوح اللعب خلف نافذة تأكيد مفتوحة. اختباران جديدان في `test/game50-mines-duel-ui.test.cjs`. [Game50 CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46854889889) كان قيد الانتظار، فلا تدعِ نجاحه حتى اكتماله. المهمة التالية: تحقق من نتيجة نفس SHA، ثم استكمل مراجعة عيوب اللعب. لم تتغير حالات الـ33 أو الـ50؛ لا حاجة لإعادة توليد الفلو شارت.
+
+## آخر تعديل فعلي — سوليتير #46 (2 ديسمبر 2026)
+
+- [إصلاح واجهة المباراة المنتهية](https://github.com/ibraheemodeh/fattet-l3bet/commit/069d0e27b5f543e53c8996e261f112170a079ab9): منع سحب المخزون واختيار الأوراق بعد انتهاء اللعب، مع اختبارين DOM جديدين.
+- [ربط الاختبارين ببوابة Game46](https://github.com/ibraheemodeh/fattet-l3bet/commit/5bd4f4000e60f3d82b27750ec32c03446327bdc4)؛ [تشغيل CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46863640088) **بانتظار النتيجة**. لا توجد موافقة نهائية جديدة ولا تغيير في حالات الألعاب.
