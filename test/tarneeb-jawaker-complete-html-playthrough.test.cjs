@@ -190,6 +190,7 @@ test('Tarneeb HTML: owner-approved failed kaboot shows -13 and survives a fresh-
  assert.match(h.document.querySelector('.scoreboard').textContent,/-13/);
  const restored=harness(h.storage);
  assert.deepEqual(restored.state(),s,'fresh-page reload must preserve the round and penalty');
+ restored.click('[data-launch="tarneeb"]');
  assert.match(restored.document.querySelector('.result-panel').textContent,/-13/);
  assert.deepEqual(h.errors,[]);
  assert.deepEqual(restored.errors,[]);
