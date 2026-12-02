@@ -36,7 +36,7 @@ for(const target of [31,41,61]){
      const sweep=t=>h.tricks[t]===13?
       (h.personalTricks.some((n,p)=>p%2===t&&n===13)?26:16):h.tricks[t];
      if(won>=h.bid)expected[team]=sweep(team);
-     else{expected[team]=h.bid===13?-16:-h.bid;expected[rival]=sweep(rival);}
+     else{expected[team]=-h.bid;expected[rival]=sweep(rival);}
      assert.deepEqual(h.delta,expected);
      scored++;
     }
