@@ -85,3 +85,33 @@ test('Tarneeb: 150 seeded full matches preserve legal auctions in each scored ro
   }
  }
 });
+
+
+test('Tarneeb scored deal IDs may start after an all-pass redeal without losing score history',()=>{
+ const s=Tarneeb.create({dealer:3,rand:()=>0.24});
+ assert.equal(s.round,1);
+ for(let n=0;n<4;n++)Tarneeb.bid(s,s.turn,null,()=>0.37);
+ assert.equal(s.round,2,'the unscored all-pass deal must increment the deal identifier');
+ assert.deepEqual(s.history,[],'all-pass cannot insert a scored history row');
+ Tarneeb.bid(s,s.turn,13);
+ assert.equal(s.phase,'trump');
+ Tarneeb.trump(s,s.turn,'S');
+ const team=s.bidder%2;
+ s.tricks=team===0?[13,0]:[0,13];
+ Tarneeb.scoreRound(s);
+ assert.equal(s.phase,'roundEnd');
+ assert.deepEqual(s.history.map(row=>row.round),[2]);
+ assert.deepEqual(s.history[0].delta,team===0?[26,0]:[0,26]);
+ Tarneeb.next(s,()=>0.6);
+ assert.equal(s.round,3);
+ Tarneeb.bid(s,s.turn,13);
+ Tarneeb.trump(s,s.turn,'H');
+ const nextTeam=s.bidder%2;
+ s.tricks=nextTeam===0?[13,0]:[0,13];
+ Tarneeb.scoreRound(s);
+ assert.deepEqual(s.history.map(row=>row.round),[2,3],
+  'scored rounds retain strictly increasing dealt-round IDs');
+ assert.ok(s.history.every((row,index,all)=>
+  Number.isInteger(row.round)&&row.round>0&&
+  (!index||row.round>all[index-1].round)));
+});
