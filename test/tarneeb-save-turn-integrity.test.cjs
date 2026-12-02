@@ -135,3 +135,33 @@ test('Tarneeb saved auction transcript must follow dealer order and stop after k
  assert.equal(Tarneeb.validSaved(clone(validLaterKaboot)),true,
   'a legitimate late bid of 13 must still resume at trump selection');
 });
+
+test('Tarneeb saved state remains valid through every step of 36 complete seeded matches',()=>{
+ const seeded=n=>()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};
+ const clone=s=>JSON.parse(JSON.stringify(s));
+ let total=0,steps=0;
+ for(const target of [31,41,61])for(let seed=1;seed<=12;seed++){
+  const random=seeded(seed*7919+target);
+  const s=Tarneeb.create({target,randomDealer:true,rand:random});
+  let actions=0;
+  while(s.phase!=='over'&&actions++<15000){
+   assert.equal(Tarneeb.validSaved(clone(s)),true,
+    'legal saved state was rejected at target='+target+' seed='+seed+
+    ' round='+s.round+' phase='+s.phase);
+   if(s.phase==='roundEnd')Tarneeb.next(s,random);
+   else if(s.phase==='collect')Tarneeb.collect(s);
+   else if(s.turn===0&&s.phase==='bid')
+    Tarneeb.bid(s,0,s.bid<9?Math.max(7,s.bid+1):null,random);
+   else if(s.turn===0&&s.phase==='trump')Tarneeb.trump(s,0,'S');
+   else if(s.turn===0&&s.phase==='play')
+    Tarneeb.play(s,0,Tarneeb.legal(s,0)[0]);
+   else Tarneeb.bot(s,random);
+   steps++;
+  }
+  assert.equal(s.phase,'over','seeded game stalled at target='+target+' seed='+seed);
+  assert.equal(Tarneeb.validSaved(clone(s)),true,'terminal save rejected');
+  total++;
+ }
+ assert.equal(total,36);
+ assert.ok(steps>1000);
+});
