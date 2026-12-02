@@ -81,7 +81,7 @@ function validSaved(s){
      (!seat(s.bidder)||s.bid<7||!C.suits.includes(s.trump)))return false;
   if(s.phase==='trump'&&s.trump!==null)return false;
   if(['roundEnd','over'].includes(s.phase)&&(taken!==13||!s.history.length))return false;
-  let last=0;
+  let last=0,totals=[0,0];
   for(const row of s.history){
    if(!row||!integer(row.round)||row.round<=last||row.round>s.round||
       !Number.isInteger(row.bid)||row.bid<7||row.bid>13||!seat(row.bidder)||
@@ -91,9 +91,25 @@ function validSaved(s){
       !Array.isArray(row.scores)||row.scores.length!==2||!row.scores.every(integer)||
       !Array.isArray(row.delta)||row.delta.length!==2||!row.delta.every(integer)||
       !C.suits.includes(row.trump))return false;
+   // Recompute every recorded contract independently of persisted deltas.
+   const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
+   if(w>=row.bid)delta[team]=w===13?(row.bid===13?26:16):w;
+   else{
+    delta[team]=row.bid===13?-16:-row.bid;
+    delta[other]=row.tricks[other]===13?16:row.tricks[other];
+   }
+   totals=totals.map((score,i)=>score+delta[i]);
+   if(delta.some((v,i)=>v!==row.delta[i])||
+      totals.some((v,i)=>v!==row.scores[i]))return false;
    last=row.round;
   }
-  if(s.history.length&&s.history.at(-1).scores.some((n,i)=>n!==s.scores[i]))return false;
+  if(totals.some((n,i)=>n!==s.scores[i]))return false;
+  if(s.phase==='over'){
+   if(!s.scores.some(n=>n>=s.target))return false;
+   const expected=s.scores[0]>s.scores[1]?[0,2]:[1,3];
+   if(!Array.isArray(s.winners)||s.winners.length!==2||
+      s.winners.some((n,i)=>n!==expected[i]))return false;
+  }else if(s.scores.some(n=>n>=s.target))return false;
   return true;
  }catch{return false;}
 }
