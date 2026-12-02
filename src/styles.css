@@ -661,3 +661,22 @@ body[data-page="game"][data-active-game="chess"] .chess-actions>button{
     font-size:13px;
   }
 }
+
+/* M1 Chess 320px: grid 1fr defaults used min-content widths of large Unicode
+   pieces and clipped the final file, even when document scrollWidth was zero.
+   Zero-min columns and responsive glyph size keep all 64 squares visible. */
+body[data-page="game"][data-active-game="chess"] .chess-board{
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  min-width:0;
+  box-sizing:border-box;
+}
+body[data-page="game"][data-active-game="chess"] .chess-board .square{
+  min-width:0;
+  box-sizing:border-box;
+}
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="chess"] .chess-board .square>span{
+    font-size:clamp(20px,7vw,28px);
+    line-height:1;
+  }
+}
