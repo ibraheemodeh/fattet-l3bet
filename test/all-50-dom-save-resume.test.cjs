@@ -101,3 +101,34 @@ for(const [id,options] of modes){
    if(id==='concan')assert.equal(state.threshold,options.openingThreshold);
   });
 }
+
+test('corrupt profile name does not prevent restoration of a valid saved game',()=>{
+ const invalidNames=[null,123,{},[],'' ,' '.repeat(8)];
+ for(const invalid of invalidNames){
+  const storage=new Map();
+  const first=harness(storage);
+  first.eval("createGame('tarneeb')");
+  const saved=snapshot(storage);
+  saved.profile.name=invalid;
+  storage.set(KEY,JSON.stringify(saved));
+  const recovered=harness(storage);
+  assert.deepEqual(recovered.errors,[],
+   'startup must survive invalid saved name '+JSON.stringify(invalid));
+  assert.equal(recovered.eval('data.profile.name'),'إبراهيم');
+  assert.ok(recovered.document.querySelector('[data-action="resume"]'));
+  recovered.click('[data-action="resume"]');
+  assert.equal(recovered.document.body.dataset.activeGame,'tarneeb');
+  assert.ok(recovered.document.querySelector('.game-toolbar'));
+  assert.deepEqual(recovered.state(),saved.active.state,
+   'profile repair must not discard valid game progress');
+ }
+ const storage=new Map(),saved={
+  version:1,records:[],favorites:[],active:null,
+  profile:{name:'م'.repeat(150),speed:850,sound:false,theme:'emerald'}
+ };
+ storage.set(KEY,JSON.stringify(saved));
+ const loaded=harness(storage);
+ assert.equal(loaded.eval('data.profile.name').length,24,
+  'imported names cannot bypass the 24-character display limit');
+ assert.deepEqual(loaded.errors,[]);
+});
