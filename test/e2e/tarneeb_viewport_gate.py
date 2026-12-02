@@ -52,6 +52,19 @@ def main():
                 }""")
                 page.set_content(html,wait_until="load")
                 page.locator('[data-launch="tarneeb"]').first.click()
+                # The site's fixed bottom navigation covered the Tarneeb felt
+                # and trick cards on phones. The in-game toolbar has its own
+                # return-to-lobby button, so hide the dock only for Game01.
+                sidebar=page.locator(".sidebar")
+                if width<=650:
+                    assert sidebar.is_hidden(), (
+                        f"Fixed mobile dock overlays Tarneeb gameplay at {width}")
+                    assert page.locator(
+                        '.game-toolbar [data-page="home"]').count()==1, (
+                        f"Game01 lost its return-to-lobby control at {width}")
+                else:
+                    assert sidebar.is_visible(), (
+                        f"Desktop side navigation unexpectedly hidden at {width}")
                 result=page.evaluate("""() => ({
                   pageWidth:document.documentElement.scrollWidth,
                   bodyWidth:document.body.scrollWidth,
