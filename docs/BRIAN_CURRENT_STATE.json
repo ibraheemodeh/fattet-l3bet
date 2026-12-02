@@ -126,12 +126,12 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "rule_oracle_gap",
-    "game": 40,
-    "task": 8,
-    "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Game46 terminal UI lock fix 069d0e27 and CI wiring 5bd4f400: verify dedicated Game46 test gate run 46863640088, especially two new DOM cases and Chrome/Edge; fix failures before claiming green. Public web QA and owner UAT remain separate.",
-    "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
+    "kind": "game01_tarneeb_sole_scope",
+    "game": 1,
+    "task": 19,
+    "description": "Close Tarneeb Game01 only: verify Node, Chromium, Edge, full matches, mobile/desktop HUD and persistence on one exact current SHA; fix failures, then request explicit owner UX/gameplay approval. After approval audit and modularize Game01 before Game02.",
+    "secondary": "Owner-selected 7–13 bid display and solo 13 tricks=26/shared partnership sweep=16 remain binding. Failed bid 13 -16 penalty still unconfirmed. Never claim accepted from CI alone; no main, Windows, network or Game02.",
+    "firstStepNextChat": "Check feature/rules-audit-50-20261126 HEAD and latest Tarneeb browser/Node runs; continue only Game01."
   },
   "constraints": [
     "Web HTML/local first",
@@ -189,5 +189,21 @@
     "description": "Finished Solitaire HTML UI now disables stock draw and ignores card selection after terminal phase; two DOM regression cases added to dedicated Game46 CI",
     "status": "PENDING_CI",
     "humanUXSignoff": false
+  },
+  "latestGame01Work": {
+    "game": 1,
+    "status": "PENDING_LATEST_CI_AND_OWNER_UAT",
+    "sourceSha": "d02831d2aa3e7ed8b0045273fe293856a701b336",
+    "testCommit": "b93a3114f338c7e401e31fb314a5c2c973a0df6b",
+    "engineCommit": "d02831d2aa3e7ed8b0045273fe293856a701b336",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46908693798",
+    "generalCiStatusAtCheck": "IN_PROGRESS",
+    "lastVerifiedPassedGeneralSha": "937621f23cd2cc0985f2712134704fd75e26d4bf",
+    "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46905978807",
+    "change": "Tarneeb saved-auction validation now rejects passed player turn, passed bidder ownership, and latest bid ownership mismatch; regression added",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_SHA",
+    "ownerAccepted": false,
+    "postAcceptanceAuditComplete": false,
+    "next": "Verify latest exact SHA Node and Tarneeb Chromium/Edge, screenshots and save/resume; inspect any failure; no Game02"
   }
 }
