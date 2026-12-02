@@ -15,7 +15,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / 'qa-evidence' / 'public-visual-50'
 SITE = os.environ.get('PAGES_URL', 'https://ibraheemodeh.github.io/fattet-l3bet/')
-SOURCE = os.environ.get('GITHUB_SHA', 'LOCAL')
+QA_CHECKOUT_SHA = os.environ.get('GITHUB_SHA', 'LOCAL')
 CATALOG = json.loads(subprocess.check_output(
     ['node', '-e',
      'console.log(JSON.stringify(require("./src/catalog.js").map(g=>({id:g.id,name:g.name}))))'],
@@ -63,7 +63,7 @@ def inspect(page):
 def main():
     assert len(CATALOG)==50 and len({x['id'] for x in CATALOG})==50
     OUT.mkdir(parents=True, exist_ok=True)
-    result={'url': SITE,'sourceSha': SOURCE,'gameCount':len(CATALOG),
+    result={'url': SITE,'qaCheckoutSha': QA_CHECKOUT_SHA,'gameCount':len(CATALOG),
             'screenshots':[],'issues':[],'games':[]}
     with sync_playwright() as p:
         browser=p.chromium.launch(headless=True)
