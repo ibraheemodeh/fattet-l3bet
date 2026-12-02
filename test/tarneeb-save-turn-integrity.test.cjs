@@ -191,3 +191,14 @@ test('Tarneeb saved auction rejects an explicitly empty transcript after bidding
  assert.equal(Tarneeb.validSaved(missingKaboot),false,
   'an explicit empty transcript cannot explain a winning 13 contract');
 });
+
+test('Tarneeb rejects a forged next seat in an untouched saved auction',()=>{
+ for(const dealer of [0,1,2,3]){
+  const state=Tarneeb.create({dealer,rand:random});
+  assert.equal(Tarneeb.validSaved(JSON.parse(JSON.stringify(state))),true);
+  const forged=JSON.parse(JSON.stringify(state));
+  forged.turn=(dealer+3)%4;
+  assert.equal(Tarneeb.validSaved(forged),false,
+   'untouched auction must start with dealer successor, dealer='+dealer);
+ }
+});
