@@ -789,3 +789,104 @@ body[data-page="game"][data-active-game="spider"] .spider-scroll-hint{
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Tarneeb GUI closure: readable bidding and unambiguous turn status.
+ * This is scoped to Game 01, never affecting the other 49 game layouts.
+ * The table and its components use original Fattet L3bet styling. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table{
+  border-color:#655341;
+  background:radial-gradient(ellipse at 50% 28%,#20674f 0%,#14523f 52%,#0b362f 100%);
+  box-shadow:inset 0 0 0 2px #e1bd7952,inset 0 0 42px #072a285c,0 6px 0 #453f32;
+}
+body[data-page="game"][data-active-game="tarneeb"] .player.current{
+  border-color:#f4cb72;
+  box-shadow:0 0 0 3px #f4cb7255,0 4px 14px #08291e66;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-status{
+  box-sizing:border-box;
+  max-width:calc(100% - 30px);
+  padding:5px 10px;
+  background:#092f28e6;
+  border:1px solid #d5b96b73;
+  border-radius:999px;
+  color:#fff5d6;
+  line-height:1.5;
+  white-space:normal;
+  bottom:10px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .center-panel{
+  box-sizing:border-box;
+  min-width:0;
+  max-width:100%;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
+  display:grid;
+  width:min(100%,450px);
+  max-width:100%;
+  grid-template-columns:repeat(7,minmax(0,1fr));
+  gap:7px;
+  margin:12px auto;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options button{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  min-height:50px;
+  height:auto;
+  padding:7px 2px;
+  touch-action:manipulation;
+  border:1px solid #dfcf9f;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options button:focus-visible,
+body[data-page="game"][data-active-game="tarneeb"] .suit-options button:focus-visible,
+body[data-page="game"][data-active-game="tarneeb"] .hand [data-card]:focus-visible{
+  outline:3px solid #ffe18a;
+  outline-offset:3px;
+  box-shadow:0 0 0 5px #103e32;
+}
+body[data-page="game"][data-active-game="tarneeb"] .center-panel [data-action="bid-pass"]{
+  min-height:44px;
+  min-width:75px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .suit-options button{
+  box-sizing:border-box;
+  min-height:55px;
+  touch-action:manipulation;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .table-center{
+    left:9px;
+    right:9px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:5px;
+    width:100%;
+    max-width:320px;
+    margin:8px auto;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options button{
+    min-height:48px;
+    font-size:15px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options button strong{
+    font-size:17px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-auction-log{
+    max-height:64px;
+    overflow-y:auto;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .suit-options{
+    flex-wrap:wrap;
+    gap:6px;
+    margin-top:12px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .suit-options button{
+    min-width:45px;
+    min-height:52px;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .table-status{
+    font-size:10px;
+  }
+}
