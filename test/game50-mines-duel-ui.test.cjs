@@ -251,3 +251,41 @@ test('Game50 duel DOM: restored board without redundant cells alias still suppor
  assert.equal(JSON.stringify(after.boards[1]),rival,'human chord must not change the computer board');
  assert.deepEqual(resumed.errors,[]);
 });
+
+test('Game50 mines modal shields right-click flags and double-click chords in the background',()=>{
+ const h=harness();
+ h.click('[data-page="library"]');
+ h.click('[data-launch="mines"]');
+ h.click('[data-mine="0"]');
+ const state=h.state();
+ assert.equal(state.started,true);
+ const flagIndex=state.cells.findIndex(c=>!c.open);
+ assert.ok(flagIndex>=0);
+ h.click('[data-action="restart"]');
+ assert.equal(h.document.querySelector('#dialog').open,true);
+ const before=h.state();
+ const button=h.document.querySelector('[data-mine="'+flagIndex+'"]');
+ assert.ok(button);
+ button.dispatchEvent(new h.context.window.Event('contextmenu',{bubbles:true,cancelable:true}));
+ const clue=h.document.querySelector('.mine-cell.opened[data-mine]');
+ if(clue)clue.dispatchEvent(new h.context.window.Event('dblclick',{bubbles:true,cancelable:true}));
+ assert.deepEqual(h.state(),before,'background gestures must not mutate a game while a confirmation dialog is open');
+ h.click('[data-action="close-dialog"]');
+ const live=h.document.querySelector('[data-mine="'+flagIndex+'"]');
+ live.dispatchEvent(new h.context.window.Event('contextmenu',{bubbles:true,cancelable:true}));
+ assert.equal(h.state().cells[flagIndex].flag,true,'right-click must still work after closing dialog');
+ assert.deepEqual(h.errors,[]);
+});
+test('Game50 duel modal shields human mine board against right-click background edits',()=>{
+ const h=harness();startDuel(h);
+ const before=h.state(),index=before.boards[0].cells.findIndex(c=>!c.open);
+ assert.ok(index>=0);
+ h.click('[data-action="mines-duel-exit"]');
+ assert.equal(h.document.querySelector('#dialog').open,true);
+ h.document.querySelector('[data-mine="'+index+'"]').dispatchEvent(new h.context.window.Event('contextmenu',{bubbles:true,cancelable:true}));
+ assert.deepEqual(h.state(),before,'modal must shield duel board and saved result');
+ h.click('[data-action="close-dialog"]');
+ h.document.querySelector('[data-mine="'+index+'"]').dispatchEvent(new h.context.window.Event('contextmenu',{bubbles:true,cancelable:true}));
+ assert.equal(h.state().boards[0].cells[index].flag,true);
+ assert.deepEqual(h.errors,[]);
+});
