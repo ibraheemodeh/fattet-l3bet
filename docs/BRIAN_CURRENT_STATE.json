@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Game01 only: CI #46912658878 failed 5/1344 (1339 pass) on bd1b7a32; five targeted test fixes through a83e41d8 committed, awaiting fresh exact-SHA Node, Chromium/Edge, viewport, persistence and SOURCE_SHA evidence. Owner GUI/play acceptance still pending; post-acceptance modular audit not started.",
-    "secondary": "Owner-approved -13 failed 13 kaboot, solo +26/shared +16, literal UI bids 7–13. Do not claim passing CI from cancelled or earlier SHAs.",
-    "firstStepNextChat": "Check latest Game01 exact SHA and GitHub Actions; verify CI including owner-approved failed 13 penalty and legacy-save compatibility."
+    "description": "Run exact-source Tarneeb Node and Chromium/Edge browser full matches, mobile/desktop 13 viewports and save/reload on Game01 auction replay fix e0e4a8dc, inspect screenshots and SOURCE_SHA; fix any failures and request owner game/UI acceptance, then post-acceptance function audit/refactor with all tests rerun before Game02.",
+    "secondary": "Owner-approved bid display 7–13, immediate 13 kaboot, failed bid13 = -13, solo 13-trick sweep +26 vs shared team sweep +16. Last confirmed general success 1344/1344 on prior SHA 993ee1b1; new auction replay fix NOT YET CI VERIFIED. No main, Windows, multiplayer, Game02.",
+    "firstStepNextChat": "Check feature/rules-audit-50-20261126 HEAD and exact-SHA Actions, especially Tarneeb Browser Acceptance; never reuse cancelled or older runs."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,20 +192,21 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "OWNER_APPROVED_MINUS_13_IMPLEMENTED_PENDING_CURRENT_CI",
-    "sourceSha": "f2bd348d6b995868b0ec0f29ea4655ee0a6a967d",
-    "testCommit": "f2bd348d6b995868b0ec0f29ea4655ee0a6a967d",
-    "engineCommit": "e5180e4895f0e6b8ca61c78c2962d31654f03c8c",
+    "status": "AUCTION_REPLAY_FIX_COMMITTED_PENDING_EXACT_SHA_TESTS",
+    "sourceSha": "e0e4a8dcb892635f8de453bb2ca0cf498411a4cb",
+    "testCommit": "0590a47a13470d91e3833d66b720fb337e0c436a",
+    "engineCommit": "e0e4a8dcb892635f8de453bb2ca0cf498411a4cb",
     "generalCiRun": null,
-    "generalCiStatusAtCheck": "NOT_YET_CONFIRMED_ON_CURRENT_SHA",
-    "lastVerifiedPassedGeneralSha": "937621f23cd2cc0985f2712134704fd75e26d4bf",
-    "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46905978807",
-    "change": "Owner approved failed 13 kaboot = -13. Engine v3 computes -13 for new rounds and validates historic v2/unversioned saves with their -16 history unchanged. Revised three score tests, full played-round persistence regression, in-app Arabic rules and HTML full-game independent oracle.",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_UPDATED_PENALTY_SHA",
+    "generalCiStatusAtCheck": "NOT_CONFIRMED_FOR_NEW_AUCTION_REPLAY_SOURCE",
+    "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
+    "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
+    "change": "Saved auction history now replays in dealer successor order, refuses out-of-turn bidder/pass and any entry after a closing 13 kaboot; new regression includes legitimate late 13 acceptance.",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_NEW_SHA",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify CI and Tarneeb Chromium/Edge, full matches, saved legacy/current game, responsive screenshots and owner-review HTML on one SHA; request owner's independent UX/gameplay signoff; only afterwards perform per-function audit/module separation and rerun.",
-    "ownerConfirmedFailed13Penalty": -13
+    "next": "Verify Node 1345+ tests and Chromium/Edge/viewport/full-match/persistence/HTML SOURCE_SHA on exact latest SHA; then owner UAT; post-signoff module audit.",
+    "ownerConfirmedFailed13Penalty": -13,
+    "lastVerifiedPassedGeneralCount": "1344/1344"
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
