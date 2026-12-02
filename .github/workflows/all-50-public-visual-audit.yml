@@ -7,6 +7,12 @@ on:
     paths:
       - 'scripts/qa/all_50_public_ui_visual_gate.py'
       - '.github/workflows/all-50-public-visual-audit.yml'
+  pull_request:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'scripts/qa/all_50_public_ui_visual_gate.py'
+      - '.github/workflows/all-50-public-visual-audit.yml'
   workflow_dispatch:
 
 permissions:
@@ -26,7 +32,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m pip install --disable-pip-version-check playwright
-      - run: python -m playwright install --with-deps chromium
+      - run: python -m playwright install chromium
       - name: Require public Pages content equals tested gh-pages HTML
         env:
           GH_TOKEN: ${{ github.token }}
