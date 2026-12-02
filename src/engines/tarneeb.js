@@ -89,7 +89,7 @@ function validSaved(s){
   // legacy saves where this optional field is absent.
   if(s.auction!==undefined){
    if(!Array.isArray(s.auction)||s.auction.length>16)return false;
-   let high=6;
+   let high=6,leadingSeat=null;
    const alreadyPassed=new Set();
    for(const entry of s.auction){
     if(!entry||!seat(entry.p))return false;
@@ -99,13 +99,18 @@ function validSaved(s){
     }else{
      if(!Number.isInteger(entry.bid)||entry.bid<=high||
         entry.bid>13||alreadyPassed.has(entry.p))return false;
-     high=entry.bid;
+     high=entry.bid;leadingSeat=entry.p;
     }
    }
    if(s.auction.length&&(
-       high!==s.bid||alreadyPassed.size!==s.passed.length||
+       high!==s.bid||leadingSeat!==s.bidder||
+       alreadyPassed.size!==s.passed.length||
        s.passed.some(p=>!alreadyPassed.has(p))))return false;
   }
+  // Passing permanently excludes a seat from this auction. Restoring an
+  // impossible turn or contract owner can otherwise dead-end the game.
+  if(s.bidder!==null&&s.passed.includes(s.bidder))return false;
+  if(s.phase==='bid'&&s.passed.includes(s.turn))return false;
   // Optional for pre-upgrade saves: earlier Tarneeb sessions tracked
   // only team totals and cannot reconstruct individual winners.
   if(s.personalTricks!==undefined&&(
