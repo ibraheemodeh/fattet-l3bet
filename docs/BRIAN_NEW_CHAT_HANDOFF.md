@@ -46,3 +46,7 @@
 ## إصلاح إعدادات الحفظ (2 ديسمبر 2026)
 
 Commit `dbd98a4cc234202bd85b9ca0682d4179acbf1676`: تطبيع سرعة البوت ومظهر الواجهة في ملف الحفظ مع الحفاظ على المباراة. [120/120 اختبار DOM ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505). بوابتا Web وGeneral على نفس SHA: [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648518) و[General](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821657494) قيد المراجعة ولا يجوز وصفهما بالنجاح دون GitHub API.
+
+## تدقيق 18 نمطًا بديلًا بعد الحركة (2 ديسمبر 2026)
+
+Commit `bd32ee180bb2d6b684485c8ba23b7e75987737c2`: [138/138 اختبار DOM ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746)، منها 18 اختبارًا جديدًا يعيد التحميل مرتين بعد التقدم الفعلي. تحقق من [Web](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092747) و[General](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823100332) قبل رفع اعتماد المصدر. اقرأ الفلو شارت المحدث من `docs/BRIAN_FLOWCHART.md`.

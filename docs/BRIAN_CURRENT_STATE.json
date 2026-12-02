@@ -14,11 +14,11 @@
   "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
   "testedEvidence": {
     "persistence": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746",
       "result": "SUCCESS",
-      "passing": 120,
-      "total": 120,
-      "sourceSha": "dbd98a4cc234202bd85b9ca0682d4179acbf1676"
+      "passing": 138,
+      "total": 138,
+      "sourceSha": "bd32ee180bb2d6b684485c8ba23b7e75987737c2"
     },
     "webRelease": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
@@ -68,7 +68,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Verify same SHA dbd98a4c Web Preview and general CI, then audit next confirmed rule gap; Game40 rare-win rule remains externally blocked",
+    "secondary": "Confirm Web Preview and general CI on bd32ee180b; investigate official Jawaker rule gaps and human acceptance. New QA: 18 variants now checked after DOM moves and 2 cold reloads.",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -92,20 +92,21 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "dbd98a4cc234202bd85b9ca0682d4179acbf1676",
-    "description": "Normalize invalid saved bot delay and all view preferences without losing an existing game",
+    "sha": "bd32ee180bb2d6b684485c8ba23b7e75987737c2",
+    "runtimeSha": "dbd98a4cc234202bd85b9ca0682d4179acbf1676",
+    "description": "Same offline runtime as dbd98a4c with 18 tested mid-match alternative modes",
     "persistence": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505",
-      "passing": 120
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092746",
+      "passing": 138
     },
     "webPreview": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648518"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823092747"
     },
     "general": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821657494"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823100332"
     }
   }
 }

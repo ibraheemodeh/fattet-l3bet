@@ -91,7 +91,7 @@ flowchart TD
   T18["18 · اختبارات HTML في المتصفحات — جزئي / يحتاج معالجة"]
   p3 -.-> T18
   class T18 red
-  T19["19 · الحفظ والاستعادة — 120/120 اختبار — جزئي / يحتاج معالجة"]
+  T19["19 · الحفظ والاستعادة — 138/138 اختبار — جزئي / يحتاج معالجة"]
   p3 -.-> T19
   class T19 red
   class p3 red
@@ -229,6 +229,6 @@ flowchart TD
 
 ## 5. دليل الاختبارات الحالي
 
-- حفظ/استئناف HTML: [120/120 ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505).
-- المصدر التنفيذي المرشح: `dbd98a4cc234`. بوابات الويب والعامة افحصها [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions) قبل ترقية الاعتماد.
+- حفظ/استئناف HTML: [138/138 ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46821648505).
+- المصدر التنفيذي المرشح: `bd32ee180bb2`. بوابات الويب والعامة افحصها [GitHub Actions](https://github.com/ibraheemodeh/fattet-l3bet/actions) قبل ترقية الاعتماد.
 - لا يبرهن هذا المخطط وحده مطابقة قواعد جواكر أو نجاح تجربة المستخدم النهائية.
