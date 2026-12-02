@@ -1,0 +1,54 @@
+name: M1 All 50 Offline Mobile Geometry 320 and 390 QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/m1_all50_mobile_internal_geometry_gate.py'
+      - '.github/workflows/m1-all50-mobile-geometry-qa.yml'
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/m1_all50_mobile_internal_geometry_gate.py'
+      - '.github/workflows/m1-all50-mobile-geometry-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: m1-50-mobile-geometry-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = chromium ]; then
+            python -m playwright install chromium
+          else
+            command -v microsoft-edge || command -v microsoft-edge-stable
+          fi
+      - name: Test all 50 local HTML games at 320 and 390 with internal board clipping checks
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/m1_all50_mobile_internal_geometry_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-all50-mobile-geometry-${{ matrix.browser }}
+          path: qa-evidence/local-mobile-50-${{ matrix.browser }}/**
+          if-no-files-found: warn
+          retention-days: 14
