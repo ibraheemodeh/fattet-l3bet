@@ -49,7 +49,7 @@ test('Pages provenance permits non-runtime HEAD drift but rejects changed execut
     sourceSha,currentSha,nonRuntimeFiles:1
   });
   assert.equal(assertNoRuntimeDiff({status:'ahead',files:[{filename:'docs/new.md'},{filename:'test/qa.test.cjs'},{filename:'scripts/qa/check.cjs'}]},sourceSha,currentSha).nonRuntimeFiles,3);
-  assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'src/app.js'}]},sourceSha,currentSha),/unverified runtime/build/);
+  assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'src/app.js'}]},sourceSha,currentSha),/unverified runtime/);
   assert.throws(()=>assertNoRuntimeDiff({status:'behind',files:[{filename:'docs/foo.md'}]},sourceSha,currentSha),/must precede/);
   assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:Array.from({length:300},(_,i)=>({filename:'docs/'+i+'.md'}))},sourceSha,currentSha),/cannot prove complete/);
 });
