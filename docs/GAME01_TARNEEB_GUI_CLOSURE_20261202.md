@@ -149,3 +149,18 @@ Commits:
 - **Final executable/test candidate:** [`5f3649223266aa20defcaca3bd2b7ffa543574e1`](https://github.com/ibraheemodeh/fattet-l3bet/commit/5f3649223266aa20defcaca3bd2b7ffa543574e1); [browser workflow #46884984155](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46884984155) completed **SUCCESS** at the exact same source SHA with JavaScript checks, full Chromium & Edge, responsive GUI and two corrupt-save cases. The tested owner-review artifact `tarneeb-owner-review-5f3649223266aa20defcaca3bd2b7ffa543574e1` (GitHub ID **15604462949**) was downloaded and its `SOURCE_SHA.txt` verified to match that SHA. The extracted offline HTML SHA-256 is **cdd606dca46c70e42c13801e4900b3cdf032c4a3896e7d8477c2f7c46cc4b119**. Independently opened the exact HTML in local Chromium and verified an actual card click, rejection of a missing player hand and malformed auction, preservation of previous results, and **0 JavaScript errors**.
 - **No acceptance upgrade**: the owner has not explicitly accepted a final full Tarneeb match/UX; published Jawaker rules do not settle the all-four-pass handling; the owner's 7–13 visible bid numbers are a documented UI difference from published ordinary Jawaker 1–7 labels. `fullAccepted=false`. Do not refactor into modules until owner acceptance, then run the post-acceptance code audit and same-SHA regressions before Game 02.
 
+
+
+## Jawaker owner-confirmed all-pass rule — 2 December 2026
+
+The owner explicitly confirmed that current Game01 behavior **matches Jawaker** when all four players pass the opening auction:
+
+- Cancel the unscored deal; do not change scores or append a scored-history entry.
+- Advance the dealer to the next seat, distribute 13 fresh cards per seat, then restart bidding.
+- This follows `Tarneeb.bid()` → `deal(s,rand,(s.dealer+1)%4)`, already tested by the fourth-pass and atomicity regression cases.
+
+**Parity status of this specific scenario: CONFIRMED BY OWNER**, not inferred from a published article. Remove the all-four-pass rule from the outstanding *unknown rule-parity* blockers. This confirmation **does not constitute overall Game01 acceptance**, and no code or UI change was requested.
+
+**Next pending owner clarification:** when a player bids 13 (كبّوت), does bidding close immediately and let that player select trump, without waiting for other players to pass? Current engine immediately transitions to `phase='trump'` whenever `s.bid===13`. Record the owner's response before marking that behavior as Jawaker-matched.
+
+Full Game01 signoff still depends on practical user acceptance, final detailed code audit, separation/refactor (as authorized), and exact-SHA rerun of regression + Chromium + Edge gates. No main merge or Game02.
