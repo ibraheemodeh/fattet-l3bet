@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Verify CI and Tarneeb Chromium/Edge, responsive viewport + persisted-state regression on source SHA 70003839; correct failures; secure owner UX acceptance before post-acceptance audit and Game02",
-    "secondary": "Keep owner's direct 7-13 display and solo 13-trick=26/shared 13=16; unresolved 13-bid failure -16 penalty pending owner confirmation.",
-    "firstStepNextChat": "Check feature/rules-audit-50-20261126 HEAD and latest Tarneeb browser/Node runs; continue only Game01."
+    "description": "Verify node/browser/persistence gates on owner-approved minus-13 failed kaboot source f04c2b6e; fix any CI failures, then owner UX acceptance and post-approval audit. Game02 blocked.",
+    "secondary": "Owner confirmed failed bid 13 deducts 13 (not 16). Preserve recorded historical v2 -16 scores, direct UI bids 7-13, solo13=26 and shared13=16; do not misstate fullAccepted or change main/Windows/network.",
+    "firstStepNextChat": "Check latest Game01 exact SHA and GitHub Actions; verify CI including owner-approved failed 13 penalty and legacy-save compatibility."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,18 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "PENDING_EXACT_SHA_CI_AND_OWNER_UAT",
-    "sourceSha": "70003839ccc148e85a5cc5cae3c3d33268b5fab8",
-    "testCommit": "d90c2b23d18beb157c1ca63e31e3a16b09bcd891",
-    "engineCommit": "70003839ccc148e85a5cc5cae3c3d33268b5fab8",
-    "generalCiRun": null,
-    "generalCiStatusAtCheck": "NOT_YET_OBSERVED_FOR_SOURCE_SHA",
+    "status": "KABOOT_MINUS_13_IMPLEMENTED_CI_PENDING",
+    "sourceSha": "f04c2b6e2f785653de775359b18bf483d9e4f224",
+    "testCommit": "f04c2b6e2f785653de775359b18bf483d9e4f224",
+    "engineCommit": "e5180e4895f0e6b8ca61c78c2962d31654f03c8c",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46911118808",
+    "generalCiStatusAtCheck": "IN_PROGRESS",
     "lastVerifiedPassedGeneralSha": "937621f23cd2cc0985f2712134704fd75e26d4bf",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46905978807",
-    "change": "Reject persisted bid-phase after a bid of 13 or three opponent passes, and reject trump selection before a legitimate raised bid; regression suite added",
-    "browserAcceptanceStatus": "NOT_VERIFIED_ON_CURRENT_SHA",
+    "change": "Owner explicitly approved minus thirteen points on failed bid 13; engine v3 uses -13 for new rounds, accepts pre-existing v2 or legacy history at original -16, updated three existing oracles and added full played-round persistence regressions",
+    "browserAcceptanceStatus": "NOT_VERIFIED_ON_UPDATED_PENALTY_SHA",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify exact-SHA Node plus Tarneeb Chromium/Edge, viewport, mid-trick resume, screenshot and source HTML; failed bid 13 (-16) remains owner-unconfirmed."
+    "next": "Confirm updated exact-source Node plus Tarneeb Chromium/Edge, full game, viewport, midtrick resume and owner-review HTML; owner must separately sign off UX and whole Game01 before post-approval audit/modularization.",
+    "ownerConfirmedFailed13Penalty": -13
   }
 }
