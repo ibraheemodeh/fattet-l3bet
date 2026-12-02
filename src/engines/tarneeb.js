@@ -56,6 +56,28 @@ function validSaved(s){
      !Array.isArray(s.history)||s.history.length>s.round||
      !Array.isArray(s.lastTrick)||s.lastTrick.length>4||
      !s.lastTrick.every(x=>x&&seat(x.p)&&card(x.card)))return false;
+  // A corrupt auction object formerly passed validation and then caused
+  // the bidding UI to throw on s.auction.map(). Preserve pre-auction-history
+  // legacy saves where this optional field is absent.
+  if(s.auction!==undefined){
+   if(!Array.isArray(s.auction)||s.auction.length>16)return false;
+   let high=6;
+   const alreadyPassed=new Set();
+   for(const entry of s.auction){
+    if(!entry||!seat(entry.p))return false;
+    if(entry.bid===null){
+     if(alreadyPassed.has(entry.p))return false;
+     alreadyPassed.add(entry.p);
+    }else{
+     if(!Number.isInteger(entry.bid)||entry.bid<=high||
+        entry.bid>13||alreadyPassed.has(entry.p))return false;
+     high=entry.bid;
+    }
+   }
+   if(s.auction.length&&(
+       high!==s.bid||alreadyPassed.size!==s.passed.length||
+       s.passed.some(p=>!alreadyPassed.has(p))))return false;
+  }
   const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
   if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
   if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
