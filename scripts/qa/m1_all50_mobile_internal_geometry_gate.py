@@ -36,6 +36,10 @@ def inspect(page):
   const sr=squares.map(rect), br=rect(board);
   const pieces=[...document.querySelectorAll('.chess-board .square>span')];
   const pieceOverflow=pieces.filter(p=>{const a=rect(p),b=rect(p.parentElement);return a.w>b.w+2||a.x<b.x-2||a.right>b.right+2}).length;
+  const solBoard=document.querySelector('.solitaire-board');
+  const solPiles=[...document.querySelectorAll('.solitaire-board .sol-columns>.sol-pile')];
+  const solCards=[...document.querySelectorAll('.solitaire-board .sol-columns .playing-card,.solitaire-board .sol-columns .card-back')];
+  const solRects=solCards.map(rect);
   return {
     active:body.dataset.activeGame,
     viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
@@ -45,7 +49,10 @@ def inspect(page):
     board:br,boardSquares:squares.length,
     minSquareX:sr.length?Math.min(...sr.map(a=>a.x)):null,
     maxSquareRight:sr.length?Math.max(...sr.map(a=>a.right)):null,
-    pieceOverflow
+    pieceOverflow,
+    solBoard:rect(solBoard),solPiles:solPiles.length,solCards:solCards.length,
+    solMinCardLeft:solRects.length?Math.min(...solRects.map(r=>r.x)):null,
+    solMaxCardRight:solRects.length?Math.max(...solRects.map(r=>r.right)):null
   };
  }""")
 
@@ -110,6 +117,15 @@ def main():
         if game=='ludo':
          assert st['board'] and st['board']['w']>=w*.77,(game,name,'Ludo board tiny',st)
          assert abs(st['board']['h']-st['board']['w'])<=3,(game,name,'Ludo board not square',st)
+        if game=='solitaire':
+         assert st['solBoard'] and st['solPiles']==7 and st['solCards']>=28,(
+          game,name,'Seven Solitaire tableau columns/cards missing',st)
+         assert st['solMinCardLeft']>=st['solBoard']['x']+1,(
+          game,name,'First Solitaire tableau card clipped',st)
+         assert st['solMaxCardRight']<=st['solBoard']['right']-2,(
+          game,name,'Seventh Solitaire tableau card clipped inside board',st)
+         row['solitaireLastCardRight']=round(st['solMaxCardRight'],1)
+         row['solitaireBoardRight']=round(st['solBoard']['right'],1)
         file=f'{i:02d}-{game}-{name}.png'
         page.screenshot(path=str(OUT/file),full_page=True,animations='disabled')
         report['screenshots'].append(file)
@@ -125,6 +141,6 @@ def main():
  finally:server.shutdown();server.server_close()
  (OUT/'summary.json').write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding='utf-8')
  assert len(report['games'])==50 and len(report['screenshots'])==102 and not report['issues'],report['issues']
- print('PASS 50 built offline HTML games at 320/390, no chess/dama clipping, Ludo width intact, 102 screenshots,',BROWSER)
+ print('PASS 50 built offline HTML games at 320/390, no Chess/Dama/Solitaire internal clipping, Ludo width intact, 102 screenshots,',BROWSER)
 
 if __name__=='__main__':main()
