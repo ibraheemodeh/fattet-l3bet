@@ -66,16 +66,22 @@ test('Solitaire timed practice: early finish records exact seconds but not inven
  assert.deepEqual(s,previous);
 });
 
-test('Solitaire classic mode remains untimed and can undo a completed game',()=>{
+test('Solitaire classic mode remains untimed: undo works in play, never after completion',()=>{
  const s=Solitaire.create({rand:seeded(81)});
  assert.equal(s.variant,undefined);
  assert.equal(s.deadlineAt,undefined);
  Solitaire.draw(s,now);
- s.phase='over';s.winners=[0];
- Solitaire.undo(s,now+300000);
+ assert.equal(s.phase,'play');
+ assert.equal(s.waste.length,3);
+ Solitaire.undo(s,now+1000);
  assert.equal(s.phase,'play');
  assert.equal(s.waste.length,0);
  assert.equal(s.stock.length,24);
  assert.equal(s.moves,0);
+ Solitaire.draw(s,now+2000);
+ s.phase='over';s.winners=[0];
+ const finished=JSON.parse(JSON.stringify(s));
+ Solitaire.undo(s,now+300000);
+ assert.deepEqual(s,finished,'a completed Solitaire match must not be reopened by undo');
  assert.equal(s.timeRemaining,undefined);
 });
