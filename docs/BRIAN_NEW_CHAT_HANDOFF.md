@@ -66,3 +66,7 @@ Commit `fdd94104f80847af618768f7979c4866c7418964`: يعيد وضع الكشف ت
 ## Game49 — حماية تقدم اللاعب عند تغيير النمط واللاعبين
 
 Commit `80625f7937b6d1962239a71f58c2c9b91caad5d6`: بعد حركة حقيقية، اختيار نمط الحية والسلم أو عدد اللاعبين يظهر تأكيدًا؛ الإلغاء لا يحذف المباراة، والتأكيد يبدأ مباراة جديدة. [28/28 اختبارات ناجحة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355). نتائج Chromium وEdge والاختبارات العامة لم تتأكد بعد. لا يعتبر هذا اعتماد جواكر النهائي.
+
+## Game50 — إصلاح مهم لتسجيل المباراة الثانية بعد تغيير النمط
+
+Runtime `262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980` واختبار `3b286c270c7e9d2658e7e1056bfe94b24c82c21b`: تغيير نمط كاسحة الألغام بعد لعب أو عند وجود أعلام/نتيجة مكتملة يتطلب تأكيداً؛ الإلغاء يحفظ كل شيء، والموافقة تنشئ مباراة بهوية وسجل مستقلين. [Game50 48/48 مع Chromium/Edge ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421). [حفظ 138/138 ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211) على نفس runtime. HTML Web Preview لا يزال يحتاج تحققًا. Game49 سبق أن نجح [28/28 والمتصفحين](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355).

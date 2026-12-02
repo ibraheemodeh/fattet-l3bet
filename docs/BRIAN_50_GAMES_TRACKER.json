@@ -1159,8 +1159,8 @@
         "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
         "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
         "testsPassed": 28,
-        "browserStatus": "PENDING",
-        "change": "Added confirmation dialogs when an active Snakes game changes variant or seats; cancel retains saved moves",
+        "browserStatus": "SUCCESS_CHROME_EDGE",
+        "change": "Confirm before changing Snakes game mode/seats after a move; cancel retains game state",
         "humanUXSignoff": false
       }
     },
@@ -1182,31 +1182,29 @@
       },
       "humanUXSignoff": false,
       "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Await human UAT and Jawaker rule/multiplayer parity; Game50 local browser test now passes 45/45",
+      "nextAction": "Offline Game50 confirmed; pending authoritative online parity, physical UX signoff, Web Preview release and production acceptance",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
       "note": "Offline evidence is scoped; do not conflate with full Jawaker parity",
       "humanStyleDOMEvidence": {
-        "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
-        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
-        "pass": 6,
-        "total": 6,
+        "sourceSha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
+        "runtimeSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
+        "pass": 9,
+        "total": 9,
+        "independentRulesTests": 48,
         "chromium": "SUCCESS",
         "edge": "SUCCESS",
         "cases": [
-          "classic victory",
-          "timed solo victory",
-          "classic explosion loss",
-          "40-mine untimed three-life loss",
-          "40-mine timed three-life loss",
-          "fresh-match flag reset on restart and switching variants"
-        ],
-        "verified": [
-          "flag/save/reload",
-          "complete terminal match",
-          "points and lives",
-          "unique result records",
-          "reveal mode resets on new game"
+          "classic win",
+          "timed solo win",
+          "classic single-mine loss",
+          "untimed 40-mine three-life loss",
+          "timed 40-mine three-life loss",
+          "flag reset on restart/switch",
+          "mode switch after won match creates separate recordable session",
+          "cancel mode switch preserves flagged/started progress",
+          "pristine mode switch creates new match"
         ],
         "humanUXSignoff": false
       }

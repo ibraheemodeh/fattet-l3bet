@@ -180,8 +180,11 @@
         "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
         "passed": 28,
         "total": 28,
-        "browserStatus": "PENDING",
-        "scope": "offline local variant/seat switch user-protection check"
+        "browsers": [
+          "Chromium",
+          "Edge"
+        ],
+        "scope": "local"
       }
     },
     {
@@ -196,15 +199,16 @@
       "owner": "Brian",
       "lastVerifiedAt": null,
       "latestEvidence": {
-        "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
-        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
-        "fullHumanDOMCasesPassed": 6,
-        "independentRulesTestsPassed": 45,
+        "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
+        "testedSha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
+        "fullHumanDOMCasesPassed": 9,
+        "independentRulesTestsPassed": 48,
         "browsers": [
           "Chromium",
           "Edge"
         ],
-        "newBehavior": "new Minesweeper game always starts in reveal mode",
+        "newBehavior": "confirmed game mode switch resets key and recorded so subsequent matches have independent outcomes",
         "scope": "local"
       }
     },
@@ -269,11 +273,11 @@
       "owner": "Brian",
       "lastVerifiedAt": null,
       "latestPersistenceEvidence": {
-        "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
-        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
+        "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
         "pass": 138,
         "total": 138,
-        "scope": "DOM save and reload, not hardware/production UAT"
+        "scope": "offline save/resume only"
       }
     },
     {

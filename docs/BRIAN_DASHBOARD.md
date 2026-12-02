@@ -27,8 +27,8 @@
 | المهام الجزئية | **18** |
 | المهام غير المكتملة | **2** |
 | المهام المؤجلة باتفاق النطاق | **5** |
-| الحية والسلم (#49) — حماية تقدّم اللاعب | **28/28 اختبارًا ناجحًا**، تأكيد تغيير اللاعبين/النمط عند وجود حركات، اختبارات المتصفحات قيد التنفيذ · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355) |\n| كاسحة الألغام (#50) — مباريات HTML كاملة | **6/6 ناجحة** · **45/45 فحص مستقل** · **Chromium وEdge ناجحان** · إصلاح وضع الأعلام عند إعادة اللعب · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734) |
-| الحفظ والاستعادة | **138/138 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973) |
+| الحية والسلم (#49) — حماية تقدّم اللاعب | **28/28 اختبارًا ناجحًا** وتحقق Chrome/Edge من تغيير عدد اللاعبين والنمط بأمان · [النتيجة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355) |
+| الحفظ والاستعادة | **138/138 نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211) |
 | الاختبارات العامة | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) |
 | إصدار HTML | **نجاح** · [GitHub](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504) |
 | إصلاح تلف بيانات الحفظ | **dbd98a4c + bd32ee18: 138/138 ناجح؛ 18 نمطًا إضافيًا استُؤنفت بعد حركات حقيقية؛ Web وGeneral على bd32ee18 قيد الفحص** |

@@ -14,11 +14,11 @@
   "sourceCodeTestedSha": "2b1cf530dc16c1990a8ba44551d3360c16064cec",
   "testedEvidence": {
     "persistence": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746973",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
       "result": "SUCCESS",
       "passing": 138,
       "total": 138,
-      "sourceSha": "fdd94104f80847af618768f7979c4866c7418964"
+      "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980"
     },
     "webRelease": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817011504",
@@ -36,14 +36,15 @@
       "sourceSha": "8cf8a1fcbfabfd7ff93323362a993603e92b3883"
     },
     "game50FullHumanDOM": {
-      "sourceSha": "fdd94104f80847af618768f7979c4866c7418964",
+      "sourceSha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
+      "runtimeSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
       "result": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46825746734",
-      "independentRulesTests": 45,
-      "fullHumanDOMCases": 6,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
+      "independentRulesTests": 48,
+      "fullHumanDOMCases": 9,
       "chromium": "SUCCESS",
       "edge": "SUCCESS",
-      "scope": "offline local only; no owner physical UAT or hosted parity"
+      "scope": "Offline local test; no official multiplayer/owner UAT"
     },
     "game49ConfirmAfterMove": {
       "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
@@ -53,9 +54,9 @@
         "passing": 28,
         "total": 28
       },
-      "chromium": "PENDING",
-      "edge": "PENDING",
-      "scope": "Prevent loss of local Snakes game progress when changing rules or player count"
+      "chromium": "SUCCESS",
+      "edge": "SUCCESS",
+      "scope": "Offline GUI; does not certify online/Jawaker parity"
     }
   },
   "summary": {
@@ -91,7 +92,7 @@
     "game": 40,
     "task": 8,
     "description": "Verify full Jawaker Tawla31 six-point finish rule or document defensible blocker; independently audit next unresolved source rather than invent rule",
-    "secondary": "Game49 source 80625f79: 28/28 independent-rule tests successful; Chrome and Edge not yet completed. Verify remaining gates before claiming full local browser pass; continue one game bug at a time.",
+    "secondary": "Game50 new session/record fix 262d4c2c verified by dedicated Game50 gate 48/48 on test SHA 3b286c27 (Chrome/Edge green); all-50 persistence 138/138 on runtime SHA 262d4c2c. Confirm Web Preview/general releases; continue confirmed gameplay defects. Game49 28/28 Chromium and Edge pass.",
     "firstStepNextChat": "Open docs/BRIAN_DASHBOARD.md, check live CI and branch, then execute priority"
   },
   "constraints": [
@@ -115,31 +116,35 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
-    "description": "Game49 modal confirmation for active Snakes matches with midgame cancellation persistence",
-    "game49": {
-      "status": "RULES_SUCCESS_BROWSERS_PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
-      "passing": 28
+    "sha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
+    "runtimeSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
+    "description": "Game50 distinct saved-session mode switches and player-confirmed discard, 48/48 Game50 and 138/138 all-50 DOM",
+    "game50": {
+      "status": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
+      "passing": 48,
+      "chromium": "SUCCESS",
+      "edge": "SUCCESS"
     },
     "persistence": {
-      "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806538"
+      "status": "SUCCESS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
+      "passing": 138
     },
     "webPreview": {
       "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806820"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737354"
     },
     "general": {
-      "status": "PENDING",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826812918"
+      "status": "NOT_YET_VERIFIED_FOR_TEST_SHA"
     }
   },
   "latestGameDevelopment": {
-    "game": 49,
-    "id": "snakes",
-    "sourceSha": "80625f7937b6d1962239a71f58c2c9b91caad5d6",
-    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355",
-    "description": "Confirm-before-discard for Snakes variant/seat changes after a played move; undo cancel preserves the active game; 28/28 test checks passed"
+    "game": 50,
+    "id": "mines",
+    "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980",
+    "testedSha": "3b286c270c7e9d2658e7e1056bfe94b24c82c21b",
+    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
+    "description": "Removed unsafe instant Mines mode switch that retained old recorded state; each new match receives new identity, with confirmation and cancel protecting existing progress; nine DOM scenarios; 48/48 and two browsers green"
   }
 }
