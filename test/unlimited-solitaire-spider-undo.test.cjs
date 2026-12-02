@@ -70,3 +70,14 @@ test('Spider preserves 120 legal moves and undoes every move after serializing t
  }
  assert.deepEqual(s,before,'Spider did not undo 120 moves back to the starting fixture');
 });
+
+test('Classic Solitaire completed match cannot be undone into an unrecorded playing state',()=>{
+ const s=Solitaire.create({rand:seeded(4661)});
+ Solitaire.draw(s);
+ assert.equal(s.undos.length,1);
+ Solitaire.finish(s);
+ assert.equal(s.phase,'over');
+ const before=roundtrip(s);
+ Solitaire.undo(s);
+ assert.deepEqual(s,before,'undo after a completed classic match must be inert');
+});
