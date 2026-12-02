@@ -730,11 +730,20 @@ body[data-page="game"][data-active-game="chess"] .chess-board .square{
     min-height:102px;
     width:94px;
     border-radius:0;
+    grid-column:1;
+    grid-row:1;
   }
   body[data-page="library"] .game-grid .game-card-body{
     min-width:0;
     padding:11px 12px;
     align-self:center;
+    grid-column:2;
+    grid-row:1;
+  }
+  body[data-page="library"] .library-game-item>.favorite-toggle{
+    right:6px;
+    left:auto;
+    top:6px;
   }
   body[data-page="library"] .game-grid .card-title h3{
     font-size:14px;
