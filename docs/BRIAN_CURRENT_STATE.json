@@ -129,8 +129,8 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Validate owner-approved -13 failed 13 kaboot source f2bd348d with exact-SHA Node and Tarneeb Chromium/Edge/full-match/persistence tests; repair any failing test and obtain owner GUI/play signoff before post-approval code modularization.",
-    "secondary": "Owner-approved failed 13 deduction is -13, not an open question. Keep 7–13 UI bids, solo thirteen=26/shared team sweep=16, and old v2 saved -16 history unchanged. No main/Windows/network/Game02.",
+    "description": "Game01 only: CI #46912658878 failed 5/1344 (1339 pass) on bd1b7a32; five targeted test fixes through a83e41d8 committed, awaiting fresh exact-SHA Node, Chromium/Edge, viewport, persistence and SOURCE_SHA evidence. Owner GUI/play acceptance still pending; post-acceptance modular audit not started.",
+    "secondary": "Owner-approved -13 failed 13 kaboot, solo +26/shared +16, literal UI bids 7–13. Do not claim passing CI from cancelled or earlier SHAs.",
     "firstStepNextChat": "Check latest Game01 exact SHA and GitHub Actions; verify CI including owner-approved failed 13 penalty and legacy-save compatibility."
   },
   "constraints": [
@@ -206,5 +206,18 @@
     "postAcceptanceAuditComplete": false,
     "next": "Verify CI and Tarneeb Chromium/Edge, full matches, saved legacy/current game, responsive screenshots and owner-review HTML on one SHA; request owner's independent UX/gameplay signoff; only afterwards perform per-function audit/module separation and rerun.",
     "ownerConfirmedFailed13Penalty": -13
+  },
+  "game01LatestEvidence": {
+    "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",
+    "failedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46912658878",
+    "npmTest": {
+      "passed": 1339,
+      "failed": 5,
+      "total": 1344
+    },
+    "repairsThroughSha": "a83e41d8080ea83cc0655ce1aac03bca2816f14a",
+    "repairStatus": "COMMITTED_PENDING_RETEST",
+    "ownerSignoff": "PENDING",
+    "postAcceptanceAudit": "NOT_STARTED"
   }
 }
