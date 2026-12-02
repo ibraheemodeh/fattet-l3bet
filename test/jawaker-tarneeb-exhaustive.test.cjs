@@ -3,7 +3,7 @@ const Tarneeb=require('../src/engines/tarneeb');
 const Cards=require('../src/engines/cards');
 
 const seeded=(seed)=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
-function independentScore(bid,tricks,solo){const opposite=13-tricks;if(tricks>=bid)return [tricks===13?(solo?26:16):tricks,0];return [bid===13?-16:-bid,opposite===13?(solo?26:16):opposite];}
+function independentScore(bid,tricks,solo){const opposite=13-tricks;if(tricks>=bid)return [tricks===13?(solo?26:16):tricks,0];return [-bid,opposite===13?(solo?26:16):opposite];}
 
 test('Tarneeb: exhaustive bid / trick / solo versus shared 13 scoring combinations',()=>{
  for(let bid=7;bid<=13;bid++)for(let got=0;got<=13;got++)
