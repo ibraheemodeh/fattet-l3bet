@@ -1,6 +1,15 @@
 name: Tarneeb Browser Acceptance (Manual Web QA)
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'src/**'
+      - 'test/e2e/tarneeb_*.py'
+      - 'test/tarneeb-*.test.cjs'
+      - 'test/jawaker-tarneeb-*.test.cjs'
+      - '.github/workflows/tarneeb-browser-acceptance.yml'
 permissions:
   contents: read
 jobs:
