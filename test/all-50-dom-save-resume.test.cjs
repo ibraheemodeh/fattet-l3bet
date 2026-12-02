@@ -102,6 +102,65 @@ for(const [id,options] of modes){
   });
 }
 
+/*
+ * Previous configurable-mode checks only verified fresh games. These cases
+ * deliberately advance the *selected variant* before saving, then advance
+ * it again in a second DOM context and check a third cold reload.
+ * This is offline persistence QA, NOT official Jawaker parity.
+ */
+function advanceVariantThroughTable(h,id){
+ if(id==='solitaire'){h.click('[data-action="sol-draw"]');return;}
+ if(id==='spider'){h.click('[data-action="spider-draw"]');return;}
+ if(id==='mines'){
+  const state=h.state(),board=state.variant==='jawaker-duel-local'?state.boards[0]:state;
+  const i=board.cells.findIndex(c=>!c.open&&!c.flag&&!c.mine);
+  assert.ok(i>=0,'No safe unopened mine cell for DOM interaction');
+  h.click('[data-mine="'+i+'"]');
+  return;
+ }
+ h.eval("(function(){const s=active.state;if(s.phase==='roundEnd')ENGINES[s.kind].next(s);else ENGINES[s.kind].bot(s);after();})()");
+ assert.deepEqual(h.errors,[],'The chosen variant bot action crashed '+id);
+}
+
+for(const [id,options] of modes){
+ test('HTML alternative-mode MID-MATCH progression: '+id+' '+JSON.stringify(options),
+  {timeout:40000},()=>{
+   const storage=new Map(),first=harness(storage);
+   first.eval('createGame('+JSON.stringify(id)+','+JSON.stringify(options)+')');
+   const opening=snapshot(storage).active;
+   assert.equal(opening.id,id);
+   advanceVariantThroughTable(first,id);
+   assert.deepEqual(first.errors,[],'first action failed '+id);
+   const progressed=snapshot(storage).active;
+   assert.notDeepEqual(progressed.state,opening.state,
+    'initial action failed to persist a change for variant '+id);
+   assert.equal(progressed.state.phase!=='over',true,
+    'variant finished unexpectedly after its first move '+id);
+   const loaded=harness(storage);
+   assert.deepEqual(loaded.errors,[],'fresh DOM crashed '+id);
+   assert.ok(loaded.document.querySelector('[data-action="resume"]'),
+    'mid-match variant cannot be resumed '+id);
+   loaded.click('[data-action="resume"]');
+   assert.deepEqual(loaded.state(),progressed.state,'reload changed variant state '+id);
+   assert.deepEqual(snapshot(storage).active,progressed,
+    'opening variant changed its persisted JSON just by being resumed '+id);
+   assert.equal(loaded.document.body.dataset.activeGame,id);
+   assert.ok(loaded.document.querySelector('.game-toolbar'),'no resumed game toolbar '+id);
+   advanceVariantThroughTable(loaded,id);
+   assert.deepEqual(loaded.errors,[],'post-resume action failed '+id);
+   const again=snapshot(storage).active;
+   assert.notDeepEqual(again.state,progressed.state,
+    'post-resume variant action was not saved '+id);
+   const third=harness(storage);
+   assert.ok(third.document.querySelector('[data-action="resume"]'),
+    'second variant progression is no longer resumable '+id);
+   third.click('[data-action="resume"]');
+   assert.deepEqual(third.state(),again.state,
+    'second cold reload failed to preserve variant progress '+id);
+   assert.deepEqual(third.errors,[],'second reload crashed '+id);
+  });
+}
+
 test('corrupt profile name does not prevent restoration of a valid saved game',()=>{
  const invalidNames=[null,123,{},[],'' ,' '.repeat(8)];
  for(const invalid of invalidNames){
