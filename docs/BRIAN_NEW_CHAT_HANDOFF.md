@@ -1,0 +1,37 @@
+# براين — دليل استكمال المشروع في أي محادثة جديدة
+
+**اسم المدير:** براين (Brian) · **المشروع:** فتّة لعبت داخل مشروع ChatGPT «شدّة».
+
+## كيف تكمل فوراً
+
+ابدأ محادثة جديدة **يدوياً** داخل مشروع «شدّة»، واكتب:
+
+> **براين، اكمل مشروع فتّة لعبت من آخر حالة مثبتة على GitHub. اقرأ docs/BRIAN_CURRENT_STATE.json وdocs/BRIAN_MASTER_PLAN.md وdocs/BRIAN_50_GAMES_TRACKER.json وdocs/BRIAN_33_TASKS_TRACKER.json، افحص آخر Actions على فرع feature/rules-audit-50-20261126، وابدأ تنفيذ الأولوية الأعلى دون لمس main. أعطني Commit، الاختبارات، وما بقي.**
+
+يمكنك أيضاً كتابة **«براين اكمل»** إن كانت المحادثة ضمن المشروع وبقي الاتصال بالمستودع متاحاً.
+
+## روابط المصدر الدقيقة
+
+- [Master plan](./BRIAN_MASTER_PLAN.md)
+- [Current state](./BRIAN_CURRENT_STATE.json)
+- [50 games](./BRIAN_50_GAMES_TRACKER.json)
+- [33 tasks](./BRIAN_33_TASKS_TRACKER.json)
+- [Decisions & lessons](./BRIAN_DECISIONS_LESSONS.md)
+- [Existing acceptance register](./jawaker-50-acceptance-machine-register.json)
+- [Existing 33 item board](./33_TASK_EXECUTION_BOARD_20261201.md)
+- [PR #23](https://github.com/ibraheemodeh/fattet-l3bet/pull/23)
+- [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49)
+
+## خطوات الاسترداد في الجلسة الجديدة
+
+1. افتح اتصال GitHub بالمستودع `ibraheemodeh/fattet-l3bet` وافحص HEAD للفرع الحالي؛ لا تعتمد على تاريخ رسالة.
+2. اقرأ ملفات براين الأربعة وسجل الاعتماد القديم؛ طابق حالتها مع Actions وIssues الحية.
+3. ابدأ من `nextAction` في `BRIAN_CURRENT_STATE.json` بعد إعادة تقييم التبعيات والبوابات، لا تكرر ما نجح.
+4. تنفيذ فعلي: code/test/commit/CI، تحديث الملفات، ثم تقرير المالك.
+5. إذا انتهت المحادثة مرة أخرى، **لا يمكن لبراين فتح محادثة جديدة أو إرسال رسالة من تلقاء نفسه**؛ تظل الملفات ثابتة لتستأنف أنت من أي محادثة.
+
+## قيود ملزمة
+
+لا دمج `main`، ولا Windows، ولا شبكي أو حسابات حتى اعتماد الويب المحلي وفق الخطة. `50 offlineAccepted` لا تعني `50 fullAccepted`. لا تحسب محادثة أو وعدًا دليلاً؛ الأدلة GitHub CI وUAT. عند وجود غموض في قانون جواكر افتح/واصل Issue بدلاً من التخمين.
+
+**إجراء فوري أولي:** تأكد من [اختبارات المشروع الشاملة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46817016855) للمصدر `2b1cf530`، ثم تابع فحص القواعد وIssue #49 والفحص البصري/البشري بحسب الأولوية.
