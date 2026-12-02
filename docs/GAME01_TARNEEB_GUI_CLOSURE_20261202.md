@@ -93,3 +93,22 @@ Commits:
 - [13-viewport Chromium/Edge assertion for **visible 7–13**, accessible labels and 13 كبّوت `9dbb8805`](https://github.com/ibraheemodeh/fattet-l3bet/commit/9dbb8805d54dc0ca37bbe0e65ad20683071051db)
 
 **Not yet proven:** success of Node test runner / Playwright Chromium & Edge / screenshot or human UX verification at the above latest SHA. The V8 engine run is significant but is **not** a browser E2E pass. Full final acceptance remains blocked: `fullAccepted=false`; never merge `main` or advance to Game 02 for this.
+
+
+## Verified browser and owner-review artifact — 2 December, final 320px pass
+
+**Latest tested executable commit:** [`d23c3f4d1303974a145a1cf49d234fa69df79909`](https://github.com/ibraheemodeh/fattet-l3bet/commit/d23c3f4d1303974a145a1cf49d234fa69df79909).  
+**Exact-SHA Tarneeb browser workflow:** [run #46880468349](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46880468349) = **SUCCESS**, Chromium + Edge, full match/score and save/resume browser smoke, 13 viewport responsive gate, JavaScript engine and HTML tests.  
+**Independent owner-review artifact:** GitHub Actions artifact `tarneeb-owner-review-d23c3f4d1303974a145a1cf49d234fa69df79909` ID **15602529959**, containing self-contained `Fattet-L3bet.html`, `SOURCE_SHA.txt`, `START_HERE.txt`. Source SHA text in artifact equals tested commit, verified after download; standalone HTML SHA-256 is `572126e0ae478e6d1a7660dde45a7446a89e4e29b9aa92b9a041c0b96722510b`.
+
+### GUI defects actually fixed in this pass
+
+- GitHub run [#46878156488](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46878156488) showed a **real 320px collision**: first bid button at x62–107.25 and left-side seat at x7–64.984. The earlier CSS shifted the seat the wrong way. [`4be76969`](https://github.com/ibraheemodeh/fattet-l3bet/commit/4be76969c90e10dc28aa5e28c683eaa2d6a201a9) moved both side seats 5px outward; [run #46879059004](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46879059004) then **passed Chromium + Edge**.
+- [`6e41f49e`](https://github.com/ibraheemodeh/fattet-l3bet/commit/6e41f49e4f3e3f1b44e66d7f1ddfe5782f5f8a85) records 320px auction screenshot **before** collision assertions, so failures now retain diagnostic images; [run #46879200666](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46879200666) **passed**.
+- Manual inspection of actual Chromium and Edge **320px screenshots** found the **61-point target** incorrectly wrapped alone below 31/41. [`68d0ec62`](https://github.com/ibraheemodeh/fattet-l3bet/commit/68d0ec626fcc25f1b505a1700d3a097f28cd8802) places 31/41/61 on one grid row; [`4206e05c`](https://github.com/ibraheemodeh/fattet-l3bet/commit/4206e05c84cfddf7eeae1ad30f5a185510f5d2d9) asserts positions and ≥44px touch targets at 320 and 360; [run #46879945559](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46879945559) **passed**.
+- Actual 320px Chromium and Edge screenshot files visually inspected: three target controls aligned, seven bids 7–13 distinct, player side badges separate.
+- [`d23c3f4d`](https://github.com/ibraheemodeh/fattet-l3bet/commit/d23c3f4d1303974a145a1cf49d234fa69df79909) makes the browser workflow upload **only the exact successfully tested offline HTML** with source provenance for the owner's hands-on review.
+
+**Additional independent artifact check:** downloaded HTML loaded via Playwright `set_content` in local Chromium at **320×700**, **390×844**, and **1366×768**; on all three, buttons read 7–13, bid 13 opened trump selection, choosing spades opened play with 13 cards, no page JavaScript errors. Note: this private container's browser blocks direct `file://` and loopback `page.goto` by administrator policy, so direct file-origin persistence is **not independently verified locally**; browser workflow's mock-localStorage and restore tests passed.
+
+**Acceptance status: STILL PARTIAL.** This is technically tested HTML, **not owner-signed Game 01 parity/UX acceptance**. Official Jawaker all-four-pass behavior remains unverified, and the owner's chosen direct 7–13 labels intentionally differ from the published ordinary-game 1–7 labels. Do not change `fullAccepted=false`, merge `main`, edit Windows/multiplayer, or move to Game 02. Per [post-acceptance code audit plan](GAME01_TARNEEB_POST_ACCEPTANCE_CODE_AUDIT.md), **only after the owner's explicit UI/functional acceptance** conduct full source review and safe module decomposition, then rerun the full suite on the exact refactor SHA before Game 02.
