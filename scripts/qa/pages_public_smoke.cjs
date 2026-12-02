@@ -48,8 +48,11 @@ function assertNoRuntimeDiff(compare,sourceSha,currentSha){
   assert.equal(compare?.status,'ahead','published source must precede current branch head');
   assert.ok(Array.isArray(compare.files)&&compare.files.length>0&&compare.files.length<300,
     'cannot prove complete non-runtime difference between tested source and current HEAD');
+  // This exact workflow only runs read-only public screenshot/browser QA.
+  // Do not broadly allow arbitrary CI or release workflow changes.
   const safe=f=>typeof f.filename==='string'&&
-    ['docs/','test/','scripts/qa/'].some(prefix=>f.filename.startsWith(prefix));
+    (['docs/','test/','scripts/qa/'].some(prefix=>f.filename.startsWith(prefix))||
+     f.filename==='.github/workflows/all-50-public-visual-audit.yml');
   const bad=compare.files.filter(f=>!safe(f));
   assert.equal(bad.length,0,'current HEAD has unverified runtime/build differences from tested source: '+bad.map(f=>f.filename).join(','));
   return {sourceSha,currentSha,nonRuntimeFiles:compare.files.length};
