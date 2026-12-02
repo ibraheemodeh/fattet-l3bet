@@ -556,3 +556,18 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
  .expanded-game .ronda-score-summary{margin:14px 0 12px;padding:9px 10px;gap:7px}
  .expanded-game .ronda-score-summary>span{flex-basis:100%;font-size:12px}
 }
+
+
+/* M1 mobile Ludo: the 15x15 CSS grid previously shrink-wrapped to its
+   intrinsic content width (~191px at 390px viewport), making cells tiny.
+   Fill the existing single-column race layout on touch screens without
+   changing Jackaroo, other boards or the game's rules. */
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="ludo"] .ludo-board{
+    width:100%;
+    max-width:480px;
+    min-width:0;
+    box-sizing:border-box;
+    justify-self:center;
+  }
+}
