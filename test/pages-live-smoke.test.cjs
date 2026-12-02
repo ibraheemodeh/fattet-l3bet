@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {gitBlobSha,validateResponse,validateReleaseProvenance,assertDocsOnlyDiff}=require('../scripts/qa/pages_public_smoke.cjs');
+const {gitBlobSha,validateResponse,validateReleaseProvenance,assertNoRuntimeDiff}=require('../scripts/qa/pages_public_smoke.cjs');
 
 test('Git SHA1 blob fixture includes binary NUL, not a visible backslash',()=>{
   assert.equal(gitBlobSha(Buffer.from('hello\n')),'ce013625030ba8dba906f756967f9e9ca394464a');
@@ -43,12 +43,13 @@ test('Published release provenance requires matching Pages and downloadable HTML
   assert.throws(()=>validateReleaseProvenance(pages,preview,{...notes,content:Buffer.from('Tested source SHA: abc').toString('base64')}),/tested 40-hex source SHA/);
   assert.throws(()=>validateReleaseProvenance(pages,preview,{...notes,content:Buffer.from('Tested source SHA: '+'a'.repeat(40)).toString('base64')}),/GitHub Actions run/);
 });
-test('Pages provenance permits verified documentation-only HEAD drift but rejects executable changes',()=>{
+test('Pages provenance permits non-runtime HEAD drift but rejects changed executable sources',()=>{
   const sourceSha='3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4',currentSha='25b39e77c71176bc1da4fcfe8c7d70b275d0496e';
-  assert.deepEqual(assertDocsOnlyDiff({status:'ahead',files:[{filename:'docs/BRIAN_DASHBOARD.md'}]},sourceSha,currentSha),{
-    sourceSha,currentSha,docsFiles:1
+  assert.deepEqual(assertNoRuntimeDiff({status:'ahead',files:[{filename:'docs/BRIAN_DASHBOARD.md'}]},sourceSha,currentSha),{
+    sourceSha,currentSha,nonRuntimeFiles:1
   });
-  assert.throws(()=>assertDocsOnlyDiff({status:'ahead',files:[{filename:'src/app.js'}]},sourceSha,currentSha),/unverified executable/);
-  assert.throws(()=>assertDocsOnlyDiff({status:'behind',files:[{filename:'docs/foo.md'}]},sourceSha,currentSha),/must precede/);
-  assert.throws(()=>assertDocsOnlyDiff({status:'ahead',files:Array.from({length:300},(_,i)=>({filename:'docs/'+i+'.md'}))},sourceSha,currentSha),/cannot prove complete/);
+  assert.equal(assertNoRuntimeDiff({status:'ahead',files:[{filename:'docs/new.md'},{filename:'test/qa.test.cjs'},{filename:'scripts/qa/check.cjs'}]},sourceSha,currentSha).nonRuntimeFiles,3);
+  assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:[{filename:'src/app.js'}]},sourceSha,currentSha),/unverified runtime/build/);
+  assert.throws(()=>assertNoRuntimeDiff({status:'behind',files:[{filename:'docs/foo.md'}]},sourceSha,currentSha),/must precede/);
+  assert.throws(()=>assertNoRuntimeDiff({status:'ahead',files:Array.from({length:300},(_,i)=>({filename:'docs/'+i+'.md'}))},sourceSha,currentSha),/cannot prove complete/);
 });
