@@ -70,3 +70,7 @@ Commit `80625f7937b6d1962239a71f58c2c9b91caad5d6`: بعد حركة حقيقية�
 ## Game50 — إصلاح مهم لتسجيل المباراة الثانية بعد تغيير النمط
 
 Runtime `262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980` واختبار `3b286c270c7e9d2658e7e1056bfe94b24c82c21b`: تغيير نمط كاسحة الألغام بعد لعب أو عند وجود أعلام/نتيجة مكتملة يتطلب تأكيداً؛ الإلغاء يحفظ كل شيء، والموافقة تنشئ مباراة بهوية وسجل مستقلين. [Game50 48/48 مع Chromium/Edge ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421). [حفظ 138/138 ناجح](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211) على نفس runtime. HTML Web Preview لا يزال يحتاج تحققًا. Game49 سبق أن نجح [28/28 والمتصفحين](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46826806355).
+
+## آخر تعديل كاسحة الألغام (#50) — 2 ديسمبر 2026
+
+[`52d5b6f1`](https://github.com/ibraheemodeh/fattet-l3bet/commit/52d5b6f13c43ce0f9ecddc4694105bd48a986440): منع right-click flag وdouble-click chord من تعديل لوح اللعب خلف نافذة تأكيد مفتوحة. اختباران جديدان في `test/game50-mines-duel-ui.test.cjs`. [Game50 CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46854889889) كان قيد الانتظار، فلا تدعِ نجاحه حتى اكتماله. المهمة التالية: تحقق من نتيجة نفس SHA، ثم استكمل مراجعة عيوب اللعب. لم تتغير حالات الـ33 أو الـ50؛ لا حاجة لإعادة توليد الفلو شارت.

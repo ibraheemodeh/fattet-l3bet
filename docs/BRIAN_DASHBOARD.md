@@ -1,5 +1,10 @@
 # لوحة براين — مشروع فتّة لعبت
 
+## أحدث إصلاح برمجي — اللعبة 50
+
+- **Commit [`52d5b6f1`](https://github.com/ibraheemodeh/fattet-l3bet/commit/52d5b6f13c43ce0f9ecddc4694105bd48a986440)**: منع إيماءات النقر المزدوج والنقر الأيمن في كاسحة الألغام من تعديل اللوح خلف نافذة تأكيد مفتوحة، سواء الفردي أو المنافسة المحلية. أضيف اختباران DOM. **الاختبارات لم تُعتمد بعد**؛ [فحص Game50](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46854889889) قيد الانتظار عند تسجيل هذا التحديث. لا تغيير في أرقام القبول النهائي.
+
+
 ## أحدث تقدم M1 — 2 ديسمبر 2026 (إصلاح لودو)
 
 - **منجز ومُدمج:** [PR #57](https://github.com/ibraheemodeh/fattet-l3bet/pull/57) — إصلاح لوح لودو الصغير على الهاتف؛ مصدر فرع التطوير `ea21b9fdf446a6a70f3c40cf8080ec47bf6bcfa4`. **1,311/1,311 فحص شامل ناجح** وفحص أمان ناجح [46851428473](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46851428473). Chromium وEdge فحصا 2/3/4 لاعبين و4 مقاسات ونجحا [46851428811](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46851428811). عرض اللوح على 390px أصبح **332px** بدل نحو 191px في الصورة السابقة.
