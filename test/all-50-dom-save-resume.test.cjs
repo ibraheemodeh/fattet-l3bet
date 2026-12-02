@@ -292,3 +292,53 @@ test('missing or invalid saved profile and record sections cannot erase a valid 
   assert.equal(repaired.profile.name,'إبراهيم',v.label+' did not repair profile');
  }
 });
+
+test('corrupt profile settings never stall a restored bot or invalidate the game',()=>{
+ const invalidSettings=[
+  {speed:999999999,theme:'unrecognized-theme',cardStyle:[],handOrder:{},sound:'false',largeCards:'true'},
+  {speed:-1,theme:3,cardStyle:'',handOrder:'random',sound:null,largeCards:null},
+  {speed:'Infinity',theme:null,cardStyle:null,handOrder:null,sound:1,largeCards:1},
+  {speed:'slow',theme:['royal'],cardStyle:'custom',handOrder:3,sound:[],largeCards:[]},
+  {speed:0,theme:{},cardStyle:{},handOrder:[],sound:{},largeCards:{}}
+ ];
+ for(const invalid of invalidSettings){
+  const storage=new Map(),seed=harness(storage);
+  seed.eval("createGame('tarneeb')");
+  const original=snapshot(storage);
+  original.profile={...original.profile,...invalid};
+  const exact=JSON.parse(JSON.stringify(original.active.state));
+  storage.set(KEY,JSON.stringify(original));
+  const recovered=harness(storage);
+  assert.deepEqual(recovered.errors,[],'startup with damaged settings failed');
+  assert.equal(recovered.eval('data.profile.speed'),850,'invalid AI delay must reset');
+  assert.equal(recovered.eval('data.profile.theme'),'emerald');
+  assert.equal(recovered.eval('data.profile.cardStyle'),'classic');
+  assert.equal(recovered.eval('data.profile.handOrder'),'suit');
+  assert.equal(recovered.eval('data.profile.sound'),true);
+  assert.equal(recovered.eval('data.profile.largeCards'),false);
+  assert.ok(recovered.document.querySelector('[data-action="resume"]'));
+  recovered.click('[data-action="resume"]');
+  assert.deepEqual(recovered.state(),exact,'repaired profile must not reset cards or scores');
+  recovered.eval('save()');
+  const stored=snapshot(storage);
+  assert.equal(stored.profile.speed,850);
+  assert.equal(stored.profile.theme,'emerald');
+  assert.deepEqual(stored.active.state,exact);
+ }
+ const storage=new Map(),seed=harness(storage);
+ seed.eval("createGame('tarneeb')");
+ const saved=snapshot(storage);
+ saved.profile={...saved.profile,speed:'1400',theme:'royal',cardStyle:'luxury',
+  handOrder:'rank',sound:false,largeCards:true};
+ storage.set(KEY,JSON.stringify(saved));
+ const valid=harness(storage);
+ assert.deepEqual(valid.errors,[]);
+ assert.equal(valid.eval('data.profile.speed'),1400,'old numeric-string speed should upgrade cleanly');
+ assert.equal(valid.eval('data.profile.theme'),'royal');
+ assert.equal(valid.eval('data.profile.cardStyle'),'luxury');
+ assert.equal(valid.eval('data.profile.handOrder'),'rank');
+ assert.equal(valid.eval('data.profile.sound'),false);
+ assert.equal(valid.eval('data.profile.largeCards'),true);
+ valid.click('[data-action="resume"]');
+ assert.deepEqual(valid.state(),saved.active.state);
+});
