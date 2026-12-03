@@ -165,6 +165,15 @@ function validSaved(s){
   if(s.phase==='trump'&&s.turn!==s.bidder)return false;
   if(s.phase==='play'&&taken===0&&s.trick.length===0&&
      s.turn!==s.bidder)return false;
+  // The contract winner must lead the first trick, including after a
+  // save made mid-trick or immediately before collecting its four cards.
+  // The same first-trick provenance is kept in lastTrick until trick 2.
+  if(((s.phase==='play'&&taken===0&&s.trick.length>0)||
+      (s.phase==='collect'&&taken===1))&&
+     s.trick[0].p!==s.bidder)return false;
+  if(((s.phase==='play'&&taken===1)||
+      (s.phase==='collect'&&taken===2))&&
+     (s.lastTrick.length!==4||s.lastTrick[0].p!==s.bidder))return false;
   // A completed thirteenth trick must be collected and scored; a saved
   // 'play' phase with no cards left would otherwise dead-end bot recovery.
   if(taken>13||(s.phase==='play'&&taken===13))return false;
