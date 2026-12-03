@@ -13,6 +13,7 @@ function validAllocation(p){
  fail(Array.isArray(p?.cycles),'cycles must be an array');
  const ids=new Set();
  for(const c of (Array.isArray(p?.cycles)?p.cycles:[])){
+  if(!c||typeof c!=='object'||Array.isArray(c)){errors.push('cycle must be an object');continue;}
   fail(typeof c.id==='string'&&/^cycle-[0-9]{4,}$/.test(c.id),'cycle id invalid');
   fail(!ids.has(c.id),'duplicate cycle');
   ids.add(c.id);

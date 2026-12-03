@@ -76,3 +76,12 @@ test('Brian-heavy effort is not incorrectly marked 90/10 compliant',()=>{
  assert.equal(summary(balanced).metTarget,true);
  assert.equal(summary(balanced).remainingGamesUnits,0);
 });
+
+test('Malformed null, array, or numeric cycle entries are rejected without a validator crash',()=>{
+ for(const invalidCycle of [null,[],42]){
+  const corrupted={...policy,cycles:[invalidCycle]};
+  assert.doesNotThrow(()=>validAllocation(corrupted));
+  assert.equal(validAllocation(corrupted).ok,false);
+  assert.match(validAllocation(corrupted).errors.join('; '),/cycle must be an object/);
+ }
+});
