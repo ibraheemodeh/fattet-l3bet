@@ -83,3 +83,7 @@ Runtime `262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980` واختبار `3b286c270c7e9
 ## Current override — Game01 offline closure, 3 Dec 2026
 
 Game01 Tarneeb standalone Web/HTML has now been **owner-approved and closed for the offline scope**. Source SHA `c15d33e6a9748bb7f0f3c34359ce88a27825788c`; 1371 Node tests green, Chromium/Edge and web preview green, save/resume green. Verified refactor equivalence: 60 matches / 495 rounds / 35,639 checkpoints / 120 HUD cases unchanged. Failure on 13 Kaboot = -16. Final closure evidence: `docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md`. FullAccepted remains false ONLY under intentionally deferred cross-project production multiplayer gates. Start next **offline** game audit; do not modify Game01 without a reproducible defect or touch `main`.
+
+## براين — تحديث منظومة التعلم الإجرائي (3 ديسمبر 2026)
+
+أصبح لدى المشروع نظام ذاكرة أخطاء مثبت: `docs/BRIAN_LEARNING_LEDGER.json` و`docs/BRIAN_LEARNING_REPORT.md` و`scripts/brian-learning.cjs`. قبل البدء في Game02 راجع ثمانية دروس واقعية عن الاختبارات والحفظ والقواعد والواجهة والنشر. شغل `node scripts/brian-learning.cjs --check` و`--next`. بعد كل إصلاح مثبت أنشئ اختباراً رجعياً وسجل السبب ودليل SHA وCI وتأكد من نجاح [بوابة التعلم](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47058133393). المهمة المجدولة ذات ID `6b0fb01ed81c8191bb6fb72a9f9c640a` حُدثت لتطبق الدورة عند توافر GitHub. لا تدّع أن النموذج يعيد تدريب نفسه.

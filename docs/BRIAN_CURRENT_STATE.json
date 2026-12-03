@@ -388,5 +388,24 @@
     "repairStatus": "COMMITTED_PENDING_RETEST",
     "ownerSignoff": "PENDING",
     "postAcceptanceAudit": "NOT_STARTED"
+  },
+  "selfImprovement": {
+    "activatedAt": "2026-12-03",
+    "mode": "EVIDENCE_LINKED_PROCESS_LEARNING_NOT_MODEL_RETRAINING",
+    "status": "LEARNING_GATE_SUCCESS",
+    "systemCommit": "576d7f34dfb618e5228f8665f354fbb91f3041ec",
+    "ledger": "docs/BRIAN_LEARNING_LEDGER.json",
+    "generatedReport": "docs/BRIAN_LEARNING_REPORT.md",
+    "script": "scripts/brian-learning.cjs",
+    "tests": "test/brian-learning.test.cjs",
+    "automatedGate": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47058133393",
+    "learningIncidents": 8,
+    "regressionTestsLinked": 8,
+    "stagesCovered": 7,
+    "nextGame": 2,
+    "taskId": "6b0fb01ed81c8191bb6fb72a9f9c640a",
+    "taskSchedule": "FREQ=HOURLY;INTERVAL=1",
+    "taskPromptUpdated": true,
+    "limitation": "Task runs separate periodic cycles, does not update neural model weights and does not guarantee continuous unattended coding or test success."
   }
 }
