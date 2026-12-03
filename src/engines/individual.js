@@ -78,6 +78,10 @@ function validSaved(s){
   prev=h.scores;
  }
  if(s.scores.some((n,p)=>n!==prev[p]))return false;
+ // Round is incremented exactly once on each failed low-bid redeal and at the
+ // start of each new scored round; scoring itself does not advance it.
+ const finished=['roundEnd','over'].includes(s.phase);
+ if(s.round!==s.history.length+s.redeals+(finished?0:1))return false;
  if(['roundEnd','over'].includes(s.phase)){
   if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
  }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
