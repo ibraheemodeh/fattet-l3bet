@@ -1105,6 +1105,71 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.table-status{
     padding-bottom:18px;
   }
 }
+
+
+/* Game02 Syrian 41: glanceable round context, scoped to the active game. */
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
+  display:grid;
+  grid-template-columns:repeat(5,minmax(0,1fr));
+  width:100%;
+  box-sizing:border-box;
+  gap:7px;
+  margin:0 0 15px;
+  direction:rtl;
+}
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud>span{
+  display:flex;
+  min-width:0;
+  min-height:52px;
+  box-sizing:border-box;
+  flex-direction:column;
+  justify-content:center;
+  gap:4px;
+  padding:7px 9px;
+  border:1px solid #d3dfd3;
+  border-radius:11px;
+  background:#f5f4ed;
+  color:#174736;
+  text-align:center;
+}
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud small{
+  font-size:11px;
+  line-height:1.3;
+  font-weight:600;
+  color:#607b6f;
+}
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud strong{
+  font-size:12px;
+  line-height:1.35;
+  font-weight:750;
+  overflow-wrap:anywhere;
+  unicode-bidi:plaintext;
+}
+body[data-page="game"][data-active-game="syrian"] [data-syrian41-hud="bids"]{
+  background:#fff7e4;
+  border-color:#d5c18a;
+}
+body[data-page="game"][data-active-game="syrian"] [data-syrian41-hud="goal"]{
+  background:#eaf5ec;
+  border-color:#98c2a3;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:5px;
+    margin-bottom:10px;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud>span{
+    min-height:44px;
+    padding:5px 6px;
+    gap:2px;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud>span:last-child{
+    grid-column:1/-1;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud small{font-size:10px}
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud strong{font-size:11px}
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -2603,6 +2668,39 @@ function render(s,C,esc){
 }
 const api={render};root.TarneebHud=api;
 if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
+</script><script>(function(root){
+'use strict';
+/* Game02 visual aid only: rules remain in src/engines/individual.js. */
+function render(s,C,esc){
+ if(!s||s.kind!=='individual'||s.variant!=='syrian')return '';
+ const bids=Array.isArray(s.bids)?s.bids:[null,null,null,null];
+ const tricks=Array.isArray(s.tricks)?s.tricks:[0,0,0,0];
+ const sum=bids.reduce((n,b)=>n+(Number.isInteger(b)?b:0),0);
+ const chosen=bids.filter(b=>b!==null).length;
+ const tricksDone=tricks.reduce((n,b)=>n+b,0);
+ const totalTricks=Math.min(13,tricksDone);
+ const round=esc(s.round);
+ const dealer=Number.isInteger(s.dealer)?s.dealer:0;
+ const trump=C.symbol[s.trump]||'—';
+ const revealed=s.revealed?C.label(s.revealed)+' '+(C.symbol[s.revealed.s]||''):'—';
+ const ownBid=bids[0]===null?'—':esc(bids[0]);
+ const ownTricks=esc(tricks[0]);
+ const phase=s.phase==='bid'?'الطلبات':s.phase==='play'?'اللعب':s.phase==='collect'?'حسم اللمة':s.phase==='roundEnd'?'الجولة انتهت':'المباراة انتهت';
+ const bidProgress=s.phase==='bid'?chosen+' من ٤ لاعبين':'٤ من ٤ لاعبين';
+ const gap=Math.max(0,11-sum);
+ const tiles=[
+  ['round','الجولة والموزّع',round+' · المقعد '+esc(dealer+1)],
+  ['trump','الطرنيب · الورقة المكشوفة',trump+' · '+esc(revealed)],
+  ['bids','مجموع الطلبات',esc(sum)+' / ١١ · '+esc(bidProgress)+(s.phase==='bid'&&gap?' · ينقص '+gap:'')],
+  ['tricks','اللمّات',esc(totalTricks)+' / ١٣ · لك '+ownTricks+' من طلب '+ownBid],
+  ['goal','مرحلة اللعب · الفوز',phase+' · هدف ٤١ + شريك موجب']
+ ];
+ return '<aside class="syrian41-round-hud" role="group" aria-label="ملخص الجولة في الطرنيب السوري 41">'+
+ tiles.map(([key,label,value])=>'<span data-syrian41-hud="'+key+'"><small>'+label+'</small><strong>'+value+'</strong></span>').join('')+
+ '</aside>';
+}
+const api={render};root.Syrian41Hud=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script><script>(function(root){'use strict';
 const supported=['auction','baloot','penalties','rummy','concan','oono','tonj','deal','dama','backgammon','race','ronda'];
@@ -6219,7 +6317,8 @@ function trixDoubleAnnouncements(s){
     }).join('')}</aside>`;
 }
 function tarneebRoundHud(s){return globalThis.TarneebHud.render(s,C,esc);}
-function tableCards(s){return `<div class="table-area">${s.kind==='tarneeb'?tarneebRoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${trixDoubleAnnouncements(s)}${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+function syrian41RoundHud(s){return globalThis.Syrian41Hud.render(s,C,esc);}
+function tableCards(s){return `<div class="table-area">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${trixDoubleAnnouncements(s)}${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
