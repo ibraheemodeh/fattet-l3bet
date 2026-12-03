@@ -1485,6 +1485,34 @@ body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
   }
 }
 
+/* Game02: compact J/Q/K in the scrollable Syrian hand. The general royal
+   illustration is too dense at 64x92 touch-card size. Keep the rank legible
+   without the repeated corner/crown/suit ornaments. Scoped to Syrian only. */
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal>b{
+  inset:25% 23%;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face{
+  border:1px solid currentColor;
+  background:transparent;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face:before,
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-crown,
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-suit{
+  display:none;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face>strong{
+  min-width:0;
+  font-size:22px;
+  line-height:1;
+  background:transparent;
+  box-shadow:none;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .card-corner.bottom{
+    display:none;
+  }
+}
+
 /* Between phone and desktop, keep detached side counters within the page canvas. */
 @media(min-width:651px) and (max-width:950px){
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
