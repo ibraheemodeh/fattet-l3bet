@@ -18,7 +18,7 @@ def instrument(html):
     before,tag,after=html.rpartition('</script>')
     if not tag or not before.strip().endswith('render();'):
         raise AssertionError('Standalone app module terminator changed')
-    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual};\n"+tag+after
+    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
 
 def new_page(browser,html,seed=12345):
     page=browser.new_page(viewport={'width':1366,'height':768})
@@ -236,6 +236,9 @@ def check_trick_badges_during_real_round(browser,html):
         throw Error('A result overlay is obscuring the QA screenshot');
       return {checks:checked,steps,phase:s.phase,metSeats:[...metSeats],tricks:[...s.tricks],bids:[...s.bids]};
     }""")
+    # Freeze the pending automated bot/collection timeout while taking screenshots;
+    # the match remains live and is resumed synchronously by the test below.
+    page.evaluate("__qa.clearPending()")
     geometry=[]
     for width in [320,390,650,768,1366]:
         page.set_viewport_size({'width':width,'height':max(700,width)})
