@@ -1348,72 +1348,134 @@ body[data-page="game"][data-active-game="syrian"] .game-toolbar .individual-scor
 }
 
 
-/* Game02: live trick/contract counters live at each seat, not only in the toolbar.
-   A fully achieved personal bid turns the entire pill green. */
-body[data-page="game"][data-active-game="syrian"] .felt-table .player{
-  gap:7px;
-  overflow:visible;
+/* Game02: a detached, jewel-like trick counter beside each table seat.
+   The player's name card remains unchanged; the counter is its own sibling. */
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:rtl;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge{
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.player{
+  position:static;
+  inset:auto;
+  transform:none;
+  flex-shrink:0;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{
+  bottom:-30px;left:50%;transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{
+  top:-30px;left:50%;transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+  right:-60px;top:43%;flex-direction:column;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+  left:-60px;top:43%;flex-direction:column;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{
+  position:relative;
+  box-sizing:border-box;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
   flex-shrink:0;
-  min-width:66px;
-  box-sizing:border-box;
-  border:1px solid #d9b76a99;
-  border-radius:12px;
-  padding:5px 8px 6px;
+  min-width:70px;
+  min-height:48px;
+  padding:7px 9px 6px;
+  border-radius:13px;
+  border:1px solid #dcb977b3;
+  background:linear-gradient(155deg,#3b493b,#203b35 70%,#18332c);
+  color:#ffedc7;
   text-align:center;
-  background:linear-gradient(150deg,#3e4732,#223a30);
-  color:#f7e9bf;
-  box-shadow:inset 0 1px 0 #ffffff1f,0 3px 9px #061b1540;
   font-variant-numeric:tabular-nums;
-  transition:background-color .18s,border-color .18s,box-shadow .18s;
+  box-shadow:inset 0 1px 0 #ffffff2b,inset 0 -2px 0 #0c211c52,0 4px 12px #091b1b70;
+  transition:background .2s,border-color .2s,box-shadow .2s;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge small{
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge::before{
+  content:'';
+  position:absolute;
+  top:-4px;
+  left:calc(50% - 3px);
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#e9c97a;
+  box-shadow:0 0 6px #e9c97a77;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge small{
   display:block;
-  white-space:nowrap;
   color:inherit;
+  white-space:nowrap;
   font:600 9px/1.3 Tahoma,sans-serif;
-  letter-spacing:0;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge strong{
-  color:inherit;
-  font:800 17px/1.15 'Segoe UI',Tahoma,sans-serif;
-  white-space:nowrap;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge strong{
+  display:block;
   margin-top:3px;
+  color:inherit;
+  font:800 18px/1.12 'Segoe UI',Tahoma,sans-serif;
+  white-space:nowrap;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge.is-met{
-  border-color:#86f7bc;
-  background:linear-gradient(140deg,#087a46,#0c5636);
-  color:#e3fff0;
-  box-shadow:inset 0 1px 0 #d8ffe73b,0 0 0 1px #54d99f44,0 4px 14px #0027195e;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge.is-met{
+  border-color:#83edb8;
+  color:#e4ffef;
+  background:linear-gradient(145deg,#108955,#075a38 78%,#06472d);
+  box-shadow:inset 0 1px 0 #e6ffef50,0 0 0 1px #69f3aa66,0 5px 17px #073d2780;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player.current .syrian-trick-badge{
-  outline:2px solid #e0c87b;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge.is-met::before{
+  background:#b5ffcf;
+  box-shadow:0 0 9px #80ffc8;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat:has(>.player.current)>.syrian-trick-badge{
+  outline:2px solid #e9c579;
   outline-offset:2px;
 }
 @media(max-width:650px){
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player{
-    gap:4px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge{
-    min-width:57px;
-    padding:4px 5px 5px;
-    border-radius:9px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge small{
-    font-size:8px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge strong{
-    font-size:15px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player-1,
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player-3{
-    padding:6px 5px;
-  }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{
+   gap:5px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{
+   bottom:-27px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{
+   top:-27px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+   right:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+   left:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{
+   min-width:59px;
+   min-height:42px;
+   padding:5px 5px 4px;
+   border-radius:10px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge small{
+   font-size:8px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge strong{
+   font-size:15px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1>.player,
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3>.player{
+   padding:6px 5px;
+ }
+}
+
+/* Between phone and desktop, keep detached side counters within the page canvas. */
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+   right:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+   left:-36px;
+ }
 }
 </style>
 </head>
@@ -2177,6 +2239,10 @@ function validSaved(s){
  if(!four(s.scores)||!s.scores.every(int)||!four(s.tricks)||s.tricks.some(n=>!int(n)||n<0||n>13))return false;
  if(!four(s.bids)||s.bids.some(b=>b!==null&&(!int(b)||b<2||b>13)))return false;
  if(!ordered(s.trick)||s.trick.length>4||!ordered(s.lastTrick)||![0,4].includes(s.lastTrick.length))return false;
+ // A saved off-suit card is impossible when the same player still holds lead-suit cards.
+ // This is valid for the active trick and the most recently completed trick.
+ const followsSuit=t=>t.length<2||t.slice(1).every(x=>x.card.s===t[0].card.s||!s.hands[x.p].some(c=>c.s===t[0].card.s));
+ if(!followsSuit(s.trick)||!followsSuit(s.lastTrick))return false;
  const total=s.tricks.reduce((a,b)=>a+b,0);
  if(total>13||(s.trick.length&&s.phase!=='play'&&s.phase!=='collect'))return false;
  // Each saved trick count must agree with the single observable winner when the first trick ends.
@@ -2196,7 +2262,8 @@ function validSaved(s){
  }else{
   if(s.bids.some(b=>b===null)||s.bids.reduce((a,b)=>a+b,0)<11)return false;
   if(s.phase==='collect'){
-   if(s.trick.length!==4||total<1||s.turn!==C.winner(s.trick,s.trump))return false;
+   const expectedLeader=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
+   if(s.trick.length!==4||total<1||s.trick[0].p!==expectedLeader||s.turn!==C.winner(s.trick,s.trump))return false;
   }else if(s.phase==='play'){
    if(s.trick.length>=4||total>=13)return false;
    const lead=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
@@ -6557,7 +6624,7 @@ function dispatch(fn){try{fn();after();}catch(e){toast(e.message||'تعذر تن
 function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#dialog').open||['over','roundEnd'].includes(active.state.phase))return;const s=active.state;if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),data.profile.speed);}}
 function scores(s){if(s.kind==='rummy'&&s.partner&&s.scores.length===4)return `<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`;if(s.kind==='oldmaid'&&s.scores)return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;if(MoreViews.supported.includes(s.kind)&&s.scores)return `<div class="individual-scores">${s.scores.map((n,p)=>`<span>${s.partner&&s.scores.length===2?(p===0?'فريقك':'الفريق الآخر'):esc(name(p))}<b>${n}</b></span>`).join('')}</div>`;if(s.kind==='individual')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}${p===2?' · شريكك':''}<b>${v}</b><small>طلب ${s.bids[p]??'—'} · أخذ ${s.tricks[p]}</small></span>`).join('')}</div>`;if(s.kind==='basra')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b><small>${s.captured[p].length} ورقة · ${s.basras[p]} باصرة</small></span>`).join('')}</div>`;if(s.kind==='mines'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${esc(s.scores[0])}</b></span><span>الكمبيوتر<b>${esc(s.scores[1])}</b></span></div>`;if(s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))return `<div class="score-team"><small>نقاطك${s.phase==='over'&&s.variant==='jawaker-timed-practice'?' النهائية':''}</small><b>${s.phase==='over'&&s.variant==='jawaker-timed-practice'?s.totalScore:s.score}</b></div>`;if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${s.scores[0]}</b></span><span>الكمبيوتر<b>${s.scores[1]}</b></span></div>`;if(s.kind==='spider')return `<span class="game-mode">${s.completed.length} / 8 سلاسل · ${s.moves} حركة</span>`;if(s.kind==='tarneeb'||s.kind==='domino'||(s.kind==='sevens'&&s.scores))return `<div class="score-team"><small>فريقك${s.kind==='domino'&&!s.partner?' — أنت':''}</small><b>${s.scores[0]}</b></div><span class="score-divider">:</span><div class="score-team"><small>الخصم</small><b>${s.scores[1]}</b></div>`;if(s.kind==='trix')return s.partner?`<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`:`<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;return `<span class="game-mode">${s.kind==='chess'?'أنت بالأبيض':s.kind==='solitaire'?s.moves+' حركة':s.kind==='mines'?(s.bombs+' ألغام'):'ضد الكمبيوتر'}</span>`;}
 function syrianTrickBadge(s,p){if(s.kind!=='individual'||s.variant!=='syrian')return '';const bid=s.bids?.[p]??null,taken=s.tricks?.[p]??0,met=bid!==null&&taken>=bid;return `<output class="syrian-trick-badge ${met?'is-met':'is-pending'}" data-syrian-tricks="${p}" data-met="${met}" aria-label="${esc(name(p))}: الأكلات ${taken}، الطلب ${bid===null?'لم يحدد بعد':bid}"><small>أكلات / طلب</small><strong dir="ltr">${taken} / ${bid===null?'—':bid}</strong></output>`;}
-function player(s,p){return `<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b><span>${p===0?'أنت': 'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' '+(s.kind==='domino'?'أحجار':'ورقة'):''}</span></div>${syrianTrickBadge(s,p)}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;}
+function player(s,p){const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b><span>${p===0?'أنت': 'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' '+(s.kind==='domino'?'أحجار':'ورقة'):''}</span></div>${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;return s.kind==='individual'&&s.variant==='syrian'?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;}
 function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${C.label(c)} ${C.suitName[c.s]}" title="${C.label(c)} ${C.suitName[c.s]}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face" aria-hidden="true"><span class="royal-crown">♛</span><strong>${C.label(c)}</strong><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span></button>`;}
 function viewCards(cards){const order=data.profile.handOrder==='rank'?'rank':'suit';return [...cards].sort((a,b)=>order==='rank'?b.r-a.r||C.suits.indexOf(a.s)-C.suits.indexOf(b.s):C.suits.indexOf(a.s)-C.suits.indexOf(b.s)||b.r-a.r);}
 function hand(s){const E=ENGINES[s.kind],legal=E?.legal?.(s,0)||[],h=viewCards(s.hands?.[0]||[]);return `<div class="hand-label"><span>أوراقك <b>${h.length}</b></span><span>${s.turn===0&&['play','sequence'].includes(s.phase)?'اضغط ورقة مضيئة لتلعبها':'الأوراق محفوظة لك'}</span><button class="hand-sort" data-action="sort-hand" aria-label="ترتيب الأوراق" title="تغيير ترتيب أوراقك">⇅ ${data.profile.handOrder==='rank'?'حسب الرقم':'حسب النوع'}</button></div><div class="hand" ${(s.variant==='trix-complex'||(s.kind==='individual'&&s.variant==='syrian'))?'tabindex="0" role="region" aria-label="أوراقك، اسحب أفقيًا لاستعراض جميع الأوراق"':''}>${h.map((c,i)=>card(c,{disabled:s.turn!==0||!legal.includes(c.id),dim:['play','sequence'].includes(s.phase)&&!legal.includes(c.id),hint:hint===c.id,attr:`data-card="${c.id}"`,style:`--angle:${(i-(h.length-1)/2)*1.4}deg;--lift:${Math.abs(i-(h.length-1)/2)*2}px;z-index:${i+1}`})).join('')}</div>`;}
