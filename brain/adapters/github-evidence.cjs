@@ -31,4 +31,18 @@ function assessLearningCandidate(lesson,sourceSha,runs,requiredNames){
  if(lesson.verified?.sourceSha!==sourceSha)return {accepted:false,reason:'lesson source SHA differs from evidence',evidence};
  return {accepted:true,reason:'workflow evidence consistent; independent test provenance and failure-before-fix still require review',evidence};
 }
-module.exports={evaluateRuns,assessLearningCandidate};
+// The publishing workflow may be green while the public Pages branch still
+// serves a PREVIOUS source commit. Never mistake Actions success for a new UI.
+function assessPublishedPreview(runs,sourceSha,pagesCommitMessage){
+ const gate='Tested Rules-Audit Web Preview';
+ const evidence=evaluateRuns(runs,[gate],sourceSha);
+ if(!evidence.accepted)return {published:false,reason:'required tested web preview workflow is not complete',evidence};
+ const match=typeof pagesCommitMessage==='string'
+  ?pagesCommitMessage.match(/publish\\(pages\\): tested web preview from ([0-9a-f]{40})/i)
+  :null;
+ if(!match)return {published:false,reason:'published Pages commit lacks trusted source SHA marker',evidence};
+ if(match[1].toLowerCase()!==sourceSha)return {published:false,reason:'public Pages branch is older or different than the requested source SHA',evidence,pagesSourceSha:match[1].toLowerCase()};
+ return {published:true,reason:'matching tested source SHA is recorded in public Pages commit',evidence,pagesSourceSha:sourceSha,
+  notice:'Commit-message matching and workflow status do not verify live CDN propagation or owner visual approval.'};
+}
+module.exports={evaluateRuns,assessLearningCandidate,assessPublishedPreview};
