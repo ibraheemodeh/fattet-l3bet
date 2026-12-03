@@ -23,7 +23,7 @@ test('mobile card room has a named room and three decorative, noninteractive opp
    assert.equal(fan.getAttribute('aria-hidden'),'true');
    const seat=Number(fan.getAttribute('data-fan-seat'));
    const backs=[...fan.querySelectorAll('.mobile-fan-card')];
-   assert.equal(backs.length,Math.min(7,state.hands[seat].length));
+   assert.equal(backs.length,Math.min(13,state.hands[seat].length));
    assert.ok(backs.every(x=>!x.hasAttribute('data-card')&&!x.hasAttribute('data-action')));
   });
   assert.equal(room.querySelectorAll('.player').length,4);
