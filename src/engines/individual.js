@@ -72,7 +72,17 @@ function validSaved(s){
  }
  const visible=[...s.hands.flat(),...s.trick.map(x=>x.card),...s.lastTrick.map(x=>x.card)];
  if(new Set(visible.map(x=>x.id)).size!==visible.length)return false;
- if(s.phase==='bid'&&!s.hands[s.dealer].some(x=>x.id===s.revealed.id))return false;
+ // The revealed last card was dealt to the dealer. Later it may already have
+ // left the retained tricks; while observable, its seat must still be genuine.
+ const revealInHand=s.hands.findIndex(h=>h.some(c=>c.id===s.revealed.id));
+ const revealInTrick=s.trick.find(x=>x.card.id===s.revealed.id);
+ const revealInLast=s.lastTrick.find(x=>x.card.id===s.revealed.id);
+ const revealVisible=revealInHand!==-1||!!revealInTrick||!!revealInLast;
+ // All 52 cards remain observable until the second trick is collected.
+ if(total<=1&&!revealVisible)return false;
+ if(revealInHand!==-1&&revealInHand!==s.dealer)return false;
+ if(revealInTrick&&revealInTrick.p!==s.dealer)return false;
+ if(revealInLast&&revealInLast.p!==s.dealer)return false;
  if(!Array.isArray(s.history)||s.history.length>10000)return false;
  let prev=[0,0,0,0];
  for(let i=0;i<s.history.length;i++){
