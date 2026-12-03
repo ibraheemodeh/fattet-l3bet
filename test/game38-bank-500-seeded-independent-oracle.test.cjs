@@ -34,7 +34,7 @@ function physical(s){
  assert.deepEqual(s.scores,[0,1,2,3].map(p=>Object.entries(needs).filter(([col,need])=>s.plots[p][col].length>=need).length),'scores must match independent color-set count');
  if(s.phase==='over'&&!s.draw){
   assert.equal(s.winners.length,1);
-  assert.equal(s.scores[s.winners[0]],3);
+  assert.ok(s.scores[s.winners[0]]>=3,'victory is at least three completed sets; a single action may complete more than one');
  }
 }
 test('Game38: official 4-seat 5-card Bank El-Haz and 3 different color complete-set victory',()=>{
@@ -199,7 +199,7 @@ test('Game38: 500 complete four-seat Bank El-Haz matches, 106-card physical and 
   }
   assert.equal(s.phase,'over','Bank El-Haz four-seat match stalled seed '+seed);
   assert.equal(s.winners.length,1);
-  assert.equal(s.scores[s.winners[0]],3);
+  assert.ok(s.scores[s.winners[0]]>=3,'victory is at least three completed sets; a single action may complete more than one');
   games++;maxActions=Math.max(maxActions,step);
  }
  assert.equal(games,500);assert.ok(actions>25000&&restores>=500);
