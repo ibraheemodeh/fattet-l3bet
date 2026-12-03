@@ -44,6 +44,7 @@ jobs:
           test/syrian41-hud.test.cjs
           test/syrian41-scroll-hand.test.cjs
           test/syrian41-scoreboard.test.cjs
+          test/syrian41-tricks-by-seat.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
