@@ -1,6 +1,8 @@
 (function(root){
 'use strict';
 const C=root.Cards||(typeof require==='function'?require('./cards.js'):null);
+const Scoring=root.TarneebScoring||(typeof require==='function'?require('./tarneeb-scoring.js'):null);
+if(!Scoring)throw Error('Tarneeb scoring module unavailable');
 function create(opts={}){let dealer=3;if(opts.randomDealer){const source=opts.rand===undefined?Math.random:opts.rand;if(typeof source!=='function')throw Error('مولد خلط الأوراق غير صالح');const n=source();if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة القرعة غير صالحة');dealer=Math.floor(n*4);}else if(opts.dealer!==undefined){if(!Number.isInteger(opts.dealer)||opts.dealer<0||opts.dealer>3)throw Error('الموزع غير صالح');dealer=opts.dealer;}const s={kind:'tarneeb',phase:'bid',turn:0,dealer,randomDealer:!!opts.randomDealer,round:0,target:[31,41,61].includes(opts.target)?opts.target:31,scores:[0,0],history:[],names:opts.names||['أنت','عمر','ليان','سامي']};return deal(s,opts.rand);}
 function deal(s,rand,dealer=s.dealer){
   // Generate and validate the full deal BEFORE mutating saved game state.
@@ -26,37 +28,9 @@ function bid(s,p,n,rand){if(s.phase!=='bid'||p!==s.turn)throw Error('ليس دو
   s.auction??=[];s.auction.push({p,bid:n});if(n===null){s.passed.push(p);}else{s.bid=n;s.bidder=p;}if(s.passed.length===4)return deal(s,rand,(s.dealer+1)%4);if(s.bid===13||(s.bidder!==null&&s.passed.length===3)){s.turn=s.bidder;s.phase='trump';return s;}do{s.turn=(s.turn+1)%4;}while(s.passed.includes(s.turn));return s;}
 function trump(s,p,suit){if(s.phase!=='trump'||p!==s.turn||!C.suits.includes(suit))throw Error('اختيار غير مسموح');s.trump=suit;s.phase='play';return s;}
 function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع نوع الورقة المطلوبة');const idx=s.hands[p].findIndex(c=>c.id===id);const card=s.hands[p].splice(idx,1)[0];s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn%2]++;if(Array.isArray(s.personalTricks))s.personalTricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;}
-// Owner-confirmed Jawaker scoring: an individual taking all 13 tricks
-// scores 26; partners sharing the team's 13 tricks score 16.
-// This applies to either contracting or defending team. An older saved
-// round without personal counts cannot prove a solo sweep; score it as
-// a shared sweep (16) rather than inventing an individual winner.
-function fullSweepPoints(state,team){
- if(state.tricks[team]!==13)return state.tricks[team];
- return Array.isArray(state.personalTricks)&&
-  state.personalTricks.some((count,p)=>p%2===team&&count===13)?26:16;
-}
-function scoreRound(s){
- const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
- if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
- else{
-  // Current owner decision matches published Jawaker: failed 13 Kaboot = -16.
-  delta[team]=s.bid===13?-16:-s.bid;
-  delta[other]=fullSweepPoints(s,other);
- }
- s.scores=s.scores.map((v,i)=>v+delta[i]);
- const record={
-  round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
-  auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
-  // v4 preserves historical v3 (-13 failed Kaboot) without changing old scores.
-  scoringRule:'individual-13-v4',delta,scores:[...s.scores]
- };
- if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
- s.history.push(record);
- s.phase=s.scores.some(x=>x>=s.target)?'over':'roundEnd';
- if(s.phase==='over')s.winners=s.scores[0]>s.scores[1]?[0,2]:[1,3];
- return s;
-}
+// Stable public facade: scoring lives in its own Game01 module.
+const fullSweepPoints=Scoring.fullSweepPoints;
+function scoreRound(s){return Scoring.scoreRound(s);}
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');return deal(s,rand,(s.dealer+1)%4);}
 function estimate(hand){let best={s:'S',value:0};for(const suit of C.suits){const h=hand.filter(c=>c.s===suit),honors=hand.filter(c=>c.r===14||c.r===13).length;const v=h.length+Math.max(0,h.filter(c=>c.r>=11).length-1)*.45+honors*.5;if(v>best.value)best={s:suit,value:v};}return {s:best.s,n:Math.max(6,Math.min(13,Math.floor(best.value+1.4)))};}

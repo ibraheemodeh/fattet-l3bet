@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "manager": "Brian",
   "project": "Fattet L3bet",
-  "snapshotDate": "2026-12-02",
+  "snapshotDate": "2026-12-03",
   "sourceFiles": [
     "src/catalog.js",
     "docs/jawaker-50-acceptance-machine-register.json"
@@ -11,7 +11,7 @@
     "games": 50,
     "offlineAccepted": 50,
     "fullAccepted": 0,
-    "humanUXSignoff": 0
+    "humanUXSignoff": 1
   },
   "fullAcceptanceRequires": [
     "officialRulesSource",
@@ -43,12 +43,13 @@
         "commitSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
       },
-      "humanUXSignoff": false,
-      "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "humanUXSignoff": true,
+      "verificationStatus": "OWNER_OFFLINE_UX_ACCEPTED_CODE_AUDIT_PENDING",
+      "nextAction": "Validate scoring extraction then finish code audit and same-source regression; no Game02/main merge",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Owner accepted offline UX on 2026-12-03. Not all parity/network staging gates fulfilled. Failed Kaboot -16 in v4, historical v3 scores unchanged.",
+      "ownerAcceptedAt": "2026-12-03"
     },
     {
       "number": 2,

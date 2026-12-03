@@ -1,7 +1,7 @@
 # Game 01 — Tarneeb post-acceptance code audit and modularization gate
 **Project:** فتّة لعبت (Web/HTML first)  
 **Branch:** `feature/rules-audit-50-20261126` — do NOT merge `main`.  
-**State:** **NOT STARTED AS FINAL GATE**; this audit and safe module split happen **after** the owner's explicit in-game Tarneeb acceptance and **before** opening Game 02. This plan does not claim that acceptance has occurred.
+**State:** **OWNER APPROVED GAME01 WEB UX ON 3 DEC 2026 — POST-ACCEPTANCE CODE AUDIT STARTED**. Full acceptance awaits refactor CI and remaining audit; no main merge/Game02.
 
 ## Required order, no shortcuts
 
@@ -49,3 +49,10 @@ A reproducible defect was found by direct execution of the real engine on 2 Dec 
 - Prior 300-match run (4,156 scored rounds, 24 all-pass redeals) is recorded in the [Game 01 closure board](GAME01_TARNEEB_GUI_CLOSURE_20261202.md), which also records 7–13 display as the owner's explicit choice.
 
 **Current remaining gates (updated 2 Dec 2026):** the all-four-pass redeal and immediate bid-13 auction closure are owner-confirmed; the 13-trick scoring rule is now also owner-confirmed: **26 if one player alone wins all 13, 16 if the two partners share all 13**, independent of the bid. Engine tracks four per-player trick totals and versioned history. Technical browser/Node testing was previously successful on SHA `5f364922`; the revised scoring has a separate run and requires a **new same-SHA SUCCESS**, alongside owner hands-on UX approval. The penalty on a failed 13 bid is not yet confirmed by owner. **Game01 remains `fullAccepted=false`**.
+
+## Execution log — 3 December 2026
+
+- Owner explicitly accepted Web/offline Game01 following successful 1365/1365 Node tests (run 47050242168), Chromium/Edge (47050241896), and web publish (47050233848), all tied to baseline SHA `5d95acd69938f137298dc24300fff94e903c4ba9`.
+- First low-risk extraction: move unchanged fullSweepPoints/scoreRound functions into `src/engines/tarneeb-scoring.js`. Keep `Tarneeb.scoreRound` facade, save v4 failed Kaboot -16, historical v3 -13 compatibility. Add ordered browser script and isolated module contract tests. No shared cards.js or app.js modifications.
+- Pre-commit V8 A/B check: 30 complete seeded games, 232 scored rounds, 16,707 state/validator comparisons, zero differences. Full Node/browser/offline HTML CI remains mandatory on the refactored commit.
+- Remaining: certify exact-SHA browser and general suite, evaluate UI boundary extraction, final code audit and retest. UX signoff is not online multiplayer parity.
