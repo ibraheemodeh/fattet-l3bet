@@ -8,7 +8,7 @@ const m=loadMemory();
 test('Brain migrated operational memory is valid and source-pinned',()=>{
  const v=validateMemory(m);
  assert.deepEqual(v.errors,[]);
- assert.equal(v.metrics.lessons,8);
+ assert.equal(v.metrics.lessons,9);
  assert.equal(v.metrics.nextGame,2);
 });
 test('Brain preserves Game01 and schedules only next offline Game02',()=>{
@@ -16,7 +16,7 @@ test('Brain preserves Game01 and schedules only next offline Game02',()=>{
  assert.equal(plan.game,2);
  assert.equal(plan.scope,'offline-web-only');
  assert.equal(plan.writeToBranch,'brain/independent-lab');
- assert.equal(plan.checklist.length,8);
+ assert.equal(plan.checklist.length,9);
  assert.equal(plan.checklist[0].priority,'P0');
 });
 test('Brian cannot write into main or the active game branch',()=>{
@@ -48,8 +48,8 @@ test('Brian rejects learning records without a unique ID and successful evidence
  assert.throws(()=>appendVerifiedLesson(m,invalid),/unverified lesson/);
  const valid={...invalid,verified:deep(m.lessons.lessons[0].verified)};
  const out=appendVerifiedLesson(m,valid);
- assert.equal(out.lessons.lessons.length,9);
- assert.equal(m.lessons.lessons.length,8);
+ assert.equal(out.lessons.lessons.length,10);
+ assert.equal(m.lessons.lessons.length,9);
 });
 test('Brain CLI exports callable entrypoint; tests never write memory',()=>{
  assert.equal(typeof main,'function');
