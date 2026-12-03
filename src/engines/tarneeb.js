@@ -144,6 +144,17 @@ function validSaved(s){
      lastIds.some(id=>cards.some(c=>c.id===id))||
      !s.lastTrick.every((x,i)=>x.p===(s.lastTrick[0].p+i)%4))return false;
   if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
+  // A player who discards an off-suit card must have no cards of the
+  // leading suit left in their hand. Validate that rule on restored partial
+  // and completed tricks; legitimate play() already enforces it live.
+  if(s.trick.length>1){
+   const leadSuit=s.trick[0].card.s;
+   for(let i=1;i<s.trick.length;i++){
+    const entry=s.trick[i];
+    if(entry.card.s!==leadSuit&&s.hands[entry.p].some(c=>c.s===leadSuit))
+     return false;
+   }
+  }
   if(s.trick.length&&s.phase==='play'&&
      s.turn!==(s.trick[0].p+s.trick.length)%4)return false;
   if(s.phase==='collect'&&s.turn!==C.winner(s.trick,s.trump))return false;
