@@ -24,7 +24,7 @@ function validAllocation(p){
    fail(Array.isArray(e?.proof)&& (e.units===0||e.proof.length>0),'missing '+k+' evidence');
    for(const item of (Array.isArray(e?.proof)?e.proof:[])){
     fail(item?.branch===BRANCHES[k],k+' proof wrong branch');
-    fail(SHA.test(item?.sha||''),k+' proof SHA invalid');
+    fail(SHA.test(item?.sha||'')&&!/^0{40}$/.test(item.sha),k+' proof SHA invalid');
     fail(typeof item?.description==='string'&&item.description.trim().length>=12,k+' proof description missing');
    }
   }

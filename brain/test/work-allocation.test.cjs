@@ -46,3 +46,12 @@ test('Duplicate cycle IDs and invented work totals are rejected',()=>{
  const zero=sample('cycle-0002',-1,0);
  assert.throws(()=>addCycle(policy,zero),/invalid games effort units/);
 });
+
+test('Brian refuses placeholder all-zero SHAs as evidence of real work',()=>{
+ const invalid=sample('cycle-0003',9,1);
+ invalid.games.proof[0].sha='0'.repeat(40);
+ assert.throws(()=>addCycle(policy,invalid),/games proof SHA invalid/);
+ invalid.games.proof[0].sha='a'.repeat(40);
+ invalid.brain.proof[0].sha='0'.repeat(40);
+ assert.throws(()=>addCycle(policy,invalid),/brain proof SHA invalid/);
+});
