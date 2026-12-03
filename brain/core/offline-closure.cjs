@@ -17,6 +17,7 @@ function assessOffline(candidate,runs){
  if(candidate?.ruleOraclePassed!==true)blocked.push('independent rule oracle missing');
  if(candidate?.sameShaHtmlPublished!==true)blocked.push('HTML published source SHA unverified');
  if(candidate?.postAcceptanceCodeAudit!==true)blocked.push('post-acceptance code audit incomplete');
+ if(candidate?.mobileBidGeometryPassed!==true||candidate?.testedViewportCount!==13)blocked.push('13-viewport touch-bid geometry evidence missing');
  if(candidate?.ownerUxApproved!==true||typeof candidate?.ownerUxEvidence!=='string'||candidate.ownerUxEvidence.trim().length<8)blocked.push('owner UX acceptance not evidenced');
  let checks=null;
  if(SHA.test(candidate?.sourceSha||'')&&Array.isArray(runs)){
