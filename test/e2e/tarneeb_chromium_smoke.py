@@ -132,11 +132,11 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
                   all(type(n) is int and 0 <= n <= 13 for n in entry["tricks"]),
                   "Invalid team trick counts")
             check(sum(entry["tricks"]) == 13, "Round did not use thirteen tricks")
-            # Owner-approved Game01 v3: a solo 13-trick sweep earns 26;
-            # a shared team sweep earns 16, regardless of the bid amount.
-            # A failed bid of 13 deducts 13, not the former 16.
-            check(entry.get("scoringRule") == "individual-13-v3",
-                  "Newly played browser round must use scoring v3")
+            # Game01 v4 preserves solo +26 / partner-shared +16 sweeps.
+            # The latest owner decision uses published Jawaker -16 on a
+            # failed bid of 13; old v3 -13 saves remain independently valid.
+            check(entry.get("scoringRule") == "individual-13-v4",
+                  "Newly played browser round must use scoring v4")
             personal = entry.get("personalTricks")
             check(isinstance(personal, list) and len(personal) == 4
                   and all(type(n) is int and 0 <= n <= 13 for n in personal),
@@ -157,7 +157,7 @@ def test_browser(browser, raw_html, width, height, finish_match=False):
             if won >= entry["bid"]:
                 expected[team] = sweep_or_tricks(team)
             else:
-                expected[team] = -entry["bid"]
+                expected[team] = -16 if entry["bid"] == 13 else -entry["bid"]
                 expected[other] = sweep_or_tricks(other)
             check(entry["delta"] == expected, "Owner-approved Tarneeb scoring oracle mismatch")
             running_scores = [running_scores[i] + expected[i] for i in range(2)]
