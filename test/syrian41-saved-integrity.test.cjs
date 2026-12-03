@@ -17,7 +17,7 @@ test('Game02: duplicate forged card in stored hand is rejected without discardin
  s.hands[1][0]={...s.hands[0][0]};
  assert.equal(E.validSaved(s),false);
  const h=harness(saved(s));
- assert.equal(h.state(),undefined);
+ assert.equal(h.eval('data.active'),null,'the recovered in-memory session must be discarded');
  assert.equal(h.eval('data.profile.name'),'QA');
  assert.deepEqual(h.errors,[]);
 });
@@ -66,7 +66,7 @@ test('Game02: real offline launcher ignores forged Syrian turn and preserves rec
  record.profile.name='محفوظ';record.records=[{id:'syrian',won:true}];
  record.active.state.turn=(record.active.state.turn+2)%4;
  const loaded=harness(new Map([[key,JSON.stringify(record)]]));
- assert.equal(loaded.state(),undefined);
+ assert.equal(loaded.eval('data.active'),null,'forged session must not reach the live UI');
  assert.equal(loaded.eval('data.profile.name'),'محفوظ');
  assert.equal(loaded.eval('data.records.length'),1);
  assert.deepEqual(loaded.errors,[]);
