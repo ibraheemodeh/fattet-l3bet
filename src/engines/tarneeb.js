@@ -136,6 +136,13 @@ function validSaved(s){
       s.personalTricks[1]+s.personalTricks[3]!==s.tricks[1]))return false;
   const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
   if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
+  // The previous completed trick has already left every hand and the
+  // current trick. Reject duplicated/forged evidence and impossible seat
+  // order, even when the forged winner happens to be unchanged.
+  const lastIds=s.lastTrick.map(x=>x.card.id);
+  if(new Set(lastIds).size!==lastIds.length||
+     lastIds.some(id=>cards.some(c=>c.id===id))||
+     !s.lastTrick.every((x,i)=>x.p===(s.lastTrick[0].p+i)%4))return false;
   if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
   if(s.trick.length&&s.phase==='play'&&
      s.turn!==(s.trick[0].p+s.trick.length)%4)return false;
