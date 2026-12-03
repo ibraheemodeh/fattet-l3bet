@@ -59,3 +59,17 @@ test('Tarneeb unscored active deal must be strictly newer than scored history',(
  assert.equal(Tarneeb.validSaved(state),true,
   'all-pass redeal remains a valid active snapshot');
 });
+
+test('Tarneeb cannot restore a scored terminal match as roundEnd',()=>{
+ const state=Tarneeb.create({dealer:3,rand:random});
+ finishSoloRound(state);
+ Tarneeb.next(state,random);
+ finishSoloRound(state);
+ assert.equal(state.phase,'over');
+ assert.equal(Tarneeb.validSaved(state),true,'genuine completed match must restore');
+ const forged=clone(state);
+ forged.phase='roundEnd';
+ delete forged.winners;
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a target-reaching match must not be downgraded to roundEnd');
+});
