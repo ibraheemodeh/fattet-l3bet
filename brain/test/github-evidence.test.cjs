@@ -39,3 +39,16 @@ test('new lesson is blocked if required workflows are missing or source is incon
  assert.equal(assessLearningCandidate({...lesson,verified:{sourceSha:sha}},sha,[success],[name]).accepted,true);
  assert.equal(assessLearningCandidate({...lesson,verified:{sourceSha:sha}},sha,[],[name]).accepted,false);
 });
+
+test('newer workflow run supersedes an older successful rerun with a higher attempt number',()=>{
+ const oldRerun={...success,id:47059856397,run_attempt:5,conclusion:'success'};
+ const newRun={...success,id:47059856450,run_attempt:1,conclusion:'failure'};
+ const v=evaluateRuns([oldRerun,newRun],[name],sha);
+ assert.equal(v.accepted,false,'an old rerun must not mask a newer failure');
+ assert.equal(v.evidence[0].runId,newRun.id);
+ assert.equal(v.evidence[0].state,'FAILED');
+ const pending={...newRun,id:newRun.id+1,status:'in_progress',conclusion:null};
+ const p=evaluateRuns([oldRerun,pending],[name],sha);
+ assert.equal(p.accepted,false);
+ assert.equal(p.evidence[0].state,'PENDING');
+});
