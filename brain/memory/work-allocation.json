@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "approvedAt": "2026-12-03",
+  "allocation": {
+    "gamesPercent": 90,
+    "brainPercent": 10,
+    "windowUnits": 10
+  },
+  "measurement": "work units estimated by actual focused effort; evidence-backed work only; not count of commits or tokens",
+  "approach": "Within each ten comparable units of completed work, aim for nine units on games and one on Brian development. Small interrupted tasks carry imbalance to the next work period.",
+  "guardrails": [
+    "The 10% is reserved for Brain's code quality, knowledge, tests, decision process, or secure infrastructure; not for empty status commits.",
+    "Do not skip a critical game bug to satisfy the ratio. Record the exception and recover in subsequent work.",
+    "Never claim elapsed time was measured unless it actually was. Log estimated effort explicitly and cite observable work.",
+    "Do not access secrets or alter branch permissions; the Branch policy is guidance not GitHub enforcement.",
+    "Brain improvements must be tested on brain/independent-lab, game work on feature/rules-audit-50-20261126."
+  ],
+  "cycles": []
+}

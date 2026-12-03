@@ -72,6 +72,12 @@
       "name": "CI evidence assessor tests",
       "status": "IMPLEMENTED",
       "path": "brain/test/github-evidence.test.cjs"
+    },
+    {
+      "id": "M10",
+      "name": "Work allocation policy and measurable effort ledger",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "path": "brain/memory/work-allocation.json"
     }
   ],
   "migratedGameSource": false,
