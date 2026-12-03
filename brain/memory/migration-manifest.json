@@ -46,8 +46,8 @@
     {
       "id": "M05",
       "name": "GitHub read-only connector and issue intake",
-      "status": "NOT_STARTED",
-      "path": "brain/adapters"
+      "status": "PARTIAL_READ_ONLY_EVIDENCE_ASSESSOR",
+      "path": "brain/adapters/github-evidence.cjs"
     },
     {
       "id": "M06",
@@ -66,6 +66,12 @@
       "name": "Persistent server and job scheduler",
       "status": "NOT_STARTED",
       "path": "brain/runtime"
+    },
+    {
+      "id": "M09",
+      "name": "CI evidence assessor tests",
+      "status": "IMPLEMENTED",
+      "path": "brain/test/github-evidence.test.cjs"
     }
   ],
   "migratedGameSource": false,
