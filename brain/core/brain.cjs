@@ -38,6 +38,7 @@ function validateMemory(m){
  add(lessons?.nextGame===state?.nextOfflineGame,'learning next game disagrees with state');
  const ids=new Set(), signatures=new Set();
  for(const l of (Array.isArray(lessons?.lessons)?lessons.lessons:[])){
+  if(!l||typeof l!=='object'||Array.isArray(l)){errors.push('lesson must be an object');continue;}
   add(/^BL-\d{3}$/.test(l.id||''),'invalid lesson ID');
   add(!ids.has(l.id),'duplicate lesson ID '+l.id);ids.add(l.id);
   add(typeof l.signature==='string'&&!signatures.has(l.signature),'duplicate/missing signature '+l.signature);signatures.add(l.signature);
