@@ -5,13 +5,15 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {harness}=require('./harness.cjs');
 
-const badges=h=>[...h.document.querySelectorAll('.felt-table .player .syrian-trick-badge')];
-const pill=(h,p)=>h.document.querySelector('.felt-table .player-'+p+' [data-syrian-tricks="'+p+'"]');
+const badges=h=>[...h.document.querySelectorAll('.felt-table .syrian-seat>.syrian-trick-badge')];
+const pill=(h,p)=>h.document.querySelector('.felt-table .syrian-seat-'+p+' > [data-syrian-tricks="'+p+'"]');
 
 test('Game02: four per-seat pills begin at 0 / —; no false green before bidding',()=>{
  const h=harness();
  h.eval("createGame('syrian',{randomDealer:false})");
  assert.equal(badges(h).length,4);
+ assert.equal(h.document.querySelectorAll('.felt-table .syrian-seat').length,4,'four independent seat clusters');
+ assert.equal(h.document.querySelectorAll('.felt-table .player .syrian-trick-badge').length,0,'pill must not be embedded in player name card');
  for(let p=0;p<4;p++){
   const el=pill(h,p);
   assert.ok(el,'missing pill for seat '+p);
@@ -64,8 +66,8 @@ test('Game02 pills are isolated to Syrian 41, preserving Tarneeb and Game03 tabl
 
 test('Game02 pill styles include an all-green success state and responsive compact seats',()=>{
  const css=fs.readFileSync(path.join(__dirname,'../src/styles.css'),'utf8');
- assert.match(css,/data-active-game="syrian"\] \.felt-table \.player \.syrian-trick-badge\.is-met/);
- assert.match(css,/color:#e3fff0/);
- assert.match(css,/background:linear-gradient\(140deg,#087a46,#0c5636\)/);
+ assert.match(css,/data-active-game="syrian"\] \.felt-table \.syrian-seat>\.syrian-trick-badge\.is-met/);
+ assert.match(css,/color:#e4ffef/);
+ assert.match(css,/background:linear-gradient\(145deg,#108955,#075a38 78%,#06472d\)/);
  assert.match(css,/@media\(max-width:650px\)/);
 });
