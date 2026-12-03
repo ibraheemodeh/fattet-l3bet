@@ -44,3 +44,27 @@ test('Game02: a previous trick card cannot reappear in a saved player hand',()=>
   forged.hands[0][0]={...forged.lastTrick[0].card};
   assert.equal(E.validSaved(forged),false,'duplicate historical card was accepted');
 });
+
+test('Game02: a forged first-trick winner tally cannot survive reload validation',()=>{
+  const s=afterFirstCollection();
+  const winner=s.turn;
+  const forged=clone(s);
+  const other=(winner+1)%4;
+  forged.tricks[winner]=0;
+  forged.tricks[other]=1;
+  assert.equal(E.validSaved(forged),false,'forged first trick ownership was accepted');
+});
+
+test('Game02: first completed trick provenance must agree with tally and cards',()=>{
+  const s=E.create({variant:'syrian',dealer:3,rand:()=>0.5});
+  for(let i=0;i<4;i++)E.bid(s,s.turn,3,()=>0.5);
+  for(let i=0;i<4;i++)E.play(s,s.turn,E.legal(s)[0]);
+  assert.equal(s.phase,'collect');
+  assert.equal(E.validSaved(s),true);
+  const forged=clone(s);
+  const winner=forged.turn;
+  const other=(winner+1)%4;
+  forged.tricks[winner]=0;
+  forged.tricks[other]=1;
+  assert.equal(E.validSaved(forged),false,'forged uncollected first trick ownership was accepted');
+});
