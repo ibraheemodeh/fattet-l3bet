@@ -1,6 +1,6 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
-const {evaluateRuns,assessLearningCandidate}=require('../adapters/github-evidence.cjs');
+const {evaluateRuns,assessLearningCandidate,assessPublishedPreview}=require('../adapters/github-evidence.cjs');
 const sha='c0d9d3d9e467a31a341b729b0bacd24e53a77281';
 const other='b32a7429b69d1144f1f2cb10633f6037b23ae6c8';
 const name='Game 02 - Jawaker Syrian 41 Offline Rules and Browsers';
@@ -51,4 +51,21 @@ test('newer workflow run supersedes an older successful rerun with a higher atte
  const p=evaluateRuns([oldRerun,pending],[name],sha);
  assert.equal(p.accepted,false);
  assert.equal(p.evidence[0].state,'PENDING');
+});
+
+test('published HTML gate rejects an older Pages commit even after matching CI passes',()=>{
+ const gate={...success,name:'Tested Rules-Audit Web Preview'};
+ const stale='publish(pages): tested web preview from '+other;
+ const result=assessPublishedPreview([gate],sha,stale);
+ assert.equal(result.published,false);
+ assert.match(result.reason,/older or different/);
+ assert.equal(result.pagesSourceSha,other);
+});
+test('published HTML gate requires the exact SHA in both Actions and public Pages',()=>{
+ const gate={...success,name:'Tested Rules-Audit Web Preview'};
+ const msg='publish(pages): tested web preview from '+sha;
+ assert.equal(assessPublishedPreview([gate],sha,msg).published,true);
+ assert.equal(assessPublishedPreview([{...gate,status:'in_progress',conclusion:null}],sha,msg).published,false);
+ assert.equal(assessPublishedPreview([gate],sha,'Tested 50-game rules-audit offline preview').published,false);
+ assert.equal(assessPublishedPreview([{...gate,head_sha:other}],sha,msg).published,false);
 });
