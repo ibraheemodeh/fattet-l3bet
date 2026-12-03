@@ -61,3 +61,18 @@ test('Zero credited effort cannot carry misleading commit proof',()=>{
  invalid.games.proof=[{branch:'feature/rules-audit-50-20261126',sha:'a'.repeat(40),description:'Uncredited work must not be presented as completed'}];
  assert.throws(()=>addCycle(policy,invalid),/contradictory games evidence/);
 });
+
+
+test('Brian-heavy effort is not incorrectly marked 90/10 compliant',()=>{
+ const brainHeavy=addCycle(policy,sample('cycle-0005',1,9));
+ const result=summary(brainHeavy);
+ assert.equal(result.actualBrainPercent,90);
+ assert.equal(result.metTarget,false,'90% Brian work cannot satisfy 10% allocation');
+ assert.equal(result.remainingGamesUnits,80,'show game-side debt rather than hiding overspending');
+ const slightOver=addCycle(policy,sample('cycle-0006',9,2));
+ assert.equal(summary(slightOver).metTarget,false);
+ assert.equal(summary(slightOver).remainingGamesUnits,9);
+ const balanced=addCycle(policy,sample('cycle-0007',9,1));
+ assert.equal(summary(balanced).metTarget,true);
+ assert.equal(summary(balanced).remainingGamesUnits,0);
+});

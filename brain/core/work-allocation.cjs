@@ -40,7 +40,9 @@ function summary(p){
  const plannedBrainUnits=totalUnits*0.1;
  // Exact 10% in a ten-unit window; don't fake precision for partial windows.
  const remainingBrainUnits=Math.max(0,Math.ceil(plannedBrainUnits-brainUnits-1e-9));
- return {gamesUnits,brainUnits,totalUnits,actualBrainPercent:totalUnits?Math.round(brainUnits*10000/totalUnits)/100:null,targetBrainPercent:10,remainingBrainUnits,measurement:'self-reported estimated effort; not telemetry',metTarget:totalUnits>0&&brainUnits*10>=totalUnits};
+ // If Brian effort exceeds 10%, estimate the additional game effort required to restore 9:1.
+ const remainingGamesUnits=Math.max(0,9*brainUnits-gamesUnits);
+ return {gamesUnits,brainUnits,totalUnits,actualBrainPercent:totalUnits?Math.round(brainUnits*10000/totalUnits)/100:null,targetBrainPercent:10,remainingBrainUnits,remainingGamesUnits,measurement:'self-reported estimated effort; not telemetry',metTarget:totalUnits>0&&brainUnits*10===totalUnits};
 }
 function suggestedBudget(totalUnits=10){
  if(!Number.isInteger(totalUnits)||totalUnits<1||totalUnits>1000)throw Error('totalUnits must be an integer 1..1000');
