@@ -21,7 +21,7 @@ function validAllocation(p){
   for(const k of ['games','brain']){
    const e=c[k];
    fail(Number.isInteger(e?.units)&&e.units>=0,'invalid '+k+' effort units');
-   fail(Array.isArray(e?.proof)&& (e.units===0||e.proof.length>0),'missing '+k+' evidence');
+   fail(Array.isArray(e?.proof)&& (e.units===0?e.proof.length===0:e.proof.length>0),'missing or contradictory '+k+' evidence');
    for(const item of (Array.isArray(e?.proof)?e.proof:[])){
     fail(item?.branch===BRANCHES[k],k+' proof wrong branch');
     fail(SHA.test(item?.sha||'')&&!/^0{40}$/.test(item.sha),k+' proof SHA invalid');

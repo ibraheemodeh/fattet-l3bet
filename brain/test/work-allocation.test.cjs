@@ -55,3 +55,9 @@ test('Brian refuses placeholder all-zero SHAs as evidence of real work',()=>{
  invalid.brain.proof[0].sha='0'.repeat(40);
  assert.throws(()=>addCycle(policy,invalid),/brain proof SHA invalid/);
 });
+
+test('Zero credited effort cannot carry misleading commit proof',()=>{
+ const invalid=sample('cycle-0004',0,1);
+ invalid.games.proof=[{branch:'feature/rules-audit-50-20261126',sha:'a'.repeat(40),description:'Uncredited work must not be presented as completed'}];
+ assert.throws(()=>addCycle(policy,invalid),/contradictory games evidence/);
+});
