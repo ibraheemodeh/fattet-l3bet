@@ -21,24 +21,64 @@ function deal(s,rand){
 // Reject forged or corrupted Syrian 41 sessions before the renderer/bot resumes.
 // Completed tricks are counted without retaining their cards in active hands.
 function validSaved(s){
- if(!s||s.kind!=='individual'||s.variant!=='syrian'||!['bid','play','collect','roundEnd','over'].includes(s.phase))return false;
- if(!Number.isInteger(s.dealer)||s.dealer<0||s.dealer>3||!Number.isInteger(s.turn)||s.turn<0||s.turn>3)return false;
- if(!Number.isInteger(s.round)||s.round<1||!Array.isArray(s.hands)||s.hands.length!==4||!s.hands.every(Array.isArray))return false;
- if(!Array.isArray(s.trick)||s.trick.length>4||!Array.isArray(s.tricks)||s.tricks.length!==4||!s.tricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13))return false;
- if(!Array.isArray(s.bids)||s.bids.length!==4||!s.bids.every(n=>n===null||(Number.isInteger(n)&&n>=2&&n<=13)))return false;
- if(!Array.isArray(s.scores)||s.scores.length!==4||!s.scores.every(Number.isSafeInteger)||!Array.isArray(s.history))return false;
- if(!['S','H','D','C'].includes(s.trump)||!s.revealed||typeof s.revealed.id!=='string')return false;
- const cards=[...s.hands.flat(),...s.trick.map(x=>x?.card)];
- if(cards.some(c=>!c||!['S','H','D','C'].includes(c.s)||!Number.isInteger(c.r)||c.r<2||c.r>14||c.id!==c.s+c.r))return false;
- if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
- if(s.trick.some(x=>!x||!Number.isInteger(x.p)||x.p<0||x.p>3))return false;
- const done=s.tricks.reduce((a,b)=>a+b,0);
- const alreadyCounted=done*4-(s.phase==='collect'?4:0);
- if(alreadyCounted<0||alreadyCounted>52||cards.length+alreadyCounted!==52)return false;
- if(s.phase==='bid'&&(s.trick.length!==0||done!==0||s.hands.some(h=>h.length!==13)))return false;
- if(s.phase==='collect'&&s.trick.length!==4)return false;
- if(['roundEnd','over'].includes(s.phase)&&(s.trick.length!==0||cards.length!==0||done!==13))return false;
+ try{
+ const int=n=>Number.isSafeInteger(n),seat=n=>int(n)&&n>=0&&n<4;
+ const four=a=>Array.isArray(a)&&a.length===4;
+ const card=c=>c&&typeof c==='object'&&['S','H','D','C'].includes(c.s)&&int(c.r)&&c.r>=2&&c.r<=14&&c.id===c.s+c.r;
+ const ordered=t=>Array.isArray(t)&&t.every(x=>x&&seat(x.p)&&card(x.card))&&t.every((x,i)=>i===0||x.p===(t[i-1].p+1)%4);
+ if(!s||typeof s!=='object'||s.kind!=='individual'||s.variant!=='syrian')return false;
+ if(!['bid','play','collect','roundEnd','over'].includes(s.phase)||!seat(s.dealer)||!seat(s.turn)||!int(s.round)||s.round<1||!int(s.redeals)||s.redeals<0||typeof s.randomDealer!=='boolean')return false;
+ if(!card(s.revealed)||s.trump!==({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]))return false;
+ if(!four(s.hands)||s.hands.some(h=>!Array.isArray(h)||h.length>13||h.some(c=>!card(c))))return false;
+ if(!four(s.scores)||!s.scores.every(int)||!four(s.tricks)||s.tricks.some(n=>!int(n)||n<0||n>13))return false;
+ if(!four(s.bids)||s.bids.some(b=>b!==null&&(!int(b)||b<2||b>13)))return false;
+ if(!ordered(s.trick)||s.trick.length>4||!ordered(s.lastTrick)||![0,4].includes(s.lastTrick.length))return false;
+ const total=s.tricks.reduce((a,b)=>a+b,0);
+ if(total>13||(s.trick.length&&s.phase!=='play'&&s.phase!=='collect'))return false;
+ if(s.phase==='bid'){
+  if(total!==0||s.trick.length||s.lastTrick.length||s.hands.some(h=>h.length!==13))return false;
+  const count=s.bids.filter(x=>x!==null).length;
+  if(count>3||s.turn!==(s.dealer+1+count)%4)return false;
+  for(let i=0;i<4;i++)if((s.bids[(s.dealer+1+i)%4]!==null)!==(i<count))return false;
+ }else{
+  if(s.bids.some(b=>b===null)||s.bids.reduce((a,b)=>a+b,0)<11)return false;
+  if(s.phase==='collect'){
+   if(s.trick.length!==4||total<1||s.turn!==C.winner(s.trick,s.trump))return false;
+  }else if(s.phase==='play'){
+   if(s.trick.length>=4||total>=13)return false;
+   const lead=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
+   if(s.trick.length){
+    if(s.trick[0].p!==lead||s.turn!==(s.trick.at(-1).p+1)%4)return false;
+   }else if(s.turn!==lead)return false;
+  }else{
+   if(total!==13||s.trick.length||s.lastTrick.length!==4||s.turn!==C.winner(s.lastTrick,s.trump))return false;
+  }
+  const complete=total-(s.phase==='collect'?1:0);
+  if(s.hands.some((h,p)=>h.length!==13-complete-(s.trick.some(x=>x.p===p)?1:0)))return false;
+ }
+ const visible=[...s.hands.flat(),...s.trick.map(x=>x.card),...s.lastTrick.map(x=>x.card)];
+ if(new Set(visible.map(x=>x.id)).size!==visible.length)return false;
+ if(s.phase==='bid'&&!s.hands[s.dealer].some(x=>x.id===s.revealed.id))return false;
+ if(!Array.isArray(s.history)||s.history.length>10000)return false;
+ let prev=[0,0,0,0];
+ for(let i=0;i<s.history.length;i++){
+  const h=s.history[i];
+  if(!h||!int(h.round)||h.round<1||(i&&h.round<=s.history[i-1].round)||!four(h.bids)||!four(h.tricks)||!four(h.delta)||!four(h.scores))return false;
+  if(h.bids.some(b=>!int(b)||b<2||b>13)||h.bids.reduce((a,b)=>a+b,0)<11||h.tricks.some(t=>!int(t)||t<0)||h.tricks.reduce((a,b)=>a+b,0)!==13)return false;
+  if(h.delta.some((d,p)=>d!==(h.tricks[p]>=h.bids[p]?h.bids[p]:-h.bids[p]))||h.scores.some((x,p)=>x!==prev[p]+h.delta[p]))return false;
+  prev=h.scores;
+ }
+ if(s.scores.some((n,p)=>n!==prev[p]))return false;
+ if(['roundEnd','over'].includes(s.phase)){
+  if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
+ }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
+ const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
+ if(s.phase==='over'){
+  if(!qualifying.length||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(qualifying.length===2?[0,1,2,3]:[qualifying[0],qualifying[0]+2]))return false;
+  if(!!s.draw!==(qualifying.length===2))return false;
+ }else if(qualifying.length)return false;
  return true;
+ }catch{return false;}
 }
 function minBid(s,p=s.turn){if(s.variant!=='400')return 2;return s.scores[p]>=50?5:s.scores[p]>=40?4:s.scores[p]>=30?3:2;}
 function minTotal(s){const n=Math.max(...s.scores);return s.variant!=='400'?11:n>=50?14:n>=40?13:n>=30?12:11;}
