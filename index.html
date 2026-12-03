@@ -1274,6 +1274,15 @@ function validSaved(s){
   if(s.phase==='play'&&taken===0&&s.trick.length===0&&
      s.turn!==s.bidder)return false;
   if(taken>13)return false;
+  // After a completed trick was collected, its winner leads the next one.
+  // During collect, the current trick is counted in taken, so the previous
+  // one exists only when taken > 1. Never restore a forged turn or leader.
+  if((s.phase==='play'&&taken>0)||(s.phase==='collect'&&taken>1)){
+   if(s.lastTrick.length!==4)return false;
+   const previousWinner=C.winner(s.lastTrick,s.trump);
+   if(s.trick.length ? s.trick[0].p!==previousWinner
+                     : s.turn!==previousWinner)return false;
+  }
   // The trick's four cards are already counted among 'tricks' during collect,
   // but remain in 's.trick' until collected. In 'play', they are not yet counted.
   if(cards.length!==52-4*taken+(s.phase==='collect'?4:0))return false;
