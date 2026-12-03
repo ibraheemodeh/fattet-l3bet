@@ -1126,32 +1126,7 @@ root.Cards=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script><script>(function(root){
 'use strict';
-const C=root.Cards||(typeof require==='function'?require('./cards.js'):null);
-function create(opts={}){let dealer=3;if(opts.randomDealer){const source=opts.rand===undefined?Math.random:opts.rand;if(typeof source!=='function')throw Error('مولد خلط الأوراق غير صالح');const n=source();if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة القرعة غير صالحة');dealer=Math.floor(n*4);}else if(opts.dealer!==undefined){if(!Number.isInteger(opts.dealer)||opts.dealer<0||opts.dealer>3)throw Error('الموزع غير صالح');dealer=opts.dealer;}const s={kind:'tarneeb',phase:'bid',turn:0,dealer,randomDealer:!!opts.randomDealer,round:0,target:[31,41,61].includes(opts.target)?opts.target:31,scores:[0,0],history:[],names:opts.names||['أنت','عمر','ليان','سامي']};return deal(s,opts.rand);}
-function deal(s,rand,dealer=s.dealer){
-  // Generate and validate the full deal BEFORE mutating saved game state.
-  // A bad or throwing random source must never produce an undefined card,
-  // advance the dealer, or leave a partially reset round.
-  const source=rand===undefined?Math.random:rand;
-  if(typeof source!=='function')throw Error('مولد خلط الأوراق غير صالح');
-  const hands=C.deal(()=>{
-    const n=source();
-    if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة خلط الأوراق غير صالحة');
-    return n;
-  });
-  s.dealer=dealer;s.round++;s.hands=hands;s.trick=[];s.lastTrick=[];
-  s.tricks=[0,0];s.personalTricks=[0,0,0,0];s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
-  s.trump=null;s.phase='bid';s.turn=(s.dealer+1)%4;return s;
-}
-function legal(s,p=s.turn){if(s.phase==='play'&&p===s.turn)return C.legal(s.hands[p],s.trick).map(c=>c.id);return [];}
-function bid(s,p,n,rand){if(s.phase!=='bid'||p!==s.turn)throw Error('ليس دورك للمزايدة');if(n!==null&&(!Number.isInteger(n)||n<7||n>13||n<=s.bid))throw Error('الطلب يجب أن يكون أعلى');
-  // All four have passed. Shuffle first: failure cannot record a pass or
-  // change the dealer/round, and success discards this unscored auction.
-  if(n===null&&s.bidder===null&&s.passed.length===3)
-    return deal(s,rand,(s.dealer+1)%4);
-  s.auction??=[];s.auction.push({p,bid:n});if(n===null){s.passed.push(p);}else{s.bid=n;s.bidder=p;}if(s.passed.length===4)return deal(s,rand,(s.dealer+1)%4);if(s.bid===13||(s.bidder!==null&&s.passed.length===3)){s.turn=s.bidder;s.phase='trump';return s;}do{s.turn=(s.turn+1)%4;}while(s.passed.includes(s.turn));return s;}
-function trump(s,p,suit){if(s.phase!=='trump'||p!==s.turn||!C.suits.includes(suit))throw Error('اختيار غير مسموح');s.trump=suit;s.phase='play';return s;}
-function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع نوع الورقة المطلوبة');const idx=s.hands[p].findIndex(c=>c.id===id);const card=s.hands[p].splice(idx,1)[0];s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn%2]++;if(Array.isArray(s.personalTricks))s.personalTricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;}
+// Game01 settlement, extracted without altering score rules or historical save format.
 // Owner-confirmed Jawaker scoring: an individual taking all 13 tricks
 // scores 26; partners sharing the team's 13 tricks score 16.
 // This applies to either contracting or defending team. An older saved
@@ -1183,6 +1158,43 @@ function scoreRound(s){
  if(s.phase==='over')s.winners=s.scores[0]>s.scores[1]?[0,2]:[1,3];
  return s;
 }
+const api={fullSweepPoints,scoreRound};
+root.TarneebScoring=api;
+if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
+</script><script>(function(root){
+'use strict';
+const C=root.Cards||(typeof require==='function'?require('./cards.js'):null);
+const Scoring=root.TarneebScoring||(typeof require==='function'?require('./tarneeb-scoring.js'):null);
+if(!Scoring)throw Error('Tarneeb scoring module unavailable');
+function create(opts={}){let dealer=3;if(opts.randomDealer){const source=opts.rand===undefined?Math.random:opts.rand;if(typeof source!=='function')throw Error('مولد خلط الأوراق غير صالح');const n=source();if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة القرعة غير صالحة');dealer=Math.floor(n*4);}else if(opts.dealer!==undefined){if(!Number.isInteger(opts.dealer)||opts.dealer<0||opts.dealer>3)throw Error('الموزع غير صالح');dealer=opts.dealer;}const s={kind:'tarneeb',phase:'bid',turn:0,dealer,randomDealer:!!opts.randomDealer,round:0,target:[31,41,61].includes(opts.target)?opts.target:31,scores:[0,0],history:[],names:opts.names||['أنت','عمر','ليان','سامي']};return deal(s,opts.rand);}
+function deal(s,rand,dealer=s.dealer){
+  // Generate and validate the full deal BEFORE mutating saved game state.
+  // A bad or throwing random source must never produce an undefined card,
+  // advance the dealer, or leave a partially reset round.
+  const source=rand===undefined?Math.random:rand;
+  if(typeof source!=='function')throw Error('مولد خلط الأوراق غير صالح');
+  const hands=C.deal(()=>{
+    const n=source();
+    if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة خلط الأوراق غير صالحة');
+    return n;
+  });
+  s.dealer=dealer;s.round++;s.hands=hands;s.trick=[];s.lastTrick=[];
+  s.tricks=[0,0];s.personalTricks=[0,0,0,0];s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
+  s.trump=null;s.phase='bid';s.turn=(s.dealer+1)%4;return s;
+}
+function legal(s,p=s.turn){if(s.phase==='play'&&p===s.turn)return C.legal(s.hands[p],s.trick).map(c=>c.id);return [];}
+function bid(s,p,n,rand){if(s.phase!=='bid'||p!==s.turn)throw Error('ليس دورك للمزايدة');if(n!==null&&(!Number.isInteger(n)||n<7||n>13||n<=s.bid))throw Error('الطلب يجب أن يكون أعلى');
+  // All four have passed. Shuffle first: failure cannot record a pass or
+  // change the dealer/round, and success discards this unscored auction.
+  if(n===null&&s.bidder===null&&s.passed.length===3)
+    return deal(s,rand,(s.dealer+1)%4);
+  s.auction??=[];s.auction.push({p,bid:n});if(n===null){s.passed.push(p);}else{s.bid=n;s.bidder=p;}if(s.passed.length===4)return deal(s,rand,(s.dealer+1)%4);if(s.bid===13||(s.bidder!==null&&s.passed.length===3)){s.turn=s.bidder;s.phase='trump';return s;}do{s.turn=(s.turn+1)%4;}while(s.passed.includes(s.turn));return s;}
+function trump(s,p,suit){if(s.phase!=='trump'||p!==s.turn||!C.suits.includes(suit))throw Error('اختيار غير مسموح');s.trump=suit;s.phase='play';return s;}
+function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع نوع الورقة المطلوبة');const idx=s.hands[p].findIndex(c=>c.id===id);const card=s.hands[p].splice(idx,1)[0];s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn%2]++;if(Array.isArray(s.personalTricks))s.personalTricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;}
+// Stable public facade: scoring lives in its own Game01 module.
+const fullSweepPoints=Scoring.fullSweepPoints;
+function scoreRound(s){return Scoring.scoreRound(s);}
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');return deal(s,rand,(s.dealer+1)%4);}
 function estimate(hand){let best={s:'S',value:0};for(const suit of C.suits){const h=hand.filter(c=>c.s===suit),honors=hand.filter(c=>c.r===14||c.r===13).length;const v=h.length+Math.max(0,h.filter(c=>c.r>=11).length-1)*.45+honors*.5;if(v>best.value)best={s:suit,value:v};}return {s:best.s,n:Math.max(6,Math.min(13,Math.floor(best.value+1.4)))};}
@@ -2491,6 +2503,25 @@ function choices(s,p=s.turn){return legal(s,p).map(id=>{const c=s.hands[p].find(
 function act(s,p,id){return play(s,p,id);}
 function bot(s,rand){const h=s.hands[s.turn],score=c=>capture(s,c).length+(s.chain?.rank===c.r?10:0)+(rand?rand():Math.random())*.1;return play(s,s.turn,[...h].sort((a,b)=>score(b)-score(a))[0].id);}
 const api={create,deck,capture,legal,play,choices,act,bot};root.Ronda=api;if(typeof module!=='undefined')module.exports=api;
+})(globalThis);
+</script><script>(function(root){
+'use strict';
+// Game01 HUD only. Cards and escaping are provided by the unchanged app shell.
+function render(s,C,esc){
+  const phases={bid:'المزايدة',trump:'اختيار الطرنيب',play:'لعب الأوراق',collect:'احتساب اللمة',roundEnd:'نتيجة الجولة',over:'نهاية المباراة'};
+  const bid=s.bidder===null?'لم يُحدّد':('طلب '+s.bid+' لمات');
+  const suit=s.trump?(C.symbol[s.trump]+' '+C.suitName[s.trump]):'لم يُحدّد';
+  const items=[
+    ['round','الجولة',s.round],
+    ['phase','المرحلة',phases[s.phase]||'طرنيب'],
+    ['bid','الطلب',bid],
+    ['trump','الطرنيب',suit],
+    ['tricks','اللمات',s.tricks[0]+' : '+s.tricks[1]]
+  ];
+  return `<div class="tarneeb-round-hud" role="group" aria-label="ملخص جولة الطرنيب">${items.map(([key,label,value])=>`<span data-tarneeb-hud="${key}"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div>`;
+}
+const api={render};root.TarneebHud=api;
+if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script><script>(function(root){'use strict';
 const supported=['auction','baloot','penalties','rummy','concan','oono','tonj','deal','dama','backgammon','race','ronda'];
@@ -6105,19 +6136,7 @@ function trixDoubleAnnouncements(s){
       return `<span data-doubled-card="${id}">${C.label({r:Number(rank),s:suit})} ${C.symbol[suit]} — ${esc(name(owner))}</span>`;
     }).join('')}</aside>`;
 }
-function tarneebRoundHud(s){
-  const phases={bid:'المزايدة',trump:'اختيار الطرنيب',play:'لعب الأوراق',collect:'احتساب اللمة',roundEnd:'نتيجة الجولة',over:'نهاية المباراة'};
-  const bid=s.bidder===null?'لم يُحدّد':('طلب '+s.bid+' لمات');
-  const suit=s.trump?(C.symbol[s.trump]+' '+C.suitName[s.trump]):'لم يُحدّد';
-  const items=[
-    ['round','الجولة',s.round],
-    ['phase','المرحلة',phases[s.phase]||'طرنيب'],
-    ['bid','الطلب',bid],
-    ['trump','الطرنيب',suit],
-    ['tricks','اللمات',s.tricks[0]+' : '+s.tricks[1]]
-  ];
-  return `<div class="tarneeb-round-hud" role="group" aria-label="ملخص جولة الطرنيب">${items.map(([key,label,value])=>`<span data-tarneeb-hud="${key}"><small>${label}</small><strong>${esc(value)}</strong></span>`).join('')}</div>`;
-}
+function tarneebRoundHud(s){return globalThis.TarneebHud.render(s,C,esc);}
 function tableCards(s){return `<div class="table-area">${s.kind==='tarneeb'?tarneebRoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${trixDoubleAnnouncements(s)}${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
