@@ -1745,14 +1745,28 @@ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal
     font-size:12px;
   }
 }
+@media(max-width:650px){
+ /* The dedicated four-seat canvas has tighter horizontal padding than the
+    legacy lobby view. Keep detached trick badges inside the screen edges. */
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table .syrian-seat-1{
+   right:-25px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table .syrian-seat-3{
+   left:-25px;
+ }
+}
 @media(max-width:360px){
  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
    gap:4px;
-   grid-template-columns:44px minmax(0,1fr) auto;
+   grid-template-columns:44px minmax(0,1fr);
+   grid-template-areas:"back room" "tools tools" "scores scores";
    padding-inline:6px;
  }
+ body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+   justify-content:center;
+ }
  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
-   width:36px;min-width:36px;height:44px;
+   width:44px;min-width:44px;height:44px;
  }
  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1,
  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3{opacity:.7}
