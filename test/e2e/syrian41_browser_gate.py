@@ -175,7 +175,18 @@ def main():
             bids=check_syrian_controls(browser,html)
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             page.set_content(html,wait_until='load')
-            assert page.locator('[data-action="resume"]').count()>0,'Missing resume button'
+            resume_count=page.locator('[data-action="resume"]').count()
+            if not resume_count:
+                saved_valid=page.evaluate("""() => {
+                    const raw=JSON.parse(localStorage.getItem('fattet-l3bet-v1'));
+                    return {valid:Individual.validSaved(raw.active?.state),
+                        storedPhase:raw.active?.state?.phase,
+                        storedTurn:raw.active?.state?.turn,
+                        activePhase:globalThis.__qa?.active?.state?.phase,
+                        appText:document.querySelector('#app')?.textContent?.slice(0,170)};
+                }""")
+                raise AssertionError('Missing resume button: '+json.dumps({'before':saved['state']['phase'],'debug':saved_valid,'pageErrors':errors},ensure_ascii=False))
+
             page.locator('[data-action="resume"]').first.click()
             restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             assert saved['state']==restored['state'],'Save/reload changed state'
