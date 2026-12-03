@@ -1853,9 +1853,18 @@ function minBid(s,p=s.turn){if(s.variant!=='400')return 2;return s.scores[p]>=50
 function minTotal(s){const n=Math.max(...s.scores);return s.variant!=='400'?11:n>=50?14:n>=40?13:n>=30?12:11;}
 function bid(s,p,n,rand){
  if(s.phase!=='bid'||p!==s.turn||!Number.isInteger(n)||n<minBid(s,p)||n>13)throw Error('طلب غير مسموح؛ لكل لاعب طلب واحد');
+ const previousBids=[...s.bids],previousTurn=s.turn;
  s.bids[p]=n;s.turn=(p+1)%4;
  if(s.bids.every(x=>x!==null)){
-  if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){s.redeals++;return deal(s,rand);}
+  if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){
+   // Stage the redeal: a failed RNG must not consume the fourth bid or destroy the round.
+   try{
+    const candidate={...s,redeals:s.redeals+1};
+    deal(candidate,rand);
+    Object.assign(s,candidate);
+   }catch(error){s.bids=previousBids;s.turn=previousTurn;throw error;}
+   return s;
+  }
   s.phase='play';s.turn=(s.dealer+1)%4;
  }return s;
 }
@@ -1874,7 +1883,14 @@ function scoreRound(s){
  if(teams.length===2){s.draw=true;s.winners=[0,1,2,3];}else if(teams.length)s.winners=[teams[0],teams[0]+2];return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
-function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=(s.dealer+1)%4;return deal(s,rand);}
+function next(s,rand){
+ if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');
+ // Prepare the complete new round before advancing the dealer or mutating the saved state.
+ const candidate={...s,dealer:(s.dealer+1)%4};
+ deal(candidate,rand);
+ Object.assign(s,candidate);
+ return s;
+}
 function bot(s,rand){
  const p=s.turn;
  if(s.phase==='bid'){
