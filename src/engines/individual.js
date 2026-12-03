@@ -18,6 +18,28 @@ function deal(s,rand){
  s.trump=s.variant==='400'?'H':({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]);
  s.round++;s.trick=[];s.lastTrick=[];s.tricks=[0,0,0,0];s.bids=[null,null,null,null];s.phase='bid';s.turn=(s.dealer+1)%4;return s;
 }
+// Reject forged or corrupted Syrian 41 sessions before the renderer/bot resumes.
+// Completed tricks are counted without retaining their cards in active hands.
+function validSaved(s){
+ if(!s||s.kind!=='individual'||s.variant!=='syrian'||!['bid','play','collect','roundEnd','over'].includes(s.phase))return false;
+ if(!Number.isInteger(s.dealer)||s.dealer<0||s.dealer>3||!Number.isInteger(s.turn)||s.turn<0||s.turn>3)return false;
+ if(!Number.isInteger(s.round)||s.round<1||!Array.isArray(s.hands)||s.hands.length!==4||!s.hands.every(Array.isArray))return false;
+ if(!Array.isArray(s.trick)||s.trick.length>4||!Array.isArray(s.tricks)||s.tricks.length!==4||!s.tricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13))return false;
+ if(!Array.isArray(s.bids)||s.bids.length!==4||!s.bids.every(n=>n===null||(Number.isInteger(n)&&n>=2&&n<=13)))return false;
+ if(!Array.isArray(s.scores)||s.scores.length!==4||!s.scores.every(Number.isSafeInteger)||!Array.isArray(s.history))return false;
+ if(!['S','H','D','C'].includes(s.trump)||!s.revealed||typeof s.revealed.id!=='string')return false;
+ const cards=[...s.hands.flat(),...s.trick.map(x=>x?.card)];
+ if(cards.some(c=>!c||!['S','H','D','C'].includes(c.s)||!Number.isInteger(c.r)||c.r<2||c.r>14||c.id!==c.s+c.r))return false;
+ if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
+ if(s.trick.some(x=>!x||!Number.isInteger(x.p)||x.p<0||x.p>3))return false;
+ const done=s.tricks.reduce((a,b)=>a+b,0);
+ const alreadyCounted=done*4-(s.phase==='collect'?4:0);
+ if(alreadyCounted<0||alreadyCounted>52||cards.length+alreadyCounted!==52)return false;
+ if(s.phase==='bid'&&(s.trick.length!==0||done!==0||s.hands.some(h=>h.length!==13)))return false;
+ if(s.phase==='collect'&&s.trick.length!==4)return false;
+ if(['roundEnd','over'].includes(s.phase)&&(s.trick.length!==0||cards.length!==0||done!==13))return false;
+ return true;
+}
 function minBid(s,p=s.turn){if(s.variant!=='400')return 2;return s.scores[p]>=50?5:s.scores[p]>=40?4:s.scores[p]>=30?3:2;}
 function minTotal(s){const n=Math.max(...s.scores);return s.variant!=='400'?11:n>=50?14:n>=40?13:n>=30?12:11;}
 function bid(s,p,n,rand){
@@ -72,5 +94,5 @@ function bot(s,rand){
  if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.tricks[p]>=s.bids[p],false,p).id);
  return s;
 }
-const api={create,deal,minBid,minTotal,bid,legal,play,points,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
+const api={create,deal,validSaved,minBid,minTotal,bid,legal,play,points,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

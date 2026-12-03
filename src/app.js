@@ -23,7 +23,8 @@ function restoreData(raw){
  // the damaged active session. Other games retain their existing policy.
  if(raw.active&&(
     !Catalog.some(g=>g.id===raw.active.id&&g.engine===raw.active.state?.kind&&typeof raw.active.state.phase==='string')||
-    (raw.active.id==='tarneeb'&&!Tarneeb.validSaved(raw.active.state))
+    (raw.active.id==='tarneeb'&&!Tarneeb.validSaved(raw.active.state))||
+    (raw.active.id==='syrian'&&!Individual.validSaved(raw.active.state))
  ))clean.active=null;
  return clean;
 }
