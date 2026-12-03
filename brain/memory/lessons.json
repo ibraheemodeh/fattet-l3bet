@@ -140,6 +140,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-009",
+      "stage": "ci",
+      "severity": "P1",
+      "signature": "dedicated-ci-excludes-new-regressions",
+      "failure": "بوابة الاختبار المخصصة للعبة 02 كانت تُظهر نجاحًا رغم أنها لا تشغّل ملفات game02-syrian41 الجديدة.",
+      "rootCause": "قائمة الملفات المشمولة في تشغيل GitHub Actions كانت تقتصر على syrian41-*.test.cjs ولم تشمل game02-syrian41-*.test.cjs أو تغييراتها في paths.",
+      "prevention": "عند إضافة أي ملف رجوعي، أدرجه صراحة في الأمر ومسارات تشغيل بوابة اللعبة، وتحقق من ظهوره في سجل CI على SHA التعديل نفسه.",
+      "reuseCheck": "هل كل اختبارات اللعبة الجديدة ضمن أمر التشغيل ومسارات workflow، وهل ظهرت أسماؤها فعليًا في سجل CI؟",
+      "testPath": "test/game02-syrian41-collected-trick-save-regression.test.cjs",
+      "fixSha": "9f80c33a104f049fac030a1083a17e2ade8347f0",
+      "verified": {
+        "sourceSha": "9f80c33a104f049fac030a1083a17e2ade8347f0",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47102812503",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
