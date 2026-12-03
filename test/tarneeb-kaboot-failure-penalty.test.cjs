@@ -28,36 +28,39 @@ function failedKabootPlayedThrough(){
  return s;
 }
 
-test('owner-approved failed bid 13 subtracts 13, not 16, and persists as v3',()=>{
+test('owner latest decision: failed bid 13 deducts 16 and new rounds are v4',()=>{
  const s=failedKabootPlayedThrough();
- assert.deepEqual(s.history[0].delta,[-13,s.tricks[1]]);
- assert.equal(s.scores[0],-13);
- assert.equal(s.history[0].scoringRule,'individual-13-v3');
+ assert.deepEqual(s.history[0].delta,[-16,s.tricks[1]]);
+ assert.equal(s.scores[0],-16);
+ assert.equal(s.history[0].scoringRule,'individual-13-v4');
  assert.equal(Tarneeb.validSaved(clone(s)),true,
-  'completed live round must be restorable with new penalty');
- const falsified=clone(s);
- falsified.scores[0]=-16;
- falsified.history[0].delta[0]=-16;
- falsified.history[0].scores[0]=-16;
- assert.equal(Tarneeb.validSaved(falsified),false,
-  'new version may not accept an old -16 result as a valid v3 scoring history');
+  'completed round with -16 must restore using the current scoring version');
+ const forged=clone(s);
+ forged.scores[0]=-13;
+ forged.history[0].delta[0]=-13;
+ forged.history[0].scores[0]=-13;
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a new v4 round must not accept the superseded -13 penalty');
 });
 
-test('existing v2 and pre-version saved histories retain their earned scores',()=>{
+test('historical v3 -13 and v2/legacy -16 rounds retain saved scores',()=>{
  const s=failedKabootPlayedThrough();
- const old=clone(s);
- old.scores[0]=-16;
- old.history[0].delta[0]=-16;
- old.history[0].scores[0]=-16;
- old.history[0].scoringRule='individual-13-v2';
- assert.equal(Tarneeb.validSaved(clone(old)),true,
-  'historical v2 result must remain verifiable without rewriting saved scores');
- const legacy=clone(old);
+ const v3=clone(s);
+ v3.scores[0]=-13;
+ v3.history[0].delta[0]=-13;
+ v3.history[0].scores[0]=-13;
+ v3.history[0].scoringRule='individual-13-v3';
+ assert.equal(Tarneeb.validSaved(v3),true,
+  'existing v3 -13 score must remain valid after upgrading');
+ const v2=clone(s);
+ v2.history[0].scoringRule='individual-13-v2';
+ assert.equal(Tarneeb.validSaved(v2),true,'existing v2 -16 score must remain valid');
+ const legacy=clone(v2);
  delete legacy.history[0].scoringRule;
  assert.equal(Tarneeb.validSaved(legacy),true,
-  'pre-version scoring records also remain loadable');
- Tarneeb.next(old,rand);
- assert.equal(old.round,2);
- assert.equal(Tarneeb.validSaved(clone(old)),true,
-  'a new deal must preserve old scored history after restore');
+  'pre-version -16 history must remain loadable');
+ Tarneeb.next(v3,rand);
+ assert.equal(v3.round,2);
+ assert.equal(Tarneeb.validSaved(clone(v3)),true,
+  'new deal must preserve previous -13 result unchanged');
 });
