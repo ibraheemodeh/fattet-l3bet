@@ -232,6 +232,9 @@ def check_syrian_controls(browser,html):
         page.set_viewport_size({'width':width,'height':max(700,width)})
         d=page.evaluate("""() => {
           const bids=[...document.querySelectorAll('[data-individual-bid]')];
+          const bidGrid=document.querySelector('.center-panel .bid-options');
+          const bidGridColumns=bidGrid&&getComputedStyle(bidGrid).display==='grid'
+            ?getComputedStyle(bidGrid).gridTemplateColumns.trim().split(/\\s+/).filter(Boolean).length:0;
           const hud=[...document.querySelectorAll('.syrian41-round-hud [data-syrian41-hud]')];
           const pills=[...document.querySelectorAll('.felt-table .syrian-seat>.syrian-trick-badge')];
           const b=bids.map(x=>x.getBoundingClientRect());
@@ -268,7 +271,7 @@ def check_syrian_controls(browser,html):
              pillDetached:separate,
              pillNameOverlap:pr.some(a=>nr.some(b=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1&&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1)),
              pillPending:pills.every(x=>x.dataset.met==='false'),
-             count:b.length,hudCount:h.length,visibleBids:seen(b),visibleHud:seen(h),
+             count:b.length,bidGridColumns,hudCount:h.length,visibleBids:seen(b),visibleHud:seen(h),
              minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
              minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
              bidOverlap:clashes(b),hudOverlap:clashes(h),
@@ -284,6 +287,8 @@ def check_syrian_controls(browser,html):
         assert d['scoreMinLabelSize']>=12, f'Syrian score labels unreadably small at {width}: {d}'
         if width<=650:
             assert d['scoreGridColumns']==2, f'Syrian phone scoreboard not two columns at {width}: {d}'
+        if width<=360:
+            assert d['bidGridColumns']==3, f'Syrian 320px bidding must use 3 complete columns: {d}'
         assert d['visibleBids'] and d['visibleHud'], f'Clipped HUD/bid controls at {width}: {d}'
         assert d['minWidth']>=44 and d['minHeight']>=44, f'Tiny Syrian touch target at {width}: {d}'
         assert not d['bidOverlap'] and not d['hudOverlap'], f'Overlapping Syrian controls at {width}: {d}'
