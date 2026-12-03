@@ -54,3 +54,12 @@ test('Brian rejects learning records without a unique ID and successful evidence
 test('Brain CLI exports callable entrypoint; tests never write memory',()=>{
  assert.equal(typeof main,'function');
 });
+
+test('Brain rejects null or non-object lesson records without crashing',()=>{
+ for(const invalid of [null,42,[], 'invalid']){
+  const corrupted=deep(m);
+  corrupted.lessons.lessons[0]=invalid;
+  assert.doesNotThrow(()=>validateMemory(corrupted),'validator must return errors for malformed lesson entries');
+  assert.equal(validateMemory(corrupted).ok,false);
+ }
+});
