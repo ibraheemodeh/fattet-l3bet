@@ -149,6 +149,10 @@ def check_syrian_controls(browser,html):
           const separate=pills.every(x=>x.parentElement.classList.contains('syrian-seat')&&!x.closest('.player'));
           const seen=a=>a.every(r=>r.width>0&&r.height>0&&r.left>=-0.5&&r.right<=innerWidth+0.5);
           const clashes=a=>a.some((v,i)=>a.some((w,j)=>j>i&&Math.min(v.right,w.right)-Math.max(v.left,w.left)>1&&Math.min(v.bottom,w.bottom)-Math.max(v.top,w.top)>1));
+          const intersects=(x,y)=>Math.min(x.right,y.right)-Math.max(x.left,y.left)>1
+            &&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1;
+          const hudTouchesCounter=h.some(r=>pr.some(v=>intersects(r,v)));
+          const bidTouchesSeat=b.some(r=>[...pr,...nr].some(v=>intersects(r,v)));
           const scoreboard=document.querySelector('.game-toolbar .individual-scores');
           const seats=[...scoreboard.querySelectorAll(':scope > span')];
           const seatRects=seats.map(x=>x.getBoundingClientRect());
@@ -166,6 +170,7 @@ def check_syrian_controls(browser,html):
              minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
              minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
              bidOverlap:clashes(b),hudOverlap:clashes(h),
+             hudTouchesCounter,bidTouchesSeat,
              scroll:document.documentElement.scrollWidth
           };
         }""")
@@ -180,6 +185,8 @@ def check_syrian_controls(browser,html):
         assert d['visibleBids'] and d['visibleHud'], f'Clipped HUD/bid controls at {width}: {d}'
         assert d['minWidth']>=44 and d['minHeight']>=44, f'Tiny Syrian touch target at {width}: {d}'
         assert not d['bidOverlap'] and not d['hudOverlap'], f'Overlapping Syrian controls at {width}: {d}'
+        assert not d['hudTouchesCounter'],f'Syrian round summary hidden under detached counter at {width}: {d}'
+        assert not d['bidTouchesSeat'],f'Bidding buttons obstructed by table seat ornaments at {width}: {d}'
         assert d['scroll']<=width, f'Syrian document overflowing at {width}: {d}'
         metrics.append({'width':width,'minBidWidth':d['minWidth']})
     page.set_viewport_size({'width':390,'height':780})
