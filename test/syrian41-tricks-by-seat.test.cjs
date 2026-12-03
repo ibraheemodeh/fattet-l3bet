@@ -45,7 +45,7 @@ test('Game02: trick taken by actual engine updates the correct seat on the real 
  const h=harness();
  h.eval("createGame('syrian',{randomDealer:false})");
  h.eval("for(let n=0;n<4;n++)Individual.bid(active.state,active.state.turn,3);for(let n=0;n<4;n++)Individual.play(active.state,active.state.turn,Individual.legal(active.state)[0]);render()");
- const state=h.state();
+ const state=h.eval('active.state');
  assert.equal(state.phase,'collect');
  assert.equal(state.tricks.reduce((a,b)=>a+b,0),1);
  assert.match(pill(h,state.turn).textContent,/1 \/ 3/);
