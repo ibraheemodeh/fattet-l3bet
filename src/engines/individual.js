@@ -35,6 +35,15 @@ function validSaved(s){
  if(!ordered(s.trick)||s.trick.length>4||!ordered(s.lastTrick)||![0,4].includes(s.lastTrick.length))return false;
  const total=s.tricks.reduce((a,b)=>a+b,0);
  if(total>13||(s.trick.length&&s.phase!=='play'&&s.phase!=='collect'))return false;
+ // Each saved trick count must agree with the single observable winner when the first trick ends.
+ // Later completed tricks are not all retained, so verify only the latest winner has won at least once.
+ const completedWinner=s.phase==='collect'?C.winner(s.trick,s.trump):s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):null;
+ if(total===0&&s.lastTrick.length)return false;
+ if(total>1&&s.lastTrick.length!==4)return false;
+ if(total>=1&&completedWinner!==null){
+  if(s.tricks[completedWinner]<1)return false;
+  if(total===1&&s.tricks.some((count,p)=>count!==(p===completedWinner?1:0)))return false;
+ }
  if(s.phase==='bid'){
   if(total!==0||s.trick.length||s.lastTrick.length||s.hands.some(h=>h.length!==13))return false;
   const count=s.bids.filter(x=>x!==null).length;
