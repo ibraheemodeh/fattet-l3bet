@@ -1343,70 +1343,122 @@ body[data-page="game"][data-active-game="syrian"] .game-toolbar .individual-scor
 }
 
 
-/* Game02: live trick/contract counters live at each seat, not only in the toolbar.
-   A fully achieved personal bid turns the entire pill green. */
-body[data-page="game"][data-active-game="syrian"] .felt-table .player{
-  gap:7px;
-  overflow:visible;
+/* Game02: a detached, jewel-like trick counter beside each table seat.
+   The player's name card remains unchanged; the counter is its own sibling. */
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{
+  position:absolute;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  direction:rtl;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge{
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.player{
+  position:static;
+  inset:auto;
+  transform:none;
+  flex-shrink:0;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{
+  bottom:-30px;left:50%;transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{
+  top:-30px;left:50%;transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+  right:-60px;top:43%;flex-direction:column;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+  left:-60px;top:43%;flex-direction:column;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{
+  position:relative;
+  box-sizing:border-box;
   display:flex;
   flex-direction:column;
   justify-content:center;
   align-items:center;
   flex-shrink:0;
-  min-width:66px;
-  box-sizing:border-box;
-  border:1px solid #d9b76a99;
-  border-radius:12px;
-  padding:5px 8px 6px;
+  min-width:70px;
+  min-height:48px;
+  padding:7px 9px 6px;
+  border-radius:13px;
+  border:1px solid #dcb977b3;
+  background:linear-gradient(155deg,#3b493b,#203b35 70%,#18332c);
+  color:#ffedc7;
   text-align:center;
-  background:linear-gradient(150deg,#3e4732,#223a30);
-  color:#f7e9bf;
-  box-shadow:inset 0 1px 0 #ffffff1f,0 3px 9px #061b1540;
   font-variant-numeric:tabular-nums;
-  transition:background-color .18s,border-color .18s,box-shadow .18s;
+  box-shadow:inset 0 1px 0 #ffffff2b,inset 0 -2px 0 #0c211c52,0 4px 12px #091b1b70;
+  transition:background .2s,border-color .2s,box-shadow .2s;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge small{
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge::before{
+  content:'';
+  position:absolute;
+  top:-4px;
+  left:calc(50% - 3px);
+  width:6px;
+  height:6px;
+  border-radius:50%;
+  background:#e9c97a;
+  box-shadow:0 0 6px #e9c97a77;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge small{
   display:block;
-  white-space:nowrap;
   color:inherit;
+  white-space:nowrap;
   font:600 9px/1.3 Tahoma,sans-serif;
-  letter-spacing:0;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge strong{
-  color:inherit;
-  font:800 17px/1.15 'Segoe UI',Tahoma,sans-serif;
-  white-space:nowrap;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge strong{
+  display:block;
   margin-top:3px;
+  color:inherit;
+  font:800 18px/1.12 'Segoe UI',Tahoma,sans-serif;
+  white-space:nowrap;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge.is-met{
-  border-color:#86f7bc;
-  background:linear-gradient(140deg,#087a46,#0c5636);
-  color:#e3fff0;
-  box-shadow:inset 0 1px 0 #d8ffe73b,0 0 0 1px #54d99f44,0 4px 14px #0027195e;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge.is-met{
+  border-color:#83edb8;
+  color:#e4ffef;
+  background:linear-gradient(145deg,#108955,#075a38 78%,#06472d);
+  box-shadow:inset 0 1px 0 #e6ffef50,0 0 0 1px #69f3aa66,0 5px 17px #073d2780;
 }
-body[data-page="game"][data-active-game="syrian"] .felt-table .player.current .syrian-trick-badge{
-  outline:2px solid #e0c87b;
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge.is-met::before{
+  background:#b5ffcf;
+  box-shadow:0 0 9px #80ffc8;
+}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat:has(>.player.current)>.syrian-trick-badge{
+  outline:2px solid #e9c579;
   outline-offset:2px;
 }
 @media(max-width:650px){
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player{
-    gap:4px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge{
-    min-width:57px;
-    padding:4px 5px 5px;
-    border-radius:9px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge small{
-    font-size:8px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player .syrian-trick-badge strong{
-    font-size:15px;
-  }
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player-1,
-  body[data-page="game"][data-active-game="syrian"] .felt-table .player-3{
-    padding:6px 5px;
-  }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{
+   gap:5px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{
+   bottom:-27px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{
+   top:-27px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+   right:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+   left:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{
+   min-width:59px;
+   min-height:42px;
+   padding:5px 5px 4px;
+   border-radius:10px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge small{
+   font-size:8px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge strong{
+   font-size:15px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1>.player,
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3>.player{
+   padding:6px 5px;
+ }
 }
