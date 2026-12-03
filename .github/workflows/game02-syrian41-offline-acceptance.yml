@@ -39,6 +39,7 @@ jobs:
           test/syrian41-saved-integrity.test.cjs
           test/syrian41-pure-html-bidding.test.cjs
           test/syrian41-hud.test.cjs
+          test/syrian41-scroll-hand.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest

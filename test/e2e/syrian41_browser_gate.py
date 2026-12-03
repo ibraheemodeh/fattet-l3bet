@@ -91,13 +91,32 @@ def check_widths(page):
         d=page.evaluate("""() => {
           const cards=[...document.querySelectorAll('.hand [data-card]')];
           const rs=cards.map(x=>x.getBoundingClientRect());
+          const hand=document.querySelector('.hand'),rect=hand.getBoundingClientRect();
+          const mobile=innerWidth<=650;
+          if(mobile)hand.scrollLeft=0;
+          const first=cards[0].getBoundingClientRect();
+          const start=first.left>=rect.left-1&&first.right<=rect.right+1;
+          if(mobile)hand.scrollLeft=hand.scrollWidth;
+          const last=cards.at(-1).getBoundingClientRect();
+          const end=last.left>=rect.left-1&&last.right<=rect.right+1;
+          if(mobile)hand.scrollLeft=0;
           return {scroll:document.documentElement.scrollWidth,cards:cards.length,
                   seats:document.querySelectorAll('.felt-table .player').length,
                   min:Math.round(Math.min(...rs.map(x=>x.left))),
-                  max:Math.round(Math.max(...rs.map(x=>x.right)))};
+                  max:Math.round(Math.max(...rs.map(x=>x.right))),
+                  mobile,scrollable:hand.scrollWidth>hand.clientWidth+10,
+                  minCardWidth:Math.round(Math.min(...rs.map(x=>x.width))),
+                  firstVisible:start,lastReachable:end,
+                  region:hand.getAttribute('role'),
+                  label:hand.getAttribute('aria-label')};
         }""")
         assert d['scroll']<=width and d['cards']==13 and d['seats']==4, f'Viewport {width}: {d}'
-        assert d['min']>=0 and d['max']<=width, f'Clipped cards at {width}: {d}'
+        if d['mobile']:
+            assert d['scrollable'] and d['region']=='region', f'Syrian hand inaccessible at {width}: {d}'
+            assert d['label'] and d['minCardWidth']>=60, f'Unreadable Syrian cards at {width}: {d}'
+            assert d['firstVisible'] and d['lastReachable'], f'Cannot reach all cards at {width}: {d}'
+        else:
+            assert d['min']>=0 and d['max']<=width, f'Clipped desktop cards at {width}: {d}'
 
 def check_syrian_controls(browser,html):
     """Catch touch-target clipping and HUD overflow, not just body scroll."""

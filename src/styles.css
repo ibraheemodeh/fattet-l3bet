@@ -1232,3 +1232,41 @@ body[data-page="game"][data-active-game="syrian"] .center-panel [data-individual
     padding:3px;
   }
 }
+
+
+/* Game02 only: 13 Arabic-labeled Syrian cards need readable ranks and touch targets. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="syrian"] .hand{
+  display:flex;
+  box-sizing:border-box;
+  max-width:100%;
+  width:100%;
+  min-height:120px;
+  padding:10px 12px 17px;
+  align-items:center;
+  justify-content:flex-start;
+  gap:8px;
+  overflow-x:auto;
+  overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;
+  scroll-padding-inline:12px;
+  scrollbar-width:thin;
+ }
+ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card,
+ body[data-page="game"][data-active-game="syrian"][data-large-cards="yes"] .hand>.playing-card{
+  flex:0 0 64px;
+  box-sizing:border-box;
+  width:64px;
+  min-width:64px;
+  height:92px;
+  margin-left:0!important;
+  transform:none!important;
+  scroll-snap-align:start;
+ }
+ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card:focus-visible{
+  outline:3px solid #d6b766;
+  outline-offset:2px;
+ }
+}
