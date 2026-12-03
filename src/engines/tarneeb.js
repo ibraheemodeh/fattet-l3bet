@@ -147,7 +147,9 @@ function validSaved(s){
   if(s.phase==='trump'&&s.turn!==s.bidder)return false;
   if(s.phase==='play'&&taken===0&&s.trick.length===0&&
      s.turn!==s.bidder)return false;
-  if(taken>13)return false;
+  // A completed thirteenth trick must be collected and scored; a saved
+  // 'play' phase with no cards left would otherwise dead-end bot recovery.
+  if(taken>13||(s.phase==='play'&&taken===13))return false;
   // After a completed trick was collected, its winner leads the next one.
   // During collect, the current trick is counted in taken, so the previous
   // one exists only when taken > 1. Never restore a forged turn or leader.
