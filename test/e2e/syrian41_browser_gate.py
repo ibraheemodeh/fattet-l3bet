@@ -159,6 +159,34 @@ def check_syrian_controls(browser,html):
     page.close()
     return metrics
 
+def check_saved_phase_roundtrip(browser,html,phase):
+    """Reload mid-auction, mid-play and at collect; no network or arbitrary sleeps."""
+    page,errors=new_page(browser,html,seed=1500)
+    page.evaluate("""(desired) => {
+        const E=__qa.Individual;
+        const perform=()=>__qa.dispatch(()=>E.bot(__qa.active.state));
+        __qa.dispatch(()=>E.bid(__qa.active.state,0,5));
+        if(desired==='bid')return;
+        let n=0;
+        while(__qa.active.state.phase==='bid'&&n++<5)perform();
+        if(__qa.active.state.phase!=='play')throw Error('Auction did not finish');
+        if(desired==='play')return;
+        n=0;
+        while(__qa.active.state.phase==='play'&&n++<5)perform();
+        if(__qa.active.state.phase!=='collect')throw Error('Trick did not fill');
+    }""",phase)
+    snapshot=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+    assert snapshot['phase']==phase, f'Wrong synthetic resume phase: expected {phase}, got {snapshot["phase"]}'
+    page.set_content(html,wait_until='load')
+    resume=page.locator('[data-action="resume"]').first
+    resume.wait_for(state='visible',timeout=10000)
+    resume.click()
+    restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+    assert restored==snapshot,f'Syrian {phase} save changed after reopening'
+    assert not errors,errors
+    page.close()
+    return phase
+
 def main():
     file=Path(sys.argv[1] if len(sys.argv)>1 else 'dist/Fattet-L3bet.html')
     html=instrument(file.read_text(encoding='utf8'))
@@ -172,10 +200,13 @@ def main():
         try:
             page,errors=new_page(browser,html,seed=817)
             check_widths(page)
-            bids=check_syrian_controls(browser,html)
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             page.set_content(html,wait_until='load')
-            resume_count=page.locator('[data-action="resume"]').count()
+            try:
+                page.locator('[data-action="resume"]').first.wait_for(state='visible',timeout=8000)
+                resume_count=1
+            except Exception:
+                resume_count=0
             if not resume_count:
                 saved_valid=page.evaluate("""() => {
                     const raw=JSON.parse(localStorage.getItem('fattet-l3bet-v1'));
@@ -192,6 +223,8 @@ def main():
             assert saved['state']==restored['state'],'Save/reload changed state'
             assert not errors,errors
             page.close()
+            bids=check_syrian_controls(browser,html)
+            save_phases=[check_saved_phase_roundtrip(browser,html,phase) for phase in ['bid','play','collect']]
             results=[]
             for seed in [15,30,42]:
                 page,errors=new_page(browser,html,seed)
@@ -202,7 +235,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','touchBidWidths':bids,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
