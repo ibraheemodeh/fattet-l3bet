@@ -1468,6 +1468,56 @@ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat:has(>
  }
 }
 
+/* Game02 visual review: leave real clearance for the top detached counter,
+   which otherwise overlays the final round-summary tile on phone and desktop. */
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
+  margin-bottom:32px;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
+    margin-bottom:29px;
+  }
+  /* Side-seat counters may flank the bidding grid; keep all four rows
+     visually unobstructed and buttons at least 44px wide. */
+  body[data-page="game"][data-active-game="syrian"] .center-panel .bid-options{
+    max-width:220px;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="syrian"] .center-panel .bid-options{
+    max-width:188px;
+    gap:3px;
+  }
+}
+
+/* Game02: compact J/Q/K in the scrollable Syrian hand. The general royal
+   illustration is too dense at 64x92 touch-card size. Keep the rank legible
+   without the repeated corner/crown/suit ornaments. Scoped to Syrian only. */
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal>b{
+  inset:25% 23%;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face{
+  border:1px solid currentColor;
+  background:transparent;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face:before,
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-crown,
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-suit{
+  display:none;
+}
+body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .royal-face>strong{
+  min-width:0;
+  font-size:22px;
+  line-height:1;
+  background:transparent;
+  box-shadow:none;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal .card-corner.bottom{
+    display:none;
+  }
+}
+
 /* Between phone and desktop, keep detached side counters within the page canvas. */
 @media(min-width:651px) and (max-width:950px){
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
@@ -1475,6 +1525,279 @@ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat:has(>
  }
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
    left:-36px;
+ }
+}
+
+
+/* Reference-inspired original mobile card room — reference: four-seat iPhone
+   card-table layout. No Jawaker image, icon, avatar or proprietary assets.
+   Never hide actual hand cards: all 13 remain tappable via horizontal scrolling. */
+.mobile-room-name,.mobile-opponent-fan{display:none}
+@media(max-width:650px){
+  body[data-page="game"]:has(.mobile-premium-table){
+    background:radial-gradient(ellipse at 50% 32%,#30252a,#151419 78%);
+    color:#f6e8d4;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .sidebar,
+  body[data-page="game"]:has(.mobile-premium-table) .topbar{display:none!important}
+  body[data-page="game"]:has(.mobile-premium-table) main{
+    width:100%;max-width:none;margin:0!important;
+    padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))!important;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr) auto;
+    grid-template-areas:"back room tools" "scores scores scores";
+    align-items:center;
+    gap:6px 8px;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;
+    margin:0;
+    border:0;border-bottom:1px solid #ad89534d;border-radius:0;
+    background:linear-gradient(180deg,#171518,#242025);
+    box-shadow:0 5px 16px #0004;
+    color:#fbf3e7;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.ghost{
+    grid-area:back;
+    min-width:44px;min-height:44px;
+    margin:0;padding:7px 4px;
+    font-size:0!important;
+    color:#f7e8d3;background:#272329;border:1px solid #af955f85;
+    border-radius:12px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.ghost::after{
+    content:"⌂";display:block;font:700 25px/1 'Segoe UI Symbol',sans-serif;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .mobile-room-name{
+    display:block;grid-area:room;min-width:0;
+    text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font:750 clamp(17px,5vw,23px)/1.4 Tahoma,'Segoe UI',sans-serif;
+    color:#f6ede0;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.scoreboard{
+    grid-area:scores;min-width:0;width:100%;display:flex;justify-content:center;
+    margin:0;padding:2px 0 0;
+    color:#fbedd4;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .score-team small,
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .individual-scores small{
+    color:#bfad95;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .score-team b,
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .individual-scores b{
+    color:#f4db9e;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+    grid-area:tools;width:auto;min-width:0;display:flex;justify-content:flex-end;
+    flex-wrap:nowrap;gap:3px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .round-label{
+    display:none;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+    display:grid;place-items:center;flex-shrink:0;
+    box-sizing:border-box;width:40px;min-width:40px;height:44px;min-height:44px;
+    background:#272329;border:1px solid #b49b6977;border-radius:12px;
+    color:#ffedcd;font-size:19px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .session-status{
+    min-height:28px;padding:5px 13px;background:#201b20;color:#dac5a8;
+    border-color:#9c794e45;font-size:11px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .session-status small{color:#b7a289}
+  body[data-page="game"]:has(.mobile-premium-table) .play-surface{
+    min-height:0;border:0;border-radius:0;
+    margin:0;padding:0 8px 18px!important;
+    background:transparent!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table{
+    width:100%;box-sizing:border-box;
+    padding:12px clamp(19px,6vw,34px) 20px;
+  }
+  body[data-page="game"] .mobile-premium-table .felt-table{
+    margin-top:53px;
+    position:relative;isolation:isolate;
+    min-height:clamp(320px,44svh,490px);
+    border:7px solid #b88d4e;
+    border-radius:clamp(34px,11vw,58px);
+    background:radial-gradient(ellipse at 48% 45%,#640c19 0%,#4a0511 36%,#330008 80%,#220007 100%);
+    box-shadow:inset 0 0 0 3px #f3c77f,inset 0 0 0 9px #6a2a21,
+      inset 0 0 68px #090001aa,0 5px 0 #694023,0 14px 30px #0009;
+  }
+  body[data-page="game"] .mobile-premium-table .felt-table::before{
+    inset:12px;border:1px solid #f2ce8660;
+    border-radius:inherit;opacity:.48;pointer-events:none;
+  }
+  body[data-page="game"] .mobile-premium-table .felt-table::after{
+    content:"✦";position:absolute;inset:0;
+    display:grid;place-items:center;
+    color:#e3a744;font:110px/1 Georgia,serif;
+    opacity:.14;pointer-events:none;z-index:0;
+    text-shadow:0 0 25px #050001;
+  }
+  body[data-page="game"] .mobile-premium-table .table-center{
+    z-index:2;
+  }
+  body[data-page="game"] .mobile-premium-table .player{
+    background:linear-gradient(180deg,#20191c,#0e0c10ed);
+    border:1px solid #e3bf7ca9;color:#fff1de;
+    box-shadow:0 5px 16px #06030699;
+  }
+  body[data-page="game"] .mobile-premium-table .player .avatar{
+    background:radial-gradient(circle at 33% 24%,#e0b668,#6a3f28 80%);
+    color:#fff9dd;border:2px solid #e1ba6b;
+  }
+  body[data-page="game"] .mobile-premium-table .player span:not(.avatar){
+    color:#d0b9a2;
+  }
+  body[data-page="game"] .mobile-premium-table .player.current{
+    border-color:#f8d795;
+    box-shadow:0 0 0 2px #f7cb8577,0 0 18px #b56b31aa;
+  }
+  body[data-page="game"] .mobile-premium-table .table-status{
+    color:#fff0d1;background:#17050bde;
+    border-color:#e1ad755e;
+  }
+  body[data-page="game"] .mobile-premium-table .table-watermark{
+    color:#e4ba6c50;
+  }
+  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan{
+    display:block;position:absolute;z-index:1;
+    pointer-events:none;overflow:visible;
+    user-select:none;
+  }
+  body[data-page="game"] .mobile-opponent-fan .mobile-fan-card{
+    position:absolute;box-sizing:border-box;
+    display:grid;place-items:center;
+    width:39px;height:59px;border:2px solid #dfb970;
+    border-radius:6px;color:#e2c67f;
+    background:repeating-linear-gradient(135deg,transparent 0 7px,#ffffff10 7px 8px,transparent 8px 15px),
+      radial-gradient(ellipse at 50% 45%,#43344d,#201a2f);
+    box-shadow:0 2px 6px #070306a8,inset 0 0 0 2px #a78b6144;
+  }
+  body[data-page="game"] .mobile-opponent-fan .mobile-fan-card i{
+    font:20px/1 Georgia,serif;font-style:normal;opacity:.85;
+  }
+  body[data-page="game"] .mobile-opponent-fan--2{
+    top:-48px;left:50%;width:190px;height:78px;
+    transform:translateX(-50%);
+  }
+  body[data-page="game"] .mobile-opponent-fan--2 .mobile-fan-card{
+    left:calc(50% + var(--fan-left) - 19px);
+    top:4px;
+    transform:rotate(var(--fan-angle));
+    transform-origin:50% 93%;
+    background-color:#612230;
+  }
+  body[data-page="game"] .mobile-opponent-fan--1,
+  body[data-page="game"] .mobile-opponent-fan--3{
+    top:24%;width:48px;height:147px;
+  }
+  body[data-page="game"] .mobile-opponent-fan--1{right:5px}
+  body[data-page="game"] .mobile-opponent-fan--3{left:5px}
+  body[data-page="game"] .mobile-opponent-fan--1 .mobile-fan-card,
+  body[data-page="game"] .mobile-opponent-fan--3 .mobile-fan-card{
+    top:calc(50% + var(--fan-top) - 25px);
+    width:33px;height:49px;
+    transform:rotate(var(--fan-side-angle));
+  }
+  body[data-page="game"] .mobile-opponent-fan--1 .mobile-fan-card{right:0;background-color:#263555}
+  body[data-page="game"] .mobile-opponent-fan--3 .mobile-fan-card{left:0;background-color:#56304e}
+  body[data-page="game"]:has(.mobile-premium-table) .hand-label{
+    margin:12px 12px 7px;color:#ead5b4;font-size:12px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .hand-label>span,
+  body[data-page="game"]:has(.mobile-premium-table) .hand-label b{color:#f4dfac}
+  body[data-page="game"]:has(.mobile-premium-table) .hand-label .hand-sort{
+    min-height:44px;
+  }
+  body[data-page="game"] .mobile-premium-table~.hand{
+    display:flex;box-sizing:border-box;max-width:100%;width:100%;
+    min-height:126px;
+    padding:12px 12px 18px;
+    align-items:center;justify-content:flex-start;
+    gap:7px;margin:0;
+    overflow-x:auto;overflow-y:hidden;
+    overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;
+    scroll-snap-type:x proximity;scrollbar-width:thin;
+    border:1px solid #a58b695c;border-radius:16px;
+    background:linear-gradient(180deg,#2e2836,#171620 88%);
+    box-shadow:inset 0 2px 12px #0008,0 7px 18px #0005;
+  }
+  body[data-page="game"] .mobile-premium-table~.hand>.playing-card{
+    flex:0 0 62px;box-sizing:border-box;
+    width:62px;min-width:62px;height:94px;
+    margin-left:0!important;transform:none!important;
+    scroll-snap-align:start;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-footnote{
+    padding:8px 13px;color:#c6ac8e;font-size:10px;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud>span{
+    background:linear-gradient(155deg,#28202b,#1d1920);
+    border-color:#a77d4b80;color:#e5ceb0;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud small{
+    color:#d2b798;
+  }
+  body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud strong{
+    color:#f4e0bc;
+  }
+  body[data-page="game"][data-active-game="syrian"] .game-toolbar .individual-scores>span{
+    background:#2a2027;border-color:#a67e55a8;color:#f4dfbf;
+  }
+  body[data-page="game"][data-active-game="syrian"] .game-toolbar .individual-scores>span{
+    font-size:12px;
+  }
+}
+@media(max-width:650px){
+ /* The dedicated four-seat canvas has tighter horizontal padding than the
+    legacy lobby view. Keep detached trick badges inside the screen edges. */
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table .syrian-seat-1{
+   right:-25px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table .syrian-seat-3{
+   left:-25px;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+   gap:4px;
+   grid-template-columns:44px minmax(0,1fr);
+   grid-template-areas:"back room" "tools tools" "scores scores";
+   padding-inline:6px;
+ }
+ body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+   justify-content:center;
+ }
+ body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+   width:44px;min-width:44px;height:44px;
+ }
+ body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1,
+ body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3{opacity:.7}
+}
+
+
+/* Game02 regression: at 320px the former four-column bid row extended from
+   x=66..254, while side-seat name cards occupied x=9..71 and x=249..311.
+   Use 3 accessible columns, never shrink buttons under 44px to hide overlap. */
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table:has([data-individual-bid]){
+   min-height:398px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel .bid-options{
+   display:grid;
+   box-sizing:border-box;
+   grid-template-columns:repeat(3,44px);
+   width:148px;max-width:148px;
+   gap:5px;
+   justify-content:center;justify-items:center;
+   margin:9px auto;
+ }
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel [data-individual-bid]{
+   box-sizing:border-box;
+   min-width:44px;width:44px;
+   min-height:46px;height:46px;
  }
 }
 </style>
@@ -6654,7 +6977,20 @@ function trixDoubleAnnouncements(s){
 }
 function tarneebRoundHud(s){return globalThis.TarneebHud.render(s,C,esc);}
 function syrian41RoundHud(s){return globalThis.Syrian41Hud.render(s,C,esc);}
-function tableCards(s){return `<div class="table-area">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${trixDoubleAnnouncements(s)}${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+// Decorative opponents' card backs reflect only the actual remaining hand count.
+// No opponents' cards are exposed and the ornaments are non-interactive.
+function mobileOpponentFans(s){
+ if(!Array.isArray(s.hands)||s.hands.length!==4)return '';
+ return [2,3,1].map(p=>{
+  const count=Math.min(13,s.hands[p]?.length??0);
+  const cards=Array.from({length:count},(_,i)=>{
+   const offset=i-(count-1)/2;
+   return '<span class="mobile-fan-card" style="--fan-left:'+(offset*12)+'px;--fan-top:'+(offset*8)+'px;--fan-angle:'+(offset*4.5)+'deg;--fan-side-angle:'+(offset*1.7)+'deg"><i>✦</i></span>';
+  }).join('');
+  return '<div class="mobile-opponent-fan mobile-opponent-fan--'+p+'" data-fan-seat="'+p+'" aria-hidden="true">'+cards+'</div>';
+ }).join('');
+}
+function tableCards(s){return `<div class="table-area mobile-premium-table">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${trixDoubleAnnouncements(s)}${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand">${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
@@ -6696,7 +7032,7 @@ function spiderView(s){const timed=s.variant==='jawaker-timed-practice';
 }
 
 function resultView(s){if(!['over','roundEnd'].includes(s.phase))return '';let title=s.phase==='roundEnd'?'خلصت الجولة':s.draw?'تعادل، انتهت المباراة':s.winners?.includes(0)?'مبروك، الفوز إلك!':'خلصت المباراة، نعوّضها؟';return `<section class="result-panel" role="status"><span class="result-medal">${s.phase==='over'&&!s.draw&&s.winners?.includes(0)?'♜':'◇'}</span><h2>${title}</h2>${(s.scores||s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))?`<div class="result-scores">${scores(s)}</div>`:''}${s.history?.length?`<p>آخر جولة: ${s.kind==='tarneeb'?esc(name(s.history.at(-1).bidder))+' طلب '+s.history.at(-1).bid+' لمات، جمع فريقه '+s.history.at(-1).tricks[s.history.at(-1).bidder%2]+' لمات · ':''}${(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</p>`:''}<div class="dialog-actions">${s.phase==='roundEnd'?'<button class="primary" data-action="next-round">الجولة التالية ←</button>':`<button class="primary" data-new-game="${active.id}">العب مرة ثانية</button>`}<button class="ghost" data-page="library">مكتبة الألعاب</button></div></section>`;}
-function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home">→ المجلس</button><div class="scoreboard">${scores(s)}</div><div class="table-tools"><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
+function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong><div class="scoreboard">${scores(s)}</div><div class="table-tools"><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
 let syrianHandScroll=0,syrianHandSession=null;
 function render(){
  if(active?.id==='syrian'){
