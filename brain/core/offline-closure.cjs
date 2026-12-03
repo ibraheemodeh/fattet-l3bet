@@ -1,0 +1,26 @@
+'use strict';
+/* Offline game closure assessor. Pure decision gate; no GitHub writes or approvals. */
+const {evaluateRuns}=require('../adapters/github-evidence.cjs');
+const SHA=/^[a-f0-9]{40}$/;
+const workflowNames=[
+ 'Game 02 - Jawaker Syrian 41 Offline Rules and Browsers',
+ 'Tested Rules-Audit Web Preview',
+ 'Test and build desktop'
+];
+function assessOffline(candidate,runs){
+ const blocked=[];
+ if(!candidate||!Number.isInteger(candidate.game)||candidate.game<1||candidate.game>50)blocked.push('game ID invalid');
+ if(!SHA.test(candidate?.sourceSha||''))blocked.push('source SHA absent');
+ if(!Array.isArray(runs))blocked.push('live GitHub evidence not supplied');
+ if(candidate?.ruleOraclePassed!==true)blocked.push('independent rule oracle missing');
+ if(candidate?.sameShaHtmlPublished!==true)blocked.push('HTML published source SHA unverified');
+ if(candidate?.postAcceptanceCodeAudit!==true)blocked.push('post-acceptance code audit incomplete');
+ if(candidate?.ownerUxApproved!==true||typeof candidate?.ownerUxEvidence!=='string'||candidate.ownerUxEvidence.trim().length<8)blocked.push('owner UX acceptance not evidenced');
+ let checks=null;
+ if(SHA.test(candidate?.sourceSha||'')&&Array.isArray(runs)){
+  checks=evaluateRuns(runs,workflowNames,candidate.sourceSha);
+  if(!checks.accepted)blocked.push('required exact-SHA CI incomplete');
+ }
+ return {game:candidate?.game||null,offlineClosed:blocked.length===0,blocked,workflowEvidence:checks?.evidence||[],productionAccepted:false,notice:'All inputs must be verified independently; this pure gate cannot validate authenticity of owner approval or GitHub responses.'};
+}
+module.exports={assessOffline,workflowNames};

@@ -78,6 +78,12 @@
       "name": "Work allocation policy and measurable effort ledger",
       "status": "IMPLEMENTED_PENDING_CI",
       "path": "brain/memory/work-allocation.json"
+    },
+    {
+      "id": "M11",
+      "name": "Offline game closure evidence and owner-signoff guard",
+      "status": "IMPLEMENTED_PENDING_CI",
+      "path": "brain/core/offline-closure.cjs"
     }
   ],
   "migratedGameSource": false,
