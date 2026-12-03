@@ -112,3 +112,15 @@ test('Tarneeb restored last trick must retain clockwise seat order',()=>{
   'a valid winner cannot excuse repeated or out-of-turn seats');
  assert.equal(Tarneeb.validSaved(state),true);
 });
+
+
+test('Tarneeb restored last trick cannot contain the same card twice',()=>{
+ const state=startRound();
+ finishTrick(state);
+ const forged=clone(state);
+ forged.lastTrick[1].card=clone(forged.lastTrick[0].card);
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'duplicate cards in a completed trick cannot be accepted on restore');
+ assert.equal(Tarneeb.validSaved(state),true,
+  'legitimate completed trick must remain restorable');
+});
