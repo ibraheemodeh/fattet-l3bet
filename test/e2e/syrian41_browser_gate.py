@@ -183,6 +183,7 @@ def check_reference_mobile_room(browser,html):
           const hr=realHand?.getBoundingClientRect();
           return {
             title:title?.textContent.trim(),titleVisible:!!title&&getComputedStyle(title).display!=='none',
+            titleClipped:!!title&&title.scrollWidth>title.clientWidth+1,
             sidebarHidden:getComputedStyle(document.querySelector('.sidebar')).display==='none',
             fans:fans.length,backs:fans.map(f=>f.querySelectorAll('.mobile-fan-card').length),
             fansNoninteractive:hidden,handCount:realHand?.querySelectorAll('[data-card]').length||0,
@@ -194,6 +195,7 @@ def check_reference_mobile_room(browser,html):
           };
         }""")
         assert d['title'] and d['titleVisible'], f'Missing premium mobile game title at {width}: {d}'
+        assert not d['titleClipped'], f'Mobile room title is truncated at {width}: {d}'
         assert d['sidebarHidden'] and d['fans']==3 and d['fansNoninteractive'],f'Mobile room not ready at {width}: {d}'
         assert d['backs']==[13,13,13] and d['handCount']==13 and d['handScroll'],f'Opponent backs or real cards missing at {width}: {d}'
         assert d['tableVisible'] and d['handVisible'] and not d['horizontalOverflow'],f'Mobile room clipped at {width}: {d}'
