@@ -129,8 +129,10 @@ def check_syrian_controls(browser,html):
         d=page.evaluate("""() => {
           const bids=[...document.querySelectorAll('[data-individual-bid]')];
           const hud=[...document.querySelectorAll('.syrian41-round-hud [data-syrian41-hud]')];
+          const pills=[...document.querySelectorAll('.felt-table .player .syrian-trick-badge')];
           const b=bids.map(x=>x.getBoundingClientRect());
           const h=hud.map(x=>x.getBoundingClientRect());
+          const pr=pills.map(x=>x.getBoundingClientRect());
           const seen=a=>a.every(r=>r.width>0&&r.height>0&&r.left>=-0.5&&r.right<=innerWidth+0.5);
           const clashes=a=>a.some((v,i)=>a.some((w,j)=>j>i&&Math.min(v.right,w.right)-Math.max(v.left,w.left)>1&&Math.min(v.bottom,w.bottom)-Math.max(v.top,w.top)>1));
           const scoreboard=document.querySelector('.game-toolbar .individual-scores');
@@ -142,6 +144,8 @@ def check_syrian_controls(browser,html):
              scoreCount:seats.length,scoreVisible:seen(seatRects),
              scoreOverlap:clashes(seatRects),
              scoreGridColumns:gridCols,scoreMinLabelSize:Math.min(...labelSizes),
+             pillCount:pills.length,pillsVisible:seen(pr),pillOverlap:clashes(pr),
+             pillPending:pills.every(x=>x.dataset.met==='false'),
              count:b.length,hudCount:h.length,visibleBids:seen(b),visibleHud:seen(h),
              minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
              minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
@@ -150,6 +154,8 @@ def check_syrian_controls(browser,html):
           };
         }""")
         assert d['count']==12 and d['hudCount']==5, f'Syrian game controls missing at {width}: {d}'
+        assert d['pillCount']==4 and d['pillsVisible'] and not d['pillOverlap'], f'Four seat trick pills must remain visible without overlap at {width}: {d}'
+        assert d['pillPending'], f'Pills must remain neutral before bidding at {width}: {d}'
         assert d['scoreCount']==4 and d['scoreVisible'] and not d['scoreOverlap'], f'Syrian scorecards clipped or overlapping at {width}: {d}'
         assert d['scoreMinLabelSize']>=12, f'Syrian score labels unreadably small at {width}: {d}'
         if width<=650:
