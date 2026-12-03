@@ -38,7 +38,7 @@ function assessPublishedPreview(runs,sourceSha,pagesCommitMessage){
  const evidence=evaluateRuns(runs,[gate],sourceSha);
  if(!evidence.accepted)return {published:false,reason:'required tested web preview workflow is not complete',evidence};
  const match=typeof pagesCommitMessage==='string'
-  ?pagesCommitMessage.match(/publish\\(pages\\): tested web preview from ([0-9a-f]{40})/i)
+  ?pagesCommitMessage.match(/publish\(pages\): tested web preview from ([0-9a-f]{40})/i)
   :null;
  if(!match)return {published:false,reason:'published Pages commit lacks trusted source SHA marker',evidence};
  if(match[1].toLowerCase()!==sourceSha)return {published:false,reason:'public Pages branch is older or different than the requested source SHA',evidence,pagesSourceSha:match[1].toLowerCase()};
