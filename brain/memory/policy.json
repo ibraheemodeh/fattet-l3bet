@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "writeBranch": "brain/independent-lab",
+  "allowedWritePrefixes": [
+    "brain/"
+  ],
+  "protectedBranches": [
+    "main",
+    "feature/rules-audit-50-20261126"
+  ],
+  "allowedOperations": [
+    "read",
+    "plan",
+    "verify",
+    "edit-brain-memory"
+  ],
+  "blockedOperations": [
+    "merge",
+    "deploy",
+    "edit-game",
+    "run-network",
+    "purchase",
+    "alter-owner-approval",
+    "push-other-branch"
+  ],
+  "allowExternalAiExecution": false,
+  "requireTestEvidenceForLesson": true,
+  "ownerSignoffRequiredFor": [
+    "game-release",
+    "main-merge",
+    "network-launch",
+    "paid-service"
+  ],
+  "rule": "Deny by default. Never grant branch write privileges to a future agent solely because it can read this file."
+}

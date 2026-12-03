@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "sourceRepository": "ibraheemodeh/fattet-l3bet",
+  "sourceBranch": "feature/rules-audit-50-20261126",
+  "sourceSnapshotSha": "5ecbbaab3534d146e75df917fb734ef7a94d449a",
+  "migrationDate": "2026-12-03",
+  "memoryCopies": [
+    {
+      "from": "docs/BRIAN_LEARNING_LEDGER.json",
+      "to": "brain/memory/lessons.json",
+      "sourceBlobSha": "a840bac6f797da2d83487f4beb29d2ba1183a1f4",
+      "lessonCount": 8
+    },
+    {
+      "from": "docs/BRIAN_CURRENT_STATE.json",
+      "to": "brain/memory/state.json",
+      "sourceBlobSha": "6a523ea826548acfdcb4919df091a05311d1d3b8",
+      "mode": "safe-summary-not-private-context"
+    }
+  ],
+  "components": [
+    {
+      "id": "M01",
+      "name": "Operational lessons memory",
+      "status": "MIGRATED",
+      "path": "brain/memory/lessons.json"
+    },
+    {
+      "id": "M02",
+      "name": "Independent Brian policy and state",
+      "status": "MIGRATED",
+      "path": "brain/memory"
+    },
+    {
+      "id": "M03",
+      "name": "Read-only decision and task planner",
+      "status": "IMPLEMENTING",
+      "path": "brain/core/brain.cjs"
+    },
+    {
+      "id": "M04",
+      "name": "Memory/schema regression tests",
+      "status": "IMPLEMENTING",
+      "path": "brain/test/brain-core.test.cjs"
+    },
+    {
+      "id": "M05",
+      "name": "GitHub read-only connector and issue intake",
+      "status": "NOT_STARTED",
+      "path": "brain/adapters"
+    },
+    {
+      "id": "M06",
+      "name": "Sandboxed code executor with human approval",
+      "status": "NOT_STARTED",
+      "path": "brain/workers"
+    },
+    {
+      "id": "M07",
+      "name": "Independent web dashboard",
+      "status": "NOT_STARTED",
+      "path": "brain/dashboard"
+    },
+    {
+      "id": "M08",
+      "name": "Persistent server and job scheduler",
+      "status": "NOT_STARTED",
+      "path": "brain/runtime"
+    }
+  ],
+  "migratedGameSource": false,
+  "changedMain": false,
+  "changedGameDevBranch": false
+}

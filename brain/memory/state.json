@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "brainVersion": "0.1.0",
+  "initializedAt": "2026-12-03",
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "brainBranch": "brain/independent-lab",
+  "gameDevelopmentBranch": "feature/rules-audit-50-20261126",
+  "sourceSnapshotSha": "5ecbbaab3534d146e75df917fb734ef7a94d449a",
+  "lastOfflineClosedGame": 1,
+  "nextOfflineGame": 2,
+  "ownerApprovals": {
+    "game01OfflineUX": true,
+    "mergeToMain": false,
+    "networkLaunch": false,
+    "paidServices": false
+  },
+  "runtime": {
+    "mode": "manual-and-github-ci",
+    "llmWorkerInstalled": false,
+    "githubWriteExecutorInstalled": false,
+    "alwaysOnServerInstalled": false
+  },
+  "notes": "Public operational memory only. No passwords, keys, financial or private user data. This branch does not auto-sync from game development."
+}

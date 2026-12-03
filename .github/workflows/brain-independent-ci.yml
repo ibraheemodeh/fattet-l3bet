@@ -1,0 +1,26 @@
+name: Brian Independent Core CI
+on:
+  push:
+    branches:
+      - brain/independent-lab
+    paths:
+      - 'brain/**'
+      - '.github/workflows/brain-independent-ci.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  brain-offline-core:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check Brain memory against owner-approved source snapshot
+        run: node brain/bin/brain.cjs check
+      - name: Test independent planner and security boundaries
+        run: node --test brain/test/*.test.cjs
+      - name: Show next offline game plan
+        run: node brain/bin/brain.cjs next
