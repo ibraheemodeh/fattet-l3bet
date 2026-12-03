@@ -16,6 +16,15 @@ function finishSoloRound(state,seat=0){
  state.personalTricks=[13,0,0,0];
  state.hands=[[],[],[],[]];
  state.trick=[];
+ // This is a synthetic score checkpoint; preserve the real final-trick
+ // shape required by terminal save validation.
+ state.lastTrick=[
+  {p:0,card:{id:'S14',s:'S',r:14}},
+  {p:1,card:{id:'H2',s:'H',r:2}},
+  {p:2,card:{id:'D3',s:'D',r:3}},
+  {p:3,card:{id:'C4',s:'C',r:4}}
+ ];
+ state.turn=0;
  Tarneeb.scoreRound(state);
 }
 
@@ -72,4 +81,30 @@ test('Tarneeb cannot restore a scored terminal match as roundEnd',()=>{
  delete forged.winners;
  assert.equal(Tarneeb.validSaved(forged),false,
   'a target-reaching match must not be downgraded to roundEnd');
+});
+
+
+test('Tarneeb restored scored deal must match its history and retain its final trick',()=>{
+ const state=Tarneeb.create({dealer:3,target:61,rand:random});
+ Tarneeb.bid(state,0,13);
+ Tarneeb.trump(state,0,'S');
+ let actions=0;
+ while(!['roundEnd','over'].includes(state.phase)&&++actions<100){
+  if(state.phase==='collect')Tarneeb.collect(state);
+  else Tarneeb.play(state,state.turn,Tarneeb.legal(state)[0]);
+ }
+ assert.equal(state.phase,'roundEnd');
+ assert.equal(Tarneeb.validSaved(state),true,'real terminal round must remain loadable');
+ for(const mutate of [
+  s=>{s.trump='H';},
+  s=>{s.lastTrick=[];},
+  s=>{s.turn=(s.turn+1)%4;},
+  s=>{s.tricks=[s.tricks[1],s.tricks[0]];},
+  s=>{s.personalTricks[0]++;},
+ ]){
+  const forged=clone(state);
+  mutate(forged);
+  assert.equal(Tarneeb.validSaved(forged),false,
+   'completed deal must not diverge from its scored round: '+mutate);
+ }
 });
