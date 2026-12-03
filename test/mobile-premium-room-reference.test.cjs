@@ -9,7 +9,7 @@ const {harness}=require('./harness.cjs');
 // copying Jawaker artworks, avatars, card backs or proprietary branding.
 test('mobile card room has a named room and three decorative, noninteractive opponent fans',()=>{
  const h=harness();
- for(const id of ['tarneeb','syrian','400','trix']){
+ for(const id of ['tarneeb','syrian','400','trix','trix-complex','trix-complex-partner']){
   h.eval("createGame('"+id+"',{randomDealer:false})");
   const room=h.document.querySelector('.mobile-premium-table');
   assert.ok(room,'missing premium four-seat table in '+id);
