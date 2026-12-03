@@ -129,6 +129,43 @@ def check_widths(page):
         else:
             assert d['min']>=0 and d['max']<=width, f'Clipped desktop cards at {width}: {d}'
 
+def check_mobile_real_card_tap(browser,html):
+    """The new iPhone table must still let a human play a real legal card."""
+    page,errors=new_page(browser,html,seed=1763)
+    page.set_viewport_size({'width':440,'height':956})
+    setup=page.evaluate("""() => {
+      const E=__qa.Individual,s=__qa.active.state;
+      for(let i=0;i<4;i++)__qa.dispatch(()=>E.bid(s,s.turn,3));
+      let steps=0;
+      while(s.turn!==0&&steps++<6){
+        if(s.phase==='play')__qa.dispatch(()=>E.play(s,s.turn,E.legal(s)[0]));
+        else if(s.phase==='collect')__qa.dispatch(()=>E.collect(s));
+        else throw Error('Unexpected phase before human mobile card tap: '+s.phase);
+      }
+      __qa.clearPending();
+      if(s.turn!==0||s.phase!=='play')throw Error('Did not reach human legal play turn');
+      return {cards:s.hands[0].length,phase:s.phase,turn:s.turn,
+        legal:E.legal(s),table:!!document.querySelector('.mobile-premium-table')};
+    }""")
+    assert setup['table'] and setup['cards']>=12 and setup['legal'],f'Cannot play on mobile reference table: {setup}'
+    playable=page.locator('.mobile-premium-table~.hand>button[data-card]:not([disabled])')
+    assert playable.count()>0, f'All real player cards became disabled on mobile: {setup}'
+    actual_id=playable.first.get_attribute('data-card')
+    playable.first.scroll_into_view_if_needed()
+    playable.first.click(timeout=5000)
+    outcome=page.evaluate("""() => {
+      __qa.clearPending();
+      const s=__qa.active.state;
+      return {remaining:s.hands[0].length,
+        inTrick:s.trick.some(x=>x.p===0),phase:s.phase,
+        handButtons:document.querySelectorAll('.mobile-premium-table~.hand>[data-card]').length};
+    }""")
+    assert outcome['remaining']==setup['cards']-1 and outcome['inTrick'],f'Actual mobile card tap not registered: {setup} => {outcome} ({actual_id})'
+    assert outcome['handButtons']==outcome['remaining'],f'Hand UI did not update after tap: {outcome}'
+    assert not errors,errors
+    page.close()
+    return {'viewport':'440x956','played':actual_id,'startCards':setup['cards'],'remainingCards':outcome['remaining']}
+
 def check_reference_mobile_room(browser,html):
     """Reference screenshot-sized QA: 440x956 iPhone, plus 320/390 CSS widths."""
     page,errors=new_page(browser,html,seed=1500)
@@ -454,6 +491,7 @@ def main():
             page.close()
             bids=check_syrian_controls(browser,html)
             mobile_room=check_reference_mobile_room(browser,html)
+            mobile_tap=check_mobile_real_card_tap(browser,html)
             trick_badges=check_trick_badges_during_real_round(browser,html)
             save_phases=[check_saved_phase_roundtrip(browser,html,phase) for phase in ['bid','play','collect']]
             results=[]
@@ -466,7 +504,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'mobileReference':mobile_room,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'mobileReference':mobile_room,'mobileTap':mobile_tap,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
