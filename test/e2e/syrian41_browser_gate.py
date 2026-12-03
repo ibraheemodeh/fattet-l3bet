@@ -158,7 +158,7 @@ def check_reference_mobile_room(browser,html):
         }""")
         assert d['title'] and d['titleVisible'], f'Missing premium mobile game title at {width}: {d}'
         assert d['sidebarHidden'] and d['fans']==3 and d['fansNoninteractive'],f'Mobile room not ready at {width}: {d}'
-        assert d['backs']==[7,7,7] and d['handCount']==13 and d['handScroll'],f'Opponent backs or real cards missing at {width}: {d}'
+        assert d['backs']==[13,13,13] and d['handCount']==13 and d['handScroll'],f'Opponent backs or real cards missing at {width}: {d}'
         assert d['tableVisible'] and d['handVisible'] and not d['horizontalOverflow'],f'Mobile room clipped at {width}: {d}'
         assert 'radial-gradient' in d['feltBackground'],f'Mobile table lost felt texture at {width}: {d}'
         if width==440:save_ux_snapshot(page,'iphone16-pro-max-room',440)
