@@ -1,0 +1,72 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const Tarneeb=require('../src/engines/tarneeb');
+
+const clone=state=>structuredClone(state);
+
+function startRound(){
+ const state=Tarneeb.create({dealer:3,rand:()=>0.42});
+ Tarneeb.bid(state,0,13);
+ Tarneeb.trump(state,0,'S');
+ assert.equal(Tarneeb.validSaved(state),true);
+ return state;
+}
+
+function finishTrick(state){
+ for(let i=0;i<4;i++){
+  assert.equal(state.phase,'play');
+  Tarneeb.play(state,state.turn,Tarneeb.legal(state)[0]);
+ }
+ assert.equal(state.phase,'collect');
+ assert.equal(Tarneeb.validSaved(state),true,'four-card trick is a valid save');
+ Tarneeb.collect(state);
+ assert.equal(Tarneeb.validSaved(state),true,'collected trick is a valid save');
+}
+
+test('Tarneeb saved play turn after a collected trick must belong to its winner',()=>{
+ const state=startRound();
+ finishTrick(state);
+ assert.equal(state.phase,'play');
+ assert.equal(state.lastTrick.length,4);
+ const forged=clone(state);
+ forged.turn=(state.turn+1)%4;
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a forged next-turn seat must not be restored');
+ assert.equal(Tarneeb.validSaved(state),true,
+  'winner-led normal continuation must remain loadable');
+});
+
+test('Tarneeb saved next trick must preserve both previous winner and valid provenance',()=>{
+ const state=startRound();
+ finishTrick(state);
+ const originalLeader=state.turn;
+ Tarneeb.play(state,state.turn,Tarneeb.legal(state)[0]);
+ assert.equal(Tarneeb.validSaved(state),true,'legitimate in-progress trick must load');
+ const forged=clone(state);
+ const wrongLeader=(originalLeader+1)%4;
+ // Forge a self-consistent next trick: move one real card from the wrong
+ // seat, return the original led card, and update turn accordingly.
+ // The pre-fix validator accepted this because hand sizes, card uniqueness
+ // and trick seat order were all internally consistent.
+ const replacement=forged.hands[wrongLeader].shift();
+ forged.hands[originalLeader].push(forged.trick[0].card);
+ forged.trick[0]={p:wrongLeader,card:replacement};
+ forged.turn=(wrongLeader+1)%4;
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'the last trick winner, not an arbitrary seat, must lead');
+});
+
+test('Tarneeb cannot erase the last completed trick and forge an opening turn',()=>{
+ const state=startRound();
+ finishTrick(state);
+ const forged=clone(state);
+ forged.lastTrick=[];
+ forged.turn=(state.turn+1)%4;
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a played round must retain its previous four-card trick evidence');
+ // The guard must not block a second legitimate collected trick.
+ finishTrick(state);
+ assert.equal(state.tricks[0]+state.tricks[1],2);
+ assert.equal(Tarneeb.validSaved(state),true);
+});
