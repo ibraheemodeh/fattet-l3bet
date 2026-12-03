@@ -10,6 +10,8 @@ const workflowNames=[
 function assessOffline(candidate,runs){
  const blocked=[];
  if(!candidate||!Number.isInteger(candidate.game)||candidate.game<1||candidate.game>50)blocked.push('game ID invalid');
+ // This version contains only the Game02 acceptance workflow mapping; never reuse its CI to close Game03-50.
+ if(candidate?.game!==2)blocked.push('unsupported game closure workflow mapping');
  if(!SHA.test(candidate?.sourceSha||''))blocked.push('source SHA absent');
  if(!Array.isArray(runs))blocked.push('live GitHub evidence not supplied');
  if(candidate?.ruleOraclePassed!==true)blocked.push('independent rule oracle missing');

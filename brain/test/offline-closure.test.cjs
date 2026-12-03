@@ -31,3 +31,9 @@ test('closure assessor rejects unsupported game ID and empty CI',()=>{
  assert.equal(assessOffline(approved,[]).offlineClosed,false);
  assert.equal(assessOffline(approved,null).offlineClosed,false);
 });
+test('Game02 workflow cannot authorize another game even with all success flags',()=>{
+ const forged={...approved,game:3,ownerUxEvidence:'User accepted a different game'};
+ const r=assessOffline(forged,successRuns);
+ assert.equal(r.offlineClosed,false);
+ assert.ok(r.blocked.includes('unsupported game closure workflow mapping'));
+});
