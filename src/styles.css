@@ -1462,3 +1462,13 @@ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat:has(>
    padding:6px 5px;
  }
 }
+
+/* Between phone and desktop, keep detached side counters within the page canvas. */
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{
+   right:-36px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{
+   left:-36px;
+ }
+}
