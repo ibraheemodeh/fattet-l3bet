@@ -162,3 +162,38 @@ test('Tarneeb restore rejects off-suit cards played while following suit was pos
  assert.equal(Tarneeb.validSaved(wrongCollect),false,
   'restoration must reject an off-suit violation even during collection');
 });
+
+
+test('Tarneeb restored opening card must be led by the contract bidder',()=>{
+ const state=startRound();
+ const forged=clone(state);
+ const wrongCard=forged.hands[1].shift();
+ forged.trick=[{p:1,card:wrongCard}];
+ forged.turn=2;
+ assert.equal(forged.bidder,0);
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'valid turn and card counts cannot excuse a non-bidder opening the first trick');
+ Tarneeb.play(state,0,Tarneeb.legal(state)[0]);
+ assert.equal(Tarneeb.validSaved(state),true,
+  'the real bidder-led first card must still be restorable');
+});
+
+test('Tarneeb restored first completed trick cannot forge an opening leader',()=>{
+ const Cards=require('../src/engines/cards.js');
+ const state=Tarneeb.create({dealer:3,rand:()=>0.01});
+ Tarneeb.bid(state,0,13);
+ Tarneeb.trump(state,0,'S');
+ for(let i=0;i<4;i++)Tarneeb.play(state,state.turn,Tarneeb.legal(state)[0]);
+ assert.equal(state.phase,'collect');
+ assert.equal(Tarneeb.validSaved(state),true);
+ const forged=clone(state);
+ forged.trick=[forged.trick[3],...forged.trick.slice(0,3)];
+ forged.turn=Cards.winner(forged.trick,forged.trump);
+ forged.tricks=[0,0];
+ forged.tricks[forged.turn%2]=1;
+ forged.personalTricks=[0,0,0,0];
+ forged.personalTricks[forged.turn]=1;
+ assert.notEqual(forged.trick[0].p,forged.bidder);
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a clockwise full trick with consistent winner cannot change its first leader');
+});
