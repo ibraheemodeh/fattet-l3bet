@@ -70,3 +70,45 @@ test('Tarneeb cannot erase the last completed trick and forge an opening turn',(
  assert.equal(state.tricks[0]+state.tricks[1],2);
  assert.equal(Tarneeb.validSaved(state),true);
 });
+
+
+test('Tarneeb restored last trick cannot reuse a card still in a hand',()=>{
+ const Cards=require('../src/engines/cards.js');
+ const state=startRound();
+ finishTrick(state);
+ const expectedWinner=state.turn;
+ let forged=null;
+ for(let i=0;i<4&&!forged;i++){
+  for(const card of state.hands.flat()){
+   const trial=clone(state.lastTrick);
+   trial[i].card=card;
+   if(Cards.winner(trial,state.trump)===expectedWinner){
+    forged=clone(state);
+    forged.lastTrick[i].card=clone(card);
+    break;
+   }
+  }
+ }
+ assert.ok(forged,'must find a duplicated saved card without changing the trick winner');
+ assert.equal(Cards.winner(forged.lastTrick,forged.trump),expectedWinner);
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a previous trick card cannot also remain available in a live hand');
+ assert.equal(Tarneeb.validSaved(state),true,
+  'the legitimate previous trick remains restorable');
+});
+
+test('Tarneeb restored last trick must retain clockwise seat order',()=>{
+ const Cards=require('../src/engines/cards.js');
+ const state=startRound();
+ finishTrick(state);
+ const losers=state.lastTrick.map((entry,index)=>({p:entry.p,index}))
+  .filter(entry=>entry.p!==state.turn);
+ assert.equal(losers.length,3);
+ const forged=clone(state);
+ forged.lastTrick[losers[0].index].p=losers[1].p;
+ assert.equal(Cards.winner(forged.lastTrick,forged.trump),state.turn,
+  'the corrupted seat order must preserve the original winner');
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'a valid winner cannot excuse repeated or out-of-turn seats');
+ assert.equal(Tarneeb.validSaved(state),true);
+});
