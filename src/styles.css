@@ -1480,7 +1480,8 @@ body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{
 }
 @media(max-width:360px){
   body[data-page="game"][data-active-game="syrian"] .center-panel .bid-options{
-    max-width:196px;
+    max-width:188px;
+    gap:3px;
   }
 }
 
