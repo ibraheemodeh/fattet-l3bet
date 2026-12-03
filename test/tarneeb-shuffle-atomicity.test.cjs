@@ -97,3 +97,27 @@ test('Tarneeb random-dealer rejects non-callable and invalid random sources cons
   assert.equal(new Set(s.hands.flat().map(c=>c.id)).size,52);
  }
 });
+
+
+test('Tarneeb restore rejects an exhausted play phase after the thirteenth trick',()=>{
+ const s=Tarneeb.create({dealer:3,rand:valid});
+ Tarneeb.bid(s,0,13);
+ Tarneeb.trump(s,0,'S');
+ // Play a complete real deal; the last trick is still awaiting collection.
+ let steps=0;
+ while(!(s.phase==='collect'&&s.tricks[0]+s.tricks[1]===13)){
+  assert.ok(++steps<100,'complete round must terminate');
+  if(s.phase==='collect')Tarneeb.collect(s);
+  else Tarneeb.bot(s);
+ }
+ assert.equal(Tarneeb.validSaved(s),true,'valid final collect must restore');
+ const forged=JSON.parse(JSON.stringify(s));
+ forged.lastTrick=[...forged.trick];
+ forged.trick=[];
+ forged.phase='play';
+ assert.equal(forged.hands.flat().length,0);
+ assert.equal(Tarneeb.validSaved(forged),false,
+  'thirteen completed tricks cannot return to play with empty hands');
+ Tarneeb.collect(s);
+ assert.equal(Tarneeb.validSaved(s),true,'scored round must restore');
+});
