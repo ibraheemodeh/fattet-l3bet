@@ -129,6 +129,44 @@ def check_widths(page):
         else:
             assert d['min']>=0 and d['max']<=width, f'Clipped desktop cards at {width}: {d}'
 
+def check_reference_mobile_room(browser,html):
+    """Reference screenshot-sized QA: 440x956 iPhone, plus 320/390 CSS widths."""
+    page,errors=new_page(browser,html,seed=1500)
+    details=[]
+    for width,height in [(320,700),(390,844),(440,956)]:
+        page.set_viewport_size({'width':width,'height':height})
+        d=page.evaluate("""() => {
+          const room=document.querySelector('.mobile-premium-table');
+          const table=room?.querySelector('.felt-table');
+          const title=document.querySelector('.mobile-room-name');
+          const fans=[...document.querySelectorAll('.mobile-opponent-fan')];
+          const realHand=document.querySelector('.mobile-premium-table~.hand');
+          const hidden=fans.every(x=>x.getAttribute('aria-hidden')==='true'&&getComputedStyle(x).pointerEvents==='none');
+          const tr=table?.getBoundingClientRect();
+          const hr=realHand?.getBoundingClientRect();
+          return {
+            title:title?.textContent.trim(),titleVisible:!!title&&getComputedStyle(title).display!=='none',
+            sidebarHidden:getComputedStyle(document.querySelector('.sidebar')).display==='none',
+            fans:fans.length,backs:fans.map(f=>f.querySelectorAll('.mobile-fan-card').length),
+            fansNoninteractive:hidden,handCount:realHand?.querySelectorAll('[data-card]').length||0,
+            handScroll:!!realHand&&realHand.scrollWidth>realHand.clientWidth,
+            tableVisible:!!tr&&tr.width>=210&&tr.height>=300&&tr.left>=-0.5&&tr.right<=innerWidth+0.5,
+            handVisible:!!hr&&hr.width>=210&&hr.left>=-0.5&&hr.right<=innerWidth+0.5,
+            feltBackground:getComputedStyle(table).backgroundImage,
+            horizontalOverflow:document.documentElement.scrollWidth>innerWidth
+          };
+        }""")
+        assert d['title'] and d['titleVisible'], f'Missing premium mobile game title at {width}: {d}'
+        assert d['sidebarHidden'] and d['fans']==3 and d['fansNoninteractive'],f'Mobile room not ready at {width}: {d}'
+        assert d['backs']==[7,7,7] and d['handCount']==13 and d['handScroll'],f'Opponent backs or real cards missing at {width}: {d}'
+        assert d['tableVisible'] and d['handVisible'] and not d['horizontalOverflow'],f'Mobile room clipped at {width}: {d}'
+        assert 'radial-gradient' in d['feltBackground'],f'Mobile table lost felt texture at {width}: {d}'
+        if width==440:save_ux_snapshot(page,'iphone16-pro-max-room',440)
+        details.append({'width':width,'height':height,'handCards':d['handCount'],'opponentFans':d['fans']})
+    assert not errors,errors
+    page.close()
+    return details
+
 def check_syrian_controls(browser,html):
     """Catch touch-target clipping and HUD overflow, not just body scroll."""
     page,errors=new_page(browser,html,seed=1500)
@@ -399,6 +437,7 @@ def main():
             assert not errors,errors
             page.close()
             bids=check_syrian_controls(browser,html)
+            mobile_room=check_reference_mobile_room(browser,html)
             trick_badges=check_trick_badges_during_real_round(browser,html)
             save_phases=[check_saved_phase_roundtrip(browser,html,phase) for phase in ['bid','play','collect']]
             results=[]
@@ -411,7 +450,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'mobileReference':mobile_room,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
