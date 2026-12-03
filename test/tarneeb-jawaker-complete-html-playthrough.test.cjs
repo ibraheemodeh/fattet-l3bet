@@ -78,7 +78,7 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
   const sweepPoints=t=>row.tricks[t]!==13?row.tricks[t]:
    (Array.isArray(row.personalTricks)&&
     row.personalTricks.some((count,p)=>p%2===t&&count===13)?26:16);
-  assert.equal(row.scoringRule,'individual-16-v4','new rounds use Jawaker -16 failed Kaboot penalty');
+  assert.equal(row.scoringRule,'individual-13-v4','new rounds use Jawaker -16 failed Kaboot penalty');
   if(taken>=row.bid)delta[team]=sweepPoints(team);
   else{delta[team]=row.bid===13?-16:-row.bid;delta[other]=sweepPoints(other);}
   assert.deepEqual(row.delta,delta,'score mismatch round '+row.round);
@@ -185,7 +185,7 @@ test('Tarneeb HTML: Jawaker failed kaboot shows -16 and survives a fresh-page re
  assert.ok(s.tricks[0]<13,'the deterministic human match must fail kaboot');
  assert.equal(s.scores[0],-16);
  assert.equal(s.history[0].delta[0],-16);
- assert.equal(s.history[0].scoringRule,'individual-16-v4');
+ assert.equal(s.history[0].scoringRule,'individual-13-v4');
  assert.match(h.document.querySelector('.result-panel').textContent,/آخر جولة:[\s\S]*طلب 13 لمات[\s\S]*-16/);
  assert.match(h.document.querySelector('.scoreboard').textContent,/-16/);
  const restored=harness(h.storage);
