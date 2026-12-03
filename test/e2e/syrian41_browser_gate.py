@@ -153,6 +153,15 @@ def check_syrian_controls(browser,html):
             &&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1;
           const hudTouchesCounter=h.some(r=>pr.some(v=>intersects(r,v)));
           const bidTouchesSeat=b.some(r=>[...pr,...nr].some(v=>intersects(r,v)));
+          const obstructed=[];
+          bids.forEach((button,i)=>[...pills,...playerNames].forEach((seat,j)=>{
+            if(intersects(b[i],[...pr,...nr][j])){
+              const r=b[i],v=[...pr,...nr][j];
+              obstructed.push({bid:button.textContent.trim(),seat:seat.className,
+                  button:[Math.round(r.left),Math.round(r.top),Math.round(r.right),Math.round(r.bottom)],
+                  obstacle:[Math.round(v.left),Math.round(v.top),Math.round(v.right),Math.round(v.bottom)]});
+            }
+          }));
           const scoreboard=document.querySelector('.game-toolbar .individual-scores');
           const seats=[...scoreboard.querySelectorAll(':scope > span')];
           const seatRects=seats.map(x=>x.getBoundingClientRect());
@@ -170,7 +179,7 @@ def check_syrian_controls(browser,html):
              minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
              minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
              bidOverlap:clashes(b),hudOverlap:clashes(h),
-             hudTouchesCounter,bidTouchesSeat,
+             hudTouchesCounter,bidTouchesSeat,obstructed,
              scroll:document.documentElement.scrollWidth
           };
         }""")
