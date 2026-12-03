@@ -129,9 +129,9 @@
     "kind": "game01_tarneeb_sole_scope",
     "game": 1,
     "task": 19,
-    "description": "Verify exact-SHA Node, Chromium, Edge, and web-preview CI for Game01 engine commit 29300045 (terminal restore-phase guard). Then inspect owner screenshots, independently settle Jawaker four-pass parity and seek explicit owner UAT; post-approval function audit/module split still blocked.",
-    "secondary": "Added test e3b075ca and fix 29300045 for forged roundEnd on target-reaching score; documented a6a6f52c. New CI not verified successful at first check; previously green browser source f7cfa888 is older. No owner acceptance, no Game02/main/Windows/network.",
-    "firstStepNextChat": "Check PR #23 latest head and exact 29300045 source CI. If any test fails, inspect logs and fix; do not count cancelled runs. Read closure log and confirm tracker integrity unchanged."
+    "description": "Confirm exact source SHA 5083fbd9 after Tarneeb saved-trick leader guard: Node, Chromium/Edge, offline HTML and save/resume CI; inspect any failed logs. Then complete owner mobile/desktop UX and independently verify all-pass Jawaker behavior. No Game02 until explicit owner UAT and post-approval audit/module split.",
+    "secondary": "Three forged saved-turn/leader cases reproduced on old engine blob 57ac5606; regression e4735e7, engine patch 5083fbd9. Isolated JavaScript V8 45 completed bot matches/590 scored rounds/42,367 validSaved checkpoints and 3/3 forged snapshots rejected; not GitHub CI. HTML Save/Resume #47036418916 SUCCESS; browser/general CI pending at first check. 7–13 labels; failed kaboot -13, solo +26/shared +16.",
+    "firstStepNextChat": "Start with branch HEAD and PR #23, evaluate exact-source CI runs 47036418980/47036424755/47036424860/47036419039 and save/resume 47036418916. Confirm no cancelled runs counted and code hash matches; continue Game01 UAT."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,19 +192,19 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "TERMINAL_RESTORE_PHASE_GUARD_COMMITTED_AWAITING_CI",
-    "sourceSha": "293000457a25a5a62eccee6ed77f2c91bcc501be",
-    "testCommit": "e3b075ca52e58d1a493057751353ab8cb44d7ac8",
-    "engineCommit": "293000457a25a5a62eccee6ed77f2c91bcc501be",
-    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46980923129",
-    "generalCiStatusAtCheck": "PENDING_EXACT_SOURCE_29300045",
+    "status": "SAVED_NEXT_TRICK_LEADER_GUARD_COMMITTED_CI_IN_PROGRESS",
+    "sourceSha": "5083fbd9733a1e4702a458562a476e32ee29bfea",
+    "testCommit": "e4735e7903f2cc0e6308fc70e2b7d97ef3ce4d84",
+    "engineCommit": "5083fbd9733a1e4702a458562a476e32ee29bfea",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036424860",
+    "generalCiStatusAtCheck": "IN_PROGRESS_ON_ENGINE_SHA_5083FBD9",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Restored roundEnd must not have a score meeting target; genuine scoreRound would mark game over. Regression test added, new exact-SHA CI not yet verified.",
-    "browserAcceptanceStatus": "PENDING_EXACT_SOURCE_29300045",
+    "change": "Saved game after a collected trick cannot forge the next active player or leader: winning seat from lastTrick must lead, with previous-trick provenance enforced for play/collect.",
+    "browserAcceptanceStatus": "IN_PROGRESS_ON_ENGINE_SHA_5083FBD9",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify CI on engine SHA 29300045, Jawaker four-pass independent evidence and owner UX. Only after explicit signoff perform per-function audit/module split.",
+    "next": "Verify exact-SHA Node/Chromium/Edge, screenshot and source-matched offline HTML; owner UAT and all-pass Jawaker parity remain unresolved. Only after explicit owner approval perform full function audit/module split and rerun all on one final SHA.",
     "ownerConfirmedFailed13Penalty": -13,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
@@ -278,6 +278,30 @@
       "scope": "Only Game01 mobile game <651px. Hide fixed sidebar overlay, preserve game-toolbar home button. Desktop navigation unchanged.",
       "directBrowserTest": "Chromium 320,390,650 hidden; 651,1366 visible; all with home button and no horizontal overflow",
       "exactShaCI": "SUCCESS_BROWSER_PUSH_46986941469_PR_46986951517"
+    },
+    "savedTrickLeaderIntegrity": {
+      "sourceSha": "5083fbd9733a1e4702a458562a476e32ee29bfea",
+      "codeCommit": "5083fbd9733a1e4702a458562a476e32ee29bfea",
+      "testCommit": "e4735e7903f2cc0e6308fc70e2b7d97ef3ce4d84",
+      "oldEngineBlobSha": "57ac560694ae5c16258fb4fe4db62451cad80f98",
+      "reproduced": "Saved play turn after a completed trick could be forged; second trick could be re-led by another player with internally consistent cards; lastTrick could be erased.",
+      "directV8Evidence": {
+        "fullMatches": 45,
+        "scoredRounds": 590,
+        "validSavedChecks": 42367,
+        "legitimateRejected": 0,
+        "forgedCasesRejected": 3,
+        "scope": "Isolated V8 from GitHub source with precise guard, not GitHub Actions"
+      },
+      "saveResume": {
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036418916",
+        "status": "SUCCESS",
+        "sourceSha": "5083fbd9733a1e4702a458562a476e32ee29bfea"
+      },
+      "browserPush": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036418980",
+      "browserPr": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036424755",
+      "generalPr": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036424860",
+      "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47036419039"
     }
   },
   "game01LatestEvidence": {
