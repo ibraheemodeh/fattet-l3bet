@@ -99,6 +99,47 @@ def check_widths(page):
         assert d['scroll']<=width and d['cards']==13 and d['seats']==4, f'Viewport {width}: {d}'
         assert d['min']>=0 and d['max']<=width, f'Clipped cards at {width}: {d}'
 
+def check_syrian_controls(browser,html):
+    """Catch touch-target clipping and HUD overflow, not just body scroll."""
+    page,errors=new_page(browser,html,seed=1500)
+    assert page.evaluate("__qa.active.state.dealer") == 3, 'Seed must give human the first bid'
+    assert page.evaluate("__qa.active.state.turn") == 0, 'Human bidding controls must be visible'
+    metrics=[]
+    for width in WIDTHS:
+        page.set_viewport_size({'width':width,'height':max(700,width)})
+        d=page.evaluate("""() => {
+          const bids=[...document.querySelectorAll('[data-individual-bid]')];
+          const hud=[...document.querySelectorAll('.syrian41-round-hud [data-syrian41-hud]')];
+          const b=bids.map(x=>x.getBoundingClientRect());
+          const h=hud.map(x=>x.getBoundingClientRect());
+          const seen=a=>a.every(r=>r.width>0&&r.height>0&&r.left>=-0.5&&r.right<=innerWidth+0.5);
+          const clashes=a=>a.some((v,i)=>a.some((w,j)=>j>i&&Math.min(v.right,w.right)-Math.max(v.left,w.left)>1&&Math.min(v.bottom,w.bottom)-Math.max(v.top,w.top)>1));
+          return {
+             count:b.length,hudCount:h.length,visibleBids:seen(b),visibleHud:seen(h),
+             minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
+             minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
+             bidOverlap:clashes(b),hudOverlap:clashes(h),
+             scroll:document.documentElement.scrollWidth
+          };
+        }""")
+        assert d['count']==12 and d['hudCount']==5, f'Syrian game controls missing at {width}: {d}'
+        assert d['visibleBids'] and d['visibleHud'], f'Clipped HUD/bid controls at {width}: {d}'
+        assert d['minWidth']>=44 and d['minHeight']>=44, f'Tiny Syrian touch target at {width}: {d}'
+        assert not d['bidOverlap'] and not d['hudOverlap'], f'Overlapping Syrian controls at {width}: {d}'
+        assert d['scroll']<=width, f'Syrian document overflowing at {width}: {d}'
+        metrics.append({'width':width,'minBidWidth':d['minWidth']})
+    page.set_viewport_size({'width':390,'height':780})
+    page.locator('[data-individual-bid="5"]').click()
+    actual=page.evaluate("""() => {
+       const s=__qa.active.state;
+       return {bid:s.bids[0],sum:s.bids.reduce((a,b)=>a+(b||0),0),
+          label:document.querySelector('[data-syrian41-hud="bids"]').textContent};
+    }""")
+    assert actual['bid']==5 and str(actual['sum'])+' / ١١' in actual['label'], f'HUD failed to update after bid: {actual}'
+    assert not errors,errors
+    page.close()
+    return metrics
+
 def main():
     file=Path(sys.argv[1] if len(sys.argv)>1 else 'dist/Fattet-L3bet.html')
     html=instrument(file.read_text(encoding='utf8'))
@@ -112,6 +153,7 @@ def main():
         try:
             page,errors=new_page(browser,html,seed=817)
             check_widths(page)
+            bids=check_syrian_controls(browser,html)
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             page.set_content(html,wait_until='load')
             assert page.locator('[data-action="resume"]').count()>0,'Missing resume button'
@@ -130,7 +172,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','games':results},ensure_ascii=False))
+                      'resume':'PASS','touchBidWidths':bids,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
