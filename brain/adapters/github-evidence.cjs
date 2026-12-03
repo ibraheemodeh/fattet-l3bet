@@ -10,7 +10,8 @@ function evaluateRuns(runs,requiredNames,sha){
  const evidence=[];
  for(const name of [...new Set(requiredNames)]){
   const candidates=runs.filter(r=>r&&r.name===name&&r.head_sha===sha)
-   .sort((a,b)=>(b.run_attempt||1)-(a.run_attempt||1)|| (b.id||0)-(a.id||0));
+   // A newer run ID wins; attempts are comparable only within the same run ID.
+   .sort((a,b)=>(b.id||0)-(a.id||0)|| (b.run_attempt||1)-(a.run_attempt||1));
   const r=candidates[0];
   let state='MISSING';
   if(r){
