@@ -58,6 +58,14 @@ jobs:
         env:
           QA_BROWSER: chromium
         run: python test/e2e/syrian41_browser_gate.py dist/Fattet-L3bet.html
+      - name: Attach actual Syrian 41 Chromium table screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syrian41-chromium-ui-qa
+          path: artifacts/syrian41/chromium-*.png
+          if-no-files-found: warn
+          retention-days: 14
   edge-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -79,3 +87,11 @@ jobs:
         env:
           QA_BROWSER: edge
         run: python test/e2e/syrian41_browser_gate.py dist/Fattet-L3bet.html
+      - name: Attach actual Syrian 41 Edge table screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: syrian41-edge-ui-qa
+          path: artifacts/syrian41/edge-*.png
+          if-no-files-found: warn
+          retention-days: 14
