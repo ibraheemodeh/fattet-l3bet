@@ -16,6 +16,13 @@ function assessOffline(candidate,runs){
  if(!Array.isArray(runs))blocked.push('live GitHub evidence not supplied');
  if(candidate?.ruleOraclePassed!==true)blocked.push('independent rule oracle missing');
  if(candidate?.sameShaHtmlPublished!==true)blocked.push('HTML published source SHA unverified');
+ // Independent read-only GitHub verification must supply BOTH blobs from preview and Pages.
+ const artifact=candidate?.publishedArtifacts;
+ if(!artifact||artifact.sourceSha!==candidate?.sourceSha||
+    !SHA.test(artifact.previewBlobSha||'')||!SHA.test(artifact.pagesBlobSha||'')||
+    artifact.previewBlobSha!==artifact.pagesBlobSha){
+  blocked.push('matching preview and Pages artifact SHA evidence missing');
+ }
  if(candidate?.postAcceptanceCodeAudit!==true)blocked.push('post-acceptance code audit incomplete');
  if(candidate?.mobileBidGeometryPassed!==true||candidate?.testedViewportCount!==13)blocked.push('13-viewport touch-bid geometry evidence missing');
  if(candidate?.ownerUxApproved!==true||typeof candidate?.ownerUxEvidence!=='string'||candidate.ownerUxEvidence.trim().length<8)blocked.push('owner UX acceptance not evidenced');

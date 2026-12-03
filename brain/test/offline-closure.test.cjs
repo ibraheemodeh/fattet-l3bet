@@ -3,7 +3,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict');
 const {assessOffline,workflowNames}=require('../core/offline-closure.cjs');
 const sha='c2d2c98847a086490ef1f26117cb6886af8d6993';
 const successRuns=workflowNames.map((name,id)=>({id:100+id,name,head_sha:sha,status:'completed',conclusion:'success'}));
-const approved={game:2,sourceSha:sha,ruleOraclePassed:true,sameShaHtmlPublished:true,postAcceptanceCodeAudit:true,mobileBidGeometryPassed:true,testedViewportCount:13,ownerUxApproved:true,ownerUxEvidence:'Explicitly accepted by owner on recorded chat'};
+const approved={game:2,sourceSha:sha,ruleOraclePassed:true,sameShaHtmlPublished:true,publishedArtifacts:{sourceSha:sha,previewBlobSha:'b'.repeat(40),pagesBlobSha:'b'.repeat(40)},postAcceptanceCodeAudit:true,mobileBidGeometryPassed:true,testedViewportCount:13,ownerUxApproved:true,ownerUxEvidence:'Explicitly accepted by owner on recorded chat'};
 test('all independent gates and owner approval are required for offline closure',()=>{
  const r=assessOffline(approved,successRuns);
  assert.equal(r.offlineClosed,true);
@@ -42,4 +42,16 @@ test('Game02 cannot close before 13 responsive touch-target checks are evidenced
  const fewer=assessOffline({...approved,testedViewportCount:12},successRuns);
  assert.equal(fewer.offlineClosed,false);
  assert.ok(fewer.blocked.includes('13-viewport touch-bid geometry evidence missing'));
+});
+
+test('Game02 rejects stale preview, mismatched Pages HTML, and unsigned artifacts',()=>{
+ const missing=assessOffline({...approved,publishedArtifacts:null},successRuns);
+ assert.equal(missing.offlineClosed,false);
+ assert.ok(missing.blocked.includes('matching preview and Pages artifact SHA evidence missing'));
+ const stale=assessOffline({...approved,publishedArtifacts:{...approved.publishedArtifacts,sourceSha:'f'.repeat(40)}},successRuns);
+ assert.equal(stale.offlineClosed,false);
+ const mismatch=assessOffline({...approved,publishedArtifacts:{...approved.publishedArtifacts,pagesBlobSha:'f'.repeat(40)}},successRuns);
+ assert.equal(mismatch.offlineClosed,false);
+ const fake=assessOffline({...approved,publishedArtifacts:{...approved.publishedArtifacts,previewBlobSha:'bad'}},successRuns);
+ assert.equal(fake.offlineClosed,false);
 });
