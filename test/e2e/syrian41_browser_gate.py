@@ -214,6 +214,22 @@ def check_syrian_controls(browser,html):
 def check_trick_badges_during_real_round(browser,html):
     """A full real-engine round, not synthetic trick totals: pill transitions and layout."""
     page,errors=new_page(browser,html,seed=1603)
+    # The reference screenshots exposed unreadable overlapping Q/J/K ornaments.
+    # Confirm the Syrian-only CSS is applied to actual hand cards, not just present.
+    royals=page.evaluate("""() => {
+      const royal=[...document.querySelectorAll('.hand>.playing-card.card-royal')];
+      return royal.map(el=>{
+        const face=el.querySelector('.royal-face'),center=face?.querySelector('strong');
+        const crown=el.querySelector('.royal-crown'),suit=el.querySelector('.royal-suit');
+        const f=face?.getBoundingClientRect(),r=center?.getBoundingClientRect();
+        return {noPattern:getComputedStyle(face).backgroundImage==='none',
+          noCrown:getComputedStyle(crown).display==='none',
+          noSuit:getComputedStyle(suit).display==='none',
+          readable:center&&getComputedStyle(center).fontSize==='22px',
+          centered:r&&f&&r.left>=f.left-1&&r.right<=f.right+1&&r.top>=f.top-1&&r.bottom<=f.bottom+1};
+      });
+    }""")
+    assert royals and all(all(x.values()) for x in royals),f'Unreadable Syrian royal cards: {royals}'
     stats=page.evaluate("""() => {
       const E=__qa.Individual, s=__qa.active.state;
       const metSeats=new Set();
