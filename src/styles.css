@@ -1674,11 +1674,11 @@ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal
     font:20px/1 Georgia,serif;font-style:normal;opacity:.85;
   }
   body[data-page="game"] .mobile-opponent-fan--2{
-    top:-48px;left:50%;width:179px;height:78px;
+    top:-48px;left:50%;width:190px;height:78px;
     transform:translateX(-50%);
   }
   body[data-page="game"] .mobile-opponent-fan--2 .mobile-fan-card{
-    left:calc(5px + var(--fan-index)*22px);
+    left:calc(50% + var(--fan-left) - 19px);
     top:4px;
     transform:rotate(var(--fan-angle));
     transform-origin:50% 93%;
@@ -1686,15 +1686,15 @@ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal
   }
   body[data-page="game"] .mobile-opponent-fan--1,
   body[data-page="game"] .mobile-opponent-fan--3{
-    top:24%;width:48px;height:144px;
+    top:24%;width:48px;height:147px;
   }
   body[data-page="game"] .mobile-opponent-fan--1{right:5px}
   body[data-page="game"] .mobile-opponent-fan--3{left:5px}
   body[data-page="game"] .mobile-opponent-fan--1 .mobile-fan-card,
   body[data-page="game"] .mobile-opponent-fan--3 .mobile-fan-card{
-    top:calc(var(--fan-index)*13px);
+    top:calc(50% + var(--fan-top) - 25px);
     width:33px;height:49px;
-    transform:rotate(calc(var(--fan-angle)*.3));
+    transform:rotate(var(--fan-side-angle));
   }
   body[data-page="game"] .mobile-opponent-fan--1 .mobile-fan-card{right:0;background-color:#263555}
   body[data-page="game"] .mobile-opponent-fan--3 .mobile-fan-card{left:0;background-color:#56304e}
