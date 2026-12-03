@@ -183,6 +183,77 @@ def check_syrian_controls(browser,html):
     page.close()
     return metrics
 
+def check_trick_badges_during_real_round(browser,html):
+    """A full real-engine round, not synthetic trick totals: pill transitions and layout."""
+    page,errors=new_page(browser,html,seed=1603)
+    stats=page.evaluate("""() => {
+      const E=__qa.Individual, s=__qa.active.state;
+      const metSeats=new Set();
+      let checked=0, steps=0;
+      function checkBadges(){
+        const pills=[...document.querySelectorAll('.felt-table .syrian-seat>.syrian-trick-badge')];
+        if(pills.length!==4)throw Error('Missing one of four detached trick counters');
+        for(let p=0;p<4;p++){
+          const el=document.querySelector('[data-syrian-tricks="'+p+'"]');
+          const bid=s.bids[p], taken=s.tricks[p];
+          const reached=bid!==null&&taken>=bid;
+          const digits=taken+' / '+(bid===null?'—':bid);
+          if(el.dataset.met!==String(reached)||el.classList.contains('is-met')!==reached)
+            throw Error('Wrong green target state for seat '+p+' at step '+steps);
+          if(!el.textContent.includes(digits))throw Error('Wrong trick/bid display for seat '+p+': '+el.textContent);
+          if(reached)metSeats.add(p);
+        }
+        checked++;
+      }
+      checkBadges();
+      for(let i=0;i<4;i++){
+        __qa.dispatch(()=>E.bid(s,s.turn,3));
+        checkBadges();
+      }
+      while((s.phase==='play'||s.phase==='collect')&&++steps<100){
+        if(s.phase==='play')__qa.dispatch(()=>E.play(s,s.turn,E.legal(s)[0]));
+        else __qa.dispatch(()=>E.collect(s));
+        checkBadges();
+      }
+      if(s.phase!=='roundEnd'||s.tricks.reduce((a,b)=>a+b,0)!==13)
+        throw Error('The badge QA did not finish 13 real tricks');
+      if(metSeats.size<1)throw Error('No player reached their bid in the completed round');
+      return {checks:checked,steps,metSeats:[...metSeats],tricks:[...s.tricks],bids:[...s.bids]};
+    }""")
+    geometry=[]
+    for width in [320,390,650,768,1366]:
+        page.set_viewport_size({'width':width,'height':max(700,width)})
+        d=page.evaluate("""() => {
+          const pills=[...document.querySelectorAll('.felt-table .syrian-seat>.syrian-trick-badge')];
+          const names=[...document.querySelectorAll('.felt-table .syrian-seat>.player')];
+          const rects=pills.map(x=>x.getBoundingClientRect()),n=names.map(x=>x.getBoundingClientRect());
+          const overlaps=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1
+              &&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
+          return {count:pills.length,met:pills.filter(x=>x.dataset.met==='true').length,
+              offscreen:rects.some(r=>r.width<35||r.height<30||r.left<-.5||r.right>innerWidth+.5),
+              touchingNames:rects.some(r=>n.some(v=>overlaps(r,v))),
+              clashingPills:rects.some((r,i)=>rects.some((v,j)=>j>i&&overlaps(r,v))),
+              overflow:document.documentElement.scrollWidth>innerWidth};
+        }""")
+        assert d['count']==4 and d['met']>0, f'Missing real-round green badges at {width}: {d}'
+        assert not any(d[k] for k in ['offscreen','touchingNames','clashingPills','overflow']),f'Badges overlap or clip after completed game round at {width}: {d}'
+        geometry.append({'width':width,'met':d['met']})
+    # A new deal must clear the previous trick counts, bid labels and green state.
+    reset=page.evaluate("""() => {
+      const E=__qa.Individual,s=__qa.active.state;
+      __qa.dispatch(()=>E.next(s,()=>0.5));
+      return {phase:s.phase,totals:s.tricks,bids:s.bids,
+              badges:[...document.querySelectorAll('[data-syrian-tricks]')].map(x=>({
+                  value:x.textContent,met:x.dataset.met,green:x.classList.contains('is-met')
+              }))};
+    }""")
+    assert reset['phase']=='bid' and reset['totals']==[0,0,0,0],f'Round reset wrong: {reset}'
+    assert reset['bids']==[None]*4 and len(reset['badges'])==4,f'Bids did not reset: {reset}'
+    assert all('0 / —' in x['value'] and x['met']=='false' and not x['green'] for x in reset['badges']),f'Counters not neutral after new deal: {reset}'
+    assert not errors,errors
+    page.close()
+    return {'realRound':stats,'geometry':geometry,'nextRoundReset':'PASS'}
+
 def check_saved_phase_roundtrip(browser,html,phase):
     """Reload mid-auction, mid-play and at collect; no network or arbitrary sleeps."""
     page,errors=new_page(browser,html,seed=1500)
@@ -248,6 +319,7 @@ def main():
             assert not errors,errors
             page.close()
             bids=check_syrian_controls(browser,html)
+            trick_badges=check_trick_badges_during_real_round(browser,html)
             save_phases=[check_saved_phase_roundtrip(browser,html,phase) for phase in ['bid','play','collect']]
             results=[]
             for seed in [15,30,42]:
@@ -259,7 +331,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
