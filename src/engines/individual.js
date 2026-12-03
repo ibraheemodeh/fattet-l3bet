@@ -9,7 +9,10 @@ function create(opts={}){
  return deal(s,opts.rand);
 }
 function deal(s,rand){
- const deck=C.shuffle(C.deck(),rand);s.revealed={...deck.at(-1)};
+ const random=rand===undefined?Math.random:rand;
+ if(typeof random!=='function')throw Error('مولد الخلط غير صالح');
+ const checkedRandom=()=>{const n=random();if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة مولد الخلط غير صالحة');return n;};
+ const deck=C.shuffle(C.deck(),checkedRandom);s.revealed={...deck.at(-1)};
  s.hands=Array.from({length:4},()=>[]);
  for(let i=0;i<4;i++)s.hands[(s.dealer+1+i)%4]=C.sort(deck.slice(i*13,i*13+13));
  s.trump=s.variant==='400'?'H':({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]);
