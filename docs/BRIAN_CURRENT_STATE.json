@@ -126,12 +126,12 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game01_tarneeb_close_on_evidence",
+    "kind": "game01_tarneeb_verify_minus16_on_final_sha",
     "game": 1,
     "task": 19,
-    "description": "Owner decided failed 13 Kaboot = -13 and requested Game01 closure; browser Chromium/Edge SUCCESS at f01a279; 54 direct V8 full matches/33,045 save checks clean. General npm test and web publish still running at last check; fullAccepted remains false until all required closure gates.",
+    "description": "Latest owner correction supersedes -13: failed bid 13 Kaboot = -16 (official Jawaker). Engine and tests updated; older v3 saved -13 historical scores kept. Verify exact SHA browser/general/web CI and closure gates; keep fullAccepted=false until evidenced.",
     "secondary": "Three forged saved-turn/leader cases reproduced on old engine blob 57ac5606; regression e4735e7, engine patch 5083fbd9. Isolated JavaScript V8 45 completed bot matches/590 scored rounds/42,367 validSaved checkpoints and 3/3 forged snapshots rejected; not GitHub CI. HTML Save/Resume #47036418916 SUCCESS; browser/general CI pending at first check. 7–13 labels; failed kaboot -13, solo +26/shared +16.",
-    "firstStepNextChat": "Refresh PR #23 HEAD and exact f01a279 general #47046201053/web #47046194233; if failure inspect logs, fix only Game01. Owner -13 is intentional difference from Jawaker published -16."
+    "firstStepNextChat": "Check branch HEAD and latest browser/general/web CI, repair new -16 failures if any. Engine dafa33f, tests through 72f4824. Do not revert to -13 or alter old score histories."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,20 +192,20 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "OWNER_CLOSURE_REQUESTED_BROWSER_GREEN_GENERAL_AND_WEB_PENDING",
-    "sourceSha": "f01a279635edf7ac9af1af677bef2dbb45298f27",
-    "testCommit": "f01a279635edf7ac9af1af677bef2dbb45298f27",
-    "engineCommit": "c2707d1124c0bc02bb2b997051f6c9f32224791a",
+    "status": "FAILED_KABOUT_16_ENGINE_AND_REGRESSIONS_COMMITTED_FINAL_GATES_PENDING",
+    "sourceSha": "72f4824a2a7af8b8de5bff0daeb096163dd498bf",
+    "testCommit": "72f4824a2a7af8b8de5bff0daeb096163dd498bf",
+    "engineCommit": "dafa33f147ff6ddd7c46cb0d08101f0bd76dd818",
     "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47046201053",
-    "generalCiStatusAtCheck": "IN_PROGRESS",
+    "generalCiStatusAtCheck": "PENDING_FINAL_SHA_CI_AFTER_-16_CHANGE",
     "lastVerifiedPassedGeneralSha": "993ee1b1f4eb5a6a08633c4a8dbc68f4d298338d",
     "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46918590240",
-    "change": "Restored active trick must follow lead suit; complete final saved trick and prior leader/card provenance validated. Failed 13-Kaboot penalty remains owner-confirmed -13.",
-    "browserAcceptanceStatus": "SUCCESS_EXACT_SHA_F01A279_CHROMIUM_AND_EDGE",
+    "change": "LATEST owner ruling: failure on bid 13 Kaboot deducts -16, matching Jawaker published Tarneeb. New v4 rounds use -16; preserved historical v3 -13 saved scores and older v2/legacy -16. Tests corrected after real CI failures from old expectations.",
+    "browserAcceptanceStatus": "PENDING_FINAL_SHA_CI_AFTER_-16_CHANGE",
     "ownerAccepted": false,
     "postAcceptanceAuditComplete": false,
-    "next": "Verify completed exact runtime SHA f01a279 general npm tests and web-preview publication; post-approval module audit/refactor and exact-final-source regression; distinguish owner closure request from actual human UX test. Do not merge main or start Game02 prematurely.",
-    "ownerConfirmedFailed13Penalty": -13,
+    "next": "Verify final CI success on current executable SHA (after -16 scoring change + six test files). Inspect failures and fix. No full acceptance or Game02 until complete gates and approved UX/review.",
+    "ownerConfirmedFailed13Penalty": -16,
     "lastVerifiedPassedGeneralCount": "1344/1344",
     "directV8Evidence": {
       "sourceSha": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
@@ -318,18 +318,14 @@
     "ownerClosureRequested": true,
     "ownerClosureRequestedAt": "2026-12-03",
     "publishedJawakerFailed13Penalty": -16,
-    "jawakerParityException": "Published Jawaker Tarneeb rules specify -16 for failed bid 13 and contract-based +26/+16; owner chose -13, individual +26/shared +16 and direct 7-13 labels. No 100% parity claim.",
+    "jawakerParityException": "Failed Kaboot -16 now matches official Jawaker; other UI/scoring parity differences remain (7–13 shown versus published 1–7, solo +26/shared +16 differs from published contract-based rule).",
     "directSourceValidation": {
-      "runtimeSha": "f01a279635edf7ac9af1af677bef2dbb45298f27",
-      "fullMatches": 54,
-      "scoredRounds": 460,
-      "actions": 33045,
-      "savedStateChecks": 33045,
-      "falseRejections": 0,
-      "stalls": 0,
-      "failed13Minus13Verified": true,
-      "allPassRedealVerified": true,
-      "mode": "Direct isolated V8 execution of exact GitHub cards.js and tarneeb.js (separate from Node CI)"
+      "runtimeSha": "dafa33f147ff6ddd7c46cb0d08101f0bd76dd818",
+      "failed13Minus16Verified": true,
+      "v4SavedValid": true,
+      "historicalV3Minus13StillValid": true,
+      "forgedV4Minus13Rejected": true,
+      "mode": "Direct V8 loaded GitHub cards.js + tarneeb.js, not CI"
     }
   },
   "game01LatestEvidence": {
