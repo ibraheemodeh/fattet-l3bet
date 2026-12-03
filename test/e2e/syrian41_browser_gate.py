@@ -18,7 +18,7 @@ def instrument(html):
     before,tag,after=html.rpartition('</script>')
     if not tag or not before.strip().endswith('render();'):
         raise AssertionError('Standalone app module terminator changed')
-    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
+    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)},startGame(id){createGame(id)}};\n"+tag+after
 
 def new_page(browser,html,seed=12345):
     page=browser.new_page(viewport={'width':1366,'height':768})
@@ -163,6 +163,22 @@ def check_reference_mobile_room(browser,html):
         assert 'radial-gradient' in d['feltBackground'],f'Mobile table lost felt texture at {width}: {d}'
         if width==440:save_ux_snapshot(page,'iphone16-pro-max-room',440)
         details.append({'width':width,'height':height,'handCards':d['handCount'],'opponentFans':d['fans']})
+    # User's screenshot explicitly shows Complex Partnership. Capture the
+    # actual playable game on the same 440x956 viewport, not a mockup.
+    page.evaluate("__qa.startGame('trix-complex-partner')")
+    page.set_viewport_size({'width':440,'height':956})
+    complex_view=page.evaluate("""() => {
+      const title=document.querySelector('.game-toolbar>.mobile-room-name');
+      const room=document.querySelector('.mobile-premium-table');
+      const playerCards=document.querySelectorAll('.mobile-premium-table~.hand [data-card]');
+      return {title:title?.textContent.trim(),fans:room?.querySelectorAll('.mobile-opponent-fan').length,
+        cards:playerCards.length,overflow:document.documentElement.scrollWidth>innerWidth,
+        panel:!!document.querySelector('.table-center')};
+    }""")
+    assert 'كمبلكس' in complex_view['title'] and complex_view['fans']==3 and complex_view['cards']==13, f'Complex Partnership layout missing: {complex_view}'
+    assert complex_view['panel'] and not complex_view['overflow'],f'Complex Partnership room clipped on iPhone: {complex_view}'
+    save_ux_snapshot(page,'iphone16-pro-max-complex-partner',440)
+    details.append({'width':440,'height':956,'mode':'trix-complex-partner','opponentFans':complex_view['fans'],'handCards':complex_view['cards']})
     assert not errors,errors
     page.close()
     return details
