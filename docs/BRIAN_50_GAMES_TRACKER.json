@@ -44,12 +44,22 @@
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
       },
       "humanUXSignoff": true,
-      "verificationStatus": "OWNER_OFFLINE_UX_ACCEPTED_CODE_AUDIT_PENDING",
-      "nextAction": "Validate scoring extraction then finish code audit and same-source regression; no Game02/main merge",
+      "verificationStatus": "GAME01_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+      "nextAction": "Game01 offline Web complete. Future action only for production multiplayer and strict rule parity when that cross-game phase opens.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Owner accepted offline UX on 2026-12-03. Not all parity/network staging gates fulfilled. Failed Kaboot -16 in v4, historical v3 scores unchanged.",
-      "ownerAcceptedAt": "2026-12-03"
+      "note": "Explicit UX approval, 1371 successful tests, Chromium/Edge and HTML publish on source c15d33e; scoped scoring/HUD code audit done. Kaboot failure -16 in v4. fullAccepted=false only under global production/network criteria.",
+      "ownerAcceptedAt": "2026-12-03",
+      "offlineWebClosed": true,
+      "postAcceptanceAuditComplete": true,
+      "closureSourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "closureEvidence": {
+        "general": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329201",
+        "web": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024",
+        "saveResume": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322131",
+        "closureDoc": "docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md"
+      }
     },
     {
       "number": 2,

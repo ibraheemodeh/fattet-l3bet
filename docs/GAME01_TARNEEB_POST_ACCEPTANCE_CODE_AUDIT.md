@@ -1,7 +1,7 @@
 # Game 01 — Tarneeb post-acceptance code audit and modularization gate
 **Project:** فتّة لعبت (Web/HTML first)  
 **Branch:** `feature/rules-audit-50-20261126` — do NOT merge `main`.  
-**State:** **OWNER APPROVED GAME01 WEB UX ON 3 DEC 2026 — POST-ACCEPTANCE CODE AUDIT STARTED**. Full acceptance awaits refactor CI and remaining audit; no main merge/Game02.
+**State:** **OFFLINE WEB CODE AUDIT CLOSED 3 DEC 2026** — owner Web UX approval, same-source Node 1371/1371 + Chromium/Edge + offline HTML publish, no observable changes. Global online/production gates explicitly deferred. See [final offline closure](GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md).
 
 ## Required order, no shortcuts
 
@@ -57,3 +57,7 @@ A reproducible defect was found by direct execution of the real engine on 2 Dec 
 - Pre-commit V8 A/B check: 30 complete seeded games, 232 scored rounds, 16,707 state/validator comparisons, zero differences. Full Node/browser/offline HTML CI remains mandatory on the refactored commit.
 - Remaining: certify exact-SHA browser and general suite, evaluate UI boundary extraction, final code audit and retest. UX signoff is not online multiplayer parity.
 - **Scoped UI extraction:** original `tarneebRoundHud` moved unchanged to `src/views/tarneeb-hud.js`, supplied with the same shared `C` card assets and `esc` sanitizer through an app.js facade. 120 combinations across six phases/five trumps/four bids were byte-for-byte identical in isolated V8 before commit. New DOM/module tests lock the script order and five HUD fields. No shared rendering code or CSS rules modified. Rerun full Node/browser/HTML gates on final SHA.
+
+### Final audit completion — 3 Dec 2026
+
+Scoped scoring extraction and Tarneeb-only HUD extraction completed in `c15d33e6a9748bb7f0f3c34359ce88a27825788c`. Actual Node suite [1371/1371]( https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300 ) GREEN; browsers [https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329201](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329201), HTML [https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024), cross-game DOM saves [https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322131](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322131) all GREEN on the same immutable SHA. 60 A/B full matches, 495 scored rounds, 35,639 state/validator checkpoints and 120 HUD markup comparisons showed no differences vs accepted baseline. **Game01 offline code audit closed**; do not reinterpret as production network certification.

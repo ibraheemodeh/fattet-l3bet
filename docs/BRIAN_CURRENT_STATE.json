@@ -11,7 +11,7 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+  "sourceCodeTestedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
   "testedEvidence": {
     "persistence": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
@@ -21,19 +21,19 @@
       "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980"
     },
     "webRelease": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024",
       "result": "SUCCESS",
-      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
       "branchDownload": "rules-audit-preview",
       "branchPages": "gh-pages",
       "verifiedBuildAndPush": true
     },
     "general": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837970746",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
       "result": "SUCCESS",
-      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
-      "passing": 1303,
-      "total": 1303,
+      "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "passing": 1371,
+      "total": 1371,
       "audit": "SUCCESS",
       "windows": "SKIPPED"
     },
@@ -126,12 +126,12 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game01_post_acceptance_modularization",
-    "game": 1,
+    "kind": "game02_offline_audit_ready_game01_closed",
+    "game": 2,
     "task": 19,
-    "description": "Game01 owner UX formally accepted 2026-12-03; move scoring into standalone module, test no behavioral change. v4 failed Kaboot -16. Await same-SHA CI and remaining code audit.",
+    "description": "Game01 OFFLINE WEB CLOSED on code SHA c15d33e, owner UX approved, 1371/1371 CI, browsers and publishing pass. Next: Game02 offline rule/engine/GUI closure, keeping multiplayer/production deferred; no main merge.",
     "secondary": "Three forged saved-turn/leader cases reproduced on old engine blob 57ac5606; regression e4735e7, engine patch 5083fbd9. Isolated JavaScript V8 45 completed bot matches/590 scored rounds/42,367 validSaved checkpoints and 3/3 forged snapshots rejected; not GitHub CI. HTML Save/Resume #47036418916 SUCCESS; browser/general CI pending at first check. 7–13 labels; failed kaboot -13, solo +26/shared +16.",
-    "firstStepNextChat": "Verify head CI for scoring split, resolve failures, finish scoped UI/modularity audit and full regression before fullAccepted. Do not merge main or open Game02."
+    "firstStepNextChat": "Begin Game02 offline closure only after confirming Game01 final closure doc and head. Keep owner-confirmed Kaboot -16 in Game01; do not modify accepted Game01 without reproducible regression. Strict global fullAccepted production count stays zero."
   },
   "constraints": [
     "Web HTML/local first",
@@ -192,21 +192,21 @@
   },
   "latestGame01Work": {
     "game": 1,
-    "status": "OWNER_UX_ACCEPTED_SCORING_MODULE_EXTRACTION_IN_PROGRESS",
-    "sourceSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
-    "testCommit": "5d95acd69938f137298dc24300fff94e903c4ba9",
+    "status": "GAME01_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+    "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+    "testCommit": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
     "engineCommit": "a617c986dcab47836ae0bee1c8e4e729b5c70f67",
-    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050242168",
-    "generalCiStatusAtCheck": "SUCCESS_1365_1365_EXACT_SHA_5D95ACD",
-    "lastVerifiedPassedGeneralSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
-    "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050242168",
+    "generalCiRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+    "generalCiStatusAtCheck": "SUCCESS_1371_OF_1371",
+    "lastVerifiedPassedGeneralSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+    "lastVerifiedPassedGeneralRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
     "change": "Failed 13 Kaboot is -16 (Jawaker published rule), v4 history preserves old v3 -13 without rewriting past records. Save integrity rejects forged opening leader, trick order, previous cards, final deal trump/score mismatch, and missing terminal trick. 1365/1365 Node tests, browser and HTML publishing all green at same executable SHA.",
-    "browserAcceptanceStatus": "SUCCESS_CHROMIUM_EDGE_EXACT_SHA_5D95ACD",
+    "browserAcceptanceStatus": "SUCCESS_CHROMIUM_EDGE_C15D33E",
     "ownerAccepted": true,
-    "postAcceptanceAuditComplete": false,
-    "next": "Owner approved Game01 UX. Run post-acceptance modularity CI and browser/offline HTML on refactored SHA, then remaining structural review before marking fullAccepted=true.",
+    "postAcceptanceAuditComplete": true,
+    "next": "Game01 offline browser/HTML completed after owner UX approval, scoring/UI modularization, 1371/1371 CI, Chromium/Edge and Web publish same SHA. Start next game's OFFLINE audit when continuing. Game01 online/production gates deferred; main not merged.",
     "ownerConfirmedFailed13Penalty": -16,
-    "lastVerifiedPassedGeneralCount": "1365/1365",
+    "lastVerifiedPassedGeneralCount": "1371/1371",
     "directV8Evidence": {
       "sourceSha": "fe55bf8b377bf088136d6d7f273cf3ffe01aec6a",
       "basis": "Actual GitHub cards.js and tarneeb.js evaluated in isolated JavaScript V8, not Node/Chromium/Edge GitHub CI",
@@ -229,24 +229,24 @@
       "htmlSha256": "1f6424c764a5ef178eec9824ca071dec1479e70691d5ec8d88d8da6be5bdda0a",
       "screenshotReview": "18 screenshots inspected for desktop 1366 and mobile 320/390 in three phases on Chromium/Edge; 17/18 pixel-identical to prior b496 capture and 1 differs by 28 edge pixels with max RGB delta 6. This is not owner visual signoff.",
       "note": "Both push and PR source artifacts pin true branch f507a920, unlike older synthetic PR merge SHA. Pending separate General CI and Web Preview cannot be counted successful; owner UX signoff and post-acceptance audit remain pending.",
-      "latestExecutableSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
-      "latestBrowserPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050241896",
+      "latestExecutableSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "latestBrowserPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329201",
       "latestBrowserPushConclusion": "SUCCESS",
-      "latestBrowserPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050233673",
+      "latestBrowserPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053321988",
       "latestBrowserPrConclusion": "SUCCESS",
-      "latestWebPreviewPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050233848",
+      "latestWebPreviewPushRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024",
       "latestWebPreviewPushConclusion": "SUCCESS",
       "latestDocumentationOnlyHead": "58528d9b389cbccf45756f1e3059ca363a02d92b",
-      "latestGeneralPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47050242168",
-      "latestGeneralPrConclusion": "SUCCESS_1365_OF_1365",
+      "latestGeneralPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+      "latestGeneralPrConclusion": "SUCCESS_1371_OF_1371",
       "latestGeneralWindowsJob": "SKIPPED",
       "latestTarneebPrRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46987045140",
       "latestTarneebPrConclusion": "SUCCESS",
-      "htmlBlobSha": "7bfdcf4bfccb8e8b1af8d07c599f64a10e1b0c95",
-      "publishedGhPagesBlobSha": "7bfdcf4bfccb8e8b1af8d07c599f64a10e1b0c95",
+      "htmlBlobSha": "0310ba093440d7f75f260fe63bb647ef70e7c330",
+      "publishedGhPagesBlobSha": "0310ba093440d7f75f260fe63bb647ef70e7c330",
       "publishedContentMatchesPreview": true,
       "publicUrlVerifiedAccessible": false,
-      "publicationNote": "GitHub rules-audit-preview/Fattet-L3bet.html and gh-pages/index.html blob IDs match; external live URL request was not accessible from search browser, so public serving remains unverified."
+      "publicationNote": "Exact source CI green; gh-pages/index.html and rules-audit-preview/Fattet-L3bet.html same blob; no claim of independently checked public HTTP accessibility."
     },
     "latestTestCommit": "f7cfa88877a0cc9d13b15876690310d59bfa690b",
     "keyboardAccessibility": {
@@ -341,15 +341,40 @@
     "acceptedBehaviorBaselineSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
     "postAcceptanceAudit": {
       "startedAt": "2026-12-03",
-      "phase": "SCORING_MODULE_EXTRACTED_CI_PENDING",
+      "phase": "CLOSED_CI_SUCCESS",
       "preflight": "30 complete deterministic matches, 232 scored rounds and 16,707 exact state/validator comparisons, zero mismatches",
-      "pending": "Same-SHA Node, Chromium/Edge and web publish; remaining scoped GUI/engine audit",
+      "pending": "Only deferred online multiplayer, 4-client staging, production security/load, strict source-parity work; outside owner-approved offline scope.",
       "scopedFiles": [
         "src/engines/tarneeb-scoring.js",
         "src/engines/tarneeb.js",
         "src/index.html"
-      ]
-    }
+      ],
+      "status": "COMPLETE",
+      "refactoredSourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "baselineSourceSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
+      "modules": [
+        "src/engines/tarneeb-scoring.js",
+        "src/views/tarneeb-hud.js"
+      ],
+      "nodeTests": 1371,
+      "nodeFailures": 0,
+      "nodeSkipped": 0,
+      "chromiumEdge": "SUCCESS",
+      "webPreview": "SUCCESS",
+      "saveResume": "SUCCESS",
+      "abChecks": {
+        "fullMatches": 60,
+        "scoredRounds": 495,
+        "stateAndValidatorChecks": 35639,
+        "engineDifferences": 0,
+        "hudCases": 120,
+        "hudDifferences": 0,
+        "publicApiUnchanged": true
+      },
+      "closureDoc": "docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md"
+    },
+    "offlineWebClosed": true,
+    "offlineWebClosedAt": "2026-12-03"
   },
   "game01LatestEvidence": {
     "failedSourceSha": "bd1b7a32cf34a3693642d1bbeb0c21827332aae0",

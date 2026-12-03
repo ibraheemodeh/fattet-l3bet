@@ -79,3 +79,7 @@ Runtime `262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980` واختبار `3b286c270c7e9
 
 - [إصلاح واجهة المباراة المنتهية](https://github.com/ibraheemodeh/fattet-l3bet/commit/069d0e27b5f543e53c8996e261f112170a079ab9): منع سحب المخزون واختيار الأوراق بعد انتهاء اللعب، مع اختبارين DOM جديدين.
 - [ربط الاختبارين ببوابة Game46](https://github.com/ibraheemodeh/fattet-l3bet/commit/5bd4f4000e60f3d82b27750ec32c03446327bdc4)؛ [تشغيل CI](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46863640088) **بانتظار النتيجة**. لا توجد موافقة نهائية جديدة ولا تغيير في حالات الألعاب.
+
+## Current override — Game01 offline closure, 3 Dec 2026
+
+Game01 Tarneeb standalone Web/HTML has now been **owner-approved and closed for the offline scope**. Source SHA `c15d33e6a9748bb7f0f3c34359ce88a27825788c`; 1371 Node tests green, Chromium/Edge and web preview green, save/resume green. Verified refactor equivalence: 60 matches / 495 rounds / 35,639 checkpoints / 120 HUD cases unchanged. Failure on 13 Kaboot = -16. Final closure evidence: `docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md`. FullAccepted remains false ONLY under intentionally deferred cross-project production multiplayer gates. Start next **offline** game audit; do not modify Game01 without a reproducible defect or touch `main`.
