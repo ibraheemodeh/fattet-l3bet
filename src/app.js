@@ -109,10 +109,10 @@ function syrian41RoundHud(s){return globalThis.Syrian41Hud.render(s,C,esc);}
 function mobileOpponentFans(s){
  if(!Array.isArray(s.hands)||s.hands.length!==4)return '';
  return [2,3,1].map(p=>{
-  const count=Math.min(7,s.hands[p]?.length??0);
+  const count=Math.min(13,s.hands[p]?.length??0);
   const cards=Array.from({length:count},(_,i)=>{
-   const angle=(i-(count-1)/2)*9;
-   return '<span class="mobile-fan-card" style="--fan-index:'+i+';--fan-angle:'+angle+'deg"><i>✦</i></span>';
+   const offset=i-(count-1)/2;
+   return '<span class="mobile-fan-card" style="--fan-left:'+(offset*12)+'px;--fan-top:'+(offset*8)+'px;--fan-angle:'+(offset*4.5)+'deg;--fan-side-angle:'+(offset*1.7)+'deg"><i>✦</i></span>';
   }).join('');
   return '<div class="mobile-opponent-fan mobile-opponent-fan--'+p+'" data-fan-seat="'+p+'" aria-hidden="true">'+cards+'</div>';
  }).join('');
