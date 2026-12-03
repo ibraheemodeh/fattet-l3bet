@@ -222,15 +222,19 @@ def check_trick_badges_during_real_round(browser,html):
         __qa.dispatch(()=>E.bid(s,s.turn,3));
         checkBadges();
       }
+      // Stop at the FIRST earned green counter while the live table is still visible.
+      // The old QA captured a roundEnd overlay instead of a reviewable game table.
       while((s.phase==='play'||s.phase==='collect')&&++steps<100){
         if(s.phase==='play')__qa.dispatch(()=>E.play(s,s.turn,E.legal(s)[0]));
         else __qa.dispatch(()=>E.collect(s));
         checkBadges();
+        if(metSeats.size>0&&s.tricks.reduce((a,b)=>a+b,0)<13)break;
       }
-      if(s.phase!=='roundEnd'||s.tricks.reduce((a,b)=>a+b,0)!==13)
-        throw Error('The badge QA did not finish 13 real tricks');
-      if(metSeats.size<1)throw Error('No player reached their bid in the completed round');
-      return {checks:checked,steps,metSeats:[...metSeats],tricks:[...s.tricks],bids:[...s.bids]};
+      if(!['play','collect'].includes(s.phase)||metSeats.size===0)
+        throw Error('No live-table green contract before the final result dialog');
+      if(document.querySelector('.result-panel'))
+        throw Error('A result overlay is obscuring the QA screenshot');
+      return {checks:checked,steps,phase:s.phase,metSeats:[...metSeats],tricks:[...s.tricks],bids:[...s.bids]};
     }""")
     geometry=[]
     for width in [320,390,650,768,1366]:
@@ -247,11 +251,38 @@ def check_trick_badges_during_real_round(browser,html):
               clashingPills:rects.some((r,i)=>rects.some((v,j)=>j>i&&overlaps(r,v))),
               overflow:document.documentElement.scrollWidth>innerWidth};
         }""")
-        assert d['count']==4 and d['met']>0, f'Missing real-round green badges at {width}: {d}'
+        assert d['count']==4 and d['met']>0, f'Missing live-round green badges at {width}: {d}'
         assert not any(d[k] for k in ['offscreen','touchingNames','clashingPills','overflow']),f'Badges overlap or clip after completed game round at {width}: {d}'
         if width in (390,1366):
+            assert page.locator('.result-panel').count()==0, 'Result overlay must be absent in green snapshot'
             save_ux_snapshot(page,'met-contract',width)
         geometry.append({'width':width,'met':d['met']})
+    # Complete all remaining real tricks after capturing the unobstructed
+    # green-state table. Keep the original full-round invariants, rather than
+    # weakening the QA when changing screenshot timing.
+    finish=page.evaluate("""() => {
+      const E=__qa.Individual,s=__qa.active.state;
+      let checked=0,steps=0;
+      while(['play','collect'].includes(s.phase)&&++steps<100){
+        if(s.phase==='play')__qa.dispatch(()=>E.play(s,s.turn,E.legal(s)[0]));
+        else __qa.dispatch(()=>E.collect(s));
+        for(let p=0;p<4;p++){
+          const badge=document.querySelector('[data-syrian-tricks="'+p+'"]');
+          const hit=s.bids[p]!==null&&s.tricks[p]>=s.bids[p];
+          const shown=s.tricks[p]+' / '+s.bids[p];
+          if(!badge||badge.dataset.met!==String(hit)||
+             badge.classList.contains('is-met')!==hit||
+             !badge.textContent.includes(shown))
+            throw Error('Live-round badge changed incorrectly for player '+p);
+        }
+        checked++;
+      }
+      if(s.phase!=='roundEnd'||s.tricks.reduce((a,b)=>a+b,0)!==13)
+        throw Error('The real badge QA did not complete 13 tricks');
+      if(!document.querySelector('.result-panel'))throw Error('Expected end-of-round result');
+      return {steps,checked,tricks:[...s.tricks],total:s.tricks.reduce((a,b)=>a+b,0)};
+    }""")
+    assert finish['total']==13 and finish['checked']>0, f'Live game did not finish: {finish}'
     # A new deal must clear the previous trick counts, bid labels and green state.
     reset=page.evaluate("""() => {
       const E=__qa.Individual,s=__qa.active.state;
@@ -266,7 +297,7 @@ def check_trick_badges_during_real_round(browser,html):
     assert all('0 / —' in x['value'] and x['met']=='false' and not x['green'] for x in reset['badges']),f'Counters not neutral after new deal: {reset}'
     assert not errors,errors
     page.close()
-    return {'realRound':stats,'geometry':geometry,'nextRoundReset':'PASS'}
+    return {'liveGreenCheckpoint':stats,'fullRoundFinish':finish,'geometry':geometry,'nextRoundReset':'PASS'}
 
 def check_saved_phase_roundtrip(browser,html,phase):
     """Reload mid-auction, mid-play and at collect; no network or arbitrary sleeps."""
