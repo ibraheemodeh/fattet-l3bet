@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {harness}=require('./harness.cjs');
 
-test('Tarneeb HTML bids show literal 7-13 with matching engine trick counts',()=>{
+test('Tarneeb HTML bids show literal 7-16 with matching engine trick counts',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="tarneeb"]');
  // Keep a deterministic dealer for this human-first interaction scenario.
@@ -78,9 +78,9 @@ test('Tarneeb HTML: complete human-vs-bots match with final independent round sc
   const sweepPoints=t=>row.tricks[t]!==13?row.tricks[t]:
    (Array.isArray(row.personalTricks)&&
     row.personalTricks.some((count,p)=>p%2===t&&count===13)?26:16);
-  assert.equal(row.scoringRule,'individual-13-v3','new rounds use owner-approved -13 penalty');
+  assert.equal(row.scoringRule,'individual-16-v4','new rounds use Jawaker -16 failed Kaboot penalty');
   if(taken>=row.bid)delta[team]=sweepPoints(team);
-  else{delta[team]=-row.bid;delta[other]=sweepPoints(other);}
+  else{delta[team]=row.bid===13?-16:-row.bid;delta[other]=sweepPoints(other);}
   assert.deepEqual(row.delta,delta,'score mismatch round '+row.round);
  }
  const resultPanel=h.document.querySelector('.result-panel');
@@ -157,7 +157,7 @@ test('Tarneeb GUI: round HUD updates from bidding to trump to playable cards',()
  assert.deepEqual(h.errors,[]);
 });
 
-test('Tarneeb HTML: owner-approved failed kaboot shows -13 and survives a fresh-page reload',()=>{
+test('Tarneeb HTML: Jawaker failed kaboot shows -16 and survives a fresh-page reload',()=>{
  const h=harness();
  h.click('[data-launch="tarneeb"]');
  // Fix the deal at its creation, then use only real bidding/trump/card
@@ -183,15 +183,15 @@ test('Tarneeb HTML: owner-approved failed kaboot shows -13 and survives a fresh-
  assert.equal(s.history.length,1);
  assert.equal(s.history[0].bid,13);
  assert.ok(s.tricks[0]<13,'the deterministic human match must fail kaboot');
- assert.equal(s.scores[0],-13);
- assert.equal(s.history[0].delta[0],-13);
- assert.equal(s.history[0].scoringRule,'individual-13-v3');
- assert.match(h.document.querySelector('.result-panel').textContent,/آخر جولة:[\s\S]*طلب 13 لمات[\s\S]*-13/);
- assert.match(h.document.querySelector('.scoreboard').textContent,/-13/);
+ assert.equal(s.scores[0],-16);
+ assert.equal(s.history[0].delta[0],-16);
+ assert.equal(s.history[0].scoringRule,'individual-16-v4');
+ assert.match(h.document.querySelector('.result-panel').textContent,/آخر جولة:[\s\S]*طلب 13 لمات[\s\S]*-16/);
+ assert.match(h.document.querySelector('.scoreboard').textContent,/-16/);
  const restored=harness(h.storage);
  assert.deepEqual(restored.state(),s,'fresh-page reload must preserve the round and penalty');
  restored.click('[data-launch="tarneeb"]');
- assert.match(restored.document.querySelector('.result-panel').textContent,/-13/);
+ assert.match(restored.document.querySelector('.result-panel').textContent,/-16/);
  assert.deepEqual(h.errors,[]);
  assert.deepEqual(restored.errors,[]);
 });
