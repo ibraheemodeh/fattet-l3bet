@@ -1166,16 +1166,16 @@ function scoreRound(s){
  const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
  if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
  else{
-  // Owner-confirmed: a failed 13 kaboot loses thirteen points, not sixteen.
-  delta[team]=-s.bid;
+  // Current owner decision matches published Jawaker: failed 13 Kaboot = -16.
+  delta[team]=s.bid===13?-16:-s.bid;
   delta[other]=fullSweepPoints(s,other);
  }
  s.scores=s.scores.map((v,i)=>v+delta[i]);
  const record={
   round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
   auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
-  // v3 keeps historical v2 saves (failed 13 = -16) verifiable.
-  scoringRule:'individual-13-v3',delta,scores:[...s.scores]
+  // v4 preserves historical v3 (-13 failed Kaboot) without changing old scores.
+  scoringRule:'individual-13-v4',delta,scores:[...s.scores]
  };
  if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
  s.history.push(record);
@@ -1262,7 +1262,25 @@ function validSaved(s){
       s.personalTricks[1]+s.personalTricks[3]!==s.tricks[1]))return false;
   const cards=[...s.hands.flat(),...s.trick.map(x=>x.card)];
   if(new Set(cards.map(c=>c.id)).size!==cards.length)return false;
+  // The previous completed trick has already left every hand and the
+  // current trick. Reject duplicated/forged evidence and impossible seat
+  // order, even when the forged winner happens to be unchanged.
+  const lastIds=s.lastTrick.map(x=>x.card.id);
+  if(new Set(lastIds).size!==lastIds.length||
+     lastIds.some(id=>cards.some(c=>c.id===id))||
+     !s.lastTrick.every((x,i)=>x.p===(s.lastTrick[0].p+i)%4))return false;
   if(!s.trick.every((x,i)=>x.p===(s.trick[0].p+i)%4))return false;
+  // A player who discards an off-suit card must have no cards of the
+  // leading suit left in their hand. Validate that rule on restored partial
+  // and completed tricks; legitimate play() already enforces it live.
+  if(s.trick.length>1){
+   const leadSuit=s.trick[0].card.s;
+   for(let i=1;i<s.trick.length;i++){
+    const entry=s.trick[i];
+    if(entry.card.s!==leadSuit&&s.hands[entry.p].some(c=>c.s===leadSuit))
+     return false;
+   }
+  }
   if(s.trick.length&&s.phase==='play'&&
      s.turn!==(s.trick[0].p+s.trick.length)%4)return false;
   if(s.phase==='collect'&&s.turn!==C.winner(s.trick,s.trump))return false;
@@ -1273,7 +1291,18 @@ function validSaved(s){
   if(s.phase==='trump'&&s.turn!==s.bidder)return false;
   if(s.phase==='play'&&taken===0&&s.trick.length===0&&
      s.turn!==s.bidder)return false;
-  if(taken>13)return false;
+  // The contract winner must lead the first trick, including after a
+  // save made mid-trick or immediately before collecting its four cards.
+  // The same first-trick provenance is kept in lastTrick until trick 2.
+  if(((s.phase==='play'&&taken===0&&s.trick.length>0)||
+      (s.phase==='collect'&&taken===1))&&
+     s.trick[0].p!==s.bidder)return false;
+  if(((s.phase==='play'&&taken===1)||
+      (s.phase==='collect'&&taken===2))&&
+     (s.lastTrick.length!==4||s.lastTrick[0].p!==s.bidder))return false;
+  // A completed thirteenth trick must be collected and scored; a saved
+  // 'play' phase with no cards left would otherwise dead-end bot recovery.
+  if(taken>13||(s.phase==='play'&&taken===13))return false;
   // After a completed trick was collected, its winner leads the next one.
   // During collect, the current trick is counted in taken, so the previous
   // one exists only when taken > 1. Never restore a forged turn or leader.
@@ -1321,7 +1350,8 @@ function validSaved(s){
       !C.suits.includes(row.trump)||
       !(row.scoringRule===undefined||
         row.scoringRule==='individual-13-v2'||
-        row.scoringRule==='individual-13-v3'))return false;
+        row.scoringRule==='individual-13-v3'||
+        row.scoringRule==='individual-13-v4'))return false;
    if(row.personalTricks!==undefined&&(
       !Array.isArray(row.personalTricks)||row.personalTricks.length!==4||
       !row.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
@@ -1331,14 +1361,16 @@ function validSaved(s){
    const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
    if(w>=row.bid)delta[team]=w===13?(
      (row.scoringRule==='individual-13-v2'||
-      row.scoringRule==='individual-13-v3')?fullSweepPoints(row,team):
+      row.scoringRule==='individual-13-v3'||
+      row.scoringRule==='individual-13-v4')?fullSweepPoints(row,team):
      (row.bid===13?26:16)):w;
    else{
-    // Preserve historical -16 from v2/legacy rows; new v3 rounds use -13.
-    delta[team]=row.bid===13&&row.scoringRule!=='individual-13-v3'?-16:-row.bid;
+    // v3 history retains -13; v2/legacy and current v4 use -16.
+    delta[team]=row.bid===13?(row.scoringRule==='individual-13-v3'?-13:-16):-row.bid;
     delta[other]=row.tricks[other]===13?(
       (row.scoringRule==='individual-13-v2'||
-       row.scoringRule==='individual-13-v3')?fullSweepPoints(row,other):16
+       row.scoringRule==='individual-13-v3'||
+       row.scoringRule==='individual-13-v4')?fullSweepPoints(row,other):16
     ):row.tricks[other];
    }
    totals=totals.map((score,i)=>score+delta[i]);
@@ -1352,6 +1384,20 @@ function validSaved(s){
   // game or reuse a previously scored round as an active auction.
   if(['roundEnd','over'].includes(s.phase)?last!==s.round:last>=s.round)return false;
   if(totals.some((n,i)=>n!==s.scores[i]))return false;
+  // A finished deal must still describe the deal that was just scored.
+  // Without this, changing trump or erasing the final trick could make
+  // the restored UI contradict the independently verified score history.
+  if(['roundEnd','over'].includes(s.phase)){
+   const finalRow=s.history[s.history.length-1];
+   if(s.bid!==finalRow.bid||s.bidder!==finalRow.bidder||
+      s.trump!==finalRow.trump||
+      s.tricks.some((n,i)=>n!==finalRow.tricks[i])||
+      (finalRow.personalTricks!==undefined&&(
+        !Array.isArray(s.personalTricks)||
+        s.personalTricks.some((n,i)=>n!==finalRow.personalTricks[i])))||
+      s.lastTrick.length!==4||
+      C.winner(s.lastTrick,s.trump)!==s.turn)return false;
+  }
   // A target-reaching score must end the match, not offer another round.
   // Otherwise a forged roundEnd snapshot can reopen a completed game.
   if(s.phase==='roundEnd'&&s.scores.some(n=>n>=s.target))return false;
