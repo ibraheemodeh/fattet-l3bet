@@ -258,6 +258,20 @@ function validSaved(s){
   // game or reuse a previously scored round as an active auction.
   if(['roundEnd','over'].includes(s.phase)?last!==s.round:last>=s.round)return false;
   if(totals.some((n,i)=>n!==s.scores[i]))return false;
+  // A finished deal must still describe the deal that was just scored.
+  // Without this, changing trump or erasing the final trick could make
+  // the restored UI contradict the independently verified score history.
+  if(['roundEnd','over'].includes(s.phase)){
+   const finalRow=s.history[s.history.length-1];
+   if(s.bid!==finalRow.bid||s.bidder!==finalRow.bidder||
+      s.trump!==finalRow.trump||
+      s.tricks.some((n,i)=>n!==finalRow.tricks[i])||
+      (finalRow.personalTricks!==undefined&&(
+        !Array.isArray(s.personalTricks)||
+        s.personalTricks.some((n,i)=>n!==finalRow.personalTricks[i])))||
+      s.lastTrick.length!==4||
+      C.winner(s.lastTrick,s.trump)!==s.turn)return false;
+  }
   // A target-reaching score must end the match, not offer another round.
   // Otherwise a forged roundEnd snapshot can reopen a completed game.
   if(s.phase==='roundEnd'&&s.scores.some(n=>n>=s.target))return false;
