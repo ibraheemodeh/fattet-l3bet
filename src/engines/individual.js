@@ -33,6 +33,10 @@ function validSaved(s){
  if(!four(s.scores)||!s.scores.every(int)||!four(s.tricks)||s.tricks.some(n=>!int(n)||n<0||n>13))return false;
  if(!four(s.bids)||s.bids.some(b=>b!==null&&(!int(b)||b<2||b>13)))return false;
  if(!ordered(s.trick)||s.trick.length>4||!ordered(s.lastTrick)||![0,4].includes(s.lastTrick.length))return false;
+ // A saved off-suit card is impossible when the same player still holds lead-suit cards.
+ // This is valid for the active trick and the most recently completed trick.
+ const followsSuit=t=>t.length<2||t.slice(1).every(x=>x.card.s===t[0].card.s||!s.hands[x.p].some(c=>c.s===t[0].card.s));
+ if(!followsSuit(s.trick)||!followsSuit(s.lastTrick))return false;
  const total=s.tricks.reduce((a,b)=>a+b,0);
  if(total>13||(s.trick.length&&s.phase!=='play'&&s.phase!=='collect'))return false;
  // Each saved trick count must agree with the single observable winner when the first trick ends.
@@ -52,7 +56,8 @@ function validSaved(s){
  }else{
   if(s.bids.some(b=>b===null)||s.bids.reduce((a,b)=>a+b,0)<11)return false;
   if(s.phase==='collect'){
-   if(s.trick.length!==4||total<1||s.turn!==C.winner(s.trick,s.trump))return false;
+   const expectedLeader=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
+   if(s.trick.length!==4||total<1||s.trick[0].p!==expectedLeader||s.turn!==C.winner(s.trick,s.trump))return false;
   }else if(s.phase==='play'){
    if(s.trick.length>=4||total>=13)return false;
    const lead=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
