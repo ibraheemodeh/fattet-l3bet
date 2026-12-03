@@ -126,12 +126,12 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game02_offline_audit_ready_game01_closed",
+    "kind": "game02_browser_green_owner_ux_pending",
     "game": 2,
     "task": 19,
-    "description": "Game01 OFFLINE WEB CLOSED on code SHA c15d33e, owner UX approved, 1371/1371 CI, browsers and publishing pass. Next: Game02 offline rule/engine/GUI closure, keeping multiplayer/production deferred; no main merge.",
-    "secondary": "Three forged saved-turn/leader cases reproduced on old engine blob 57ac5606; regression e4735e7, engine patch 5083fbd9. Isolated JavaScript V8 45 completed bot matches/590 scored rounds/42,367 validSaved checkpoints and 3/3 forged snapshots rejected; not GitHub CI. HTML Save/Resume #47036418916 SUCCESS; browser/general CI pending at first check. 7–13 labels; failed kaboot -13, solo +26/shared +16.",
-    "firstStepNextChat": "Begin Game02 offline closure only after confirming Game01 final closure doc and head. Keep owner-confirmed Kaboot -16 in Game01; do not modify accepted Game01 without reproducible regression. Strict global fullAccepted production count stays zero."
+    "description": "Game01 remains OFFLINE WEB CLOSED (owner UX signed off). Game02 Syrian 41 code SHA 4729e96485e5447d9fb68638566c3e5777a3faf3 has passed independent rules, Chromium/Edge game browser gate #47087744904 including 13 responsive widths, 12 touch bids, scrollable hand, and bid/play/collect saved-game roundtrips. Owner has NOT yet approved Game02 UX; no other game opens.",
+    "secondary": "Game02 follow-up: inspect exact-SHA general CI #47087755357 and HTML publishing #47087744891 on their final results; owner tests mobile/desktop appearance and gives explicit signoff; only then run post-acceptance code audit and mark offlineWebClosed. Network/multiplayer/production remain deferred; fullAccepted count zero.",
+    "firstStepNextChat": "Check the completed GitHub Actions outcomes and preview artifact parity for source 4729e96485e5447d9fb68638566c3e5777a3faf3. If any fail, fix Game02 only. Show owner the web/HTML preview for actual UX approval; never imply approval or merge main."
   },
   "constraints": [
     "Web HTML/local first",
