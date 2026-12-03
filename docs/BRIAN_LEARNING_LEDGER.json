@@ -1,0 +1,145 @@
+{
+  "schemaVersion": 1,
+  "date": "2026-12-03",
+  "currentCompletedGame": 1,
+  "nextGame": 2,
+  "mode": "evidence-based-process-learning-not-model-weights",
+  "lessons": [
+    {
+      "id": "BL-001",
+      "stage": "rules",
+      "severity": "P1",
+      "signature": "kaboot-scoring-drift",
+      "failure": "فشل الكبّوت احتُسب سابقًا على نحو مختلف بعد تغير قرار المالك.",
+      "rootCause": "تعدد نسخ توقعات النقاط والحفظ بين المحرك والاختبارات.",
+      "prevention": "توثيق القرار الأحدث واختبار الحساب والمباريات والنسخ التاريخية.",
+      "reuseCheck": "هل تم اختبار جميع عقوبات اللعبة مع تاريخ النتائج القديم؟",
+      "testPath": "test/tarneeb-kaboot-failure-penalty.test.cjs",
+      "fixSha": "dafa33f147ff6ddd7c46cb0d08101f0bd76dd818",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-002",
+      "stage": "ci",
+      "severity": "P1",
+      "signature": "stale-oracle-expectations",
+      "failure": "فشلت اختبارات عامة لأن بعض المقارنات ما زالت تتوقع خصم 13.",
+      "rootCause": "بقيت أرقام القواعد منسوخة في عدة اختبارات بعد تغيير المحرك.",
+      "prevention": "البحث عن كل توقع قديم وتحديث جميع أنواع الاختبارات مع الحفاظ على استقلال oracle.",
+      "reuseCheck": "هل اختبارات المحرك والمباريات والواجهة متفقة مع آخر قرار مثبت؟",
+      "testPath": "test/jawaker-tarneeb-exhaustive.test.cjs",
+      "fixSha": "224f5a4c66ff3213626e9bc81e629e5ad26b0d0d",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-003",
+      "stage": "save",
+      "severity": "P0",
+      "signature": "forged-opening-leader",
+      "failure": "كانت حالة حفظ مزورة تسمح لغير صاحب المزايدة بقيادة أول لمّة.",
+      "rootCause": "التحقق من ترتيب اللاعبين دون إثبات هوية قائد البداية.",
+      "prevention": "إضافة حالات تزوير الدور والقائد إلى اختبارات كل لعبة وحفظها.",
+      "reuseCheck": "هل يستطيع ملف حفظ مزور تغيير صاحب الدور الأول دون أن يرفضه المحرك؟",
+      "testPath": "test/tarneeb-saved-trick-leader.test.cjs",
+      "fixSha": "8880bbdf812b911682667ea1acf2d0f43509c535",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-004",
+      "stage": "save",
+      "severity": "P0",
+      "signature": "terminal-result-desync",
+      "failure": "قبِل محرك الحفظ اختلاف نوع الطرنيب أو نقص اللمّة الأخيرة عن سجل النتيجة.",
+      "rootCause": "غياب الربط النهائي بين حالة اللعب ونتيجة الجولة المحفوظة.",
+      "prevention": "التحقق من تطابق النتيجة والفائز وسجل الحركات مع الحالة النهائية.",
+      "reuseCheck": "هل تتفق حالة نهاية المباراة مع سجل النتيجة والحركات والأوراق؟",
+      "testPath": "test/tarneeb-saved-round-chronology.test.cjs",
+      "fixSha": "a617c986dcab47836ae0bee1c8e4e729b5c70f67",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-005",
+      "stage": "engine",
+      "severity": "P1",
+      "signature": "partial-rng-state",
+      "failure": "مولد توزيع غير صالح كان يترك حالة لعب أو انتقال جولة غير ذرية.",
+      "rootCause": "تعديل حالة اللعبة قبل اكتمال التوزيع والتحقق من الناتج.",
+      "prevention": "إنشاء النتيجة كاملة أولاً ثم اعتمادها واختبار RNG الفاسد والمتأخر.",
+      "reuseCheck": "هل تظل الحالة القديمة سليمة إذا فشل التوزيع أو النرد في منتصف العملية؟",
+      "testPath": "test/tarneeb-shuffle-atomicity.test.cjs",
+      "fixSha": "534d82292d510dc5f6cb3db94ca063059af67ac3",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-006",
+      "stage": "release",
+      "severity": "P1",
+      "signature": "mismatched-source-release",
+      "failure": "نجاح CI على إصدار سابق يمكن أن يخفي خطأ في ملف HTML الجديد.",
+      "rootCause": "غياب شرط التحقق من SHA الحقيقي بين المصدر والاختبار والنشر.",
+      "prevention": "اعتماد نفس SHA في اختبارات Node والمتصفح وHTML وعدم احتساب التشغيلات الملغاة.",
+      "reuseCheck": "هل جميع الأدلة الخضراء ونسخة HTML المنشورة مبنية على نفس المصدر؟",
+      "testPath": "test/tarneeb-source-sha-workflow.test.cjs",
+      "fixSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-007",
+      "stage": "ui",
+      "severity": "P1",
+      "signature": "refactor-behaviour-change",
+      "failure": "فصل الكود بعد موافقة المالك كان يمكن أن يغير اللعب أو HTML دون ملاحظة.",
+      "rootCause": "الاعتماد على اختبارات جزئية بدل مقارنة مباشرة بين النسختين.",
+      "prevention": "مقارنة مباريات وحالات حفظ وHTML قبل النقل وبعده ثم تشغيل CI والمتصفحات.",
+      "reuseCheck": "هل تم مقارنة سلوك وواجهة اللعبة قبل وبعد أي إعادة هيكلة؟",
+      "testPath": "test/tarneeb-scoring-module.test.cjs",
+      "fixSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-008",
+      "stage": "governance",
+      "severity": "P2",
+      "signature": "stale-generated-flowchart",
+      "failure": "تغير توقيع المالك وبقي مخطط المشروع القديم ففشل فحص السلامة.",
+      "rootCause": "لم يتم تحديث المخرجات المشتقة بعد تعديل متتبعات المشروع.",
+      "prevention": "تجديد المخطط من مصدر الحقيقة واختبار التطابق التام قبل اعتماد الملف.",
+      "reuseCheck": "هل أُعيد توليد المخطط بعد تغيير اعتمادات اللعبة ومؤشرات التقدم؟",
+      "testPath": "test/brian-tracker-integrity.test.cjs",
+      "fixSha": "5469edfb563f71f6cd082c2ed022fb5dbd84c5c3",
+      "verified": {
+        "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    }
+  ]
+}

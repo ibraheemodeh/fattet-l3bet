@@ -1,0 +1,26 @@
+name: Brian - Learning Evidence Gate
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'docs/BRIAN_LEARNING_LEDGER.json'
+      - 'docs/BRIAN_LEARNING_REPORT.md'
+      - 'scripts/brian-learning.cjs'
+      - 'test/brian-learning.test.cjs'
+      - '.github/workflows/brian-learning-gate.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  learning-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Ensure evidence ledger and rendered report match
+        run: node scripts/brian-learning.cjs --check
+      - name: Test lessons and regression evidence schema
+        run: node --test test/brian-learning.test.cjs
