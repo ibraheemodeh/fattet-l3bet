@@ -40,16 +40,16 @@ function scoreRound(s){
  const team=s.bidder%2,other=1-team,n=s.tricks[team],delta=[0,0];
  if(n>=s.bid)delta[team]=fullSweepPoints(s,team);
  else{
-  // Owner-confirmed: a failed 13 kaboot loses thirteen points, not sixteen.
-  delta[team]=-s.bid;
+  // Current owner decision matches published Jawaker: failed 13 Kaboot = -16.
+  delta[team]=s.bid===13?-16:-s.bid;
   delta[other]=fullSweepPoints(s,other);
  }
  s.scores=s.scores.map((v,i)=>v+delta[i]);
  const record={
   round:s.round,bid:s.bid,trump:s.trump,bidder:s.bidder,
   auction:(s.auction||[]).map(x=>({...x})),tricks:[...s.tricks],
-  // v3 keeps historical v2 saves (failed 13 = -16) verifiable.
-  scoringRule:'individual-13-v3',delta,scores:[...s.scores]
+  // v4 preserves historical v3 (-13 failed Kaboot) without changing old scores.
+  scoringRule:'individual-13-v4',delta,scores:[...s.scores]
  };
  if(Array.isArray(s.personalTricks))record.personalTricks=[...s.personalTricks];
  s.history.push(record);
@@ -215,7 +215,8 @@ function validSaved(s){
       !C.suits.includes(row.trump)||
       !(row.scoringRule===undefined||
         row.scoringRule==='individual-13-v2'||
-        row.scoringRule==='individual-13-v3'))return false;
+        row.scoringRule==='individual-13-v3'||
+        row.scoringRule==='individual-13-v4'))return false;
    if(row.personalTricks!==undefined&&(
       !Array.isArray(row.personalTricks)||row.personalTricks.length!==4||
       !row.personalTricks.every(n=>Number.isInteger(n)&&n>=0&&n<=13)||
@@ -225,14 +226,16 @@ function validSaved(s){
    const team=row.bidder%2,other=1-team,w=row.tricks[team],delta=[0,0];
    if(w>=row.bid)delta[team]=w===13?(
      (row.scoringRule==='individual-13-v2'||
-      row.scoringRule==='individual-13-v3')?fullSweepPoints(row,team):
+      row.scoringRule==='individual-13-v3'||
+      row.scoringRule==='individual-13-v4')?fullSweepPoints(row,team):
      (row.bid===13?26:16)):w;
    else{
-    // Preserve historical -16 from v2/legacy rows; new v3 rounds use -13.
-    delta[team]=row.bid===13&&row.scoringRule!=='individual-13-v3'?-16:-row.bid;
+    // v3 history retains -13; v2/legacy and current v4 use -16.
+    delta[team]=row.bid===13?(row.scoringRule==='individual-13-v3'?-13:-16):-row.bid;
     delta[other]=row.tricks[other]===13?(
       (row.scoringRule==='individual-13-v2'||
-       row.scoringRule==='individual-13-v3')?fullSweepPoints(row,other):16
+       row.scoringRule==='individual-13-v3'||
+       row.scoringRule==='individual-13-v4')?fullSweepPoints(row,other):16
     ):row.tricks[other];
    }
    totals=totals.map((score,i)=>score+delta[i]);
