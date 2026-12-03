@@ -157,6 +157,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47102812503",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-010",
+      "stage": "save",
+      "severity": "P0",
+      "signature": "syrian41-forged-trick-provenance",
+      "failure": "Game02 accepted a forged collected-trick leader and an off-suit saved play while the player retained the led suit.",
+      "rootCause": "Save validation checked card uniqueness, play order and winner tally, but omitted first-trick leader and observable follow-suit invariants.",
+      "prevention": "Verify the correct leader for each recoverable trick and reject an off-suit saved move if the same player still holds lead-suit cards.",
+      "reuseCheck": "Can forged save data change who led a collected trick, or record an off-suit move while a player still holds the led suit?",
+      "testPath": "test/game02-syrian41-forged-trick-provenance.test.cjs",
+      "fixSha": "500d30e21f94f50768bcc9151262e531e9c99039",
+      "verified": {
+        "sourceSha": "500d30e21f94f50768bcc9151262e531e9c99039",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47163118548",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
