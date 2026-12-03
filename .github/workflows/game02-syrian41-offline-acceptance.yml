@@ -10,6 +10,7 @@ on:
       - 'src/index.html'
       - 'test/syrian-41-*.test.cjs'
       - 'test/syrian41-*.test.cjs'
+      - 'test/game02-syrian41-*.test.cjs'
       - 'test/e2e/syrian41_browser_gate.py'
       - '.github/workflows/game02-syrian41-offline-acceptance.yml'
   workflow_dispatch:
@@ -37,6 +38,8 @@ jobs:
           test/syrian-41-30-seeded-complete-matches.test.cjs
           test/syrian41-random-dealer-50-full-matches.test.cjs
           test/syrian41-saved-integrity.test.cjs
+          test/game02-syrian41-collected-trick-save-regression.test.cjs
+          test/game02-syrian41-round-chronology.test.cjs
           test/syrian41-pure-html-bidding.test.cjs
           test/syrian41-hud.test.cjs
           test/syrian41-scroll-hand.test.cjs
