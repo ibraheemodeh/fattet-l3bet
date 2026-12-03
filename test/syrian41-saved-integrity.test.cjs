@@ -61,7 +61,7 @@ test('Game02: forged bid order, false turn and incorrect revealed trump are reje
  ]){const s=copy();edit(s);assert.equal(E.validSaved(s),false,'accepted a forged opening save');}
 });
 test('Game02: real offline launcher ignores forged Syrian turn and preserves records',()=>{
- const starter=harness();starter.click('[data-launch="syrian"]');
+ const starter=harness();starter.click('[data-page="library"]');starter.click('[data-launch="syrian"]');
  const record=JSON.parse(starter.storage.get(key));
  record.profile.name='محفوظ';record.records=[{id:'syrian',won:true}];
  record.active.state.turn=(record.active.state.turn+2)%4;
