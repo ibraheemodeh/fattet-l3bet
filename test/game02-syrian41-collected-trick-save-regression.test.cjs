@@ -68,3 +68,27 @@ test('Game02: first completed trick provenance must agree with tally and cards',
   forged.tricks[other]=1;
   assert.equal(E.validSaved(forged),false,'forged uncollected first trick ownership was accepted');
 });
+
+test('Game02: legitimate first completed trick survives fresh offline HTML reload',()=>{
+  const {harness}=require('./harness.cjs');
+  const s=afterFirstCollection();
+  const key='fattet-l3bet-v1';
+  const data={version:1,profile:{name:'QA'},records:[],favorites:[],active:{id:'syrian',key:'game02',state:s,recorded:false}};
+  const h=harness(new Map([[key,JSON.stringify(data)]]));
+  assert.deepEqual(h.state(),s);
+  assert.deepEqual(h.errors,[]);
+});
+
+test('Game02: forged first-trick tally is discarded by the offline HTML reload guard',()=>{
+  const {harness}=require('./harness.cjs');
+  const s=afterFirstCollection();
+  const winner=s.turn,other=(winner+1)%4;
+  s.tricks[winner]=0;
+  s.tricks[other]=1;
+  const key='fattet-l3bet-v1';
+  const data={version:1,profile:{name:'QA'},records:[],favorites:[],active:{id:'syrian',key:'game02',state:s,recorded:false}};
+  const h=harness(new Map([[key,JSON.stringify(data)]]));
+  assert.equal(h.eval('data.active'),null);
+  assert.equal(h.eval('data.profile.name'),'QA');
+  assert.deepEqual(h.errors,[]);
+});
