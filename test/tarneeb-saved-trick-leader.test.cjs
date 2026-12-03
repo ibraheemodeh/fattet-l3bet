@@ -124,3 +124,41 @@ test('Tarneeb restored last trick cannot contain the same card twice',()=>{
  assert.equal(Tarneeb.validSaved(state),true,
   'legitimate completed trick must remain restorable');
 });
+
+
+test('Tarneeb restore rejects off-suit cards played while following suit was possible',()=>{
+ const Cards=require('../src/engines/cards.js');
+ const state=startRound(); // deterministic deal: seat 1 retains clubs and hearts
+ assert.ok(state.hands[0].some(c=>c.id==='C12'));
+ assert.ok(state.hands[1].some(c=>c.id==='C3'));
+ assert.ok(state.hands[1].some(c=>c.id==='H11'));
+ Tarneeb.play(state,0,'C12');
+ Tarneeb.play(state,1,'C3');
+ assert.equal(Tarneeb.validSaved(state),true,'legal mid-trick save is accepted');
+
+ function forgeOffSuit(clean){
+  const forged=clone(clean);
+  const played=forged.trick[1].card;
+  const index=forged.hands[1].findIndex(c=>c.id==='H11');
+  assert.ok(index>=0);
+  forged.trick[1].card=forged.hands[1][index];
+  forged.hands[1][index]=played;
+  assert.ok(forged.hands[1].some(c=>c.s==='C'),
+   'the seat still has the leading suit, so the saved off-suit play is illegal');
+  return forged;
+ }
+
+ const wrongMidTrick=forgeOffSuit(state);
+ assert.equal(Tarneeb.validSaved(wrongMidTrick),false,
+  'restoration must reject an impossible off-suit play during a trick');
+
+ Tarneeb.play(state,2,Tarneeb.legal(state)[0]);
+ Tarneeb.play(state,3,Tarneeb.legal(state)[0]);
+ assert.equal(state.phase,'collect');
+ assert.equal(Tarneeb.validSaved(state),true,'legitimate collect phase remains valid');
+ const wrongCollect=forgeOffSuit(state);
+ assert.equal(Cards.winner(wrongCollect.trick,wrongCollect.trump),state.turn,
+  'forgery keeps the trick winner unchanged, isolating the follow-suit rule');
+ assert.equal(Tarneeb.validSaved(wrongCollect),false,
+  'restoration must reject an off-suit violation even during collection');
+});
