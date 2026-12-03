@@ -38,7 +38,7 @@ test('Unverifiable or wrong-branch effort evidence cannot be recorded',()=>{
  assert.throws(()=>addCycle(policy,invalid),/wrong branch/);
  invalid.brain.proof[0].branch='brain/independent-lab';
  invalid.games.proof=[];
- assert.throws(()=>addCycle(policy,invalid),/missing(?: or contradictory)? games evidence/);
+ assert.throws(()=>addCycle(policy,invalid),/missing or contradictory games evidence/);
 });
 test('Duplicate cycle IDs and invented work totals are rejected',()=>{
  const first=addCycle(policy,sample('cycle-0001',9,1));
