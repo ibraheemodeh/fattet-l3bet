@@ -36,6 +36,17 @@ def new_page(browser,html,seed=12345):
     page.locator('[data-launch="syrian"]').first.click()
     return page,errors
 
+def save_ux_snapshot(page,label,width):
+    """Collect reviewable real-browser evidence, without changing game rules."""
+    folder=Path('artifacts/syrian41')
+    folder.mkdir(parents=True,exist_ok=True)
+    browser=os.environ.get('QA_BROWSER','chromium')
+    destination=folder/f'{browser}-{label}-{width}px.png'
+    page.screenshot(path=str(destination),full_page=True)
+    assert destination.exists() and destination.stat().st_size>1000, f'Empty screenshot: {destination}'
+    return str(destination)
+
+
 def run_match(page):
     return page.evaluate("""() => {
       let steps=0,rows=[],seen=0,problems=[];
@@ -172,6 +183,7 @@ def check_syrian_controls(browser,html):
         assert d['scroll']<=width, f'Syrian document overflowing at {width}: {d}'
         metrics.append({'width':width,'minBidWidth':d['minWidth']})
     page.set_viewport_size({'width':390,'height':780})
+    save_ux_snapshot(page,'pending-bid',390)
     page.locator('[data-individual-bid="5"]').click()
     actual=page.evaluate("""() => {
        const s=__qa.active.state;
@@ -237,6 +249,8 @@ def check_trick_badges_during_real_round(browser,html):
         }""")
         assert d['count']==4 and d['met']>0, f'Missing real-round green badges at {width}: {d}'
         assert not any(d[k] for k in ['offscreen','touchingNames','clashingPills','overflow']),f'Badges overlap or clip after completed game round at {width}: {d}'
+        if width in (390,1366):
+            save_ux_snapshot(page,'met-contract',width)
         geometry.append({'width':width,'met':d['met']})
     # A new deal must clear the previous trick counts, bid labels and green state.
     reset=page.evaluate("""() => {
