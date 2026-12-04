@@ -59,6 +59,14 @@ jobs:
         env:
           QA_BROWSER: chromium
         run: python test/e2e/game400_browser_gate.py dist/Fattet-L3bet.html
+      - name: Save 400 Chromium visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game400-visual-chromium
+          path: qa-evidence/game400/chromium-*.png
+          if-no-files-found: warn
+          retention-days: 14
   edge-browser:
     runs-on: ubuntu-latest
     timeout-minutes: 60
@@ -80,3 +88,11 @@ jobs:
         env:
           QA_BROWSER: edge
         run: python test/e2e/game400_browser_gate.py dist/Fattet-L3bet.html
+      - name: Save 400 Edge visual evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game400-visual-edge
+          path: qa-evidence/game400/edge-*.png
+          if-no-files-found: warn
+          retention-days: 14
