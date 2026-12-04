@@ -68,6 +68,38 @@ def check_layout(page, view, width):
         assert fit['navVisible'] and fit['fitting'] and fit['inMobileNav'] and fit['views'] == 5, (view, width, fit)
 
 
+def check_game_nav_labels(page, width):
+    """No Arabic sidebar label may leak into the tabletop on desktop.
+    Mobile keeps short, legible labels; screen-reader names remain attached.
+    """
+    metrics = page.evaluate("""() => {
+      const rail=document.querySelector('.app-sidebar').getBoundingClientRect();
+      const buttons=[...document.querySelectorAll('.app-sidebar .nav-item')];
+      return buttons.map(button=>{
+        const label=button.querySelector('.nav-label');
+        const box=label.getBoundingClientRect();
+        const buttonBox=button.getBoundingClientRect();
+        const style=getComputedStyle(label);
+        return {
+          name:button.getAttribute('aria-label'),
+          text:label.textContent.trim(),
+          display:style.display,
+          fontSize:parseFloat(style.fontSize),
+          withinRail:box.left>=rail.left-1&&box.right<=rail.right+1,
+          withinButton:box.left>=buttonBox.left-1&&box.right<=buttonBox.right+1
+        };
+      });
+    }""")
+    assert len(metrics)==5 and all(x['name']==x['text'] for x in metrics), (width,metrics)
+    if width>650:
+        assert all(x['display']=='none' for x in metrics), ('desktop rail leaks text',width,metrics)
+    else:
+        assert all(x['display']!='none' and x['fontSize']<=10.1 and x['withinRail'] and x['withinButton']
+                   for x in metrics), ('mobile game navigation clipped',width,metrics)
+    if width in (390,1366):
+        page.screenshot(path=str(OUTPUT / f'{BROWSER}-game-sidebar-{width}.png'),full_page=True)
+
+
 def check_records(page):
     navigate(page, 'records')
     assert page.locator('.record h3').all_text_contents() == ['شطرنج', '٤٠٠', 'طرنيب']
@@ -154,6 +186,7 @@ def check_game_controls(page, width):
     page.get_by_role('dialog', name='٤٠٠').wait_for()
     page.get_by_role('button', name='إغلاق').click()
     check_layout(page, 'game', width)
+    check_game_nav_labels(page, width)
     assert page.locator('.scoreboard .individual-scores > span').count() == 4
     page.locator('.game-toolbar > [data-page="home"]').click()
     wait_for_view(page, 'home')
