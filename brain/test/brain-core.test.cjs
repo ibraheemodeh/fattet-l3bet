@@ -8,7 +8,8 @@ const m=loadMemory();
 test('Brain migrated operational memory is valid and source-pinned',()=>{
  const v=validateMemory(m);
  assert.deepEqual(v.errors,[]);
- assert.equal(v.metrics.lessons,9);
+ assert.equal(v.metrics.lessons,m.lessons.lessons.length);
+ assert.ok(v.metrics.lessons>=m.manifest.memoryCopies[0].lessonCount,'migrated lessons must remain intact');
  assert.equal(v.metrics.nextGame,2);
 });
 test('Brain preserves Game01 and schedules only next offline Game02',()=>{
@@ -48,8 +49,8 @@ test('Brian rejects learning records without a unique ID and successful evidence
  assert.throws(()=>appendVerifiedLesson(m,invalid),/unverified lesson/);
  const valid={...invalid,verified:deep(m.lessons.lessons[0].verified)};
  const out=appendVerifiedLesson(m,valid);
- assert.equal(out.lessons.lessons.length,10);
- assert.equal(m.lessons.lessons.length,9);
+ assert.equal(out.lessons.lessons.length,m.lessons.lessons.length+1);
+ assert.ok(m.lessons.lessons.every(lesson=>lesson.id!=='BL-999'),'original memory must remain immutable');
 });
 test('Brain CLI exports callable entrypoint; tests never write memory',()=>{
  assert.equal(typeof main,'function');
