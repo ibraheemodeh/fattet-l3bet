@@ -43,6 +43,7 @@ def run():
                         page.locator('[data-page="library"]').first.click()
                         page.locator('[data-launch="tarneeb"]').first.click()
                         assert snapshot(page)["active"]["id"] == "tarneeb"
+                        page.locator('.game-toolbar > [data-page="home"]').click()
                         page.locator('[data-page="settings"]').first.click()
                         page.locator('input[name="name"]').fill("اختبار النسخة")
                         page.locator('#settings-form button[type="submit"]').click()
@@ -70,6 +71,7 @@ def run():
                         page.locator('[data-action="resume"]').click()
                         assert page.locator("body").get_attribute("data-active-game") == "tarneeb"
                         assert page.locator(".game-toolbar").count() == 1
+                        page.locator('.game-toolbar > [data-page="home"]').click()
                         page.locator('[data-page="settings"]').first.click()
                         before = snapshot(page)
                         page.locator("#backup-input").set_input_files({"name":"bad.json","mimeType":"application/json","buffer":b"{invalid"})
