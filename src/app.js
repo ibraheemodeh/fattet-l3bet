@@ -364,8 +364,11 @@ function playerCounter(s,p){
 }
 function player(s,p){
  const syrian=s.kind==='individual'&&s.variant==='syrian';
+ const fourHundred=s.kind==='individual'&&s.variant==='400';
  const counter=syrian?'':playerCounter(s,p);
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${counter||`<span>${p===0?'أنت': 'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' ورقة':''}</span>`}</div>${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const seatInfo=`<span>${p===0?'أنت':'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' ورقة':''}</span>`;
+ // The 400 counter lives in its own table-side chip, never inside the name.
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${fourHundred?seatInfo:(counter||seatInfo)}</div>${fourHundred?counter:''}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${C.label(c)} ${C.suitName[c.s]}" title="${C.label(c)} ${C.suitName[c.s]}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face" aria-hidden="true"><span class="royal-crown">♛</span><strong>${C.label(c)}</strong><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span></button>`;}
