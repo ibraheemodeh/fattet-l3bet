@@ -18,7 +18,7 @@ function deal(s,rand){
  s.trump=s.variant==='400'?'H':({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]);
  s.round++;s.trick=[];s.lastTrick=[];s.tricks=[0,0,0,0];s.bids=[null,null,null,null];s.phase='bid';s.turn=(s.dealer+1)%4;return s;
 }
-// Reject forged or corrupted Syrian 41 sessions before the renderer/bot resumes.
+// Reject forged or corrupted Syrian 41 and 400 sessions before the renderer/bot resumes.
 // Completed tricks are counted without retaining their cards in active hands.
 function validSaved(s){
  try{
@@ -26,9 +26,9 @@ function validSaved(s){
  const four=a=>Array.isArray(a)&&a.length===4;
  const card=c=>c&&typeof c==='object'&&['S','H','D','C'].includes(c.s)&&int(c.r)&&c.r>=2&&c.r<=14&&c.id===c.s+c.r;
  const ordered=t=>Array.isArray(t)&&t.every(x=>x&&seat(x.p)&&card(x.card))&&t.every((x,i)=>i===0||x.p===(t[i-1].p+1)%4);
- if(!s||typeof s!=='object'||s.kind!=='individual'||s.variant!=='syrian')return false;
+ if(!s||typeof s!=='object'||s.kind!=='individual'||!['syrian','400'].includes(s.variant))return false;
  if(!['bid','play','collect','roundEnd','over'].includes(s.phase)||!seat(s.dealer)||!seat(s.turn)||!int(s.round)||s.round<1||!int(s.redeals)||s.redeals<0||typeof s.randomDealer!=='boolean')return false;
- if(!card(s.revealed)||s.trump!==({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]))return false;
+ if(!card(s.revealed)||s.trump!==(s.variant==='400'?'H':({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s])))return false;
  if(!four(s.hands)||s.hands.some(h=>!Array.isArray(h)||h.length>13||h.some(c=>!card(c))))return false;
  if(!four(s.scores)||!s.scores.every(int)||!four(s.tricks)||s.tricks.some(n=>!int(n)||n<0||n>13))return false;
  if(!four(s.bids)||s.bids.some(b=>b!==null&&(!int(b)||b<2||b>13)))return false;
@@ -52,9 +52,15 @@ function validSaved(s){
   if(total!==0||s.trick.length||s.lastTrick.length||s.hands.some(h=>h.length!==13))return false;
   const count=s.bids.filter(x=>x!==null).length;
   if(count>3||s.turn!==(s.dealer+1+count)%4)return false;
-  for(let i=0;i<4;i++)if((s.bids[(s.dealer+1+i)%4]!==null)!==(i<count))return false;
+  for(let i=0;i<4;i++){
+   const p=(s.dealer+1+i)%4;
+   if((s.bids[p]!==null)!==(i<count)||(i<count&&s.bids[p]<minBid(s,p)))return false;
+  }
  }else{
-  if(s.bids.some(b=>b===null)||s.bids.reduce((a,b)=>a+b,0)<11)return false;
+  // A finished round was bid against the scores before its delta, not after.
+  const bidBasis=['roundEnd','over'].includes(s.phase)
+   ?{variant:s.variant,scores:s.scores.map((n,p)=>n-(s.history?.at(-1)?.delta?.[p]??0))}:s;
+  if(s.bids.some(b=>b===null)||s.bids.some((b,p)=>b<minBid(bidBasis,p))||s.bids.reduce((a,b)=>a+b,0)<minTotal(bidBasis))return false;
   if(s.phase==='collect'){
    const expectedLeader=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
    if(s.trick.length!==4||total<1||s.trick[0].p!==expectedLeader||s.turn!==C.winner(s.trick,s.trump))return false;
@@ -88,8 +94,8 @@ function validSaved(s){
  for(let i=0;i<s.history.length;i++){
   const h=s.history[i];
   if(!h||!int(h.round)||h.round<1||(i&&h.round<=s.history[i-1].round)||!four(h.bids)||!four(h.tricks)||!four(h.delta)||!four(h.scores))return false;
-  if(h.bids.some(b=>!int(b)||b<2||b>13)||h.bids.reduce((a,b)=>a+b,0)<11||h.tricks.some(t=>!int(t)||t<0)||h.tricks.reduce((a,b)=>a+b,0)!==13)return false;
-  if(h.delta.some((d,p)=>d!==(h.tricks[p]>=h.bids[p]?h.bids[p]:-h.bids[p]))||h.scores.some((x,p)=>x!==prev[p]+h.delta[p]))return false;
+  if(h.bids.some((b,p)=>!int(b)||b<minBid({variant:s.variant,scores:prev},p)||b>13)||h.bids.reduce((a,b)=>a+b,0)<minTotal({variant:s.variant,scores:prev})||h.tricks.some(t=>!int(t)||t<0)||h.tricks.reduce((a,b)=>a+b,0)!==13)return false;
+  if(h.delta.some((d,p)=>d!==(h.tricks[p]>=h.bids[p]?1:-1)*points({variant:s.variant,bids:h.bids,scores:prev},p))||h.scores.some((x,p)=>x!==prev[p]+h.delta[p]))return false;
   prev=h.scores;
  }
  if(s.scores.some((n,p)=>n!==prev[p]))return false;

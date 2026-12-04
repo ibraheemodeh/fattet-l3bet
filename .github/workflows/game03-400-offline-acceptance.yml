@@ -31,10 +31,11 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --no-audit --no-fund
-      - name: Official 400 points and thresholds, plus 50 full seeded matches
+      - name: 400 points, thresholds, save integrity and seeded complete matches
         run: >-
           node --test
           test/game400-50-seeded-score-and-dealer.test.cjs
+          test/game400-saved-state-integrity.test.cjs
           test/jawaker-400-scoring-matrix.test.cjs
       - run: npm run build:web
   chromium-browser:
