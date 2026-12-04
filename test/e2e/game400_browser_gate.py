@@ -172,6 +172,24 @@ def main():
             page.locator('[data-individual-bid="13"]').click()
             assert page.evaluate('__qa.active.state.bids[0]')==13,'Bid 13 did not register at 320px'
             screenshot(page,'accepted-human-bid',320,700)
+            # UI-only fixture for Jawaker's *undocumented* simultaneous team
+            # qualification. Real scoring remains validated by run_match().
+            page.evaluate("""() => {
+              const s=__qa.active.state;
+              s.scores=[43,42,5,8];s.phase='over';s.draw=true;
+              s.winners=[0,1,2,3];
+              __qa.dispatch(()=>{});
+            }""")
+            heading=page.locator('.result-panel h2').inner_text()
+            note=page.locator('.result-panel .game400-pending-rule').inner_text()
+            assert 'حسم الفوز قيد التحقق' in heading and 'تعادل' not in heading,heading
+            assert 'قاعدة الفصل في جواكر' in note,note
+            screenshot(page,'provisional-dual-qualifier',390,844)
+            screenshot(page,'provisional-dual-qualifier',1366,900)
+            page.locator('.game-toolbar > [data-page="home"]').click()
+            page.locator('.nav-item[data-page="records"]').click()
+            assert 'حسم قيد التحقق' in page.locator('.record .result').first.inner_text()
+            assert 'مصنّفة مؤقتًا' in page.locator('.game400-pending-record-note').inner_text()
             assert not errors,errors
             page.close()
             results=[]
