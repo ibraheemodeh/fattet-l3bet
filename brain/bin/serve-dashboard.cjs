@@ -30,7 +30,7 @@ function respond(request,response,root=ROOT){
 function createHandler(root=ROOT,services={}){
  return (req,res)=>{
   if(API_ROUTES.has(String(req.url||'').split('?')[0])){
-   void apiResponse(req,res,services);
+   return apiResponse(req,res,services);
   }else respond(req,res,root);
  };
 }
