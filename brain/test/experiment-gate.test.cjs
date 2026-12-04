@@ -74,3 +74,9 @@ test('never partially applies a multi-file candidate',()=>{
   assert.doesNotMatch(fs.readFileSync(path.join(root,base.changes[0].path),'utf8'),/validated experiment/);
  });
 });
+
+test('model gate modules cannot rewrite themselves',()=>{
+ for(const path of ['brain/core/model-candidate.cjs','brain/core/repair-pipeline.cjs','brain/bin/repair-lab.cjs']){
+  assert.equal(validateCandidate({...base,changes:[{...base.changes[0],path}]},SHA).ok,false,path);
+ }
+});
