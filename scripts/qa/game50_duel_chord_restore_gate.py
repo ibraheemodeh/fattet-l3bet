@@ -70,7 +70,12 @@ def run():
                           return chosen;
                         }""", KEY)
                         page.reload(wait_until="domcontentloaded")
+                        page.locator('body[data-page="game"][data-active-game="mines"]').wait_for()
+                        assert page.evaluate("location.hash") == "#game", "Direct game reload must retain the route"
+                        page.goto(url + "#library", wait_until="domcontentloaded")
+                        page.locator('body[data-page="library"]').wait_for()
                         page.locator('[data-action="resume"]').first.click()
+                        page.locator('body[data-page="game"][data-active-game="mines"]').wait_for()
                         before = game_state(page)
                         assert "cells" not in before, "Precondition: redundant mirror is absent"
                         assert before["boards"][0]["cells"][fixture["clue"]]["open"]
