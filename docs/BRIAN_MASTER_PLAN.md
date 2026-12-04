@@ -51,6 +51,7 @@
 6. تشغيل Web حقيقي ضد كمبيوتر على Chromium وEdge؛ صور وجوال وحاسب ولوحات مفاتيح ولمس، وحالات نهاية.
 7. إغلاق Issue/PR مع مصدر + SHA + رابط Run + ما تغير + حالات قبل/بعد. تظل `offlineAccepted` منفصلة عن `fullAccepted`.
 8. اعتماد بشري عند اجتياز قواعد وتجربة M1، ثم بوابات شبكة/أمن/أجهزة UAT في M2/M3/M4 قبل `fullAccepted=true`.
+9. عند إصلاح عيب في أي طاولة، راجع الطاولات الأخرى التي تستخدم السلوك أو المكوّن نفسه. عمّم الإصلاح على كل الطاولات التي ينطبق عليها واختبرها ضمن الدفعة نفسها، مع الحفاظ على قواعد كل لعبة. راجع [قرار المالك D-008](BRIAN_DECISIONS_LESSONS.md#قرارات-مثبتة).
 
 **المصفوفة لكل لعبة:** `officialRulesSource`، `independentRulesOracle`، `fullSeededMatches`، `allImportantEdgeCases`، `scoreAndWinner`، `browserChromium`، `browserEdge`، `midMatchSaveResume`، `desktopMobileUI`، `humanUXSignoff`، `realMultiplayer`، `reconnect`، `productionSecurity`. تُسجل روابط الأدلة لا مجرد `true`.
 
