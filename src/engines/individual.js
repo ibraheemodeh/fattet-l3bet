@@ -132,9 +132,13 @@ function bid(s,p,n,rand){
  s.bids[p]=n;s.turn=(p+1)%4;
  if(s.bids.every(x=>x!==null)){
   if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){
-   // Stage the redeal: a failed RNG must not consume the fourth bid or destroy the round.
+   // Owner-approved 400 rule: a low-total-bid redeal moves the dealer
+   // one seat forward. Syrian 41 retains its own existing dealer rule.
+   // Stage the entire deal so a failed RNG leaves dealer, cards, turn,
+   // redeal counter and the final bidder untouched.
    try{
-    const candidate={...s,redeals:s.redeals+1};
+    const candidate={...s,redeals:s.redeals+1,
+      dealer:s.variant==='400'?(s.dealer+1)%4:s.dealer};
     deal(candidate,rand);
     Object.assign(s,candidate);
    }catch(error){s.bids=previousBids;s.turn=previousTurn;throw error;}
