@@ -1,4 +1,4 @@
-# براين — النواة المستقلة v0.6
+# براين — النواة المستقلة v0.7
 
 **الفرع:** `brain/independent-lab` في المستودع العام `ibraheemodeh/fattet-l3bet`.
 
@@ -191,3 +191,34 @@ node brain/bin/local-brain.cjs \
 - لا يدرب النموذج الأساسي نفسه، ولا يتعرف تلقائيًا على كل المشاكل؛ الطلب يجب أن يحدد عطلًا وملفًا.
 - لا ينشئ Commit أو Pull Request أو يعمل 24/7 بعد، ولا يغيّر لعبة أو يدمج `main`.
 - يقرر المالك أهداف المنتج وأولوياته، وتبقى القوانين ومتطلبات المنصة وضوابط السلامة سارية.
+
+## v0.7 — دورة واحدة للمهمة البرمجية إلى تقرير مراجعة المالك
+
+أصبح لدى براين مسار موحد **مهمة يحددها المالك → مقترح تغيير من نموذج محلي أو مزوّد تجريبي → تحقق صارم → اختبار Docker بلا شبكة → ملف تقرير JSON قابل للمراجعة**. لا يرفع Commit ولا ينشئ PR ولا يدمج ولا ينشر.
+
+الملفات:
+- `brain/core/decision-cycle.cjs`: يدير العملية ويرفض اعتبار فحص غير موثق أو تقرير Docker غير متطابق دليل نجاح؛ يتطلب شاهدًا بالاختبارات وSHA الحالي.
+- `brain/adapters/docker-candidate.cjs`: يشغّل الاختبارات في Docker مع `--network none` و`--read-only` ومستخدم غير root وصلاحيات مقيدة. لا ينفذ كود النموذج على مضيف Windows. يرسل رمز GitHub أو بيانات اعتماد إلى Docker مطلقًا.
+- `brain/bin/brain-cycle.cjs`: يتحقق من الفرع `brain/independent-lab`، ومن نظافة شجرة العمل، ويقرأ الملف من HEAD نفسه. يكتب تقرير المالك خارج مجلد المشروع فقط، مع عرض المقطع قبل وبعد.
+- `brain/test/docker-candidate.test.cjs`، `brain/test/decision-cycle.test.cjs`، `brain/test/brain-cycle-cli.test.cjs`: اختبارات التحقق وأذونات التنفيذ ورصد حالات الفشل والحماية من تقارير نجاح مزيفة.
+
+### تشغيل تجريبي دون نموذج AI
+
+من فرع براين النظيف، ومع Git وNode.js 22 وDocker Desktop:
+```powershell
+node brain/bin/brain-cycle.cjs --mode fixture --issue "Check the isolated owner review pipeline safely" --target brain/adapters/github-evidence.cjs --out "C:\Users\Public\brian-fixture-review.json"
+```
+
+لن يُصلح ذلك عطلًا حقيقيًا؛ `fixture` يولّد تعديلًا تجريبيًا ثابتًا لقياس سلامة المسار. في GitHub Actions تعمل مهمة `brain-owner-review-cycle-smoke` بنفس المبدأ باستخدام Docker منفصل مع صلاحيات قراءة فقط.
+
+### تشغيل مع نموذج AI محلي، بعد تثبيته لاحقًا
+
+على جهاز 8 GB RAM ابدأ بنموذج صغير **إذا كان الأداء مناسبًا**؛ تشغيل نموذج محلي مع Docker قد يستهلك الموارد ويصبح بطيئًا. المثال أدناه لا يعمل إلا إذا كان Ollama والنموذج ودعم Docker مثبتين ومشغلين على جهازك.
+
+```powershell
+node brain/bin/brain-cycle.cjs --mode local --model qwen2.5-coder:1.5b --issue "Fix a reproduced GitHub evidence test regression" --target brain/adapters/github-evidence.cjs --out "C:\Users\Public\brian-review.json"
+```
+
+التقرير يتضمن `status` و`testStatus` و`sourceSha` و`suggestedChanges` مع المحتوى قبل وبعد، ويُصرّح `ownerApproved:false` و`githubWrites:false` مهما نجحت الاختبارات. لا تستخدم ملفات سرية أو محتوى شخصيًا في وصف المشكلة. لا يثبت نجاح الاختبارات صحة كل الحالات أو موافقة المالك.
+
+**ما ليس موجودًا في هذا الإصدار:** نموذج AI محلي عامل ومثبت بصورة متحقق منها، تشغيل تلقائي على مدار اليوم، اختيار المهام من تلقاء نفسه، اتصال برسائل المالك أو خدمة دفع، أو صلاحيات GitHub لإنشاء/دمج PR. كل هذه مراحل منفصلة، وعدم وجودها لا يغيّر حقيقة نجاح اختبار العملية الداخلية.
