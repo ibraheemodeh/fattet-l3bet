@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "currentCompletedGame": 1,
   "nextGame": 2,
   "mode": "evidence-based-process-learning-not-model-weights",
@@ -138,6 +138,23 @@
       "verified": {
         "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-009",
+      "stage": "save",
+      "severity": "P0",
+      "signature": "first-collected-trick-provenance-erasure",
+      "failure": "حالة حفظ طرنيب سوري 41 كانت تقبل محو سجل آخر لمّة بعد جمع اللمّة الأولى رغم وجود لمّة مكتملة.",
+      "rootCause": "شرط التحقق من سجل اللمّة السابقة كان يبدأ بعد أكثر من لمّة مكتملة بدل أول لمّة.",
+      "prevention": "اربط وجود سجل آخر لمّة بأول جمع مكتمل، واختبر الحفظ الشرعي والحفظ المزور بعد اللمّة الأولى.",
+      "reuseCheck": "هل يُرفض حذف سجل آخر لمّة مباشرة بعد جمع اللمّة الأولى مع استمرار قبول الحفظ الصحيح؟",
+      "testPath": "test/game02-syrian41-first-collected-provenance.test.cjs",
+      "fixSha": "a782c9f37acd944e85340247dd93dc7248746aa8",
+      "verified": {
+        "sourceSha": "a782c9f37acd944e85340247dd93dc7248746aa8",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47239484297",
         "result": "SUCCESS"
       }
     }
