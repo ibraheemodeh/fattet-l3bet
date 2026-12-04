@@ -8,7 +8,7 @@ function buildOverview({board,lessons,attempts}){
  const games=rankTasks(board,lessons,'games'),brain=rankTasks(board,lessons,'brain');
  const quality=scorecard(attempts);
  const next=[...games.slice(0,2),...brain.slice(0,1)].map(t=>({
-  ...t,priorLessons:adviceForTask(t,lessons,3)
+  ...t,priorLessons:adviceForTask(board.tasks.find(item=>item.id===t.id),lessons,3)
  }));
  return {schemaVersion:1,mode:'offline-owner-review',
   summary:summarizeBoard(board),
