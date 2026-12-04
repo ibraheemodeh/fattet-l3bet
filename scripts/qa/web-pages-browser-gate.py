@@ -164,6 +164,34 @@ def check_game_controls(page, width):
     assert page.locator('.pause-overlay').count() == 0
 
 
+
+def check_tarneeb_counter_layout(page, width):
+    navigate(page, 'library')
+    page.locator('[data-launch="tarneeb"]').first.click()
+    wait_for_view(page, 'game')
+    assert page.locator('body').get_attribute('data-active-game') == 'tarneeb'
+    boxes = page.evaluate("""() => {
+      const rect = e => { const r=e.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height}; };
+      return Array.from({length:4},(_,p)=>{
+        const seat=document.querySelector('.felt-table>.player-'+p);
+        const counter=seat?.querySelector('[data-seat-counter="'+p+'"]');
+        const label=counter?.querySelector('small');
+        return {seat:seat&&rect(seat),counter:counter&&rect(counter),label:label&&rect(label)};
+      });
+    }""")
+    assert all(x['seat'] and x['counter'] and x['label'] for x in boxes), 'Every Tarneeb seat needs its own counter'
+    if width <= 650:
+        for p, x in enumerate(boxes):
+            b, seat, label = x['counter'], x['seat'], x['label']
+            assert b['left'] >= -1 and b['right'] <= width + 1, (width,p,'counter clipped',x)
+            assert b['width'] >= 48 and b['height'] >= 32, (width,p,'counter unreadably small',x)
+            assert label['height'] <= 16, (width,p,'Arabic label split into lines',x)
+            overlap_x = max(0, min(b['right'],seat['right'])-max(b['left'],seat['left']))
+            overlap_y = max(0, min(b['bottom'],seat['bottom'])-max(b['top'],seat['top']))
+            assert overlap_x*overlap_y < 3, (width,p,'counter overlaps player name chip',x)
+    if width in (320,390,1366):
+        page.screenshot(path=str(OUTPUT / f'{BROWSER}-tarneeb-counters-{width}.png'))
+
 def main():
     assert BUILD.is_file(), 'Run npm run build:web before testing'
     OUTPUT.mkdir(parents=True, exist_ok=True)
@@ -206,6 +234,8 @@ def main():
                                 check_records(page)
                                 check_settings(page)
                                 check_game_controls(page, width)
+                            if width in (320, 390, 1366):
+                                check_tarneeb_counter_layout(page, width)
                             assert not errors, (width, errors)
                             assert all(request.startswith(url) for request in requests), requests
                             print(f'{BROWSER} {width}px: five Web pages and navigation PASS', flush=True)
