@@ -129,6 +129,9 @@ function proposeTransition(board,id,to,{reason,evidence,lessons}={}){
  if(!task)return {ok:false,reason:'unknown task ID'};
  if(!STATUSES.includes(to)||task.status===to)
   return {ok:false,reason:'invalid or redundant transition'};
+ // Owner acceptance is a separate authenticated decision, never a task-board flag.
+ if(to==='done'&&task.area==='games')
+  return {ok:false,reason:'Game closure requires authenticated owner acceptance outside editable board evidence'};
  const allowed={
   todo:['in_progress','blocked'],
   in_progress:['todo','blocked','done'],
@@ -137,8 +140,6 @@ function proposeTransition(board,id,to,{reason,evidence,lessons}={}){
  };
  if(!allowed[task.status].includes(to))
   return {ok:false,reason:'transition not permitted'};
- if(to==='done'&&task.area==='games')
-  return {ok:false,reason:'Game closure requires authenticated owner acceptance outside editable board evidence'};
  if((to==='in_progress'||to==='done')&&task.dependsOn.some(dep=>
   board.tasks.find(t=>t.id===dep)?.status!=='done'))
   return {ok:false,reason:'unfinished dependencies'};
