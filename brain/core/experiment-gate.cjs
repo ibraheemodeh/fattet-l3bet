@@ -55,7 +55,7 @@ function applyCandidate(candidate,root,sourceSha){
   const oldText=fs.readFileSync(target,'utf8');
   if(oldText.length>1024*1024)throw Error('Target exceeds file size limit');
   const occurrences=oldText.split(change.before).length-1;
-  if(occurrences!==1)throw Error('Expected exactly once: before text not uniquely present');
+  if(occurrences!==1)throw Error('expected exactly once: before text not uniquely present');
   prepared.push({target,path:change.path,text:oldText.replace(change.before,change.after)});
  }
  // Prepare all changes first; no mutation occurs if an input or target was rejected.
