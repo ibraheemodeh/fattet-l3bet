@@ -35,6 +35,7 @@ jobs:
         run: >-
           node --test
           test/game400-50-seeded-score-and-dealer.test.cjs
+          test/game400-invalid-actions-atomicity.test.cjs
           test/game400-saved-state-integrity.test.cjs
           test/jawaker-400-scoring-matrix.test.cjs
       - run: npm run build:web
