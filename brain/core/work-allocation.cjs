@@ -11,7 +11,7 @@ function validAllocation(p){
  fail(p?.allocation?.gamesPercent===90&&p?.allocation?.brainPercent===10,'work share must remain 90/10');
  fail(p?.allocation?.windowUnits===10,'rolling budget must use 10 units');
  fail(Array.isArray(p?.cycles),'cycles must be an array');
- const ids=new Set();
+ const ids=new Set(),proofs=new Set();
  for(const c of (Array.isArray(p?.cycles)?p.cycles:[])){
   if(!c||typeof c!=='object'||Array.isArray(c)){errors.push('cycle must be an object');continue;}
   fail(typeof c.id==='string'&&/^cycle-[0-9]{4,}$/.test(c.id),'cycle id invalid');
@@ -27,6 +27,11 @@ function validAllocation(p){
     fail(item?.branch===BRANCHES[k],k+' proof wrong branch');
     fail(SHA.test(item?.sha||'')&&!/^0{40}$/.test(item.sha),k+' proof SHA invalid');
     fail(typeof item?.description==='string'&&item.description.trim().length>=12,k+' proof description missing');
+    if(SHA.test(item?.sha||'')){
+     const evidenceKey=item.branch+':'+item.sha;
+     fail(!proofs.has(evidenceKey),'duplicate work evidence');
+     proofs.add(evidenceKey);
+    }
    }
   }
  }
