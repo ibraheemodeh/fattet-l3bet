@@ -166,6 +166,51 @@ def check_mobile_real_card_tap(browser,html):
     page.close()
     return {'viewport':'440x956','played':actual_id,'startCards':setup['cards'],'remainingCards':outcome['remaining']}
 
+def check_two_room_themes(browser,html):
+    """Theme choice remains purely visual at 320..1920; survives reload."""
+    page,errors=new_page(browser,html,seed=1781)
+    checks=[]
+    for width,height in [(320,700),(390,844),(440,956),(768,960),(1024,768),(1366,864),(1920,1080)]:
+        page.set_viewport_size({'width':width,'height':height})
+        geometry=lambda:page.evaluate("""() => {
+          const selectors=['.felt-table','.player-0','.player-1','.player-2',
+             '.player-3','.hand','.game-toolbar','.table-center'];
+          const boxes=selectors.map(sel=>{
+            const el=document.querySelector(sel),r=el?.getBoundingClientRect();
+            if(!r)throw Error('Missing theme layout element: '+sel);
+            return [r.x,r.y,r.width,r.height].map(n=>Math.round(n*10)/10);
+          });
+          const felt=getComputedStyle(document.querySelector('.felt-table')).backgroundImage;
+          const cards=document.querySelectorAll('.hand [data-card]').length;
+          return {boxes,felt,cards,scrollWidth:document.documentElement.scrollWidth,
+             theme:document.body.dataset.roomTheme,game:document.body.dataset.activeGame};
+        }""")
+        page.evaluate("__qa.clearPending()")
+        before=page.evaluate("JSON.stringify(__qa.active.state)")
+        page.locator('[data-action="room-themes"]').click()
+        page.locator('[data-room-theme="1"]').click()
+        page.evaluate("__qa.clearPending()")
+        classic=geometry()
+        if width in (390,1366):save_ux_snapshot(page,'theme1-classic-iron',width)
+        page.locator('[data-action="room-themes"]').click()
+        page.locator('[data-room-theme="2"]').click()
+        page.evaluate("__qa.clearPending()")
+        modern=geometry()
+        if width in (390,1366):save_ux_snapshot(page,'theme2-developed-gold',width)
+        assert classic['theme']=='1' and modern['theme']=='2',f'Theme toggle not reflected at {width}'
+        assert classic['felt']!=modern['felt'],f'Two themes have identical table paint at {width}'
+        assert classic['boxes']==modern['boxes'],f'Theme choice shifted seats or hand at {width}: {classic} vs {modern}'
+        assert classic['cards']==modern['cards']==13,f'Theme changed real hand at {width}'
+        assert classic['scrollWidth']==modern['scrollWidth'],f'Theme changed scroll width at {width}'
+        assert page.evaluate("JSON.stringify(__qa.active.state)")==before,f'Theme restarted game at {width}'
+        assert page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).profile.roomTheme")=='2',f'Theme not stored at {width}'
+        checks.append({'width':width,'theme1And2':'PASS','handCards':13})
+    page.set_content(html,wait_until='load')
+    assert page.evaluate("document.body.dataset.roomTheme")=='2','Theme 2 lost after reload'
+    assert not errors,errors
+    page.close()
+    return checks
+
 def check_desktop_layout_preserved(browser,html):
     """Compare exact geometry with and without the new paint-only skin.
 
@@ -183,6 +228,9 @@ def check_desktop_layout_preserved(browser,html):
         old,old_errors=new_page(browser,baseline,seed=1781)
         for p in (page,old):
             p.set_viewport_size({'width':width,'height':height})
+            p.locator('[data-action="room-themes"]').click()
+            p.locator('[data-room-theme="2"]').click()
+            p.evaluate("__qa.clearPending()")
         js="""() => {
           const selectors=['main','.game-toolbar','.table-area','.felt-table',
             '.player-0','.player-1','.player-2','.player-3','.hand','.table-center'];
@@ -212,6 +260,15 @@ def check_desktop_layout_preserved(browser,html):
         assert current['mobileTitleHidden'] and current['mobileFansHidden'],f'Mobile-only ornaments leaked onto desktop at {width}: {current}'
         assert current['sidebarVisible'] and current['toolbarVisible'] and current['handCards']==13,f'Desktop elements lost at {width}: {current}'
         if width in (768,1366):save_ux_snapshot(page,'desktop-original-layout',width)
+        # Both skins must preserve all original PC coordinates and scrolling.
+        page.locator('[data-action="room-themes"]').click()
+        page.locator('[data-room-theme="1"]').click()
+        page.evaluate("__qa.clearPending()")
+        classic=page.evaluate(js)
+        assert classic['boxes']==current['boxes'],f'Theme 1 moved desktop layout at {width}: {classic} vs {current}'
+        assert classic['feltPaint']!=current['feltPaint'],f'Classic iron and modern gold look identical at {width}'
+        assert classic['totalScrollWidth']==current['totalScrollWidth'],f'Theme toggle created desktop overflow at {width}'
+        if width in (768,1366):save_ux_snapshot(page,'desktop-theme1-classic-iron',width)
         assert not errors and not old_errors,f'Desktop console errors at {width}: {errors} {old_errors}'
         results.append({'width':width,'geometryMatchesPriorLayout':True,'handCards':13})
         page.close()
@@ -565,6 +622,7 @@ def main():
             desktop_layout=check_desktop_layout_preserved(browser,html)
             bids=check_syrian_controls(browser,html)
             mobile_room=check_reference_mobile_room(browser,html)
+            room_themes=check_two_room_themes(browser,html)
             mobile_tap=check_mobile_real_card_tap(browser,html)
             trick_badges=check_trick_badges_during_real_round(browser,html)
             save_phases=[check_saved_phase_roundtrip(browser,html,phase) for phase in ['bid','play','collect']]
@@ -578,7 +636,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'desktopLayout':desktop_layout,'mobileReference':mobile_room,'mobileTap':mobile_tap,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'desktopLayout':desktop_layout,'mobileReference':mobile_room,'roomThemes':room_themes,'mobileTap':mobile_tap,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
