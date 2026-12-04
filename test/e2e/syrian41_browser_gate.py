@@ -166,6 +166,55 @@ def check_mobile_real_card_tap(browser,html):
     page.close()
     return {'viewport':'440x956','played':actual_id,'startCards':setup['cards'],'remainingCards':outcome['remaining']}
 
+def check_desktop_layout_preserved(browser,html):
+    """Compare exact geometry with and without the new paint-only skin.
+
+    User explicitly approved the prior desktop arrangement. Layout coordinates
+    for seats, hand, table, toolbar and main must not change at >=651 CSS px.
+    """
+    begin=html.find('/* Shared visual materials v1:')
+    end=html.find('/* Reference-inspired original mobile card room',begin)
+    assert begin>=0 and end>begin,'Missing paint-only CSS skin boundary'
+    baseline=html[:begin]+html[end:]
+    results=[]
+    for width in (651,768,1024,1366,1920):
+        height=max(800,round(width*0.63))
+        page,errors=new_page(browser,html,seed=1781)
+        old,old_errors=new_page(browser,baseline,seed=1781)
+        for p in (page,old):
+            p.set_viewport_size({'width':width,'height':height})
+        js="""() => {
+          const selectors=['main','.game-toolbar','.table-area','.felt-table',
+            '.player-0','.player-1','.player-2','.player-3','.hand','.table-center'];
+          const boxes=selectors.map(sel=>{
+            const el=document.querySelector(sel),r=el?.getBoundingClientRect();
+            if(!r)throw Error('Missing desktop item '+sel);
+            return [r.x,r.y,r.width,r.height].map(v=>Math.round(v*10)/10);
+          });
+          const title=document.querySelector('.mobile-room-name');
+          const backs=[...document.querySelectorAll('.mobile-opponent-fan')];
+          return {boxes,
+            mobileTitleHidden:!!title&&getComputedStyle(title).display==='none',
+            mobileFansHidden:backs.length===3&&backs.every(f=>getComputedStyle(f).display==='none'),
+            sidebarVisible:getComputedStyle(document.querySelector('.sidebar')).display!=='none',
+            toolbarVisible:getComputedStyle(document.querySelector('.game-toolbar')).display!=='none',
+            handCards:document.querySelectorAll('.hand [data-card]').length,
+            totalScrollWidth:document.documentElement.scrollWidth
+          };
+        }"""
+        current=page.evaluate(js)
+        previous=old.evaluate(js)
+        assert current['boxes']==previous['boxes'],f'Desktop layout geometry shifted at {width}: {current} vs {previous}'
+        assert current['totalScrollWidth']==previous['totalScrollWidth'],f'Desktop overflow changed at {width}'
+        assert current['mobileTitleHidden'] and current['mobileFansHidden'],f'Mobile-only ornaments leaked onto desktop at {width}: {current}'
+        assert current['sidebarVisible'] and current['toolbarVisible'] and current['handCards']==13,f'Desktop elements lost at {width}: {current}'
+        if width in (768,1366):save_ux_snapshot(page,'desktop-original-layout',width)
+        assert not errors and not old_errors,f'Desktop console errors at {width}: {errors} {old_errors}'
+        results.append({'width':width,'geometryMatchesPriorLayout':True,'handCards':13})
+        page.close()
+        old.close()
+    return results
+
 def check_reference_mobile_room(browser,html):
     """Reference screenshot-sized QA: 440x956 iPhone, plus 320/390 CSS widths."""
     page,errors=new_page(browser,html,seed=1500)
@@ -496,6 +545,7 @@ def main():
             assert saved['state']==restored['state'],'Save/reload changed state'
             assert not errors,errors
             page.close()
+            desktop_layout=check_desktop_layout_preserved(browser,html)
             bids=check_syrian_controls(browser,html)
             mobile_room=check_reference_mobile_room(browser,html)
             mobile_tap=check_mobile_real_card_tap(browser,html)
@@ -511,7 +561,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'Syrian41 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'mobileReference':mobile_room,'mobileTap':mobile_tap,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
+                      'resume':'PASS','savePhases':save_phases,'touchBidWidths':bids,'desktopLayout':desktop_layout,'mobileReference':mobile_room,'mobileTap':mobile_tap,'trickBadges':trick_badges,'games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
