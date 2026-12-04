@@ -70,6 +70,7 @@ function pageFromHash(){
 let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,chess=null,flagMode=false,paused=false;
 function openWebPage(id,{updateHistory=true}={}){
  page=id;
+ if(id==='game')paused=false;
  selection=null;
  const location=globalThis.location;
  if(updateHistory&&['http:','https:'].includes(location?.protocol)&&location.hash!==`#${id}`){
