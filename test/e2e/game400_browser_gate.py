@@ -104,6 +104,7 @@ def check_widths(page):
           const rs=cards.map(x=>x.getBoundingClientRect());
           const seats=[...document.querySelectorAll('.felt-table .player')];
           const counters=[...document.querySelectorAll('.felt-table [data-seat-counter]')];
+          const counterRects=counters.map(c=>c.getBoundingClientRect());
           const fits=(r,bounds)=>r.left>=bounds.left-.5&&r.right<=bounds.right+.5;
           const viewport={left:0,right:innerWidth};
           let handVisible=rs.every(r=>fits(r,viewport));
@@ -123,12 +124,18 @@ def check_widths(page):
           return {scroll:document.documentElement.scrollWidth,cards:cards.length,
                   seats:seats.length,counters:counters.length,
                   counterLabels:counters.every(c=>!!c.getAttribute('aria-label')&&c.querySelector('strong')),
+                  counterDetached:counters.every(c=>c.parentElement?.classList.contains('player')&&!c.closest('.player-details')),
+                  counterVisible:counterRects.every(r=>fits(r,viewport)),
+                  counterClearOfNames:counters.every((c,i)=>!hits(counterRects[i],c.parentElement.getBoundingClientRect())),
+                  counterBlocksBid:bids.some(b=>counterRects.some(r=>hits(b,r))),
                   seatVisibility:seats.every(s=>fits(s.getBoundingClientRect(),viewport)),
                   handVisible,bidCount:bids.length,bidsVisible:bids.every(r=>fits(r,viewport)),
                   minBidWidth:Math.min(...bids.map(r=>r.width)),minBidHeight:Math.min(...bids.map(r=>r.height)),
                   blockedBid:bids.some(b=>obstacles.some(o=>hits(b,o.getBoundingClientRect())))};
         }""",width<=650)
-        assert d['scroll']<=width and d['cards']==13 and d['seats']==4 and d['counters']==4 and d['counterLabels'], f'Viewport {width}: {d}'
+        if not (d['scroll']<=width and d['cards']==13 and d['seats']==4 and d['counters']==4 and d['counterLabels'] and d['counterDetached'] and d['counterVisible'] and d['counterClearOfNames'] and not d['counterBlocksBid']):
+            screenshot(page,'failed-geometry',width,max(700,width))
+            raise AssertionError(f'400 seat chips at {width}: {d}')
         assert d['handVisible'], f'Unreachable cards at {width}: {d}'
         if width<=650:
             assert d['seatVisibility'] and d['bidCount']==12 and d['bidsVisible'] and not d['blockedBid'], f'Obstructed 400 bidding UI at {width}: {d}'
