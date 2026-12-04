@@ -194,6 +194,7 @@ def check_desktop_layout_preserved(browser,html):
           const title=document.querySelector('.mobile-room-name');
           const backs=[...document.querySelectorAll('.mobile-opponent-fan')];
           return {boxes,
+            feltPaint:getComputedStyle(document.querySelector('.felt-table')).backgroundImage,
             mobileTitleHidden:!!title&&getComputedStyle(title).display==='none',
             mobileFansHidden:backs.length===3&&backs.every(f=>getComputedStyle(f).display==='none'),
             sidebarVisible:getComputedStyle(document.querySelector('.sidebar')).display!=='none',
@@ -205,6 +206,8 @@ def check_desktop_layout_preserved(browser,html):
         current=page.evaluate(js)
         previous=old.evaluate(js)
         assert current['boxes']==previous['boxes'],f'Desktop layout geometry shifted at {width}: {current} vs {previous}'
+        assert current['feltPaint']!=previous['feltPaint'],f'Desktop felt skin missing at {width}'
+        assert 'repeating-linear-gradient' in current['feltPaint'],f'Desktop felt weave missing at {width}'
         assert current['totalScrollWidth']==previous['totalScrollWidth'],f'Desktop overflow changed at {width}'
         assert current['mobileTitleHidden'] and current['mobileFansHidden'],f'Mobile-only ornaments leaked onto desktop at {width}: {current}'
         assert current['sidebarVisible'] and current['toolbarVisible'] and current['handCards']==13,f'Desktop elements lost at {width}: {current}'
@@ -249,6 +252,7 @@ def check_reference_mobile_room(browser,html):
         assert d['backs']==[13,13,13] and d['handCount']==13 and d['handScroll'],f'Opponent backs or real cards missing at {width}: {d}'
         assert d['tableVisible'] and d['handVisible'] and not d['horizontalOverflow'],f'Mobile room clipped at {width}: {d}'
         assert 'radial-gradient' in d['feltBackground'],f'Mobile table lost felt texture at {width}: {d}'
+        assert 'repeating-linear-gradient' in d['feltBackground'],f'Phone felt weave missing at {width}'
         if width==440:save_ux_snapshot(page,'iphone16-pro-max-room',440)
         details.append({'width':width,'height':height,'handCards':d['handCount'],'opponentFans':d['fans']})
     # User's screenshot explicitly shows Complex Partnership. Capture the
