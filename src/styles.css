@@ -2306,6 +2306,10 @@ body[data-page="game"] .game-toolbar>.table-tools {
     padding:3px 4px;
     line-height:1.2;
   }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores>span>small {
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
   body[data-page="game"] .game-toolbar .scoreboard .penalty-team .individual-scores {
     grid-template-columns:1fr;
   }

@@ -43,6 +43,7 @@ def inspect(page):
   const toolbar=[...document.querySelectorAll('.game-toolbar button')].map(rect);
   const header=rect(document.querySelector('.game-toolbar'));
   const scoreboard=rect(document.querySelector('.game-toolbar>.scoreboard'));
+  const scoreLabels=[...document.querySelectorAll('.scoreboard .individual-scores>span>small')];
   const roomTitle=document.querySelector('.mobile-room-name');
   const hand=document.querySelector('[data-table-hand]');
   let handReachable=true;
@@ -65,6 +66,7 @@ def inspect(page):
     themeControl:!!document.querySelector('.game-toolbar [data-action="room-themes"]'),
     leftScoreboard:!!scoreboard&&scoreboard.w>0&&scoreboard.x>=header.x-.5
        &&scoreboard.x-header.x<=14&&scoreboard.y-header.y>=0&&scoreboard.y-header.y<=18,
+    scoreLabelsFit:scoreLabels.every(label=>label.scrollWidth<=label.clientWidth+1),
     toolbarTargets:toolbar.every(r=>r.w>=44&&r.h>=44&&r.x>=-.5&&r.right<=innerWidth+.5),
     roomTitleVisible:!!roomTitle&&roomTitle.clientWidth>0&&roomTitle.scrollWidth<=roomTitle.clientWidth+1,
     handReachable,
@@ -132,6 +134,7 @@ def main():
         assert not st['titleOverlapsNav'],(game,name,'navigation hides game title',st)
         assert st['themeControl'] and st['toolbarTargets'] and st['roomTitleVisible'],(game,name,'table header or touch controls clipped',st)
         assert st['leftScoreboard'],(game,name,'scoreboard missing from the upper-left corner',st)
+        assert st['scoreLabelsFit'],(game,name,'secondary score text overflows its cell',st)
         assert st['handReachable'],(game,name,'first or last card in the hand cannot be reached',st)
         if game in ('chess','dama'):
          assert st['board'] and st['boardSquares']==64,(game,name,'missing board cells',st)
@@ -161,8 +164,12 @@ def main():
        page.locator('button[data-room-theme="2"]').click()
        assert page.locator('body').get_attribute('data-room-theme')=='2',(game,'room theme did not switch')
        assert toolbar.evaluate('(el)=>getComputedStyle(el).backgroundImage')!=initial_paint,(game,'room theme did not repaint toolbar')
-       themed=inspect(page)
-       assert themed['active']==game and themed['scrollWidth']<=themed['viewport']+2 and themed['toolbarTargets'] and themed['leftScoreboard'],(game,'second theme changed table usability',themed)
+       for name,w,h in SIZES:
+        page.set_viewport_size({'width':w,'height':h})
+        origin(page)
+        themed=inspect(page)
+        assert themed['active']==game and themed['scrollWidth']<=w+2 and themed['toolbarTargets'],(game,name,'second theme changed table usability',themed)
+        assert themed['leftScoreboard'] and themed['scoreLabelsFit'],(game,name,'second theme changed scoreboard position or text fit',themed)
        assert not errors[old:],(game,'JavaScript errors',errors[old:])
        report['games'].append(row)
        print('M1 MOBILE',i,'/ 50',game,'PASS x2',flush=True)
