@@ -63,3 +63,25 @@ jobs:
             --workdir /workspace \
             node:22-bookworm-slim \
             node brain/bin/repair-lab.cjs --source-sha "$GITHUB_SHA" --fixture
+  brain-owner-review-cycle-smoke:
+    needs: brain-offline-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run Brain's full review cycle with a fixture model in isolated Docker
+        shell: bash
+        run: |
+          set -euo pipefail
+          node brain/bin/brain-cycle.cjs \
+            --mode fixture \
+            --issue "Verify an owner-review-only patch with pinned tests" \
+            --target brain/adapters/github-evidence.cjs \
+            --out "$RUNNER_TEMP/brian-cycle-$GITHUB_SHA.json"
