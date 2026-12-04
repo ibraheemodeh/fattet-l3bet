@@ -351,7 +351,7 @@ function playerCounter(s,p){
   if(!isBidder)return seatCounter(p,own===null?'أكلات الفريق':'أكلاتي',own===null?teamTaken:own);
   const bid=s.bid;
   const value=own===null?`${teamTaken} / ${bid}`:`${own} · ${teamTaken} / ${bid}`;
-  return seatCounter(p,own===null?'أكلات الفريق / الطلب':'أكلاتي · الفريق / الطلب',value,bid!==null&&teamTaken>=bid);
+  return seatCounter(p,own===null?'أكلات الفريق / الطلب':'أكلاتي • فريق/طلب',value,bid!==null&&teamTaken>=bid);
  }
  if(s.kind==='individual'){
   const bid=s.bids[p],taken=s.tricks[p];
