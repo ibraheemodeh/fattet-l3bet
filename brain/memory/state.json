@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.6.0",
+  "brainVersion": "0.7.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,7 +15,7 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "local-ollama-adapter-with-approval-gated-patch-proposals-and-isolated-fixture-tests",
+    "mode": "explicit-owner-task-to-local-or-fixture-proposal-docker-tests-owner-review-report",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
@@ -27,7 +27,9 @@
     "mockModelPipelineInstalled": true,
     "externalModelConnected": false,
     "localModelAdapterInstalled": true,
-    "localModelConnected": false
+    "localModelConnected": false,
+    "ownerReviewCycleInstalled": true,
+    "dockerCandidateRunnerInstalled": true
   },
-  "notes": "V0.6 includes local Ollama-compatible AI brain source code with fixed loopback-only endpoint and exact HEAD SHA-proposals, validated by mocked-protocol CI; no Ollama model running was verified. It still cannot operate autonomously or edit GitHub. No paid API, real model installation, PRs, merge, deploy, or server was activated."
+  "notes": "V0.7 one-command reviewed task cycle is integrated and CI exercises the full fixture proposal->Docker test->review report path. No model installed or live local LLM verified, no paid API and no GitHub write executor, PR creation, merge, deployment or always-on worker. Existing 90/10 work-allocation ledger remains evidence-only."
 }
