@@ -16,6 +16,17 @@ VIEWPORTS=[(320,740),(360,800),(375,812),(390,844),(414,896),
  (850,900),(1366,768),(1920,1080)]
 class Quiet(http.server.SimpleHTTPRequestHandler):
  def log_message(self,*_):pass
+def resume_after_reload(page):
+    """Support both the current #game deep-link auto-resume and legacy home Resume.
+    The stored state is compared before calling this helper in each test.
+    """
+    resume=page.locator('[data-action="resume"]').first
+    if resume.count():
+        resume.click()
+    else:
+        assert page.evaluate('location.hash')=='#game', 'Saved game did not restore its URL'
+        assert page.locator('.game-toolbar').is_visible(), 'Saved game did not restore its playable table'
+
 def saved(p):
  return p.evaluate("key=>JSON.parse(localStorage.getItem(key)||'null')",KEY)
 def state(p):
@@ -84,7 +95,7 @@ def main():
         before=json.dumps(state(page),sort_keys=True,ensure_ascii=False)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==before
-        page.locator('[data-action="resume"]').first.click()
+        resume_after_reload(page)
         reloads+=1
        if step==3 and page.locator('[data-action="spider-undo"]:not([disabled])').count():
         page.locator('[data-action="spider-undo"]').first.click();undos+=1

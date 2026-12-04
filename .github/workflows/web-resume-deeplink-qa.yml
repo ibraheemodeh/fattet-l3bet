@@ -1,0 +1,54 @@
+name: Web Resume Deep-Link Regression QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/trix_latest_html_browser_gate.py'
+      - 'scripts/qa/game44_batak_offline_browser_gate.py'
+      - 'scripts/qa/game46_solitaire_offline_browser_gate.py'
+      - 'scripts/qa/game48_spider_offline_browser_gate.py'
+      - 'src/app.js'
+      - 'src/index.html'
+      - '.github/workflows/web-resume-deeplink-qa.yml'
+permissions:
+  contents: read
+jobs:
+  browser-resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - if: matrix.browser == 'edge'
+        run: command -v microsoft-edge || command -v microsoft-edge-stable
+      - name: Complete local-storage reload and resume checks in four games
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+        run: |
+          python scripts/qa/trix_latest_html_browser_gate.py
+          python scripts/qa/game44_batak_offline_browser_gate.py
+          python scripts/qa/game46_solitaire_offline_browser_gate.py
+          python scripts/qa/game48_spider_offline_browser_gate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resume-hash-${{ matrix.browser }}
+          path: qa-evidence/
+          if-no-files-found: ignore
+          retention-days: 14
