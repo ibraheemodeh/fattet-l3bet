@@ -209,6 +209,29 @@ def main():
             assert 'تساوى مجموع الفريقين' in page.locator('.game400-pending-record-note').inner_text()
             assert not errors,errors
             page.close()
+            # Owner-approved 400 low-bid rule: moving dealer +1 must be
+            # observable in the real offline HTML, survive a page reload,
+            # and preserve the new dealer's thirteen-card hand.
+            page,errors=new_page(browser,html,seed=417)
+            redeal=page.evaluate("""() => {
+              const s=__qa.active.state,former=s.dealer;
+              for(let i=0;i<4;i++)__qa.Individual.bid(s,s.turn,2,()=>0.235);
+              if(s.dealer!==(former+1)%4)throw Error('400 redeal did not rotate dealer');
+              if(s.turn!==(s.dealer+1)%4)throw Error('400 redeal first bid turn is wrong');
+              if(s.redeals!==1||s.phase!=='bid')throw Error('400 failed-bid redeal count or phase wrong');
+              if(!s.hands[s.dealer].some(card=>card.id===s.revealed.id))throw Error('Dealer does not hold revealed card');
+              if(!__qa.Individual.validSaved(s))throw Error('400 rotating-dealer state is not restorable');
+              __qa.dispatch(()=>{});
+              return {former,dealer:s.dealer,turn:s.turn,redeals:s.redeals,round:s.round};
+            }""")
+            saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            page.set_content(html,wait_until='load')
+            page.locator('[data-action="resume"]').first.click()
+            restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            assert saved==restored,'Rotating-dealer save changed after reload'
+            assert not errors,('400 redeal browser errors',redeal,errors)
+            screenshot(page,'next-dealer-after-low-bids',390,844)
+            page.close()
             results=[]
             for seed in [15,30,42]:
                 page,errors=new_page(browser,html,seed)
