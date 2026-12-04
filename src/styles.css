@@ -988,6 +988,15 @@ body[data-page="game"][data-active-game="tarneeb"] [data-tarneeb-hud="bid"]{
   body[data-page="game"][data-active-game="tarneeb"] .center-panel{
     width:min(100%,236px);
   }
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
+    width:min(100%,196px);
+  }
+}
+@media(max-width:375px){
+  body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bid-options{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    width:min(100%,148px);
+  }
 }
 @media(max-width:360px){
   body[data-page="game"][data-active-game="tarneeb"] .center-panel{
@@ -1589,12 +1598,12 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
     color:#f6e8d4;
   }
   body[data-page="game"]:has(.mobile-premium-table) .sidebar,
-  body[data-page="game"]:has(.mobile-premium-table) .topbar{display:none!important}
+  body[data-page="game"]:has(.game-toolbar) .topbar{display:none!important}
   body[data-page="game"]:has(.mobile-premium-table) main{
     width:100%;max-width:none;margin:0!important;
     padding:0 0 calc(18px + env(safe-area-inset-bottom,0px))!important;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar{
     display:grid;
     grid-template-columns:44px minmax(0,1fr) auto;
     grid-template-areas:"back room tools" "scores scores scores";
@@ -1607,7 +1616,7 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
     box-shadow:0 5px 16px #0004;
     color:#fbf3e7;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.ghost{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.ghost{
     grid-area:back;
     min-width:44px;min-height:44px;
     margin:0;padding:7px 4px;
@@ -1615,46 +1624,46 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
     color:#f7e8d3;background:#272329;border:1px solid #af955f85;
     border-radius:12px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.ghost::after{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.ghost::after{
     content:"⌂";display:block;font:700 25px/1 'Segoe UI Symbol',sans-serif;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .mobile-room-name{
+  body[data-page="game"]:has(.game-toolbar) .mobile-room-name{
     display:block;grid-area:room;min-width:0;
     text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
     font:750 clamp(17px,5vw,23px)/1.4 Tahoma,'Segoe UI',sans-serif;
     color:#f6ede0;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar>.scoreboard{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.scoreboard{
     grid-area:scores;min-width:0;width:100%;display:flex;justify-content:center;
     margin:0;padding:2px 0 0;
     color:#fbedd4;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .score-team small,
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .individual-scores small{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .score-team small,
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .individual-scores small{
     color:#bfad95;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .score-team b,
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .individual-scores b{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .score-team b,
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .individual-scores b{
     color:#f4db9e;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools{
     grid-area:tools;width:auto;min-width:0;display:flex;justify-content:flex-end;
     flex-wrap:nowrap;gap:3px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .round-label{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .round-label{
     display:none;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools .icon-button{
     display:grid;place-items:center;flex-shrink:0;
     box-sizing:border-box;width:40px;min-width:40px;height:44px;min-height:44px;
     background:#272329;border:1px solid #b49b6977;border-radius:12px;
     color:#ffedcd;font-size:19px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .session-status{
+  body[data-page="game"]:has(.game-toolbar) .session-status{
     min-height:28px;padding:5px 13px;background:#201b20;color:#dac5a8;
     border-color:#9c794e45;font-size:11px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .session-status small{color:#b7a289}
+  body[data-page="game"]:has(.game-toolbar) .session-status small{color:#b7a289}
   body[data-page="game"]:has(.mobile-premium-table) .play-surface{
     min-height:0;border:0;border-radius:0;
     margin:0;padding:0 8px 18px!important;
@@ -1815,16 +1824,16 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
  }
 }
 @media(max-width:360px){
- body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+ body[data-page="game"]:has(.game-toolbar) .game-toolbar{
    gap:4px;
    grid-template-columns:44px minmax(0,1fr);
    grid-template-areas:"back room" "tools tools" "scores scores";
    padding-inline:6px;
  }
- body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+ body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools{
    justify-content:center;
  }
- body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+ body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools .icon-button{
    width:44px;min-width:44px;height:44px;
  }
  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1,
@@ -1834,14 +1843,29 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
 
 /* Let human bidding grow the phone table, leaving room for the seats and status. */
 @media(max-width:650px){
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .table-center:has([data-individual-bid]){
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .table-center:has([data-individual-bid]){
    position:relative;
    inset:auto;
    padding:40px 12px 56px;
  }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .player-1{right:-24px}
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .player-3{left:-24px}
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel{
+   width:100%;
+ }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel .bid-options{
+   display:grid;
+   grid-template-columns:repeat(4,minmax(0,1fr));
+   width:100%;max-width:196px;
+   gap:5px;margin:8px auto;
+ }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel [data-individual-bid]{
+   width:100%;min-width:0;min-height:46px;height:auto;
+   touch-action:manipulation;
+ }
 }
 @media(max-width:375px){
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel .bid-options{
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .center-panel .bid-options{
    display:grid;
    box-sizing:border-box;
    grid-template-columns:repeat(3,44px);
@@ -1850,7 +1874,7 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
    justify-content:center;justify-items:center;
    margin:9px auto;
  }
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel [data-individual-bid]{
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .center-panel [data-individual-bid]{
    box-sizing:border-box;
    min-width:44px;width:44px;
    min-height:46px;height:46px;
@@ -1863,26 +1887,26 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
    ornaments covering the central letter. Visual only: preserve accessible
    card buttons, their dimensions, hit targets and the original PC layout. */
 @media(max-width:650px){
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal>b{
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal>b{
     inset:30% 29%;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face{
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .royal-face{
     border:0;
     background:transparent;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face::before,
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-crown,
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-suit{
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .royal-face::before,
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .royal-crown,
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .royal-suit{
     display:none;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face>strong{
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .royal-face>strong{
     min-width:0;
     font-size:22px;
     line-height:1;
     background:transparent;
     box-shadow:none;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .card-corner.bottom{
+  body[data-page="game"] [data-table-hand]>.playing-card.card-royal .card-corner.bottom{
     display:none;
   }
 }
@@ -1963,7 +1987,7 @@ body[data-page="game"][data-room-theme="1"] .mobile-premium-table~.hand>.playing
     background:radial-gradient(ellipse at 50% 36%,#2a3431,#101a18 80%);
     color:#f1f1e9;
   }
-  body[data-page="game"][data-room-theme="1"]:has(.mobile-premium-table) .game-toolbar{
+  body[data-page="game"][data-room-theme="1"]:has(.game-toolbar) .game-toolbar{
     background:linear-gradient(180deg,#161d1b,#2b3530);
     border-bottom-color:#87948a61;
   }
@@ -2003,23 +2027,300 @@ body[data-page="game"][data-room-theme="1"] .mobile-premium-table~.hand>.playing
    Keep the full name on its own line with a home control, while preserving
    44px theme/pause/rules/restart tap targets. Desktop remains untouched. */
 @media(max-width:650px){
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar{
     grid-template-columns:44px minmax(0,1fr);
     grid-template-areas:"back room" "tools tools" "scores scores";
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools{
     display:flex;
     justify-content:center;
     flex-wrap:wrap;
     gap:5px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools .icon-button{
     min-width:44px;
     height:44px;
     min-height:44px;
   }
-  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .room-theme-button{
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .room-theme-button{
     min-width:64px;
     padding-inline:7px;
+  }
+}
+
+/* Room colors frame each game while leaving its board and pieces distinct. */
+body[data-page="game"] {
+  --table-panel: #fbf2e5;
+  --table-outline: #b78e57;
+  --table-felt: radial-gradient(ellipse at 50% 35%, #702331, #33000b);
+  --table-seat: #fff0d8;
+  --table-hand-color: linear-gradient(180deg,#f3e3cf,#efe0d7);
+}
+body[data-page="game"][data-room-theme="1"] {
+  --table-panel: #eef4ee;
+  --table-outline: #859e8e;
+  --table-felt: radial-gradient(ellipse at 50% 35%, #286448, #10362d);
+  --table-seat: #e0efe5;
+  --table-hand-color: linear-gradient(180deg,#eff6ef,#dcebe1);
+}
+body[data-page="game"]:not(:has(.mobile-premium-table)) .play-surface {
+  background:var(--table-panel);
+  border-color:var(--table-outline);
+}
+body[data-page="game"] :is(.more-felt,.domino-table,.basra-floor) {
+  background:var(--table-felt);
+  border-color:var(--table-outline);
+  color:#fff4df;
+}
+body[data-page="game"] .seat-chip.current {
+  background:var(--table-seat);
+  border-color:var(--table-outline);
+}
+.table-progress {
+  display:inline-block;
+  padding:3px 6px;
+  border-radius:7px;
+  background:#e9e0d5;
+  color:#4b392c;
+  font-size:11px;
+  font-weight:700;
+  line-height:1.35;
+}
+body[data-page="game"] .game-toolbar .individual-scores small.table-progress {
+  color:#4b392c;
+}
+body[data-page="game"] .table-progress[data-met="true"],
+body[data-page="game"] .game-toolbar .individual-scores small.table-progress[data-met="true"] {
+  background:#176441;
+  color:#fff;
+}
+[data-table-hand]:focus-visible {
+  outline:2px solid #9b651d;
+  outline-offset:2px;
+}
+
+@media(max-width:650px) {
+  body[data-page="game"] .game-toolbar .individual-scores {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+    width:100%;
+    min-width:0;
+  }
+  body[data-page="game"] .game-toolbar .individual-scores>span {
+    min-width:0;
+    padding:6px;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"] .game-toolbar .game-mode {
+    color:#f3dfb9;
+  }
+  body[data-page="game"] .expanded-game {
+    min-width:0;
+  }
+  body[data-page="game"] .expanded-game .seat-row {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+  }
+  body[data-page="game"] .seat-chip {
+    min-width:0;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"] [data-table-hand]:not(.hand) {
+    display:flex;
+    flex-wrap:nowrap;
+    align-items:center;
+    justify-content:flex-start;
+    gap:7px;
+    width:100%;
+    max-width:100%;
+    min-width:0;
+    padding:8px 10px 12px;
+    overflow-x:auto;
+    overflow-y:hidden;
+    overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;
+    scrollbar-width:thin;
+    border:1px solid var(--table-outline);
+    border-radius:13px;
+    background:var(--table-hand-color);
+  }
+  body[data-page="game"] [data-table-hand]:not(.hand)>* {
+    flex:0 0 auto;
+    min-width:44px;
+    min-height:44px;
+    scroll-snap-align:start;
+  }
+  body[data-page="game"] :is(.choice-button,.sol-controls button,.game-mode-selector button,.game-footnote button,.pass-button) {
+    min-height:44px;
+    max-width:100%;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"]:not([data-active-game="tarneeb"]) .mobile-premium-table .felt-table>.player-1 {
+    right:-24px;
+  }
+  body[data-page="game"]:not([data-active-game="tarneeb"]) .mobile-premium-table .felt-table>.player-3 {
+    left:-24px;
+  }
+  body[data-page="game"] .mobile-premium-table .table-center:has(.center-panel :is(button,input)) {
+    position:relative;
+    inset:auto;
+    padding:40px 12px 56px;
+  }
+  body[data-page="game"]:not([data-active-game="tarneeb"]) .mobile-premium-table .center-panel :is(.suit-options,.contract-options,.double-options,.hidden-hand) {
+    flex-wrap:wrap;
+    max-width:190px;
+    margin-inline:auto;
+  }
+  body[data-page="game"]:not([data-active-game="tarneeb"]) .mobile-premium-table .center-panel :is(.bid-options:not(:has([data-individual-bid])) button,.suit-options button,.contract-options button,.hidden-hand button,[data-action="double"]) {
+    width:auto;
+    min-width:44px;
+    min-height:44px;
+    padding-inline:7px;
+    touch-action:manipulation;
+  }
+}
+
+/* The match tally occupies the upper-left of the game header. */
+body[data-page="game"] .game-toolbar>.scoreboard {
+  order:2;
+  align-self:flex-start;
+  display:grid;
+  gap:4px;
+  min-inline-size:0;
+  margin-inline-start:auto;
+  padding:5px 8px;
+  border:1px solid var(--table-outline);
+  border-radius:10px;
+}
+body[data-page="game"] .game-toolbar>.table-tools {
+  order:1;
+}
+.scoreboard-label {
+  color:#47554d;
+  text-align:left;
+  font-size:11px;
+  font-weight:750;
+  line-height:1.2;
+}
+.scoreboard-values {
+  display:flex;
+  align-items:stretch;
+  justify-content:flex-end;
+  gap:6px;
+  min-inline-size:0;
+}
+.scoreboard-values .score-team {
+  flex:1 1 0;
+  min-inline-size:0;
+}
+.scoreboard-values .penalty-team .individual-scores {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2px;
+}
+.scoreboard-values .penalty-team .individual-scores b {
+  display:inline;
+  font:inherit;
+  font-weight:700;
+}
+
+.player-counter {
+  display:inline-grid;
+  justify-items:center;
+  gap:2px;
+  min-inline-size:0;
+  max-inline-size:100%;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.player-counter small {
+  color:inherit;
+  font-size:9px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.player-counter strong {
+  font-size:13px;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.player-details:has(.player-counter) {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-inline-size:0;
+}
+.felt-table :is(.player-1,.player-3) .player-details:has(.player-counter) {
+  flex-direction:column;
+}
+.seat-chip .player-counter {
+  flex:0 0 auto;
+  margin-inline-start:auto;
+}
+.basra-opponent .player-counter {
+  margin-inline-start:auto;
+}
+
+@media(max-width:650px) {
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar {
+    grid-template-columns:minmax(0,1fr) min(56%,224px);
+    grid-template-areas:"back scores" "room scores" "tools tools";
+    align-items:start;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.ghost {
+    grid-area:back;
+    justify-self:start;
+  }
+  body[data-page="game"]:has(.game-toolbar) .mobile-room-name {
+    grid-area:room;
+    align-self:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.scoreboard {
+    grid-area:scores;
+    justify-self:end;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    margin:0;
+    background:#1d2621;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.table-tools {
+    grid-area:tools;
+  }
+  .scoreboard-label {
+    color:#f3dfb9;
+  }
+  .scoreboard-values .score-team small {
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores {
+    gap:4px;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores>span {
+    min-height:0;
+    padding:3px 4px;
+    line-height:1.2;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores>span>small {
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .penalty-team .individual-scores {
+    grid-template-columns:1fr;
+  }
+  .seat-chip {
+    flex-wrap:wrap;
+  }
+  .seat-chip .player-counter {
+    margin-inline-start:0;
+  }
+  .felt-table :is(.player-1,.player-3) .player-counter {
+    padding-inline:3px;
+    max-inline-size:47px;
   }
 }

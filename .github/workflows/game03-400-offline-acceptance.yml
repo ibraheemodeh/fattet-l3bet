@@ -2,14 +2,18 @@ name: Game 03 - Jawaker 400 Offline Rules and Browsers
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
-    paths:
+    paths: &game400-paths
       - 'src/engines/individual.js'
       - 'src/app.js'
       - 'src/index.html'
+      - 'src/styles.css'
       - 'test/game400-*.test.cjs'
       - 'test/jawaker-400-*.test.cjs'
       - 'test/e2e/game400_browser_gate.py'
       - '.github/workflows/game03-400-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths: *game400-paths
   workflow_dispatch:
 concurrency:
   group: game03-400-offline-${{ github.ref }}
@@ -50,7 +54,7 @@ jobs:
       - run: |
           python -m pip install --disable-pip-version-check playwright
           python -m playwright install --with-deps chromium
-      - name: Three complete 400 HTML matches, 13 viewports and resume (Chromium)
+      - name: Three complete 400 HTML matches, 15 viewports and resume (Chromium)
         env:
           QA_BROWSER: chromium
         run: python test/e2e/game400_browser_gate.py dist/Fattet-L3bet.html
@@ -71,7 +75,7 @@ jobs:
       - run: |
           python -m pip install --disable-pip-version-check playwright
           command -v microsoft-edge || command -v microsoft-edge-stable
-      - name: Three complete 400 HTML matches, 13 viewports and resume (Edge)
+      - name: Three complete 400 HTML matches, 15 viewports and resume (Edge)
         env:
           QA_BROWSER: edge
         run: python test/e2e/game400_browser_gate.py dist/Fattet-L3bet.html

@@ -4,6 +4,7 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
 const {harness}=require('./harness.cjs');
+const catalog=require('../src/catalog.js');
 
 test('Theme 1 and Theme 2 are accessible during the game, switch without resetting the match and persist',()=>{
  const h=harness();
@@ -46,6 +47,54 @@ test('Theme choice survives new game, reload and old/invalid local backups',()=>
  old.profile.roomTheme='invalid';
  legacy.set('fattet-l3bet-v1',JSON.stringify(old));
  assert.equal(harness(legacy).document.body.dataset.roomTheme,'1','untrusted backup is sanitized');
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Every table can switch themes without replacing its saved game state',()=>{
+ const h=harness();
+ h.eval('Date=class extends Date {static now(){return 1000000;}}');
+ for(const {id} of catalog){
+  h.eval(`createGame(${JSON.stringify(id)})`);
+  const before=JSON.parse(h.storage.get('fattet-l3bet-v1')).active;
+  const next=h.document.body.dataset.roomTheme==='1'?'2':'1';
+  h.click('[data-action="room-themes"]');
+  h.click(`button[data-room-theme="${next}"]`);
+  const stored=JSON.parse(h.storage.get('fattet-l3bet-v1'));
+  assert.equal(h.document.body.dataset.roomTheme,next,id);
+  assert.equal(stored.profile.roomTheme,next,id);
+  assert.deepEqual(stored.active,before,id);
+ }
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Trick badges use individual, partnership and exact-bid scoring',()=>{
+ const h=harness();
+ const reached=selector=>[...h.document.querySelectorAll(selector)].map(e=>e.dataset.met);
+ h.eval("createGame('400');active.state.bids=[5,3,4,2];active.state.tricks=[2,3,3,5];render()");
+ assert.deepEqual(reached('.felt-table .player [data-seat-counter]'),['false','true','false','true']);
+ h.eval("createGame('egyptian');active.state.bidder=2;active.state.bid=7;active.state.taken=[2,1,5,0];render()");
+ assert.deepEqual(reached('.seat-chip .table-progress'),['true','false','true','false']);
+ h.eval("createGame('estimation');active.state.bids=[2,2,4,5];active.state.taken=[2,3,3,5];active.state.phase='roundEnd';render()");
+ assert.deepEqual(reached('.seat-chip .table-progress'),['true','false','false','true']);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Corner scoreboard shows team or personal totals and keeps round progress by the seat',()=>{
+ const h=harness();
+ const scores=selector=>[...h.document.querySelectorAll(selector)].map(e=>Number(e.textContent));
+ h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];render()");
+ const board=h.document.querySelector('.game-toolbar .scoreboard[aria-labelledby="scoreboard-label"]');
+ assert.equal(board.querySelector('#scoreboard-label').textContent,'النتيجة');
+ assert.deepEqual(scores('.scoreboard .score-team > b'),[42,-3]);
+ assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
+ h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
+ assert.deepEqual(scores('.scoreboard .individual-scores > span > b'),[7,3,4,-2]);
+ assert.equal(h.document.querySelectorAll('.felt-table [data-seat-counter]').length,4);
+ h.eval("createGame('leekha');active.state.scores=[9,2,7,4];render()");
+ assert.deepEqual(scores('.scoreboard .score-team > b'),[16,6]);
+ assert.deepEqual(scores('.scoreboard .individual-scores b'),[9,7,2,4]);
+ h.eval("createGame('kout6');active.state.taken=[2,1,2,0,3,0];active.state.bidder=4;active.state.bid=7;render()");
+ assert.equal(h.document.querySelector('.seat-chip [data-seat-counter="4"] strong').textContent,'7 / 7');
  assert.deepEqual(h.errors,[]);
 });
 

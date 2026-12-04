@@ -40,12 +40,36 @@ def inspect(page):
   const solPiles=[...document.querySelectorAll('.solitaire-board .sol-columns>.sol-pile')];
   const solCards=[...document.querySelectorAll('.solitaire-board .sol-columns .playing-card,.solitaire-board .sol-columns .card-back')];
   const solRects=solCards.map(rect);
+  const toolbar=[...document.querySelectorAll('.game-toolbar button')].map(rect);
+  const header=rect(document.querySelector('.game-toolbar'));
+  const scoreboard=rect(document.querySelector('.game-toolbar>.scoreboard'));
+  const scoreLabels=[...document.querySelectorAll('.scoreboard .individual-scores>span>small')];
+  const roomTitle=document.querySelector('.mobile-room-name');
+  const hand=document.querySelector('[data-table-hand]');
+  let handReachable=true;
+  if(hand?.firstElementChild){
+    const bounds=rect(hand),saved=hand.scrollLeft;
+    const fits=r=>r.x>=bounds.x-1&&r.right<=bounds.right+1;
+    hand.scrollLeft=0;
+    const first=rect(hand.firstElementChild);
+    hand.scrollLeft=getComputedStyle(hand).direction==='rtl'?-hand.scrollWidth:hand.scrollWidth;
+    const last=rect(hand.lastElementChild);
+    hand.scrollLeft=saved;
+    handReachable=fits(first)&&fits(last);
+  }
   return {
     active:body.dataset.activeGame,
     viewport:innerWidth,scrollWidth:document.documentElement.scrollWidth,
     scrollY:scrollY,navTop:rect(nav)?.y,titleOverlapsNav:overlaps(rect(nav),rect(title)),
     play:!!play&&rect(play).w>0&&rect(play).h>0,
     main:!!main&&rect(main).w>0,
+    themeControl:!!document.querySelector('.game-toolbar [data-action="room-themes"]'),
+    leftScoreboard:!!scoreboard&&scoreboard.w>0&&scoreboard.x>=header.x-.5
+       &&scoreboard.x-header.x<=14&&scoreboard.y-header.y>=0&&scoreboard.y-header.y<=18,
+    scoreLabelsFit:scoreLabels.every(label=>label.scrollWidth<=label.clientWidth+1),
+    toolbarTargets:toolbar.every(r=>r.w>=44&&r.h>=44&&r.x>=-.5&&r.right<=innerWidth+.5),
+    roomTitleVisible:!!roomTitle&&roomTitle.clientWidth>0&&roomTitle.scrollWidth<=roomTitle.clientWidth+1,
+    handReachable,
     board:br,boardSquares:squares.length,
     minSquareX:sr.length?Math.min(...sr.map(a=>a.x)):null,
     maxSquareRight:sr.length?Math.max(...sr.map(a=>a.right)):null,
@@ -108,6 +132,10 @@ def main():
         assert st['viewport']==w and st['scrollWidth']<=w+2,(game,name,'horizontal overflow',st)
         assert abs(st['scrollY'])<=1 and st['navTop'] is not None and abs(st['navTop'])<=2,(game,name,'misplaced navigation',st)
         assert not st['titleOverlapsNav'],(game,name,'navigation hides game title',st)
+        assert st['themeControl'] and st['toolbarTargets'] and st['roomTitleVisible'],(game,name,'table header or touch controls clipped',st)
+        assert st['leftScoreboard'],(game,name,'scoreboard missing from the upper-left corner',st)
+        assert st['scoreLabelsFit'],(game,name,'secondary score text overflows its cell',st)
+        assert st['handReachable'],(game,name,'first or last card in the hand cannot be reached',st)
         if game in ('chess','dama'):
          assert st['board'] and st['boardSquares']==64,(game,name,'missing board cells',st)
          assert st['minSquareX']>=st['board']['x']+2,(game,name,'first board file clipped',st)
@@ -130,6 +158,18 @@ def main():
         page.screenshot(path=str(OUT/file),full_page=True,animations='disabled')
         report['screenshots'].append(file)
         row['views'].append({'width':w,'PASS':True})
+       toolbar=page.locator('.game-toolbar')
+       initial_paint=toolbar.evaluate('(el)=>getComputedStyle(el).backgroundImage')
+       toolbar.locator('[data-action="room-themes"]').click()
+       page.locator('button[data-room-theme="2"]').click()
+       assert page.locator('body').get_attribute('data-room-theme')=='2',(game,'room theme did not switch')
+       assert toolbar.evaluate('(el)=>getComputedStyle(el).backgroundImage')!=initial_paint,(game,'room theme did not repaint toolbar')
+       for name,w,h in SIZES:
+        page.set_viewport_size({'width':w,'height':h})
+        origin(page)
+        themed=inspect(page)
+        assert themed['active']==game and themed['scrollWidth']<=w+2 and themed['toolbarTargets'],(game,name,'second theme changed table usability',themed)
+        assert themed['leftScoreboard'] and themed['scoreLabelsFit'],(game,name,'second theme changed scoreboard position or text fit',themed)
        assert not errors[old:],(game,'JavaScript errors',errors[old:])
        report['games'].append(row)
        print('M1 MOBILE',i,'/ 50',game,'PASS x2',flush=True)

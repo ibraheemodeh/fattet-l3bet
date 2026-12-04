@@ -3,11 +3,17 @@ on:
   pull_request:
     branches: [feature/rules-audit-50-20261126]
     paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'src/views/expanded.js'
       - 'scripts/qa/m1_all50_mobile_internal_geometry_gate.py'
       - '.github/workflows/m1-all50-mobile-geometry-qa.yml'
   push:
     branches: [feature/rules-audit-50-20261126]
     paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'src/views/expanded.js'
       - 'scripts/qa/m1_all50_mobile_internal_geometry_gate.py'
       - '.github/workflows/m1-all50-mobile-geometry-qa.yml'
 permissions:

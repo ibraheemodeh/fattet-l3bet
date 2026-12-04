@@ -26,12 +26,20 @@ test('Game02 preserves human hand scroll across rerenders and resets it for a ne
  assert.equal(h.document.querySelector('.hand').scrollLeft,0);
  assert.deepEqual(h.errors,[]);
 });
-test('Game02 scroll state remains isolated from other games',()=>{
+test('Each table preserves hand scroll only for its own match',()=>{
  const h=harness();
  h.eval("createGame('syrian',{randomDealer:false})");
  h.document.querySelector('.hand').scrollLeft=180;
  h.eval("createGame('tarneeb',{randomDealer:false})");
- assert.equal(h.eval('syrianHandScroll'),0);
- assert.equal(h.eval('syrianHandSession'),null);
+ assert.equal(h.document.querySelector('.hand').scrollLeft,0);
+ h.document.querySelector('.hand').scrollLeft=120;
+ h.eval('render()');
+ assert.equal(h.document.querySelector('.hand').scrollLeft,120);
+ h.eval("createGame('hand',{randomDealer:false})");
+ const hand=h.document.querySelector('.more-cards[data-table-hand]');
+ assert.equal(hand.scrollLeft,0);
+ hand.scrollLeft=145;
+ h.eval('render()');
+ assert.equal(h.document.querySelector('[data-table-hand]').scrollLeft,145);
  assert.deepEqual(h.errors,[]);
 });
