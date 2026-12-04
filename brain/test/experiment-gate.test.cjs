@@ -80,3 +80,10 @@ test('model gate modules cannot rewrite themselves',()=>{
   assert.equal(validateCandidate({...base,changes:[{...base.changes[0],path}]},SHA).ok,false,path);
  }
 });
+
+test('local AI cannot rewrite its own model adapter or execution controls',()=>{
+ for(const path of ['brain/core/local-brain.cjs','brain/adapters/ollama-local.cjs','brain/bin/local-brain.cjs']){
+  const candidate={...base,changes:[{...base.changes[0],path}]};
+  assert.equal(validateCandidate(candidate,SHA).ok,false,'untrusted patch path should be rejected: '+path);
+ }
+});
