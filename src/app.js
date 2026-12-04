@@ -19,13 +19,13 @@ function restoreData(raw){
   favorites:(Array.isArray(raw.favorites)?raw.favorites:[]).filter(id=>typeof id==='string'&&Catalog.some(g=>g.id===id)).slice(0,50)
  };
  // An imported or locally stored session can be corrupted or edited.
- // Do not let an invalid Tarneeb hand crash the bot/render loop on resume.
+ // Do not let invalid Tarneeb, Syrian 41 or 400 rounds crash the bot/render loop on resume.
  // Preserve settings, favorites and match records when discarding only
  // the damaged active session. Other games retain their existing policy.
  if(raw.active&&(
     !Catalog.some(g=>g.id===raw.active.id&&g.engine===raw.active.state?.kind&&typeof raw.active.state.phase==='string')||
     (raw.active.id==='tarneeb'&&!Tarneeb.validSaved(raw.active.state))||
-    (raw.active.id==='syrian'&&!Individual.validSaved(raw.active.state))
+    (['syrian','400'].includes(raw.active.id)&&(raw.active.state.variant!==raw.active.id||!Individual.validSaved(raw.active.state)))
  ))clean.active=null;
  return clean;
 }
