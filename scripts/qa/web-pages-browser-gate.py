@@ -272,6 +272,13 @@ def main():
                                 check_records(page)
                                 check_settings(page)
                                 check_game_controls(page, width)
+                            else:
+                                # Game controls' full interaction scenario runs at 320/1366.
+                                # The sidebar geometry gate must run at ALL responsive widths.
+                                navigate(page, 'library')
+                                page.locator('[data-launch="400"]').first.click()
+                                wait_for_view(page, 'game')
+                                check_game_nav_labels(page, width)
                             if width in (320, 390, 1366):
                                 check_tarneeb_counter_layout(page, width)
                             assert not errors, (width, errors)
