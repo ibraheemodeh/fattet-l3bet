@@ -81,17 +81,17 @@ test('shared table texture paints desktop and phone, but does not resize or repo
  const shared=css.slice(a,b);
  const mobile=css.slice(b);
  // Both themes use an original subtle brass circle and subtle woven-felt grain.
- assert.match(shared,/radial-gradient\\(circle at 50% 50%,transparent 0 63px/);
- assert.match(shared,/repeating-linear-gradient\\(30deg/);
- assert.match(mobile,/radial-gradient\\(circle at 50% 50%,transparent 0 45px/);
- assert.match(mobile,/repeating-linear-gradient\\(30deg/);
+ assert.match(shared,/radial-gradient\(circle at 50% 50%,transparent 0 63px/);
+ assert.match(shared,/repeating-linear-gradient\(30deg/);
+ assert.match(mobile,/radial-gradient\(circle at 50% 50%,transparent 0 45px/);
+ assert.match(mobile,/repeating-linear-gradient\(30deg/);
  // Syrian 41: all four counters keep the neutral and reached-bid visual states.
- assert.match(shared,/\.syrian-seat>\.syrian-trick-badge\\{/);
+ assert.match(shared,/\.syrian-seat>\.syrian-trick-badge\{/);
  assert.match(shared,/border-color:#e2c1849e/);
  assert.match(shared,/\.syrian-seat>\.syrian-trick-badge\.is-met/);
- assert.match(css,/background:linear-gradient\\(145deg,#108955,#075a38 78%,#06472d\\)/);
+ assert.match(css,/background:linear-gradient\(145deg,#108955,#075a38 78%,#06472d\)/);
  // Desktop visual changes must not leak into layout-changing properties.
- const declarations=[...shared.matchAll(/(?:^|[;{\\n])\\s*([a-z-]+)\\s*:/g)].map(m=>m[1]);
+ const declarations=[...shared.matchAll(/(?:^|[;{\n])\s*([a-z-]+)\s*:/g)].map(m=>m[1]);
  const forbidden=/^(?:width|height|min-width|min-height|max-width|max-height|left|right|top|bottom|inset|padding(?:-.+)?|margin(?:-.+)?|position|display|grid(?:-.+)?|flex(?:-.+)?|gap|transform|translate|rotate|scale|overflow(?:-.+)?|font-size|line-height|align(?:-.+)?|justify(?:-.+)?|z-index)$/;
  assert.deepEqual(declarations.filter(p=>forbidden.test(p)),[]);
 });
