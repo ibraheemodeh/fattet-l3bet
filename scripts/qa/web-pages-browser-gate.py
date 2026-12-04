@@ -171,6 +171,8 @@ def check_tarneeb_counter_layout(page, width):
         wait_for_view(page, 'home')
     navigate(page, 'library')
     page.locator('[data-launch="tarneeb"]').first.click()
+    if page.locator('[data-new-game="tarneeb"]').count():
+        page.locator('[data-new-game="tarneeb"]').click()
     wait_for_view(page, 'game')
     assert page.locator('body').get_attribute('data-active-game') == 'tarneeb'
     boxes = page.evaluate("""() => {
