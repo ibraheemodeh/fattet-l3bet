@@ -129,10 +129,16 @@ def check_game_controls(page, width):
     assert page.locator('progress').get_attribute('value') == '50'
     assert page.locator('.roadmap-games [data-launch]').count() == 50
     assert page.locator('.roadmap-group').count() == 3
+    assert 'وجود محرك تشغيل لا يعني اعتماد قواعد اللعبة' in page.locator('.roadmap-overview').inner_text()
 
     page.locator('.roadmap-games [data-launch="400"]').click()
     wait_for_view(page, 'game')
     assert page.locator('body').get_attribute('data-active-game') == '400'
+    assert page.evaluate('location.hash') == '#game'
+    page.go_back()
+    wait_for_view(page, 'roadmap')
+    page.go_forward()
+    wait_for_view(page, 'game')
     page.locator('.game-toolbar [data-action="pause"]').click()
     saved_game = saved_data(page)['active']
     page.locator('.game-toolbar [data-action="room-themes"]').click()
@@ -150,6 +156,7 @@ def check_game_controls(page, width):
     page.locator('[data-action="resume"]').click()
     wait_for_view(page, 'game')
     assert page.locator('body').get_attribute('data-active-game') == '400'
+    assert page.evaluate('paused') is False, 'resume must unpause timers and AI actions'
 
 
 def main():
