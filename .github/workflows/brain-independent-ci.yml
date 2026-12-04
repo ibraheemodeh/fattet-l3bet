@@ -9,6 +9,7 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+  actions: read
 jobs:
   brain-offline-core:
     runs-on: ubuntu-latest
@@ -24,3 +25,7 @@ jobs:
         run: node --test brain/test/*.test.cjs
       - name: Show next offline game plan
         run: node brain/bin/brain.cjs next
+      - name: Read-only GitHub scout - exact branch HEAD and required CI
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/scout.cjs
