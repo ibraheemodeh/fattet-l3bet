@@ -61,8 +61,11 @@ test('400: a failed RNG during mandatory low-total redeal cannot consume the fin
   assert.throws(()=>E.bid(s,3,2,()=>Number.NaN),/صالحة/);
   assert.equal(snap(s),before,'seed '+seed+': failed shuffle modified the saved deal');
   assert.equal(s.redeals,0);
+  assert.equal(s.dealer,3,'failed RNG cannot advance the dealer');
   E.bid(s,s.turn,2,rng(seed*29));
   assert.equal(s.redeals,1);
+  assert.equal(s.dealer,0,'dealer advances one seat after failed total bids');
+  assert.equal(s.turn,1,'first bidder is the seat after the new dealer');
   assert.equal(s.round,2);
   assert.equal(s.phase,'bid');
   assert.ok(s.bids.every(b=>b===null));
@@ -85,4 +88,32 @@ test('400: a player below the minimum cannot submit a lower bid when crossing sc
   E.bid(s,0,minimum);
   assert.equal(s.bids[0],minimum);
  }
+});
+
+test('400: repeated low-total redeals rotate dealer through all four seats without consuming a scored hand',()=>{
+ const s=E.create({variant:'400',dealer:3,rand:rng(4001)});
+ for(let redeal=1;redeal<=8;redeal++){
+  const formerDealer=s.dealer,formerRound=s.round;
+  for(let i=0;i<4;i++)E.bid(s,s.turn,2,rng(redeal*31));
+  assert.equal(s.dealer,(formerDealer+1)%4,'the next dealer rotates after every low-total redeal');
+  assert.equal(s.turn,(s.dealer+1)%4,'next bidder follows the current dealer');
+  assert.equal(s.round,formerRound+1);
+  assert.equal(s.redeals,redeal);
+  assert.deepEqual(s.bids,[null,null,null,null]);
+  assert.equal(s.phase,'bid');
+  assert.equal(s.history.length,0,'no scored hands have been consumed');
+  assert.equal(new Set(s.hands.flat().map(card=>card.id)).size,52);
+  assert.ok(s.hands[s.dealer].some(card=>card.id===s.revealed.id),'dealer owns the final dealt card');
+  assert.equal(E.validSaved(s),true,'new bidding state is safe to restore');
+ }
+ assert.equal(s.dealer,3,'four redeals return to the original dealer');
+});
+
+test('Syrian 41: the 400-specific dealer rotation does not change Syrian redeal behavior',()=>{
+ const s=E.create({variant:'syrian',dealer:3,rand:rng(4101)});
+ for(let i=0;i<4;i++)E.bid(s,s.turn,2,rng(4102));
+ assert.equal(s.redeals,1);
+ assert.equal(s.dealer,3,'Syrian 41 retains its established same-dealer redeal');
+ assert.equal(s.turn,0);
+ assert.equal(E.validSaved(s),true);
 });
