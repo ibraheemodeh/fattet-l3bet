@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.9.0",
+  "brainVersion": "0.9.1",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -39,7 +39,12 @@
     "attemptScorecardInstalled": true,
     "readonlyHourlyMonitorAvailable": true,
     "localDashboardServerInstalled": true,
-    "localModelReadinessProbeInstalled": true
+    "localModelReadinessProbeInstalled": true,
+    "loopbackReadOnlyStatusApiInstalled": true,
+    "dashboardLiveTaskOverviewInstalled": true,
+    "dashboardOnDemandGithubCiInstalled": true,
+    "dashboardOllamaAvailabilityCheckInstalled": true,
+    "windowsDashboardLauncherInstalled": true
   },
-  "notes": "V0.9: task registry, deterministic lesson retrieval, owner overview, locally recorded attempt scorecard, read-only GitHub watcher on a running host, local responsive dashboard, and local Ollama readiness probe. 0 paid API calls. No verified running AI model, autonomous self-training, always-on deployment, proactive user notifications, or GitHub write/release executor."
+  "notes": "V0.9.1 connects local dashboard to a read-only runtime API: validated tasks, on-demand GitHub required CI evidence, local Ollama availability probe, host-bound loopback access and a Windows launcher. No actual model verified, no paid AI, no always-on cloud host, no automatic approvals/merges/releases."
 }

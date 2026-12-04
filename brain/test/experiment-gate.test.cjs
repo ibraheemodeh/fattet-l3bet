@@ -113,3 +113,8 @@ test('untrusted experiments cannot modify monitoring and dashboard policy code',
   assert.equal(validateCandidate(candidate,SHA).ok,false,path);
  }
 });
+
+test('untrusted model proposals cannot rewrite the live local dashboard API',()=>{
+ const candidate={...base,changes:[{...base.changes[0],path:'brain/bin/dashboard-api.cjs'}]};
+ assert.equal(validateCandidate(candidate,SHA).ok,false);
+});
