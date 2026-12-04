@@ -30,6 +30,15 @@ jobs:
           node brain/bin/tasks.cjs check
           node brain/bin/tasks.cjs next games
           node brain/bin/tasks.cjs report
+      - name: Verify owner overview, lesson retrieval, quality history and zero API budget
+        run: |
+          node brain/bin/operations.cjs overview
+          node brain/bin/operations.cjs search "kaboot"
+          node brain/bin/operations.cjs quality
+      - name: Read GitHub gate snapshot with no write permissions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/watch.cjs --once
       - name: Show next offline game plan
         run: node brain/bin/brain.cjs next
       - name: Read-only GitHub scout - exact branch HEAD and required CI

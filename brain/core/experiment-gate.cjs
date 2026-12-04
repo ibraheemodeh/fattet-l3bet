@@ -29,7 +29,9 @@ const DENIED=new Set([
  'brain/core/overview.cjs',
  'brain/bin/operations.cjs',
  'brain/bin/serve-dashboard.cjs',
- 'brain/bin/free-ai-check.cjs'
+ 'brain/bin/free-ai-check.cjs',
+ 'brain/core/monitor-loop.cjs',
+ 'brain/bin/watch.cjs'
 ]);
 function validateCandidate(candidate,sourceSha){
  const errors=[];

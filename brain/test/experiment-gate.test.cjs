@@ -101,3 +101,15 @@ test('untrusted repair proposals cannot modify priority planner or tasks CLI',()
   assert.equal(validateCandidate(candidate,SHA).ok,false,path);
  }
 });
+
+test('untrusted experiments cannot modify monitoring and dashboard policy code',()=>{
+ for(const path of [
+  'brain/core/lesson-search.cjs','brain/core/quality-scorecard.cjs',
+  'brain/core/overview.cjs','brain/bin/operations.cjs',
+  'brain/bin/serve-dashboard.cjs','brain/bin/free-ai-check.cjs',
+  'brain/core/monitor-loop.cjs','brain/bin/watch.cjs'
+ ]){
+  const candidate={...base,changes:[{...base.changes[0],path}]};
+  assert.equal(validateCandidate(candidate,SHA).ok,false,path);
+ }
+});
