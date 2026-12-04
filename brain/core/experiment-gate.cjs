@@ -12,7 +12,10 @@ const DENIED=new Set([
  'brain/bin/sandbox-evaluate.cjs',
  'brain/bin/brain.cjs',
  'brain/bin/proposals.cjs',
- 'brain/bin/scout.cjs'
+ 'brain/bin/scout.cjs',
+ 'brain/core/model-candidate.cjs',
+ 'brain/core/repair-pipeline.cjs',
+ 'brain/bin/repair-lab.cjs'
 ]);
 function validateCandidate(candidate,sourceSha){
  const errors=[];
