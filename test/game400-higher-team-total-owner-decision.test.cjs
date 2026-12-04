@@ -26,12 +26,52 @@ test('400 owner ruling: both qualify; team A wins the higher aggregate',()=>{
  assert.deepEqual(s.winners,[0,2]);
  assert.equal(s.draw,false);
 });
-test('400: exact total tie remains provisional, not an invented winner',()=>{
+test('400: exact qualifying team-total tie opens exactly one additional scored hand',()=>{
  const s=finish([39,39,10,10]);
  assert.deepEqual(s.scores,[43,43,6,6]);
- assert.equal(43+6,43+6);
+ assert.equal(s.phase,'roundEnd');
+ assert.equal(s.tieBreakAfter,1);
+ assert.equal(s.draw,undefined);
+ assert.equal(s.winners,undefined);
+ assert.throws(()=>E.next({...s,phase:'over'},rng(19)),/الجولة لم تنته/);
+ E.next(s,rng(19));
+ assert.equal(s.phase,'bid');
+ assert.equal(s.tieBreakAfter,1);
+ assert.equal(s.history.length,1);
+ // A new deal alone is not a second scored hand; low-bid redeals do not
+ // consume the single extra hand either.
+ assert.equal(E.decideWinner(s).tiePending,true);
+ s.bids=[4,4,3,3];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[47,47,9,3]);
+ assert.deepEqual(s.winners,[0,2]); // A=56, B=50
+ assert.equal(s.draw,false);
+ assert.equal(s.history.length,2);
+ assert.throws(()=>E.next(s,rng(11)),/الجولة لم تنته/);
+});
+test('400: the sole additional scored hand may award team B instead',()=>{
+ const s=finish([39,39,10,10]);
+ E.next(s,rng(29));
+ s.bids=[4,4,3,3];s.tricks=[4,4,2,3];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[47,47,3,9]);
+ assert.deepEqual(s.winners,[1,3]); // A=50, B=56
+ assert.equal(s.draw,false);
+ assert.equal(s.history.length,2);
+});
+test('400: if equal totals persist after the one additional hand, do not start a second',()=>{
+ const s=finish([39,39,10,10]);
+ E.next(s,rng(31));
+ s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[47,47,2,2]); // 49 vs 49
  assert.deepEqual(s.winners,[0,1,2,3]);
  assert.equal(s.draw,true);
+ assert.equal(s.history.length,2);
+ assert.throws(()=>E.next(s,rng(33)),/الجولة لم تنته/);
 });
 test('400: exactly one team qualifies; its winner is unchanged',()=>{
  const s=finish([39,12,9,1]);
