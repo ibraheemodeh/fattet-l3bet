@@ -1884,3 +1884,114 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
     display:none;
   }
 }
+
+
+/* Two selectable visual themes. Both use identical seats, responsive layouts,
+   card counts and hit targets. Theme 1 restores the old emerald/iron tabletop;
+   Theme 2 keeps the newer brass/burgundy finish. No game-engine changes. */
+body[data-page="game"] .room-theme-button{
+  flex:0 0 auto;
+  min-width:48px;
+  font:700 11px/1.2 Tahoma,'Segoe UI',sans-serif!important;
+  white-space:nowrap;
+}
+.room-theme-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.room-theme-option{
+  display:flex;align-items:center;gap:10px;text-align:right;min-height:86px;
+  border:2px solid #ccd4d0;border-radius:15px;padding:12px;
+  background:#f7f9f6;color:#23332e;
+}
+.room-theme-option.is-selected{border-color:#247151;box-shadow:0 0 0 2px #24715129}
+.room-theme-option strong{display:block;font-size:15px}
+.room-theme-option small{display:block;margin-top:5px;font-size:11px;line-height:1.7;color:#6c746e}
+.room-theme-check{margin-inline-start:auto;font-weight:900;color:#136b49}
+.room-theme-swatch{
+  display:block;flex:0 0 48px;width:48px;height:55px;
+  border-radius:18px;border:5px solid #6f7071;
+  background:radial-gradient(ellipse at 50% 40%,#286448,#10362d);
+  box-shadow:inset 0 0 0 2px #c7ccd1,0 3px 7px #151e1b42;
+}
+.room-theme-swatch-2{
+  border-color:#b78748;
+  background:radial-gradient(ellipse at 50% 40%,#702331,#33000b);
+  box-shadow:inset 0 0 0 2px #f4d798,0 3px 7px #29141d55;
+}
+@media(max-width:650px){.room-theme-options{grid-template-columns:1fr}}
+
+/* Classic iron theme: paint-only on desktop, 651px and above. The old wide
+   computer table/seat/hand geometry is intentionally left completely intact. */
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table{
+  border-color:#585b59;
+  background:
+    repeating-linear-gradient(32deg,#e8f1e803 0 1px,transparent 1px 8px),
+    radial-gradient(ellipse at 50% 30%,var(--felt,#225e48),var(--felt-dark,#163b30));
+  box-shadow:
+    inset 0 0 0 2px #bcc1bd,inset 0 0 0 7px #34463c,
+    inset 0 0 48px #071f1d67,0 13px 0 #323b38,0 20px 25px #14292338;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table::before{
+  border-color:#bdcec38b;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .player{
+  background:linear-gradient(160deg,#21372edc,#0f231bcf);
+  border-color:#b9c0b17d;
+  color:#edf2e7;
+  box-shadow:0 5px 16px #071e1670;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .player.current{
+  border-color:#e0c17d;
+  box-shadow:0 0 0 2px #dfb96d60,0 0 12px #b58a435d;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .player .avatar{
+  background:radial-gradient(circle at 34% 25%,#c1cab8,#566c60 77%);
+  border-color:#becab9;
+}
+body[data-page="game"][data-room-theme="1"] .syrian-seat>.syrian-trick-badge:not(.is-met){
+  border-color:#a7bbadac;
+  background:linear-gradient(150deg,#263e37,#112d25);
+  color:#f3f7eb;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table~.hand>.playing-card{
+  border-color:#aab9ad;
+  box-shadow:inset 0 1px 0 #fff9,0 4px 9px #0919163b;
+}
+/* Preserve the new responsive geometry on phones; swap only its visual skin. */
+@media(max-width:650px){
+  body[data-page="game"][data-room-theme="1"]:has(.mobile-premium-table){
+    background:radial-gradient(ellipse at 50% 36%,#2a3431,#101a18 80%);
+    color:#f1f1e9;
+  }
+  body[data-page="game"][data-room-theme="1"]:has(.mobile-premium-table) .game-toolbar{
+    background:linear-gradient(180deg,#161d1b,#2b3530);
+    border-bottom-color:#87948a61;
+  }
+  body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table{
+    border-color:#565c5e;
+    background:
+      repeating-linear-gradient(32deg,#d5dcca06 0 1px,transparent 1px 7px),
+      radial-gradient(ellipse at 50% 40%,#236147,#14392e 74%,#0e2923);
+    box-shadow:inset 0 0 0 3px #c7ccca,inset 0 0 0 9px #42514b,
+      inset 0 0 65px #071d19b0,0 5px 0 #343f3d,0 14px 30px #0009;
+  }
+  body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table::after{
+    color:#d9e3d3;opacity:.12;
+  }
+  body[data-page="game"][data-room-theme="1"] .mobile-premium-table .mobile-fan-card{
+    color:#c5d4cc;
+    border-color:#b9c0c2;
+    background:repeating-linear-gradient(135deg,transparent 0 7px,#ffffff10 7px 8px,transparent 8px 15px),
+      radial-gradient(ellipse at 45% 35%,#485451,#202b31);
+  }
+  body[data-page="game"][data-room-theme="1"] .mobile-premium-table~.hand{
+    background:linear-gradient(180deg,#2c3833,#19231f 90%);
+    border-color:#8da3976b;
+  }
+  body[data-page="game"][data-room-theme="1"] .syrian41-round-hud>span{
+    background:linear-gradient(145deg,#213b32,#142c25);
+    border-color:#98ac9e8f;
+  }
+  body[data-page="game"][data-room-theme="1"] .game-toolbar .individual-scores>span{
+    background:#24362c;
+    border-color:#79978c99;
+  }
+}
