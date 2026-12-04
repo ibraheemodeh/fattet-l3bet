@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.2.0",
+  "brainVersion": "0.3.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,11 +15,13 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "manual-github-ci-with-readonly-live-scout",
+    "mode": "manual-github-ci-with-live-scout-and-proposal-only-engine",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
-    "githubReadOnlyScoutInstalled": true
+    "githubReadOnlyScoutInstalled": true,
+    "ownerGateInstalled": true,
+    "proposalEngineInstalled": true
   },
-  "notes": "Public operational memory only. No credentials or personal data. Brain now has a GET-only GitHub scout invoked manually or on branch push; no AI worker, write executor, auto-sync or always-on server."
+  "notes": "Owner defines product goals and preferences. No owner-controlled policy overrides applicable law or platform safeguards. V0.3 generates SHA-pinned read-only diagnoses. No autonomous LLM worker, write executor, authenticated approval executor, or always-on server."
 }
