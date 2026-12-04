@@ -135,10 +135,13 @@ def check_game_controls(page, width):
     wait_for_view(page, 'game')
     assert page.locator('body').get_attribute('data-active-game') == '400'
     assert page.evaluate('location.hash') == '#game'
+    page.locator('.game-toolbar [data-action="pause"]').click()
+    assert page.evaluate('paused') is True
     page.go_back()
     wait_for_view(page, 'roadmap')
     page.go_forward()
     wait_for_view(page, 'game')
+    assert page.evaluate('paused') is False, 'forward navigation should restart the game'
     page.locator('.game-toolbar [data-action="pause"]').click()
     saved_game = saved_data(page)['active']
     page.locator('.game-toolbar [data-action="room-themes"]').click()
