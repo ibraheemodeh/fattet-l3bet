@@ -64,6 +64,11 @@ test('Resume game clears pause and keeps a navigable #game browser route',()=>{
  h.context.location.hash='#library';
  h.eval("openWebPage(pageFromHash(),{updateHistory:false})");
  assert.equal(h.eval('page'),'library');
+ h.eval('paused=true');
+ h.context.location.hash='#game';
+ h.eval("openWebPage(pageFromHash(),{updateHistory:false})");
+ assert.equal(h.eval('page'),'game');
+ assert.equal(h.eval('paused'),false,'browser forward to game should restart AI');
  assert.ok(visited.includes('#game'));
  assert.deepEqual(h.errors,[]);
 });
