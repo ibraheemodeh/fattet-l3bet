@@ -36,18 +36,18 @@ function git(root,...args){
  const env={PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'};
  if(process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
  return execFileSync('git',args,{cwd:root,env,encoding:'utf8',
-  timeout:8000,maxBuffer:100000,stdio:['ignore','pipe','pipe']}).trim();
+  timeout:8000,maxBuffer:100000,stdio:['ignore','pipe','pipe']});
 }
 async function main(args=process.argv.slice(2)){
  const options=parseArgs(args);
  const root=fs.realpathSync(path.resolve(__dirname,'../..'));
- if(git(root,'rev-parse','--show-toplevel')!==root)
+ if(path.resolve(git(root,'rev-parse','--show-toplevel').trim())!==root)
   throw Error('Brain checkout root is not the expected repository root');
- if(git(root,'branch','--show-current')!=='brain/independent-lab')
+ if(git(root,'branch','--show-current').trim()!=='brain/independent-lab')
   throw Error('Only brain/independent-lab may be reviewed');
  if(git(root,'status','--porcelain','--untracked-files=normal'))
   throw Error('Working tree must be clean; commit or remove local edits before testing');
- const sha=git(root,'rev-parse','HEAD');
+ const sha=git(root,'rev-parse','HEAD').trim();
  if(!/^[0-9a-f]{40}$/.test(sha))throw Error('No valid HEAD SHA');
  if(typeof options.target!=='string'||
   !/^brain\/(?:adapters|core|bin)\/[a-z0-9-]+\.cjs$/.test(options.target))
