@@ -3133,3 +3133,72 @@ body[data-page="game"] .result-panel button {min-height:44px}
   .record-history .record {grid-template-columns:auto minmax(0,1fr) auto}
   .record-score {grid-column:2/-1}
 }
+
+
+/* Tarneeb mobile: counters belong beside each seat, not inside the narrow name
+   chip. Detached badges avoid letter-by-letter Arabic wrapping at 320px. */
+@media (max-width:650px) {
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player {
+    overflow:visible;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player .player-counter {
+    position:absolute;
+    z-index:8;
+    box-sizing:border-box;
+    display:grid;
+    justify-items:center;
+    align-content:center;
+    gap:2px;
+    inline-size:max-content;
+    min-inline-size:50px;
+    max-inline-size:86px;
+    min-block-size:37px;
+    padding:4px 6px;
+    border:1px solid #8aab9166;
+    border-radius:9px;
+    background:#182d25;
+    color:#f5f7ec;
+    box-shadow:0 3px 12px #071a1566;
+    text-align:center;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player .player-counter small {
+    display:block;
+    margin:0;
+    max-inline-size:100%;
+    color:inherit;
+    font-size:9px;
+    font-weight:700;
+    line-height:1.2;
+    overflow-wrap:normal;
+    text-wrap:balance;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player .player-counter strong {
+    font-size:12px;
+    line-height:1.2;
+    white-space:nowrap;
+    overflow-wrap:normal;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > :is(.player-0,.player-2) .player-counter {
+    inset-inline-start:auto;
+    left:calc(100% + 5px);
+    top:50%;
+    transform:translateY(-50%);
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player-1 .player-counter {
+    top:calc(100% + 4px);
+    right:0;
+    left:auto;
+    transform:none;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player-3 .player-counter {
+    top:calc(100% + 4px);
+    left:0;
+    right:auto;
+    transform:none;
+  }
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table .player-counter[data-met="true"] {
+    border-color:#74d5a0;
+    background:#176441;
+    color:#fff;
+  }
+}
