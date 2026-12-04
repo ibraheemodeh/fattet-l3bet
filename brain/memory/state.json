@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.7.0",
+  "brainVersion": "0.8.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,7 +15,7 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "explicit-owner-task-to-local-or-fixture-proposal-docker-tests-owner-review-report",
+    "mode": "zero-cost-evidence-aware-task-planning-and-owner-review-proposals",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
@@ -29,7 +29,11 @@
     "localModelAdapterInstalled": true,
     "localModelConnected": false,
     "ownerReviewCycleInstalled": true,
-    "dockerCandidateRunnerInstalled": true
+    "dockerCandidateRunnerInstalled": true,
+    "taskRegistryInstalled": true,
+    "taskPrioritizationInstalled": true,
+    "verifiedLessonLinkageInstalled": true,
+    "taskStatusGitHubSyncInstalled": false
   },
-  "notes": "V0.7 one-command reviewed task cycle is integrated and CI exercises the full fixture proposal->Docker test->review report path. No model installed or live local LLM verified, no paid API and no GitHub write executor, PR creation, merge, deployment or always-on worker. Existing 90/10 work-allocation ledger remains evidence-only."
+  "notes": "V0.8 introduces a zero-paid-API task registry with 10 work items, dependency graph, verified-lesson IDs, strict status/evidence validation, read-only CLI reports and owner-review-only state proposals. No task state is automatically synced to GitHub; no LLM worker, paid API, unattended agent, automatic merge or deployment was activated."
 }
