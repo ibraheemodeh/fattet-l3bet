@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-03",
+  "date": "2026-12-05",
   "currentCompletedGame": 1,
   "nextGame": 2,
   "mode": "evidence-based-process-learning-not-model-weights",
@@ -155,6 +155,23 @@
       "verified": {
         "sourceSha": "9f80c33a104f049fac030a1083a17e2ade8347f0",
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47102812503",
+        "result": "SUCCESS"
+      }
+    },
+    {
+      "id": "BL-010",
+      "stage": "ci",
+      "severity": "P1",
+      "signature": "game400-invalid-action-test-coverage",
+      "failure": "بوابة اعتماد 400 كانت تغطي النقاط والمباريات السليمة لكنها لا تثبت أن رفض الحركة أو فشل مولد الخلط يترك حالة اللعبة دون تعديل.",
+      "rootCause": "كان نقصًا في تغطية الاختبارات المستقلة ومسار CI، وليس دليلاً على وجود عطل مثبت بالمحرك.",
+      "prevention": "اكتب اختبار snapshot قبل/بعد الطلب والورقة المخالفة أو فشل إعادة التوزيع، ثم أدرجه صراحة في بوابة اللعبة، وتحقق من اسم الاختبار بنتيجة GitHub نفسها.",
+      "reuseCheck": "هل حالات رفض الإجراء والخطأ الجزئي لا تغيّر أي ورقة أو دور أو نقاط؟ وهل تظهر أسماء اختباراتها صراحةً في سجل CI؟",
+      "testPath": "test/game400-invalid-actions-atomicity.test.cjs",
+      "fixSha": "189fdf834e17b737e8c5b7927b1ac7b5e1f6912e",
+      "verified": {
+        "sourceSha": "189fdf834e17b737e8c5b7927b1ac7b5e1f6912e",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47438146165",
         "result": "SUCCESS"
       }
     }
