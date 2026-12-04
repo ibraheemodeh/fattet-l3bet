@@ -15,7 +15,10 @@ const DENIED=new Set([
  'brain/bin/scout.cjs',
  'brain/core/model-candidate.cjs',
  'brain/core/repair-pipeline.cjs',
- 'brain/bin/repair-lab.cjs'
+ 'brain/bin/repair-lab.cjs',
+ 'brain/core/local-brain.cjs',
+ 'brain/adapters/ollama-local.cjs',
+ 'brain/bin/local-brain.cjs'
 ]);
 function validateCandidate(candidate,sourceSha){
  const errors=[];
