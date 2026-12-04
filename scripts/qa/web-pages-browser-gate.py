@@ -136,12 +136,13 @@ def check_game_controls(page, width):
     assert page.locator('body').get_attribute('data-active-game') == '400'
     assert page.evaluate('location.hash') == '#game'
     page.locator('.game-toolbar [data-action="pause"]').click()
-    assert page.evaluate('paused') is True
+    assert page.locator('.game-toolbar [data-action="pause"]').get_attribute('aria-label') == 'استئناف'
     page.go_back()
     wait_for_view(page, 'roadmap')
     page.go_forward()
     wait_for_view(page, 'game')
-    assert page.evaluate('paused') is False, 'forward navigation should restart the game'
+    assert page.locator('.game-toolbar [data-action="pause"]').get_attribute('aria-label') == 'إيقاف مؤقت', 'forward navigation should restart the game'
+    assert page.locator('.pause-overlay').count() == 0
     page.locator('.game-toolbar [data-action="pause"]').click()
     saved_game = saved_data(page)['active']
     page.locator('.game-toolbar [data-action="room-themes"]').click()
@@ -159,7 +160,8 @@ def check_game_controls(page, width):
     page.locator('[data-action="resume"]').click()
     wait_for_view(page, 'game')
     assert page.locator('body').get_attribute('data-active-game') == '400'
-    assert page.evaluate('paused') is False, 'resume must unpause timers and AI actions'
+    assert page.locator('.game-toolbar [data-action="pause"]').get_attribute('aria-label') == 'إيقاف مؤقت', 'resume must unpause timers and AI actions'
+    assert page.locator('.pause-overlay').count() == 0
 
 
 def main():
