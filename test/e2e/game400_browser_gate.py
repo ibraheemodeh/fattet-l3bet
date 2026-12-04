@@ -12,13 +12,13 @@ import sys
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
-WIDTHS=[320,360,375,390,414,560,650,651,700,768,850,1366,1920]
+WIDTHS=[320,360,375,376,390,414,440,560,650,651,700,768,850,1366,1920]
 
 def instrument(html):
     before,tag,after=html.rpartition('</script>')
     if not tag or not before.strip().endswith('render();'):
         raise AssertionError('Standalone app module terminator changed')
-    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual};\n"+tag+after
+    return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
 
 def new_page(browser,html,seed=12345):
     page=browser.new_page(viewport={'width':1366,'height':768})
@@ -89,18 +89,43 @@ def run_match(page):
     }""")
 
 def check_widths(page):
+    mobile_bids=[]
     for width in WIDTHS:
         page.set_viewport_size({'width':width,'height':max(700,width)})
-        d=page.evaluate("""() => {
+        d=page.evaluate("""mobile => {
+          const hand=document.querySelector('.hand');
           const cards=[...document.querySelectorAll('.hand [data-card]')];
           const rs=cards.map(x=>x.getBoundingClientRect());
+          const seats=[...document.querySelectorAll('.felt-table .player')];
+          const fits=(r,bounds)=>r.left>=bounds.left-.5&&r.right<=bounds.right+.5;
+          const viewport={left:0,right:innerWidth};
+          let handVisible=rs.every(r=>fits(r,viewport));
+          if(mobile){
+            const bounds=hand.getBoundingClientRect();
+            hand.scrollLeft=0;
+            const first=cards[0].getBoundingClientRect();
+            hand.scrollLeft=hand.scrollWidth;
+            const last=cards.at(-1).getBoundingClientRect();
+            hand.scrollLeft=0;
+            handVisible=fits(bounds,viewport)&&fits(first,bounds)&&fits(last,bounds);
+          }
+          const bids=[...document.querySelectorAll('[data-individual-bid]')].map(b=>b.getBoundingClientRect());
+          const obstacles=[...seats,document.querySelector('.felt-table .table-status')];
+          const hits=(a,b)=>Math.min(a.right,b.right)-Math.max(a.left,b.left)>1
+            &&Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>1;
           return {scroll:document.documentElement.scrollWidth,cards:cards.length,
-                  seats:document.querySelectorAll('.felt-table .player').length,
-                  min:Math.round(Math.min(...rs.map(x=>x.left))),
-                  max:Math.round(Math.max(...rs.map(x=>x.right)))};
-        }""")
+                  seats:seats.length,seatVisibility:seats.every(s=>fits(s.getBoundingClientRect(),viewport)),
+                  handVisible,bidCount:bids.length,bidsVisible:bids.every(r=>fits(r,viewport)),
+                  minBidWidth:Math.min(...bids.map(r=>r.width)),minBidHeight:Math.min(...bids.map(r=>r.height)),
+                  blockedBid:bids.some(b=>obstacles.some(o=>hits(b,o.getBoundingClientRect())))};
+        }""",width<=650)
         assert d['scroll']<=width and d['cards']==13 and d['seats']==4, f'Viewport {width}: {d}'
-        assert d['min']>=0 and d['max']<=width, f'Clipped cards at {width}: {d}'
+        assert d['handVisible'], f'Unreachable cards at {width}: {d}'
+        if width<=650:
+            assert d['seatVisibility'] and d['bidCount']==12 and d['bidsVisible'] and not d['blockedBid'], f'Obstructed 400 bidding UI at {width}: {d}'
+            assert d['minBidWidth']>=44 and d['minBidHeight']>=44, f'400 bidding targets too small at {width}: {d}'
+            mobile_bids.append(width)
+    return mobile_bids
 
 def main():
     file=Path(sys.argv[1] if len(sys.argv)>1 else 'dist/Fattet-L3bet.html')
@@ -113,14 +138,19 @@ def main():
             options['channel']='msedge'
         browser=p.chromium.launch(**options)
         try:
-            page,errors=new_page(browser,html,seed=817)
-            check_widths(page)
+            page,errors=new_page(browser,html,seed=1500)
+            assert page.evaluate('__qa.active.state.turn')==0,'Human must have the opening bid'
+            mobile_bids=check_widths(page)
+            page.evaluate('__qa.clearPending()')
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             page.set_content(html,wait_until='load')
             assert page.locator('[data-action="resume"]').count()>0,'Missing resume button'
             page.locator('[data-action="resume"]').first.click()
             restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             assert saved['state']==restored['state'],'Save/reload changed state'
+            page.set_viewport_size({'width':320,'height':700})
+            page.locator('[data-individual-bid="13"]').click()
+            assert page.evaluate('__qa.active.state.bids[0]')==13,'Bid 13 did not register at 320px'
             assert not errors,errors
             page.close()
             results=[]
@@ -133,7 +163,7 @@ def main():
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'400 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
-                      'resume':'PASS','games':results},ensure_ascii=False))
+                      'mobileBidWidths':mobile_bids,'resume':'PASS','games':results},ensure_ascii=False))
 
 if __name__=='__main__':
     main()
