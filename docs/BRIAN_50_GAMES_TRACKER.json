@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "manager": "Brian",
   "project": "Fattet L3bet",
-  "snapshotDate": "2026-12-03",
+  "snapshotDate": "2026-12-04",
   "sourceFiles": [
     "src/catalog.js",
     "docs/jawaker-50-acceptance-machine-register.json"
@@ -11,7 +11,7 @@
     "games": 50,
     "offlineAccepted": 50,
     "fullAccepted": 0,
-    "humanUXSignoff": 1
+    "humanUXSignoff": 2
   },
   "fullAcceptanceRequires": [
     "officialRulesSource",
@@ -77,12 +77,26 @@
         "commitSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
       },
-      "humanUXSignoff": false,
-      "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "humanUXSignoff": true,
+      "verificationStatus": "GAME02_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+      "nextAction": "Offline Web review is complete. Revisit production multiplayer and final parity during the corresponding project stage.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Owner approved the offline interface. The published Web HTML matches the inspected and tested build.",
+      "ownerAcceptedAt": "2026-12-04",
+      "offlineWebClosed": true,
+      "postAcceptanceAuditComplete": true,
+      "closureSourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+      "closureEvidence": {
+        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/69",
+        "general": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47395457137",
+        "generalSourceSha": "b949b1a3eb01186c4dab89047924a41e59f3dc94",
+        "browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491182",
+        "web": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
+        "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
+        "publicHtmlSha256": "36396fd6c5f63f41ce48e87c5c69970c5365e90bcf7bb9a83fa5f6121f4772a6",
+        "closureDoc": "docs/GAME02_SYRIAN41_JAWAKER_OFFLINE_AUDIT_20261201.md"
+      }
     },
     {
       "number": 3,
@@ -101,11 +115,21 @@
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
       },
       "humanUXSignoff": false,
-      "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "verificationStatus": "GAME03_OFFLINE_WEB_OWNER_REVIEW_PENDING",
+      "nextAction": "Review the mobile bidding candidate with the owner. Record the owner decision before closing the offline Web review.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity",
+      "currentCandidate": {
+        "sourceSha": "433a45f0fbcf51e17a4e8c815875b2656b4e5919",
+        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/70",
+        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47398318217",
+        "localChromium": "PASS",
+        "localEdge": "PASS",
+        "responsiveWidths": 15,
+        "completeMatchesPerBrowser": 3,
+        "ownerAccepted": false
+      }
     },
     {
       "number": 4,

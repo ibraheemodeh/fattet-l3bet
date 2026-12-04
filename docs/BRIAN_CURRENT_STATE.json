@@ -3,7 +3,7 @@
   "project": "Fattet L3bet",
   "manager": "Brian",
   "owner": "Project owner",
-  "checkedAt": "2026-12-03",
+  "checkedAt": "2026-12-04",
   "repo": "ibraheemodeh/fattet-l3bet",
   "branch": "feature/rules-audit-50-20261126",
   "plan": "docs/BRIAN_MASTER_PLAN.md",
@@ -11,7 +11,7 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+  "sourceCodeTestedSha": "c830da895c406de436b2f4c78c121fb028621b4e",
   "testedEvidence": {
     "persistence": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
@@ -21,21 +21,21 @@
       "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980"
     },
     "webRelease": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053322024",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
       "result": "SUCCESS",
-      "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
       "branchDownload": "rules-audit-preview",
       "branchPages": "gh-pages",
       "verifiedBuildAndPush": true
     },
     "general": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47053329300",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
       "result": "SUCCESS",
-      "sourceSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
-      "passing": 1371,
-      "total": 1371,
+      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+      "passing": 1428,
+      "total": 1428,
       "audit": "SUCCESS",
-      "windows": "SKIPPED"
+      "windows": "OUT_OF_SCOPE"
     },
     "projectManagerIntegrity": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46823822509",
@@ -69,14 +69,14 @@
     },
     "publishedHtmlParity": {
       "status": "GITHUB_ARTIFACTS_MATCH",
-      "gitBlobSha": "5f73cc1dce857ec0bef0186288e94ca428a9bd7d",
-      "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
+      "gitBlobSha": "92b2978bfd9d2785bbd37f872855574345890579",
+      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
       "publicHTTPS": "PASS_HTTP_200_EXACT_SHA",
-      "scope": "gh-pages/index.html equals rules-audit-preview/Fattet-L3bet.html exactly; public HTTP proof not yet refreshed",
-      "liveRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46843244742",
-      "httpStatus": 200,
+      "scope": "Public HTTPS, gh-pages, and the offline preview deliver byte-identical HTML.",
+      "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
+      "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
       "liveContentType": "text/html; charset=utf-8",
-      "liveBytes": 502069
+      "liveBytes": 584409
     },
     "publicVisual50": {
       "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
@@ -96,7 +96,7 @@
       "games": 50,
       "offlineAccepted": 50,
       "fullAccepted": 0,
-      "humanUXSignoff": 1
+      "humanUXSignoff": 2
     },
     "taskCounts": {
       "total": 33,
@@ -126,12 +126,11 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game02_browser_green_owner_ux_pending",
-    "game": 2,
-    "task": 19,
-    "description": "Game01 remains OFFLINE WEB CLOSED (owner UX signed off). Game02 Syrian 41 code SHA 4729e96485e5447d9fb68638566c3e5777a3faf3 has passed independent rules, Chromium/Edge game browser gate #47087744904 including 13 responsive widths, 12 touch bids, scrollable hand, and bid/play/collect saved-game roundtrips. Owner has NOT yet approved Game02 UX; no other game opens.",
-    "secondary": "Game02 follow-up: inspect exact-SHA general CI #47087755357 and HTML publishing #47087744891 on their final results; owner tests mobile/desktop appearance and gives explicit signoff; only then run post-acceptance code audit and mark offlineWebClosed. Network/multiplayer/production remain deferred; fullAccepted count zero.",
-    "firstStepNextChat": "Check the completed GitHub Actions outcomes and preview artifact parity for source 4729e96485e5447d9fb68638566c3e5777a3faf3. If any fail, fix Game02 only. Show owner the web/HTML preview for actual UX approval; never imply approval or merge main."
+    "kind": "game03_mobile_candidate_owner_ux_pending",
+    "game": 3,
+    "description": "Syrian 41 is closed for offline Web after owner approval. The 400 mobile bidding fix is in draft PR #70 with real Chromium and Edge evidence.",
+    "secondary": "Review bid targets and scrollable hand on a phone, then save and resume a round on the owner device.",
+    "firstStepNextChat": "Read the results for PR #70 and record the owner decision on the 400 interface before advancing to the next game."
   },
   "constraints": [
     "Web HTML/local first",
@@ -402,10 +401,41 @@
     "learningIncidents": 8,
     "regressionTestsLinked": 8,
     "stagesCovered": 7,
-    "nextGame": 2,
+    "nextGame": 3,
     "taskId": "6b0fb01ed81c8191bb6fb72a9f9c640a",
     "taskSchedule": "FREQ=HOURLY;INTERVAL=1",
     "taskPromptUpdated": true,
     "limitation": "Task runs separate periodic cycles, does not update neural model weights and does not guarantee continuous unattended coding or test success."
+  },
+  "latestGame02Work": {
+    "game": 2,
+    "status": "GAME02_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+    "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+    "ownerAccepted": true,
+    "ownerAcceptedAt": "2026-12-04",
+    "offlineWebClosed": true,
+    "postAcceptanceAuditComplete": true,
+    "closureEvidence": {
+      "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/69",
+      "general": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47395457137",
+      "generalSourceSha": "b949b1a3eb01186c4dab89047924a41e59f3dc94",
+      "browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491182",
+      "web": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
+      "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
+      "publicHtmlSha256": "36396fd6c5f63f41ce48e87c5c69970c5365e90bcf7bb9a83fa5f6121f4772a6",
+      "closureDoc": "docs/GAME02_SYRIAN41_JAWAKER_OFFLINE_AUDIT_20261201.md"
+    }
+  },
+  "latestGame03Work": {
+    "game": 3,
+    "status": "GAME03_OFFLINE_WEB_OWNER_REVIEW_PENDING",
+    "sourceSha": "433a45f0fbcf51e17a4e8c815875b2656b4e5919",
+    "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/70",
+    "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47398318217",
+    "localChromium": "PASS",
+    "localEdge": "PASS",
+    "responsiveWidths": 15,
+    "completeMatchesPerBrowser": 3,
+    "ownerAccepted": false
   }
 }
