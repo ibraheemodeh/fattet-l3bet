@@ -116,18 +116,28 @@
       },
       "humanUXSignoff": false,
       "verificationStatus": "GAME03_OFFLINE_WEB_OWNER_REVIEW_PENDING",
-      "nextAction": "Review the mobile bidding candidate with the owner. Record the owner decision before closing the offline Web review.",
-      "blockers": [],
+      "nextAction": "Review Game03 on the published Web build with the owner and record their decision before moving to Game04.",
+      "blockers": [
+        "./GAME400_OFFLINE_PARTIAL_ACCEPTANCE_20261128.md"
+      ],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity",
-      "currentCandidate": {
-        "sourceSha": "433a45f0fbcf51e17a4e8c815875b2656b4e5919",
-        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/70",
-        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47398318217",
+      "note": "Published local Web checks passed. The official reference leaves simultaneous qualification of both teams unverified.",
+      "currentPublishedWeb": {
+        "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/71",
+        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233174",
+        "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085",
+        "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
         "localChromium": "PASS",
         "localEdge": "PASS",
         "responsiveWidths": 15,
         "completeMatchesPerBrowser": 3,
+        "independentSeededMatches": 50,
+        "publicUIWidths": [
+          320,
+          1366
+        ],
+        "publicNativeSaveResume": "PASS_CHROMIUM_AND_EDGE",
         "ownerAccepted": false
       }
     },

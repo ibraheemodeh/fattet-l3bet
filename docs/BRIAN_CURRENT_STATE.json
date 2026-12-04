@@ -11,29 +11,29 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+  "sourceCodeTestedSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
   "testedEvidence": {
     "persistence": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233139",
       "result": "SUCCESS",
       "passing": 138,
       "total": 138,
-      "sourceSha": "262d4c2cb5f1cecbd4e0cb4a1cfab5c48570a980"
+      "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f"
     },
     "webRelease": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085",
       "result": "SUCCESS",
-      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+      "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
       "branchDownload": "rules-audit-preview",
       "branchPages": "gh-pages",
       "verifiedBuildAndPush": true
     },
     "general": {
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411244817",
       "result": "SUCCESS",
-      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
-      "passing": 1428,
-      "total": 1428,
+      "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+      "passing": 1431,
+      "total": 1431,
       "audit": "SUCCESS",
       "windows": "OUT_OF_SCOPE"
     },
@@ -69,14 +69,14 @@
     },
     "publishedHtmlParity": {
       "status": "GITHUB_ARTIFACTS_MATCH",
-      "gitBlobSha": "92b2978bfd9d2785bbd37f872855574345890579",
-      "sourceSha": "c830da895c406de436b2f4c78c121fb028621b4e",
+      "gitBlobSha": "bc37913c2733975d8a65030e191df6167597bfd5",
+      "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
       "publicHTTPS": "PASS_HTTP_200_EXACT_SHA",
       "scope": "Public HTTPS, gh-pages, and the offline preview deliver byte-identical HTML.",
       "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
-      "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47397491054",
+      "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085",
       "liveContentType": "text/html; charset=utf-8",
-      "liveBytes": 584409
+      "liveBytes": 595611
     },
     "publicVisual50": {
       "sourceSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
@@ -89,6 +89,14 @@
       "issues": 0,
       "humanUXSignoff": "PENDING",
       "scope": "Actual public GitHub Pages browser at desktop 1366x900/mobile 390x844; QA script on PR #54 not merged at checkpoint"
+    },
+    "sharedTableInterface": {
+      "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+      "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/71",
+      "mobileRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233077",
+      "games": 50,
+      "ownerApproved": true,
+      "scope": "Shared Web interface, including corner scoreboards and seat counters"
     }
   },
   "summary": {
@@ -115,7 +123,7 @@
       "number": 33,
       "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/33",
       "title": "Confirm current public GitHub Pages URL and complete human review",
-      "status": "LIVE_HTTPS_RECHECK_PENDING_PR_53"
+      "status": "PUBLIC_HTTPS_VERIFIED_OWNER_REVIEW_PENDING"
     },
     {
       "number": 49,
@@ -126,11 +134,11 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game03_mobile_candidate_owner_ux_pending",
+    "kind": "game03_published_web_owner_review_pending",
     "game": 3,
-    "description": "Syrian 41 is closed for offline Web after owner approval. The 400 mobile bidding fix is in draft PR #70 with real Chromium and Edge evidence.",
-    "secondary": "Review bid targets and scrollable hand on a phone, then save and resume a round on the owner device.",
-    "firstStepNextChat": "Read the results for PR #70 and record the owner decision on the 400 interface before advancing to the next game."
+    "description": "Game03 is published and its rules and browser checks are green. The owner review for Game03 is the current step.",
+    "secondary": "Try a bid on a phone, check the seat counter and score, reopen the page and resume the same round.",
+    "firstStepNextChat": "Record the owner decision for the published 400 game, then continue with Game04 Trix Complex."
   },
   "constraints": [
     "Web HTML/local first",
@@ -154,30 +162,30 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
-    "runtimeSha": "3e6bdbd677ccfc8db83d95b145dde73b2b64e8b4",
-    "description": "Latest tested and GitHub-published M1 Web HTML after PR #51 backup/mobile Settings and PR #52 Solitaire terminal undo regression. 1303/1303 general tests pass; public live HTTPS independently pending PR #53.",
+    "sha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+    "runtimeSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+    "description": "Published M1 Web HTML with the shared table layout, player counters and scoreboards from PR #71. Public HTML matches the tested build.",
     "game50": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827737421",
-      "passing": 48,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233510",
+      "passing": 51,
       "chromium": "SUCCESS",
       "edge": "SUCCESS"
     },
     "persistence": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46827391211",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233139",
       "passing": 138
     },
     "webPreview": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837963239"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085"
     },
     "general": {
       "status": "SUCCESS",
-      "passing": 1303,
-      "total": 1303,
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46837970746"
+      "passing": 1431,
+      "total": 1431,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411244817"
     }
   },
   "latestGameDevelopment": {
@@ -430,13 +438,21 @@
   "latestGame03Work": {
     "game": 3,
     "status": "GAME03_OFFLINE_WEB_OWNER_REVIEW_PENDING",
-    "sourceSha": "433a45f0fbcf51e17a4e8c815875b2656b4e5919",
-    "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/70",
-    "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47398318217",
+    "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+    "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/71",
+    "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233174",
+    "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085",
+    "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
     "localChromium": "PASS",
     "localEdge": "PASS",
     "responsiveWidths": 15,
     "completeMatchesPerBrowser": 3,
+    "independentSeededMatches": 50,
+    "publicUIWidths": [
+      320,
+      1366
+    ],
+    "publicNativeSaveResume": "PASS_CHROMIUM_AND_EDGE",
     "ownerAccepted": false
   }
 }
