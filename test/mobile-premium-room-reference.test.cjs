@@ -52,3 +52,23 @@ test('original iPhone reference look stays scoped to 650px and preserves card ac
  assert.match(css,/\.mobile-opponent-fan--2/);
  assert.match(css,/pointer-events:none/);
 });
+
+test('desktop layout is protected: shared visual skin contains paint properties only',()=>{
+ const css=fs.readFileSync(path.join(__dirname,'../src/styles.css'),'utf8');
+ const from=css.indexOf('/* Shared visual materials v1:');
+ const to=css.indexOf('/* Reference-inspired original mobile card room',from);
+ assert.ok(from>=0&&to>from,'missing distinct shared/mobile skin boundaries');
+ const shared=css.slice(from,to);
+ assert.match(shared,/body\[data-page="game"\] \.mobile-premium-table \.felt-table/);
+ assert.match(shared,/\.syrian-trick-badge\.is-met/);
+ // This block is allowed to polish colors, surfaces, borders, focus rings and
+ // shadows but cannot move/resize seats, hands, toolbars or tables on desktop.
+ const declarations=[...shared.matchAll(/(?:^|[;{\n])\s*([a-z-]+)\s*:/g)].map(m=>m[1]);
+ const forbidden=/^(?:width|height|min-width|min-height|max-width|max-height|left|right|top|bottom|inset|padding(?:-.+)?|margin(?:-.+)?|position|display|grid(?:-.+)?|flex(?:-.+)?|gap|transform|translate|rotate|scale|overflow(?:-.+)?|font-size|line-height|align(?:-.+)?|justify(?:-.+)?|z-index)$/;
+ assert.deepEqual(declarations.filter(p=>forbidden.test(p)),[],
+   'Shared desktop paint must never alter table or player geometry');
+ const mobile=css.slice(to);
+ assert.match(mobile,/@media\(max-width:650px\)/);
+ assert.match(mobile,/\.mobile-premium-table \.felt-table/);
+ assert.match(css,/\.mobile-room-name,\.mobile-opponent-fan\{display:none\}/);
+});
