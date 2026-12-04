@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.4.0",
+  "brainVersion": "0.5.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,7 +15,7 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "github-ci-live-scout-proposal-engine-and-isolated-smoke-evaluation",
+    "mode": "github-ci-live-scout-proposal-engine-and-mock-model-isolated-patch-validation",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
@@ -23,7 +23,9 @@
     "ownerGateInstalled": true,
     "proposalEngineInstalled": true,
     "disposableExperimentRunnerInstalled": true,
-    "automatedPatchGeneratorInstalled": false
+    "automatedPatchGeneratorInstalled": false,
+    "mockModelPipelineInstalled": true,
+    "externalModelConnected": false
   },
-  "notes": "Owner defines product goals and preferences within law and platform safeguards. V0.4 can test a candidate in a disposable no-network Docker CI job, but cannot generate repairs with AI, write to GitHub, create PRs, merge, deploy, or operate permanently."
+  "notes": "V0.5 mock model candidate -> schema validation -> Docker-only disposable tests succeeds. No external LLM, billed API, real autonomous repair generation, GitHub writer, PR creation, merge, deploy or always-on server is installed. Product instructions originate with the owner subject to applicable law and platform safeguards."
 }
