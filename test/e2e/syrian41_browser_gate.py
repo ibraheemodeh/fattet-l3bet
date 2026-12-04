@@ -366,7 +366,7 @@ def check_syrian_controls(browser,html):
     assert page.evaluate("__qa.active.state.dealer") == 3, 'Seed must give human the first bid'
     assert page.evaluate("__qa.active.state.turn") == 0, 'Human bidding controls must be visible'
     metrics=[]
-    for width in WIDTHS:
+    for width in sorted([*WIDTHS,361,376,440]):
         page.set_viewport_size({'width':width,'height':max(700,width)})
         d=page.evaluate("""() => {
           const bids=[...document.querySelectorAll('[data-individual-bid]')];
@@ -387,6 +387,8 @@ def check_syrian_controls(browser,html):
             &&Math.min(x.bottom,y.bottom)-Math.max(x.top,y.top)>1;
           const hudTouchesCounter=h.some(r=>pr.some(v=>intersects(r,v)));
           const bidTouchesSeat=b.some(r=>[...pr,...nr].some(v=>intersects(r,v)));
+          const statusRect=document.querySelector('.table-status')?.getBoundingClientRect();
+          const bidTouchesStatus=!!statusRect&&b.some(r=>intersects(r,statusRect));
           const obstructed=[];
           bids.forEach((button,i)=>[...pills,...playerNames].forEach((seat,j)=>{
             if(intersects(b[i],[...pr,...nr][j])){
@@ -400,7 +402,7 @@ def check_syrian_controls(browser,html):
           const seats=[...scoreboard.querySelectorAll(':scope > span')];
           const seatRects=seats.map(x=>x.getBoundingClientRect());
           const labelSizes=seats.map(x=>Number.parseFloat(getComputedStyle(x).fontSize));
-          const gridCols=getComputedStyle(scoreboard).gridTemplateColumns.trim().split(/\s+/).filter(Boolean).length;
+          const gridCols=getComputedStyle(scoreboard).gridTemplateColumns.trim().split(/\\s+/).filter(Boolean).length;
           return {
              scoreCount:seats.length,scoreVisible:seen(seatRects),
              scoreOverlap:clashes(seatRects),
@@ -413,7 +415,7 @@ def check_syrian_controls(browser,html):
              minWidth:Math.round(Math.min(...b.map(r=>r.width))*10)/10,
              minHeight:Math.round(Math.min(...b.map(r=>r.height))*10)/10,
              bidOverlap:clashes(b),hudOverlap:clashes(h),
-             hudTouchesCounter,bidTouchesSeat,obstructed,
+             hudTouchesCounter,bidTouchesSeat,bidTouchesStatus,obstructed,
              scroll:document.documentElement.scrollWidth
           };
         }""")
@@ -425,8 +427,9 @@ def check_syrian_controls(browser,html):
         assert d['scoreMinLabelSize']>=12, f'Syrian score labels unreadably small at {width}: {d}'
         if width<=650:
             assert d['scoreGridColumns']==2, f'Syrian phone scoreboard not two columns at {width}: {d}'
-        if width<=360:
-            assert d['bidGridColumns']==3, f'Syrian 320px bidding must use 3 complete columns: {d}'
+            assert not d['bidTouchesStatus'], f'Syrian phone bids obstruct the table status at {width}: {d}'
+        if width<=375:
+            assert d['bidGridColumns']==3, f'Syrian narrow bidding must use 3 complete columns at {width}: {d}'
         assert d['visibleBids'] and d['visibleHud'], f'Clipped HUD/bid controls at {width}: {d}'
         assert d['minWidth']>=44 and d['minHeight']>=44, f'Tiny Syrian touch target at {width}: {d}'
         assert not d['bidOverlap'] and not d['hudOverlap'], f'Overlapping Syrian controls at {width}: {d}'
@@ -436,13 +439,15 @@ def check_syrian_controls(browser,html):
         metrics.append({'width':width,'minBidWidth':d['minWidth']})
     page.set_viewport_size({'width':390,'height':780})
     save_ux_snapshot(page,'pending-bid',390)
-    page.locator('[data-individual-bid="5"]').click()
+    page.set_viewport_size({'width':320,'height':700})
+    save_ux_snapshot(page,'pending-bid',320)
+    page.locator('[data-individual-bid="13"]').click()
     actual=page.evaluate("""() => {
        const s=__qa.active.state;
        return {bid:s.bids[0],sum:s.bids.reduce((a,b)=>a+(b||0),0),
           label:document.querySelector('[data-syrian41-hud="bids"]').textContent};
     }""")
-    assert actual['bid']==5 and str(actual['sum'])+' / ١١' in actual['label'], f'HUD failed to update after bid: {actual}'
+    assert actual['bid']==13 and str(actual['sum'])+' / ١١' in actual['label'], f'HUD failed to update after bid: {actual}'
     assert not errors,errors
     page.close()
     return metrics
@@ -610,6 +615,8 @@ def main():
         browser=p.chromium.launch(**options)
         try:
             page,errors=new_page(browser,html,seed=817)
+            # A pending bot callback would rerender the page during the reload below.
+            page.evaluate('__qa.clearPending()')
             check_widths(page)
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active")
             page.set_content(html,wait_until='load')
