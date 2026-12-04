@@ -94,3 +94,10 @@ test('owner review cycle may not rewrite enforcement files',()=>{
   assert.equal(validateCandidate(candidate,SHA).ok,false,path);
  }
 });
+
+test('untrusted repair proposals cannot modify priority planner or tasks CLI',()=>{
+ for(const path of ['brain/core/task-board.cjs','brain/bin/tasks.cjs']){
+  const candidate={...base,changes:[{...base.changes[0],path}]};
+  assert.equal(validateCandidate(candidate,SHA).ok,false,path);
+ }
+});
