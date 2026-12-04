@@ -2182,3 +2182,141 @@ body[data-page="game"] .game-toolbar .individual-scores small.table-progress[dat
     touch-action:manipulation;
   }
 }
+
+/* The match tally occupies the upper-left of the game header. */
+body[data-page="game"] .game-toolbar>.scoreboard {
+  order:2;
+  align-self:flex-start;
+  display:grid;
+  gap:4px;
+  min-inline-size:0;
+  margin-inline-start:auto;
+  padding:5px 8px;
+  border:1px solid var(--table-outline);
+  border-radius:10px;
+}
+body[data-page="game"] .game-toolbar>.table-tools {
+  order:1;
+}
+.scoreboard-label {
+  color:#47554d;
+  text-align:left;
+  font-size:11px;
+  font-weight:750;
+  line-height:1.2;
+}
+.scoreboard-values {
+  display:flex;
+  align-items:stretch;
+  justify-content:flex-end;
+  gap:6px;
+  min-inline-size:0;
+}
+.scoreboard-values .score-team {
+  flex:1 1 0;
+  min-inline-size:0;
+}
+.scoreboard-values .penalty-team .individual-scores {
+  display:grid;
+  grid-template-columns:1fr;
+  gap:2px;
+}
+.scoreboard-values .penalty-team .individual-scores b {
+  display:inline;
+  font:inherit;
+  font-weight:700;
+}
+
+.player-counter {
+  display:inline-grid;
+  justify-items:center;
+  gap:2px;
+  min-inline-size:0;
+  max-inline-size:100%;
+  text-align:center;
+  font-variant-numeric:tabular-nums;
+}
+.player-counter small {
+  color:inherit;
+  font-size:9px;
+  line-height:1.15;
+  overflow-wrap:anywhere;
+}
+.player-counter strong {
+  font-size:13px;
+  line-height:1.15;
+  white-space:nowrap;
+}
+.player-details:has(.player-counter) {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-inline-size:0;
+}
+.felt-table :is(.player-1,.player-3) .player-details:has(.player-counter) {
+  flex-direction:column;
+}
+.seat-chip .player-counter {
+  flex:0 0 auto;
+  margin-inline-start:auto;
+}
+.basra-opponent .player-counter {
+  margin-inline-start:auto;
+}
+
+@media(max-width:650px) {
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar {
+    grid-template-columns:minmax(0,1fr) min(56%,224px);
+    grid-template-areas:"back scores" "room scores" "tools tools";
+    align-items:start;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.ghost {
+    grid-area:back;
+    justify-self:start;
+  }
+  body[data-page="game"]:has(.game-toolbar) .mobile-room-name {
+    grid-area:room;
+    align-self:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.scoreboard {
+    grid-area:scores;
+    justify-self:end;
+    box-sizing:border-box;
+    width:100%;
+    min-width:0;
+    margin:0;
+    background:#1d2621;
+  }
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar>.table-tools {
+    grid-area:tools;
+  }
+  .scoreboard-label {
+    color:#f3dfb9;
+  }
+  .scoreboard-values .score-team small {
+    overflow-wrap:anywhere;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores {
+    gap:4px;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .individual-scores>span {
+    min-height:0;
+    padding:3px 4px;
+    line-height:1.2;
+  }
+  body[data-page="game"] .game-toolbar .scoreboard .penalty-team .individual-scores {
+    grid-template-columns:1fr;
+  }
+  .seat-chip {
+    flex-wrap:wrap;
+  }
+  .seat-chip .player-counter {
+    margin-inline-start:0;
+  }
+  .felt-table :is(.player-1,.player-3) .player-counter {
+    padding-inline:3px;
+    max-inline-size:47px;
+  }
+}

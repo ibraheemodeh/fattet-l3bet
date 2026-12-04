@@ -71,11 +71,30 @@ test('Trick badges use individual, partnership and exact-bid scoring',()=>{
  const h=harness();
  const reached=selector=>[...h.document.querySelectorAll(selector)].map(e=>e.dataset.met);
  h.eval("createGame('400');active.state.bids=[5,3,4,2];active.state.tricks=[2,3,3,5];render()");
- assert.deepEqual(reached('.scoreboard .table-progress'),['false','true','false','true']);
+ assert.deepEqual(reached('.felt-table .player [data-seat-counter]'),['false','true','false','true']);
  h.eval("createGame('egyptian');active.state.bidder=2;active.state.bid=7;active.state.taken=[2,1,5,0];render()");
  assert.deepEqual(reached('.seat-chip .table-progress'),['true','false','true','false']);
  h.eval("createGame('estimation');active.state.bids=[2,2,4,5];active.state.taken=[2,3,3,5];active.state.phase='roundEnd';render()");
  assert.deepEqual(reached('.seat-chip .table-progress'),['true','false','false','true']);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Corner scoreboard shows team or personal totals and keeps round progress by the seat',()=>{
+ const h=harness();
+ const scores=selector=>[...h.document.querySelectorAll(selector)].map(e=>Number(e.textContent));
+ h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];render()");
+ const board=h.document.querySelector('.game-toolbar .scoreboard[aria-labelledby="scoreboard-label"]');
+ assert.equal(board.querySelector('#scoreboard-label').textContent,'النتيجة');
+ assert.deepEqual(scores('.scoreboard .score-team > b'),[42,-3]);
+ assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
+ h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
+ assert.deepEqual(scores('.scoreboard .individual-scores > span > b'),[7,3,4,-2]);
+ assert.equal(h.document.querySelectorAll('.felt-table [data-seat-counter]').length,4);
+ h.eval("createGame('leekha');active.state.scores=[9,2,7,4];render()");
+ assert.deepEqual(scores('.scoreboard .score-team > b'),[16,6]);
+ assert.deepEqual(scores('.scoreboard .individual-scores b'),[9,7,2,4]);
+ h.eval("createGame('kout6');active.state.taken=[2,1,2,0,3,0];active.state.bidder=4;active.state.bid=7;render()");
+ assert.equal(h.document.querySelector('.seat-chip [data-seat-counter="4"] strong').textContent,'7 / 7');
  assert.deepEqual(h.errors,[]);
 });
 

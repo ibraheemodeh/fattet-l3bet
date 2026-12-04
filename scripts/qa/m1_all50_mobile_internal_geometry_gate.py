@@ -41,6 +41,8 @@ def inspect(page):
   const solCards=[...document.querySelectorAll('.solitaire-board .sol-columns .playing-card,.solitaire-board .sol-columns .card-back')];
   const solRects=solCards.map(rect);
   const toolbar=[...document.querySelectorAll('.game-toolbar button')].map(rect);
+  const header=rect(document.querySelector('.game-toolbar'));
+  const scoreboard=rect(document.querySelector('.game-toolbar>.scoreboard'));
   const roomTitle=document.querySelector('.mobile-room-name');
   const hand=document.querySelector('[data-table-hand]');
   let handReachable=true;
@@ -61,6 +63,8 @@ def inspect(page):
     play:!!play&&rect(play).w>0&&rect(play).h>0,
     main:!!main&&rect(main).w>0,
     themeControl:!!document.querySelector('.game-toolbar [data-action="room-themes"]'),
+    leftScoreboard:!!scoreboard&&scoreboard.w>0&&scoreboard.x>=header.x-.5
+       &&scoreboard.x-header.x<=14&&scoreboard.y-header.y>=0&&scoreboard.y-header.y<=18,
     toolbarTargets:toolbar.every(r=>r.w>=44&&r.h>=44&&r.x>=-.5&&r.right<=innerWidth+.5),
     roomTitleVisible:!!roomTitle&&roomTitle.clientWidth>0&&roomTitle.scrollWidth<=roomTitle.clientWidth+1,
     handReachable,
@@ -127,6 +131,7 @@ def main():
         assert abs(st['scrollY'])<=1 and st['navTop'] is not None and abs(st['navTop'])<=2,(game,name,'misplaced navigation',st)
         assert not st['titleOverlapsNav'],(game,name,'navigation hides game title',st)
         assert st['themeControl'] and st['toolbarTargets'] and st['roomTitleVisible'],(game,name,'table header or touch controls clipped',st)
+        assert st['leftScoreboard'],(game,name,'scoreboard missing from the upper-left corner',st)
         assert st['handReachable'],(game,name,'first or last card in the hand cannot be reached',st)
         if game in ('chess','dama'):
          assert st['board'] and st['boardSquares']==64,(game,name,'missing board cells',st)
@@ -157,7 +162,7 @@ def main():
        assert page.locator('body').get_attribute('data-room-theme')=='2',(game,'room theme did not switch')
        assert toolbar.evaluate('(el)=>getComputedStyle(el).backgroundImage')!=initial_paint,(game,'room theme did not repaint toolbar')
        themed=inspect(page)
-       assert themed['active']==game and themed['scrollWidth']<=themed['viewport']+2 and themed['toolbarTargets'],(game,'second theme changed table usability',themed)
+       assert themed['active']==game and themed['scrollWidth']<=themed['viewport']+2 and themed['toolbarTargets'] and themed['leftScoreboard'],(game,'second theme changed table usability',themed)
        assert not errors[old:],(game,'JavaScript errors',errors[old:])
        report['games'].append(row)
        print('M1 MOBILE',i,'/ 50',game,'PASS x2',flush=True)

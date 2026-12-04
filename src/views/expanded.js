@@ -1,10 +1,20 @@
 (function(root){'use strict';
 const supported=['auction','baloot','penalties','rummy','concan','oono','tonj','deal','dama','backgammon','race','ronda'];
 const phases={auction:'المزايدة',dash:'إعلان الداش',estimate:'توقّع لماتك',trump:'اختيار الطرنيب',buy:'شراء اللعب',confirm:'تثبيت الشراء',double:'المضاعفة',declare:'الإعلانات',exchange:'تبادل ثلاث أوراق',draw:'اسحب لتبدأ دورك',meld:'نزّل أو ركّب ثم ارمِ',discardFirst:'ارمِ الورقة الزائدة',offer:'الورقة المعروضة',discard:'اختار ورقة للرمي',color:'اختار اللون',respond:'ردّ على الطلب',placePayment:'اختر لون الأرض التي استلمتها',pay:'ادفع من ممتلكاتك',action:'حتى ثلاث حركات',roll:'ارمِ النرد',move:'اختار حركة',play:'اللعب',collect:'جمع اللمة',over:'انتهت المباراة',roundEnd:'انتهت الجولة'};
-function trickProgress(s,p){
- if(!Array.isArray(s.taken))return '';
+function playerProgress(s,p,E,seatCounter){
+ if(!Array.isArray(s.taken)){
+  if(s.kind==='race'){
+   const arrived=s.positions[p].filter(r=>s.jack?r>=E.home(s):r===E.finish(s)).length;
+   return seatCounter(p,s.jack?'قطع آمنة':'قطع وصلت',arrived);
+  }
+  if(s.kind==='dama')return seatCounter(p,'أحجار',s.board.filter(piece=>piece?.p===p).length);
+  if(s.hands?.[p])return seatCounter(p,'أوراق',s.hands[p].length);
+  if(s.off)return seatCounter(p,'خارج اللوح',s.off[p]);
+  if(s.stocks?.[p])return seatCounter(p,'أوراق المخزون',s.stocks[p].length);
+  return '';
+ }
  const team=s.kind==='baloot'||(s.kind==='auction'&&s.partner);
- const taken=s.kind==='baloot'?s.taken[p%2]:team?s.taken[p]+s.taken[(p+2)%4]:s.taken[p];
+ const taken=s.kind==='baloot'?s.taken[p%2]:team?s.taken.reduce((sum,n,i)=>i%2===p%2?sum+n:sum,0):s.taken[p];
  if(!Number.isInteger(taken))return '';
  const exact=s.variant==='estimation';
  const hasContract=s.kind==='auction'&&Number.isInteger(s.bidder)&&(team?p%2===s.bidder%2:p===s.bidder);
@@ -12,13 +22,14 @@ function trickProgress(s,p){
  const target=Number.isInteger(bid)&&bid>=(exact?0:1)?bid:null;
  const finished=['roundEnd','over'].includes(s.phase);
  const met=target!==null&&(exact?finished&&taken===target:taken>=target);
- return `<output class="table-progress" data-met="${met}">${team?'لمات الفريق':'لمات'} ${taken}${target===null?'':' / طلب '+target}</output>`;
+ const label=team?'لمات الفريق':'لمات';
+ return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met);
 }
-function render(s,h){const {esc,name,card,E,selection,tableHandAttrs}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
+function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;
  const cards=(a,interactive=false,ownHand=false)=>`<div class="more-cards" ${ownHand?tableHandAttrs():''}>${(a||[]).map(c=>card(c,{disabled:!interactive||s.turn!==0,selected:sel.includes(c.id)||selection===c.id,attr:interactive?`data-more-card="${c.id}"`:''})).join('')}</div>`;
  const ludoSeats=s.kind==='race'&&!s.jack&&s.players===2?[0,2]:s.kind==='race'&&!s.jack&&s.players===3?[0,1,2]:[0,1,2,3];
- const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b><small>${s.hands?s.hands[p].length+' أوراق':s.off?s.off[p]+' خارج اللوح':''}</small>${trickProgress(s,p)}</div>`).join('');
+ const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b>${playerProgress(s,p,E,seatCounter)}</div>`).join('');
  let options=s.turn===0?(E.choices?.(s,0)||[]):[];
  if(s.phase!=='placePayment'&&typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
  const choices=()=>`<div class="action-grid" aria-label="الحركات المتاحة">${options.map(x=>btn(x.label,`data-game-choice="${esc(x.id)}"`,false,'choice-button')).join('')}</div>`;
