@@ -166,6 +166,9 @@ def check_game_controls(page, width):
 
 
 def check_tarneeb_counter_layout(page, width):
+    if page.locator('body').get_attribute('data-page') == 'game':
+        page.locator('.game-toolbar > [data-page="home"]').click()
+        wait_for_view(page, 'home')
     navigate(page, 'library')
     page.locator('[data-launch="tarneeb"]').first.click()
     wait_for_view(page, 'game')
