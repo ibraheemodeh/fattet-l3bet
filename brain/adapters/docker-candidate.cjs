@@ -33,7 +33,8 @@ function evaluateInDocker({repoRoot,sourceSha,candidate,run=spawnSync}={}){
   if(process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
   const result=run('docker',args,{cwd:root,env,encoding:'utf8',
    shell:false,timeout:240000,maxBuffer:256*1024});
-  if(result?.error||result?.signal||result?.status!==0)
+  // Exit 1 means failed regression tests with a valid JSON report; keep it as BLOCKED.
+  if(result?.error||result?.signal||![0,1].includes(result?.status))
    throw Error('Docker sandbox failed or timed out (no candidate approved)');
   let report;
   try{report=JSON.parse(result.stdout);}catch{throw Error('Docker sandbox returned invalid report JSON');}
@@ -41,6 +42,8 @@ function evaluateInDocker({repoRoot,sourceSha,candidate,run=spawnSync}={}){
   if(report?.schemaVersion!==1||report.mode!=='disposable-experiment-only'||
    report.sourceSha!==sourceSha||
    !['PASS','FAIL'].includes(report.status)||
+   (result.status===0&&report.status!=='PASS')||
+   (result.status===1&&report.status!=='FAIL')||
    !Number.isInteger(report.testedFiles)||report.testedFiles<1||
    report.sourceWorkspaceChanged!==false||report.codePushed!==false||report.prCreated!==false||
    JSON.stringify(report.changedPaths)!==JSON.stringify(paths))
