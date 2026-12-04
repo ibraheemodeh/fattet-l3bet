@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.1.0",
+  "brainVersion": "0.2.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,10 +15,11 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "manual-and-github-ci",
+    "mode": "manual-github-ci-with-readonly-live-scout",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
-    "alwaysOnServerInstalled": false
+    "alwaysOnServerInstalled": false,
+    "githubReadOnlyScoutInstalled": true
   },
-  "notes": "Public operational memory only. No passwords, keys, financial or private user data. This branch does not auto-sync from game development."
+  "notes": "Public operational memory only. No credentials or personal data. Brain now has a GET-only GitHub scout invoked manually or on branch push; no AI worker, write executor, auto-sync or always-on server."
 }
