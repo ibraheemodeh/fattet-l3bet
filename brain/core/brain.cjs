@@ -70,7 +70,7 @@ function authorize(m,action){
   const target=action.branch;
   const filename=action.path;
   if(target!==m.policy.writeBranch)return {allowed:false,reason:'protected branch'};
-  if(typeof filename!=='string'||!filename.startsWith('brain/')||filename.includes('..')||filename.includes('\\'))return {allowed:false,reason:'write target outside brain/'};
+  if(typeof filename!=='string'||!filename.startsWith('brain/')||filename.includes('..')||filename.includes('\\')||/[\x00-\x1f\x7f]/.test(filename))return {allowed:false,reason:'write target outside brain/'};
  }
  return {allowed:true,reason:'permitted in isolated Brain scope only'};
 }
