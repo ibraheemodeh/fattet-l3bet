@@ -1995,3 +1995,29 @@ body[data-page="game"][data-room-theme="1"] .mobile-premium-table~.hand>.playing
     border-color:#79978c99;
   }
 }
+
+
+/* Mobile theme-switcher regression fix (390px Arabic room title).
+   Keep the full name on its own line with a home control, while preserving
+   44px theme/pause/rules/restart tap targets. Desktop remains untouched. */
+@media(max-width:650px){
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar{
+    grid-template-columns:44px minmax(0,1fr);
+    grid-template-areas:"back room" "tools tools" "scores scores";
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:5px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .table-tools .icon-button{
+    min-width:44px;
+    height:44px;
+    min-height:44px;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .game-toolbar .room-theme-button{
+    min-width:64px;
+    padding-inline:7px;
+  }
+}
