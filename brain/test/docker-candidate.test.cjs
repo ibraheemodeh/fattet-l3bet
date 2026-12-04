@@ -73,3 +73,18 @@ test('rejects stale candidate SHA before invoking Docker',()=>{
   assert.equal(executed,false);
  });
 });
+
+test('failed regressions return BLOCKED evidence instead of unparseable failure',()=>{
+ fixture(root=>{
+  const candidate=selfTestCandidate(SHA);
+  const report=evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,
+   run:()=>({status:1,signal:null,stdout:JSON.stringify({
+    schemaVersion:1,mode:'disposable-experiment-only',sourceSha:SHA,
+    changedPaths:candidate.changes.map(c=>c.path),testedFiles:12,status:'FAIL',
+    sourceWorkspaceChanged:false,codePushed:false,prCreated:false
+   }),stderr:'Regression failed'})});
+  assert.equal(report.status,'FAIL');
+  assert.equal(report.ownerApproved,false);
+  assert.equal(report.codePushed,false);
+ });
+});
