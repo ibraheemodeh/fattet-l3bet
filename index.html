@@ -3286,6 +3286,36 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
     font-size:8px;
   }
 }
+
+/* Game navigation: the compact desktop rail is icon-only. Historical rules
+   gave BOTH .nav-icon and .nav-label a 23px font inside a 72px rail, leaking
+   the Arabic names into the playable desktop surface. Buttons retain their
+   explicit aria-label so hiding the visual copy does not hide the action. */
+@media (min-width:651px) {
+  body[data-page="game"] .app-sidebar .nav-item > .nav-label {
+    display:none;
+  }
+  body[data-page="game"] .app-sidebar .nav-item > .nav-icon {
+    font-size:23px;
+    line-height:1;
+  }
+}
+@media (max-width:650px) {
+  body[data-page="game"] .app-sidebar .nav-item > .nav-label {
+    display:block;
+    max-width:100%;
+    min-width:0;
+    font-size:clamp(8px, 1.8vw, 10px);
+    line-height:1.15;
+    white-space:nowrap;
+    overflow:hidden;
+    text-overflow:ellipsis;
+  }
+  body[data-page="game"] .app-sidebar .nav-item > .nav-icon {
+    font-size:18px;
+    line-height:1;
+  }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
