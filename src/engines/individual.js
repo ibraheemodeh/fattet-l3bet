@@ -106,11 +106,11 @@ function validSaved(s){
  if(['roundEnd','over'].includes(s.phase)){
   if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
  }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
- const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
+ const decision=decideWinner(s);
  if(s.phase==='over'){
-  if(!qualifying.length||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(qualifying.length===2?[0,1,2,3]:[qualifying[0],qualifying[0]+2]))return false;
-  if(!!s.draw!==(qualifying.length===2))return false;
- }else if(qualifying.length)return false;
+  if(!decision.qualifying.length||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(decision.winners))return false;
+  if(!!s.draw!==decision.draw)return false;
+ }else if(decision.qualifying.length)return false;
  return true;
  }catch{return false;}
 }
@@ -140,12 +140,26 @@ function play(s,p,id){
  if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;
 }
 function points(s,p){const n=s.bids[p];if(s.variant!=='400'||n<=4)return n;if(n<=6)return s.scores[p]>=30?n:n*2;if(n<=8)return n*2;return n===9?27:40;}
+// Owner-approved 400 exception: if both teams qualify in the same round,
+// the higher aggregate score wins. An exact aggregate tie is still unresolved.
+// Do not silently apply this local 400 ruling to Syrian 41.
+function decideWinner(s){
+ const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
+ if(!qualifying.length)return {qualifying,winners:[],draw:false};
+ if(qualifying.length===1)return {qualifying,winners:[qualifying[0],qualifying[0]+2],draw:false};
+ if(s.variant==='400'){
+  const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
+  if(a!==b){const team=a>b?0:1;return {qualifying,winners:[team,team+2],draw:false};}
+ }
+ return {qualifying,winners:[0,1,2,3],draw:true};
+}
 function scoreRound(s){
  const delta=s.bids.map((n,p)=>points(s,p)*(s.tricks[p]>=n?1:-1));s.scores=s.scores.map((n,p)=>n+delta[p]);
  s.history.push({round:s.round,bids:[...s.bids],tricks:[...s.tricks],delta,scores:[...s.scores]});
- const teams=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
- s.phase=teams.length?'over':'roundEnd';
- if(teams.length===2){s.draw=true;s.winners=[0,1,2,3];}else if(teams.length)s.winners=[teams[0],teams[0]+2];return s;
+ const result=decideWinner(s);
+ s.phase=result.qualifying.length?'over':'roundEnd';
+ if(result.qualifying.length){s.draw=result.draw;s.winners=result.winners;}
+ return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){
