@@ -3340,3 +3340,21 @@ body[data-page="game"][data-active-game="400"] .game400-pending-rule {
   color:#694913;
   border:1px solid #d9b16b;
 }
+
+/* Owner-approved 400 tiebreak: show both team totals at the finished table. */
+body[data-page="game"][data-active-game="400"] .game400-decision-note {
+  max-width:42rem;
+  margin:10px auto 13px;
+  padding:10px 12px;
+  font-size:13px;
+  line-height:1.7;
+  color:#f3f7ee;
+  background:#224336;
+  border:1px solid #729a80;
+  border-radius:10px;
+}
+body[data-page="game"][data-active-game="400"] .game400-decision-note b {
+  font-variant-numeric:tabular-nums;
+  display:inline-block;
+  min-width:2ch;
+}
