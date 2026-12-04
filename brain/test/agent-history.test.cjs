@@ -28,7 +28,7 @@ test('persisted operational memory keeps source SHA, local report and no fake Gi
 test('never writes history inside a checkout or accepts spoofed evidence',()=>{
  const d=dir();
  try{
-  assert.throws(()=>saveOutcome({dataDir:d.repo,repoRoot:d.repo,outcome}),/outside repository/);
+  assert.throws(()=>saveOutcome({dataDir:d.repo,repoRoot:d.repo,outcome}),/inside repository/);
   const malicious={...outcome,status:'SUCCESS'};
   assert.throws(()=>saveOutcome({dataDir:d.root,repoRoot:d.repo,outcome:malicious}),/Invalid agent result/);
   assert.equal(readHistory(d.root).records.length,0);
