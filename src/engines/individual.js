@@ -182,5 +182,5 @@ function bot(s,rand){
  if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.tricks[p]>=s.bids[p],false,p).id);
  return s;
 }
-const api={create,deal,validSaved,minBid,minTotal,bid,legal,play,points,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
+const api={create,deal,validSaved,minBid,minTotal,bid,legal,play,points,decideWinner,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
