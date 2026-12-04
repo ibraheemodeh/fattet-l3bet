@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "branch": "brain/independent-lab",
+  "paidApiBudgetUsd": 0,
+  "maxJobsPerInvocation": 1,
+  "autoMerge": false,
+  "allowGameWrites": false,
+  "jobs": [
+    {
+      "id": "JOB-001",
+      "taskId": "BRIAN-008",
+      "targetPath": "brain/adapters/github-evidence.cjs",
+      "issue": "Audit GitHub CI evidence handling for a reproducible logic flaw and propose only the smallest defensible change preserving strict branch SHA validation.",
+      "enabled": true
+    }
+  ]
+}
