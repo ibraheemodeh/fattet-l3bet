@@ -38,6 +38,8 @@ test('one reviewed task runs model, validation, isolated tests and records no ap
  assert.equal(report.githubWrites,false);
  assert.equal(report.ownerApproved,false);
  assert.equal(report.changedPaths[0],path);
+ assert.equal(report.suggestedChanges[0].path,path);
+ assert.match(report.suggestedChanges[0].after,/Disposable Brian sandbox smoke test/);
 });
 test('test failures create a blocked report, not an accepted patch',async()=>{
  const m=setup('FAIL');
