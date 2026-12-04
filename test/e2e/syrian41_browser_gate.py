@@ -263,12 +263,25 @@ def check_reference_mobile_room(browser,html):
       const title=document.querySelector('.game-toolbar>.mobile-room-name');
       const room=document.querySelector('.mobile-premium-table');
       const playerCards=document.querySelectorAll('.mobile-premium-table~.hand [data-card]');
+      const royal=[...playerCards].filter(card=>card.classList.contains('card-royal'));
+      const clearRoyal=royal.every(card=>{
+        const face=card.querySelector('.royal-face');
+        const center=face?.querySelector('strong'),bottom=card.querySelector('.card-corner.bottom');
+        const crown=card.querySelector('.royal-crown'),suit=card.querySelector('.royal-suit');
+        const box=center?.getBoundingClientRect(),bounds=card.getBoundingClientRect();
+        return face&&center&&getComputedStyle(face).backgroundImage==='none'
+          &&getComputedStyle(crown).display==='none'&&getComputedStyle(suit).display==='none'
+          &&getComputedStyle(bottom).display==='none'&&getComputedStyle(center).fontSize==='22px'
+          &&box.left>=bounds.left&&box.right<=bounds.right&&box.top>=bounds.top&&box.bottom<=bounds.bottom;
+      });
       return {title:title?.textContent.trim(),fans:room?.querySelectorAll('.mobile-opponent-fan').length,
-        cards:playerCards.length,overflow:document.documentElement.scrollWidth>innerWidth,
+        cards:playerCards.length,royalCount:royal.length,clearRoyal,
+        overflow:document.documentElement.scrollWidth>innerWidth,
         panel:!!document.querySelector('.table-center')};
     }""")
     assert 'كمبلكس' in complex_view['title'] and complex_view['fans']==3 and complex_view['cards']==13, f'Complex Partnership layout missing: {complex_view}'
     assert complex_view['panel'] and not complex_view['overflow'],f'Complex Partnership room clipped on iPhone: {complex_view}'
+    assert complex_view['royalCount']>=1 and complex_view['clearRoyal'],f'Phone J/Q/K still show overlapping ornaments: {complex_view}'
     save_ux_snapshot(page,'iphone16-pro-max-complex-partner',440)
     details.append({'width':440,'height':956,'mode':'trix-complex-partner','opponentFans':complex_view['fans'],'handCards':complex_view['cards']})
     assert not errors,errors
