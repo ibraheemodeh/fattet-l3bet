@@ -45,6 +45,17 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         return
 
 
+def resume_after_reload(page):
+    """Support both the current #game deep-link auto-resume and legacy home Resume.
+    The stored state is compared before calling this helper in each test.
+    """
+    resume=page.locator('[data-action="resume"]').first
+    if resume.count():
+        resume.click()
+    else:
+        assert page.evaluate('location.hash')=='#game', 'Saved game did not restore its URL'
+        assert page.locator('.game-toolbar').is_visible(), 'Saved game did not restore its playable table'
+
 def state(page):
     return page.evaluate("""key => {
         const data = JSON.parse(localStorage.getItem(key) || 'null');
@@ -137,7 +148,7 @@ def main():
                                 localStorage.setItem(key,JSON.stringify(store));
                             }""", KEY)
                             page.reload(wait_until='domcontentloaded')
-                            page.locator('[data-action="resume"]').first.click()
+                            resume_after_reload(page)
                         start = state(page)
                         assert start is not None and start['variant'] == 'trix-complex'
                         assert len(start['hands']) == 4
@@ -229,7 +240,7 @@ def main():
                                     f'Native storage reload altered {phase} on human turn: '
                                     f'before={before[:250]} after={after[:250]}'
                                 )
-                                page.locator('[data-action="resume"]').first.click()
+                                resume_after_reload(page)
                                 reload_phases.add(phase)
                                 s = state(page)
                             shown = page.locator('.hand [data-card]').evaluate_all(
