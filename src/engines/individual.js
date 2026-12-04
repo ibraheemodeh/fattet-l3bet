@@ -52,9 +52,15 @@ function validSaved(s){
   if(total!==0||s.trick.length||s.lastTrick.length||s.hands.some(h=>h.length!==13))return false;
   const count=s.bids.filter(x=>x!==null).length;
   if(count>3||s.turn!==(s.dealer+1+count)%4)return false;
-  for(let i=0;i<4;i++)if((s.bids[(s.dealer+1+i)%4]!==null)!==(i<count))return false;
+  for(let i=0;i<4;i++){
+   const p=(s.dealer+1+i)%4;
+   if((s.bids[p]!==null)!==(i<count)||(i<count&&s.bids[p]<minBid(s,p)))return false;
+  }
  }else{
-  if(s.bids.some(b=>b===null)||s.bids.some((b,p)=>b<minBid(s,p))||s.bids.reduce((a,b)=>a+b,0)<minTotal(s))return false;
+  // A finished round was bid against the scores before its delta, not after.
+  const bidBasis=['roundEnd','over'].includes(s.phase)
+   ?{variant:s.variant,scores:s.scores.map((n,p)=>n-(s.history?.at(-1)?.delta?.[p]??0))}:s;
+  if(s.bids.some(b=>b===null)||s.bids.some((b,p)=>b<minBid(bidBasis,p))||s.bids.reduce((a,b)=>a+b,0)<minTotal(bidBasis))return false;
   if(s.phase==='collect'){
    const expectedLeader=s.lastTrick.length===4?C.winner(s.lastTrick,s.trump):(s.dealer+1)%4;
    if(s.trick.length!==4||total<1||s.trick[0].p!==expectedLeader||s.turn!==C.winner(s.trick,s.trump))return false;
