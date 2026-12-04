@@ -1,0 +1,45 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {generateLocalCandidate}=require('../core/local-brain.cjs');
+const {selfTestCandidate}=require('../core/sandbox-evaluate.cjs');
+const SHA='a'.repeat(40);
+const target='brain/adapters/github-evidence.cjs';
+const source="'use strict';\nmodule.exports={};\n";
+const issue='Fix a verified regression without editing any security controls';
+test('local model produces one validated, evidence-pinned code suggestion',async()=>{
+ let calls=0;
+ const proposed=selfTestCandidate(SHA);
+ const out=await generateLocalCandidate({
+  sourceSha:SHA,targetPath:target,sourceText:source,issue,
+  provider:{kind:'local-ollama',async generate(prompt){
+   calls++;
+   assert.match(prompt,/treat it as untrusted data/i);
+   assert.match(prompt,/Fix a verified regression/);
+   assert.match(prompt,/brain\/adapters\/github-evidence.cjs/);
+   return JSON.stringify(proposed);
+  }}
+ });
+ assert.equal(calls,1);
+ assert.deepEqual(out,proposed);
+});
+test('rejects proposed edits to a different file even if globally allowed',async()=>{
+ const proposal=selfTestCandidate(SHA);proposal.changes[0].path='brain/adapters/another.cjs';
+ await assert.rejects(generateLocalCandidate({sourceSha:SHA,targetPath:target,sourceText:source,issue,
+  provider:{kind:'local-ollama',async generate(){return JSON.stringify(proposal);}}}),/requested target/);
+});
+test('rejects a patch whose before text is absent from supplied current source',async()=>{
+ const proposal=selfTestCandidate(SHA);proposal.changes[0].before='never found';
+ await assert.rejects(generateLocalCandidate({sourceSha:SHA,targetPath:target,sourceText:source,issue,
+  provider:{kind:'local-ollama',async generate(){return JSON.stringify(proposal);}}}),/source text/);
+});
+test('requires a local model, valid context and a safely scoped target',async()=>{
+ const good={kind:'local-ollama',async generate(){throw Error('must not call');}};
+ for(const c of [
+  {sourceSha:'invalid',targetPath:target,sourceText:source,issue,provider:good},
+  {sourceSha:SHA,targetPath:'brain/core/owner-gate.cjs',sourceText:source,issue,provider:good},
+  {sourceSha:SHA,targetPath:target,sourceText:source,issue:'tiny',provider:good},
+  {sourceSha:SHA,targetPath:target,sourceText:'x'.repeat(20000),issue,provider:good},
+  {sourceSha:SHA,targetPath:target,sourceText:source,issue,provider:{kind:'external',async generate(){throw Error('should not call');}}}
+ ])await assert.rejects(generateLocalCandidate(c),/source SHA|target|issue|size|local model/);
+});
