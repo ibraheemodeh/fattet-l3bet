@@ -135,20 +135,13 @@ body[data-page=game] .table-tools .icon-button{min-width:44px;min-height:44px}
 }
 @media(prefers-reduced-motion:reduce){body[data-page=game] .playing-card{transition:none}}
 
-/* Phase 2: fast lobby, accessible favorites, clearer play feedback. */
-.library-game-item{position:relative;min-width:0}
-.library-game-item .game-card{width:100%;height:100%;text-align:inherit}
-.favorite-toggle{position:absolute;z-index:2;left:10px;top:10px;width:42px;height:42px;display:grid;place-items:center;border:1px solid #c7d4e2;background:#ffffffec;color:#72849a;border-radius:12px;font-size:26px;line-height:1;box-shadow:0 3px 10px #0b1d341a;transition:transform .18s,background .18s}
-.favorite-toggle:hover{transform:translateY(-2px) scale(1.04);background:#fff8df;color:#b47e20}
-.favorite-toggle.is-favorite{background:#fff1cc;color:#9a6711;border-color:#e6c88d}
-.favorite-toggle:focus-visible{outline:3px solid #d3a653;outline-offset:2px}
-.library-toolbar .tabs button{white-space:nowrap}
+/* Phase 2: clearer play feedback. */
 body[data-page=game] .table-tools [data-action=hint]{background:#fff5d6;border-color:#dab46d;color:#8a6319;font-size:20px}
 body[data-page=game] .playing-card.hinted{animation:legal-hint 1.15s ease-in-out infinite;box-shadow:0 0 0 3px #f6cf5b,0 9px 26px #b6862a77!important;z-index:80!important}
 @keyframes legal-hint{0%,100%{filter:brightness(1);transform:translateY(-5px)}50%{filter:brightness(1.15);transform:translateY(-15px)}}
 body[data-page=game] .game-toolbar .round-label{font-weight:700;font-size:clamp(12px,1vw,15px)}
 .game-card-body h3{overflow-wrap:anywhere}
-@media(max-width:750px){.library-toolbar .tabs{overflow-x:auto;max-width:100%;scrollbar-width:thin;justify-content:flex-start}.library-toolbar .tabs button{flex:0 0 auto}.favorite-toggle{width:38px;height:38px;font-size:23px}.game-grid{align-items:stretch}}
+@media(max-width:750px){.game-grid{align-items:stretch}}
 @media(prefers-reduced-motion:reduce){body[data-page=game] .playing-card.hinted{animation:none;transform:none}}
 
 /* Custom original vector-like royal face card motif; works offline without image assets. */
@@ -737,59 +730,6 @@ body[data-page="game"][data-active-game="spider"] .spider-scroll-hint{
     text-align:center;
   }
 }
-
-/* M1 library at 320px: two narrow square tiles clipped Arabic game names
-   and made the card subtitle unreadable. Use compact full-width rows only
-   on the smallest phones. Home and >=361px layouts stay unchanged. */
-@media (max-width:360px){
-  body[data-page="library"] .game-grid{
-    grid-template-columns:minmax(0,1fr);
-    gap:9px;
-  }
-  body[data-page="library"] .game-grid .game-card{
-    position:relative;
-    display:block;
-    min-width:0;
-    min-height:102px;
-    padding:0;
-    text-align:right;
-  }
-  body[data-page="library"] .game-grid .game-art{
-    position:absolute;
-    top:0;
-    right:0;
-    bottom:0;
-    height:100%;
-    min-height:102px;
-    width:94px;
-    border-radius:0;
-  }
-  body[data-page="library"] .game-grid .game-card-body{
-    position:relative;
-    display:block;
-    box-sizing:border-box;
-    min-width:0;
-    width:calc(100% - 94px);
-    margin-right:94px;
-    padding:11px 12px;
-  }
-  body[data-page="library"] .library-game-item>.favorite-toggle{
-    right:6px;
-    left:auto;
-    top:6px;
-  }
-  body[data-page="library"] .game-grid .card-title h3{
-    font-size:14px;
-    line-height:1.5;
-    overflow-wrap:anywhere;
-  }
-  body[data-page="library"] .game-grid .game-card p{
-    font-size:11px;
-    line-height:1.5;
-    overflow-wrap:anywhere;
-  }
-}
-
 
 /* Tarneeb GUI closure: readable bidding and unambiguous turn status.
  * This is scoped to Game 01, never affecting the other 49 game layouts.
@@ -2323,4 +2263,372 @@ body[data-page="game"] .game-toolbar>.table-tools {
     padding-inline:3px;
     max-inline-size:47px;
   }
+}
+
+/* Games library. Keep the artwork and text in separate grid tracks. */
+.library-intro {
+  --library-banner:url("assets/library-felt.webp");
+  position:relative;
+  isolation:isolate;
+  display:flex;
+  align-items:center;
+  min-height:166px;
+  padding:clamp(20px,4vw,40px);
+  overflow:hidden;
+  border:1px solid #233e2b;
+  border-radius:20px;
+  background:#11271c;
+  color:#fcf7ec;
+}
+.library-intro::before {
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  content:"";
+  background-image:linear-gradient(to left,#11271c 19%,#11271ced 39%,transparent 75%),var(--library-banner);
+  background-position:center,left 48%;
+  background-size:cover,70% auto;
+  background-repeat:no-repeat;
+}
+.library-intro-copy {
+  width:min(100%,430px);
+}
+.library-intro h2 {
+  margin:0 0 15px;
+  font-size:clamp(25px,3vw,39px);
+  line-height:1.22;
+  letter-spacing:-.02em;
+}
+.library-search {
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-height:47px;
+  padding-inline-start:12px;
+  border:1px solid #e6dac0;
+  border-radius:10px;
+  background:#fdfbf6;
+  color:#354339;
+}
+.library-search:focus-within {
+  outline:2px solid #dfbd7a;
+  outline-offset:3px;
+}
+.library-search-icon {
+  flex:none;
+  color:#4e6a58;
+  font-size:24px;
+  line-height:1;
+}
+.library-search input {
+  flex:1;
+  width:0;
+  min-width:0;
+  min-height:44px;
+  padding:0 3px 0 10px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  font-size:16px;
+}
+.library-search input::placeholder {color:#677168}
+.library-search input::-webkit-search-cancel-button {appearance:none}
+.library-search button {
+  flex:none;
+  width:44px;
+  height:44px;
+  border:0;
+  border-radius:9px;
+  background:transparent;
+  color:#365043;
+  font-size:21px;
+}
+.library-search button[hidden] {display:none}
+.library-search button:hover {background:#ebece1}
+.library-resume {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  min-height:48px;
+  margin-top:12px;
+  padding:6px 12px;
+  border:1px solid #d9dfd2;
+  border-radius:12px;
+  background:#fffef9;
+  color:#254735;
+  text-align:start;
+}
+.library-resume:hover {border-color:#798d79}
+.library-resume>span:first-child {font-size:19px}
+.library-resume strong {min-width:0;overflow-wrap:anywhere}
+.library-resume-action {
+  margin-inline-start:auto;
+  font-size:13px;
+  font-weight:700;
+}
+.library-filters {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-block:20px 17px;
+}
+.library-filters button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  min-width:44px;
+  min-height:44px;
+  padding:5px 12px;
+  border:1px solid #dbe2d8;
+  border-radius:10px;
+  background:#fffefa;
+  color:#37453a;
+  font-weight:700;
+}
+.library-filters button:hover {border-color:#7e9680}
+.library-filters button[aria-pressed="true"] {
+  border-color:#244e38;
+  background:#244e38;
+  color:#fffced;
+}
+.library-filter-count {
+  min-width:22px;
+  padding:2px 4px;
+  border-radius:6px;
+  background:#e9eee3;
+  color:#455748;
+  font-size:11px;
+  text-align:center;
+}
+.library-filters button[aria-pressed="true"] .library-filter-count {
+  background:#ffffff22;
+  color:inherit;
+}
+.library-results-head {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.library-results-head h2 {
+  margin:0;
+  color:#233c30;
+  font-size:clamp(18px,2vw,24px);
+}
+#library-count {
+  color:#526255;
+  font-size:13px;
+  white-space:nowrap;
+}
+.library-grid {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  align-items:stretch;
+}
+.library-game-item {
+  position:relative;
+  min-width:0;
+}
+.library-grid .game-card {
+  display:grid;
+  grid-template-rows:auto minmax(0,1fr);
+  width:100%;
+  height:100%;
+  min-width:0;
+  border:1px solid #dfe5da;
+  border-radius:14px;
+  background:#fffefa;
+  color:#22382d;
+  text-align:start;
+}
+.library-grid .game-card:hover {
+  border-color:#8ba38c;
+  box-shadow:0 7px 18px #293a2116;
+}
+.library-grid .game-art {
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:106px;
+  margin:0;
+  overflow:hidden;
+  border-radius:0;
+}
+.library-grid .game-art::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  background:repeating-linear-gradient(125deg,transparent 0 15px,#fff4 16px 17px);
+}
+.library-grid .art-category {
+  inset:auto 8px 7px auto;
+  padding:2px 7px;
+  background:#fffdf0ed;
+  color:#354d41;
+  font-size:10px;
+}
+.library-grid .art-card {
+  top:50%;
+  width:53px;
+  height:68px;
+  margin-top:-31px;
+  padding:6px;
+  font-size:27px;
+}
+.library-grid .art-card.behind {
+  left:calc(50% - 44px);
+  margin-top:-35px;
+}
+.library-grid .art-card.front {left:calc(50% - 10px)}
+.library-grid .art-card small {font-size:18px}
+.library-grid :is(.chess-art,.domino-art,.board-art) {
+  font-size:45px;
+  line-height:1;
+}
+.library-grid .domino-art {
+  font-size:23px;
+}
+.library-grid .game-card-body {
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  min-width:0;
+  padding:12px 14px 11px;
+}
+.library-grid .card-title h3 {
+  margin:0;
+  font-size:15px;
+  font-weight:750;
+  line-height:1.45;
+  overflow-wrap:anywhere;
+}
+.library-grid .game-card p {
+  margin:0;
+  color:#526257;
+  font-size:12px;
+  line-height:1.55;
+  overflow-wrap:anywhere;
+}
+.library-play-label {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  margin-top:auto;
+  padding-top:4px;
+  color:var(--green);
+  font-size:12px;
+  font-weight:750;
+}
+.library-play-label .card-play {
+  color:inherit;
+  font-size:14px;
+}
+.library-grid .favorite-toggle {
+  position:absolute;
+  z-index:2;
+  inset-block-start:7px;
+  inset-inline-end:7px;
+  display:grid;
+  width:44px;
+  height:44px;
+  place-items:center;
+  border:1px solid #cedbd0;
+  border-radius:50%;
+  background:#fffefa;
+  color:#4d675a;
+  font-size:24px;
+  line-height:1;
+}
+.library-grid .favorite-toggle:hover,
+.library-grid .favorite-toggle.is-favorite {
+  border-color:#bd9659;
+  background:#fcf2d6;
+  color:#79501a;
+}
+.library-empty {
+  padding:28px 16px;
+  border:1px dashed #c9d6c9;
+  border-radius:14px;
+  background:#fffefa;
+  color:#34483a;
+  text-align:center;
+}
+.library-empty h3 {margin:0 0 7px;font-size:17px}
+.library-empty p {margin:0 0 13px;color:#56675b;font-size:14px}
+.library-empty button {
+  min-height:44px;
+  padding:6px 15px;
+  border:1px solid #cbdace;
+  border-radius:9px;
+  background:#e8f0e6;
+  color:#264835;
+  font-weight:700;
+}
+.library-search button:focus-visible,
+.library-filters button:focus-visible,
+.library-grid button:focus-visible,
+.library-empty button:focus-visible,
+.library-resume:focus-visible {
+  outline:3px solid #a97527;
+  outline-offset:2px;
+}
+
+@media(max-width:1200px) {
+  .library-grid {grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:760px) {
+  .library-grid {grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:560px) {
+  .library-intro {min-height:130px;border-radius:15px;padding:15px}
+  .library-intro::before {
+    background-image:linear-gradient(to left,#11271c 7%,#11271cba 54%,#11271c58),var(--library-banner);
+    background-size:cover,84% auto;
+  }
+  .library-intro h2 {margin-bottom:13px}
+  .library-filters {gap:5px;margin-block:14px}
+  .library-filters button {flex:1 1 auto;gap:4px;padding-inline:6px;font-size:12px}
+  .library-filters button>span:first-child:not(.library-filter-count) {display:none}
+  .library-filter-count {min-width:18px;font-size:10px}
+  .library-grid .game-art {height:91px}
+  .library-grid .game-card-body {padding:10px}
+  .library-grid .card-title h3 {font-size:14px}
+  .library-grid .game-card p {font-size:11px}
+}
+@media(max-width:360px) {
+  .library-filters {display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+  .library-filters button {grid-column:span 2}
+  .library-filters button:nth-child(-n+2) {grid-column:span 3}
+  .library-grid {grid-template-columns:minmax(0,1fr)}
+  .library-grid .game-card {
+    grid-template-columns:88px minmax(0,1fr);
+    grid-template-rows:1fr;
+    min-height:102px;
+  }
+  .library-grid .game-art {height:100%;min-height:102px}
+  .library-grid .art-category {display:none}
+  .library-grid .art-card {
+    top:43%;
+    width:41px;
+    height:53px;
+    margin-top:-28px;
+    font-size:22px;
+  }
+  .library-grid .art-card.behind {left:calc(50% - 30px);margin-top:-30px}
+  .library-grid .art-card.front {left:calc(50% - 8px)}
+  .library-grid .favorite-toggle {
+    inset-block-start:auto;
+    inset-block-end:4px;
+    inset-inline-start:4px;
+    inset-inline-end:auto;
+  }
+  .library-grid :is(.chess-art,.domino-art,.board-art) {transform:translateY(-12px)}
 }
