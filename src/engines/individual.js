@@ -106,11 +106,21 @@ function validSaved(s){
  if(['roundEnd','over'].includes(s.phase)){
   if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
  }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
+ // A tiebreak marker must point to the immediately preceding equal-score
+ // qualifying finish. The single extra scored hand is the final one.
+ if(s.tieBreakAfter!==undefined){
+  if(s.variant!=='400'||!int(s.tieBreakAfter)||s.tieBreakAfter<1||
+     ![s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history.length))return false;
+  const trigger=s.history[s.tieBreakAfter-1]?.scores;
+  if(!four(trigger)||trigger[0]+trigger[2]!==trigger[1]+trigger[3]||
+     ![0,1].every(t=>[t,t+2].some(p=>trigger[p]>=41&&trigger[(p+2)%4]>0)))return false;
+  if((s.history.length===s.tieBreakAfter+1)!==(s.phase==='over'))return false;
+ }
  const decision=decideWinner(s);
  if(s.phase==='over'){
-  if(!decision.qualifying.length||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(decision.winners))return false;
+  if(!decision.end||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(decision.winners))return false;
   if(!!s.draw!==decision.draw)return false;
- }else if(decision.qualifying.length)return false;
+ }else if(decision.end||(decision.tiePending&&!s.tieBreakAfter))return false;
  return true;
  }catch{return false;}
 }
@@ -140,25 +150,37 @@ function play(s,p,id){
  if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;
 }
 function points(s,p){const n=s.bids[p];if(s.variant!=='400'||n<=4)return n;if(n<=6)return s.scores[p]>=30?n:n*2;if(n<=8)return n*2;return n===9?27:40;}
-// Owner-approved 400 exception: if both teams qualify in the same round,
-// the higher aggregate score wins. An exact aggregate tie is still unresolved.
-// Do not silently apply this local 400 ruling to Syrian 41.
+// Owner-approved 400 tie rules apply to 400 only, not Syrian 41:
+// 1. Both teams qualify: higher sum of both players' scores wins.
+// 2. Exactly equal sums: play ONE additional scored hand, no repeat.
+// 3. Exact equality after that hand ends as an unresolved draw (no second hand).
+// tieBreakAfter records the historical hand that first created equal totals;
+// low-total-bid redeals do not consume the one additional scored hand.
 function decideWinner(s){
  const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
- if(!qualifying.length)return {qualifying,winners:[],draw:false};
- if(qualifying.length===1)return {qualifying,winners:[qualifying[0],qualifying[0]+2],draw:false};
+ if(s.variant==='400'&&s.tieBreakAfter){
+  if(s.history.length===s.tieBreakAfter)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
+  const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
+  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
+  const team=a>b?0:1;
+  return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
+ }
+ if(!qualifying.length)return {qualifying,winners:[],draw:false,end:false,tiePending:false};
+ if(qualifying.length===1)return {qualifying,winners:[qualifying[0],qualifying[0]+2],draw:false,end:true,tiePending:false};
  if(s.variant==='400'){
   const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
-  if(a!==b){const team=a>b?0:1;return {qualifying,winners:[team,team+2],draw:false};}
+  if(a!==b){const team=a>b?0:1;return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};}
+  return {qualifying,winners:[],draw:false,end:false,tiePending:true};
  }
- return {qualifying,winners:[0,1,2,3],draw:true};
+ return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
 }
 function scoreRound(s){
  const delta=s.bids.map((n,p)=>points(s,p)*(s.tricks[p]>=n?1:-1));s.scores=s.scores.map((n,p)=>n+delta[p]);
  s.history.push({round:s.round,bids:[...s.bids],tricks:[...s.tricks],delta,scores:[...s.scores]});
  const result=decideWinner(s);
- s.phase=result.qualifying.length?'over':'roundEnd';
- if(result.qualifying.length){s.draw=result.draw;s.winners=result.winners;}
+ if(result.tiePending&&!s.tieBreakAfter)s.tieBreakAfter=s.history.length;
+ s.phase=result.end?'over':'roundEnd';
+ if(result.end){s.draw=result.draw;s.winners=result.winners;}
  return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
