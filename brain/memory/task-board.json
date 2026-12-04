@@ -1,0 +1,155 @@
+{
+  "schemaVersion": 1,
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "branch": "brain/independent-lab",
+  "zeroPaidApiBudgetUsd": 0,
+  "tasks": [
+    {
+      "id": "GAME-002",
+      "area": "games",
+      "title": "Verify game 02 rules and documented Jawaker differences",
+      "priority": "P1",
+      "status": "todo",
+      "dependsOn": [],
+      "lessonIds": [
+        "BL-001",
+        "BL-009"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "GAME-003",
+      "area": "games",
+      "title": "Test full game 02 matches against computer offline",
+      "priority": "P1",
+      "status": "todo",
+      "dependsOn": [
+        "GAME-002"
+      ],
+      "lessonIds": [
+        "BL-003",
+        "BL-005"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "GAME-004",
+      "area": "games",
+      "title": "Check both table themes on desktop and mobile breakpoints",
+      "priority": "P1",
+      "status": "todo",
+      "dependsOn": [],
+      "lessonIds": [
+        "BL-007"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "GAME-005",
+      "area": "games",
+      "title": "Review game 03 rules after current game validation",
+      "priority": "P2",
+      "status": "todo",
+      "dependsOn": [
+        "GAME-003"
+      ],
+      "lessonIds": [
+        "BL-002",
+        "BL-006"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "GAME-006",
+      "area": "games",
+      "title": "Verify elegant player trick counters and bid indicators",
+      "priority": "P2",
+      "status": "todo",
+      "dependsOn": [
+        "GAME-003",
+        "GAME-004"
+      ],
+      "lessonIds": [
+        "BL-007"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "BRIAN-008",
+      "area": "brain",
+      "title": "Build the zero-cost evidence-backed task planning core",
+      "priority": "P1",
+      "status": "in_progress",
+      "dependsOn": [],
+      "lessonIds": [
+        "BL-008"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "BRIAN-009",
+      "area": "brain",
+      "title": "Produce owner summaries from validated task registry data",
+      "priority": "P2",
+      "status": "todo",
+      "dependsOn": [
+        "BRIAN-008"
+      ],
+      "lessonIds": [
+        "BL-006"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "BRIAN-010",
+      "area": "brain",
+      "title": "Add search and recall across verified historical lessons",
+      "priority": "P2",
+      "status": "todo",
+      "dependsOn": [
+        "BRIAN-008"
+      ],
+      "lessonIds": [
+        "BL-008",
+        "BL-009"
+      ],
+      "blocker": null,
+      "evidence": null
+    },
+    {
+      "id": "BRIAN-011",
+      "area": "brain",
+      "title": "Evaluate a local AI model without paid service calls",
+      "priority": "P3",
+      "status": "blocked",
+      "dependsOn": [
+        "BRIAN-008"
+      ],
+      "lessonIds": [],
+      "blocker": "No verified local model or isolated host runtime has been activated",
+      "evidence": null
+    },
+    {
+      "id": "BRIAN-012",
+      "area": "brain",
+      "title": "Create a read-only task dashboard for project oversight",
+      "priority": "P3",
+      "status": "todo",
+      "dependsOn": [
+        "BRIAN-009"
+      ],
+      "lessonIds": [
+        "BL-008"
+      ],
+      "blocker": null,
+      "evidence": null
+    }
+  ]
+}
