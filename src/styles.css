@@ -3311,3 +3311,32 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
     line-height:1;
   }
 }
+
+/* 400 rare simultaneous qualification: explanatory status, not a Jawaker claim. */
+body[data-page="game"][data-active-game="400"] .game400-pending-rule {
+  max-width:42rem;
+  margin:10px auto 13px;
+  padding:10px 12px;
+  font-size:13px;
+  line-height:1.7;
+  font-weight:600;
+  color:#fff3d4;
+  background:#59432b;
+  border:1px solid #b89b61;
+  border-radius:10px;
+}
+.game400-pending-record-note {
+  margin:0 0 12px;
+  padding:9px 12px;
+  background:#fff4dc;
+  color:#58421f;
+  border:1px solid #dfc38e;
+  border-radius:9px;
+  font-size:12px;
+  line-height:1.7;
+}
+.record .result.provisional {
+  background:#fff0cf;
+  color:#694913;
+  border:1px solid #d9b16b;
+}
