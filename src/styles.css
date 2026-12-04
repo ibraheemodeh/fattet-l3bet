@@ -3202,3 +3202,82 @@ body[data-page="game"] .result-panel button {min-height:44px}
     color:#fff;
   }
 }
+
+/* Game 03 (400): detached trick/bid tokens sit by the seat, never by its name.
+   Keep the side tokens outside the bidding grid, on 320px through desktop. */
+body[data-page="game"][data-active-game="400"] .felt-table > .player {
+  overflow:visible;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+  position:absolute;
+  z-index:9;
+  box-sizing:border-box;
+  display:grid;
+  place-content:center;
+  justify-items:center;
+  gap:2px;
+  width:66px;
+  min-width:66px;
+  max-width:66px;
+  min-height:41px;
+  padding:5px 4px;
+  border:1px solid #c4d5a75e;
+  border-radius:11px;
+  background:#172f27;
+  color:#fff6df;
+  box-shadow:0 5px 14px #071e1855;
+  text-align:center;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+  display:block;
+  margin:0;
+  color:inherit;
+  font-size:9px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  overflow-wrap:normal;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter strong {
+  font-size:14px;
+  line-height:1.25;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > :is(.player-0,.player-2) > .player-counter {
+  left:calc(100% + 5px);
+  right:auto;
+  top:50%;
+  transform:translateY(-50%);
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player-1 > .player-counter {
+  top:calc(100% + 5px);
+  right:0;
+  left:auto;
+  transform:none;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player-3 > .player-counter {
+  top:calc(100% + 5px);
+  left:0;
+  right:auto;
+  transform:none;
+}
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter[data-met="true"] {
+  border-color:#7de4a8;
+  background:#176a44;
+  color:#fff;
+}
+@media (max-width:650px) {
+  body[data-page="game"][data-active-game="400"] .felt-table > .player .player-details > span {
+    display:none;
+  }
+  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+    width:60px;
+    min-width:60px;
+    max-width:60px;
+    min-height:39px;
+  }
+  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+    font-size:8px;
+  }
+}
