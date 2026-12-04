@@ -25,6 +25,11 @@ jobs:
         run: node brain/bin/brain.cjs check
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
+      - name: Validate zero-budget task registry and linked lessons
+        run: |
+          node brain/bin/tasks.cjs check
+          node brain/bin/tasks.cjs next games
+          node brain/bin/tasks.cjs report
       - name: Show next offline game plan
         run: node brain/bin/brain.cjs next
       - name: Read-only GitHub scout - exact branch HEAD and required CI
