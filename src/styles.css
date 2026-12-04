@@ -1854,3 +1854,33 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
    min-height:46px;height:46px;
  }
 }
+
+
+/* Mobile common J/Q/K cleanup after iPhone screenshot review.
+   These tiny real playing cards showed duplicated corner ranks + crown/suit
+   ornaments covering the central letter. Visual only: preserve accessible
+   card buttons, their dimensions, hit targets and the original PC layout. */
+@media(max-width:650px){
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal>b{
+    inset:30% 29%;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face{
+    border:0;
+    background:transparent;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face::before,
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-crown,
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-suit{
+    display:none;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .royal-face>strong{
+    min-width:0;
+    font-size:22px;
+    line-height:1;
+    background:transparent;
+    box-shadow:none;
+  }
+  body[data-page="game"]:has(.mobile-premium-table) .hand>.playing-card.card-royal .card-corner.bottom{
+    display:none;
+  }
+}
