@@ -17,7 +17,7 @@ test('Brain preserves Game01 and schedules only next offline Game02',()=>{
  assert.equal(plan.game,2);
  assert.equal(plan.scope,'offline-web-only');
  assert.equal(plan.writeToBranch,'brain/independent-lab');
- assert.equal(plan.checklist.length,9);
+ assert.equal(plan.checklist.length,m.lessons.lessons.length,'plan must include all verified lessons as the memory grows');
  assert.equal(plan.checklist[0].priority,'P0');
 });
 test('Brian cannot write into main or the active game branch',()=>{
