@@ -87,3 +87,10 @@ test('local AI cannot rewrite its own model adapter or execution controls',()=>{
   assert.equal(validateCandidate(candidate,SHA).ok,false,'untrusted patch path should be rejected: '+path);
  }
 });
+
+test('owner review cycle may not rewrite enforcement files',()=>{
+ for(const path of ['brain/core/decision-cycle.cjs','brain/adapters/docker-candidate.cjs','brain/bin/brain-cycle.cjs']){
+  const candidate={...base,changes:[{...base.changes[0],path}]};
+  assert.equal(validateCandidate(candidate,SHA).ok,false,path);
+ }
+});
