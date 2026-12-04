@@ -1524,6 +1524,54 @@ body[data-page="game"][data-active-game="syrian"] .hand>.playing-card.card-royal
 }
 
 
+/* Shared visual materials v1: keep the existing PC/tablet geometry intact.
+   These are paint-only properties: no width, height, position, inset, padding,
+   grid, transform or flex changes. Mobile below overrides felt hue and chrome. */
+body[data-page="game"]:has(.mobile-premium-table){
+  --room-frame-gold:#d6b474;
+  --room-frame-shine:#f3d499;
+  --room-frame-shadow:#352417;
+  --room-counter-ink:#f7e9d2;
+}
+body[data-page="game"] .mobile-premium-table .felt-table{
+  border-color:#705339;
+  background:radial-gradient(ellipse at 48% 43%,#297b64 0%,#185b4e 56%,#103d34 100%);
+  box-shadow:inset 0 0 0 2px var(--room-frame-shine),
+    inset 0 0 0 8px #263c31,inset 0 0 80px #041f1966,
+    0 12px 24px #0d251e33,0 4px 0 var(--room-frame-shadow);
+}
+body[data-page="game"] .mobile-premium-table .felt-table:before{
+  border-color:#ebd4a052;
+}
+body[data-page="game"] .mobile-premium-table .player{
+  background:linear-gradient(160deg,#22382fdc,#17291fe8);
+  border-color:#beab7a7d;
+  color:#f9f1dd;
+  box-shadow:0 5px 16px #061d1a54;
+}
+body[data-page="game"] .mobile-premium-table .player.current{
+  border-color:var(--room-frame-shine);
+  box-shadow:0 0 0 2px #ecc47891,0 0 18px #d4a34e5c;
+}
+body[data-page="game"] .mobile-premium-table .avatar{
+  background:radial-gradient(circle at 32% 23%,#e5cb8f,#99724b 75%);
+  border-color:#e6c7847a;
+}
+body[data-page="game"]:has(.mobile-premium-table) .playing-card{
+  border-color:#c8b999;
+  box-shadow:inset 0 1px 0 #ffffffb0,0 4px 8px #0818192c,0 9px 18px #08181924;
+}
+body[data-page="game"]:has(.mobile-premium-table) .playing-card:not(:disabled):focus-visible{
+  outline-color:#efc876;
+}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-badge{
+  color:var(--room-counter-ink);
+}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-badge.is-met{
+  color:#e4ffef;
+  box-shadow:inset 0 1px 0 #e6ffef50,0 0 0 1px #69f3aa66,0 5px 17px #073d2780;
+}
+
 /* Reference-inspired original mobile card room — reference: four-seat iPhone
    card-table layout. No Jawaker image, icon, avatar or proprietary assets.
    Never hide actual hand cards: all 13 remain tappable via horizontal scrolling. */
