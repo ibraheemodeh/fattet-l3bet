@@ -42,8 +42,49 @@ jobs:
             echo "build=false" >> "$GITHUB_OUTPUT"
             echo "::notice::Newer executable source exists; skip this obsolete build."
           fi
-  build-test-publish:
+  complete-node-suite:
+    # No release without a full, deterministic test suite on four runners.
     needs: freshness
+    if: needs.freshness.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - name: Run all Node test files (shard ${{ matrix.shard }} / 4)
+        timeout-minutes: 50
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const {spawnSync}=require('node:child_process');
+          const shard=Number(process.env.SHARD_INDEX);
+          const count=4;
+          if(!Number.isInteger(shard)||shard<0||shard>=count)throw Error('Invalid test shard '+shard);
+          const all=fs.readdirSync('test').filter(f=>f.endsWith('.test.cjs')).sort().map(f=>path.join('test',f));
+          const chosen=all.filter((_,i)=>i%count===shard);
+          if(!chosen.length)throw Error('No test files found for shard '+shard);
+          console.log('Node test shard '+(shard+1)+'/'+count+': '+chosen.length+' of '+all.length+' files');
+          for(const f of chosen)console.log('  '+f);
+          const r=spawnSync(process.execPath,['--test','--test-concurrency=2',...chosen],{stdio:'inherit'});
+          if(r.error)throw r.error;
+          process.exit(r.status===null?1:r.status);
+          NODE
+  build-test-publish:
+    needs: [freshness, complete-node-suite]
     if: needs.freshness.outputs.build == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 25
@@ -59,7 +100,7 @@ jobs:
       - name: Auction-variants JSON reload and Batak round-setting regression preflight
         run: node --test test/game44-batak-configurable-rounds.test.cjs test/full-match-auction-variants.test.cjs
       - run: npm run build:web
-      - run: npm test
+      # All Node tests already passed as four parallel shards above.
       - name: Validate standalone HTML and 50 catalog entries
         run: node scripts/verify-web-preview.cjs
       - name: Validate self-contained web game
