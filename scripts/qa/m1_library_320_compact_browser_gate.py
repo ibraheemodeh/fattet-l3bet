@@ -92,6 +92,7 @@ def main():
         width,'library tile failed to launch',card['id'])
        assert page.locator('.play-surface').count()==1,(
         width,'launched game has no play surface',card['id'])
+       page.locator('.game-toolbar > [data-page="home"]').click()
        page.locator('[data-page="library"]').first.click()
       assert not errors,(width,errors)
       report.append({'width':width,'count':len(cards),
