@@ -2263,6 +2263,11 @@ body[data-page="game"] .game-toolbar>.table-tools {
     padding-inline:3px;
     max-inline-size:47px;
   }
+  body[data-active-game="tarneeb"] .player-counter strong {
+    font-size:11px;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
 }
 
 /* Games library. Keep the artwork and text in separate grid tracks. */
