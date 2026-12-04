@@ -11,6 +11,8 @@ function evaluateInDocker({repoRoot,sourceSha,candidate,run=spawnSync}={}){
   throw Error('Missing repository checkout');
  const root=fs.realpathSync(repoRoot);
  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'brian-docker-candidate-'));
+ // Docker runs as uid 65534; allow it to traverse the temp directory, not modify input.
+ fs.chmodSync(temp,0o755);
  try{
   const candidateFile=path.join(temp,'candidate.json');
   fs.writeFileSync(candidateFile,JSON.stringify(candidate)+'\n',{flag:'wx',mode:0o644});
