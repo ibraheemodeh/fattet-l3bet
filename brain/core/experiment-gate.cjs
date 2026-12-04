@@ -18,7 +18,10 @@ const DENIED=new Set([
  'brain/bin/repair-lab.cjs',
  'brain/core/local-brain.cjs',
  'brain/adapters/ollama-local.cjs',
- 'brain/bin/local-brain.cjs'
+ 'brain/bin/local-brain.cjs',
+ 'brain/core/decision-cycle.cjs',
+ 'brain/adapters/docker-candidate.cjs',
+ 'brain/bin/brain-cycle.cjs'
 ]);
 function validateCandidate(candidate,sourceSha){
  const errors=[];
