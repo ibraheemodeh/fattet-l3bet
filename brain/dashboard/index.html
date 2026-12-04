@@ -15,14 +15,21 @@
 </head>
 <body>
 <main class="wrap">
-<header><div class="brand"><div class="mark" aria-hidden="true">B</div><div><h1>براين | غرفة العمليات</h1><small>فتّة لعبت — مشروع تطوير مستقل</small></div></div><span class="mode">لقطة ملفات المشروع • قراءة فقط</span></header>
-<p class="intro">لوحة تقدم موثّقة من ملفات براين. لا تُثبت تشغيل AI فعلي أو نجاح الألعاب، ولا تصدر قرارات أو تعدّل GitHub. بياناتها لا تتحدث تلقائيًا إلا عند إعادة تحميل الصفحة بعد تحديث الملفات.</p>
+<header><div class="brand"><div class="mark" aria-hidden="true">B</div><div><h1>براين | غرفة العمليات</h1><small>فتّة لعبت — مشروع تطوير مستقل</small></div></div><span class="mode">ملفات محلية + فحص حالة • قراءة فقط</span></header>
+<p class="intro">لوحة تقدم موثّقة من ملفات براين. لا تُثبت تشغيل AI فعلي أو نجاح الألعاب، ولا تصدر قرارات أو تعدّل GitHub. تعرض البيانات المسجلة وحالة النظام على هذا الجهاز؛ فحص GitHub يتم بالطلب ولا يمنح صلاحيات كتابة.</p>
 <div id="error" class="notice" role="alert" hidden></div>
 <section class="stats" id="metrics" aria-label="مؤشرات المشروع">
 <div class="card"><small>إجمالي المهام</small><div class="metric" id="total">—</div></div>
 <div class="card"><small>المهام المكتملة المسجلة</small><div class="metric mint" id="done">—</div></div>
 <div class="card"><small>قيد العمل</small><div class="metric amber" id="active">—</div></div>
 <div class="card"><small>المتعثر</small><div class="metric red" id="blocked">—</div></div>
+</section>
+<section class="section card" id="runtime-status">
+<h2>حالة براين الحية على هذا الجهاز</h2>
+<p id="service-overview" class="muted" aria-live="polite">جارٍ فحص سجل المهام...</p>
+<p id="service-model" class="muted" aria-live="polite">جارٍ فحص النموذج المحلي...</p>
+<div class="tools"><button type="button" id="refresh-runtime">تحديث حالة النظام</button><button type="button" id="check-github">فحص GitHub الآن</button></div>
+<p id="service-github" class="muted" aria-live="polite">لم يُطلب فحص GitHub بعد. لا توجد مراقبة مستمرة بمجرد فتح اللوحة.</p>
 </section>
 <section class="section card"><h2>الميزانية وضمانات العمل</h2><p id="budget" class="muted">جارٍ قراءة الميزانية...</p><p class="evidence">لا يوجد اتصال بواجهات OpenAI أو Claude المدفوعة. اعتماد الألعاب والنشر والدمج يحتاج موافقة منفصلة.</p></section>
 <section class="section"><h2>قائمة المهام</h2><div class="tools"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="games" aria-pressed="false">الألعاب</button><button type="button" data-filter="brain" aria-pressed="false">براين</button><input id="query" aria-label="بحث المهام" placeholder="ابحث عن مهمة أو رقمها..." autocomplete="off"/></div><div id="tasks" class="items" aria-live="polite"></div></section>
@@ -100,6 +107,45 @@ for(const button of document.querySelectorAll('button[data-filter]')){
 }
 q('#query').addEventListener('input',render);
 q('#lesson-query').addEventListener('input',renderLessons);
-load();
+async function fetchJson(path){
+ const response=await fetch(path,{cache:'no-store',credentials:'omit'});
+ if(!response.ok)throw Error('status '+response.status);
+ return response.json();
+}
+async function updateRuntime(){
+ q('#service-overview').textContent='جارٍ فحص المهام...';
+ q('#service-model').textContent='جارٍ فحص Ollama محليًا...';
+ const [overview,model]=await Promise.allSettled([
+  fetchJson('/api/overview'),fetchJson('/api/model')
+ ]);
+ if(overview.status==='fulfilled'){
+  const r=overview.value;
+  q('#service-overview').textContent='سجل المهام: '+r.summary.total+
+   ' | جاهزة للفحص: '+r.nextActions.map(t=>t.id).join('، ')+
+   ' | مصاريف API: '+r.summary.zeroPaidApiBudgetUsd+'
+</body></html>
+;
+ }else q('#service-overview').textContent='سجل المهام غير متاح — لا يمكن تأكيد الحالة';
+ if(model.status==='fulfilled'){
+  const m=model.value;
+  q('#service-model').textContent=m.modelConnected?
+   'النموذج المحلي متوفر على الجهاز: '+(m.models||[]).join('، ')+
+   ' — هذا فحص توفر فقط وليس اختبارًا لذكائه':
+   'النموذج المحلي غير جاهز: '+m.status+' — لا يوجد عقل AI فعّال تم إثبات تشغيله';
+ }else q('#service-model').textContent='تعذر التحقق من Ollama — لا يعني أن النموذج يعمل';
+}
+async function updateGithub(){
+ const place=q('#service-github');
+ place.textContent='جارٍ فحص GitHub للقراءة فقط...';
+ try{
+  const r=await fetchJson('/api/github');
+  const gates=r.branches.flatMap(b=>(b.evidence||[]).map(e=>b.branch+' • '+e.name+': '+e.state));
+  place.textContent='حالة الاختبارات المطلوبة: '+r.status+' — '+gates.join(' | ')+
+   ' — نجاح CI لا يعني اعتماد الألعاب';
+ }catch{place.textContent='تعذر التحقق من GitHub. لا نعتبر الاختبارات ناجحة من دون دليل.';}
+}
+q('#refresh-runtime').addEventListener('click',()=>{void updateRuntime();});
+q('#check-github').addEventListener('click',()=>{void updateGithub();});
+load();void updateRuntime();
 </script>
 </body></html>
