@@ -118,3 +118,11 @@ test('untrusted model proposals cannot rewrite the live local dashboard API',()=
  const candidate={...base,changes:[{...base.changes[0],path:'brain/bin/dashboard-api.cjs'}]};
  assert.equal(validateCandidate(candidate,SHA).ok,false);
 });
+
+test('untrusted proposals may not modify the independent agent, its journal or its task authorization boundary',()=>{
+ for(const path of ['brain/core/agent-queue.cjs','brain/core/agent-history.cjs',
+  'brain/core/agent-runner.cjs','brain/bin/agent.cjs']){
+  const candidate={...base,changes:[{...base.changes[0],path}]};
+  assert.equal(validateCandidate(candidate,SHA).ok,false,path);
+ }
+});

@@ -32,7 +32,11 @@ const DENIED=new Set([
  'brain/bin/free-ai-check.cjs',
  'brain/core/monitor-loop.cjs',
  'brain/bin/watch.cjs',
- 'brain/bin/dashboard-api.cjs'
+ 'brain/bin/dashboard-api.cjs',
+ 'brain/core/agent-queue.cjs',
+ 'brain/core/agent-history.cjs',
+ 'brain/core/agent-runner.cjs',
+ 'brain/bin/agent.cjs'
 ]);
 function validateCandidate(candidate,sourceSha){
  const errors=[];

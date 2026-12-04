@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.9.1",
+  "brainVersion": "1.0.0-rc1",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,7 +15,7 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "zero-cost-task-planning-memory-retrieval-history-scorecard-readonly-watcher-loopback-dashboard",
+    "mode": "local-ai-single-brain-job-owner-review-docker-isolation-external-history",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
@@ -44,7 +44,12 @@
     "dashboardLiveTaskOverviewInstalled": true,
     "dashboardOnDemandGithubCiInstalled": true,
     "dashboardOllamaAvailabilityCheckInstalled": true,
-    "windowsDashboardLauncherInstalled": true
+    "windowsDashboardLauncherInstalled": true,
+    "localAgentOrchestratorInstalled": true,
+    "boundedSingleJobQueueInstalled": true,
+    "externalOperationalMemoryInstalled": true,
+    "periodicAgentLoopAvailableOnRunningHost": true,
+    "unattendedCloudWorkerInstalled": false
   },
-  "notes": "V0.9.1 connects local dashboard to a read-only runtime API: validated tasks, on-demand GitHub required CI evidence, local Ollama availability probe, host-bound loopback access and a Windows launcher. No actual model verified, no paid AI, no always-on cloud host, no automatic approvals/merges/releases."
+  "notes": "v1.0.0-rc1: an explicit local agent CLI selects one allowlisted Brain job, loads source/lessons, calls a local Ollama adapter (if installed), runs proposed patch in Docker and persists review evidence outside repo, with duplicate/retry guards. An hourly loop can run while the user's host stays on. CI uses a fixture, not a real LLM. No paid APIs, game writes, PRs, merges, deployments, self-training or verified host installation."
 }

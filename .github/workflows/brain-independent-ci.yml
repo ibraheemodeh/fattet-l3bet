@@ -77,6 +77,26 @@ jobs:
             --workdir /workspace \
             node:22-bookworm-slim \
             node brain/bin/repair-lab.cjs --source-sha "$GITHUB_SHA" --fixture
+  brain-autonomous-agent-smoke:
+    needs: brain-offline-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Execute one autonomous fixture job through Docker and persist review report outside repo
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/brian-agent-records"
+          node brain/bin/agent.cjs --mode fixture --data "$RUNNER_TEMP/brian-agent-records"
+          node -e 'const fs=require("fs"),p=require("path"),d=process.argv[1],j=JSON.parse(fs.readFileSync(p.join(d,"agent-history.json")));if(j.records.length!==1||j.records[0].status!=="READY_FOR_OWNER_REVIEW"||j.records[0].tests<1)process.exit(1);' "$RUNNER_TEMP/brian-agent-records"
   brain-owner-review-cycle-smoke:
     needs: brain-offline-core
     runs-on: ubuntu-latest
