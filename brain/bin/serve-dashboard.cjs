@@ -3,6 +3,7 @@
 // Loopback-only, no dependencies, no API keys, and NO remote access or writes.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path');
 const ROOT=path.join(__dirname,'..');
+const {apiResponse,ROUTES:API_ROUTES}=require('./dashboard-api.cjs');
 const ROUTES=Object.freeze({
  '/':'dashboard/index.html',
  '/index.html':'dashboard/index.html',
@@ -26,11 +27,18 @@ function respond(request,response,root=ROOT){
   response.writeHead(200,{'Content-Type':type});response.end(data);
  }catch{response.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});response.end('Snapshot unavailable');}
 }
+function createHandler(root=ROOT,services={}){
+ return (req,res)=>{
+  if(API_ROUTES.has(String(req.url||'').split('?')[0])){
+   void apiResponse(req,res,services);
+  }else respond(req,res,root);
+ };
+}
 function main(args=process.argv.slice(2)){
  if(args.length||process.env.BRIAN_PAID_API_KEY)throw Error('Usage: node brain/bin/serve-dashboard.cjs (no paid API keys)');
- const server=http.createServer((req,res)=>respond(req,res));
+ const server=http.createServer(createHandler());
  server.listen(8765,'127.0.0.1',()=>console.log('Brian dashboard: http://127.0.0.1:8765/ (Ctrl+C to stop)'));
  return server;
 }
 if(require.main===module)main();
-module.exports={respond,main,ROUTES};
+module.exports={respond,createHandler,main,ROUTES};
