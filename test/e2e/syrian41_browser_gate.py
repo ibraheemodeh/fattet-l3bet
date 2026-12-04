@@ -188,12 +188,12 @@ def check_two_room_themes(browser,html):
         page.evaluate("__qa.clearPending()")
         before=page.evaluate("JSON.stringify(__qa.active.state)")
         page.locator('[data-action="room-themes"]').click()
-        page.locator('[data-room-theme="1"]').click()
+        page.locator('button[data-room-theme="1"]').click()
         page.evaluate("__qa.clearPending()")
         classic=geometry()
         if width in (390,1366):save_ux_snapshot(page,'theme1-classic-iron',width)
         page.locator('[data-action="room-themes"]').click()
-        page.locator('[data-room-theme="2"]').click()
+        page.locator('button[data-room-theme="2"]').click()
         page.evaluate("__qa.clearPending()")
         modern=geometry()
         if width in (390,1366):save_ux_snapshot(page,'theme2-developed-gold',width)
@@ -229,7 +229,7 @@ def check_desktop_layout_preserved(browser,html):
         for p in (page,old):
             p.set_viewport_size({'width':width,'height':height})
             p.locator('[data-action="room-themes"]').click()
-            p.locator('[data-room-theme="2"]').click()
+            p.locator('button[data-room-theme="2"]').click()
             p.evaluate("__qa.clearPending()")
         js="""() => {
           const selectors=['main','.game-toolbar','.table-area','.felt-table',
@@ -262,7 +262,7 @@ def check_desktop_layout_preserved(browser,html):
         if width in (768,1366):save_ux_snapshot(page,'desktop-original-layout',width)
         # Both skins must preserve all original PC coordinates and scrolling.
         page.locator('[data-action="room-themes"]').click()
-        page.locator('[data-room-theme="1"]').click()
+        page.locator('button[data-room-theme="1"]').click()
         page.evaluate("__qa.clearPending()")
         classic=page.evaluate(js)
         assert classic['boxes']==current['boxes'],f'Theme 1 moved desktop layout at {width}: {classic} vs {current}'
