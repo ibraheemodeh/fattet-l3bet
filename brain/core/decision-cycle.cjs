@@ -29,6 +29,7 @@ async function runDecisionCycle({
   status:test.status==='PASS'?'READY_FOR_OWNER_REVIEW':'BLOCKED_TEST_FAILURE',
   testStatus:test.status,tests:test.testedFiles,
   environment:'docker-no-network-readonly',changedPaths:[targetPath],
+  suggestedChanges:candidate.changes.map(c=>({path:c.path,before:c.before,after:c.after})),
   codeAppliedToOriginal:false,githubWrites:false,prCreated:false,
   ownerApproved:false,releaseAuthorized:false,
   reviewRequired:'Owner must inspect source diff and test evidence before a separately approved GitHub write.',
