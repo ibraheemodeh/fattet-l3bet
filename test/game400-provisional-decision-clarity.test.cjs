@@ -79,3 +79,13 @@ test('400: equal team totals require one extra hand, not immediate match recordi
  assert.equal(h.eval("data.records.length"),0);
  assert.deepEqual(h.errors,[]);
 });
+
+test('400: extra-hand result displays true team totals even if eligibility shifts',()=>{
+ const h=start();
+ h.eval("active.state.scores=[38,42,4,8];active.state.phase='over';active.state.tieBreakAfter=1;active.state.draw=false;active.state.winners=[1,3];after()");
+ const note=h.document.querySelector('.game400-decision-note')?.textContent||'';
+ assert.match(note,/فريقك\s*42/);
+ assert.match(note,/الفريق الآخر\s*50/);
+ assert.equal(h.document.querySelector('.game400-pending-rule'),null);
+ assert.deepEqual(h.errors,[]);
+});
