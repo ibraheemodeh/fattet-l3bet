@@ -1837,13 +1837,15 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
 }
 
 
-/* Game02 regression: at 320px the former four-column bid row extended from
-   x=66..254, while side-seat name cards occupied x=9..71 and x=249..311.
-   Use 3 accessible columns, never shrink buttons under 44px to hide overlap. */
-@media(max-width:360px){
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .felt-table:has([data-individual-bid]){
-   min-height:398px;
+/* Let human bidding grow the phone table, leaving room for the seats and status. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .table-center:has([data-individual-bid]){
+   position:relative;
+   inset:auto;
+   padding:40px 12px 56px;
  }
+}
+@media(max-width:375px){
  body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel .bid-options{
    display:grid;
    box-sizing:border-box;
