@@ -65,6 +65,7 @@ function authorize(m,action){
  if(!v.ok)return {allowed:false,reason:'memory integrity gate failed'};
  if(!action||typeof action!=='object')return {allowed:false,reason:'missing action'};
  const kind=action.kind;
+ if(m.policy.blockedOperations.includes(kind))return {allowed:false,reason:'operation explicitly blocked by policy'};
  if(!m.policy.allowedOperations.includes(kind))return {allowed:false,reason:'operation requires explicit approval or an installed executor'};
  if(kind==='edit-brain-memory'){
   const target=action.branch;
