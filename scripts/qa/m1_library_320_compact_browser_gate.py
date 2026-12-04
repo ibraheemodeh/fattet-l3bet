@@ -71,7 +71,12 @@ def check_library_actions(page,url):
  game.focus()
  game.press('Enter')
  assert page.locator('body').get_attribute('data-active-game')=='400'
+ assert page.evaluate('location.hash')=='#game'
  page.reload(wait_until='domcontentloaded')
+ page.locator('body[data-page="game"]').wait_for()
+ assert page.locator('body').get_attribute('data-active-game')=='400', 'game route should survive reload'
+ page.goto(url+'#library')
+ page.locator('body[data-page="library"]').wait_for()
  page.get_by_role('button',name='كمّل ٤٠٠ استئناف').click()
  assert page.locator('body').get_attribute('data-active-game')=='400'
 
