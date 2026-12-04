@@ -53,6 +53,16 @@ async function runAgentOnce({config,board,lessons,history,sourceSha,repoRoot,
   if(!cycle||cycle.sourceSha!==sourceSha||cycle.targetPath!==job.targetPath||
    !['READY_FOR_OWNER_REVIEW','BLOCKED_TEST_FAILURE'].includes(cycle.status)||
    cycle.githubWrites!==false||cycle.ownerApproved!==false||
+   cycle.sourceBranch!=='brain/independent-lab'||
+   cycle.modelMode!==mode||
+   cycle.environment!=='docker-no-network-readonly'||
+   cycle.codeAppliedToOriginal!==false||cycle.prCreated!==false||
+   cycle.releaseAuthorized!==false||
+   cycle.testStatus!==(cycle.status==='READY_FOR_OWNER_REVIEW'?'PASS':'FAIL')||
+   !Array.isArray(cycle.suggestedChanges)||cycle.suggestedChanges.length!==1||
+   cycle.suggestedChanges[0]?.path!==job.targetPath||
+   typeof cycle.suggestedChanges[0]?.before!=='string'||
+   typeof cycle.suggestedChanges[0]?.after!=='string'||
    !Number.isInteger(cycle.tests)||cycle.tests<1)
    throw Error('Untrusted evaluator result');
   return {...baseResult,status:cycle.status,tests:cycle.tests,
