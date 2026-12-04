@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "brainVersion": "0.5.0",
+  "brainVersion": "0.6.0",
   "initializedAt": "2026-12-03",
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
@@ -15,7 +15,7 @@
     "paidServices": false
   },
   "runtime": {
-    "mode": "github-ci-live-scout-proposal-engine-and-mock-model-isolated-patch-validation",
+    "mode": "local-ollama-adapter-with-approval-gated-patch-proposals-and-isolated-fixture-tests",
     "llmWorkerInstalled": false,
     "githubWriteExecutorInstalled": false,
     "alwaysOnServerInstalled": false,
@@ -25,7 +25,9 @@
     "disposableExperimentRunnerInstalled": true,
     "automatedPatchGeneratorInstalled": false,
     "mockModelPipelineInstalled": true,
-    "externalModelConnected": false
+    "externalModelConnected": false,
+    "localModelAdapterInstalled": true,
+    "localModelConnected": false
   },
-  "notes": "V0.5 mock model candidate -> schema validation -> Docker-only disposable tests succeeds. No external LLM, billed API, real autonomous repair generation, GitHub writer, PR creation, merge, deploy or always-on server is installed. Product instructions originate with the owner subject to applicable law and platform safeguards."
+  "notes": "V0.6 includes local Ollama-compatible AI brain source code with fixed loopback-only endpoint and exact HEAD SHA-proposals, validated by mocked-protocol CI; no Ollama model running was verified. It still cannot operate autonomously or edit GitHub. No paid API, real model installation, PRs, merge, deploy, or server was activated."
 }
