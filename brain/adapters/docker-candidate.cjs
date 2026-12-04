@@ -1,0 +1,53 @@
+'use strict';
+// No-network disposable Docker evaluator for model-proposed code. The host creates
+// only a temporary JSON input, never executes candidate JavaScript directly.
+const fs=require('node:fs'),os=require('node:os'),path=require('node:path');
+const {spawnSync}=require('node:child_process');
+const {validateCandidate}=require('../core/experiment-gate.cjs');
+function evaluateInDocker({repoRoot,sourceSha,candidate,run=spawnSync}={}){
+ const gate=validateCandidate(candidate,sourceSha);
+ if(!gate.ok)throw Error('Rejected candidate before Docker: '+gate.errors.join('; '));
+ if(typeof repoRoot!=='string'||!fs.statSync(repoRoot).isDirectory())
+  throw Error('Missing repository checkout');
+ const root=fs.realpathSync(repoRoot);
+ const temp=fs.mkdtempSync(path.join(os.tmpdir(),'brian-docker-candidate-'));
+ try{
+  const candidateFile=path.join(temp,'candidate.json');
+  fs.writeFileSync(candidateFile,JSON.stringify(candidate)+'\n',{flag:'wx',mode:0o644});
+  const args=[
+   'run','--rm','--network','none','--read-only',
+   '--cpus','1','--memory','768m','--pids-limit','128',
+   '--cap-drop','ALL','--security-opt','no-new-privileges',
+   '--tmpfs','/tmp:rw,nosuid,nodev,noexec,size=256m,mode=1777',
+   '--user','65534:65534',
+   '--mount','type=bind,source='+root+',target=/workspace,readonly',
+   '--mount','type=bind,source='+candidateFile+',target=/candidate.json,readonly',
+   '--workdir','/workspace','node:22-bookworm-slim',
+   'node','brain/bin/sandbox-evaluate.cjs','--source-sha',sourceSha,
+   '--candidate','/candidate.json'
+  ];
+  // Only PATH (and Windows SystemRoot if needed by docker.exe) are forwarded.
+  const env={PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'};
+  if(process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
+  const result=run('docker',args,{cwd:root,env,encoding:'utf8',
+   shell:false,timeout:240000,maxBuffer:256*1024});
+  if(result?.error||result?.signal||result?.status!==0)
+   throw Error('Docker sandbox failed or timed out (no candidate approved)');
+  let report;
+  try{report=JSON.parse(result.stdout);}catch{throw Error('Docker sandbox returned invalid report JSON');}
+  const paths=candidate.changes.map(x=>x.path);
+  if(report?.schemaVersion!==1||report.mode!=='disposable-experiment-only'||
+   report.sourceSha!==sourceSha||
+   !['PASS','FAIL'].includes(report.status)||
+   !Number.isInteger(report.testedFiles)||report.testedFiles<1||
+   report.sourceWorkspaceChanged!==false||report.codePushed!==false||report.prCreated!==false||
+   JSON.stringify(report.changedPaths)!==JSON.stringify(paths))
+    throw Error('Docker sandbox report failed integrity check');
+  return Object.freeze({
+   status:report.status,sourceSha,changedPaths:paths,testedFiles:report.testedFiles,
+   environment:'docker-no-network-readonly',sourceWorkspaceChanged:false,
+   codePushed:false,prCreated:false,ownerApproved:false
+  });
+ }finally{fs.rmSync(temp,{recursive:true,force:true});}
+}
+module.exports={evaluateInDocker};
