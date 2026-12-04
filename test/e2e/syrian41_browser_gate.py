@@ -340,7 +340,22 @@ def check_reference_mobile_room(browser,html):
     assert complex_view['panel'] and not complex_view['overflow'],f'Complex Partnership room clipped on iPhone: {complex_view}'
     assert complex_view['royalCount']>=1 and complex_view['clearRoyal'],f'Phone J/Q/K still show overlapping ornaments: {complex_view}'
     save_ux_snapshot(page,'iphone16-pro-max-complex-partner',440)
-    details.append({'width':440,'height':956,'mode':'trix-complex-partner','opponentFans':complex_view['fans'],'handCards':complex_view['cards']})
+    # Show both requested themes in the *same live Complex Partnership match*.
+    # Merely rendering two separate CSS mocks would not establish playability.
+    original=page.evaluate("JSON.stringify(__qa.active.state)")
+    page.locator('[data-action="room-themes"]').click()
+    page.locator('button[data-room-theme="2"]').click()
+    page.evaluate("__qa.clearPending()")
+    developed=page.evaluate("""() => ({
+      theme:document.body.dataset.roomTheme,
+      cards:document.querySelectorAll('.mobile-premium-table~.hand [data-card]').length,
+      fans:document.querySelectorAll('.mobile-opponent-fan').length,
+      name:document.querySelector('.mobile-room-name')?.textContent.trim()
+    })""")
+    assert developed['theme']=='2' and developed['cards']==13 and developed['fans']==3 and 'كمبلكس' in developed['name'], f'Developed Complex Partner theme broke game view: {developed}'
+    assert page.evaluate("JSON.stringify(__qa.active.state)")==original, 'Theme switch changed Complex Partner game state'
+    save_ux_snapshot(page,'iphone16-pro-max-complex-partner-theme2',440)
+    details.append({'width':440,'height':956,'mode':'trix-complex-partner','opponentFans':complex_view['fans'],'handCards':complex_view['cards'],'theme1And2':'PASS'})
     assert not errors,errors
     page.close()
     return details
