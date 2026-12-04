@@ -69,13 +69,15 @@ def check_layout(page, view, width):
 
 
 def check_game_nav_labels(page, width):
-    """No Arabic sidebar label may leak into the tabletop on desktop.
-    Mobile keeps short, legible labels; screen-reader names remain attached.
+    """Desktop compact rail must not leak Arabic labels into the game.
+    On premium mobile layouts the sidebar is intentionally hidden; then the
+    visible toolbar home control must provide a working navigation escape.
     """
     metrics = page.evaluate("""() => {
-      const rail=document.querySelector('.app-sidebar').getBoundingClientRect();
-      const buttons=[...document.querySelectorAll('.app-sidebar .nav-item')];
-      return buttons.map(button=>{
+      const railElement=document.querySelector('.app-sidebar');
+      const rail=railElement.getBoundingClientRect();
+      const railVisible=getComputedStyle(railElement).display!=='none' && rail.width>0;
+      const links=[...railElement.querySelectorAll('.nav-item')].map(button=>{
         const label=button.querySelector('.nav-label');
         const box=label.getBoundingClientRect();
         const buttonBox=button.getBoundingClientRect();
@@ -89,13 +91,24 @@ def check_game_nav_labels(page, width):
           withinButton:box.left>=buttonBox.left-1&&box.right<=buttonBox.right+1
         };
       });
+      return {railVisible, links};
     }""")
-    assert len(metrics)==5 and all(x['name']==x['text'] for x in metrics), (width,metrics)
+    links=metrics['links']
+    assert len(links)==5 and all(x['name']==x['text'] for x in links), (width,metrics)
     if width>650:
-        assert all(x['display']=='none' for x in metrics), ('desktop rail leaks text',width,metrics)
-    else:
+        assert metrics['railVisible'] and all(x['display']=='none' for x in links), (
+            'desktop rail leaks text',width,metrics)
+    elif metrics['railVisible']:
         assert all(x['display']!='none' and x['fontSize']<=10.1 and x['withinRail'] and x['withinButton']
-                   for x in metrics), ('mobile game navigation clipped',width,metrics)
+                   for x in links), ('mobile game navigation clipped',width,metrics)
+    else:
+        # The 400 premium room intentionally hides the mobile sidebar.
+        # Requiring the visible game-toolbar back control prevents a dead end.
+        home=page.locator('.game-toolbar > [data-page="home"]')
+        assert home.count()==1 and home.is_visible(), ('mobile navigation inaccessible',width)
+        bounds=home.bounding_box()
+        assert bounds and bounds['width']>=44 and bounds['height']>=44, (
+            'mobile home target too small',width,bounds)
     if width in (390,1366):
         page.screenshot(path=str(OUTPUT / f'{BROWSER}-game-sidebar-{width}.png'),full_page=True)
 
