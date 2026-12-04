@@ -43,3 +43,22 @@ test('requires a local model, valid context and a safely scoped target',async()=
   {sourceSha:SHA,targetPath:target,sourceText:source,issue,provider:{kind:'external',async generate(){throw Error('should not call');}}}
  ])await assert.rejects(generateLocalCandidate(c),/source SHA|target|issue|size|local model/);
 });
+
+test('end-to-end local Ollama HTTP adapter and proposal validator',async()=>{
+ const {createLocalModel}=require('../adapters/ollama-local.cjs');
+ let requests=0;
+ const provider=createLocalModel({model:'qwen2.5-coder:7b',fetchImpl:async (url,options)=>{
+  requests++;
+  assert.equal(url,'http://127.0.0.1:11434/api/generate');
+  const input=JSON.parse(options.body);
+  assert.equal(input.stream,false);
+  assert.match(input.prompt,/requestedTarget/);
+  return {ok:true,status:200,text:async()=>JSON.stringify({
+   done:true,response:JSON.stringify(selfTestCandidate(SHA))
+  })};
+ }});
+ const result=await generateLocalCandidate({sourceSha:SHA,targetPath:target,sourceText:source,issue,provider});
+ assert.equal(result.baseSha,SHA);
+ assert.equal(result.changes.length,1);
+ assert.equal(requests,1);
+});
