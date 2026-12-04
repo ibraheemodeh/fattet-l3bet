@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Brian | غرفة إدارة المهام</title>
+<style>
+:root{font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;color-scheme:dark;--bg:#0b1220;--panel:#111d2e;--panel2:#17283d;--text:#eef4fa;--muted:#a7b9cd;--border:#2d425a;--mint:#47d6b1;--amber:#ffcf80;--red:#ff8a9a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 10% 0%,#18314b,var(--bg) 47%);color:var(--text);min-height:100vh}
+.wrap{max-width:1160px;margin:auto;padding:28px 18px 55px}header{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}h1{margin:0;font-size:clamp(26px,4vw,36px)}h2{font-size:19px;margin:0 0 15px}small,.muted{color:var(--muted)}.brand{display:flex;align-items:center;gap:12px}.mark{display:grid;place-items:center;height:48px;width:48px;border-radius:14px;background:#265c5e;color:#cbfff0;font-weight:800;font-size:22px}.mode{border:1px solid var(--border);border-radius:22px;padding:7px 11px;color:var(--muted);font-size:12px}.intro{margin:19px 0 27px;color:var(--muted);max-width:750px;line-height:1.8}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:19px;box-shadow:0 14px 30px #0002}.metric{font-size:32px;font-weight:750;margin:4px 0}.metric.mint{color:var(--mint)}.metric.amber{color:var(--amber)}.metric.red{color:var(--red)}.section{margin-top:24px}button,input{font:inherit}button{border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text);padding:10px 14px;cursor:pointer}button[aria-pressed=true]{background:#1d5b5d;border-color:#39be9e}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 18px}input{min-width:180px;flex:1;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:11px 13px;color:var(--text)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.task{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}.task-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tag{font-size:12px;padding:4px 9px;border-radius:20px;background:#254355;color:#d8eafa}.tag.p1{background:#603d32;color:#ffe1d2}.tag.p2{background:#594c2b;color:#fff1c8}.tag.p3{background:#30435c;color:#d0e4ff}.task h3{font-size:16px;line-height:1.6;margin:12px 0 8px}.task p{color:var(--muted);font-size:13px;line-height:1.7;margin:8px 0}.meta{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}.blocked{color:var(--red)!important}.evidence{font-size:12px;color:var(--amber)}.list{margin:0;padding:0 24px;color:var(--muted);line-height:1.85}.empty{background:var(--panel);border:1px dashed var(--border);padding:20px;border-radius:14px;color:var(--muted)}.notice{border:1px solid #58613d;background:#262f2d;color:#f4e8bd;padding:14px;border-radius:14px;line-height:1.75}.footer{font-size:12px;margin-top:28px;line-height:1.8;color:var(--muted)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.items{grid-template-columns:1fr}.card{padding:15px}.metric{font-size:27px}}@media(max-width:390px){.stats{grid-template-columns:1fr 1fr;gap:8px}.wrap{padding:17px 10px}.card{padding:11px}.mark{width:40px;height:40px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header><div class="brand"><div class="mark" aria-hidden="true">B</div><div><h1>براين | غرفة العمليات</h1><small>فتّة لعبت — مشروع تطوير مستقل</small></div></div><span class="mode">لقطة ملفات المشروع • قراءة فقط</span></header>
+<p class="intro">لوحة تقدم موثّقة من ملفات براين. لا تُثبت تشغيل AI فعلي أو نجاح الألعاب، ولا تصدر قرارات أو تعدّل GitHub. بياناتها لا تتحدث تلقائيًا إلا عند إعادة تحميل الصفحة بعد تحديث الملفات.</p>
+<div id="error" class="notice" role="alert" hidden></div>
+<section class="stats" id="metrics" aria-label="مؤشرات المشروع">
+<div class="card"><small>إجمالي المهام</small><div class="metric" id="total">—</div></div>
+<div class="card"><small>المهام المكتملة المسجلة</small><div class="metric mint" id="done">—</div></div>
+<div class="card"><small>قيد العمل</small><div class="metric amber" id="active">—</div></div>
+<div class="card"><small>المتعثر</small><div class="metric red" id="blocked">—</div></div>
+</section>
+<section class="section card"><h2>الميزانية وضمانات العمل</h2><p id="budget" class="muted">جارٍ قراءة الميزانية...</p><p class="evidence">لا يوجد اتصال بواجهات OpenAI أو Claude المدفوعة. اعتماد الألعاب والنشر والدمج يحتاج موافقة منفصلة.</p></section>
+<section class="section"><h2>قائمة المهام</h2><div class="tools"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="games" aria-pressed="false">الألعاب</button><button type="button" data-filter="brain" aria-pressed="false">براين</button><input id="query" aria-label="بحث المهام" placeholder="ابحث عن مهمة أو رقمها..." autocomplete="off"/></div><div id="tasks" class="items" aria-live="polite"></div></section>
+<section class="section card"><h2>دروس تم توثيقها سابقًا</h2><p class="muted">الدروس مسجلة مع اختبارات ومراجع CI تاريخية. الروابط وحدها لا تثبت الحالة الحالية.</p><div class="tools"><input id="lesson-query" aria-label="بحث الدروس" placeholder="ابحث عن قاعدة أو خطأ أو درس..." autocomplete="off"/></div><ol id="lessons" class="list"></ol></section>
+<p class="footer">Brian Offline Dashboard • يعمل محليًا على 127.0.0.1 • لا مفاتيح API • لا خدمة سحابية • لا كتابة تلقائية • أي إنجاز غير مثبت يبقى غير مكتمل</p>
+</main>
+<script>
+'use strict';
+const q=(x)=>document.querySelector(x);
+const priority={P0:0,P1:1,P2:2,P3:3};
+let board=null,lessonData=null,filter='all';
+function node(name,text,className){
+ const el=document.createElement(name);el.textContent=String(text);
+ if(className)el.className=className;return el;
+}
+function render(){
+ if(!board)return;
+ const tasks=board.tasks;
+ q('#total').textContent=tasks.length;
+ q('#done').textContent=tasks.filter(t=>t.status==='done').length;
+ q('#active').textContent=tasks.filter(t=>t.status==='in_progress').length;
+ q('#blocked').textContent=tasks.filter(t=>t.status==='blocked').length;
+ q('#budget').textContent='سقف استدعاءات AI المدفوعة: '+board.zeroPaidApiBudgetUsd+' دولار • هذا السقف تعهّد في الكود وليس حدًا ماليًا مفروضًا من المزود';
+ const text=q('#query').value.toLowerCase().trim();
+ const list=tasks.filter(t=>(filter==='all'||t.area===filter)&&
+  (t.id+' '+t.title+' '+t.status+' '+(t.blocker||'')).toLowerCase().includes(text))
+  .sort((a,b)=>(priority[a.priority]??9)-(priority[b.priority]??9)||a.id.localeCompare(b.id));
+ const wrapper=q('#tasks');wrapper.replaceChildren();
+ if(!list.length){wrapper.append(node('div','لا توجد مهام تطابق البحث.','empty'));return;}
+ const states={todo:'لم تبدأ',in_progress:'قيد العمل',blocked:'متعثر',done:'مكتمل بالسجل'};
+ for(const t of list){
+  const card=node('article','','task');card.append(node('div',t.id+'  •  '+(t.area==='games'?'الألعاب':'براين'),'task-top'));
+  const tag=node('span',t.priority+'  |  '+states[t.status], 'tag '+t.priority.toLowerCase());
+  card.lastChild.append(tag);card.append(node('h3',t.title));
+  if(t.dependsOn?.length)card.append(node('p','يعتمد على: '+t.dependsOn.join('، ')));
+  if(t.blocker)card.append(node('p','العائق: '+t.blocker,'blocked'));
+  const linked=(t.lessonIds||[]).join('، ')||'لا توجد دروس مرتبطة مباشرة';
+  card.append(node('p','دروس مرتبطة: '+linked,'meta'));wrapper.append(card);
+ }
+}
+function renderLessons(){
+ if(!lessonData)return;
+ const s=q('#lesson-query').value.trim().toLowerCase();
+ const list=q('#lessons');list.replaceChildren();
+ let n=0;
+ for(const l of lessonData.lessons){
+  if(s&&!(l.id+' '+l.signature+' '+l.failure+' '+l.rootCause+' '+l.prevention).toLowerCase().includes(s))continue;
+  n++;const li=node('li',l.id+' — '+l.failure+' | للوقاية: '+l.prevention);list.append(li);
+ }
+ if(!n)list.append(node('li','لا يوجد درس مطابق؛ لا يجوز اختراع نتائج.'));
+}
+async function load(){
+ try{
+  const [b,l]=await Promise.all([
+   fetch('../memory/task-board.json',{cache:'no-store'}),
+   fetch('../memory/lessons.json',{cache:'no-store'})
+  ]);
+  if(!b.ok||!l.ok)throw Error('تعذر تحميل ملفات الذاكرة');
+  const [data,lessons]=await Promise.all([b.json(),l.json()]);
+  if(data?.schemaVersion!==1||data?.zeroPaidApiBudgetUsd!==0||!Array.isArray(data.tasks)||
+   lessons?.schemaVersion!==1||!Array.isArray(lessons.lessons))
+    throw Error('سجل المهام غير مطابق للصيغة المطلوبة أو ميزانية الخدمات ليست صفرًا');
+  board=data;lessonData=lessons;render();renderLessons();
+ }catch(e){
+  const el=q('#error');el.hidden=false;el.textContent='تعذّر تحميل لوحة براين: '+e.message+' — شغّل node brain/bin/serve-dashboard.cjs وافتح http://127.0.0.1:8765/ بدل فتح HTML مباشرة.';
+ }
+}
+for(const button of document.querySelectorAll('button[data-filter]')){
+ button.addEventListener('click',()=>{
+  filter=button.dataset.filter;
+  for(const other of document.querySelectorAll('button[data-filter]'))
+   other.setAttribute('aria-pressed',String(other===button));
+  render();
+ });
+}
+q('#query').addEventListener('input',render);
+q('#lesson-query').addEventListener('input',renderLessons);
+load();
+</script>
+</body></html>
