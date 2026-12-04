@@ -1834,14 +1834,29 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
 
 /* Let human bidding grow the phone table, leaving room for the seats and status. */
 @media(max-width:650px){
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .table-center:has([data-individual-bid]){
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .table-center:has([data-individual-bid]){
    position:relative;
    inset:auto;
    padding:40px 12px 56px;
  }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .player-1{right:-24px}
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .player-3{left:-24px}
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel{
+   width:100%;
+ }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel .bid-options{
+   display:grid;
+   grid-template-columns:repeat(4,minmax(0,1fr));
+   width:100%;max-width:196px;
+   gap:5px;margin:8px auto;
+ }
+ body[data-page="game"][data-active-game="400"] .mobile-premium-table .center-panel [data-individual-bid]{
+   width:100%;min-width:0;min-height:46px;height:auto;
+   touch-action:manipulation;
+ }
 }
 @media(max-width:375px){
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel .bid-options{
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .center-panel .bid-options{
    display:grid;
    box-sizing:border-box;
    grid-template-columns:repeat(3,44px);
@@ -1850,7 +1865,7 @@ body[data-page="game"][data-active-game="syrian"] .syrian-seat>.syrian-trick-bad
    justify-content:center;justify-items:center;
    margin:9px auto;
  }
- body[data-page="game"][data-active-game="syrian"] .mobile-premium-table .center-panel [data-individual-bid]{
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="400"]) .mobile-premium-table .center-panel [data-individual-bid]{
    box-sizing:border-box;
    min-width:44px;width:44px;
    min-height:46px;height:46px;
