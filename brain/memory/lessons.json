@@ -191,6 +191,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47450928234",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-012",
+      "stage": "save",
+      "severity": "P1",
+      "signature": "live-save-terminal-flags-forged",
+      "failure": "تحقق حفظ 400 وسوري 41 كان يقبل إضافة winners/draw إلى جولة جارية؛ كما كان غياب draw أو قيمتها النصية في حالة نهائية يمر عند تطابق تحويلها المنطقي.",
+      "rootCause": "التحقق السابق قارن القيمة المنطقية فقط، ولم يُقيد وجود حقول النتائج بمرحلة نهاية المباراة.",
+      "prevention": "اربط وجود حقول النتيجة بمرحلة over، واشترط قيمة boolean صريحة، ثم اختبر الحفظ الشرعي عبر مباريات كاملة.",
+      "reuseCheck": "هل تُرفض نتائج winners/draw المصطنعة قبل نهاية كل لعبة؟ وهل يظل الحفظ النهائي الصحيح مقبولًا في الحالات الكبيرة؟",
+      "testPath": "test/game400-terminal-flags-save-contract.test.cjs",
+      "fixSha": "991454fd519d3d9024940ad2421f7126ae79776f",
+      "verified": {
+        "sourceSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
