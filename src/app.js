@@ -414,7 +414,7 @@ function playerCounter(s,p){
   const bid=s.bids[p],taken=s.tricks[p];
   return seatCounter(p,'أكلات / طلب',`${taken} / ${bid??'—'}`,bid!==null&&taken>=bid);
  }
- if(s.kind==='trix')return seatCounter(p,'نقاط الجولة',s.delta[p]);
+ if(s.kind==='trix'){if(s.contract==='sequence')return seatCounter(p,'أوراق',s.hands[p].length);if(Array.isArray(s.personalTricks))return seatCounter(p,'أكلات',s.personalTricks[p]);return seatCounter(p,'نقاط الجولة',s.delta[p]);}
  if(s.hands?.[p])return seatCounter(p,s.kind==='domino'?'أحجار':'أوراق',s.hands[p].length);
  return '';
 }
