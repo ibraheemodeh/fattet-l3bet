@@ -72,35 +72,41 @@ test('Game36 chess perft: independently published opening move counts depth1=20,
  assert.equal(c.moves().length,20);
 });
 test('Game36: 500 full seeded legal chess matches, true positions, winner/draw and JSON SAN replay', {timeout:450000},()=>{
- let games=0,plies=0,mates=0,draws=0,restores=0,maxPly=0;
+ let games=0,plies=0,mates=0,draws=0,restores=0,coldReplays=0,maxPly=0;
  for(let seed=1;seed<=500;seed++){
   const rand=seeded((seed*1000009+36)>>>0);
-  let c=new Chess(),ply=0;
+  let c=new Chess(),mirror=new Chess(),ply=0;
   while(!c.isGameOver()&&ply<1600){
    const options=c.moves();
    assert.ok(options.length>0,'legal nonterminal position must allow chess move');
    const before=count(c),m=options[Math.floor(rand()*options.length)];
    const result=c.move(m);
    assert.ok(result&&result.san,'all played moves must be legal');
+   assert.ok(mirror.move(m),'incremental SAN replay must accept the chosen move');
    const after=count(c);
    assert.ok(after<=before&&after>=before-1,'each move can only capture one chess piece');
    assert.ok([0,1].every(i=>c.board().flat().filter(p=>p?.color===(i?'b':'w')).length<=16));
    ply++;plies++;
    if(ply%37===0){
-    const fen=c.fen(),history=c.history();
-    const recover=new Chess();
-    for(const move of history)recover.move(move);
-    assert.equal(recover.fen(),fen,'native serialized SAN move replay must reproduce board');
+    // Preserve every original saved-position checkpoint without replaying
+    // the growing SAN history from move one on each checkpoint.
+    assert.equal(mirror.fen(),c.fen(),'incremental SAN replay must reproduce board');
     restores++;
    }
   }
   assert.equal(c.isGameOver(),true,'game did not reach a legal end, seed='+seed);
+  // 500 cold full-history restores still prove serialized SAN replay works.
+  const cold=new Chess();
+  for(const move of c.history())cold.move(move);
+  assert.equal(cold.fen(),c.fen(),'cold serialized SAN history must restore final position');
+  coldReplays++;
   if(c.isCheckmate()){mates++;assert.equal(c.moves().length,0);assert.equal(c.isDraw(),false);}
   else {draws++;assert.equal(c.isDraw(),true);}
   maxPly=Math.max(maxPly,ply);games++;
  }
  assert.equal(games,500);
  assert.ok(plies>30000&&restores>500);
+ assert.equal(coldReplays,500,'all 500 matches require a cold save/replay');
  assert.equal(mates+draws,games);
- console.log(JSON.stringify({game:36,games,plies,mates,draws,restores,maxPly}));
+ console.log(JSON.stringify({game:36,games,plies,mates,draws,restores,coldReplays,maxPly}));
 });
