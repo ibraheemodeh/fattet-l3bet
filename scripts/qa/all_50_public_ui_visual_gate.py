@@ -148,9 +148,23 @@ def main():
                             'active session not saved before Settings navigation',gamename,saved)
                         assert saved['phase']!='over',(
                             'game unexpectedly terminated before resume QA',gamename,saved)
-                        settings=page.locator('[data-page="settings"]').first
-                        assert settings.is_visible(),(
-                            'Settings navigation item hidden on mobile',gamename)
+                        # Felt-table games intentionally hide the mobile
+                        # sidebar to free table space. Follow the visible
+                        # Game -> Home -> Settings route in that layout.
+                        settings=page.locator('.nav-item[data-page="settings"]')
+                        if not settings.is_visible():
+                            back=page.locator('.game-toolbar > [data-page="home"]')
+                            assert back.count()==1 and back.is_visible(),(
+                                'No visible escape from mobile table',gamename)
+                            back.click()
+                            assert page.locator('body[data-page="home"]').is_visible(),(
+                                'Game toolbar did not return Home',gamename)
+                            row['settingsAccess']='game-home-settings'
+                        else:
+                            row['settingsAccess']='visible-mobile-nav'
+                        settings=page.locator('.nav-item[data-page="settings"]')
+                        assert settings.count()==1 and settings.is_visible(),(
+                            'Settings unreachable from visible navigation',gamename)
                         settings.click()
                         assert page.locator('.backup-panel').count()==1,(
                             'backup panel missing from mobile Settings',gamename)
