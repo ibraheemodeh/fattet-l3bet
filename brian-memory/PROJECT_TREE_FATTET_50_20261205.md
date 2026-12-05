@@ -79,3 +79,9 @@ flowchart TD
 - تم إصلاح التمييز البرمجي `pendingOwnerRuling` وحفظ `rulingStatus: 'OWNER_RULING_PENDING'` للحالة غير المعتمدة فقط، مع حذف الحقل عند ترحيل سجل قديم إلى فوز مثبت. **لم تُغيّر نتيجة اللعب المتفق عليها**.
 - الـ **Web Pages الجديد** من `3b0264f...` يخضع لـ [CI 47521291400](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400)، ولم يكن نشره مثبتًا عند تحديث السجل. آخر مصدر عام مثبت في تلك اللحظة `a14f6f...`. لا ترفع حالة صفحة الويب تلقائيًا بلا إثبات.
 - 400 Issue [#76](https://github.com/ibraheemodeh/fattet-l3bet/issues/76) **مفتوحة** للفتّة الفاصلة التي لا تزال متعادلة وللقبول البشري؛ `fullAccepted` لم يتغير.
+
+## حالة طاولة 31 بعد PR #107 — 5 ديسمبر 2026
+- 🟢 **فحص ملفات الحفظ**: [PR #107](https://github.com/ibraheemodeh/fattet-l3bet/pull/107) مُدمج SHA 913aa3edaa47106c5fdd3448855a211f5ebda658، [Node audit + 4/4](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525166811) و[Game40 3/3 قواعد/Chromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525166685) ثم [ما بعد الدمج 3/3](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763) و[حفظ 50 لعبة](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708751) كلها ناجحة.
+- 🔴 **المطابقة لجواكر**: حالة انتهاء اللعبة بإغلاق الخانات الست الأولى ما زالت غير محددة على نحو يكفي للبرمجة من [المصدر الرسمي](https://blog.jawaker.com/en/31-rules-en/). [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) تبقى مفتوحة ولا يتم اعتماد Game40 كاملاً.
+- ⚪ **نشر الإصلاح الجديد**: بوابة [Web #47525709172](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172) لا تزال في قائمة الانتظار عند كتابة هذه اللقطة؛ لا تدّعِ أن gh-pages يعرض SHA 913aa3 قبل تأكيد المصدر.
+- 🟢 **حالة وثائق براين**: [PR #106](https://github.com/ibraheemodeh/fattet-l3bet/pull/106) اندمج بعد 5/5 CI لتحديث إصدار 400 المُثبت على Web. هذا لا يرفع اعتماد الإنتاج، بل يثبّت شجرة الـ33 مهمة / 50 لعبة.
