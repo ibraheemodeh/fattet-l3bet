@@ -10,6 +10,16 @@ on:
       - 'test/game40-tawla31-*.test.cjs'
       - 'scripts/qa/game40_tawla31_offline_browser_gate.py'
       - '.github/workflows/game40-tawla31-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game40-tawla31-*.test.cjs'
+      - 'scripts/qa/game40_tawla31_offline_browser_gate.py'
+      - '.github/workflows/game40-tawla31-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
   group: game40-tawla31-offline-${{ github.ref }}
