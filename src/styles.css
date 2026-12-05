@@ -3204,12 +3204,13 @@ body[data-page="game"] .result-panel button {min-height:44px}
   }
 }
 
-/* Game 03 (400): detached trick/bid tokens sit by the seat, never by its name.
-   Keep the side tokens outside the bidding grid, on 320px through desktop. */
-body[data-page="game"][data-active-game="400"] .felt-table > .player {
+/* Shared detached table-seat counters (including Game 03 / 400).
+   Keep names clear and chips outside the bidding grid, 320px through desktop. */
+/* Game 03 (400): detached trick/bid tokens — maintained for visual regression tests. */
+body[data-page="game"] .felt-table > .player {
   overflow:visible;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+body[data-page="game"] .felt-table > .player > .player-counter {
   position:absolute;
   z-index:9;
   box-sizing:border-box;
@@ -3229,7 +3230,7 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
   box-shadow:0 5px 14px #071e1855;
   text-align:center;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+body[data-page="game"] .felt-table > .player > .player-counter small {
   display:block;
   margin:0;
   color:inherit;
@@ -3239,47 +3240,104 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
   white-space:nowrap;
   overflow-wrap:normal;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter strong {
+body[data-page="game"] .felt-table > .player > .player-counter strong {
   font-size:14px;
   line-height:1.25;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > :is(.player-0,.player-2) > .player-counter {
+body[data-page="game"] .felt-table > :is(.player-0,.player-2) > .player-counter {
   left:calc(100% + 5px);
   right:auto;
   top:50%;
   transform:translateY(-50%);
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player-1 > .player-counter {
+body[data-page="game"] .felt-table > .player-1 > .player-counter {
   top:calc(100% + 5px);
   right:0;
   left:auto;
   transform:none;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player-3 > .player-counter {
+body[data-page="game"] .felt-table > .player-3 > .player-counter {
   top:calc(100% + 5px);
   left:0;
   right:auto;
   transform:none;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter[data-met="true"] {
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter[data-met="true"],
+body[data-page="game"] .felt-table > .player > .player-counter[data-met="true"] {
   border-color:#7de4a8;
   background:#176a44;
   color:#fff;
 }
 @media (max-width:650px) {
-  body[data-page="game"][data-active-game="400"] .felt-table > .player .player-details > span {
+  body[data-page="game"] .felt-table > .player .player-details > span {
     display:none;
   }
-  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+  body[data-page="game"] .felt-table > .player > .player-counter {
     width:60px;
     min-width:60px;
     max-width:60px;
     min-height:39px;
   }
-  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+  body[data-page="game"] .felt-table > .player > .player-counter small {
     font-size:8px;
+  }
+}
+
+/* The same progress jewel also appears next to players in expanded table layouts:
+   Kout, Batak, Egyptian Tarneeb, Estimation, Baloot and penalty games. */
+body[data-page="game"] .seat-chip > .player-counter {
+  display:inline-grid;
+  place-content:center;
+  justify-items:center;
+  min-width:64px;
+  min-height:40px;
+  padding:5px 7px;
+  border:1px solid #c4d5a75e;
+  border-radius:11px;
+  background:#172f27;
+  color:#fff6df;
+  box-shadow:0 4px 12px #071e183b;
+  text-align:center;
+}
+body[data-page="game"] .seat-chip > .player-counter[data-met="true"] {
+  border-color:#7de4a8;
+  background:#176a44;
+  color:#fff;
+}
+body[data-page="game"] .seat-chip > .player-counter small {
+  color:inherit;
+  font-weight:700;
+}
+@media (max-width:650px) {
+  body[data-page="game"] .seat-chip > .player-counter {
+    min-width:58px;
+    min-height:38px;
+    padding:4px 5px;
+  }
+  body[data-page="game"] .seat-chip > .player-counter small {
+    font-size:8px;
+  }
+}
+/* A bidding player in Tarneeb shows both personal and team totals. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter {
+  width:76px;
+  max-width:76px;
+  min-width:76px;
+  min-height:46px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter small {
+  white-space:normal;
+  overflow-wrap:normal;
+  font-size:8px;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter {
+    width:68px;
+    min-width:68px;
+    max-width:68px;
+    min-height:42px;
   }
 }
 
