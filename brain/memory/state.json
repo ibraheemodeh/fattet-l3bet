@@ -66,9 +66,12 @@
       "mergedSha": "991454fd519d3d9024940ad2421f7126ae79776f",
       "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567",
       "legacyRecordMigration": {
-        "status": "PR_OPEN_CI_RUNNING",
+        "status": "MERGED_SUCCESS",
         "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/88",
-        "sourceSha": "6b6e875c4f86841acd62cdfd53a40ce3f9085468"
+        "mergedSha": "92c67bd5fba8d676590ed3a05069dca9034f692d",
+        "testedHead": "6b6e875c4f86841acd62cdfd53a40ce3f9085468",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47506721237",
+        "checks": "30 green on PR head"
       }
     },
     "breakpoints": {
