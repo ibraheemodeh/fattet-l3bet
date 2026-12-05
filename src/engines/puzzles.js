@@ -12,12 +12,15 @@ const jumps={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:1
 const snakePracticeObstacles={13:'thorn',27:'trap',39:'push',58:'thorn',74:'trap',89:'push'};
 const snakePracticePowers={7:'advance',18:'shield',32:'double',45:'storm',53:'reverse',69:'swap',83:'red'};
 const snakePowerNames={advance:'تقدّم',shield:'درع',double:'مضاعفة',storm:'عاصفة',reverse:'عكس الاتجاه',swap:'تبديل',red:'الزر الأحمر'};
+// The opening starter is chosen with genuine dice only. Never select a
+// random/undefined player when an injected RNG returns NaN or out-of-range.
+function snakeRandomDie(rand){if(typeof rand!=='function')throw Error('مولد النرد غير صالح');const value=rand();if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return 1+Math.floor(value*6);}
 function snakeFirstPlayer(count,rand=Math.random){
  // Local dice-draw approximation; Jawaker publishes dice-determined start but
  // not a precise tie-break specification. Always terminate on pathological RNG.
  let candidates=Array.from({length:count},(_,i)=>i),rounds=[];
  for(let attempt=0;attempt<24&&candidates.length>1;attempt++){
-  const throws=candidates.map(p=>({p,dice:1+Math.floor(rand()*6)}));
+  const throws=candidates.map(p=>({p,dice:snakeRandomDie(rand)}));
   rounds.push(throws);
   const top=Math.max(...throws.map(t=>t.dice));
   candidates=throws.filter(t=>t.dice===top).map(t=>t.p);
