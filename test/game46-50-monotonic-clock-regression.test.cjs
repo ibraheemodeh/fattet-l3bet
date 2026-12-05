@@ -158,3 +158,35 @@ test('Game48 Spider rejects malformed undo checkpoints without consuming history
  assert.equal(s.tableau[0].length,1);
  assert.equal(s.tableau[1].length,0);
 });
+
+
+test('Game48 Spider invalid moves and stock deals do not mutate a timed saved match',()=>{
+ const Spider=require('../src/engines/spider.js');
+ const s=Spider.create({variant:'jawaker-timed-practice',now:START,rand:seeded(483)});
+ let before=clone(s);
+ assert.throws(()=>Spider.move(s,0,0,0,START+601000),/انقل تسلسلًا/);
+ assert.deepEqual(s,before,'illegal same-column move must not expire the match');
+ s.stock.push(...s.tableau[0]);
+ s.tableau[0]=[];
+ before=clone(s);
+ assert.throws(()=>Spider.draw(s,START+601000),/املأ الأعمدة الفارغة/);
+ assert.deepEqual(s,before,'illegal stock deal must not consume the clock or mutate the deck');
+});
+
+test('Game48 Spider classic completed win cannot be undone into a live match',()=>{
+ const Spider=require('../src/engines/spider.js');
+ const s=Spider.create({rand:seeded(484)});
+ const all=[...s.stock,...s.tableau.flat()];
+ const rank=c=>c.r===14?1:c.r;
+ const groups=Array.from({length:13},(_,i)=>all.filter(c=>rank(c)===i+1));
+ const foundations=Array.from({length:8},(_,j)=>Array.from({length:13},(_,k)=>({...groups[12-k][j],up:true})));
+ s.completed=foundations.slice(0,7);
+ s.tableau=[foundations[7].slice(0,12),[foundations[7][12]],...Array.from({length:8},()=>[])];
+ s.stock=[];s.undos=[];s.moves=0;
+ Spider.move(s,1,0,0);
+ assert.equal(s.phase,'over');assert.deepEqual(s.winners,[0]);
+ assert.equal(s.undos.length,1);
+ const frozen=clone(s);
+ Spider.undo(s);
+ assert.deepEqual(s,frozen,'terminal classic score and history must stay immutable');
+});
