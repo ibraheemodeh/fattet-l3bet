@@ -116,7 +116,8 @@ def check_game_nav_labels(page, width):
 def check_records(page):
     navigate(page, 'records')
     assert page.locator('.record h3').all_text_contents() == ['شطرنج', '٤٠٠', 'طرنيب']
-    assert page.locator('.record-summary dd').all_text_contents() == ['٣', '١', '١', '١']
+    # Confirmed win/loss/draw totals plus the new unresolved-result tile.
+    assert page.locator('.record-summary dd').all_text_contents() == ['٣', '١', '١', '١', '٠']
     assert page.locator('.record').first.locator('.record-info p').inner_text() == 'التاريخ غير متاح'
     for result, game in (('draw', 'شطرنج'), ('loss', '٤٠٠'), ('win', 'طرنيب')):
         button = page.locator(f'[data-record-filter="{result}"]')
@@ -125,6 +126,8 @@ def check_records(page):
         assert button.get_attribute('aria-pressed') == 'true'
         assert button.evaluate('(button) => document.activeElement === button')
         assert page.locator('.record h3').all_text_contents() == [game]
+    page.locator('[data-record-filter="pending"]').click()
+    assert page.locator('.record').count() == 0, 'No pending outcomes in this known three-match fixture'
     page.locator('[data-record-filter="all"]').click()
 
 
