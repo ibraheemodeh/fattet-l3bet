@@ -8,6 +8,9 @@ Candidate fix: parse and validate the latest snapshot **without consuming it**; 
 **[PR #99](https://github.com/ibraheemodeh/fattet-l3bet/pull/99) — invalid move consumes time.**
 `Solitaire.move` ticked before `canMove`. A fabricated/null/illegal location could consume seconds. Candidate fix: make malformed piles safe to reject and validate legality before ticking; a **legal** attempted move exactly at deadline still settles game timeout without altering cards. 12 direct candidate-engine checks passed. Full CI pending.
 
+**[PR #100](https://github.com/ibraheemodeh/fattet-l3bet/pull/100) — reject corrupt timed game startup.**
+`Solitaire.create` could shuffle/deal a full deck while accepting an invalid `now` that made its four-minute `deadlineAt` unusable. The candidate validates the timestamp before RNG or deck mutations; seven malformed inputs, valid clocks and untimed control cases were checked directly (10 cases PASS). CI must confirm independently.
+
 ## Transferable coding rule
 For every irreversible game action, including `tick`, undo-stack operations, score updates or serialization:
 1. Validate input type/range and current phase before mutating state.
