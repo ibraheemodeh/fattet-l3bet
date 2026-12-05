@@ -46,7 +46,7 @@ function restoreData(raw){
       ?clean.records.filter(record=>!sameLegacyMatch(record))
       :clean.records.map(record=>{
         if(!sameLegacyMatch(record))return record;
-        const {provisional,...rest}=record;
+        const {provisional,rulingStatus,...rest}=record;
         return {...rest,draw:false,won:decision.winners.includes(0)};
        });
    }
