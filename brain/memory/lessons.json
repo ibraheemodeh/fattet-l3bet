@@ -208,6 +208,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-013",
+      "stage": "visual",
+      "severity": "P1",
+      "signature": "visual-qa-asynchronous-bot-race",
+      "failure": "فحص تغيير الثيم في Edge أبلغ عن تغيّر أوراق لعبة OONO Plus عند عرض 1920px في تشغيل بعد الدمج، رغم نجاح فحص PR الأصلي؛ تزامن فحص الواجهة مع دور الكمبيوتر المؤجّل.",
+      "rootCause": "خروج نافذة الثيم يعيد جدولة دور البوت؛ لقطات مقارنة الثيم وحدها لم تعزل مؤقتات اللعبة، واعتبرت تحرك البوت القانوني تغييرًا في قواعد اللعبة.",
+      "prevention": "في اختبارات الثيمات البصرية فقط جمد ساعة Playwright قبل المقارنات، وابق اختبارات اللعب الكامل منفصلة دون تجميد. تحقق من نتائج PR ثم تشغيل فرع الدمج.",
+      "reuseCheck": "هل يتداخل حدث مؤجل أو مؤقت مع مقارنة ثيمين لا يُفترض أن تغير الحالة؟ هل تم فحص آخر commit على Edge وChromium و15 مقاس؟",
+      "testPath": "scripts/qa/all_50_room_theme_breakpoints.py",
+      "fixSha": "38edf66a1ee35963d28acea517f7d98842512337",
+      "verified": {
+        "sourceSha": "b6b5ce7c7cfb7d88f04c20e219b7569ae907de43",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47503466294",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
