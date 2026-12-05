@@ -72,6 +72,19 @@
         "testedHead": "6b6e875c4f86841acd62cdfd53a40ce3f9085468",
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47506721237",
         "checks": "30 green on PR head"
+      },
+      "corruptLegacyHistory": {
+        "status": "PR_OPEN_CI_IN_PROGRESS",
+        "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/89",
+        "headSha": "030cbed5654c4a3caef89f27e2f889ed228cd710",
+        "case": "Malformed legacy 400 tieBreakAfter with missing/null history had aborted entire profile/records restore",
+        "verifiedBy": "Direct isolated replay: 5 malformed histories rejected, other user data retained"
+      },
+      "provisionalStats": {
+        "status": "PR_OPEN_CI_IN_PROGRESS",
+        "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/90",
+        "headSha": "dcb3e994e86d61e8d8be414dbb3d2ebc114d0c0d",
+        "case": "Provisional Game03 results were counted as confirmed draws and included in draw filter"
       }
     },
     "breakpoints": {
@@ -96,6 +109,12 @@
           "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47503466237"
         ]
       }
+    },
+    "webPublication": {
+      "status": "SOURCE_TESTS_SUCCESS_PUBLISH_JOB_QUEUED",
+      "sourceSha": "92c67bd5fba8d676590ed3a05069dca9034f692d",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507150438",
+      "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/"
     }
   }
 }
