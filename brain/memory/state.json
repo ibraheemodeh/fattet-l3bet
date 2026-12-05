@@ -149,12 +149,14 @@
       "regression": "test/game37-game49-random-dice-integrity.test.cjs"
     },
     "snakesSwapIntegrity": {
-      "status": "PR_OPEN_RECONCILED_CI_PENDING",
+      "status": "MERGED_SUCCESS",
       "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/93",
-      "head": "2177baa11949e5645848058b5aca11ab7674de8a",
-      "basedOn": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+      "testedHead": "2177baa11949e5645848058b5aca11ab7674de8a",
+      "mergedSha": "114a833a8fb375bae2fd67d8a16f050726ee4cb5",
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509924463",
+      "checks": "8 required successful (Node, Edge, Chromium, independent rules); optional Windows skipped",
       "regression": "test/game49-swap-power-atomic-rng.test.cjs",
-      "note": "Resolved conflict with PR92 using a two-parent merge commit preserving both changes; must pass fresh CI before merging."
+      "integration": "Resolves PR92 stale-base conflict, verified against merged PR94 shared card shuffler"
     },
     "sharedCardShuffle": {
       "status": "MERGED_SUCCESS",
