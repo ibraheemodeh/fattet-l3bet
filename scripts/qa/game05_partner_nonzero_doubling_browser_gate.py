@@ -11,6 +11,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'dist/Fattet-L3bet.html'
@@ -91,7 +92,7 @@ def main():
                     localStorage.setItem(key,JSON.stringify(storage));
                 }""", KEY)
                 page.reload(wait_until='domcontentloaded')
-                page.locator('[data-action="resume"]').click()
+                resume_saved_game(page)
                 assert state(page)['phase'] == 'contract'
                 assert state(page)['partner'] is True
                 assert state(page)['variant'] == 'trix-complex-partner'
@@ -114,7 +115,7 @@ def main():
                 page.reload(wait_until='domcontentloaded')
                 after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
                 assert after == before, 'Pending closed doubling lost on native reload'
-                page.locator('[data-action="resume"]').click()
+                resume_saved_game(page)
                 summary['native_reload'] = True
                 for turn in range(3):
                     page.clock.fast_forward(1700)

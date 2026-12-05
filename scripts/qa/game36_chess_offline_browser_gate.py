@@ -6,6 +6,7 @@ No hosted/network/Windows claims. Human moves selected by independent python-che
 import http.server,json,os,pathlib,socketserver,threading,random
 import chess
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/"dist"/"Fattet-L3bet.html"
 BROWSER=os.environ.get("QA_BROWSER","chromium")
@@ -107,7 +108,7 @@ def main():
        if human>=1 and reloads<min(2,human):
         oldfen=s["fen"];oldmoves=s["moves"][:];oldtime=s["clock"]["remaining"][:];oldoffers=s.get("drawOffers",[])[:]
         page.reload(wait_until="domcontentloaded")
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         s=state(page);validate(s)
         assert s["fen"]==oldfen and s["moves"]==oldmoves,"native localStorage lost chess moves"
         assert all(s["clock"]["remaining"][i]<=oldtime[i] for i in range(2)),"clock gained time on reload"

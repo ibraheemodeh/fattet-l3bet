@@ -7,6 +7,7 @@ bank/pay/response, native localStorage, 13 viewport widths, card preservation.
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -117,7 +118,7 @@ def main():
         before=json.dumps(s,sort_keys=True,ensure_ascii=False)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==before
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         reloads+=1;s=state(page)
        ids=page.locator('[data-game-choice]').evaluate_all(
         'nodes=>nodes.map(n=>n.dataset.gameChoice)')

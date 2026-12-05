@@ -10,6 +10,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
@@ -74,7 +75,7 @@ def main():
       localStorage.setItem(key,JSON.stringify(save));
     }""",KEY)
     page.reload(wait_until='domcontentloaded')
-    page.locator('[data-action="resume"]').first.click()
+    resume_saved_game(page)
     assert state(page)['phase']=='meld'
     for group in (['0-H10','0-H11','0-H12'],['0-D8','0-D9','0-D10']):
      for id in group:
@@ -90,7 +91,7 @@ def main():
     before=json.dumps(s,sort_keys=True,ensure_ascii=False)
     page.reload(wait_until='domcontentloaded')
     assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==before
-    page.locator('[data-action="resume"]').first.click()
+    resume_saved_game(page)
     page.locator('[data-game-choice="commit"]').first.click()
     s=state(page)
     assert s['opened'][0] is True

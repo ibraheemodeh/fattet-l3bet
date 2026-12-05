@@ -11,6 +11,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'dist/Fattet-L3bet.html'
@@ -91,7 +92,7 @@ def one_case(contract, card_id):
                     localStorage.setItem(key,JSON.stringify(storage));
                 }""", [KEY, card_id])
                 page.reload(wait_until='domcontentloaded')
-                page.locator('[data-action="resume"]').click()
+                resume_saved_game(page)
                 assert state(page)['phase'] == 'contract'
                 assert state(page)['partner'] is False
                 assert state(page)['variant'] == 'trix'
@@ -117,7 +118,7 @@ def one_case(contract, card_id):
                 page.reload(wait_until='domcontentloaded')
                 after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
                 assert after == before, 'Public King/Queen doubling lost on native reload'
-                page.locator('[data-action="resume"]').click()
+                resume_saved_game(page)
                 assert page.locator(f'[data-doubled-card="{card_id}"]').is_visible(), (
                     'Public doubling not visible after browser reload')
                 summary['native_reload'] = True

@@ -1,6 +1,7 @@
 """Game43 Seven of Diamonds real Chromium/Edge browser acceptance (offline web)."""
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'; BROWSER=os.environ.get('QA_BROWSER','chromium')
@@ -64,7 +65,7 @@ def main():
         snap=json.dumps(s,sort_keys=True,ensure_ascii=False)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==snap
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         reloads+=1;s=state(page)
        if s['phase']=='auction':page.locator('[data-sevens-bid="pass"]').first.click()
        else:
