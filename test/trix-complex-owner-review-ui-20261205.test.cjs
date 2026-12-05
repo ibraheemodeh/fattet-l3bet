@@ -3,7 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {harness}=require('./harness.cjs');
 
-test('Game04 owner review: four SOLO scores and table-side progress persist in both themes',()=>{
+test('Game04 owner review: four SOLO scores and seat progress persist in both themes',()=>{
  const h=harness();
  h.click('[data-page="library"]');
  h.click('[data-launch="trix-complex"]');
@@ -19,7 +19,7 @@ test('Game04 owner review: four SOLO scores and table-side progress persist in b
  const before=JSON.stringify(h.state());
  const values=()=>[...h.document.querySelectorAll('.game-toolbar .scoreboard .individual-scores b')].map(x=>x.textContent);
  assert.deepEqual(values(),['150','-50','75','-175']);
- const badges=()=>[...h.document.querySelectorAll('.felt-table .player > [data-seat-counter]')]
+ const badges=()=>[...h.document.querySelectorAll('.felt-table .player [data-seat-counter]')]
      .sort((a,b)=>Number(a.dataset.seatCounter)-Number(b.dataset.seatCounter));
  assert.deepEqual(badges().map(c=>c.querySelector('strong')?.textContent),['-15','0','-25','0']);
  for(const theme of ['2','1']){
