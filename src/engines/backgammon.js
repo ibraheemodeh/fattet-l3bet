@@ -65,6 +65,9 @@ function validSaved(s){
     !Array.isArray(s.remaining)||s.remaining.length>4||
     !s.remaining.every(dieOK))return false;
   if(s.phase==='move'&&(!s.remaining.length||s.dice.length!==2))return false;
+  // A real turn with zero playable moves immediately advances to 'roll' in
+  // roll()/act(). Reject corrupt saved 'move' states that strand the bot/UI.
+  if(s.phase==='move'&&!s.remaining.some(d=>raw(s,s.turn,d).length>0))return false;
   if(s.phase==='roll'&&s.remaining.length!==0)return false;
   const [a,b]=s.dice;
   if(s.dice.length===0&&s.remaining.length>0)return false;
