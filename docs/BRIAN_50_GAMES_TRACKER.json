@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "manager": "Brian",
   "project": "Fattet L3bet",
-  "snapshotDate": "2026-12-04",
+  "snapshotDate": "2026-12-05",
   "sourceFiles": [
     "src/catalog.js",
     "docs/jawaker-50-acceptance-machine-register.json"
@@ -11,7 +11,7 @@
     "games": 50,
     "offlineAccepted": 50,
     "fullAccepted": 0,
-    "humanUXSignoff": 2
+    "humanUXSignoff": 3
   },
   "fullAcceptanceRequires": [
     "officialRulesSource",
@@ -114,20 +114,18 @@
         "commitSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
       },
-      "humanUXSignoff": false,
-      "verificationStatus": "GAME03_OFFLINE_WEB_OWNER_REVIEW_PENDING",
-      "nextAction": "Review Game03 on the published Web build with the owner and record their decision before moving to Game04.",
-      "blockers": [
-        "./GAME400_OFFLINE_PARTIAL_ACCEPTANCE_20261128.md"
-      ],
+      "humanUXSignoff": true,
+      "verificationStatus": "GAME03_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+      "nextAction": "Owner has approved Game03. Do not reopen except verified regressions. Game04 is sole active offline Web scope.",
+      "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Published local Web checks passed. The official reference leaves simultaneous qualification of both teams unverified.",
+      "note": "Owner explicitly approved Game03 on 2026-12-05. Two additional scored hands max after equal qualified-team totals, then an official draw. This is project owner policy, not externally verified Jawaker parity.",
       "currentPublishedWeb": {
-        "sourceSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
-        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/71",
-        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233174",
-        "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085",
-        "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
+        "sourceSha": "7b25dfe60dbcc207d5f38962f5d8f5d1d579a2d3",
+        "pullRequest": "https://github.com/ibraheemodeh/fattet-l3bet/pull/115",
+        "browserCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47554835434",
+        "publicationRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47555685599",
+        "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/?play=400",
         "localChromium": "PASS",
         "localEdge": "PASS",
         "responsiveWidths": 15,
@@ -138,8 +136,11 @@
           1366
         ],
         "publicNativeSaveResume": "PASS_CHROMIUM_AND_EDGE",
-        "ownerAccepted": false
-      }
+        "ownerAccepted": true
+      },
+      "ownerAcceptedAt": "2026-12-05",
+      "offlineWebClosed": true,
+      "closureSourceSha": "7b25dfe60dbcc207d5f38962f5d8f5d1d579a2d3"
     },
     {
       "number": 4,
@@ -158,11 +159,13 @@
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287"
       },
       "humanUXSignoff": false,
-      "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "verificationStatus": "GAME04_LATEST_SOURCE_OWNER_UAT_IN_PROGRESS",
+      "nextAction": "Finish latest-head PR Game04 independent+Chromium+Edge+general CI, publish direct review link, then obtain explicit owner UX acceptance; do not start Game05.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Historically technically accepted offline at issue #39 on 2026-11-29. User has requested current version to be completed; explicit owner visual/gameplay acceptance still missing; fullAccepted is false under network/production gates.",
+      "ownerUATIssue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/116",
+      "ownerCandidateBranch": "feature/game04-trix-complex-owner-uat-20261205"
     },
     {
       "number": 5,
