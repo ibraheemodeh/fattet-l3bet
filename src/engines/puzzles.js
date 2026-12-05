@@ -101,6 +101,29 @@ function solUndo(s,now=Date.now()){
     !C.suits.includes(c.s)||!Number.isInteger(c.r)||c.r<2||c.r>14||
     c.id!==c.s+c.r||(c.up!==undefined&&typeof c.up!=='boolean'))||
     new Set(cards.map(c=>c.id)).size!==52)throw Error('سجل تراجع السوليتير غير صالح');
+ // A complete 52-card deck may still hide an impossible saved layout.
+ // Stock cards are face down, waste cards face up, and foundation piles must
+ // ascend Ace-to-King in the corresponding suit. Tableau must have zero or
+ // more face-down cards followed by a legal alternating descending face-up run.
+ const layoutValid=
+   old.stock.every(c=>c.up===undefined||c.up===false) &&
+   old.waste.every(c=>c.up===true) &&
+   old.foundations.every((pile,i)=>pile.length<=13&&pile.every((c,j)=>
+     c.up===true&&c.s===C.suits[i]&&solRank(c)===j+1)) &&
+   old.tableau.every(pile=>{
+    if(!pile.length)return true;
+    if(pile.at(-1).up!==true)return false;
+    let exposed=false;
+    for(let j=0;j<pile.length;j++){
+     const c=pile[j];
+     if(typeof c.up!=='boolean')return false;
+     if(!c.up){if(exposed)return false;continue;}
+     if(exposed&&(red(c)===red(pile[j-1])||solRank(c)!==solRank(pile[j-1])-1))return false;
+     exposed=true;
+    }
+    return true;
+   });
+ if(!layoutValid)throw Error('سجل تراجع السوليتير غير صالح');
  solTick(s,now);
  if(s.phase!=='play')return s;
  const remaining=s.timeRemaining,deadline=s.deadlineAt,undos=s.undos.slice(0,-1);
