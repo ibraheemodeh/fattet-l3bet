@@ -5,6 +5,7 @@ Builds a deterministic, legal 7/8-foundation fixture from the engine's own
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -78,7 +79,7 @@ def main():
       assert setup['cards']==104 and setup['unique']==104 and setup['seven']==7
       assert setup['lastAce']==14 and setup['lastPile']==list(range(13,1,-1))
       page.reload(wait_until='domcontentloaded')
-      page.locator('[data-action="resume"]').first.click()
+      resume_saved_game(page)
       assert page.locator('.spider-completed span.done').count()==7
       assert page.locator('.spider-columns .sol-pile').count()==10
       assert page.locator('[data-spider-column="1"][data-spider-index="0"]').count()==1

@@ -18,6 +18,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'dist' / 'Fattet-L3bet.html'
@@ -131,7 +132,7 @@ def main():
                                 localStorage.setItem(key,JSON.stringify(store));
                             }""", KEY)
                             page.reload(wait_until='domcontentloaded')
-                            page.locator('[data-action="resume"]').first.click()
+                            resume_saved_game(page)
                         start = state(page)
                         assert start is not None and start['variant'] == 'trix' and start['partner'] is False
                         assert start['complex'] is False
@@ -226,7 +227,7 @@ def main():
                                     f'Native storage reload altered {phase} on human turn: '
                                     f'before={before[:250]} after={after[:250]}'
                                 )
-                                page.locator('[data-action="resume"]').first.click()
+                                resume_saved_game(page)
                                 reload_phases.add(phase)
                                 s = state(page)
                             shown = page.locator('.hand [data-card]').evaluate_all(

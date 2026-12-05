@@ -3,6 +3,7 @@ Four-minute two-board prototype and local score, NOT official online Jawaker sco
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -74,7 +75,7 @@ def main():
       assert len(s['boards'][0]['board']['waste'])==3
       assert len(s['boards'][1]['board']['waste'])==0
       page.reload(wait_until='domcontentloaded')
-      page.locator('[data-action="resume"]').first.click()
+      resume_saved_game(page)
       s=state(page);verify(s)
       assert len(s['boards'][0]['board']['waste'])==3
       page.clock.run_for(2200)
