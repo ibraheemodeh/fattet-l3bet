@@ -10,11 +10,13 @@ test('Brain migrated operational memory is valid and source-pinned',()=>{
  assert.deepEqual(v.errors,[]);
  assert.equal(v.metrics.lessons,m.lessons.lessons.length);
  assert.ok(v.metrics.lessons>=m.manifest.memoryCopies[0].lessonCount,'migrated lessons must remain intact');
- assert.equal(v.metrics.nextGame,2);
+ assert.equal(v.metrics.nextGame,m.state.lastOfflineClosedGame+1);
+ assert.equal(v.metrics.nextGame,3,'Game02 offline closed after owner approval; Game03 is next');
 });
-test('Brain preserves Game01 and schedules only next offline Game02',()=>{
+test('Brain preserves approved Game01/Game02 and schedules next offline Game03',()=>{
  const plan=nextGamePlan(m);
- assert.equal(plan.game,2);
+ assert.equal(plan.game,m.state.nextOfflineGame);
+ assert.equal(m.state.latestEvidence.game02.status,'OFFLINE_WEB_CLOSED_OWNER_ACCEPTED');
  assert.equal(plan.scope,'offline-web-only');
  assert.equal(plan.writeToBranch,'brain/independent-lab');
  assert.equal(plan.checklist.length,m.lessons.lessons.length,'plan must include all verified lessons as the memory grows');
