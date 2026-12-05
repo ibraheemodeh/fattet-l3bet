@@ -2836,7 +2836,8 @@ body[data-theme="royal"] {
 
 .record-summary {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Five statuses incl. unresolved Game03: wrap instead of squeezing small desktops. */
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));
   gap:12px;
   margin:0 0 24px;
 }
