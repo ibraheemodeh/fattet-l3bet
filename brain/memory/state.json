@@ -62,13 +62,27 @@
       "status": "OWNER_UX_SIGNOFF_PENDING",
       "engineeringPr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/86",
       "testSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
-      "ci": "PENDING"
+      "ci": "SUCCESS_MERGED_FEATURE_BRANCH",
+      "mergedSha": "991454fd519d3d9024940ad2421f7126ae79776f",
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567"
     },
     "breakpoints": {
       "status": "MERGED_QA",
       "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/85",
       "sha": "48f058f33361ebbccc51228065580534e0a2bceb",
-      "scope": "50 games x 15 widths x 2 themes on Chromium and Edge"
+      "scope": "50 games x 15 widths x 2 themes on Chromium and Edge",
+      "postMergeEdgeRegression": {
+        "status": "FAILURE_ON_48F058F",
+        "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501254175",
+        "game": "oono-plus",
+        "width": 1920,
+        "theme": "1"
+      },
+      "followUp": {
+        "status": "CI_IN_PROGRESS",
+        "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/87",
+        "sha": "b6b5ce7c7cfb7d88f04c20e219b7569ae907de43"
+      }
     }
   }
 }
