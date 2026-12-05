@@ -19,6 +19,8 @@ Candidate fix: parse and validate the latest snapshot **without consuming it**; 
 
 - PR #100 merged to Web feature branch at `90b9f30b6b08640147a77f2ec4311fcba8f42ee0` after [full PR CI 47514620864](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47514620864): audit + 4 Node shards SUCCESS. Direct tests against the **actual combined merged source blob** `3c8cd99ce0c27fa06aec5eb70338e861add46d3b` passed 11,204 checks over 100 timed sessions, with card conservation, deadline monotonicity, bad startup, bad move, corrupted undo, and native JSON roundtrips. Game46 browser post-merge CI outcome must be checked separately before final QA closure.
 
+- [Post-#100 Game46 acceptance 47515089475](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47515089475): independent rules, Chromium, Edge all **SUCCESS** on executable SHA `90b9f30b6b08640147a77f2ec4311fcba8f42ee0`. All three Game46 fixes are now merged and browser-tested. This still does not provide full human/Jawaker production approval.
+
 ## Transferable coding rule
 For every irreversible game action, including `tick`, undo-stack operations, score updates or serialization:
 1. Validate input type/range and current phase before mutating state.
