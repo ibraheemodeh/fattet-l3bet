@@ -3,7 +3,7 @@
   "project": "Fattet L3bet",
   "manager": "Brian",
   "owner": "Project owner",
-  "checkedAt": "2026-12-04",
+  "checkedAt": "2026-12-05",
   "repo": "ibraheemodeh/fattet-l3bet",
   "branch": "feature/rules-audit-50-20261126",
   "plan": "docs/BRIAN_MASTER_PLAN.md",
@@ -11,7 +11,7 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
+  "sourceCodeTestedSha": "a14f6f2087a76811b494083915c96d62bad3fe30",
   "testedEvidence": {
     "persistence": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233139",
@@ -122,23 +122,47 @@
     {
       "number": 33,
       "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/33",
-      "title": "Confirm current public GitHub Pages URL and complete human review",
-      "status": "PUBLIC_HTTPS_VERIFIED_OWNER_REVIEW_PENDING"
+      "title": "Web Pages externally opened on owner device and final human acceptance",
+      "status": "OWNER_REVIEW_PENDING"
+    },
+    {
+      "number": 76,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/76",
+      "title": "Game03 400: exact tie after single extra scored hand and final human UI approval",
+      "status": "OWNER_RULE_DECISION_AND_UX_PENDING"
     },
     {
       "number": 49,
       "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/49",
-      "title": "Tawla31 six-point rare closure finishing rule",
-      "status": "BLOCKED_RULE_VERIFICATION"
+      "title": "Game40 Tawla31 rare six-point home closure finish",
+      "status": "OFFICIAL_RULE_CLARIFICATION_REQUIRED"
+    },
+    {
+      "number": 47,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/47",
+      "title": "Game49 Snake & Ladders official board and special powers",
+      "status": "JAWAKER_PARITY_UNVERIFIED"
+    },
+    {
+      "number": 46,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/46",
+      "title": "Game48 Spider scoring, competitive mode and disputed stock rule",
+      "status": "JAWAKER_PARITY_UNVERIFIED"
+    },
+    {
+      "number": 48,
+      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/48",
+      "title": "Game50 competitive score and separate secure human clients",
+      "status": "M2_NETWORK_DEFERRED_PARITY_UNVERIFIED"
     }
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "game03_published_web_owner_review_pending",
+    "kind": "GAME03_400_EXACT_TIE_AND_HUMAN_UX",
     "game": 3,
-    "description": "Game03 is published and its rules and browser checks are green. The owner review for Game03 is the current step.",
-    "secondary": "Try a bid on a phone, check the seat counter and score, reopen the page and resume the same round.",
-    "firstStepNextChat": "Record the owner decision for the published 400 game, then continue with Game04 Trix Complex."
+    "description": "Game46 #103 source published successfully. Game03 400 has a documented remaining rule gap: what final result to record if the two team totals are still exactly equal after the ONE additional scored hand approved by owner. Existing local implementation records an unresolved draw but that must not be represented as verified Jawaker parity. Human mobile/desktop acceptance for 400 is also pending. See issue #76.",
+    "secondary": "Game40 Tawla31 six-point rare closure (#49), Game49 obstacle map (#47), Spider scoring (#46), Game50 multiplayer final score (#48), other game UX signoffs and later server/network remain open.",
+    "firstStepNextChat": "Check issue #76 and evidence for 400 final tie without inventing Jawaker rule; implement only documented owner/official decision. Then verify Game40 published rare six-point closure conditions. Do not touch main, Windows or multiplayer."
   },
   "constraints": [
     "Web HTML/local first",
@@ -162,40 +186,36 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
-    "runtimeSha": "e60576016aa1e15a4bd26612f927269dfe5cf09f",
-    "description": "Published M1 Web HTML with the shared table layout, player counters and scoreboards from PR #71. Public HTML matches the tested build.",
+    "sha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "runtimeSha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "description": "Published tested Web preview from merged #103 executable source; Game46 legal undo layout validation, earlier #101 52-card conservation and #102 monotonic clocks. Chromium/Edge Game46, Game49, Game50, 48–50 combined and 50-game save-resume, full Web CI passed on this exact SHA. Human UX/Jawaker parity and production are NOT fully accepted.",
     "game50": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233510",
-      "passing": 51,
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434832",
       "chromium": "SUCCESS",
       "edge": "SUCCESS"
     },
     "persistence": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233139",
-      "passing": 138
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434798"
     },
     "webPreview": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233085"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801"
     },
     "general": {
       "status": "SUCCESS",
-      "passing": 1431,
-      "total": 1431,
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411244817"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801"
     }
   },
   "latestGameDevelopment": {
     "game": 46,
     "id": "solitaire",
-    "sourceSha": "069d0e27b5f543e53c8996e261f112170a079ab9",
-    "ciWiringSha": "5bd4f4000e60f3d82b27750ec32c03446327bdc4",
-    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46863640088",
-    "description": "Finished Solitaire HTML UI now disables stock draw and ignores card selection after terminal phase; two DOM regression cases added to dedicated Game46 CI",
-    "status": "PENDING_CI",
+    "sourceSha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "ciWiringSha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434768",
+    "description": "Game46 #103 merged as a14f6f20: legal stock/waste/foundation/tableau undo-layout invariants, real UI fixture. 4/4 Node + audit green on PR-head run 47517928382; merged independent rules/Chromium/Edge green 47518434768 and exact-SHA Pages Web preview green 47518434801. Human UX unsigned.",
+    "status": "MERGED_WEB_CI_BROWSER_AND_PAGES_GREEN",
     "humanUXSignoff": false
   },
   "latestGame01Work": {
@@ -454,5 +474,45 @@
     ],
     "publicNativeSaveResume": "PASS_CHROMIUM_AND_EDGE",
     "ownerAccepted": false
+  },
+  "latestVerifiedWeb": {
+    "sourceSha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801",
+    "game46Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434768",
+    "game50Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434832",
+    "game49Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434950",
+    "saveResume50": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434798",
+    "fullNode": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801",
+    "ownerAcceptance": false,
+    "productionAcceptance": false
+  },
+  "pendingPRs": [],
+  "recentMergedPRs": [
+    {
+      "number": 101,
+      "sha": "4f6c0a21cdd9343d7e892716a0d575286d1c21be",
+      "status": "MERGED_PUBLISHED",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47517328098"
+    },
+    {
+      "number": 102,
+      "sha": "beb1dfdb72b9a752cf222cc566b3ab0c80c264fb",
+      "status": "MERGED"
+    },
+    {
+      "number": 103,
+      "sha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+      "status": "MERGED_PUBLISHED",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434768",
+      "publishRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801"
+    }
+  ],
+  "nextReleaseCandidate": {
+    "sha": "a14f6f2087a76811b494083915c96d62bad3fe30",
+    "branch": "feature/rules-audit-50-20261126",
+    "pr": 103,
+    "sourceBuildStatus": "PASS_FULL_POSTMERGE_NODE_BROWSER",
+    "publicPreviewStatus": "SUCCESS",
+    "previewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434801"
   }
 }
