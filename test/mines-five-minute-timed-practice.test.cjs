@@ -128,3 +128,17 @@ test('Mines five-minute practice: invalid cell actions cannot expire the match o
   assert.equal(s.timedOut,true);
  }
 });
+
+test('Mines five-minute practice: corrupt initial clock is rejected before an unusable game can be saved',()=>{
+ const bad=[Number.NaN,Infinity,-Infinity,'100000',true,{},()=>100000];
+ for(const now of bad){
+  assert.throws(()=>Mines.create({variant:'jawaker-timed-practice',now}),/وقت بداية/);
+ }
+ const valid=Mines.create({variant:'jawaker-timed-practice',now:100000});
+ assert.equal(valid.deadlineAt,400000);
+ assert.equal(valid.timeRemaining,300);
+ // Untimed classic/competitive modes do not interpret optional timed options.
+ for(const variant of ['classic','jawaker-competitive']){
+  assert.equal(Mines.create({variant,now:'unused'}).deadlineAt,undefined);
+ }
+});
