@@ -22,7 +22,7 @@ function playerProgress(s,p,E,seatCounter){
  const target=Number.isInteger(bid)&&bid>=(exact?0:1)?bid:null;
  const finished=['roundEnd','over'].includes(s.phase);
  const met=target!==null&&(exact?finished&&taken===target:taken>=target);
- const label=team?'لمات الفريق':'لمات';
+ const label=team?'أكلات الفريق':'أكلات';
  return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met);
 }
 function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
