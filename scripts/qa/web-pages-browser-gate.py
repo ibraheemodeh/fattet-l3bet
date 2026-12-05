@@ -203,7 +203,11 @@ def check_game_controls(page, width):
     page.get_by_role('button', name='إغلاق').click()
     check_layout(page, 'game', width)
     check_game_nav_labels(page, width)
-    assert page.locator('.scoreboard .individual-scores > span').count() == 4
+    # Game03's approved HUD now groups four original seat points beneath two team totals.
+    # Preserve the actual points rather than testing an obsolete flat DOM shape.
+    assert page.locator('.scoreboard [data-400-team-total]').count() == 2
+    assert page.locator('.scoreboard [data-400-player-score]').count() == 4
+    assert [int(x) for x in page.locator('.scoreboard [data-400-team-total]').all_inner_texts()] == [0, 0]
     page.locator('.game-toolbar > [data-page="home"]').click()
     wait_for_view(page, 'home')
     page.locator('[data-action="resume"]').click()
