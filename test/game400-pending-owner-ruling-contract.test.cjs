@@ -10,7 +10,7 @@ const finish=(scores,variant='400')=>{
  E.scoreRound(s);return s;
 };
 
-test('400: only an unresolved second exact tie exposes pendingOwnerRuling (not a verified Jawaker draw)',()=>{
+test('400: unresolved ruling is reached only after BOTH additional scored hands remain tied',()=>{
  const s=finish([39,39,10,10]);
  assert.equal(s.phase,'roundEnd');
  assert.equal(s.tieBreakAfter,1);
@@ -22,9 +22,16 @@ test('400: only an unresolved second exact tie exposes pendingOwnerRuling (not a
  s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
  E.scoreRound(s);
  const ruling=E.decideWinner(s);
- assert.equal(s.phase,'over');
+ assert.equal(s.phase,'roundEnd','the first extra-hand tie now requires another scored hand');
  assert.equal(s.history.length,2);
- assert.equal(s.draw,true,'existing persisted draw-shaped outcome remains backwards compatible');
+ assert.equal(s.draw,undefined);
+ assert.equal(E.decideWinner(s).tiePending,true);
+ E.next(s,rng(4120));
+ s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.equal(s.history.length,3);
+ assert.equal(s.draw,true,'the second extra-hand tie still needs an owner ruling');
  assert.deepEqual(s.winners,[0,1,2,3]);
  assert.equal(ruling.pendingOwnerRuling,true,'an unresolved owner decision must not appear fully certified');
  assert.equal(ruling.end,true);
