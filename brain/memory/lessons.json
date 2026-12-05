@@ -188,8 +188,8 @@
       "fixSha": "5059b2abfbc5492174fbeac2544ecc29690d92ff",
       "verified": {
         "sourceSha": "4b3e7f574ab613d13823e9d4ac2fe201db90d845",
-        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/pull/81",
-        "result": "12/12 PR CI SUCCESS; development merge confirmed; public publication not yet confirmed"
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47450928234",
+        "result": "SUCCESS"
       }
     }
   ]
