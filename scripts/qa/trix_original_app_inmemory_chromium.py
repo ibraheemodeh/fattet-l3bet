@@ -12,7 +12,6 @@ import json
 import os
 import pathlib
 from playwright.sync_api import sync_playwright
-from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'dist' / 'Fattet-L3bet.html'
@@ -96,7 +95,7 @@ def run():
                     page = create_page(browser, html, saved, report['javascript_errors'])
                     after = json.dumps(state(page), sort_keys=True, ensure_ascii=False)
                     assert after == before, f'Reopening changed {phase} state'
-                    resume_saved_game(page)
+                    page.locator('[data-action="resume"]').first.click()
                     restored.add(phase)
                     report['fresh_document_restores'] += 1
                     s = state(page)

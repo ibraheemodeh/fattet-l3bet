@@ -18,7 +18,6 @@ from pathlib import Path
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
-from resume_flow import resume_saved_game
 
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACT = ROOT / 'gh-pages' / 'Fattet_L3bet_Offline_Latest_Game04_20261129.html'
@@ -90,7 +89,8 @@ def play(browser, url, game, screenshots):
                 page.reload(wait_until='domcontentloaded')
                 after=json.dumps(stored(page)['active']['state'],sort_keys=True,ensure_ascii=False)
                 assert before==after,('native storage mismatch',game,phase)
-                resume_saved_game(page)
+                assert page.locator('[data-action="resume"]').count()>0,('resume missing',game,phase)
+                page.locator('[data-action="resume"]').first.click()
                 report['reconnects']+=1
                 reloaded.add(phase)
                 s=stored(page)['active']['state']
