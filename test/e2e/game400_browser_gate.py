@@ -172,7 +172,7 @@ def main():
             page.locator('[data-individual-bid="13"]').click()
             assert page.evaluate('__qa.active.state.bids[0]')==13,'Bid 13 did not register at 320px'
             screenshot(page,'accepted-human-bid',320,700)
-            # UI fixtures: first extra hand, second extra hand when still tied, then provisional only after both remain equal.
+            # UI fixtures: first extra hand, second extra hand when still tied, then a confirmed final draw.
             # Real 400 match scoring is separately verified by run_match().
             page.evaluate("""() => {
               const s=__qa.active.state;
@@ -205,7 +205,7 @@ def main():
             assert page.evaluate('__qa.active.state.phase')=='bid'
             page.evaluate("""() => {
               const s=__qa.active.state;
-              // Still equal after the SECOND additional scored hand: provisional only.
+              // Still equal after the SECOND additional scored hand: confirmed draw.
               s.scores=[51,50,-3,-2];s.phase='over';s.draw=true;
               s.winners=[0,1,2,3];s.tieBreakAfter=1;
               s.history.push({round:3,bids:[4,4,4,4],tricks:[4,4,3,2],
@@ -213,25 +213,24 @@ def main():
               __qa.dispatch(()=>{});
             }""")
             heading=page.locator('.result-panel h2').inner_text()
-            note=page.locator('.result-panel .game400-pending-rule').inner_text()
-            assert 'حسم الفوز قيد التحقق' in heading and 'تعادل' not in heading,heading
-            assert 'حكم استمرار التعادل قيد الاعتماد' in note,note
+            note=page.locator('.result-panel .game400-decision-note').inner_text()
+            assert 'تعادل، انتهت المباراة' in heading,heading
+            assert 'انتهت الفتّتان الفاصلتان' in note,note
             screenshot(page,'provisional-dual-qualifier',390,844)
             screenshot(page,'provisional-dual-qualifier',1366,900)
             page.locator('.game-toolbar > [data-page="home"]').click()
             page.locator('.nav-item[data-page="records"]').click()
-            assert 'حسم قيد التحقق' in page.locator('.record .result').first.inner_text()
-            assert 'تساوى مجموع الفريقين' in page.locator('.game400-pending-record-note').inner_text()
-            # This outcome is NOT a confirmed draw. The visible scoreboard
-            # and result filters must not inflate draws, wins or losses.
-            assert int(page.locator('[data-record-summary="pending"] dd').inner_text())==1
-            assert int(page.locator('[data-record-summary="draw"] dd').inner_text())==0
+            assert 'تعادل' in page.locator('.record .result').first.inner_text()
+            assert page.locator('.game400-pending-record-note').count()==0
+            # The approved final draw must appear in the draw filter, never pending.
+            assert int(page.locator('[data-record-summary="pending"] dd').inner_text())==0
+            assert int(page.locator('[data-record-summary="draw"] dd').inner_text())==1
             assert int(page.locator('[data-record-summary="win"] dd').inner_text())==0
             assert int(page.locator('[data-record-summary="loss"] dd').inner_text())==0
             page.locator('[data-record-filter="pending"]').click()
-            assert page.locator('.records-list .record').count()==1
-            page.locator('[data-record-filter="draw"]').click()
             assert page.locator('.records-list .record').count()==0
+            page.locator('[data-record-filter="draw"]').click()
+            assert page.locator('.records-list .record').count()==1
             page.locator('[data-record-filter="all"]').click()
             for width in (320,390,651,1366):
                 page.set_viewport_size({'width':width,'height':844})
