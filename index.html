@@ -3364,6 +3364,90 @@ body[data-page="game"][data-active-game="400"] .game400-decision-note b {
   display:inline-block;
   min-width:2ch;
 }
+
+
+/* Game03 400 UAT: the actual winning criterion is team aggregate points.
+   Keep both player breakdowns readable in both room themes and at 320px. */
+body[data-page="game"][data-active-game="400"] .game400-team-totals,
+body[data-page="game"][data-active-game="400"] .result-scores .game400-team-totals {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  width:100%;
+  min-width:0;
+  max-width:390px;
+  direction:rtl;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:4px;
+  min-width:0;
+  padding:7px 9px;
+  border:1px solid #8da68a77;
+  border-radius:12px;
+  background:#214a3820;
+  text-align:center;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score > small {
+  color:var(--ink,#334d42);
+  font:700 11px/1.2 Tahoma,'Segoe UI',sans-serif;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score > strong {
+  font:800 24px/1.15 'Segoe UI',Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--green,#235d49);
+  unicode-bidi:isolate;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members {
+  display:grid;
+  gap:3px;
+  width:100%;
+  min-width:0;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members > span {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  color:#526559;
+  font:600 10px/1.25 Tahoma,'Segoe UI',sans-serif;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members b {
+  color:inherit;
+  font:700 11px/1.25 'Segoe UI',Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  unicode-bidi:isolate;
+}
+@media (max-width:650px) {
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-totals {
+    gap:4px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score {
+    gap:2px;
+    padding:5px 4px;
+    border-radius:8px;
+    background:#294136;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score > small {
+    color:#f0e4c5;
+    font-size:9px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score > strong {
+    color:#f7d58f;
+    font-size:20px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-members > span {
+    color:#dce5da;
+    font-size:9px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-members b {
+    font-size:10px;
+  }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -9106,7 +9190,7 @@ function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#d
 function penaltyTeamScores(s){
  return [0,1].map((team)=>`<div class="score-team penalty-team"><small>${team===0?'فريقك':'الخصم'}</small><b>${s.scores[team]+s.scores[team+2]}</b><div class="individual-scores">${[team,team+2].map(p=>`<span>${esc(name(p))} <b>${s.scores[p]}</b></span>`).join('')}</div></div>`).join('');
 }
-function scores(s){if(s.kind==='penalties'&&s.partner)return penaltyTeamScores(s);if(s.kind==='rummy'&&s.partner&&s.scores.length===4)return `<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`;if(s.kind==='oldmaid'&&s.scores)return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;if(MoreViews.supported.includes(s.kind)&&s.scores)return `<div class="individual-scores">${s.scores.map((n,p)=>`<span>${s.partner&&s.scores.length===2?(p===0?'فريقك':'الفريق الآخر'):esc(name(p))}<b>${n}</b></span>`).join('')}</div>`;if(s.kind==='individual')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}${p===2?' · شريكك':''}<b ${s.variant==='400'?'dir="ltr"':''}>${v}</b>${s.variant==='syrian'?`<small>طلب ${s.bids[p]??'—'} · أخذ ${s.tricks[p]}</small>`:''}</span>`).join('')}</div>`;if(s.kind==='basra')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b><small>${s.captured[p].length} ورقة · ${s.basras[p]} باصرة</small></span>`).join('')}</div>`;if(s.kind==='mines'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${esc(s.scores[0])}</b></span><span>الكمبيوتر<b>${esc(s.scores[1])}</b></span></div>`;if(s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))return `<div class="score-team"><small>نقاطك${s.phase==='over'&&s.variant==='jawaker-timed-practice'?' النهائية':''}</small><b>${s.phase==='over'&&s.variant==='jawaker-timed-practice'?s.totalScore:s.score}</b></div>`;if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${s.scores[0]}</b></span><span>الكمبيوتر<b>${s.scores[1]}</b></span></div>`;if(s.kind==='spider')return `<span class="game-mode">${s.completed.length} / 8 سلاسل · ${s.moves} حركة</span>`;if(s.kind==='tarneeb'||s.kind==='domino'||(s.kind==='sevens'&&s.scores))return `<div class="score-team"><small>فريقك${s.kind==='domino'&&!s.partner?' — أنت':''}</small><b>${s.scores[0]}</b></div><span class="score-divider">:</span><div class="score-team"><small>الخصم</small><b>${s.scores[1]}</b></div>`;if(s.kind==='trix')return s.partner?`<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`:`<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;return `<span class="game-mode">${s.kind==='chess'?'أنت بالأبيض':s.kind==='solitaire'?s.moves+' حركة':s.kind==='mines'?(s.bombs+' ألغام'):'ضد الكمبيوتر'}</span>`;}
+function scores(s){if(s.kind==='penalties'&&s.partner)return penaltyTeamScores(s);if(s.kind==='rummy'&&s.partner&&s.scores.length===4)return `<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`;if(s.kind==='oldmaid'&&s.scores)return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;if(MoreViews.supported.includes(s.kind)&&s.scores)return `<div class="individual-scores">${s.scores.map((n,p)=>`<span>${s.partner&&s.scores.length===2?(p===0?'فريقك':'الفريق الآخر'):esc(name(p))}<b>${n}</b></span>`).join('')}</div>`;if(s.kind==='individual'&&s.variant==='400')return `<div class="game400-team-totals" role="group" aria-label="مجموع نقاط الفريقين">${[0,1].map(team=>`<div class="game400-team-score" data-400-team="${team}" aria-label="${team===0?'فريقك':'الفريق الآخر'}، المجموع ${s.scores[team]+s.scores[team+2]} نقطة"><small>${team===0?'فريقك':'الفريق الآخر'}</small><strong dir="ltr" data-400-team-total="${team}">${s.scores[team]+s.scores[team+2]}</strong><div class="game400-team-members">${[team,team+2].map(p=>`<span>${esc(name(p))}<b dir="ltr" data-400-player-score="${p}">${s.scores[p]}</b></span>`).join('')}</div></div>`).join('')}</div>`;if(s.kind==='individual')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}${p===2?' · شريكك':''}<b>${v}</b>${s.variant==='syrian'?`<small>طلب ${s.bids[p]??'—'} · أخذ ${s.tricks[p]}</small>`:''}</span>`).join('')}</div>`;if(s.kind==='basra')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b><small>${s.captured[p].length} ورقة · ${s.basras[p]} باصرة</small></span>`).join('')}</div>`;if(s.kind==='mines'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${esc(s.scores[0])}</b></span><span>الكمبيوتر<b>${esc(s.scores[1])}</b></span></div>`;if(s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))return `<div class="score-team"><small>نقاطك${s.phase==='over'&&s.variant==='jawaker-timed-practice'?' النهائية':''}</small><b>${s.phase==='over'&&s.variant==='jawaker-timed-practice'?s.totalScore:s.score}</b></div>`;if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${s.scores[0]}</b></span><span>الكمبيوتر<b>${s.scores[1]}</b></span></div>`;if(s.kind==='spider')return `<span class="game-mode">${s.completed.length} / 8 سلاسل · ${s.moves} حركة</span>`;if(s.kind==='tarneeb'||s.kind==='domino'||(s.kind==='sevens'&&s.scores))return `<div class="score-team"><small>فريقك${s.kind==='domino'&&!s.partner?' — أنت':''}</small><b>${s.scores[0]}</b></div><span class="score-divider">:</span><div class="score-team"><small>الخصم</small><b>${s.scores[1]}</b></div>`;if(s.kind==='trix')return s.partner?`<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`:`<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;return `<span class="game-mode">${s.kind==='chess'?'أنت بالأبيض':s.kind==='solitaire'?s.moves+' حركة':s.kind==='mines'?(s.bombs+' ألغام'):'ضد الكمبيوتر'}</span>`;}
 function syrianTrickBadge(s,p){if(s.kind!=='individual'||s.variant!=='syrian')return '';const bid=s.bids?.[p]??null,taken=s.tricks?.[p]??0,met=bid!==null&&taken>=bid;return `<output class="syrian-trick-badge ${met?'is-met':'is-pending'}" data-syrian-tricks="${p}" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: الأكلات ${taken}، الطلب ${bid===null?'لم يحدد بعد':bid}"><small>أكلات / طلب</small><strong dir="ltr">${taken} / ${bid===null?'—':bid}</strong></output>`;}
 function seatCounter(p,label,value,met=false){
  return `<output class="table-progress player-counter" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: ${esc(label)} ${esc(value)}${met?'، تحقق الطلب':''}"><small>${esc(label)}</small><strong dir="ltr">${esc(value)}</strong></output>`;
@@ -9307,7 +9391,10 @@ document.addEventListener('input',event=>{
 });
 document.addEventListener('change',event=>{if(event.target.id==='backup-input'){const file=event.target.files?.[0];if(file)void readBackup(file);event.target.value='';}});
 document.addEventListener('submit',event=>{if(event.target.id==='settings-form'){event.preventDefault();const f=new FormData(event.target);data.profile={name:String(f.get('name')).trim().slice(0,24)||'لاعب',speed:+f.get('speed'),theme:f.get('theme'),roomTheme:['1','2'].includes(f.get('roomTheme'))?f.get('roomTheme'):'1',cardStyle:f.get('cardStyle')||'classic',largeCards:f.get('largeCards')==='on',handOrder:(f.get('handOrder')||data.profile.handOrder)==='rank'?'rank':'suit',sound:f.get('sound')==='on'};save();render();$('#settings-form button[type=submit]')?.focus({preventScroll:true});toast(storageOK?'تم حفظ إعداداتك':'تعذر حفظ الإعدادات على هذا الجهاز');}});
+// Direct Game03 approval link. Respect any other unfinished saved game:
+// start() will request confirmation before replacing it.
 render();
+if(/(?:^\?|&)play=400(?:&|$)/.test(globalThis.location?.search||''))start('400');
 
 </script>
 </body></html>
