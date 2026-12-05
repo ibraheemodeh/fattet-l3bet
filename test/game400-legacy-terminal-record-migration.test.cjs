@@ -69,7 +69,7 @@ test('400: upgrading a historically final tied draw re-opens one hand and remove
  assert.deepEqual(data.favorites,['400']);
  assert.deepEqual(h.errors,[]);
  // The owner-approved single additional scored hand is still playable.
- h.click('[data-page="game"]');
+ h.eval("openWebPage('game')");
  h.click('[data-action="next-round"]');
  assert.equal(h.state().phase,'bid');
  assert.equal(h.state().tieBreakAfter,11);
