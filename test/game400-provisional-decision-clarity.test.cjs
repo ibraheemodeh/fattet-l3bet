@@ -121,9 +121,9 @@ test('400: provisional tie is counted as pending, never as a verified draw, win 
 test('400: a first extra-hand tie shows the SECOND tiebreak button and no terminal record',()=>{
  const h=start();
  const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
- h.eval("active.state.scores=[39,39,10,10];active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);render()");
+ h.eval("active.state.scores=[39,39,10,10];active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);after()");
  assert.equal(h.state().phase,'roundEnd');
- h.eval("Individual.next(active.state,()=>0.63);active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);render()");
+ h.eval("Individual.next(active.state,()=>0.63);active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);after()");
  assert.equal(h.state().phase,'roundEnd');
  assert.equal(h.state().history.length,2);
  assert.match(h.document.querySelector('.result-panel h2')?.textContent||'',/فتّة فاصلة ثانية/);
