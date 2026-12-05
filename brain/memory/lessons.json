@@ -276,6 +276,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507943274",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-017",
+      "stage": "rules",
+      "severity": "P1",
+      "signature": "backgammon-invalid-rng-generates-seven-and-nan-dice",
+      "failure": "مولّد النرد في شيش بيش والمحبوسة وطاولة 31 كان يقبل القيمة 1 فينتج نردًا 7، وكان يتسامح مع NaN وغير الأرقام عند تحديد البادئ، مما يفسد المباراة والحفظ.",
+      "rootCause": "الاعتماد المباشر على Math.floor(rand()*6)+1 دون التحقق من كون نتيجة rand رقمًا محدودًا في المجال [0,1)، وكتابة النرد الأول للحالة قبل التأكد من سلامة الرمية الثانية.",
+      "prevention": "تحقق من نوع ونطاق كل رقم عشوائي قبل تحويله إلى نرد 1..6، واحسب الرميتين كاملتين قبل تعديل أي جزء من حالة المباراة، ثم اختبر عدم التغيير عند فشل الرمية الثانية.",
+      "reuseCheck": "هل يمكن لمولد النرد غير الصالح أو الرمية الثانية التالفة أن تنتج 7 أو NaN أو تغيّر الحالة؟ جرّب ذلك على كل أنواع الطاولة.",
+      "testPath": "test/backgammon-dice-rng-validity-atomicity.test.cjs",
+      "fixSha": "6296f15c2d731dc600cb25d812db9e4faac2dd95",
+      "verified": {
+        "sourceSha": "55b8c8d66d87c6e4abdda1c3aa0740e3a0420d51",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47508596878",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
