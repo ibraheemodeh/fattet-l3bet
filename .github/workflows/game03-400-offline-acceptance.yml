@@ -43,6 +43,7 @@ jobs:
           test/game400-seat-counter-detached.test.cjs
           test/game400-provisional-decision-clarity.test.cjs
           test/game400-higher-team-total-owner-decision.test.cjs
+          test/game400-pending-owner-ruling-contract.test.cjs
           test/jawaker-400-scoring-matrix.test.cjs
       - run: npm run build:web
   chromium-browser:

@@ -172,7 +172,9 @@ function decideWinner(s){
  if(s.variant==='400'&&s.tieBreakAfter){
   if(s.history.length===s.tieBreakAfter)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
   const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
-  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
+  // The existing draw-shaped terminal result is a compatibility placeholder,
+  // NOT an officially verified Jawaker draw. Let all consumers distinguish it.
+  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false,pendingOwnerRuling:true};
   const team=a>b?0:1;
   return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
  }

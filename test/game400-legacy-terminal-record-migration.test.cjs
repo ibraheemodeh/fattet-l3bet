@@ -45,9 +45,9 @@ function legacyTerminal(scenario){
   'migration fixture must represent a restorable state before entering app');
  return s;
 }
-function startSaved(s){
+function startSaved(s,recordExtra={}){
  const key='legacy-400';
- const older={id:'400',key,at:'2026-11-01',won:false,draw:true,summary:'legacy draw'};
+ const older={id:'400',key,at:'2026-11-01',won:false,draw:true,summary:'legacy draw',...recordExtra};
  const others=[{id:'400',key:'other-400',at:'2026-11-02',won:true,draw:false},
                {id:'syrian',key:'other-syrian',at:'2026-11-03',won:false,draw:false}];
  const raw={version:1,profile:{name:'Legacy QA'},favorites:['400'],
@@ -102,4 +102,22 @@ test('400: malformed historical final draw is rejected without modifying old mat
  assert.deepEqual(data.records.map(r=>r.key),[key,...others.map(r=>r.key)]);
  assert.equal(data.records[0].draw,true);
  assert.deepEqual(h.errors,[]);
+});
+
+test('400: migrating provisional legacy metadata into a decided winner removes the obsolete ruling flag',()=>{
+ for(const [scenario,winners] of [['team-a',[0,2]],['team-b',[1,3]]]){
+  const {h,key}=startSaved(legacyTerminal(scenario),
+   {provisional:true,rulingStatus:'OWNER_RULING_PENDING'});
+  const data=state(h);
+  assert.equal(data.active.state.phase,'over');
+  assert.deepEqual(data.active.state.winners,winners);
+  const record=data.records.find(r=>r.id==='400'&&r.key===key);
+  assert.ok(record);
+  assert.equal(record.draw,false);
+  assert.equal(record.won,scenario==='team-a');
+  assert.equal(Object.hasOwn(record,'provisional'),false);
+  assert.equal(Object.hasOwn(record,'rulingStatus'),false,
+   'resolved owner ruling must never be left as pending after legacy migration');
+  assert.deepEqual(h.errors,[]);
+ }
 });
