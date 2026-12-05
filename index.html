@@ -2841,7 +2841,8 @@ body[data-theme="royal"] {
 
 .record-summary {
   display:grid;
-  grid-template-columns:repeat(4,minmax(0,1fr));
+  /* Five statuses incl. unresolved Game03: wrap instead of squeezing small desktops. */
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,135px),1fr));
   gap:12px;
   margin:0 0 24px;
 }
@@ -3372,7 +3373,18 @@ const suits=['S','H','D','C'];
 const symbol={S:'♠',H:'♥',D:'♦',C:'♣',R:'★',B:'★',N:'∅'};
 const suitName={S:'بستوني',H:'كبة',D:'ديناري',C:'سنك',R:'جوكر أحمر',B:'جوكر أسود',N:'بدون طرنيب'};
 const label=c=>c.joker||['R','B'].includes(c.s)?'★':c.ronda?String(c.r):({11:'J',12:'Q',13:'K',14:'A'}[c.r]||String(c.r));
-function shuffle(a,rand=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffle(a,rand=Math.random){
+ if(typeof rand!=='function')throw Error('مولد خلط الأوراق غير صالح');
+ a=[...a];
+ for(let i=a.length-1;i>0;i--){
+  const value=rand();
+  // A value of 1 picks index i+1 and silently creates a sparse, oversized
+  // deck. NaN and other invalid values can likewise destroy a match.
+  if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة خلط الأوراق العشوائية غير صالحة');
+  const j=Math.floor(value*(i+1));[a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
 function deck(){return suits.flatMap(s=>Array.from({length:13},(_,i)=>({id:s+(i+2),s,r:i+2})));}
 function sort(a){return a.sort((a,b)=>suits.indexOf(a.s)-suits.indexOf(b.s)||a.r-b.r);}
 function deal(rand){const d=shuffle(deck(),rand);return Array.from({length:4},(_,i)=>sort(d.slice(i*13,i*13+13)));}
@@ -3749,12 +3761,15 @@ const jumps={1:38,4:14,9:31,21:42,28:84,36:44,51:67,71:91,80:100,16:6,47:26,49:1
 const snakePracticeObstacles={13:'thorn',27:'trap',39:'push',58:'thorn',74:'trap',89:'push'};
 const snakePracticePowers={7:'advance',18:'shield',32:'double',45:'storm',53:'reverse',69:'swap',83:'red'};
 const snakePowerNames={advance:'تقدّم',shield:'درع',double:'مضاعفة',storm:'عاصفة',reverse:'عكس الاتجاه',swap:'تبديل',red:'الزر الأحمر'};
+// The opening starter is chosen with genuine dice only. Never select a
+// random/undefined player when an injected RNG returns NaN or out-of-range.
+function snakeRandomDie(rand){if(typeof rand!=='function')throw Error('مولد النرد غير صالح');const value=rand();if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return 1+Math.floor(value*6);}
 function snakeFirstPlayer(count,rand=Math.random){
  // Local dice-draw approximation; Jawaker publishes dice-determined start but
  // not a precise tie-break specification. Always terminate on pathological RNG.
  let candidates=Array.from({length:count},(_,i)=>i),rounds=[];
  for(let attempt=0;attempt<24&&candidates.length>1;attempt++){
-  const throws=candidates.map(p=>({p,dice:1+Math.floor(rand()*6)}));
+  const throws=candidates.map(p=>({p,dice:snakeRandomDie(rand)}));
   rounds.push(throws);
   const top=Math.max(...throws.map(t=>t.dice));
   candidates=throws.filter(t=>t.dice===top).map(t=>t.p);
@@ -3776,12 +3791,19 @@ function snakeResolve(s,p,land){let to=land,obstacle=null,card=null;
 function snakeActivate(s,p,power,steps=1,rand=Math.random){
  if(s.variant!=='jawaker-practice'||s.phase!=='play'||s.turn!==p||s.usedPower||s.held[p]!==power||!Object.hasOwn(snakePowerNames,power))throw Error('لا يمكن تفعيل هذه البطاقة الآن');
  if(power==='advance'&&(!Number.isInteger(steps)||steps<1||steps>3))throw Error('التقدم من ١ إلى ٣ خطوات فقط');
+ // Shuffle a separate array, validating each sample *before* consuming the
+ // card or changing any turn/power state. Invalid RNG must be fully atomic.
+ let swapPositions;
+ if(power==='swap'){
+  if(typeof rand!=='function')throw Error('مولد النرد غير صالح');
+  swapPositions=C.shuffle(s.positions,()=>{const v=rand();if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return v;});
+ }
  s.held[p]=null;s.usedPower=true;s.activePower=power;
  if(power==='shield')s.shield=true;
  else if(power==='storm')s.storm=true;
  else if(power==='reverse')s.reverse=true;
  else if(power==='red')s.held=s.held.map(()=>null);
- else if(power==='swap'){s.positions=C.shuffle(s.positions,rand);}
+ else if(power==='swap'){s.positions=swapPositions;}
  else if(power==='advance'){const from=s.positions[p],land=from+steps;const result=land<=100?snakeResolve(s,p,land):{to:from,obstacle:null,card:null};s.positions[p]=result.to;s.moves.push({p,n:0,from,land,to:result.to,power:'advance',obstacle:result.obstacle,card:result.card});if(result.to===100){s.phase='over';s.winners=[p];}}
  return s;
 }
@@ -4851,6 +4873,9 @@ const api={create,legal,choices,act,bot,paths};root.Dama=api;if(typeof module!==
 </script><script>(function(root){'use strict';
 // Each point is a bottom-to-top stack. Mixed stacks preserve pinned men.
 const clone=s=>({...s,points:s.points.map(a=>a.slice()),bar:[...s.bar],off:[...s.off],released:[...s.released]});
+// Every roll must be an integer 1..6. Validate all injected/random values
+// before changing match state, including the initial starter draw.
+function die(rand){if(typeof rand!=='function')throw Error('مولد النرد غير صالح');const value=rand();if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return 1+Math.floor(value*6);}
 function index(s,p,progress){return s.variant==='tawla31'?(progress+p*12)%24:p===0?progress:23-progress;}
 function progress(s,p,i){return s.variant==='tawla31'?(i-p*12+24)%24:p===0?i:23-i;}
 function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:0,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));if(['shesh','mahbooseh','tawla31'].includes(s.variant)){
@@ -4858,7 +4883,7 @@ function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phas
  s.openingRolls=[];
  let chosen=false;
  for(let attempt=0;attempt<128;attempt++){
-  const pair=[1+Math.floor(rng()*6),1+Math.floor(rng()*6)];
+  const pair=[die(rng),die(rng)];
   s.openingRolls.push(pair);
   if(pair[0]!==pair[1]){s.turn=pair[0]>pair[1]?0:1;chosen=true;break;}
  }
@@ -4875,13 +4900,15 @@ function sequences(s,p,dice){if(!dice.length)return [[]];let out=[];for(const d 
 function legal(s,p=s.turn){if(p!==s.turn||s.phase!=='move')return [];let seq=sequences(s,p,s.remaining),n=Math.max(...seq.map(a=>a.length));seq=seq.filter(a=>a.length===n);if(n===1&&new Set(s.remaining).size>1){const high=Math.max(...seq.map(a=>a[0].die));seq=seq.filter(a=>a[0].die===high);}const seen=new Set();return seq.filter(a=>a.length).map(a=>a[0]).filter(m=>{const k=JSON.stringify(m);if(seen.has(k))return false;seen.add(k);return true;});}
 function finishTurn(s){s.turn=1-s.turn;s.phase='roll';s.remaining=[];return s;}
 function check(s,p){if(s.off[p]===15){s.phase='over';s.winners=[p];s.pointsWon=s.off[1-p]?1:2;return true;}if(s.variant==='mahbooseh'){const q=1-p,a=s.points[index(s,q,0)];if(a.length>=2&&a[0]===q&&a.filter(x=>x===q).length===1&&a.at(-1)===p){s.phase='over';s.winners=[p];s.pointsWon=2;s.heldStart=q;return true;}}return false;}
-function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error('ليس وقت رمي النرد');s.dice=[1+Math.floor(rand()*6),1+Math.floor(rand()*6)];s.remaining=s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();s.phase='move';s.last=null;if(!legal(s).length){s.stalled++;finishTurn(s);if(s.stalled>=200){s.phase='over';s.draw=true;s.winners=[];}}else s.stalled=0;return s;}
+function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error('ليس وقت رمي النرد');const pair=[die(rand),die(rand)];s.dice=pair;s.remaining=s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();s.phase='move';s.last=null;if(!legal(s).length){s.stalled++;finishTurn(s);if(s.stalled>=200){s.phase='over';s.draw=true;s.winners=[];}}else s.stalled=0;return s;}
 function choices(s,p=s.turn){if(p!==s.turn)return [];if(s.phase==='roll')return [{id:'roll',label:'ارمِ النرد'}];return legal(s,p).map(m=>({...m,id:[m.from,m.to,m.die].join(':'),label:(m.from===-1?'أدخل من البار':'نقطة '+(m.from+1))+' ← '+(m.to===24?'إخراج':'نقطة '+(m.to+1))+' · نرد '+m.die}));}
 function act(s,p,id){if(id==='roll')return roll(s,p);const m=choices(s,p).find(x=>x.id===id);if(!m)throw Error('استخدم أكبر عدد ممكن من النرد');apply(s,p,m);s.remaining.splice(s.remaining.indexOf(m.die),1);s.moves++;s.last=m;if(!check(s,p)&&(!s.remaining.length||!legal(s).length))finishTurn(s);return s;}
 function bot(s){if(s.phase==='roll')return roll(s,s.turn);const p=s.turn,opts=choices(s),score=m=>{const a=m.to===24?[]:s.points[m.to];return (m.to===24?35:0)+(a.length===1&&a[0]!==p?25:0)+(a.at(-1)===p?4:0)+(m.from===-1?40:0)+(m.from>=0&&s.points[m.from].length===2?-3:0)+Math.random()*3;};return act(s,p,opts.sort((a,b)=>score(b)-score(a))[0].id);}
 const api={create,index,progress,raw,legal,choices,act,bot,roll,allHome,sequences,apply,pinnedHome};root.Backgammon=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script><script>(function(root){'use strict';const C=root.Cards||(typeof require==='function'?require('./cards'):null);
+// A malformed injected RNG must not produce a 7/NaN die or mutate the match.
+function rollDie(rand){const source=rand===undefined?Math.random:rand;if(typeof source!=='function')throw Error('مولد النرد غير صالح');const value=source();if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return 1+Math.floor(value*6);}
 function create(o={}){const jack=!!o.variant&&o.variant!=='ludo',s={kind:'race',variant:o.variant||'ludo',jack,partner:jack,phase:jack?'play':'roll',turn:0,positions:Array.from({length:4},()=>[-1,-1,-1,-1]),moves:0,dice:null,sixes:0,last:null};if(!jack){s.players=[2,3,4].includes(o.players)?o.players:4;if(o.quick===true){s.quick=true;seats(s).forEach(p=>{s.positions[p][0]=0;});}}if(jack){s.stock=C.shuffle(C.deck(),o.rand);s.discard=[];s.hands=[[],[],[],[]];deal(s,o.rand);}return s;}
 function seats(s){return !s.jack&&s.players===2?[0,2]:!s.jack&&s.players===3?[0,1,2]:[0,1,2,3];}
 function nextSeat(s,p){const list=seats(s);return list[(list.indexOf(p)+1)%list.length];}
@@ -4902,7 +4929,7 @@ function moveOptions(s,p){const out=[],owner=controlled(s,p),add=(id,label,posit
  if(c.r===7)for(let i=0;i<4;i++)for(let j=0;j<4;j++)if(i!==j)for(let n=1;n<7;n++){const a=step(s,p,owner,i,n);if(a)add(prefix+'split:'+i+':'+j+':'+n,label+'قسّم 7: القطعة '+(i+1)+' ← '+n+'، القطعة '+(j+1)+' ← '+(7-n),step({...s,positions:a},p,owner,j,7-n),c.id);}
  }return out;}
 function choices(s,p=s.turn){if(p!==s.turn||s.phase==='over')return [];if(s.phase==='roll')return [{id:'roll',label:'ارمِ النرد'}];const out=moveOptions(s,p);if(out.length)return out;if(s.jack)return s.hands[p].map(c=>({id:'discard:'+c.id,label:'لا حركة ممكنة · ارمِ '+C.label(c)+' '+C.symbol[c.s],card:c.id}));return [{id:'pass',label:'لا حركة متاحة · مرّر'}];}
-function act(s,p,id,rand){const choice=choices(s,p).find(x=>x.id===id);if(!choice)throw Error('هذه الحركة غير متاحة');if(id==='roll'){s.dice=1+Math.floor((rand||Math.random)()*6);s.sixes=s.dice===6?s.sixes+1:0;if(s.sixes===3){s.last={p,label:'ثالث ستة متتالية · انتهى الدور'};s.turn=nextSeat(s,p);s.sixes=0;return s;}s.phase='move';return s;}if(choice.positions)s.positions=choice.positions;s.last={p,label:choice.label};s.moves++;
+function act(s,p,id,rand){const choice=choices(s,p).find(x=>x.id===id);if(!choice)throw Error('هذه الحركة غير متاحة');if(id==='roll'){const die=rollDie(rand);s.dice=die;s.sixes=s.dice===6?s.sixes+1:0;if(s.sixes===3){s.last={p,label:'ثالث ستة متتالية · انتهى الدور'};s.turn=nextSeat(s,p);s.sixes=0;return s;}s.phase='move';return s;}if(choice.positions)s.positions=choice.positions;s.last={p,label:choice.label};s.moves++;
  if(s.jack){const i=s.hands[p].findIndex(c=>c.id===choice.card);s.discard.push(s.hands[p].splice(i,1)[0]);const team=[p,(p+2)%4];if(team.every(q=>s.positions[q].every(r=>r>=64))){s.phase='over';s.winners=team;return s;}if(s.hands.every(h=>!h.length))deal(s,rand);s.turn=(p+1)%4;while(!s.hands[s.turn].length)s.turn=(s.turn+1)%4;}
  else{if(s.quick?s.positions[p].some(r=>r===56):s.positions[p].every(r=>r===56)){s.phase='over';s.winners=[p];return s;}if(s.dice!==6){s.turn=nextSeat(s,p);s.sixes=0;}s.phase='roll';}return s;}
 function bot(s,rand=Math.random){const opts=choices(s),p=s.turn;if(s.phase==='roll'||!opts[0]?.positions)return act(s,p,opts[0].id,rand);const score=o=>{let n=0;o.positions.forEach((a,q)=>a.forEach((r,i)=>{const old=s.positions[q][i],own=s.jack?q%2===p%2:q===p;n+=(own?1:-1)*((r<0?0:r+10)-(old<0?0:old+10));if(own&&r>=size(s)&&old<size(s))n+=100;}));return n+rand()*5;};return act(s,p,opts.map(o=>({o,n:score(o)})).sort((a,b)=>b.n-a.n)[0].o.id,rand);}
@@ -8537,7 +8564,11 @@ function restoreData(raw){
  const old=clean.active?.id==='400'?clean.active.state:null;
  if(old?.variant==='400'&&old.phase==='over'&&old.draw===true&&
     Array.isArray(old.winners)&&old.winners.join(',')==='0,1,2,3'&&
-    Array.isArray(old.scores)&&old.scores.length===4&&old.scores.every(Number.isSafeInteger)){
+    Array.isArray(old.scores)&&old.scores.length===4&&old.scores.every(Number.isSafeInteger)&&
+    // A corrupted old save can carry a tieBreakAfter marker with null/missing
+    // history. decideWinner reads history.length; never let that exception
+    // abort the entire profile/records restore before validSaved can discard it.
+    Array.isArray(old.history)){
   const decision=Individual.decideWinner(old);
   if(decision.qualifying.length===2&&(decision.tiePending||!decision.draw)){
    const repaired=decision.tiePending
@@ -8781,12 +8812,13 @@ function library(){
    <div id="library-results">${libraryCards(games)}</div>
   </section>`;
 }
-const recordLabels={win:'فوز',loss:'خسارة',draw:'تعادل'};
+const recordLabels={win:'فوز',loss:'خسارة',draw:'تعادل',pending:'حسم قيد التحقق'};
 // A 400 dual-qualified finish is a *local provisional result*, not an
 // officially documented Jawaker draw. Keep its history clearly labelled.
 function provisional400(s){return s?.kind==='individual'&&s.variant==='400'&&s.phase==='over'&&s.draw===true&&Array.isArray(s.winners)&&s.winners.length===4;}
 const recordDate=new Intl.DateTimeFormat('ar-JO',{dateStyle:'medium',timeStyle:'short'});
-function recordOutcome(record){return record.draw?'draw':record.won?'win':'loss';}
+// Pending Game03 owner rulings must not inflate confirmed draws, wins or losses.
+function recordOutcome(record){return record.provisional?'pending':record.draw?'draw':record.won?'win':'loss';}
 function recordRow(record){
  const g=Catalog.find(item=>item.id===record.id);
  const outcome=recordOutcome(record);
@@ -8801,16 +8833,16 @@ function recordRow(record){
  </li>`;
 }
 function records(){
- const totals={all:data.records.length,win:0,loss:0,draw:0};
+ const totals={all:data.records.length,win:0,loss:0,draw:0,pending:0};
  for(const record of data.records)totals[recordOutcome(record)]++;
  const entries=[...data.records].reverse().filter(r=>recordFilter==='all'||recordOutcome(r)===recordFilter);
  return `
   <dl class="record-summary" aria-label="ملخّص النتائج">
-   ${Object.entries({all:'المباريات',win:'الانتصارات',loss:'الخسائر',draw:'التعادلات'}).map(([id,title])=>`<div data-record-summary="${id}"><dt>${title}</dt><dd>${displayNumber.format(totals[id])}</dd></div>`).join('')}
+   ${Object.entries({all:'المباريات',win:'الانتصارات',loss:'الخسائر',draw:'التعادلات',pending:'قيد التحقق'}).map(([id,title])=>`<div data-record-summary="${id}"><dt>${title}</dt><dd>${displayNumber.format(totals[id])}</dd></div>`).join('')}
   </dl>
   ${data.records.some(r=>r.provisional)?'<p class="game400-pending-record-note">تساوى مجموع الفريقين حتى بعد الفتّة الفاصلة الوحيدة؛ النتيجة النهائية معلّقة حتى اعتماد حكم هذا التعادل.</p>':''}
   <section class="record-history" aria-labelledby="record-history-title">
-   <div class="library-results-head"><h2 id="record-history-title">المباريات المكتملة</h2><span class="muted" role="status">${displayNumber.format(entries.length)} مباراة</span></div>
+   <div class="library-results-head"><h2 id="record-history-title">سجل المباريات</h2><span class="muted" role="status">${displayNumber.format(entries.length)} مباراة</span></div>
    ${data.records.length?`<div class="library-filters record-filters" role="group" aria-label="تصفية النتائج">${Object.entries({all:'الكل',...recordLabels}).map(([id,label])=>`<button type="button" data-record-filter="${id}" aria-pressed="${recordFilter===id}">${label}</button>`).join('')}</div>`:''}
    ${entries.length?`<ul class="records-list">${entries.map(recordRow).join('')}</ul>`:`<div class="library-empty record-empty"><h3>${data.records.length?'ما في نتائج بهذا التصنيف':'سجلّك جاهز لأول نتيجة'}</h3><p>${data.records.length?'اختار تصنيفًا ثانيًا لعرض باقي المباريات.':'كمّل مباراة حتى تنحفظ نتيجتها هون.'}</p>${data.records.length?'':'<button type="button" data-page="library">اختار لعبة</button>'}</div>`}
   </section>`;
