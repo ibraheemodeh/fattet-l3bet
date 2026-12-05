@@ -74,11 +74,12 @@
         "checks": "30 green on PR head"
       },
       "corruptLegacyHistory": {
-        "status": "PR_OPEN_CI_IN_PROGRESS",
+        "status": "MERGED_SUCCESS",
         "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/89",
-        "headSha": "030cbed5654c4a3caef89f27e2f889ed228cd710",
-        "case": "Malformed legacy 400 tieBreakAfter with missing/null history had aborted entire profile/records restore",
-        "verifiedBy": "Direct isolated replay: 5 malformed histories rejected, other user data retained"
+        "sourceSha": "030cbed5654c4a3caef89f27e2f889ed228cd710",
+        "mergedSha": "703a9cdfe75a7a34bb937784e56ca14b1f8db9f0",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507590626",
+        "checks": "30/30 success"
       },
       "provisionalStats": {
         "status": "PR_OPEN_CI_IN_PROGRESS",
