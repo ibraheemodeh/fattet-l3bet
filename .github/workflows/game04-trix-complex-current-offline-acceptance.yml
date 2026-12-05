@@ -12,7 +12,13 @@ on:
       - 'scripts/bundle.cjs'
       - 'scripts/qa/trix_latest_html_browser_gate.py'
       - 'scripts/qa/trix_real_doubling_browser_gate.py'
+      - 'scripts/qa/resume_flow.py'
       - 'test/trix-complex-*.test.cjs'
+      - '.github/workflows/game04-trix-complex-current-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/resume_flow.py'
       - '.github/workflows/game04-trix-complex-current-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
