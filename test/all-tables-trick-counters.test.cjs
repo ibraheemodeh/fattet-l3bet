@@ -63,12 +63,16 @@ test('Trix: count only actual collected tricks, reset for the next round; show c
  assert.equal(s.taken,1);
  assert.equal(s.personalTricks.reduce((x,y)=>x+y,0),1);
  const h=open('trix');
- h.eval("active.state.contract='tricks';active.state.personalTricks=[1,2,3,4];render()");
- assert.deepEqual(counters(h).map(c=>c.querySelector('strong').textContent),['1','2','3','4']);
+ h.eval("active.state.delta=[-15,0,-25,0];active.state.contract='tricks';active.state.personalTricks=[1,2,3,4];render()");
+ assert.deepEqual(counters(h).map(c=>c.querySelector('strong').textContent),['-15','0','-25','0'],'round points are not replaced by tricks');
+ assert.deepEqual(counters(h).map(c=>c.querySelector('[data-trix-tricks] b')?.textContent),['1','2','3','4'],'separate personal trick totals');
+ assert.ok(counters(h).every(c=>/أكلات/.test(c.getAttribute('aria-label'))),'tricks are announced accessibly');
  h.eval("active.state.contract='sequence';render()");
  assert.ok(counters(h).every(c=>/أوراق/.test(c.getAttribute('aria-label'))));
+ assert.equal(h.document.querySelectorAll('[data-trix-tricks]').length,0,'sequence rounds must not claim tricks');
  h.eval("delete active.state.personalTricks;active.state.contract='tricks';render()");
  assert.ok(counters(h).every(c=>/نقاط الجولة/.test(c.getAttribute('aria-label'))),'legacy game must not invent counts');
+ assert.equal(h.document.querySelectorAll('[data-trix-tricks]').length,0,'legacy saves must not invent personal trick counts');
  assert.deepEqual(h.errors,[]);
 });
 
