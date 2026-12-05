@@ -53,13 +53,14 @@ function restoreData(raw){
   }
  }
  // An imported or locally stored session can be corrupted or edited.
- // Do not let invalid Tarneeb, Syrian 41 or 400 rounds crash the bot/render loop on resume.
+ // Do not let invalid Tarneeb, Syrian 41, 400 or Tawla31 rounds crash the bot/render loop on resume.
  // Preserve settings, favorites and match records when discarding only
  // the damaged active session. Other games retain their existing policy.
  if(clean.active&&(
     !Catalog.some(g=>g.id===clean.active.id&&g.engine===clean.active.state?.kind&&typeof clean.active.state.phase==='string')||
     (clean.active.id==='tarneeb'&&!Tarneeb.validSaved(clean.active.state))||
-    (['syrian','400'].includes(clean.active.id)&&(clean.active.state.variant!==clean.active.id||!Individual.validSaved(clean.active.state)))
+    (['syrian','400'].includes(clean.active.id)&&(clean.active.state.variant!==clean.active.id||!Individual.validSaved(clean.active.state)))||
+    (clean.active.id==='tawla31'&&!Backgammon.validSaved(clean.active.state))
  ))clean.active=null;
  return clean;
 }
