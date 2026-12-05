@@ -120,6 +120,20 @@
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507150438",
       "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
       "externalReachability": "NOT_VERIFIED_FROM_THIS_CHAT"
+    },
+    "backgammonDiceIntegrity": {
+      "status": "MERGED_SUCCESS",
+      "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/91",
+      "testedHead": "55b8c8d66d87c6e4abdda1c3aa0740e3a0420d51",
+      "mergedSha": "6296f15c2d731dc600cb25d812db9e4faac2dd95",
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47508596878",
+      "games": [
+        39,
+        40,
+        42
+      ],
+      "checks": "14 successful; 1 optional Windows job skipped",
+      "regression": "test/backgammon-dice-rng-validity-atomicity.test.cjs"
     }
   }
 }
