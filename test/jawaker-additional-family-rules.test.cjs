@@ -23,8 +23,10 @@ test('Jawaker Solitaire: draw 3 cards, 3 stock recycles free, each extra recycle
  assert.equal(s.waste.length,3);
  let prev;
  for(let k=1;k<=5;k++){
-   // Simulate completed stock run with all waste cards present; recycling is the action under test.
-   s.waste=[...s.waste,...s.stock];s.stock=[];
+   // Exhaust the stock through actual legal draw-three actions. Moving hidden
+   // stock objects directly to revealed waste creates an impossible save.
+   while(s.stock.length)Solitaire.draw(s);
+   assert.equal(s.waste.length,24);
    prev={recycles:s.recycles,penalty:s.penalty};
    Solitaire.draw(s);
    assert.equal(s.recycles,k);
