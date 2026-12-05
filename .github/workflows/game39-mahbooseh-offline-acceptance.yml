@@ -10,6 +10,16 @@ on:
       - 'test/game39-mahbooseh-*.test.cjs'
       - 'scripts/qa/game39_mahbooseh_offline_browser_gate.py'
       - '.github/workflows/game39-mahbooseh-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game39-mahbooseh-*.test.cjs'
+      - 'scripts/qa/game39_mahbooseh_offline_browser_gate.py'
+      - '.github/workflows/game39-mahbooseh-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
   group: game39-mahbooseh-offline-${{ github.ref }}
