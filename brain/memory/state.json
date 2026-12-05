@@ -111,10 +111,12 @@
       }
     },
     "webPublication": {
-      "status": "SOURCE_TESTS_SUCCESS_PUBLISH_JOB_QUEUED",
+      "status": "TESTED_HTML_PUBLISHED_GH_PAGES_BRANCH",
       "sourceSha": "92c67bd5fba8d676590ed3a05069dca9034f692d",
+      "ghPagesCommit": "b77a0ea9d1f58932e2213452049ef192d792ecbf",
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507150438",
-      "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/"
+      "publicUrl": "https://ibraheemodeh.github.io/fattet-l3bet/",
+      "externalReachability": "NOT_VERIFIED_FROM_THIS_CHAT"
     }
   }
 }
