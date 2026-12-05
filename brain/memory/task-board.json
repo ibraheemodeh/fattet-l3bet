@@ -58,8 +58,7 @@
       ],
       "lessonIds": [
         "BL-002",
-        "BL-006",
-        "BL-012"
+        "BL-006"
       ],
       "blocker": null,
       "evidence": "Game03 rules reviewed and owner exceptions implemented; browser UX human signoff still pending; PR #86 CI pending"
