@@ -38,7 +38,7 @@ test('Game40: 24 physical points/30 stones, opening initiative, dice and termina
   'invalid bar for no-hit variant':s=>{s.bar[0]=1;},
   'negative borne-off counter':s=>{s.off[1]=-1;},
   'forged starter result':s=>{s.startTurn=1-s.startTurn;},
-  'unresolved opening die tie':s=>{s.openingRolls.at(-1)=[3,3];},
+  'unresolved opening die tie':s=>{s.openingRolls[s.openingRolls.length-1]=[3,3];},
   'invalid older opening reroll':s=>{s.openingRolls.unshift([1,6]);},
   'invalid move phase without a roll':s=>{s.phase='move';s.remaining=[2];},
   'remaining dice in roll phase':s=>{s.remaining=[1];},
