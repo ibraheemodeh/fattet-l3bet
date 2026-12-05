@@ -3341,6 +3341,37 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .play
   }
 }
 
+/* Trix keeps its signed round points and adds a distinct per-player trick tally.
+   A sequence contract has cards rather than tricks, so never invent a trick count. */
+body[data-page="game"] .felt-table > .player > .player-counter:has(>.trix-counter-extra) {
+  min-height:54px;
+}
+body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra {
+  display:block;
+  width:100%;
+  margin-top:2px;
+  padding-top:3px;
+  border-top:1px solid #ffffff30;
+  color:#a8e9be;
+  font:700 9px/1.25 Tahoma,sans-serif;
+  white-space:nowrap;
+  text-align:center;
+}
+body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra b {
+  display:inline;
+  font-size:10px;
+  color:inherit;
+  font-weight:800;
+}
+@media(max-width:650px) {
+  body[data-page="game"] .felt-table > .player > .player-counter:has(>.trix-counter-extra) {
+    min-height:50px;
+  }
+  body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra {
+    font-size:8px;
+  }
+}
+
 /* Game navigation: the compact desktop rail is icon-only. Historical rules
    gave BOTH .nav-icon and .nav-label a 23px font inside a 72px rail, leaking
    the Arabic names into the playable desktop surface. Buttons retain their
