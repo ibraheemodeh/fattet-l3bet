@@ -94,6 +94,13 @@ function solUndo(s,now=Date.now()){
     !Number.isSafeInteger(old.moves)||old.moves<0||
     !Number.isSafeInteger(old.recycles)||old.recycles<0||
     !Number.isFinite(old.penalty))throw Error('سجل تراجع السوليتير غير صالح');
+ // A shape-valid JSON undo record can still fabricate, duplicate or delete
+ // cards. Never restore a deck unless all 52 physically unique cards survive.
+ const cards=[...old.stock,...old.waste,...old.tableau.flat(),...old.foundations.flat()];
+ if(cards.length!==52||cards.some(c=>!c||typeof c!=='object'||Array.isArray(c)||
+    !C.suits.includes(c.s)||!Number.isInteger(c.r)||c.r<2||c.r>14||
+    c.id!==c.s+c.r||(c.up!==undefined&&typeof c.up!=='boolean'))||
+    new Set(cards.map(c=>c.id)).size!==52)throw Error('سجل تراجع السوليتير غير صالح');
  solTick(s,now);
  if(s.phase!=='play')return s;
  const remaining=s.timeRemaining,deadline=s.deadlineAt,undos=s.undos.slice(0,-1);
