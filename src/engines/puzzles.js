@@ -33,7 +33,7 @@ function snakeResolve(s,p,land){let to=land,obstacle=null,card=null;
    if(!s.storm&&jumps[land]>land)to=jumps[land];
    else if(jumps[land]<land&&!s.shield)to=jumps[land];
    const kind=s.obstacles?.[to];
-   if(kind&&!s.shield){obstacle=kind;to=kind==='thorn'?Math.max(1,to-1):kind==='push'?Math.min(100,to+1):Math.max(1,to-5);}
+   if(kind&&(!s.shield||kind==='push')){obstacle=kind;to=kind==='thorn'?Math.max(1,to-1):kind==='push'?Math.min(100,to+1):Math.max(1,to-5);}
    if(s.powerSpots?.[to]&&!s.held[p]){card=s.powerSpots[to];s.held[p]=card;}
  }
  else to=jumps[land]||land;
