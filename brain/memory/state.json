@@ -82,10 +82,12 @@
         "checks": "30/30 success"
       },
       "provisionalStats": {
-        "status": "PR_OPEN_CI_IN_PROGRESS",
+        "status": "MERGED_SUCCESS",
         "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/90",
-        "headSha": "dcb3e994e86d61e8d8be414dbb3d2ebc114d0c0d",
-        "case": "Provisional Game03 results were counted as confirmed draws and included in draw filter"
+        "testedHead": "dcb3e994e86d61e8d8be414dbb3d2ebc114d0c0d",
+        "mergedSha": "c51e9e1df2693fc9c2aca87c62ffa7f81a590d5f",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507943274",
+        "checks": "36/36 success; Chromium and Edge"
       }
     },
     "breakpoints": {
