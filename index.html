@@ -4973,7 +4973,69 @@ function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error(
 function choices(s,p=s.turn){if(p!==s.turn)return [];if(s.phase==='roll')return [{id:'roll',label:'ارمِ النرد'}];return legal(s,p).map(m=>({...m,id:[m.from,m.to,m.die].join(':'),label:(m.from===-1?'أدخل من البار':'نقطة '+(m.from+1))+' ← '+(m.to===24?'إخراج':'نقطة '+(m.to+1))+' · نرد '+m.die}));}
 function act(s,p,id){if(id==='roll')return roll(s,p);const m=choices(s,p).find(x=>x.id===id);if(!m)throw Error('استخدم أكبر عدد ممكن من النرد');apply(s,p,m);s.remaining.splice(s.remaining.indexOf(m.die),1);s.moves++;s.last=m;if(!check(s,p)&&(!s.remaining.length||!legal(s).length))finishTurn(s);return s;}
 function bot(s){if(s.phase==='roll')return roll(s,s.turn);const p=s.turn,opts=choices(s),score=m=>{const a=m.to===24?[]:s.points[m.to];return (m.to===24?35:0)+(a.length===1&&a[0]!==p?25:0)+(a.at(-1)===p?4:0)+(m.from===-1?40:0)+(m.from>=0&&s.points[m.from].length===2?-3:0)+Math.random()*3;};return act(s,p,opts.sort((a,b)=>score(b)-score(a))[0].id);}
-const api={create,index,progress,raw,legal,choices,act,bot,roll,allHome,sequences,apply,pinnedHome};root.Backgammon=api;if(typeof module!=='undefined')module.exports=api;
+// Save/resume safety for the 31-point variant only. This checks observable
+// physical/game invariants; it does NOT adjudicate the unpublished six-point
+// home-closure win. Other backgammon variants retain their previous policy.
+function validSaved(s){
+ try{
+  const integer=n=>Number.isSafeInteger(n),seat=n=>n===0||n===1;
+  const dieOK=n=>integer(n)&&n>=1&&n<=6;
+  if(!s||s.kind!=='backgammon'||s.variant!=='tawla31'||
+    !['roll','move','over'].includes(s.phase)||!seat(s.turn)||
+    !integer(s.moves)||s.moves<0||!integer(s.stalled)||s.stalled<0||s.stalled>200)return false;
+  if(!Array.isArray(s.points)||s.points.length!==24||
+    !Array.isArray(s.bar)||s.bar.length!==2||s.bar[0]!==0||s.bar[1]!==0||
+    !Array.isArray(s.off)||s.off.length!==2||s.off.some(n=>!integer(n)||n<0||n>15)||
+    !Array.isArray(s.released)||s.released.length!==2||s.released.some(v=>typeof v!=='boolean'))return false;
+  const counts=[...s.off];
+  for(const pile of s.points){
+   if(!Array.isArray(pile)||pile.length>15||
+     pile.some(x=>!seat(x))||(pile.includes(0)&&pile.includes(1)))return false;
+   for(const p of pile)counts[p]++;
+  }
+  if(counts[0]!==15||counts[1]!==15)return false;
+  for(const p of [0,1])if(!s.released[p]&&
+   (s.off[p]>0||s.points.some((pile,i)=>pile.includes(p)&&progress(s,p,i)>=12)))return false;
+  if(!Array.isArray(s.openingRolls)||s.openingRolls.length<1||s.openingRolls.length>128||
+    !s.openingRolls.every(pair=>Array.isArray(pair)&&pair.length===2&&pair.every(dieOK))||
+    !s.openingRolls.slice(0,-1).every(pair=>pair[0]===pair[1]))return false;
+  const opening=s.openingRolls.at(-1);
+  if(opening[0]===opening[1]||!seat(s.startTurn)||
+    s.startTurn!==(opening[0]>opening[1]?0:1))return false;
+  if(!Array.isArray(s.dice)||![0,2].includes(s.dice.length)||!s.dice.every(dieOK)||
+    !Array.isArray(s.remaining)||s.remaining.length>4||
+    !s.remaining.every(dieOK))return false;
+  if(s.phase==='move'&&(!s.remaining.length||s.dice.length!==2))return false;
+  if(s.phase==='roll'&&s.remaining.length!==0)return false;
+  const [a,b]=s.dice;
+  if(s.dice.length===0&&s.remaining.length>0)return false;
+  if(s.dice.length===2&&
+   (a===b?s.remaining.some(d=>d!==a):
+    s.remaining.some(d=>d!==a&&d!==b)||
+    s.remaining.filter(d=>d===a).length>1||
+    s.remaining.filter(d=>d===b).length>1))return false;
+  if(s.last!==null){
+   if(!s.last||typeof s.last!=='object'||!integer(s.last.from)||s.last.from<0||s.last.from>=24||
+     !integer(s.last.to)||s.last.to<0||s.last.to>24||
+     !dieOK(s.last.die)||!s.dice.includes(s.last.die)||s.moves<1)return false;
+  }
+  if(s.phase==='over'){
+   if(!Array.isArray(s.winners))return false;
+   if(s.draw===true){
+    if(s.winners.length!==0||s.stalled!==200||s.pointsWon!==undefined)return false;
+   }else{
+    if(s.draw!==undefined||s.winners.length!==1||!seat(s.winners[0])||
+      s.off[s.winners[0]]!==15||
+      s.pointsWon!==(s.off[1-s.winners[0]]>0?1:2))return false;
+   }
+  }else{
+   if(s.winners!==undefined||s.draw!==undefined||s.pointsWon!==undefined||
+     s.stalled>=200)return false;
+  }
+  return true;
+ }catch{return false;}
+}
+const api={create,index,progress,raw,legal,choices,act,bot,roll,allHome,sequences,apply,pinnedHome,validSaved};root.Backgammon=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
 </script><script>(function(root){'use strict';const C=root.Cards||(typeof require==='function'?require('./cards'):null);
 // A malformed injected RNG must not produce a 7/NaN die or mutate the match.
@@ -8662,13 +8724,14 @@ function restoreData(raw){
   }
  }
  // An imported or locally stored session can be corrupted or edited.
- // Do not let invalid Tarneeb, Syrian 41 or 400 rounds crash the bot/render loop on resume.
+ // Do not let invalid Tarneeb, Syrian 41, 400 or Tawla31 rounds crash the bot/render loop on resume.
  // Preserve settings, favorites and match records when discarding only
  // the damaged active session. Other games retain their existing policy.
  if(clean.active&&(
     !Catalog.some(g=>g.id===clean.active.id&&g.engine===clean.active.state?.kind&&typeof clean.active.state.phase==='string')||
     (clean.active.id==='tarneeb'&&!Tarneeb.validSaved(clean.active.state))||
-    (['syrian','400'].includes(clean.active.id)&&(clean.active.state.variant!==clean.active.id||!Individual.validSaved(clean.active.state)))
+    (['syrian','400'].includes(clean.active.id)&&(clean.active.state.variant!==clean.active.id||!Individual.validSaved(clean.active.state)))||
+    (clean.active.id==='tawla31'&&!Backgammon.validSaved(clean.active.state))
  ))clean.active=null;
  return clean;
 }
