@@ -112,3 +112,24 @@ test('Game49 CPU chooses the exact winning advance distance near square 100',()=
   assert.equal(s.moves.at(-1).land,100);
  }
 });
+
+
+test('Game49 shield preserves beneficial bouncer movement while blocking traps and snakes',()=>{
+ const guarded=Snakes.create({variant:'jawaker-practice'});
+ guarded.positions[0]=38;guarded.held[0]='shield';
+ Snakes.activate(guarded,0,'shield');
+ Snakes.roll(guarded,0,1);
+ assert.equal(guarded.positions[0],40,'bouncer at 39 must advance to 40 even with shield');
+ assert.equal(guarded.moves.at(-1).obstacle,'push');
+ assert.equal(guarded.shield,false,'protection ends with the turn');
+
+ for(const [from,land] of [[12,13],[26,27],[15,16]]){
+  const s=Snakes.create({variant:'jawaker-practice'});
+  s.positions[0]=from;s.held[0]='shield';
+  Snakes.activate(s,0,'shield');Snakes.roll(s,0,1);
+  assert.equal(s.positions[0],land,'shield keeps harmful obstacle suppressed at '+land);
+ }
+ const plain=Snakes.create({variant:'jawaker-practice'});
+ plain.positions[0]=38;Snakes.roll(plain,0,1);
+ assert.equal(plain.positions[0],40,'existing unshielded bouncer behavior is unchanged');
+});
