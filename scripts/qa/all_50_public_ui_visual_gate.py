@@ -157,6 +157,7 @@ def main():
                         assert page.locator('[data-action="backup-export"]').is_visible(),(
                             'backup export control hidden on mobile',gamename)
                         page.reload(wait_until='domcontentloaded')
+                        page.locator('.nav-item[data-page="home"]').click()
                         resume=page.locator('[data-action="resume"]')
                         assert resume.count()==1 and resume.is_visible(),(
                             'saved game cannot be resumed after browser reload',gamename)

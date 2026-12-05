@@ -4,6 +4,7 @@ Two complete original HTML human-vs-bot matches, 13 mobile/desktop viewports, na
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -98,7 +99,7 @@ def main():
         snap=json.dumps(s,sort_keys=True,ensure_ascii=False)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==snap,'Tawla31 localStorage lost state'
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         reloads+=1
         s=state(page);valid(s)
        ids=page.locator('[data-game-choice]').evaluate_all('nodes=>nodes.filter(n=>!n.disabled).map(n=>n.dataset.gameChoice)')

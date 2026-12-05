@@ -12,6 +12,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PAGE = ROOT / 'dist' / 'Fattet-L3bet.html'
@@ -84,7 +85,7 @@ def main():
                         page.reload(wait_until='domcontentloaded')
                         after=json.dumps(game_state(page),sort_keys=True,ensure_ascii=False)
                         assert after==before,f'Reload changed phase {phase}'
-                        page.locator('[data-action="resume"]').first.click()
+                        resume_saved_game(page)
                         reloaded.add(phase)
                         report['reloads']+=1
                         state=game_state(page)

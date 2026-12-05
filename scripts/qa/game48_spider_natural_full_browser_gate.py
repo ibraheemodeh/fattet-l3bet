@@ -7,6 +7,7 @@ foundations. This proves a reproducible example, NOT the general win rate.
 """
 import http.server,json,os,pathlib,socketserver,subprocess,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -61,7 +62,7 @@ def run():
      if step==260:
       before=state(page)
       page.reload(wait_until='domcontentloaded')
-      page.locator('[data-action="resume"]').first.click()
+      resume_saved_game(page)
       assert state(page)==before,'saved match changed after real browser reload'
      if action['type']=='draw':
       page.locator('[data-action="spider-draw"]:not([disabled])').click(timeout=12000)
