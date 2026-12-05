@@ -17,3 +17,10 @@ Do not blindly compare an entire game-state JSON blob when the state includes an
 
 ## Completion status
 The candidate Chromium/Edge repeat test and whole-repository CI must finish SUCCESS **before** recording the new theme gate as accepted or merging the PR. The first failed run remains historical evidence, not a passing signoff.
+
+## Verified closure — merged PR #84
+- PR #84 merged to Web development only as commit `a7e527edb5501830ccaf262f8c1d39fbfd5c9c9e`.
+- [Exact PR browser run 47498290700](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47498290700): **SUCCESS**, Chromium and Microsoft Edge each completed 50/50 games, 200 actual theme switches and checks, 200 screenshots and 100 native reloads. Zero detected test issues.
+- [Exact PR general CI 47498290707](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47498290707): **SUCCESS**, 4 Node shards plus audit.
+- Browser rechecks on the *merged* source are tracked separately under GitHub Actions; previous PR success does not imply post-merge runs finished.
+- A more extensive 15-width x 50-game x 2-theme cross-browser guard was proposed in [PR #85](https://github.com/ibraheemodeh/fattet-l3bet/pull/85), requiring its own results before any merge or acceptance statement.
