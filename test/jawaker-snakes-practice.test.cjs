@@ -99,3 +99,16 @@ test('practice advance card respects exact-square finish rather than clamping an
  assert.deepEqual(exact.winners,[0]);
  assert.throws(()=>Snakes.roll(exact,0,1),/رمية غير صالحة/,'finished game may not accept another roll');
 });
+
+test('Game49 CPU chooses the exact winning advance distance near square 100',()=>{
+ for(const [position,expected] of [[97,3],[98,2],[99,1]]){
+  const s=Snakes.create({variant:'jawaker-practice',players:2});
+  s.turn=1;s.positions[1]=position;s.held[1]='advance';
+  Snakes.bot(s);
+  assert.equal(s.positions[1],100,`CPU should finish from square ${position}`);
+  assert.equal(s.phase,'over');
+  assert.deepEqual(s.winners,[1]);
+  assert.equal(s.moves.at(-1).n,0,'win occurs on the advance card rather than a dice roll');
+  assert.equal(s.moves.at(-1).land,100);
+ }
+});
