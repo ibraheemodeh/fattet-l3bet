@@ -17,10 +17,10 @@ function finish(s){
  let changed;do{changed=false;for(const p of s.tableau){if(p.length)p.at(-1).up=true;const i=p.length-13;if(i>=0&&rank(p[i])===13&&movable(p,i)){s.completed.push(p.splice(i));changed=true;if(p.length)p.at(-1).up=true;}}}while(changed);
  if(s.completed.length===8){s.phase='over';s.winners=[0];}return s;
 }
-function move(s,from,index,to,now=Date.now()){tick(s,now);if(!canMove(s,from,index,to))throw Error('انقل تسلسلًا مكشوفًا إلى رتبة أعلى بواحد أو عمود فارغ');snapshot(s);s.tableau[to].push(...s.tableau[from].splice(index));s.moves++;return finish(s);}
-function draw(s,now=Date.now()){tick(s,now);if(s.phase!=='play'||s.stock.length<10)throw Error('لا يوجد توزيع إضافي');if(s.tableau.some(p=>!p.length))throw Error('املأ الأعمدة الفارغة قبل التوزيع');snapshot(s);s.tableau.forEach(p=>p.push({...s.stock.pop(),up:true}));s.moves++;return finish(s);}
+function move(s,from,index,to,now=Date.now()){if(!canMove(s,from,index,to))throw Error('انقل تسلسلًا مكشوفًا إلى رتبة أعلى بواحد أو عمود فارغ');tick(s,now);if(s.phase!=='play')throw Error('انتهى وقت العنكبوت');snapshot(s);s.tableau[to].push(...s.tableau[from].splice(index));s.moves++;return finish(s);}
+function draw(s,now=Date.now()){if(s.phase!=='play'||s.stock.length<10)throw Error('لا يوجد توزيع إضافي');if(s.tableau.some(p=>!p.length))throw Error('املأ الأعمدة الفارغة قبل التوزيع');tick(s,now);if(s.phase!=='play')throw Error('لا يوجد توزيع إضافي');snapshot(s);s.tableau.forEach(p=>p.push({...s.stock.pop(),up:true}));s.moves++;return finish(s);}
 function undo(s,now=Date.now()){
- if(s.variant==='jawaker-timed-practice'&&s.phase!=='play')return s;
+ if(s.phase!=='play')return s;
  if(!Array.isArray(s.undos)||!s.undos.length){
   tick(s,now);
   if(s.variant==='jawaker-timed-practice'&&s.phase!=='play')return s;
