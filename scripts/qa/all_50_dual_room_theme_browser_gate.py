@@ -2,7 +2,8 @@
 
 The test toggles theme 1/2 via visible game controls at desktop and mobile
 sizes and asserts the same live game ID, key, all cards, scores, records and
-active game state after every switch and a real browser reload. Visual
+active game state after every switch and real browser reload. Chess naturally
+advances the active player's real clock; its board and rules remain immutable. Visual
 screenshots are evidence, not human design approval.
 """
 import json
@@ -55,8 +56,38 @@ def switch(page, theme):
 def check(after, before, game, theme, view):
     assert after['id']==game and after['key']==before['key'], (
         'Saved match identity changed', game, view, theme, before, after)
-    assert after['state']==before['state'], (
-        'Theme changed game rules/state/cards/scores', game, view, theme)
+    if game=='chess':
+        # Chess has a real wall-clock timer. Closing the theme dialog resumes
+        # schedule(), which correctly advances the ACTIVE player's clock.
+        # Require every NON-CLOCK field (FEN, turn, moves, result, etc.) to be
+        # byte-for-byte identical, and validate clock accounting separately.
+        former=json.loads(before['state'])
+        latter=json.loads(after['state'])
+        old_clock=former.pop('clock',None)
+        new_clock=latter.pop('clock',None)
+        assert latter==former, (
+            'Theme changed chess board, moves, turn or outcome', view, theme)
+        assert isinstance(old_clock,dict) and isinstance(new_clock,dict), (
+            'Chess clock missing',view,theme)
+        old_remaining=old_clock.get('remaining')
+        new_remaining=new_clock.get('remaining')
+        assert isinstance(old_remaining,list) and len(old_remaining)==2
+        assert isinstance(new_remaining,list) and len(new_remaining)==2
+        turn=former['turn']
+        assert turn in (0,1)
+        assert new_remaining[1-turn]==old_remaining[1-turn], (
+            'Opponent clock changed while it was not their turn',view,theme)
+        assert 0<=new_remaining[turn]<=old_remaining[turn], (
+            'Active chess clock increased',view,theme)
+        old_at=old_clock.get('lastAt')
+        new_at=new_clock.get('lastAt')
+        assert isinstance(old_at,(int,float)) and isinstance(new_at,(int,float))
+        assert new_at>=old_at,('Chess clock moved backward',view,theme)
+        assert old_remaining[turn]-new_remaining[turn]<=new_at-old_at+1000, (
+            'Theme dialog consumed more chess time than elapsed',view,theme)
+    else:
+        assert after['state']==before['state'], (
+            'Theme changed game rules/state/cards/scores', game, view, theme)
     assert after['records']==before['records'], (
         'Theme changed match history', game, view, theme)
     assert after['roomTheme']==theme and after['bodyTheme']==theme, (
