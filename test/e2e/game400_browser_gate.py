@@ -207,6 +207,21 @@ def main():
             page.locator('.nav-item[data-page="records"]').click()
             assert 'حسم قيد التحقق' in page.locator('.record .result').first.inner_text()
             assert 'تساوى مجموع الفريقين' in page.locator('.game400-pending-record-note').inner_text()
+            # This outcome is NOT a confirmed draw. The visible scoreboard
+            # and result filters must not inflate draws, wins or losses.
+            assert int(page.locator('[data-record-summary="pending"] dd').inner_text())==1
+            assert int(page.locator('[data-record-summary="draw"] dd').inner_text())==0
+            assert int(page.locator('[data-record-summary="win"] dd').inner_text())==0
+            assert int(page.locator('[data-record-summary="loss"] dd').inner_text())==0
+            page.locator('[data-record-filter="pending"]').click()
+            assert page.locator('.records-list .record').count()==1
+            page.locator('[data-record-filter="draw"]').click()
+            assert page.locator('.records-list .record').count()==0
+            page.locator('[data-record-filter="all"]').click()
+            for width in (320,390,651,1366):
+                page.set_viewport_size({'width':width,'height':844})
+                assert page.evaluate('document.documentElement.scrollWidth<=window.innerWidth'), (
+                    'Record summary/filter horizontal overflow at '+str(width))
             assert not errors,errors
             page.close()
             # Owner-approved 400 low-bid rule: moving dealer +1 must be
