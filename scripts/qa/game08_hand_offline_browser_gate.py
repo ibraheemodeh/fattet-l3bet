@@ -9,6 +9,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 HTML = ROOT / 'dist' / 'Fattet-L3bet.html'
@@ -152,7 +153,7 @@ def main():
                                 page.reload(wait_until='domcontentloaded')
                                 assert json.dumps(current(page),sort_keys=True,
                                                   ensure_ascii=False)==before
-                                page.locator('[data-action="resume"]').first.click()
+                                resume_saved_game(page)
                                 reloads.add('meld')
                                 s=current(page)
                             if players==2 and s['phase']=='draw' and s['turn']==0 and 'draw' not in reloads:
@@ -160,7 +161,7 @@ def main():
                                 page.reload(wait_until='domcontentloaded')
                                 assert json.dumps(current(page),sort_keys=True,
                                                   ensure_ascii=False)==before
-                                page.locator('[data-action="resume"]').first.click()
+                                resume_saved_game(page)
                                 reloads.add('draw')
                                 s=current(page)
                             if players==2 and steps%250==0:
