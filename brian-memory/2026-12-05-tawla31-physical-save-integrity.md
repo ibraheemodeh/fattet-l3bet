@@ -24,3 +24,8 @@
 - [50-game DOM save/resume](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708751) نجح بعد الدمج على المصدر نفسه. [Game40 postmerge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763) و[Web Pages](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172) لم تثبت نجاحها عند كتابة التحديث.
 - تم تحديث [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) بدليل التحسين، لكنها بقيت **مفتوحة** لأن حكم الست خانات لم يُبرمج ولم يُثبت رسميًا.
 - الدرْس في الاختبارات: فشل أولي 2/20 سببه `deepStrictEqual` لمصفوفات من VM realm مختلف رغم تطابق البيانات تمامًا؛ لا تضعف شرط سلامة المحرك استجابةً لفشل أداة المقارنة، بل افحص serialized JSON أو استخدم assertion عابرًا للبيئات.
+
+## إثبات نشر نسخة Game40 الجديدة
+- [CI Web #47525709172](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172) اكتمل **SUCCESS**: حداثة المصدر، الأربعة Node shards، بناء HTML ونشر Pages.
+- فرع `gh-pages` أصبح commit `85c46144da9e29d4b8f5007b2ecc08b39d55e8fd` برسالة `publish(pages): tested web preview from 913aa3edaa47106c5fdd3448855a211f5ebda658`. هذا هو **إثبات النشر الفعلي**، لا مجرد merge.
+- [PR #108](https://github.com/ibraheemodeh/fattet-l3bet/pull/108) يحدّث جدول براين الرسمي ورسم الـ33 مهمة إلى SHA المنشور ويترك حكم الست نقاط مفتوحًا. اختبارات الوثائق مستقلة عن النشر التنفيذي؛ لا تعتبر PR #108 مدموجًا قبل CI.
