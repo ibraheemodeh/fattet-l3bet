@@ -9,6 +9,7 @@ import os
 import pathlib
 import threading
 from http.server import ThreadingHTTPServer
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 from all_50_dual_room_theme_browser_gate import (
     ROOT, HTML, CATALOG, OUT, QuietHandler, persisted, switch, check,
@@ -41,6 +42,12 @@ def main():
                 page=context.new_page()
                 page.set_default_timeout(18000)
                 page.clock.install()
+                # Freeze autonomous computer turns during appearance-only QA.
+                # A bot turn can otherwise fire between a theme click and the
+                # snapshot, falsely reporting a card/score mutation (OONO Plus
+                # at the 1920px Edge breakpoint in push run 47501254175).
+                # Separate full-match gates test live computer progress.
+                page.clock.pause_at(datetime.now(timezone.utc))
                 errors=[]
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 for index,game in enumerate(CATALOG,1):
