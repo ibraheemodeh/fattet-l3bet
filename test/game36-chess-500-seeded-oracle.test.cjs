@@ -38,9 +38,9 @@ test('Game36: 500 seeded complete chess matches, legal UCI, terminal outcome and
  const destination=process.env.CHESS_ORACLE_OUTPUT;
  if(destination)fs.writeFileSync(destination,'');
  const write=destination?line=>fs.appendFileSync(destination,JSON.stringify(line)+'\n'):()=>{};
- let matches=0,plies=0,reloads=0,mates=0,draws=0,maxPly=0;
+ let matches=0,plies=0,reloads=0,coldReloads=0,mates=0,draws=0,maxPly=0;
  for(let seed=1;seed<=500;seed++){
-  const rand=seeded((Math.imul(seed,1000009)+36)>>>0),c=new Chess();
+  const rand=seeded((Math.imul(seed,1000009)+36)>>>0),c=new Chess(),incremental=new Chess();
   let ply=0;
   for(;ply<1000&&!c.isGameOver();ply++){
    const moves=c.moves({verbose:true}).sort((a,b)=>uci(a).localeCompare(uci(b)));
@@ -48,17 +48,26 @@ test('Game36: 500 seeded complete chess matches, legal UCI, terminal outcome and
    const selected=moves[Math.floor(rand()*moves.length)];
    const legal=moves.map(uci);
    write({game:seed,ply,fen:c.fen(),legal,played:uci(selected)});
-   c.move({from:selected.from,to:selected.to,...(selected.promotion?{promotion:selected.promotion}:{})});
+   const action={from:selected.from,to:selected.to,...(selected.promotion?{promotion:selected.promotion}:{})};
+   c.move(action);
+   assert.ok(incremental.move(action),'incremental replay must accept every recorded legal action');
    assert.ok(c.board().flat().filter(x=>x&&x.type==='k'&&x.color==='w').length===1);
    assert.ok(c.board().flat().filter(x=>x&&x.type==='k'&&x.color==='b').length===1);
    if(ply%47===0){
-    const restored=new Chess();
-    c.history().forEach(m=>restored.move(m));
-    assert.equal(restored.fen(),c.fen(),'native save/replay FEN mismatch');
+    // Preserve every original checkpoint, but replay incrementally instead of
+    // reprocessing the full history from move one after every 47 plies.
+    assert.equal(incremental.fen(),c.fen(),'incremental replay FEN mismatch');
     reloads++;
    }
   }
   assert.ok(c.isGameOver(),'chess match stalled at seed '+seed);
+  // Still perform one genuinely cold, complete SAN replay per seed.
+  // This retains 500 full history-deserialization checks alongside all
+  // prior mid-match FEN checkpoints, with far less repeated work.
+  const restored=new Chess();
+  c.history().forEach(m=>restored.move(m));
+  assert.equal(restored.fen(),c.fen(),'cold full-history replay FEN mismatch');
+  coldReloads++;
   const isMate=c.isCheckmate(),isDraw=c.isDraw();
   assert.ok(isMate||isDraw,'terminal match must be checkmate or draw');
   write({game:seed,terminal:true,fen:c.fen(),checkmate:isMate,draw:isDraw,turn:c.turn()});
@@ -67,5 +76,6 @@ test('Game36: 500 seeded complete chess matches, legal UCI, terminal outcome and
  assert.equal(matches,500);
  assert.equal(mates+draws,500);
  assert.ok(plies>20000&&reloads>=500);
- console.log(JSON.stringify({game:36,matches,plies,mates,draws,reloads,maxPly,source:'chess.mjs',oracle:'python-chess in CI'}));
+ assert.equal(coldReloads,500,'each seed requires a complete cold save/replay');
+ console.log(JSON.stringify({game:36,matches,plies,mates,draws,reloads,coldReloads,maxPly,source:'chess.mjs',oracle:'python-chess in CI'}));
 });
