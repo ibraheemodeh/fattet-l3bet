@@ -24,3 +24,8 @@ https://github.com/ibraheemodeh/fattet-l3bet/pull/105
 
 ## Generalizable lesson
 A compatibility-shaped `draw=true` or winner array must not be mistaken for a verified official verdict. Distinguish *internal compatible state* from *adjudication confidence*. Audit every data migration path when adding a new saved-status field; otherwise corrected historical results can retain stale pending metadata. Do not raise `fullAccepted` until actual owner rule decision and human UI approval.
+
+## CI and integration receipt — 5 December
+- PR #105 merged into Web feature at `3b0264f05bcd2a8a7e830299f5f96a7f49b3998b` after focused Game03 **3/3** independent rules + Chromium + Edge [#47520647858](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47520647858), and full Node four-shard plus security audit **5/5** [#47520647979](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47520647979).
+- GitHub #76 was updated with exact code + tested SHA, while retaining the **unresolved owner tie ruling** and **physical human UX acceptance**. Keep local Web 50/50, production 0/50, and human UX 2/50 counts unchanged.
+- The **postmerge** focused Game03 and public Web Pages same-SHA checks are separate. Never promote the published version from `a14f6f...` to `3b0264f...` until GitHub Pages actually reports its tested-source commit.
