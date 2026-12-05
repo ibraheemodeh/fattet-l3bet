@@ -18,7 +18,17 @@ on:
   pull_request:
     branches: [feature/rules-audit-50-20261126]
     paths:
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
+      - 'src/app.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/trix_latest_html_browser_gate.py'
+      - 'scripts/qa/trix_real_doubling_browser_gate.py'
       - 'scripts/qa/resume_flow.py'
+      - 'test/trix-complex-*.test.cjs'
       - '.github/workflows/game04-trix-complex-current-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
@@ -44,6 +54,7 @@ jobs:
           test/trix-complex-draw-outcome-regression.test.cjs
           test/trix-complex-doubling-score-oracle.test.cjs
           test/trix-complex-closed-doubling-2025-regression.test.cjs
+          test/trix-complex-owner-review-ui-20261205.test.cjs
       - run: npm run build:web
       - name: Require complete, self-contained current HTML bundle
         run: |

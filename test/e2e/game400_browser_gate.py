@@ -22,7 +22,7 @@ def screenshot(page,name,width,height):
 
 def instrument(html):
     before,tag,after=html.rpartition('</script>')
-    if not tag or not (before.strip().endswith('render();') or before.strip().endswith("start('400');")):
+    if not tag or not (before.strip().endswith('render();') or before.strip().endswith("start('400');") or before.strip().endswith('if(approvalGame)start(approvalGame);')):
         raise AssertionError('Standalone app module terminator changed')
     return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
 

@@ -104,7 +104,7 @@
       "games": 50,
       "offlineAccepted": 50,
       "fullAccepted": 0,
-      "humanUXSignoff": 2
+      "humanUXSignoff": 3
     },
     "taskCounts": {
       "total": 33,
@@ -158,11 +158,11 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "GAME40_TAWLA31_REACHABLE_STATE_INTEGRITY_WITHOUT_GUESSING_SIX_POINTS",
-    "game": 40,
-    "description": "Game03 #105 is published and its saved pending-owner verdict is explicit; its final tie remains unresolved in issue #76. Game40 Tawla31 published article is insufficient to settle rare six-point home-closure. Review legal 24-point/15-checker state conservation, save-and-resume and browser gameplay for provable defects; do not add undocumented 6-point auto-win.",
-    "secondary": "Game03 final tie/owner UX #76, Game40 official six-point rule #49, Game49 map #47, Spider scoring #46, Mines competitive scoring #48, 48 further UX reviews and later M2 server/windows.",
-    "firstStepNextChat": "Verify public Web SHA 3b0264f... and inspect Game40 saved-state contract and reliable published rules; fix only reproducible bugs, leave official six-point adjudication unresolved."
+    "kind": "GAME04_TRIX_COMPLEX_LATEST_SOURCE_OWNER_UAT",
+    "game": 4,
+    "description": "Owner accepted Game03 400 and issue #76 is closed. Game04 Trix Complex is the sole active Web-local workstream: finish latest PR-head Node and Chromium/Edge, publish identical SHA to Pages, then request explicit owner visual/play signoff. Do not open Game05 or other games.",
+    "secondary": "Owner UX acceptance is pending for Game04 only. Multiplayer/Windows/main remain deferred. PR #114 remains frozen.",
+    "firstStepNextChat": "Read Game04 UAT issue #116 and PR #117. Validate all latest-head checks, publish current Web build, give direct ?play=trix-complex link to owner. Do not mark Game04 humanUXSignoff until explicit approval."
   },
   "constraints": [
     "Web HTML/local first",
@@ -519,5 +519,12 @@
     "sourceBuildStatus": "PASS_NODE_AND_400_NATIVE_BROWSERS",
     "publicPreviewStatus": "SUCCESS",
     "previewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400"
+  },
+  "latestGame04Work": {
+    "branch": "feature/game04-trix-complex-owner-uat-20261205",
+    "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/117",
+    "issue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/116",
+    "ownerAccepted": false,
+    "officialRules": "https://blog.jawaker.com/trix-complex-rules/"
   }
 }

@@ -114,6 +114,46 @@ def main():
             name, browser = launch(playwright)
             report['browser'] = name
             try:
+                # The owner's direct review URL must use this exact freshly-built
+                # standalone HTML. Verify both themes, actual localStorage,
+                # and that visiting 400 never destroys an unfinished Game04.
+                review=browser.new_context(viewport={'width':390,'height':844},locale='ar')
+                review_page=review.new_page()
+                review_errors=[]
+                review_page.on('pageerror',lambda err:review_errors.append(str(err)))
+                try:
+                    review_page.goto(url+'?play=trix-complex',wait_until='domcontentloaded',timeout=15000)
+                    assert review_page.locator('body').get_attribute('data-active-game')=='trix-complex'
+                    opened=state(review_page)
+                    assert opened['variant']=='trix-complex'
+                    assert len(opened['hands'])==4 and all(len(h)==13 for h in opened['hands'])
+                    assert review_page.locator('.scoreboard .individual-scores b').count()==4
+                    before=json.dumps(opened,sort_keys=True)
+                    for theme in ('2','1'):
+                        review_page.locator('[data-action="room-themes"]').click()
+                        review_page.locator('[data-room-theme="'+theme+'"]').click()
+                        assert review_page.locator('body').get_attribute('data-room-theme')==theme
+                        assert json.dumps(state(review_page),sort_keys=True)==before, 'Changing theme mutated deal'
+                        for width,height in ((320,740),(390,844),(1366,900)):
+                            review_page.set_viewport_size({'width':width,'height':height})
+                            assert review_page.locator('.scoreboard .individual-scores b').count()==4
+                            assert review_page.evaluate('document.documentElement.scrollWidth-innerWidth')<=2
+                            assert review_page.locator('.hand [data-card]').count()==13
+                            if width in (390,1366):
+                                SCREENSHOTS.mkdir(parents=True,exist_ok=True)
+                                review_page.screenshot(path=str(SCREENSHOTS/('%s-review-theme-%s-%d.png'%(name,theme,width))),full_page=True)
+                    review_page.reload(wait_until='domcontentloaded')
+                    assert state(review_page)==opened,'Direct-link state changed on native reload'
+                    assert review_page.locator('body').get_attribute('data-active-game')=='trix-complex'
+                    review_page.goto(url+'?play=400',wait_until='domcontentloaded')
+                    assert review_page.locator('#dialog').evaluate('(el)=>el.open'), 'Changing game must prompt for saved active match'
+                    assert state(review_page)==opened, '400 deep link silently destroyed saved Trix Complex'
+                    review_page.locator('#dialog [data-action="resume"]').click()
+                    assert review_page.locator('body').get_attribute('data-active-game')=='trix-complex'
+                    assert not review_errors,review_errors
+                    report['owner_review']={'direct':'PASS','both_themes':'PASS','save':'PASS','cross_game_confirmation':'PASS'}
+                finally:
+                    review.close()
                 for match_number in range(1, MATCH_COUNT + 1):
                     # New browser context resets native storage and is independent
                     # of other matches; page.reload retains the same origin.
