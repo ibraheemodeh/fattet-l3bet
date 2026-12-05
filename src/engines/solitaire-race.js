@@ -42,7 +42,7 @@ function finalize(s){
 function tick(s,now=Date.now()){
  if(s.variant!=='jawaker-duel-local'||s.phase!=='play')return s;
  if(!Number.isFinite(now)||!Number.isFinite(s.deadlineAt))throw Error('Invalid race clock');
- s.timeRemaining=Math.max(0,Math.min(LIMIT,Math.ceil((s.deadlineAt-now)/1000)));
+ const remaining=Math.max(0,Math.min(LIMIT,Math.ceil((s.deadlineAt-now)/1000)));s.timeRemaining=Math.min(Number.isFinite(s.timeRemaining)?Math.max(0,Math.min(LIMIT,s.timeRemaining)):LIMIT,remaining);
  return finalize(s);
 }
 function valid(s,seat,now){
