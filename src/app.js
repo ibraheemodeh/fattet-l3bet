@@ -24,7 +24,11 @@ function restoreData(raw){
  const old=clean.active?.id==='400'?clean.active.state:null;
  if(old?.variant==='400'&&old.phase==='over'&&old.draw===true&&
     Array.isArray(old.winners)&&old.winners.join(',')==='0,1,2,3'&&
-    Array.isArray(old.scores)&&old.scores.length===4&&old.scores.every(Number.isSafeInteger)){
+    Array.isArray(old.scores)&&old.scores.length===4&&old.scores.every(Number.isSafeInteger)&&
+    // A corrupted old save can carry a tieBreakAfter marker with null/missing
+    // history. decideWinner reads history.length; never let that exception
+    // abort the entire profile/records restore before validSaved can discard it.
+    Array.isArray(old.history)){
   const decision=Individual.decideWinner(old);
   if(decision.qualifying.length===2&&(decision.tiePending||!decision.draw)){
    const repaired=decision.tiePending
