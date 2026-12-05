@@ -37,7 +37,8 @@ test('Game40 a five-point blockade cannot be misclassified as six; other seat st
   for(let missing=0;missing<6;missing++){
    const s=clone(base);
    const from=B.index(s,seat,missing),to=B.index(s,seat,6);
-   s.points[from].pop();s.points[to].push(seat);
+   if(missing===0)s.points[to].push(...s.points[from].splice(0));
+   else{s.points[from].pop();s.points[to].push(seat);}
    assert.deepEqual(stones(s),[15,15]);
    assert.equal(B.validSaved(s),true,'five occupied starting points are restorable');
    assert.equal(B.firstSixOccupied(s,seat),false,'one missing point must reject occupancy');
