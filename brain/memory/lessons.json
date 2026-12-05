@@ -259,6 +259,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507590626",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-016",
+      "stage": "visual",
+      "severity": "P1",
+      "signature": "game400-provisional-result-counts-as-certified-draw",
+      "failure": "نتيجة 400 المعلّقة بعد فتّة فاصلة كانت تُعرض بعنوان حسم قيد التحقق، لكنها تدخل في إجمالي التعادلات المؤكدة وفلتر التعادل، مما يضلل إحصاءات اللاعب.",
+      "rootCause": "كان recordOutcome يقدّم record.draw على علم provisional، ولم يكن للنتيجة المعلّقة حالة مستقلة أو بطاقة إحصائية.",
+      "prevention": "افصل فئة pending عن win/loss/draw في تصنيف سجل المباريات والإحصائيات والمرشحات، وغطّها باختبارات DOM ومتصفحات بأحجام شاشة متعددة.",
+      "reuseCheck": "هل يعرض السجل أي نتيجة غير محسومة ضمن أرقام الفوز أو الخسارة أو التعادل المؤكدة؟ اختبرها بجانب نتيجة تعادل صحيحة.",
+      "testPath": "test/game400-provisional-decision-clarity.test.cjs",
+      "fixSha": "c51e9e1df2693fc9c2aca87c62ffa7f81a590d5f",
+      "verified": {
+        "sourceSha": "dcb3e994e86d61e8d8be414dbb3d2ebc114d0c0d",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507943274",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
