@@ -5,6 +5,7 @@ human card clicks, independent 40-card conservation and scores.
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
 KEY='fattet-l3bet-v1'
@@ -96,7 +97,7 @@ def main():
         serial=json.dumps(s,sort_keys=True,ensure_ascii=False)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==serial
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         reloads+=1
         s=state(page)
        hand={c['id'] for c in s['hands'][0]}
