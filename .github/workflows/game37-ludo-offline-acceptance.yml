@@ -8,6 +8,18 @@ on:
       - 'src/app.js'
       - 'src/catalog.js'
       - 'test/game37-ludo-*.test.cjs'
+      - 'test/game37-game49-random-dice-integrity.test.cjs'
+      - 'scripts/qa/game37_ludo_offline_browser_gate.py'
+      - '.github/workflows/game37-ludo-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/race.js'
+      - 'src/views/expanded.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'test/game37-ludo-*.test.cjs'
+      - 'test/game37-game49-random-dice-integrity.test.cjs'
       - 'scripts/qa/game37_ludo_offline_browser_gate.py'
       - '.github/workflows/game37-ludo-offline-acceptance.yml'
   workflow_dispatch:
@@ -28,7 +40,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: 500 complete seeded quick Ludo games; 2/3 player and save tests
-        run: node --test test/game37-ludo-quick-mode.test.cjs test/game37-ludo-player-count.test.cjs test/game37-ludo-independent-oracle.test.cjs
+        run: node --test test/game37-ludo-quick-mode.test.cjs test/game37-ludo-player-count.test.cjs test/game37-ludo-independent-oracle.test.cjs test/game37-game49-random-dice-integrity.test.cjs
       - run: npm run build:web
       # npm test is already required in the preview and PR workflows on this SHA.
   chromium-browser:
