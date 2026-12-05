@@ -121,3 +121,39 @@ test('400: migrating provisional legacy metadata into a decided winner removes t
   assert.deepEqual(h.errors,[]);
  }
 });
+
+
+test('400: authenticated legacy pending record after TWO tied extra hands migrates to final draw',()=>{
+ // Start from the existing physically played final hand fixture with valid
+ // 11-round bidding/score history. Append two mathematically legal all-failed
+ // 13-bid rounds; each team loses the same aggregate total (-80 per round).
+ const s=legacyTerminal('tie');
+ const firstTie=s.history.length;
+ s.tieBreakAfter=firstTie;
+ for(let round=firstTie+1;round<=firstTie+2;round++){
+  const bids=[13,13,13,13],tricks=[4,4,3,2],before=[...s.scores];
+  const delta=bids.map((n,p)=>-Individual.points({variant:'400',bids,scores:before},p));
+  s.scores=before.map((n,p)=>n+delta[p]);
+  s.history.push({round,bids,tricks,delta,scores:[...s.scores]});
+ }
+ s.round=firstTie+2;
+ s.bids=[13,13,13,13];s.tricks=[4,4,3,2];
+ s.phase='over';s.draw=true;s.winners=[0,1,2,3];
+ assert.equal(s.scores[0]+s.scores[2],s.scores[1]+s.scores[3]);
+ assert.equal(Individual.validSaved(s),true,'authentic completed save with exactly two extra scored hands');
+ const {h,key,others}=startSaved(s,{provisional:true,rulingStatus:'OWNER_RULING_PENDING'});
+ const data=state(h);
+ assert.equal(data.active.state.phase,'over');
+ assert.equal(data.active.recorded,true);
+ const record=data.records.find(x=>x.id==='400'&&x.key===key);
+ assert.ok(record,'previous match must not disappear');
+ assert.equal(record.draw,true);
+ assert.equal(record.won,false);
+ assert.equal(Object.hasOwn(record,'provisional'),false);
+ assert.equal(Object.hasOwn(record,'rulingStatus'),false);
+ assert.deepEqual(data.records.filter(x=>x.key!==key),others,'unrelated results stay untouched');
+ assert.deepEqual(h.errors,[]);
+ h.click('[data-page="records"]');
+ assert.equal(h.document.querySelector('[data-record-summary="draw"] dd')?.textContent,h.eval('displayNumber.format(1)'));
+ assert.equal(h.document.querySelector('[data-record-summary="pending"] dd')?.textContent,h.eval('displayNumber.format(0)'));
+});

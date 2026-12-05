@@ -61,18 +61,42 @@ test('400: the sole additional scored hand may award team B instead',()=>{
  assert.equal(s.draw,false);
  assert.equal(s.history.length,2);
 });
-test('400: if equal totals persist after the one additional hand, do not start a second',()=>{
+test('400: equal totals after first extra scored hand trigger a SECOND hand, not an early terminal draw',()=>{
  const s=finish([39,39,10,10]);
  E.next(s,rng(31));
  s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
  E.scoreRound(s);
- assert.equal(s.phase,'over');
+ assert.equal(s.phase,'roundEnd');
  assert.deepEqual(s.scores,[47,47,2,2]); // 49 vs 49
+ assert.equal(s.winners,undefined);
+ assert.equal(s.draw,undefined);
+ assert.equal(s.history.length,2);
+ assert.equal(E.decideWinner(s).tiePending,true);
+ E.next(s,rng(32));
+ assert.equal(s.history.length,2,'re-dealing never scores the second extra hand');
+ s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[51,51,-2,-2]); // 49 vs 49 still tied
  assert.deepEqual(s.winners,[0,1,2,3]);
  assert.equal(s.draw,true);
- assert.equal(s.history.length,2);
- assert.throws(()=>E.next(s,rng(33)),/الجولة لم تنته/);
+ assert.equal(s.history.length,3);
+ assert.equal(E.decideWinner(s).pendingOwnerRuling,undefined,'owner-approved tie is final');
+ assert.throws(()=>E.next(s,rng(33)),/الجولة لم تنته/,'do not invent a third extra hand');
 });
+test('400: second extra hand can settle the winner after a tied first extra',()=>{
+ const s=finish([39,39,10,10]);
+ E.next(s,rng(36));
+ s.bids=[4,4,4,4];s.tricks=[4,4,3,2]; E.scoreRound(s);
+ assert.equal(s.phase,'roundEnd');
+ E.next(s,rng(37));
+ s.bids=[4,4,3,3];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');assert.equal(s.draw,false);
+ assert.deepEqual(s.winners,[0,2]);
+ assert.equal(E.decideWinner(s).pendingOwnerRuling,undefined);
+});
+
 test('400: exactly one team qualifies; its winner is unchanged',()=>{
  const s=finish([39,12,9,1]);
  assert.deepEqual(s.scores,[43,16,5,-3]);

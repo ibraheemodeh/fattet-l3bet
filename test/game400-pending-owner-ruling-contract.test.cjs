@@ -10,7 +10,7 @@ const finish=(scores,variant='400')=>{
  E.scoreRound(s);return s;
 };
 
-test('400: only an unresolved second exact tie exposes pendingOwnerRuling (not a verified Jawaker draw)',()=>{
+test('400: second tied extra hand produces a final confirmed draw',()=>{
  const s=finish([39,39,10,10]);
  assert.equal(s.phase,'roundEnd');
  assert.equal(s.tieBreakAfter,1);
@@ -21,15 +21,23 @@ test('400: only an unresolved second exact tie exposes pendingOwnerRuling (not a
  assert.equal(E.decideWinner(s).tiePending,true);
  s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
  E.scoreRound(s);
- const ruling=E.decideWinner(s);
- assert.equal(s.phase,'over');
+ assert.equal(s.phase,'roundEnd','the first extra-hand tie now requires another scored hand');
  assert.equal(s.history.length,2);
- assert.equal(s.draw,true,'existing persisted draw-shaped outcome remains backwards compatible');
+ assert.equal(s.draw,undefined);
+ assert.equal(E.decideWinner(s).tiePending,true);
+ E.next(s,rng(4120));
+ s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
+ E.scoreRound(s);
+ assert.equal(s.phase,'over');
+ assert.equal(s.history.length,3);
+ assert.equal(s.draw,true,'the second extra-hand tie must end the game as an approved draw');
  assert.deepEqual(s.winners,[0,1,2,3]);
- assert.equal(ruling.pendingOwnerRuling,true,'an unresolved owner decision must not appear fully certified');
+ const ruling=E.decideWinner(s);
+ assert.equal(ruling.pendingOwnerRuling,undefined,'approved final draw is not provisional');
  assert.equal(ruling.end,true);
  assert.equal(ruling.tiePending,false,'no unapproved third hand can be offered');
- assert.equal(E.decideWinner(JSON.parse(JSON.stringify(s))).pendingOwnerRuling,true);
+ assert.equal(E.decideWinner(JSON.parse(JSON.stringify(s))).pendingOwnerRuling,undefined);
+ assert.equal(E.validSaved(s),false,'synthetic scoring fixture is not a physically played save');
 });
 
 test('400: an additional hand with a real winner is never marked pending',()=>{
@@ -57,16 +65,16 @@ test('400 higher team total and Syrian 41 simultaneous winner are not provisiona
  assert.notEqual(E.decideWinner(syrian).pendingOwnerRuling,true);
 });
 
-test('400: unresolved terminal history records a pending ruling, but not for verified wins',()=>{
+test('400: confirmed terminal history records a verified draw, not a pending ruling',()=>{
  const h=harness();
  h.click('[data-page="library"]');h.click('[data-launch="400"]');
  h.eval("active.state.scores=[43,42,5,6];active.state.phase='over';active.state.tieBreakAfter=1;active.state.draw=true;active.state.winners=[0,1,2,3];after()");
  const r=h.eval("data.records.at(-1)");
- assert.equal(r.provisional,true);
- assert.equal(r.rulingStatus,'OWNER_RULING_PENDING');
- assert.equal(r.draw,true,'legacy save shape remains intact until the owner resolves the rule');
+ assert.equal(r.provisional,undefined);
+ assert.equal(r.rulingStatus,undefined);
+ assert.equal(r.draw,true,'confirmed draw uses ordinary persisted result');
  h.click('[data-page="records"]');
- assert.match(h.document.querySelector('.records-list .record')?.textContent||'',/حسم قيد التحقق/);
+ assert.match(h.document.querySelector('.records-list .record')?.textContent||'',/تعادل/);
  assert.deepEqual(h.errors,[]);
 });
 
