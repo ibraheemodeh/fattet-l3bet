@@ -2,10 +2,14 @@ name: Game 33 - Jawaker Saudi Deal 4-Seat Independent Offline Acceptance
 on:
   push:
     branches: [feature/rules-audit-50-20261126]
-    paths:
+    paths: &game33-paths
       - src/engines/deal.js
       - test/game33-saudi-deal-500-seeded-independent-oracle.test.cjs
       - scripts/qa/game33_saudi_deal_offline_browser_gate.py
+      - .github/workflows/game33-saudi-deal-offline-acceptance.yml
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths: *game33-paths
   workflow_dispatch:
 permissions:
   contents: read
