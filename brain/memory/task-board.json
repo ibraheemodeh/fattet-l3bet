@@ -9,21 +9,21 @@
       "area": "games",
       "title": "Verify game 02 rules and documented Jawaker differences",
       "priority": "P1",
-      "status": "done",
+      "status": "todo",
       "dependsOn": [],
       "lessonIds": [
         "BL-001",
         "BL-009"
       ],
       "blocker": null,
-      "evidence": "Owner accepted Game02 offline Web 2026-12-04; docs/BRIAN_50_GAMES_TRACKER.json"
+      "evidence": null
     },
     {
       "id": "GAME-003",
       "area": "games",
       "title": "Test full game 02 matches against computer offline",
       "priority": "P1",
-      "status": "done",
+      "status": "todo",
       "dependsOn": [
         "GAME-002"
       ],
@@ -32,27 +32,27 @@
         "BL-005"
       ],
       "blocker": null,
-      "evidence": "Game02 offline browser and seed match evidence: docs/BRIAN_50_GAMES_TRACKER.json; not production acceptance"
+      "evidence": null
     },
     {
       "id": "GAME-004",
       "area": "games",
       "title": "Check both table themes on desktop and mobile breakpoints",
       "priority": "P1",
-      "status": "done",
+      "status": "todo",
       "dependsOn": [],
       "lessonIds": [
         "BL-007"
       ],
       "blocker": null,
-      "evidence": "PR #85 merged, tests Chromium+Edge 50 games, 15 widths, both themes; no human UX signoff"
+      "evidence": null
     },
     {
       "id": "GAME-005",
       "area": "games",
       "title": "Review game 03 rules after current game validation",
       "priority": "P2",
-      "status": "in_progress",
+      "status": "todo",
       "dependsOn": [
         "GAME-003"
       ],
@@ -61,7 +61,7 @@
         "BL-006"
       ],
       "blocker": null,
-      "evidence": "Game03 rules reviewed and owner exceptions implemented; browser UX human signoff still pending; PR #86 CI pending"
+      "evidence": null
     },
     {
       "id": "GAME-006",
