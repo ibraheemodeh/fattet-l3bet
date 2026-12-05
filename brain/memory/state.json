@@ -134,6 +134,27 @@
       ],
       "checks": "14 successful; 1 optional Windows job skipped",
       "regression": "test/backgammon-dice-rng-validity-atomicity.test.cjs"
+    },
+    "raceDiceIntegrity": {
+      "status": "MERGED_SUCCESS",
+      "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/92",
+      "testedHead": "36701c4dfe88936238d041a1b1685f65d7cb0215",
+      "mergedSha": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509005896",
+      "games": [
+        37,
+        49
+      ],
+      "checks": "11 successful; Windows optional skipped",
+      "regression": "test/game37-game49-random-dice-integrity.test.cjs"
+    },
+    "snakesSwapIntegrity": {
+      "status": "PR_OPEN_RECONCILED_CI_PENDING",
+      "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/93",
+      "head": "2177baa11949e5645848058b5aca11ab7674de8a",
+      "basedOn": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+      "regression": "test/game49-swap-power-atomic-rng.test.cjs",
+      "note": "Resolved conflict with PR92 using a two-parent merge commit preserving both changes; must pass fresh CI before merging."
     }
   }
 }
