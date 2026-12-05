@@ -5,9 +5,9 @@
   "repository": "ibraheemodeh/fattet-l3bet",
   "brainBranch": "brain/independent-lab",
   "gameDevelopmentBranch": "feature/rules-audit-50-20261126",
-  "sourceSnapshotSha": "5ecbbaab3534d146e75df917fb734ef7a94d449a",
-  "lastOfflineClosedGame": 1,
-  "nextOfflineGame": 2,
+  "sourceSnapshotSha": "48f058f33361ebbccc51228065580534e0a2bceb",
+  "lastOfflineClosedGame": 2,
+  "nextOfflineGame": 3,
   "ownerApprovals": {
     "game01OfflineUX": true,
     "mergeToMain": false,
@@ -51,5 +51,24 @@
     "periodicAgentLoopAvailableOnRunningHost": true,
     "unattendedCloudWorkerInstalled": false
   },
-  "notes": "v1.0.0-rc1: an explicit local agent CLI selects one allowlisted Brain job, loads source/lessons, calls a local Ollama adapter (if installed), runs proposed patch in Docker and persists review evidence outside repo, with duplicate/retry guards. An hourly loop can run while the user's host stays on. CI uses a fixture, not a real LLM. No paid APIs, game writes, PRs, merges, deployments, self-training or verified host installation."
+  "notes": "v1.0.0-rc1: an explicit local agent CLI selects one allowlisted Brain job, loads source/lessons, calls a local Ollama adapter (if installed), runs proposed patch in Docker and persists review evidence outside repo, with duplicate/retry guards. An hourly loop can run while the user's host stays on. CI uses a fixture, not a real LLM. No paid APIs, game writes, PRs, merges, deployments, self-training or verified host installation.",
+  "latestEvidence": {
+    "game02": {
+      "status": "OFFLINE_WEB_CLOSED_OWNER_ACCEPTED",
+      "ownerApprovedAt": "2026-12-04",
+      "reference": "docs/BRIAN_50_GAMES_TRACKER.json"
+    },
+    "game03": {
+      "status": "OWNER_UX_SIGNOFF_PENDING",
+      "engineeringPr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/86",
+      "testSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
+      "ci": "PENDING"
+    },
+    "breakpoints": {
+      "status": "MERGED_QA",
+      "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/85",
+      "sha": "48f058f33361ebbccc51228065580534e0a2bceb",
+      "scope": "50 games x 15 widths x 2 themes on Chromium and Edge"
+    }
+  }
 }
