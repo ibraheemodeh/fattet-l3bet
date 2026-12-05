@@ -293,6 +293,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47508596878",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-018",
+      "stage": "rules",
+      "severity": "P1",
+      "signature": "ludo-and-snakes-invalid-rng-generates-seven-or-nan-starter",
+      "failure": "لودو كانت تقبل القيمة العشوائية 1 فيظهر نرد بقيمة 7، وقرعة بداية السلم والحية كانت تقبل NaN أو نصًا وتختار بادئًا من نتيجة ليست نردًا قانونيًا.",
+      "rootCause": "حساب Math.floor(rand()*6)+1 دون فحص النوع والمجال، سواء في حركة لودو أو قرعة تحديد البادئ في السلم والحية.",
+      "prevention": "استخدم تحققًا صارمًا من أن كل عينة RNG رقم محدود بين الصفر وواحد دون الواحد، وارفض الرمية قبل تغيير الدور أو الحفظ، مع اختبار جميع عدد المقاعد.",
+      "reuseCheck": "هل يمكن لأي لعبة سباق أو قرعة اختيار لاعب أن تقبل الرقم 1 أو NaN أو نصًا فتنتج نردًا 7 أو حالة تعادل زائفة؟",
+      "testPath": "test/game37-game49-random-dice-integrity.test.cjs",
+      "fixSha": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+      "verified": {
+        "sourceSha": "36701c4dfe88936238d041a1b1685f65d7cb0215",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509005896",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
