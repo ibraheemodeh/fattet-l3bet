@@ -31,6 +31,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 independent Mines score sessions plus full human DOM win/loss and time rules
         run: node --test test/game50-mines-500-seeded-independent-score.test.cjs test/mines-five-minute-timed-practice.test.cjs test/jawaker-minesweeper-core.test.cjs test/jawaker-minesweeper-invariants.test.cjs test/game50-mines-duel-local.test.cjs test/game50-mines-duel-ui.test.cjs test/mines-five-minute-timed-practice-ui.test.cjs test/game50-mines-full-human-dom-match.test.cjs
+      - name: Rejected clock rollbacks cannot extend saved Game46/50 matches
+        run: node --test test/game46-50-monotonic-clock-regression.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest

@@ -77,7 +77,9 @@ function decide(s){
 function tick(s,now=Date.now()){
  if(s.variant!=='jawaker-duel-local'||s.phase!=='play')return s;
  if(!Number.isFinite(now)||!Number.isFinite(s.deadlineAt))throw Error('Invalid game clock');
- s.timeRemaining=Math.max(0,Math.min(300,Math.ceil((s.deadlineAt-now)/1000)));
+ // A device-clock rollback or out-of-order event must never restore lost seconds.
+ const remaining=Math.max(0,Math.min(300,Math.ceil((s.deadlineAt-now)/1000)));
+ s.timeRemaining=Math.min(Number.isFinite(s.timeRemaining)?Math.max(0,Math.min(300,s.timeRemaining)):300,remaining);
  return decide(s);
 }
 function stop(s,p,reason,now){
