@@ -327,6 +327,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509613687",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-020",
+      "stage": "rules",
+      "severity": "P1",
+      "signature": "snakes-swap-invalid-shuffle-corrupts-seat-count-and-consumes-power",
+      "failure": "قدرة تبديل المواقع في السلم والحية كانت تستخدم C.shuffle بمولّد عشوائي غير صالح بعد خصم البطاقة، فنتج موضع null إضافي يتجاوز عدد اللاعبين وفقد اللاعب بطاقته.",
+      "rootCause": "الخلط كان يحدث بعد تعديل s.held وs.usedPower وs.activePower؛ وفشل العينة الثانية أو خروج العينة عن المجال القانوني لم يكن يعيد الحالة إلى ما كانت عليه.",
+      "prevention": "احسب مواقع التبديل كاملة في مصفوفة مستقلة، وتحقق من جميع القيم العشوائية قبل أي تعديل على حالة اللعبة أو استهلاك البطاقة، وغطِّ فشل العينة الأولى واللاحقة.",
+      "reuseCheck": "عند فشل الخلط خلال قدرة في اللعبة، هل تبقى مواقع اللاعبين وعددها والبطاقة والدور كما كانت بالضبط؟",
+      "testPath": "test/game49-swap-power-atomic-rng.test.cjs",
+      "fixSha": "114a833a8fb375bae2fd67d8a16f050726ee4cb5",
+      "verified": {
+        "sourceSha": "2177baa11949e5645848058b5aca11ab7674de8a",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509924463",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
