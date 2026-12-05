@@ -11,6 +11,7 @@ import pathlib
 import socketserver
 import threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
@@ -132,7 +133,7 @@ def main():
          snap=json.dumps(s,sort_keys=True,ensure_ascii=False)
          page.reload(wait_until='domcontentloaded')
          assert json.dumps(state(page),sort_keys=True,ensure_ascii=False)==snap,('reload',mode)
-         page.locator('[data-action="resume"]').first.click()
+         resume_saved_game(page)
          reloads.add(s['phase'])
          s=state(page)
         if s['phase']=='auction':

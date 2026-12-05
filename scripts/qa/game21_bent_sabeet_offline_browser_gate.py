@@ -5,6 +5,7 @@ native save/reload, 13 mobile/desktop viewports, four solo players.
 """
 import http.server,json,os,pathlib,socketserver,threading
 from playwright.sync_api import sync_playwright
+from resume_flow import resume_saved_game
 
 ROOT=pathlib.Path(__file__).resolve().parents[2]
 HTML=ROOT/'dist'/'Fattet-L3bet.html'
@@ -93,7 +94,7 @@ def main():
         before=json.dumps(s,ensure_ascii=False,sort_keys=True)
         page.reload(wait_until='domcontentloaded')
         assert json.dumps(state(page),ensure_ascii=False,sort_keys=True)==before
-        page.locator('[data-action="resume"]').first.click()
+        resume_saved_game(page)
         reloads.add(s['phase'])
         s=state(page)
        if s['phase']=='exchange':
