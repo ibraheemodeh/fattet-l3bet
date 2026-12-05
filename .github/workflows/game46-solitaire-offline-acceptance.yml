@@ -31,6 +31,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: 500 complete timed practice sessions, independent move oracle, card and undo invariants
         run: node --test test/game46-solitaire-500-timed-independent-oracle.test.cjs test/game46-solitaire-undo-corruption-atomic.test.cjs test/solitaire-four-minute-timed-practice.test.cjs test/solitaire-draw-three.test.cjs test/solitaire-50-seeds-recycling-regression.test.cjs test/game46-solitaire-race-local.test.cjs test/game46-solitaire-race-ui.test.cjs test/game46-solitaire-terminal-ui-lock.test.cjs
+      - name: Rejected clock rollbacks cannot extend saved Game46/50 matches
+        run: node --test test/game46-50-monotonic-clock-regression.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
