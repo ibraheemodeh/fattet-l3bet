@@ -105,3 +105,26 @@ test('Mines timed practice refuses malformed clock input',()=>{
  s.deadlineAt=Number.NaN;
  assert.throws(()=>Mines.open(s,0,1000),/وقت/);
 });
+
+test('Mines five-minute practice: invalid cell actions cannot expire the match or change saved time',()=>{
+ const start=100000,deadline=400000;
+ const badCells=[undefined,null,-1,250,0.5,Number.NaN,'10'];
+ for(const action of ['open','flag','chord']){
+  const s=Mines.create({variant:'jawaker-timed-practice',now:start});
+  if(action==='chord'){
+   s.started=true;
+   s.cells[42].open=true;
+   s.cells[42].n=1;
+  }
+  const before=JSON.stringify(s);
+  for(const index of badCells){
+   Mines[action](s,index,deadline);
+   assert.equal(JSON.stringify(s),before,action+' rejected invalid index '+index);
+  }
+  // Explicit timer ticks still expire the game without requiring any click.
+  Mines.tick(s,deadline);
+  assert.equal(s.phase,'over');
+  assert.equal(s.timeRemaining,0);
+  assert.equal(s.timedOut,true);
+ }
+});
