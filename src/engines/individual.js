@@ -166,7 +166,7 @@ function points(s,p){const n=s.bids[p];if(s.variant!=='400'||n<=4)return n;if(n<
 // Owner-approved 400 tie rules apply to 400 only, not Syrian 41:
 // 1. Both teams qualify: higher sum of both players' scores wins.
 // 2. Equal totals: play one extra scored hand; if still equal, play a second.
-// 3. A tie after the SECOND extra hand remains unresolved pending a separate ruling.
+// 3. Owner-approved: a tie after the SECOND extra scored hand ENDS in a confirmed draw.
 // tieBreakAfter records the original qualifying hand; low-bid redeals do not
 // consume either extra scored hand. This decision applies only to Game 400.
 function decideWinner(s){
@@ -174,11 +174,10 @@ function decideWinner(s){
  if(s.variant==='400'&&s.tieBreakAfter){
   if(s.history.length===s.tieBreakAfter)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
   const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
-  // The existing draw-shaped terminal result is a compatibility placeholder,
-  // NOT an officially verified Jawaker draw. Let all consumers distinguish it.
+  // Two extra scored hands are the approved limit; a remaining equality is a final draw.
   if(a===b){
    if(s.history.length===s.tieBreakAfter+1)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
-   return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false,pendingOwnerRuling:true};
+   return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
   }
   const team=a>b?0:1;
   return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
