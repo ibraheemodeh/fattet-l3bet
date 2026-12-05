@@ -155,6 +155,15 @@
       "basedOn": "6ed450e3172f552902e9a5f44159d2dd989a4720",
       "regression": "test/game49-swap-power-atomic-rng.test.cjs",
       "note": "Resolved conflict with PR92 using a two-parent merge commit preserving both changes; must pass fresh CI before merging."
+    },
+    "sharedCardShuffle": {
+      "status": "MERGED_SUCCESS",
+      "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/94",
+      "testedHead": "11fc8210e7503ef2c18b38f6f299b211f6bd41a6",
+      "mergedSha": "4001857e47a85167f769788b2268840577ddc492",
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509613687",
+      "checks": "5 required green; optional Windows skipped",
+      "regression": "test/shared-card-shuffle-rng-integrity.test.cjs"
     }
   }
 }
