@@ -10,6 +10,16 @@ on:
       - 'test/game42-shesh-*.test.cjs'
       - 'scripts/qa/game42_shesh_offline_browser_gate.py'
       - '.github/workflows/game42-shesh-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game42-shesh-*.test.cjs'
+      - 'scripts/qa/game42_shesh_offline_browser_gate.py'
+      - '.github/workflows/game42-shesh-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
   group: game42-shesh-offline-${{ github.ref }}
