@@ -13,7 +13,13 @@ on:
       - 'scripts/bundle.cjs'
       - 'scripts/qa/game06_trix_partner_offline_browser_gate.py'
       - 'scripts/qa/game06_trix_partner_open_doubling_browser_gate.py'
+      - 'scripts/qa/resume_flow.py'
       - 'test/game06-trix-partner-*.test.cjs'
+      - '.github/workflows/game06-trix-partner-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/resume_flow.py'
       - '.github/workflows/game06-trix-partner-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
