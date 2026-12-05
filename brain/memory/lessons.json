@@ -225,6 +225,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47503466294",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-014",
+      "stage": "save",
+      "severity": "P1",
+      "signature": "legacy-game400-ghost-match-record",
+      "failure": "قبل قاعدة حسم تأهل الفريقين في 400، سُجلت التعادلات النهائية دون وسم provisional؛ وبعد ترحيل اللعبة المحفوظة إلى فتّة فاصلة بقي سجل التعادل القديم وعدّ المباراة مرتين، أو لم تُصحَّح خسارة/فوز الفريق.",
+      "rootCause": "دالة ترحيل الاستئناف في src/app.js اشترطت provisional===true لتصفية السجل أو تصحيح الفائز، رغم أن نسخ اللعبة الأقدم لم تكن تكتب هذا الحقل.",
+      "prevention": "عند ترحيل نتيجة مباراة قديمة متحققة من صحة كامل حالة المحرك، طابق السجل بمعرّف اللعبة ومفتاح المباراة وليس علمًا مستحدثًا؛ احذف نتيجة المباراة عند إعادة فتحها وصحح النتيجة عند ثبوت الفائز.",
+      "reuseCheck": "هل ترحيل مباراة قديمة يعيد احتساب نتيجة تاريخية دون مضاعفة السجل، مع بقاء سجلات المباريات الأخرى ورفض الحفظ التالف؟",
+      "testPath": "test/game400-legacy-terminal-record-migration.test.cjs",
+      "fixSha": "92c67bd5fba8d676590ed3a05069dca9034f692d",
+      "verified": {
+        "sourceSha": "6b6e875c4f86841acd62cdfd53a40ce3f9085468",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47506721237",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
