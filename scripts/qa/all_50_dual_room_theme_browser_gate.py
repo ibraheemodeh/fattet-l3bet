@@ -12,6 +12,7 @@ import pathlib
 import subprocess
 import threading
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from datetime import datetime, timezone
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -121,6 +122,9 @@ def main():
                 page.set_default_timeout(16000)
                 page.on('pageerror',lambda e:errors.append(str(e)))
                 page.clock.install()
+                # Visual/theme invariants must not race against delayed AI turns.
+                # Freeze timers only in this QA runner, never in production.
+                page.clock.pause_at(datetime.now(timezone.utc))
                 for i,g in enumerate(CATALOG,1):
                     try:
                         page.goto(url,wait_until='domcontentloaded')
