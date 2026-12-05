@@ -21,3 +21,10 @@ PRs #101/#102 were opened as isolated candidates, targeting the Web-only develop
 
 ## Transfer
 Use `parse -> validate schema -> validate domain conservation/uniqueness -> stage -> apply clock -> commit -> test restore`. Reject invalid data without any state, score, clock, or history mutation.
+
+## Root-cause follow-up from candidate PR #101 CI
+[First PR run 47515682860](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47515682860) exposed two independent test-fixture assumptions. The engine's new 52-card invariant correctly rejected `test/solitaire-waste-ui.test.cjs`, which *cloned* three display cards on top of an intact deck. The fixture now transfers real physical cards from stock or tableau into waste, preserving the 52-card conservation contract while retaining the original UI assertions.
+
+A separate Game34 seeded Monopo test assumed a winning player must hold **exactly** three complete property groups, but the official rule requires *at least three* different-color groups, and a player with four qualifying groups (gained while others play) wins on their own next turn. The repaired oracle checks the >=3 threshold and adds a physical 106-card, four-set winner fixture that cannot win prematurely. Official source: https://blog.jawaker.com/monopo-deal-rules/ .
+
+**Lesson:** when a stricter game invariant exposes an older test, inspect whether the fixture or domain threshold was invalid before weakening production validation. Verify physically valid source state and assert the true rule instead of forcing the old expected value. New PR-head full CI must still pass before merging either change.
