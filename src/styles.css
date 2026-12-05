@@ -3359,3 +3359,87 @@ body[data-page="game"][data-active-game="400"] .game400-decision-note b {
   display:inline-block;
   min-width:2ch;
 }
+
+
+/* Game03 400 UAT: the actual winning criterion is team aggregate points.
+   Keep both player breakdowns readable in both room themes and at 320px. */
+body[data-page="game"][data-active-game="400"] .game400-team-totals,
+body[data-page="game"][data-active-game="400"] .result-scores .game400-team-totals {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:7px;
+  width:100%;
+  min-width:0;
+  max-width:390px;
+  direction:rtl;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score {
+  display:grid;
+  justify-items:center;
+  align-content:start;
+  gap:4px;
+  min-width:0;
+  padding:7px 9px;
+  border:1px solid #8da68a77;
+  border-radius:12px;
+  background:#214a3820;
+  text-align:center;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score > small {
+  color:var(--ink,#334d42);
+  font:700 11px/1.2 Tahoma,'Segoe UI',sans-serif;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-score > strong {
+  font:800 24px/1.15 'Segoe UI',Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:var(--green,#235d49);
+  unicode-bidi:isolate;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members {
+  display:grid;
+  gap:3px;
+  width:100%;
+  min-width:0;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members > span {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  color:#526559;
+  font:600 10px/1.25 Tahoma,'Segoe UI',sans-serif;
+}
+body[data-page="game"][data-active-game="400"] .game400-team-members b {
+  color:inherit;
+  font:700 11px/1.25 'Segoe UI',Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+  unicode-bidi:isolate;
+}
+@media (max-width:650px) {
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-totals {
+    gap:4px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score {
+    gap:2px;
+    padding:5px 4px;
+    border-radius:8px;
+    background:#294136;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score > small {
+    color:#f0e4c5;
+    font-size:9px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-score > strong {
+    color:#f7d58f;
+    font-size:20px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-members > span {
+    color:#dce5da;
+    font-size:9px;
+  }
+  body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-members b {
+    font-size:10px;
+  }
+}

@@ -51,10 +51,14 @@ test('400: seat chips have explicit scoped desktop and mobile positions',()=>{
 test('400: negative scores and signed round deltas retain left-to-right numeric direction',()=>{
  const h=start400();
  h.eval("active.state.scores=[-180,40,28,43];active.state.phase='over';active.state.draw=false;active.state.winners=[1,3];active.state.history=[{delta:[-10,3,-3,4],round:1}];render()");
- const scoreNumbers=[...h.document.querySelectorAll('.game-toolbar .individual-scores b')];
+ const scoreNumbers=[...h.document.querySelectorAll('.game-toolbar [data-400-player-score]')];
  assert.equal(scoreNumbers.length,4);
  assert.ok(scoreNumbers.every(n=>n.getAttribute('dir')==='ltr'));
- assert.deepEqual(scoreNumbers.map(n=>n.textContent),['-180','40','28','43']);
+ const bySeat=Object.fromEntries(scoreNumbers.map(n=>[n.getAttribute('data-400-player-score'),n.textContent]));
+ assert.deepEqual(bySeat,{'0':'-180','1':'40','2':'28','3':'43'});
+ const teamTotals=[...h.document.querySelectorAll('.game-toolbar [data-400-team-total]')];
+ assert.deepEqual(teamTotals.map(n=>n.textContent),['-152','83']);
+ assert.ok(teamTotals.every(n=>n.getAttribute('dir')==='ltr'));
  const last=h.document.querySelector('.result-panel .game400-round-delta');
  assert.ok(last,'last round must isolate signed scores');
  assert.equal(last.getAttribute('dir'),'ltr');

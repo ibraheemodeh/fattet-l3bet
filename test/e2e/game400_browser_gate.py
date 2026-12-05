@@ -22,7 +22,7 @@ def screenshot(page,name,width,height):
 
 def instrument(html):
     before,tag,after=html.rpartition('</script>')
-    if not tag or not before.strip().endswith('render();'):
+    if not tag or not (before.strip().endswith('render();') or before.strip().endswith("start('400');")):
         raise AssertionError('Standalone app module terminator changed')
     return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
 
@@ -271,6 +271,51 @@ def main():
                 assert not errors,errors
                 results.append({'seed':seed,**result})
                 page.close()
+            # Acceptance-facing 400 totals must stay exact in both room
+            # themes, including each seat's score and all detached badges.
+            page,errors=new_page(browser,html,seed=4004)
+            page.evaluate("""() => {
+              __qa.active.state.scores=[43,42,8,-5];
+              __qa.active.state.bids=[4,5,6,7];
+              __qa.active.state.tricks=[4,3,5,7];
+              __qa.dispatch(()=>{});
+            }""")
+            original=page.evaluate('JSON.stringify(__qa.active.state)')
+            for theme in ('1','2'):
+                if theme=='2':
+                    page.locator('[data-action="room-themes"]').click()
+                    page.locator('[data-room-theme="2"]').click()
+                assert page.locator('body').get_attribute('data-room-theme')==theme
+                assert page.evaluate('JSON.stringify(__qa.active.state)')==original, 'Theme changed game state'
+                for width in (320,390,651,1366,1920):
+                    page.set_viewport_size({'width':width,'height':max(844,width)})
+                    sums=page.locator('.game-toolbar [data-400-team-total]').all_inner_texts()
+                    assert sums==['51','37'], f'400 team totals wrong at {width}, theme {theme}: {sums}'
+                    seat_scores=page.locator('.game-toolbar [data-400-player-score]').all_inner_texts()
+                    assert seat_scores==['43','8','42','-5'], f'400 seats wrong at {width}, theme {theme}: {seat_scores}'
+                    badges=page.locator('.felt-table > .player > .player-counter')
+                    assert badges.count()==4, f'Seat counters missing in theme {theme}'
+                    assert [badges.nth(n).get_attribute('data-met') for n in range(4)]==['true','false','false','true']
+                    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth'), (
+                        f'400 UAT totals overflow at {width} theme {theme}')
+                    assert page.locator('[data-action="room-themes"]').is_visible()
+                    if width in (390,1366):
+                        screenshot(page,f'uat-theme-{theme}-team-totals',width,900)
+            assert not errors,('400 score/themes browser errors',errors)
+            page.close()
+            # One-click UAT link must launch Game03 without navigating
+            # through all 50 games. Use the actual built standalone HTML file.
+            direct=browser.new_page(viewport={'width':390,'height':844})
+            direct_errors=[]
+            direct.on('pageerror',lambda e:direct_errors.append(str(e)))
+            direct.goto(file.resolve().as_uri()+'?play=400',wait_until='load')
+            assert direct.locator('body').get_attribute('data-active-game')=='400', (
+                'Dedicated Game03 review link failed to open 400 directly')
+            assert direct.locator('.felt-table > .player').count()==4
+            assert direct.locator('.game-toolbar [data-400-team-total]').count()==2
+            screenshot(direct,'direct-approval-link',390,844)
+            assert not direct_errors,direct_errors
+            direct.close()
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'400 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
