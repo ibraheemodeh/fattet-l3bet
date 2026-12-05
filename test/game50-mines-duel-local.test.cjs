@@ -185,3 +185,38 @@ test('Game50 duel: life-exit score and remaining-time bonus are persisted while 
  assert.deepEqual(s.scores,[300,0],'the saved aggregate total remains frozen');
  oracle(s);
 });
+
+test('Game50 duel: invalid bot RNG leaves the entire live match untouched, including its clock',()=>{
+ const invalid=[
+  null,
+  ()=>Number.NaN,
+  ()=>Infinity,
+  ()=>-0.01,
+  ()=>1,
+  ()=>('0.5'),
+  ()=>{throw Error('bot source failed');}
+ ];
+ for(const [caseNumber,random] of invalid.entries()){
+  const s=D.create({now:START,rand:seeded(330+caseNumber)});
+  const before=JSON.stringify(s);
+  assert.throws(()=>D.bot(s,START+60000,random),'bad RNG must throw in case '+caseNumber);
+  assert.equal(JSON.stringify(s),before,'failed RNG must not change time, scores or revealed cells in case '+caseNumber);
+  D.bot(s,START+60000,seeded(410+caseNumber));
+  assert.equal(s.timeRemaining,240,'valid retry should advance the clock once');
+  assert.equal(s.botActions,1,'valid retry should open exactly one target');
+  oracle(s);
+ }
+});
+
+test('Game50 duel: timeout settles without drawing RNG, and terminal bot calls are immutable',()=>{
+ const s=D.create({now:START,rand:seeded(601)});
+ const unavailable=()=>{throw Error('RNG should not run after timeout');};
+ D.bot(s,START+300000,unavailable);
+ assert.equal(s.phase,'over');
+ assert.equal(s.timeRemaining,0);
+ assert.deepEqual(s.boards.map(p=>p.reason),['timeout','timeout']);
+ const terminal=JSON.stringify(s);
+ D.bot(s,START+300001,unavailable);
+ assert.equal(JSON.stringify(s),terminal);
+ oracle(s);
+});

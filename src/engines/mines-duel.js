@@ -128,16 +128,25 @@ function chord(s,p,i,now=Date.now()){
  return sync(s);
 }
 function bot(s,now=Date.now(),random=Math.random){
- tick(s,now);
- if(s.phase!=='play'||s.boards[1].done)return s;
- // The bot is intentionally basic: it chooses among hidden squares without
- // inspecting cells[i].mine or other secret properties to select a target.
+ // A rejected random sample must not silently advance the saved game clock.
+ // Decide which square to reveal before calling tick(), then commit both
+ // time and move together only after the random source passes validation.
+ if(s.variant!=='jawaker-duel-local'||s.phase!=='play')return s;
+ if(!Number.isFinite(now)||!Number.isFinite(s.deadlineAt))throw Error('Invalid game clock');
+ // An expired game must end on time, without consulting the random source.
+ if(s.boards[1].done||now>=s.deadlineAt)return tick(s,now);
  const choices=[];
  s.boards[1].cells.forEach((c,i)=>{if(!c.open&&!c.flag)choices.push(i);});
+ let target=null;
  if(choices.length){
-  const r=random();
-  if(!Number.isFinite(r)||r<0||r>=1)throw Error('Invalid bot RNG');
-  open(s,1,choices[Math.floor(r*choices.length)],now);
+  if(typeof random!=='function')throw Error('Invalid bot RNG');
+  const value=random();
+  if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('Invalid bot RNG');
+  target=choices[Math.floor(value*choices.length)];
+ }
+ tick(s,now);
+ if(target!==null&&s.phase==='play'){
+  open(s,1,target,now);
   s.botActions++;
  }
  return sync(s);
