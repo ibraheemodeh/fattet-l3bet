@@ -11,6 +11,10 @@ Candidate fix: parse and validate the latest snapshot **without consuming it**; 
 **[PR #100](https://github.com/ibraheemodeh/fattet-l3bet/pull/100) — reject corrupt timed game startup.**
 `Solitaire.create` could shuffle/deal a full deck while accepting an invalid `now` that made its four-minute `deadlineAt` unusable. The candidate validates the timestamp before RNG or deck mutations; seven malformed inputs, valid clocks and untimed control cases were checked directly (10 cases PASS). CI must confirm independently.
 
+## Verified progress 2026-12-05
+- PR #98 merged successfully into Web feature branch at `4dfc1dcab64fb29633422ef227341ea038df65fe` after [complete PR CI 47514233685](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47514233685): four Node shards + security audit SUCCESS; Windows intentionally skipped. Additional 100 direct seeded timed sessions (12,000 draw/undo actions, 800 JSON save/reloads) preserved all 52 cards and deadline invariants. Post-merge Game46 browser results must still be checked.
+- PRs #99 and #100 remain separate pending checks; do not mark merged prematurely.
+
 ## Transferable coding rule
 For every irreversible game action, including `tick`, undo-stack operations, score updates or serialization:
 1. Validate input type/range and current phase before mutating state.
