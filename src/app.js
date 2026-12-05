@@ -599,5 +599,5 @@ document.addEventListener('submit',event=>{if(event.target.id==='settings-form')
 // Direct Game03 approval link. Respect any other unfinished saved game:
 // start() will request confirmation before replacing it.
 render();
-if(/(?:^\\?|&)play=400(?:&|$)/.test(globalThis.location?.search||''))start('400');
+if(/(?:^\?|&)play=400(?:&|$)/.test(globalThis.location?.search||''))start('400');
 
