@@ -303,6 +303,19 @@ def main():
                         screenshot(page,f'uat-theme-{theme}-team-totals',width,900)
             assert not errors,('400 score/themes browser errors',errors)
             page.close()
+            # One-click UAT link must launch Game03 without navigating
+            # through all 50 games. Use the actual built standalone HTML file.
+            direct=browser.new_page(viewport={'width':390,'height':844})
+            direct_errors=[]
+            direct.on('pageerror',lambda e:direct_errors.append(str(e)))
+            direct.goto(file.resolve().as_uri()+'?play=400',wait_until='load')
+            assert direct.locator('body').get_attribute('data-active-game')=='400', (
+                'Dedicated Game03 review link failed to open 400 directly')
+            assert direct.locator('.felt-table > .player').count()==4
+            assert direct.locator('.game-toolbar [data-400-team-total]').count()==2
+            screenshot(direct,'direct-approval-link',390,844)
+            assert not direct_errors,direct_errors
+            direct.close()
         finally:
             browser.close()
     print(json.dumps({'browser':os.environ.get('QA_BROWSER','chromium'),'400 HTML acceptance':'PASS','responsiveWidths':len(WIDTHS),
