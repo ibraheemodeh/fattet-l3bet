@@ -4,6 +4,7 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - 'src/engines/backgammon.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
       - 'src/views/expanded.js'
       - 'src/catalog.js'
       - 'test/game42-shesh-*.test.cjs'
@@ -27,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Shesh Besh official entry-bar, hit, opening, bearing and 500 full games
-        run: node --test test/game42-shesh-500-seeded-independent-oracle.test.cjs
+        run: node --test test/game42-shesh-500-seeded-independent-oracle.test.cjs test/backgammon-dice-rng-validity-atomicity.test.cjs
       - run: npm run build:web
   chromium-browser:
     runs-on: ubuntu-latest
