@@ -18,3 +18,9 @@
 
 ## ما تعلّمه براين
 الاختبار الذي يفشل بسبب prototype بين VM وNode مختلف عن فشل بيانات اللعبة؛ افحص رسالة الاستثناء ونوع القيمة قبل تخفيف أي شرط أمان. ارفض الحالة الفاسدة بالحد الأدنى (المباراة فقط) ولا تفقد تفضيلات المستخدم وسجلاته. ولا تصف الاختبارات الاصطناعية بأنها مطابقة رسمية كاملة لجواكر.
+
+## إثبات الدمج والفحوص (تحديث لاحق في 5 ديسمبر)
+- [PR #107](https://github.com/ibraheemodeh/fattet-l3bet/pull/107) **مُدمج** إلى فرع تطوير Web عند SHA `913aa3edaa47106c5fdd3448855a211f5ebda658`، بعد [Game40 3/3 قواعد مستقلة/Chromium/Edge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525166685) و[Node 4/4 + security audit](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525166811) كلها SUCCESS.
+- [50-game DOM save/resume](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708751) نجح بعد الدمج على المصدر نفسه. [Game40 postmerge](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763) و[Web Pages](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172) لم تثبت نجاحها عند كتابة التحديث.
+- تم تحديث [Issue #49](https://github.com/ibraheemodeh/fattet-l3bet/issues/49) بدليل التحسين، لكنها بقيت **مفتوحة** لأن حكم الست خانات لم يُبرمج ولم يُثبت رسميًا.
+- الدرْس في الاختبارات: فشل أولي 2/20 سببه `deepStrictEqual` لمصفوفات من VM realm مختلف رغم تطابق البيانات تمامًا؛ لا تضعف شرط سلامة المحرك استجابةً لفشل أداة المقارنة، بل افحص serialized JSON أو استخدم assertion عابرًا للبيئات.
