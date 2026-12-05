@@ -32,7 +32,7 @@ function restoreData(raw){
   const decision=Individual.decideWinner(old);
   const reopened400=decision.tiePending||
    (!!old.tieBreakAfter&&old.history.length===old.tieBreakAfter+1&&decision.pendingOwnerRuling===true);
-  if(decision.qualifying.length===2&&(reopened400||!decision.draw)){
+  if((decision.qualifying.length===2||old.tieBreakAfter&&reopened400)&&(reopened400||!decision.draw)){
    const repaired=reopened400
      ? {...old,phase:'roundEnd',tieBreakAfter:old.tieBreakAfter||old.history.length}
      : {...old,draw:false,winners:decision.winners};
