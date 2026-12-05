@@ -174,6 +174,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47438146165",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-011",
+      "stage": "acceptance",
+      "severity": "P1",
+      "signature": "owner-rule-documented-parity-and-publish-gate",
+      "failure": "عند حالات 400 غير المشروحة رسميًا، كان خطر إعلان افتراض المحرك قاعدة جواكر أو اعتماد دمج الكود قبل اكتمال اختبارات المستودع.",
+      "rootCause": "وجود فرق بين قرار المالك المحلي وما هو منشور رسميًا، إضافة إلى تعدد مسارات قبول الكود والنشر وإمكانية عدم تطابق HTML العامة مع آخر SHA.",
+      "prevention": "سجّل قرار المالك مع المثال وحدود المطابقة، واكتب اختبار محرك وحفظ وواجهة (مع التفريق بين إعادة التوزيع والفتّة المحسوبة)، وأكمل جميع GitHub checks قبل دمج PR؛ بعد الدمج تحقّق بشكل مستقل أن مصدر gh-pages يساوي commit التطوير.",
+      "reuseCheck": "هل قُيّد الحكم بمرجعه: قرار مالك أم قاعدة منشورة؟ هل اختُبرت الحالات الحدّية وإعادة التوزيع/الحفظ؟ هل نجحت كل CI على SHA نفسه؟ وهل نُشر SHA نفسه في HTML؟",
+      "testPath": "test/game400-higher-team-total-owner-decision.test.cjs",
+      "fixSha": "5059b2abfbc5492174fbeac2544ecc29690d92ff",
+      "verified": {
+        "sourceSha": "4b3e7f574ab613d13823e9d4ac2fe201db90d845",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/pull/81",
+        "result": "12/12 PR CI SUCCESS; development merge confirmed; public publication not yet confirmed"
+      }
     }
   ]
 }
