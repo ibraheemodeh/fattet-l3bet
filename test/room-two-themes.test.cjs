@@ -88,7 +88,11 @@ test('Corner scoreboard shows team or personal totals and keeps round progress b
  assert.deepEqual(scores('.scoreboard .score-team > b'),[42,-3]);
  assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
  h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
- assert.deepEqual(scores('.scoreboard .individual-scores > span > b'),[7,3,4,-2]);
+ assert.deepEqual(scores('.scoreboard [data-400-team-total]'),[11,1],
+   '400 winner and tied-team decisions use team aggregates, not four detached numbers');
+ const bySeat=Object.fromEntries([...h.document.querySelectorAll('.scoreboard [data-400-player-score]')]
+   .map(e=>[Number(e.getAttribute('data-400-player-score')),Number(e.textContent)]));
+ assert.deepEqual([0,1,2,3].map(p=>bySeat[p]),[7,3,4,-2]);
  assert.equal(h.document.querySelectorAll('.felt-table [data-seat-counter]').length,4);
  h.eval("createGame('leekha');active.state.scores=[9,2,7,4];render()");
  assert.deepEqual(scores('.scoreboard .score-team > b'),[16,6]);
