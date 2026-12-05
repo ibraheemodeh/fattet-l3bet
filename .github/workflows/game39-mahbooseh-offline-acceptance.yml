@@ -4,6 +4,7 @@ on:
     branches: [feature/rules-audit-50-20261126]
     paths:
       - 'src/engines/backgammon.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
       - 'src/views/expanded.js'
       - 'src/catalog.js'
       - 'test/game39-mahbooseh-*.test.cjs'
@@ -27,7 +28,7 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
       - name: Published official Mahbooseh goldens and 500 full seeded matches
-        run: node --test test/game39-mahbooseh-500-seeded-independent-oracle.test.cjs test/game39-mahbooseh-dice-priority-independent.test.cjs
+        run: node --test test/game39-mahbooseh-500-seeded-independent-oracle.test.cjs test/game39-mahbooseh-dice-priority-independent.test.cjs test/backgammon-dice-rng-validity-atomicity.test.cjs
       - run: npm run build:web
       # Full npm test is checked in PR and preview workflows on the game source SHA.
   chromium-browser:
