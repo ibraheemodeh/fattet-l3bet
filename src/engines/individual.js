@@ -106,15 +106,17 @@ function validSaved(s){
  if(['roundEnd','over'].includes(s.phase)){
   if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
  }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
- // A tiebreak marker must point to the immediately preceding equal-score
- // qualifying finish. The single extra scored hand is the final one.
+ // A tiebreak marker records the first equal-score qualifying finish.
+ // Exactly two extra scored hands are permitted if the first remains tied;
+ // low-bid redeals never count as scored hands.
  if(s.tieBreakAfter!==undefined){
   if(s.variant!=='400'||!int(s.tieBreakAfter)||s.tieBreakAfter<1||
-     ![s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history.length))return false;
+     ![s.tieBreakAfter,s.tieBreakAfter+1,s.tieBreakAfter+2].includes(s.history.length))return false;
   const trigger=s.history[s.tieBreakAfter-1]?.scores;
   if(!four(trigger)||trigger[0]+trigger[2]!==trigger[1]+trigger[3]||
      ![0,1].every(t=>[t,t+2].some(p=>trigger[p]>=41&&trigger[(p+2)%4]>0)))return false;
-  if((s.history.length===s.tieBreakAfter+1)!==(s.phase==='over'))return false;
+  if(s.history.length===s.tieBreakAfter+2&&s.phase!=='over')return false;
+  if(s.history.length===s.tieBreakAfter&&s.phase==='over')return false;
  }
  const decision=decideWinner(s);
  if(s.phase==='over'){
@@ -163,10 +165,10 @@ function play(s,p,id){
 function points(s,p){const n=s.bids[p];if(s.variant!=='400'||n<=4)return n;if(n<=6)return s.scores[p]>=30?n:n*2;if(n<=8)return n*2;return n===9?27:40;}
 // Owner-approved 400 tie rules apply to 400 only, not Syrian 41:
 // 1. Both teams qualify: higher sum of both players' scores wins.
-// 2. Exactly equal sums: play ONE additional scored hand, no repeat.
-// 3. Exact equality after that hand ends as an unresolved draw (no second hand).
-// tieBreakAfter records the historical hand that first created equal totals;
-// low-total-bid redeals do not consume the one additional scored hand.
+// 2. Equal totals: play one extra scored hand; if still equal, play a second.
+// 3. A tie after the SECOND extra hand remains unresolved pending a separate ruling.
+// tieBreakAfter records the original qualifying hand; low-bid redeals do not
+// consume either extra scored hand. This decision applies only to Game 400.
 function decideWinner(s){
  const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
  if(s.variant==='400'&&s.tieBreakAfter){
@@ -174,7 +176,10 @@ function decideWinner(s){
   const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
   // The existing draw-shaped terminal result is a compatibility placeholder,
   // NOT an officially verified Jawaker draw. Let all consumers distinguish it.
-  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false,pendingOwnerRuling:true};
+  if(a===b){
+   if(s.history.length===s.tieBreakAfter+1)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
+   return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false,pendingOwnerRuling:true};
+  }
   const team=a>b?0:1;
   return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
  }
