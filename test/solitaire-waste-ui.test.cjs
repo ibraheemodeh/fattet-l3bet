@@ -3,7 +3,9 @@ const assert=require('node:assert/strict');
 const {harness}=require('./harness.cjs');
 test('Solitaire displays three waste cards while only the top card is playable',()=>{
  const h=harness();h.click('[data-page="library"]');h.click('[data-launch="solitaire"]');
- h.eval("active.state.waste=['H2','D2','S14'].map(id=>({...Cards.deck().find(c=>c.id===id),up:true}));active.state.foundations=[[],[],[],[]];render()");
+ // Move genuine cards into waste instead of cloning them on top of an intact
+ // deck. This keeps the tested UI fixture valid for strict undo conservation.
+ h.eval("(()=>{const game=active.state;game.waste=[];for(const id of ['H2','D2','S14']){let card=null;for(const pile of [game.stock,...game.tableau]){const i=pile.findIndex(c=>c.id===id);if(i!==-1){card=pile.splice(i,1)[0];break;}}if(!card)throw Error('Missing fixture card: '+id);game.waste.push({...card,up:true});}game.foundations=[[],[],[],[]];render();})()");
  let cards=[...h.document.querySelectorAll('.sol-waste .playing-card')];
  assert.equal(cards.length,3);assert.equal(cards.filter(c=>c.disabled).length,2);
  assert.equal(h.document.querySelectorAll('.sol-waste [data-sol-type="waste"]').length,1);
