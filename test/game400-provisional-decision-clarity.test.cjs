@@ -18,15 +18,15 @@ test('400: dual-qualified teams are explicitly unresolved, not falsely announced
  const note=h.document.querySelector('.result-panel .game400-pending-rule')?.textContent||'';
  assert.match(title,/حسم الفوز قيد التحقق/);
  assert.doesNotMatch(title,/تعادل/);
- assert.match(note,/بقي مجموع الفريقين متساويًا بعد الفتّة الفاصلة/);
- assert.match(note,/لا تُلعب فتّة ثانية تلقائيًا/);
+ assert.match(note,/بقي مجموع الفريقين متساويًا حتى بعد الفتّتين الفاصلتين/);
+ assert.match(note,/حكم استمرار التعادل قيد الاعتماد/);
  assert.equal(h.eval("data.records.at(-1).provisional"),true);
  assert.equal(h.eval("data.records.at(-1).draw"),true);
  assert.deepEqual(h.errors,[]);
  // History is retained, but its unresolved outcome is not mislabelled as certified.
  h.click('[data-page="records"]');
  assert.match(h.document.querySelector('.record .result')?.textContent||'',/حسم قيد التحقق/);
- assert.match(h.document.querySelector('.game400-pending-record-note')?.textContent||'',/تساوى مجموع الفريقين حتى بعد الفتّة/);
+ assert.match(h.document.querySelector('.game400-pending-record-note')?.textContent||'',/تساوى مجموع الفريقين حتى بعد الفتّتين/);
  assert.deepEqual(h.errors,[]);
 });
 test('400: a single qualified team still gets normal win/loss and no provisional warning',()=>{
@@ -66,11 +66,11 @@ test('400: both teams qualify, greater total wins without a provisional result i
  }
 });
 
-test('400: equal team totals require one extra hand, not immediate match recording',()=>{
+test('400: initial equal totals show first extra hand and do not record early result',()=>{
  const h=start();
  h.eval("active.state.scores=[43,42,5,6];active.state.phase='roundEnd';active.state.tieBreakAfter=1;active.state.history=[{round:1,bids:[4,4,4,4],tricks:[4,4,3,2],delta:[4,4,-4,-4],scores:[43,42,5,6]}];after()");
- assert.match(h.document.querySelector('.result-panel h2')?.textContent||'',/فتّة فاصلة واحدة/);
- assert.match(h.document.querySelector('.game400-decision-note')?.textContent||'',/فتّة إضافية واحدة فقط/);
+ assert.match(h.document.querySelector('.result-panel h2')?.textContent||'',/فتّة فاصلة أولى/);
+ assert.match(h.document.querySelector('.game400-decision-note')?.textContent||'',/الفتّة الفاصلة الأولى/);
  assert.equal(h.eval("data.records.length"),0,'must not save a match before the extra hand');
  assert.ok(h.document.querySelector('[data-action="next-round"]'),'a continue button is required');
  h.click('[data-action="next-round"]');
@@ -114,5 +114,21 @@ test('400: provisional tie is counted as pending, never as a verified draw, win 
  assert.doesNotMatch(h.document.querySelector('.records-list .record')?.textContent||'',/حسم قيد التحقق/);
  h.click('[data-record-filter="all"]');
  assert.equal(h.document.querySelectorAll('.records-list .record').length,2);
+ assert.deepEqual(h.errors,[]);
+});
+
+
+test('400: a first extra-hand tie shows the SECOND tiebreak button and no terminal record',()=>{
+ const h=start();
+ const rng=seed=>()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;};
+ h.eval("active.state.scores=[39,39,10,10];active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);render()");
+ assert.equal(h.state().phase,'roundEnd');
+ h.eval("Individual.next(active.state,()=>0.63);active.state.bids=[4,4,4,4];active.state.tricks=[4,4,3,2];Individual.scoreRound(active.state);render()");
+ assert.equal(h.state().phase,'roundEnd');
+ assert.equal(h.state().history.length,2);
+ assert.match(h.document.querySelector('.result-panel h2')?.textContent||'',/فتّة فاصلة ثانية/);
+ assert.match(h.document.querySelector('.game400-decision-note')?.textContent||'',/استمر تعادل/);
+ assert.equal(h.eval('data.records.length'),0,'the second extra game must precede any result recording');
+ assert.ok(h.document.querySelector('[data-action="next-round"]'));
  assert.deepEqual(h.errors,[]);
 });
