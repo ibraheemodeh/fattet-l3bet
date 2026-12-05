@@ -21,7 +21,6 @@ test('400: unresolved ruling is reached only after BOTH additional scored hands 
  assert.equal(E.decideWinner(s).tiePending,true);
  s.bids=[4,4,4,4];s.tricks=[4,4,3,2];
  E.scoreRound(s);
- const ruling=E.decideWinner(s);
  assert.equal(s.phase,'roundEnd','the first extra-hand tie now requires another scored hand');
  assert.equal(s.history.length,2);
  assert.equal(s.draw,undefined);
@@ -33,6 +32,7 @@ test('400: unresolved ruling is reached only after BOTH additional scored hands 
  assert.equal(s.history.length,3);
  assert.equal(s.draw,true,'the second extra-hand tie still needs an owner ruling');
  assert.deepEqual(s.winners,[0,1,2,3]);
+ const ruling=E.decideWinner(s);
  assert.equal(ruling.pendingOwnerRuling,true,'an unresolved owner decision must not appear fully certified');
  assert.equal(ruling.end,true);
  assert.equal(ruling.tiePending,false,'no unapproved third hand can be offered');
