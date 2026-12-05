@@ -24,7 +24,7 @@ test('Game40: a real opening round resumes without losing profile, result record
  assert.equal(h.eval('data.active.state.variant'),'tawla31');
  assert.equal(h.eval('data.profile.name'),'Tawla 31 QA');
  assert.equal(h.eval('data.records.length'),1);
- assert.deepEqual(h.eval('data.favorites'),['tawla31']);
+ assert.deepEqual(JSON.parse(h.eval('JSON.stringify(data.favorites)')),['tawla31']);
  assert.deepEqual(h.errors,[]);
 });
 
@@ -56,7 +56,7 @@ test('Game40: 24 physical points/30 stones, opening initiative, dice and termina
   assert.equal(h.eval('data.active'),null,name+' must discard only active game');
   assert.equal(h.eval('data.profile.name'),'Tawla 31 QA',name+' lost profile');
   assert.equal(h.eval('data.records.length'),1,name+' lost records');
-  assert.deepEqual(h.eval('data.favorites'),['tawla31'],name+' lost favorites');
+  assert.deepEqual(JSON.parse(h.eval('JSON.stringify(data.favorites)')),['tawla31'],name+' lost favorites');
   assert.deepEqual(h.errors,[],name+' must not crash browser');
  }
  assert.equal(B.validSaved(original),true,'invalid clones must not poison source game');
