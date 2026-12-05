@@ -242,6 +242,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47506721237",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-015",
+      "stage": "save",
+      "severity": "P1",
+      "signature": "legacy-400-tiebreak-null-history-erases-all-restore",
+      "failure": "حفظ 400 قديم وتالف يحتوي tieBreakAfter مع history فارغة أو غير مصفوفة؛ استدعاء decideWinner قبل التحقق أدى إلى استثناء وتحميل بيانات افتراضية بدل إعدادات المستخدم وسجلات مبارياته.",
+      "rootCause": "فحص ترحيل الحفظ القديم في src/app.js لم يتحقق من كون history مصفوفة قبل أن يستخدم المحرك history.length.",
+      "prevention": "تحقق من نوع history قبل استدعاء قرار الفائز في ترحيل الحالة القديمة؛ ارفض المباراة التالفة وحدها واترك الملف الشخصي والمفضلة وسجل النتائج دون تعديل.",
+      "reuseCheck": "هل يمكن لمباراة تالفة في التخزين المحلي أن تمنع استعادة بقية البيانات؟ افحص null وغياب الحقل والقيم النصية والمنطقية والكائنات.",
+      "testPath": "test/game400-corrupt-legacy-history-preserves-data.test.cjs",
+      "fixSha": "703a9cdfe75a7a34bb937784e56ca14b1f8db9f0",
+      "verified": {
+        "sourceSha": "030cbed5654c4a3caef89f27e2f889ed228cd710",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47507590626",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
