@@ -268,12 +268,13 @@ function library(){
    <div id="library-results">${libraryCards(games)}</div>
   </section>`;
 }
-const recordLabels={win:'فوز',loss:'خسارة',draw:'تعادل'};
+const recordLabels={win:'فوز',loss:'خسارة',draw:'تعادل',pending:'حسم قيد التحقق'};
 // A 400 dual-qualified finish is a *local provisional result*, not an
 // officially documented Jawaker draw. Keep its history clearly labelled.
 function provisional400(s){return s?.kind==='individual'&&s.variant==='400'&&s.phase==='over'&&s.draw===true&&Array.isArray(s.winners)&&s.winners.length===4;}
 const recordDate=new Intl.DateTimeFormat('ar-JO',{dateStyle:'medium',timeStyle:'short'});
-function recordOutcome(record){return record.draw?'draw':record.won?'win':'loss';}
+// Pending Game03 owner rulings must not inflate confirmed draws, wins or losses.
+function recordOutcome(record){return record.provisional?'pending':record.draw?'draw':record.won?'win':'loss';}
 function recordRow(record){
  const g=Catalog.find(item=>item.id===record.id);
  const outcome=recordOutcome(record);
@@ -288,16 +289,16 @@ function recordRow(record){
  </li>`;
 }
 function records(){
- const totals={all:data.records.length,win:0,loss:0,draw:0};
+ const totals={all:data.records.length,win:0,loss:0,draw:0,pending:0};
  for(const record of data.records)totals[recordOutcome(record)]++;
  const entries=[...data.records].reverse().filter(r=>recordFilter==='all'||recordOutcome(r)===recordFilter);
  return `
   <dl class="record-summary" aria-label="ملخّص النتائج">
-   ${Object.entries({all:'المباريات',win:'الانتصارات',loss:'الخسائر',draw:'التعادلات'}).map(([id,title])=>`<div data-record-summary="${id}"><dt>${title}</dt><dd>${displayNumber.format(totals[id])}</dd></div>`).join('')}
+   ${Object.entries({all:'المباريات',win:'الانتصارات',loss:'الخسائر',draw:'التعادلات',pending:'قيد التحقق'}).map(([id,title])=>`<div data-record-summary="${id}"><dt>${title}</dt><dd>${displayNumber.format(totals[id])}</dd></div>`).join('')}
   </dl>
   ${data.records.some(r=>r.provisional)?'<p class="game400-pending-record-note">تساوى مجموع الفريقين حتى بعد الفتّة الفاصلة الوحيدة؛ النتيجة النهائية معلّقة حتى اعتماد حكم هذا التعادل.</p>':''}
   <section class="record-history" aria-labelledby="record-history-title">
-   <div class="library-results-head"><h2 id="record-history-title">المباريات المكتملة</h2><span class="muted" role="status">${displayNumber.format(entries.length)} مباراة</span></div>
+   <div class="library-results-head"><h2 id="record-history-title">سجل المباريات</h2><span class="muted" role="status">${displayNumber.format(entries.length)} مباراة</span></div>
    ${data.records.length?`<div class="library-filters record-filters" role="group" aria-label="تصفية النتائج">${Object.entries({all:'الكل',...recordLabels}).map(([id,label])=>`<button type="button" data-record-filter="${id}" aria-pressed="${recordFilter===id}">${label}</button>`).join('')}</div>`:''}
    ${entries.length?`<ul class="records-list">${entries.map(recordRow).join('')}</ul>`:`<div class="library-empty record-empty"><h3>${data.records.length?'ما في نتائج بهذا التصنيف':'سجلّك جاهز لأول نتيجة'}</h3><p>${data.records.length?'اختار تصنيفًا ثانيًا لعرض باقي المباريات.':'كمّل مباراة حتى تنحفظ نتيجتها هون.'}</p>${data.records.length?'':'<button type="button" data-page="library">اختار لعبة</button>'}</div>`}
   </section>`;
