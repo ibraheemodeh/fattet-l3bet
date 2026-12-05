@@ -81,7 +81,7 @@ test('400: equal totals after first extra scored hand trigger a SECOND hand, not
  assert.deepEqual(s.winners,[0,1,2,3]);
  assert.equal(s.draw,true);
  assert.equal(s.history.length,3);
- assert.equal(E.decideWinner(s).pendingOwnerRuling,true);
+ assert.equal(E.decideWinner(s).pendingOwnerRuling,undefined,'owner-approved tie is final');
  assert.throws(()=>E.next(s,rng(33)),/الجولة لم تنته/,'do not invent a third extra hand');
 });
 test('400: second extra hand can settle the winner after a tied first extra',()=>{
