@@ -191,27 +191,6 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47450928234",
         "result": "SUCCESS"
       }
-    },
-    {
-      "id": "BL-012",
-      "stage": "save",
-      "severity": "P1",
-      "signature": "forged-terminal-result-metadata-in-live-hand",
-      "failure": "حالة حفظ اللعبة قبل النهاية كانت تقبل حقول winners وdraw المضافة يدويًا، كما كان غياب draw في نتيجة مكتملة يُقبل عند تطابق قيمته الضمنية.",
-      "rootCause": "اعتماد التحقق على القيمة المنطقية للنتيجة دون إلزام النوع ومرحلة ظهور حقول النهاية.",
-      "prevention": "في التحقق من الحفظ افصل صراحة بين مرحلة اللعب ومرحلة الانتهاء؛ ارفض حقول النتائج قبل النهاية، واشترط boolean صريحًا لنتيجة مكتملة.",
-      "reuseCheck": "هل يمكن حقن الفائز أو التعادل في جولة نشطة؟ هل يقبل الحفظ النهائي draw محذوفًا أو نصيًا؟ وهل تُقبل مئات الآلاف من الحالات الشرعية دون رفض؟",
-      "testPath": "test/game400-terminal-flags-save-contract.test.cjs",
-      "fixSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
-      "verified": {
-        "sourceSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
-        "directV8CompleteGames": 80,
-        "directV8ValidLiveStates": 216920,
-        "forgedTerminalStatesAccepted": 0,
-        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/pull/86",
-        "result": "DIRECT_V8_PASS_CI_PENDING",
-        "scope": "Direct V8 validation and GitHub PR; not full Jawaker parity"
-      }
     }
   ]
 }
