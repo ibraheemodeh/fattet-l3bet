@@ -4353,7 +4353,9 @@ function decideWinner(s){
  if(s.variant==='400'&&s.tieBreakAfter){
   if(s.history.length===s.tieBreakAfter)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
   const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
-  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
+  // The existing draw-shaped terminal result is a compatibility placeholder,
+  // NOT an officially verified Jawaker draw. Let all consumers distinguish it.
+  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false,pendingOwnerRuling:true};
   const team=a>b?0:1;
   return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
  }
@@ -8653,7 +8655,7 @@ function restoreData(raw){
       ?clean.records.filter(record=>!sameLegacyMatch(record))
       :clean.records.map(record=>{
         if(!sameLegacyMatch(record))return record;
-        const {provisional,...rest}=record;
+        const {provisional,rulingStatus,...rest}=record;
         return {...rest,draw:false,won:decision.winners.includes(0)};
        });
    }
@@ -8979,7 +8981,7 @@ function chessClockTick(s){if(s.kind!=='chess'||s.phase!=='play')return false;co
 function chessClockText(milliseconds){const n=Math.max(0,Math.floor(milliseconds/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
 function chessOfferDraw(s){if(s.kind!=='chess'||s.phase!=='play'||s.turn!==0)throw Error('طلب التعادل متاح في دورك فقط');if(chessClockTick(s))return;s.drawOffers??=[0,0];if(s.drawOffers[0]>=3)throw Error('وصلت للحد الأقصى: ثلاثة طلبات تعادل');s.drawOffers[0]++;const c=getChess();const value={p:1,n:3,b:3,r:5,q:9,k:0};const worth=color=>c.board().flat().filter(x=>x?.color===color).reduce((n,x)=>n+value[x.type],0);const black=worth('b'),white=worth('w');const accepted=black<=white-5&&black+white<=16;if(accepted){s.phase='over';s.draw=true;s.winners=[];s.agreedDraw=true;}else s.lastRejectedDrawOffer=s.drawOffers[0];return s;}
 function chessResign(s){if(s.kind!=='chess'||s.phase!=='play')throw Error('لا يمكن الاستسلام بعد نهاية الشطرنج');if(chessClockTick(s))return;s.phase='over';s.draw=false;s.winners=[1];s.resignedBy=0;return s;}
-function after(){hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
+function after(){hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true,rulingStatus:'OWNER_RULING_PENDING'}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
 function dispatch(fn){try{fn();after();}catch(e){toast(e.message||'تعذر تنفيذ الحركة');}}
 function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#dialog').open||['over','roundEnd'].includes(active.state.phase))return;const s=active.state;if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),data.profile.speed);}}
 function penaltyTeamScores(s){
