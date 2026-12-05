@@ -42,12 +42,19 @@ function snakeResolve(s,p,land){let to=land,obstacle=null,card=null;
 function snakeActivate(s,p,power,steps=1,rand=Math.random){
  if(s.variant!=='jawaker-practice'||s.phase!=='play'||s.turn!==p||s.usedPower||s.held[p]!==power||!Object.hasOwn(snakePowerNames,power))throw Error('لا يمكن تفعيل هذه البطاقة الآن');
  if(power==='advance'&&(!Number.isInteger(steps)||steps<1||steps>3))throw Error('التقدم من ١ إلى ٣ خطوات فقط');
+ // Shuffle a separate array, validating each sample *before* consuming the
+ // card or changing any turn/power state. Invalid RNG must be fully atomic.
+ let swapPositions;
+ if(power==='swap'){
+  if(typeof rand!=='function')throw Error('مولد النرد غير صالح');
+  swapPositions=C.shuffle(s.positions,()=>{const v=rand();if(typeof v!=='number'||!Number.isFinite(v)||v<0||v>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return v;});
+ }
  s.held[p]=null;s.usedPower=true;s.activePower=power;
  if(power==='shield')s.shield=true;
  else if(power==='storm')s.storm=true;
  else if(power==='reverse')s.reverse=true;
  else if(power==='red')s.held=s.held.map(()=>null);
- else if(power==='swap'){s.positions=C.shuffle(s.positions,rand);}
+ else if(power==='swap'){s.positions=swapPositions;}
  else if(power==='advance'){const from=s.positions[p],land=from+steps;const result=land<=100?snakeResolve(s,p,land):{to:from,obstacle:null,card:null};s.positions[p]=result.to;s.moves.push({p,n:0,from,land,to:result.to,power:'advance',obstacle:result.obstacle,card:result.card});if(result.to===100){s.phase='over';s.winners=[p];}}
  return s;
 }
