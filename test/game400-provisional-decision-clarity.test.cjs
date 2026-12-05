@@ -89,3 +89,30 @@ test('400: extra-hand result displays true team totals even if eligibility shift
  assert.equal(h.document.querySelector('.game400-pending-rule'),null);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('400: provisional tie is counted as pending, never as a verified draw, win or loss',()=>{
+ const h=start();
+ h.eval("active.state.scores=[43,42,5,6];active.state.phase='over';active.state.tieBreakAfter=1;active.state.draw=true;active.state.winners=[0,1,2,3];after()");
+ // A genuine previously completed Syrian draw remains a confirmed draw;
+ // the Game03 provisional outcome must not corrupt its count or its filter.
+ h.eval("data.records.push({id:'syrian',key:'verified-draw',at:'2026-12-05T10:00:00.000Z',won:false,draw:true,summary:'verified'});save()");
+ h.click('[data-page="records"]');
+ const summary=id=>h.document.querySelector('[data-record-summary="'+id+'"] dd')?.textContent;
+ assert.equal(summary('all'),h.eval('displayNumber.format(2)'));
+ assert.equal(summary('pending'),h.eval('displayNumber.format(1)'));
+ assert.equal(summary('draw'),h.eval('displayNumber.format(1)'));
+ assert.equal(summary('win'),h.eval('displayNumber.format(0)'));
+ assert.equal(summary('loss'),h.eval('displayNumber.format(0)'));
+ assert.match(h.document.querySelector('[data-record-filter="pending"]')?.textContent||'',/حسم قيد التحقق/);
+ h.click('[data-record-filter="pending"]');
+ assert.equal(h.document.querySelectorAll('.records-list .record').length,1);
+ assert.match(h.document.querySelector('.records-list .record')?.textContent||'',/حسم قيد التحقق/);
+ h.click('[data-record-filter="draw"]');
+ assert.equal(h.document.querySelectorAll('.records-list .record').length,1);
+ assert.match(h.document.querySelector('.records-list .record')?.textContent||'',/تعادل/);
+ assert.doesNotMatch(h.document.querySelector('.records-list .record')?.textContent||'',/حسم قيد التحقق/);
+ h.click('[data-record-filter="all"]');
+ assert.equal(h.document.querySelectorAll('.records-list .record').length,2);
+ assert.deepEqual(h.errors,[]);
+});
