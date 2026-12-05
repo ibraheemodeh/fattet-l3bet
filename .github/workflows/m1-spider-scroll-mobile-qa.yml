@@ -1,0 +1,71 @@
+name: M1 Spider Mobile Horizontal Scroll Accessibility QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/m1-spider-scroll-ui.test.cjs'
+      - 'scripts/qa/m1_spider_horizontal_scroll_gate.py'
+      - '.github/workflows/m1-spider-scroll-mobile-qa.yml'
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/m1-spider-scroll-ui.test.cjs'
+      - 'scripts/qa/m1_spider_horizontal_scroll_gate.py'
+      - '.github/workflows/m1-spider-scroll-mobile-qa.yml'
+permissions:
+  contents: read
+concurrency:
+  group: m1-spider-scroll-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  dom:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: node --test test/m1-spider-scroll-ui.test.cjs
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = chromium ]; then
+            python -m playwright install chromium
+          else
+            command -v microsoft-edge || command -v microsoft-edge-stable
+          fi
+      - name: Spider 10-column mobile scroll and keyboard reachability
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/m1_spider_horizontal_scroll_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-spider-mobile-${{ matrix.browser }}
+          path: qa-evidence/spider-scroll-mobile/*.png
+          if-no-files-found: warn
+          retention-days: 14

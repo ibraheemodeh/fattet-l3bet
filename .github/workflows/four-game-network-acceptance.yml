@@ -1,0 +1,117 @@
+name: Games 01-04 - Four Human Network Browser Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  api-real-http:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test four independent HTTP clients, bot mixes, auth and illegal moves
+        run: |
+          node --test test/network-four-games-api.test.cjs test/network-four-client-rounds.test.cjs test/network-reboot-auth-race.test.cjs test/network-adversarial-security.test.cjs test/network-trix-closed-doubling-secrecy.test.cjs test/network-multiroom-isolation-load.test.cjs test/network-production-security.test.cjs
+  browser-four-clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Chromium/Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Run Node game server and drive four independent Chrome clients per game
+        env:
+          PORT: '8787'
+          HOST: '127.0.0.1'
+          NETWORK_BASE_URL: 'http://127.0.0.1:8787'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node server/multiplayer.cjs > /tmp/fattet-network-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true; cat /tmp/fattet-network-server.log' EXIT
+          for i in $(seq 1 100); do
+            if node -e "fetch('http://127.0.0.1:8787/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"; then
+              break
+            fi
+            sleep 0.2
+          done
+          python scripts/qa/network_four_browser_clients.py
+      - name: Upload real network browser screenshots for review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-games-network-chromium-ui
+          path: qa-evidence/network-four/*.png
+          if-no-files-found: warn
+
+  docker-staging-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build isolated non-root network container
+        run: docker build -f Dockerfile.network -t fattet-network:qa .
+      - name: Verify container starts and supports real HTTP room creation
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run -d --name fattet-network-qa -p 127.0.0.1:8787:8787 fattet-network:qa
+          trap 'docker logs fattet-network-qa; docker rm -f fattet-network-qa >/dev/null || true' EXIT
+          for i in $(seq 1 100); do
+            if curl -fsS http://127.0.0.1:8787/api/health >/tmp/health.json; then break; fi
+            sleep 0.2
+          done
+          node -e "const h=require('/tmp/health.json');" 2>/dev/null || true
+          node -e "fetch('http://127.0.0.1:8787/api/health').then(async r=>{const x=await r.json();if(!r.ok||x.games.length!==4)process.exit(1)}).catch(()=>process.exit(1))"
+          node -e "fetch('http://127.0.0.1:8787/api/rooms',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({name:'container-QA',game:'trix-complex'})}).then(async r=>{const x=await r.json();if(r.status!==201||x.seat!==0||x.game!=='trix-complex')process.exit(1)}).catch(()=>process.exit(1))"
+  edge-four-clients:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Microsoft Edge and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Run four separate Microsoft Edge browser contexts in each card game
+        env:
+          PORT: '8787'
+          HOST: '127.0.0.1'
+          QA_BROWSER: edge
+          NETWORK_BASE_URL: 'http://127.0.0.1:8787'
+        shell: bash
+        run: |
+          set -euo pipefail
+          node server/multiplayer.cjs > /tmp/fattet-edge-server.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true; cat /tmp/fattet-edge-server.log' EXIT
+          for i in $(seq 1 100); do
+            if node -e "fetch('http://127.0.0.1:8787/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"; then break; fi
+            sleep 0.2
+          done
+          python scripts/qa/network_four_browser_clients.py
+      - name: Upload real Edge network-game screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: four-games-network-edge-ui
+          path: qa-evidence/network-four/*.png
+          if-no-files-found: warn

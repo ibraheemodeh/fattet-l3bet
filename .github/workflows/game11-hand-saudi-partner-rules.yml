@@ -1,0 +1,82 @@
+name: Game 11 - Jawaker Saudi Hand Partner Full Offline Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-node-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: Saudi Partner 500 complete five-round matches and team-opening golden cases
+        run: node --test test/game11-hand-saudi-partner-500-seeded-independent-oracle.test.cjs
+      - name: Generate fully self-contained offline HTML before tests requiring dist
+        run: npm run build:web
+      - name: Run complete project test suite (regressions across all existing games)
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Four real five-round Chromium matches, scoring, native reload and real 57-point GUI opening
+        env:
+          QA_BROWSER: chromium
+        run: |
+          python scripts/qa/game11_hand_saudi_partner_offline_browser_gate.py
+          python scripts/qa/game11_hand_saudi_partner_real_gui_opening_gate.py
+          python scripts/qa/game11_hand_saudi_partner_rival_opening_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game11-hand-saudi-partner-chromium
+          path: qa-evidence/hand-11/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Four real five-round Edge matches, scoring, native reload and real 57-point GUI opening
+        env:
+          QA_BROWSER: edge
+        run: |
+          python scripts/qa/game11_hand_saudi_partner_offline_browser_gate.py
+          python scripts/qa/game11_hand_saudi_partner_real_gui_opening_gate.py
+          python scripts/qa/game11_hand_saudi_partner_rival_opening_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game11-hand-saudi-partner-edge
+          path: qa-evidence/hand-11/*.png
+          if-no-files-found: warn

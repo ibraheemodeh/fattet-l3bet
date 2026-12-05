@@ -1,0 +1,2078 @@
+{
+  "schemaVersion": 1,
+  "scope": "50-game sequential offline acceptance against official published Jawaker rules. Network staging evidence is retained but public internet hosting and external-network acceptance are explicitly DEFERRED.",
+  "updatedDate": "2026-12-01",
+  "finalAcceptanceRequires": [
+    "officialRulesSource",
+    "independentRulesOracle",
+    "realBotWebOnChromiumAndEdge",
+    "fourHumanCompleteMatchStaging",
+    "oneToThreeHumanMixedMatchesStaging",
+    "stagingRebootReconnect",
+    "secureHostedHttpsPublic",
+    "externalNetworkFourClients",
+    "productionAbuseAndLoadQA",
+    "finalHumanUXSignoff"
+  ],
+  "policy": "As of 2026-12-01: 50/50 historical scoped local/offline web variants accepted, 0/50 full official Jawaker parity or hosted public competitive multiplayer accepted. Latest code SHA 866a86c2cdd85e252287be89d1a479c42c935518 passed 1079/1079 full npm tests in web-preview CI 46701211396 and general CI 46701226503; Games 48–50 combined passed 112/112 independent Node plus Chromium and Edge (run 46701211373), Game 50 accessibility/score passed 39/39 Node plus both browsers (run 46701211727). Standalone HTML was built and verified without external JS/CSS, exported to rules-audit-preview SHA d0ccceb5cbabfdc5ffadcb3b1cd908c81e99a773, file blob 232f83e1702f9b272e737f7b6427f858a3331977, 486343 bytes. Game09 Hand Partnership three-stock-recycle zero-delta end-of-round is a locally imposed deadlock escape, NOT published official Jawaker rules; Game49 board geometry and certain obstacle/power semantics also remain unverified. All 50 fullAccepted values remain false. Public HTTPS/multiplayer staging, real-human UX signoff, network security, Windows, GitHub Pages parity, and 100% Jawaker gameplay parity are NOT accepted.",
+  "games": [
+    {
+      "number": 1,
+      "id": "tarneeb",
+      "name": "طرنيب",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+      "evidence": {
+        "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
+    },
+    {
+      "number": 2,
+      "id": "syrian",
+      "name": "طرنيب سوري ٤١",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-syrian41-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+      "evidence": {
+        "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
+    },
+    {
+      "number": 3,
+      "id": "400",
+      "name": "٤٠٠",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb400-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+      "evidence": {
+        "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "verifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "report": "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573",
+        "pinnedAcceptanceRunVerifiedSha": "eda8a83a06b7fc01b71246aab853776f3680ac20",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46239237573"
+    },
+    {
+      "number": 4,
+      "id": "trix-complex",
+      "name": "تركس كمبلكس",
+      "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": true,
+        "oneToThreeHumanMixedMatchesStaging": true,
+        "stagingRebootReconnect": true,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
+      "evidence": {
+        "focusedRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287",
+        "verifiedSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
+        "report": "docs/TRIX_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287",
+        "pinnedAcceptanceRunVerifiedSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287"
+    },
+    {
+      "number": 5,
+      "id": "trix-complex-partner",
+      "name": "تركس كمبلكس شراكة",
+      "referenceUrl": "https://blog.jawaker.com/trix-complex-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-29",
+      "evidence": {
+        "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+        "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244986817",
+        "report": "docs/GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+        "pinnedAcceptanceRunVerifiedSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358",
+      "acceptanceSourceSha": "e4c76a8c4e62e29efb2abaf67788e47c45868b88"
+    },
+    {
+      "number": 6,
+      "id": "trix-partner",
+      "name": "تركس شراكة",
+      "referenceUrl": "https://blog.jawaker.com/trix-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/trix-rules/",
+        "rulesAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+        "fullNativeCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46246019268",
+        "sourceBrowserSha": "edba06b495cb427b1266869da9600c2f4693b54b",
+        "report": "docs/GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+        "pinnedAcceptanceRunVerifiedSha": "edba06b495cb427b1266869da9600c2f4693b54b",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46245792203",
+      "acceptanceSourceSha": "edba06b495cb427b1266869da9600c2f4693b54b"
+    },
+    {
+      "number": 7,
+      "id": "trix",
+      "name": "تركس",
+      "referenceUrl": "https://blog.jawaker.com/trix-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/trix-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247964905",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "pinnedAcceptanceRunVerifiedSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "recentTargetedOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46710448749",
+        "recentTargetedOracleSourceSha": "96c80d2c44c4c5f0665e9ecdb450b3c3afb3289a"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+      "acceptanceSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+    },
+    {
+      "number": 8,
+      "id": "hand",
+      "name": "هاند",
+      "referenceUrl": "https://blog.jawaker.com/hand-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/hand-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247964905",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247503437",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247844034",
+        "report": "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "browserSourceSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+        "pinnedAcceptanceRunVerifiedSha": "48cecf805648ee55ff749229937f4e83647bc882",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "recentTargetedOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46710448749",
+        "recentTargetedOracleSourceSha": "96c80d2c44c4c5f0665e9ecdb450b3c3afb3289a"
+      },
+      "verifiedAt": "2026-11-29",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46247644983",
+      "acceptanceSourceSha": "48cecf805648ee55ff749229937f4e83647bc882"
+    },
+    {
+      "number": 9,
+      "id": "hand-partner",
+      "name": "هاند شراكة",
+      "referenceUrl": "https://blog.jawaker.com/hand-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-29",
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/hand-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009819",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+        "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+        "browserSourceSha": "77e5071762940244dc42b47fe5b665583456fdf1",
+        "report": "docs/GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+        "pinnedAcceptanceRunVerifiedSha": "77e5071762940244dc42b47fe5b665583456fdf1",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249009815",
+      "acceptanceSourceSha": "77e5071762940244dc42b47fe5b665583456fdf1"
+    },
+    {
+      "number": 10,
+      "id": "hand-saudi",
+      "name": "هاند سعودي",
+      "referenceUrl": "https://blog.jawaker.com/hand-saudi-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-29",
+      "unverifiedHouseFallback": "Saudi Hand: after 3 stock recycles with no end, locally end unresolved round at zero score to prevent infinite loop; official Jawaker deadlock handling not published.",
+      "evidence": {
+        "officialSource": "https://blog.jawaker.com/hand-saudi-rules/",
+        "fullNativeCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249712037",
+        "full500MatchesCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "realChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "realGUIOpening": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "browserSourceSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72",
+        "report": "docs/GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+        "pinnedAcceptanceRunVerifiedSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46249711951",
+      "acceptanceSourceSha": "6d64bb3360df8b4d560208b6befe55b8c5db9b72"
+    },
+    {
+      "number": 11,
+      "id": "hand-saudi-partner",
+      "name": "هاند سعودي شراكة",
+      "referenceUrl": "https://blog.jawaker.com/hand-saudi-partner-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "863b84d3f49ee9f7c6ab11208bc5ea12ee1f2fe3",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46260921368"
+    },
+    {
+      "number": 12,
+      "id": "banakil",
+      "name": "بناكل",
+      "referenceUrl": "https://blog.jawaker.com/banakil-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "f66f0d660a5faae05a843e3326c6a97b00180d45",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46300595498",
+      "unverifiedMechanics": [
+        "Jawaker official Arabic and English Banakil rules conflict on instant-hand 51/102 circumstances; Arabic wording explicitly used for this scoped acceptance. Not proof of universal 100% parity.",
+        "Three stock recycles ending an otherwise blocked round with zero score is an explicitly local protective fallback, not a published Jawaker rule."
+      ]
+    },
+    {
+      "number": 13,
+      "id": "complex-cc",
+      "name": "كمبلكس سي سي",
+      "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Game13 official Complex CC only-Complex four kingdoms, 500 seeded independent complete matches / 2000 kingdoms / 26000 scored tricks, 815/815 regressions and four full real games on both Chromium and Edge incl H13 GUI doubling, all CI PASS at pinned SHA.",
+      "acceptanceSourceSha": "27eec77752994774b51c80e5a3f1ed251aa672b2",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46301127755"
+    },
+    {
+      "number": 14,
+      "id": "cc-partner",
+      "name": "سي سي شراكة",
+      "referenceUrl": "https://blog.jawaker.com/complex-cc-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Game14 partnership 500 seeded complete four-kingdom matches, 26000 independently scored tricks and team win/tie golden cases, 819/819 regressions, 4 actual full games each in Chromium and Edge, positive H13 real GUI double; 3/3 Jobs PASS at pinned SHA.",
+      "acceptanceSourceSha": "b9a062304b3f4442929aa597b5eeb78e38c15d44",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46301462347"
+    },
+    {
+      "number": 15,
+      "id": "kasra",
+      "name": "كسرة",
+      "referenceUrl": "https://blog.jawaker.com/kasra-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "CI 3/3 success: 500 seeded four-kingdom Kasra matches, independent scoring, full npm test, Chromium and Edge full GUI on SHA e06204223fde40082d8afa44fc0bb78a838bb33b. ",
+      "acceptanceSourceSha": "e06204223fde40082d8afa44fc0bb78a838bb33b",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46306757706"
+    },
+    {
+      "number": 16,
+      "id": "kasra-partner",
+      "name": "كسرة شراكة",
+      "referenceUrl": "https://blog.jawaker.com/kasra-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "acceptanceSourceSha": "e69e6f7524cb1a45a3e90f25673cf070e8d888cc",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46307838794",
+      "reviewNotes": "CI 3/3 success: 500 seeded four-kingdom Kasra matches, independent scoring, full npm test, Chromium and Edge full GUI on SHA e69e6f7524cb1a45a3e90f25673cf070e8d888cc. Published Kasra official rules describe solo mode; CC partner implementation is locally tested opposite-seat teams, partner-specific differences UNVERIFIED and no claim of 100% Jawaker rules parity.",
+      "unverifiedMechanics": [
+        "Official Jawaker Kasra rules are for solo (four individual players), not partnership; partner-specific behavior verified only against a documented local extension until additional official evidence.",
+        "Later branch regression at run 46308407346 failed intermittently on a non-Kasra Hand individual human DOM match; regression remediation is a separate blocking issue for latest HEAD, does not erase source-pinned Kasra Partner success."
+      ]
+    },
+    {
+      "number": 17,
+      "id": "kout4",
+      "name": "كوت بو أربعة",
+      "referenceUrl": "https://blog.jawaker.com/koutbo4-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "500 independent complete seeded Kout matches per variant, 829/829 regression tests, two full real games on each of Chromium and Edge plus 13 viewports per mode, source sha ca8a90a0485f890609149a8202f0113187ae6352. Scoped official rules, not general online or exact Jawaker visual parity.",
+      "acceptanceSourceSha": "ca8a90a0485f890609149a8202f0113187ae6352",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589"
+    },
+    {
+      "number": 18,
+      "id": "kout6",
+      "name": "كوت بو ستة",
+      "referenceUrl": "https://blog.jawaker.com/koutbo-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "500 independent complete seeded Kout matches per variant, 829/829 regression tests, two full real games on each of Chromium and Edge plus 13 viewports per mode, source sha ca8a90a0485f890609149a8202f0113187ae6352. Scoped official rules, not general online or exact Jawaker visual parity.",
+      "acceptanceSourceSha": "ca8a90a0485f890609149a8202f0113187ae6352",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46351906589"
+    },
+    {
+      "number": 19,
+      "id": "baloot",
+      "name": "بلوت",
+      "referenceUrl": "https://blog.jawaker.com/baloot-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "500 seeded complete 152-point Baloot solo-user plus partner-bot matches, independent Abnat/legality/scoring and project oracle; 833/833 full regressions, two complete actual matches on each Chromium/Edge + 13 viewports; 3 jobs successful at SHA 691f27. Extra Qahwa/double golden tests added afterward and separately rerunning. Scope excludes unpublished user interactions and network.",
+      "acceptanceSourceSha": "691f27c6874e398c4393091aa1db02228c5c430c",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352371246"
+    },
+    {
+      "number": 20,
+      "id": "leekha",
+      "name": "ليخة",
+      "referenceUrl": "https://blog.jawaker.com/leekha-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Official Jawaker Leekha: 500 seeded full partner matches + independent mandatory telliykh/36 score/101 winner, 838/838 general regressions, two complete GUI matches in each Chromium and Edge with 13 screens/save, 3/3 CI success at SHA c2fcd1a18898d6a2c39234e67dd74fafd7378def.",
+      "acceptanceSourceSha": "c2fcd1a18898d6a2c39234e67dd74fafd7378def",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46352955474"
+    },
+    {
+      "number": 21,
+      "id": "bent",
+      "name": "بنت السبيت",
+      "referenceUrl": "https://blog.jawaker.com/bent-sabeet-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "500 complete seeded 151-point Jawaker Bent Sabeet matches, Q/D10/Hearts double and minus golden tests, 842/842 npm regression tests and two complete actual GUI matches on Chromium and Edge each with 13 viewports/save. 3/3 CI success at SHA 9382f6b056f4ad5d140aa81d4db9dbbab393584c.",
+      "acceptanceSourceSha": "9382f6b056f4ad5d140aa81d4db9dbbab393584c",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353280274"
+    },
+    {
+      "number": 22,
+      "id": "basra",
+      "name": "بصرة",
+      "referenceUrl": "https://blog.jawaker.com/basra-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "500 seeded Jawaker Basra full 121-point matches + independent captures, 26:26 carry, D7 and Jack, 847/847 regressions, two full real Chromium and Edge DOM matches +13 viewport/native reload. CI 3/3 SUCCESS on SHA ba44cdcab0abb65c813b82b91c44c250bf6d83f5.",
+      "acceptanceSourceSha": "ba44cdcab0abb65c813b82b91c44c250bf6d83f5",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46353740588"
+    },
+    {
+      "number": 23,
+      "id": "egyptian",
+      "name": "طرنيب مصري",
+      "referenceUrl": "https://blog.jawaker.com/tarneeb-egyptian-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Independent 500 seeded complete 31/41 target matches, Egyptian suit-priority bids and Dakak/Out of Call rules, 851/851 full regressions, two complete actual Chromium matches (31/41), two Edge, 13 viewport widths, localStorage restore, CI 3/3 PASS. Source-scoped offline web against bots, not online.",
+      "acceptanceSourceSha": "3210d4fd2559ab2d5c2c5866f0a90fc8fb679db6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46354208096"
+    },
+    {
+      "number": 24,
+      "id": "estimation",
+      "name": "استيميشن",
+      "referenceUrl": "https://blog.jawaker.com/estimation-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "All three GitHub Actions jobs SUCCESS on pinned SHA a421fce377ca297326b247720325ba6aac951d9f: 500 seeded 18-round Estimation matches / 9,000 rounds / 117,000 independently verified tricks, 855/855 npm test, 2 real 18-round Chromium games, 2 Edge games, Dash Call, risks, official scoring, native localStorage, 13 viewport widths. Source-bounded offline web, no online or 100% unpublished parity.",
+      "acceptanceSourceSha": "a421fce377ca297326b247720325ba6aac951d9f",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358129602"
+    },
+    {
+      "number": 25,
+      "id": "jackaroo",
+      "name": "جاكارو",
+      "referenceUrl": "https://blog.jawaker.com/jackaroo-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Jawaker 4-seat partnership with 16 stones and 52 physical cards; 500 seeded complete matches, A/K/J/7/4 legal moves and 8 safe winning stones oracle, full npm test 859/859, two real Chromium and two Edge complete matches, original UI entering/splitting/swapping, 13 viewports native localStorage. CI 3/3 PASS at exact SHA 2f11391ae7b4a83080efba8a2612ffc48a69ab35.",
+      "acceptanceSourceSha": "2f11391ae7b4a83080efba8a2612ffc48a69ab35",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46358742970"
+    },
+    {
+      "number": 26,
+      "id": "jackaroo-complex",
+      "name": "جاكارو كمبلكس",
+      "referenceUrl": "https://blog.jawaker.com/jackaroo-complex-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Verified 3/3 GitHub CI successful: 500 seeded complete partnership matches 52-card conservation, protected base, King 13/capture, 5 opponent moves, 864/864 full regressions, two full Chromium + two Edge real HTML games, 13 mobile viewports, native localStorage restore. Pinned source SHA 16e8ddf7a880d64c24472c656885ae27c85c06b2.",
+      "acceptanceSourceSha": "16e8ddf7a880d64c24472c656885ae27c85c06b2",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46359106958"
+    },
+    {
+      "number": 27,
+      "id": "dama",
+      "name": "داما",
+      "referenceUrl": "https://blog.jawaker.com/dama-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 CI PASS at source SHA 704aad3ac1600ada37cb98f57872435fea9c84a1: independent 500 complete 8x8 Turkish Dama matches, max mandatory capture and flying king/promotion oracle, 869/869 full npm tests, two full actual Chromium and two Microsoft Edge browser matches with 13 viewports and localStorage restore. 80 quiet moves and threefold locally defined draw safeguards; official Jawaker published draw specifics remain unverified. Scoped local bot/web acceptance, not 100% Jawaker parity or multiplayer. 2026-12-01 correction: official Jawaker expressly says one square forward for ordinary non-capturing stones; prior local engine wrongly permitted lateral quiet moves. Fixed engine and independent move oracle plus four targeted regressions, source SHA fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f. 500 complete full-game seeded oracle and Edge original HTML two full matches PASSED in run 46720954120; Chromium and same-source full npm regression still pending as this note is created. Historic acceptanceSourceSha remains unchanged until all jobs finish. No full Jawaker certification. 2026-12-01 second official-rule fix: if all remaining pieces are two kings versus one opposing king, stronger side wins. Implemented kingMajorityWinner after confirming no premature win when other stones remain; new four scenario regressions. Legacy fifty.test.cjs now places opponent one square ahead of rear rank so its turn is legal under the official forward-only movement. New source SHA 72f55a32fb8eec6ba692ea42bbd56f3bce668bb6, CI 46722812125. Do not change fullAccepted until all three jobs complete. Final focused completion at source SHA 72f55a32fb8eec6ba692ea42bbd56f3bce668bb6: all 3 Game27 jobs green; 13 focused tests, 500 full games, 1108/1108 whole-project npm tests, two complete real Chromium and Edge GUI matches, 13 viewports and localStorage. This closes latest Dama OFFLINE rule regression only. Published new HTML awaits independent tested web-preview workflow. 0/50 full parity remains.",
+      "acceptanceSourceSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125",
+      "unverifiedMechanics": [
+        "Published Jawaker rules mention a 15-stones-each draw but engine instead terminates on one king each, 80 quiet moves or threefold repetition; the latter fallbacks are local and not explicitly published.",
+        "The ordinary stone's sideways non-capturing movement was identified as an actual contradiction to the official Jawaker source and corrected in the 2026-12-01 source; Kish warning/signaling and other undocumented interactions remain unverified."
+      ],
+      "evidence": {
+        "forwardOnlyQuietMoveSourceSha": "fdc3c0ff873fe4a78236fa9d9423ce633e5c0c8f",
+        "forwardOnlyQuietMoveCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720954120",
+        "forwardOnlyQuietMoveEvidence": "500 seeded matches and 4 rule regressions passed, Edge two original HTML matches passed; Chromium and full npm suite pending at documentation time",
+        "forwardOnlyQuietMoveOfficialRule": "https://blog.jawaker.com/dama-rules/",
+        "officialKingMajoritySource": "https://blog.jawaker.com/dama-rules/",
+        "kingMajorityEngineAndFixturesSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+        "kingMajorityFullCi": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125",
+        "kingMajorityValidationStatus": "Focused game27 seeded/oracle tests PASS; awaiting full npm test, Chromium/Edge and preview publication on latest source",
+        "verifiedSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+        "verifiedFocused500AndBothBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812125",
+        "verifiedFocused3Jobs": "SUCCESS 3/3: 500 seeded matches, 13 focused regressions, Chromium and Edge actual complete HTML games",
+        "verifiedFullNpmRegression": "PASS 1108/1108; 0 failures (same SHA, job independent-rules-and-regressions)",
+        "officialPublishedRuleCorrections": "Regular non-capturing piece moves forward only; two kings vs one king wins once no other ordinary stones remain.",
+        "publicationStatus": "Latest web preview/published GitHub Pages source still pending at time of this evidence, see run 46722812211."
+      }
+    },
+    {
+      "number": 28,
+      "id": "tonj",
+      "name": "تونج",
+      "referenceUrl": "https://blog.jawaker.com/tonj-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Source-pinned 3/3 GitHub Actions success on SHA cb6f2547cd4589db4fad4129fc1cd439a57715d1. 500 full seeded 2-seat games with 104-card unique conservation, automated mandatory 8 A-K suit foundation oracle, 876/876 npm full regression, two completed native HTML matches on Chromium + two on Edge, real human Tonj interrupt via DOM once in each match, 13 viewports and native localStorage resume. Former 15/500 infinite loops fixed by legal bot exploration; runtime 3-cycle draw guard and once-per-turn interrupt cooldown are local safeguards, not documented Jawaker rules.",
+      "unverifiedMechanics": [
+        "Published Jawaker Tonj rules do not state limits/timing for interruptions. The once-per-turn anti-repeat guard is local, not independently documented official policy.",
+        "Published Jawaker Tonj rules do not define threefold position draw; local deadlock fallback remains as disclosed."
+      ],
+      "acceptanceSourceSha": "cb6f2547cd4589db4fad4129fc1cd439a57715d1",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362381813"
+    },
+    {
+      "number": 29,
+      "id": "concan",
+      "name": "كونكان",
+      "referenceUrl": "https://blog.jawaker.com/concan-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Official Jawaker Concan source 106 physical cards/2 jokers, 2-5 solo and four partner, threshold 51 or 71, five rounds, hand bonus and final Concan. 3/3 GitHub Actions PASS on pinned SHA a7af33202040ccd2732d63cea4776b70a7570337: 500 fully played x5 round Concan matches with independent scoring/physical oracle, 879/879 npm regressions, 51 and 71 full 5-round real original DOM matches on Chromium and Edge (2 each browser), native localStorage and 13 viewport widths. Existing catalog already maps Concan to 106-card Rummy engine. Three stock recycles/round cancellation is an unpublished local safety fallback; no public network parity claim.",
+      "acceptanceSourceSha": "a7af33202040ccd2732d63cea4776b70a7570337",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46362995548",
+      "unverifiedMechanics": [
+        "After three stock recycles, unresolved Concan round terminates by a local zero-winner fallback; Jawaker published rules do not prescribe this behavior.",
+        "Concan rare final-round full Concan commitment and joker-exchange edge cases are covered by golden/unit tests, but public multi-client staging and 100% unpublished UI parity remain unverified."
+      ]
+    },
+    {
+      "number": 30,
+      "id": "domino",
+      "name": "دومينو",
+      "referenceUrl": "https://blog.jawaker.com/dominoes-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 CI success on source SHA f04b741735cd5167bd19c13157940af50eb1c1c4: 500 full seeded two-player domino 100-point matches, independent 28 tile/chains, sides, draw, score and blocked-round oracle; 882/882 full npm regressions; two actual 100-point Chromium and two Microsoft Edge GUI games including stock draws and left/right choice, 13 viewport sizes, native localStorage. Official Arabic/English Jawaker rules. Blocked round equal remaining pip totals has zero-points local tie policy (unspecified in published rules). Scope offline web against computer, no public network.",
+      "acceptanceSourceSha": "f04b741735cd5167bd19c13157940af50eb1c1c4",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46363544852",
+      "unverifiedMechanics": [
+        "Jawaker publication does not state how to break an equal remaining-pips blocked round; current local two-player engine awards no points and continues.",
+        "Full browser UX and public multiplayer/HTTPS signoff deferred until 50 games individually source-pinned."
+      ]
+    },
+    {
+      "number": 31,
+      "id": "domino-partner",
+      "name": "دومينو شراكة",
+      "referenceUrl": "https://blog.jawaker.com/dominoes-partner-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 independent GitHub Actions CI PASS on pinned source SHA 5a1fc1f7bfa9c6acb30316ad44df88205a9b9457: 500 complete 100-point 4-seat Domino Partner matches, blocked team-pips oracle, mandatory pass/no stock, 886/886 full npm regressions, 2 real Chromium and 2 real Edge complete team matches, 13 viewports native localStorage restore. Arabic versus English blocked win ambiguity and tied blocked score undocumented; noted unverified.",
+      "unverifiedMechanics": [
+        "Blocked partnership rule wording differs between Jawaker Arabic ('team with lowest remaining pips') and English ('player with lowest pips and their team'); team aggregation in local engine follows Arabic and must be flagged as source discrepancy.",
+        "If tied blocked teams, local engine awards zero and starts another round; published rule does not explicitly resolve ties."
+      ],
+      "acceptanceSourceSha": "5a1fc1f7bfa9c6acb30316ad44df88205a9b9457",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46363882634"
+    },
+    {
+      "number": 32,
+      "id": "ronda",
+      "name": "روندة",
+      "referenceUrl": "https://blog.jawaker.com/ronda-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "3/3 independent GitHub CI PASS pinned SHA 43c2baf454dee1c446867277553b0b0a0728a201: 500 complete x36-move 40-card Ronda matches (18000 actions), independent 7->10 capture oracle and Bwahad/Bkhamsa/Beshara/Maysa golden fixtures, 890/890 npm tests, two real original DOM Chromium and two Edge complete matches, 13 viewports and localStorage reload. Fixed false oracle after three-card redeal; independent user/dealer special bonus source caveats remain. 2026-12-01 latest Ronda source f333ec1ef2b6c1471deeab7cce34ad442c200071: Game32 focused 3/3 CI SUCCESS run 46728707761 (500 seeded full 36-move matches, 22 focused regressions, 1118/1118 npm tests, two complete GUI matches on each Chromium and Edge, 13 widths and native reload). Last-dealer 12/1/no-capture +5 bonus corrected to Jawaker published text, previously invalid old checkpoint rewritten, responsive score row separated from felt. 50-game HTML release run 46728707615 SUCCESS; public HTTPS sha 82867de verified and 50/50 live visual 102 screenshot CI SUCCESS. OfflineAccepted stays true, fullAccepted=false; no network/production/user human signoff claims.",
+      "unverifiedMechanics": [
+        "Dealer is fixed at seat 1 in local engine rather than selecting/randomizing the dealer for each game; seat order and scoring rules tested.",
+        "Final dealer 12/1/no-capture five-point cases and four-card Bwahad/Bkhamsa/Beshara chains are covered by public rules and local golden tests; exact unpublished Jawaker proprietary interaction nuances still cannot be certified."
+      ],
+      "acceptanceSourceSha": "f333ec1ef2b6c1471deeab7cce34ad442c200071",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707761",
+      "evidence": {
+        "latestAcceptedSourceSha": "f333ec1ef2b6c1471deeab7cce34ad442c200071",
+        "latestFocusedThreeJobRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707761",
+        "latestThreeJobResult": "SUCCESS: independent 500 seeded 40-card matches + 22 focused tests + 1118/1118 full npm regression; Chromium and Edge complete HTML matches with 13 viewports, two reloads",
+        "latestTestedWebRelease": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46728707615",
+        "latestPublishedGitBlobSha": "82867de08dbb9d769f463cddc4e71584a200acb5",
+        "latestPublicLiveSiteVerification": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46719817876",
+        "latestAll50LiveVisualVerification": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46720321250",
+        "latestOfficialRulePage": "https://blog.jawaker.com/ronda-rules/",
+        "latestOfficialChange": "Dealer's last 12 captures earns +5; dealer's last 1 capture or any failed capture earns +5 opponent; score banner no longer touches felt; obsolete checkpoint corrected"
+      }
+    },
+    {
+      "number": 33,
+      "id": "saudi-deal",
+      "name": "سعودي ديل",
+      "referenceUrl": "https://blog.jawaker.com/saudi-deal-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "The creditor chooses the destination color when paid with a two-color property. Saving and restoring during the choice, continuing a multi-target collection and immediate third-set victory are covered. Passed 500 simulated complete matches, two complete matches per browser on Chromium and Edge with 13 viewports, plus all 1119 project regression tests.",
+      "unverifiedMechanics": [
+        "Local application uses a 106-card deck but Jawaker official rules do not enumerate the proprietary card distribution and artwork; no claim of exactly matching deck asset quantities.",
+        "No multiuser network, login, anti-cheat, production load or social functions accepted yet."
+      ],
+      "acceptanceSourceSha": "3cead1a0c2fe2f94ed1b5d4708bc4929377978f6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46732114594"
+    },
+    {
+      "number": 34,
+      "id": "monopo-deal",
+      "name": "مونوبو ديل",
+      "referenceUrl": "https://blog.jawaker.com/monopo-deal-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "New games select a dealer and open on their right. The Arabic rule specifies that seat, while the English rule allows any starter. An opponent completing a third set through a swap wins when their own turn begins, before drawing. Desktop and mobile screenshots are attached for both browsers. Passed 500 simulated complete matches, two complete matches per browser on Chromium and Edge with 13 viewports, plus all 1121 project regression tests.",
+      "unverifiedMechanics": [
+        "Local deck card quantities (106) and every original branded card-specific interaction are not listed in official Jawaker publication; no claim of proprietary 100% equivalence."
+      ],
+      "acceptanceSourceSha": "584aa4bcb4ddabef32922af4e0862e5518d801cd",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46735537055"
+    },
+    {
+      "number": 35,
+      "id": "oono",
+      "name": "أونو",
+      "referenceUrl": "https://blog.jawaker.com/joono-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "Verified 3/3 GitHub CI on SHA ea84125625df42061bee73d2fc8d0ae0b14c13da: 500 complete seeded 4-seat OONO matches, plus 250 complete 2-seat and 250 complete 3-seat matches (1000 total), 108 physical cards, independent legal/score oracles, dealer random and seat left starts, reverse/skip/draw2/draw4, announce/challenge. Full npm regression 913/913 PASS; Chromium and Microsoft Edge each ran 2 complete actual DOM matches with 13 screen sizes, original localStorage resume, random first seat. Full online multiplayer and unspecified tournament rules not certified. 2026-12-01 GUI extension: Confirmed actual two/three/four-seat selector and explicit restart confirmation; same choice retained after restart and resume. Source SHA 86795cbba7ce058953c1dba666ca6f772ee60a23; independent 500+500 matches and focused dual-variant DOM restart tests passed; 3 actual full 4/2/3-seat matches on EACH Chromium and Edge, 13 viewport checks and native localStorage recovery PASS. Latest all-50 release-build gate is separately tracked and not implied by this focused evidence.",
+      "unverifiedMechanics": [
+        "Published OONO article gives scoring per round but does not specify a mandatory full multi-round tournament length; local OONO plays a single complete round then ends, not a certified multi-round online competition.",
+        "Real private online lobbies, authentic multiplayer challenge timing, anti-abuse and load tests remain outside offline acceptance and are not claimed."
+      ],
+      "acceptanceSourceSha": "ea84125625df42061bee73d2fc8d0ae0b14c13da",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46367096308",
+      "evidence": {
+        "verifiedSeatUiSourceSha": "86795cbba7ce058953c1dba666ca6f772ee60a23",
+        "verifiedSeatUiBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46712906609",
+        "verifiedSeatUiNotes": "Chromium and Edge 3 completed matches each at 4,2,3 seats; 108-card full deck and 13 responsive widths; OONO and OONO Plus restarted at selected seat count",
+        "verifiedSeatUiReport": "docs/GAME35_OONO_JAWAKER_AUDIT_20261130.md"
+      }
+    },
+    {
+      "number": 36,
+      "id": "chess",
+      "name": "شطرنج",
+      "referenceUrl": "https://blog.jawaker.com/chess-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "OFFLINE WEB ONLY: 8/8 non-Windows GitHub check-runs SUCCESS at exact source SHA 47e2b152ed2ae55670af67aab70fbb37b7595ae1 (Windows skipped). 500 seeded full chess games and separate independent python-chess 500-match legal move-by-move oracle passed; Jawaker 600-second time/insufficient-material golden fixtures PASS; Chromium and Edge real DOM complete matches, 13 viewport sizes, native localStorage PASS; npm run build:web PASS; 938/938 npm test PASS in three independent CI routes. Official Jawaker Arabic and English references pinned. No 100% unpublished-rules, online multiplayer, HTTPS, external-network, public multiplayer draw negotiation, or Windows acceptance claim. 2026-12-01 source check: Chess original 3/3 browser/rules CI SUCCESS run 46722812150 and separate oracle SUCCESS run 46722812167, both exact 72f55a32. Prior 'no source-pinned 3/3' caveat was stale and corrected; online mutual human draw and server timers are still unverified.",
+      "unverifiedMechanics": [
+        "Chess local bot acceptance of a draw offer uses a documented heuristic (only when materially behind late in the game), not a published official Jawaker computer policy.",
+        "Official Jawaker public human-to-human draw offer mutual confirmation and online timers are not within offline bot acceptance; 3 offer maximum enforced on local human.",
+        "Three-job cross-browser offline Chess CI and independent Chess Oracle passed on source SHA 72f55a32fb8eec6ba692ea42bbd56f3bce668bb6; this does not prove the unimplemented online human draw negotiation, live server clock synchronization or proprietary UX."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "47e2b152ed2ae55670af67aab70fbb37b7595ae1",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612",
+      "evidence": {
+        "sourceSha": "47e2b152ed2ae55670af67aab70fbb37b7595ae1",
+        "officialArabic": "https://blog.jawaker.com/chess-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/chess-rules-en/",
+        "rulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612",
+        "independentPythonOracleRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245785",
+        "webBuildAndTestsRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245679",
+        "independentFullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413253924",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15375697311",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46413245612/artifacts/15374782908",
+        "report": "docs/GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "latestThreeJobCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812150",
+        "latestIndependentOracleCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812167",
+        "latestOfflineCIExactSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+        "latestOfflineCIStatus": "3/3 Chess Chromium, Edge and independent rules SUCCESS; separate Chess independent oracle SUCCESS"
+      }
+    },
+    {
+      "number": 37,
+      "id": "ludo",
+      "name": "لودو",
+      "referenceUrl": "https://blog.jawaker.com/ludo-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "8b4a0ad3339face7091df6788dd17c0e997e98d7",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921",
+      "reviewNotes": "OFFLINE HTML/WEB ONLY; all six workflow runs on exact game-source SHA 8b4a0ad3339face7091df6788dd17c0e997e98d7 SUCCESS (Windows job skipped). Independent 11/11 Game37 checks passed: 500 complete four-seat quick Ludo games, 120 complete 2/3-seat quick games and 150 separate independent move/capture-oracle quick games. Chromium and Edge each completed real HTML GUI quick-mode 2/3/4-seat matches (6 total) with 13 viewports and original localStorage reload. 949/949 full npm tests PASS twice, npm run build:web PASS, 455905-byte standalone HTML published to rules-audit-preview at c5aa5d48a14292c332ec63984b411d16c972be2a. Separately, 500 complete normal-mode 2/3/4-seat seeded bot games and 433881 turns PASS in a source-level V8 exercise, not part of GitHub CI. Normal/quick 2–4 player legal moves, exact finish, safe squares and blockade golden checks. This is NOT public network, multiplayer, Windows, security/load, official UI, unknown mechanics or full acceptance.",
+      "unverifiedMechanics": [
+        "The official public Ludo article does not specify exact player seat placement for 2/3 players; local two-player seats use opposite corners and three players use seats 0/1/2 (UNVERIFIED parity of seating arrangement).",
+        "Any unpublished Jawaker dice RNG, bot strategy, UX/animations, exact start-player policy, proprietary game assets and owner-piece behavior at own blockades are not independently documented (UNVERIFIED).",
+        "Real online multiplayer synchronization, external network/HTTPS, load and abuse tests, touchscreen-device UX signoff and Windows build were not certified (DEFERRED).",
+        "The 500 normal-mode seeded source-level games were run outside CI; future dedicated pinned CI evidence for normal-mode full matches would strengthen this acceptance."
+      ],
+      "evidence": {
+        "sourceSha": "8b4a0ad3339face7091df6788dd17c0e997e98d7",
+        "officialArabic": "https://blog.jawaker.com/ludo-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/ludo-rules-en/",
+        "independentRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423408593",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400924",
+        "independentRulesPass": 11,
+        "fullRegressionPass": 949,
+        "previewCommitSha": "c5aa5d48a14292c332ec63984b411d16c972be2a",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921/artifacts/15379373904",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46423400921/artifacts/15379703466",
+        "report": "docs/GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+      }
+    },
+    {
+      "number": 38,
+      "id": "bank",
+      "name": "بنك الحظ",
+      "referenceUrl": "https://blog.jawaker.com/bank-al7az-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "OFFLINE WEB ONLY: independent Game38 13/13 Node tests PASS on exact source SHA dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228. 500 full seeded Bank El-Haz 4-seat games in CI with independent property-set count and 106-card uniqueness/stock-hand-bank-property-building conservation; random dealer, right-of-dealer seat, 5 opening cards, 2/5 draws, 3 actions, black building exclusions, kiosk-before-cafe, up to two rent doubles, bank privacy, no-change payments, Just Say No counter. Chromium and Edge each completed 2 real HTML human-vs-bots games, with 13 responsive viewports, bank payments, original localStorage resumes and no JS runtime errors. Additional 500 source-level V8 seeded games 501–1000 PASS, including 117967 actions and unique-card conservation; not CI. Full npm test and preview CI run IDs recorded separately; no false claim of official exact card deck, public multiplayer, Windows, or proprietary UI parity. After the focused CI source SHA, a later commit e1b4176eaff7c01e406ceb0fbdb1dedf052d123f changed only test/jawaker-syrian-cc-egyptian-shesh-deal.test.cjs to remove an incorrect fixed-seat Bank assumption; gameplay and Game38 focused test source were untouched. Full regression and preview references point to this corrected test-only HEAD. Preview workflow 46490179225 completed SUCCESS on e1b4176eaff7c01e406ceb0fbdb1dedf052d123f: npm test 962/962 PASS, 456935-byte standalone offline HTML published to rules-audit-preview commit 56b5f083e80657ebc16a666391675570310a451a; no runtime external dependencies. Independent PR workflow 46490189536 finished SUCCESS on test-corrected SHA e1b4176eaff7c01e406ceb0fbdb1dedf052d123f: npm run build:web, full npm test 962/962, npm audit PASS; Windows skipped.",
+      "unverifiedMechanics": [
+        "The official published Bank El-Haz rules do not explicitly enumerate every physical card or constrain table size to 4 seats; the local 106-card four-seat setup is a documented project choice, not claimed as officially exhaustive.",
+        "The exact official cards/artwork, unpublished private deck composition, bot policy and automatic dealer selection algorithm are not verified.",
+        "Public online rooms, real remote players, hosted HTTPS and Windows release remain deferred."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207",
+      "evidence": {
+        "sourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+        "officialArabic": "https://blog.jawaker.com/bank-al7az-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/bank-al7az-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490189536",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46490179225",
+        "focusedRulesPass": 13,
+        "verifiedFullSeededGamesInCI": 500,
+        "additionalSourceLevelGamesOutsideCI": 500,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207/artifacts/15409964888",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46488595207/artifacts/15409724701",
+        "report": "docs/GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "fullRegressionHeadSha": "e1b4176eaff7c01e406ceb0fbdb1dedf052d123f",
+        "focusedGameSourceSha": "dc4d80f4feddfa3dcf20af6d9ce9dc9d03ec7228",
+        "previewCommitSha": "56b5f083e80657ebc16a666391675570310a451a",
+        "previewHtmlBytes": 456935,
+        "previewRegressionPass": 962,
+        "fullRegressionPass": 962,
+        "fullRegressionConclusion": "success",
+        "previewConclusion": "success"
+      }
+    },
+    {
+      "number": 39,
+      "id": "mahbooseh",
+      "name": "محبوسة",
+      "referenceUrl": "https://blog.jawaker.com/mahboseh-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "OFFLINE WEB ONLY: 8/8 specialized Game39 Mahbooseh tests PASS on source SHA e278178c747058118a345522fbf3caaaa3cf0c64. 500 complete seeded legal games in GitHub Actions, 120414 actions, 4127 JSON save/recovery simulations, 500 wins; 24 points and 15 pieces per player conserved, no bar/hit, initial 1-die per-player opening contest and tied rerolls, 4 double moves, higher-die priority, exact/oversize bearing, no bearing off while pinned in home, last opposing starting checker trap immediately wins. Real Chromium and Edge each played 2 complete original HTML human-vs-bot games with 13 viewport widths and native localStorage, zero pageerrors; screenshots captured. Network multiplayer/HTTPS, Windows and undocumented 200-stall-turn emergency draw not claimed. A subsequent test-only commit fab1b7631327c6b67228d13de5476ed69fd56264 fixed an old artificial fixture that assumed Game39 human starts at seat zero, conflicting with the correct randomized opening contest. Gameplay source remains e278178c747058118a345522fbf3caaaa3cf0c64; full test and preview workflows run on test-corrected HEAD. Full PR run 46495171173 SUCCESS on test-corrected HEAD fab1b7631327c6b67228d13de5476ed69fd56264 (970/970 npm tests PASS; audit PASS; Windows skipped); standalone HTML preview run 46495156217 SUCCESS (970/970 tests, 457951-byte standalone HTML with no external JS/CSS/runtime dependencies), published preview commit 46737f703aac2c3047cb243da954f60ee8a09f0f.",
+      "unverifiedMechanics": [
+        "Draw-after-200-stalled-turns is an existing local failsafe, not defined by Jawaker public rules.",
+        "Exact Jawaker initial dice contest presentation, random algorithm, bot strategy and proprietary GUI are not verified.",
+        "Public online multiplayer/HTTPS, outside-network reconnect, security/load and Windows are deferred."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949",
+      "evidence": {
+        "sourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+        "officialArabic": "https://blog.jawaker.com/mahboseh-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/mahboseh-rules-en/",
+        "officialHigherDieCorrection": "https://blog.jawaker.com/tawla-fix/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46495171173",
+        "webBuildAndPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46495156217",
+        "focusedRulesPass": 8,
+        "completeSeededMatches": 500,
+        "testedActions": 120414,
+        "savedRestores": 4127,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949/artifacts/15413112652",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46493001949/artifacts/15413421174",
+        "report": "docs/GAME39_MAHBOOSEH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "fullRegressionHeadSha": "fab1b7631327c6b67228d13de5476ed69fd56264",
+        "focusedGameSourceSha": "e278178c747058118a345522fbf3caaaa3cf0c64",
+        "fullRegressionPass": 970,
+        "fullRegressionConclusion": "success",
+        "previewConclusion": "success",
+        "previewRegressionPass": 970,
+        "previewHtmlBytes": 457951,
+        "previewCommitSha": "46737f703aac2c3047cb243da954f60ee8a09f0f"
+      }
+    },
+    {
+      "number": 40,
+      "id": "tawla31",
+      "name": "طاولة ٣١",
+      "referenceUrl": "https://blog.jawaker.com/31-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "OFFLINE WEB ONLY against documented subset of Jawaker published Tawla31 rules. Source SHA 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6; 9/9 specialized Node goldens PASS incl 500 seeded full games, 151978 actions, 4352 JSON reload simulation, 255 vs 245 initial seat contests. Opening 1-die each plus tied rerolls, 24 points/15 each, same-direction running, no hitting, single enemy stone blocks, first stone enters opposing half at progress>=12 before rest leave head, no undocumented Moultezim 4-occupied-point limit, four double moves, higher-only die priority, exact and oversize bearing off. Chromium and Edge original HTML two complete human-vs-bot matches each, 13 responsive viewports, native localStorage reload, zero JS runtime errors. Known rare closure of the six head points has ambiguous published details and remains UNVERIFIED; 31-point series not attested in Jawaker article; online multiplayer and Windows not accepted. Additional V8 source-level (not CI) 500 seeded games 501–1000 PASS with 151,496 actions and 2,586 JSON restores; the rare home-zone six-point closure was not observed in these simulations and is still unverified. PR workflow 46498287910 completed SUCCESS with 979/979 full npm tests and successful dependency audit on the exact game source SHA; Windows job intentionally skipped. Source-level 100 complete Shesh and 100 complete Mahbooseh matches also PASS outside CI. Web preview 46498269190 completed SUCCESS on source 3e707042d6bf3b558d075e7c04f4f432fa8c1ea6 (979/979 npm tests, self-contained HTML 458033 bytes and no external JS/CSS/runtime requests), published to rules-audit-preview at commit 76610cdfe26ede5637517b63b2cd050e0f2925a1. Six of six tracked source-sha workflow runs finished SUCCESS; 40 games accepted for offline web, not public multiplayer.",
+      "unverifiedMechanics": [
+        "The official published rule says a rare closure of the first six points ends the game, but does not specify its winner or the complete exact trigger; no unpublished outcome is guessed.",
+        "The earlier local restriction to four occupied points in the opposing starting quarter was not substantiated by the Jawaker Tawla31 public rules; tests verify five points are legal.",
+        "Existing 200-consecutive-stalled-turn local emergency draw is not claimed as an official Tawla31 rule.",
+        "No official public verification of a points-to-31 series was found in Jawaker's published page; local acceptance is a single 15-checker race, not a 31-point multi-round match.",
+        "Online multiplayer/HTTPS, Windows, exact bot strategy, unpublished edge rules and production UX/security remain deferred."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "3e707042d6bf3b558d075e7c04f4f432fa8c1ea6",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059",
+      "evidence": {
+        "sourceSha": "3e707042d6bf3b558d075e7c04f4f432fa8c1ea6",
+        "officialArabic": "https://blog.jawaker.com/31-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/31-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498287910",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269190",
+        "focusedRulesPass": 9,
+        "completeSeededGames": 500,
+        "seededActions": 151978,
+        "savedRestores": 4352,
+        "openingSeatCounts": [
+          255,
+          245
+        ],
+        "report": "docs/GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059/artifacts/15414108782",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46498269059/artifacts/15416385108",
+        "additionalSourceLevelMatches": 500,
+        "additionalSourceLevelActions": 151496,
+        "fullRegressionPass": 979,
+        "fullRegressionConclusion": "success",
+        "webPreviewPass": 979,
+        "webPreviewConclusion": "success",
+        "webPreviewCommitSha": "76610cdfe26ede5637517b63b2cd050e0f2925a1",
+        "webPreviewHtmlBytes": 458033
+      }
+    },
+    {
+      "number": 41,
+      "id": "oldmaid",
+      "name": "الشايب",
+      "referenceUrl": "https://blog.jawaker.com/shayeb-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "OFFLINE HTML WEB ONLY on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64: 6/6 focused Node checks PASS, including 500 complete FIVE-ROUND seeded games (2500 completed rounds, 157290 actions, 4077 JSON reload checkpoints), 49-card unique identity conservation across hands and discarded pairs, exact King of Hearts only, dealer-right 13/12 deal, preceding active player draw, voluntary rank-only pairs, independent cumulative 300/150/75/25 rank scoring. Two complete five-round actual original HTML matches per Chromium and Edge, 13 viewports, native localStorage, zero JS runtime errors. Browser QA initial source SHA 4688667 contained invalid Python initialization and failed before playing; fixed in 9e2e with only QA file change. Full project regression and web preview evidence linked separately; no online/Windows claimed. Additional source-level V8 (not GitHub CI) 500 five-round games seeds 501–1000 PASS with 159262 actions, plus 50 complete Sevens shared-table-engine games PASS with 31049 actions. These are not included in focused CI counts. Source-pinned full PR workflow 46503098064 completed SUCCESS on 9e2e1219a1eec0b772d45830b72d4d4c487a0b64: 985/985 npm tests PASS, dependency audit PASS; Windows skipped. Web Preview workflow 46503080447 completed SUCCESS on source SHA 9e2e1219a1eec0b772d45830b72d4d4c487a0b64, 985/985 npm tests PASS and 459069-byte self-contained offline HTML with zero remote JS/CSS/runtime dependencies published at rules-audit-preview commit 9d2a14f95e8afba2754d2a738effff23c4150ab7. All 6 source-SHA workflows completed SUCCESS; Windows job intentionally skipped. Offline local acceptance only; no claim 100% unpublished Jawaker online rules.",
+      "unverifiedMechanics": [
+        "Official Jawaker article says a chance to discard pairs is not obligatory; this offline app presents optional manual pair selection on each draw. Exact original timed opening selection and animation are not disclosed.",
+        "Source article's phrase '6 pairs' at round end is inconsistent with its own 49-card deck and three-player completion; no claim of strict 6-total-pairs interpretation.",
+        "Bots' card selection strategies, actual online player deception behaviors, proprietary game UI and animations not verified.",
+        "Online multiplayer/HTTPS, real network clients, Windows packaging, hardware touch UX, production security/load are deferred."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "9e2e1219a1eec0b772d45830b72d4d4c487a0b64",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360",
+      "evidence": {
+        "sourceSha": "9e2e1219a1eec0b772d45830b72d4d4c487a0b64",
+        "gameplayInitialCommit": "46886670604d58a3462a99a7ee0e66c9870e7413",
+        "officialArabic": "https://blog.jawaker.com/shayeb-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/el-shayeb-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503098064",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080447",
+        "focusedRulesPass": 6,
+        "completeFiveRoundSeededGames": 500,
+        "completeRounds": 2500,
+        "actions": 157290,
+        "jsonRestores": 4077,
+        "browserFullFiveRoundMatches": 4,
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360/artifacts/15418327650",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46503080360/artifacts/15417399375",
+        "report": "docs/GAME41_OLDMAID_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "additionalSourceLevelGamesOutsideCI": 500,
+        "additionalSourceLevelActions": 159262,
+        "sharedSevensSourceLevelGamesOutsideCI": 50,
+        "sharedSevensSourceLevelActions": 31049,
+        "fullRegressionPass": 985,
+        "fullRegressionConclusion": "success",
+        "webPreviewRegressionPass": 985,
+        "webPreviewConclusion": "success",
+        "previewCommitSha": "9d2a14f95e8afba2754d2a738effff23c4150ab7",
+        "previewHtmlBytes": 459069
+      }
+    },
+    {
+      "number": 42,
+      "id": "shesh",
+      "name": "شيش بيش",
+      "referenceUrl": "https://blog.jawaker.com/sheeshbeesh-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewedAt": "2026-11-30",
+      "reviewNotes": "OFFLINE HTML WEB ONLY; source SHA de174ad873eabd62f9f580e5f693e2eb60d8cc09. 8/8 focused independent rule checkpoints PASS; 500 deterministic full legal matches, 177318 actions, 5131 JSON save/recovery checkpoint, 250 vs 250 initiative results, all 15 stones conserved for both seats and every terminal winner legally borne off all 15. One-die-per-seat opening with ties re-rolled, 24 points, hit one enemy stone to bar, bar-entry priority, block on two enemies, maximal dice usage/higher die rule, doubles four moves, exact and farthest-oversize optional bearing. Chromium and Edge each 2 complete original HTML browser matches, 13 viewport sizes, native localStorage, 0 pageerrors. Full npm test and web standalone preview evidence separately linked. Published-rule offline subset only; no online rooms/Windows and no claim proprietary or unpublished exact rules parity. Additional source-level isolated V8 (NOT CI) 500 Shesh Besh seeded games 501–1000 PASS, 173498 actions, 3523 JSON restores and 20511 bar-priority checks. Shared engine regressed with 50 full Mahbooseh + 50 full Tawla31 games, all PASS. No claim these checks replace CI. A test-only follow-up commit a8e15f5340f89c413ccc3242f094c1de44778fa0 pinned two old artificial Shesh fixture turns in test/fifty.test.cjs; prior tests assumed Shesh always started as seat 0, which is invalid after official randomized opening. Git compare shows only that regression file changed, no gameplay code. PR and preview run links use corrected test-only HEAD. Test-only corrected SHA a8e15f5340f89c413ccc3242f094c1de44778fa0: standalone preview workflow 46507571441 SUCCESS with 993/993 full npm tests, 459430-byte self-contained HTML, no external JS/CSS/runtime requests, published to rules-audit-preview SHA f0aff1cb5a9591cbf125a84340910b584679c5ac. Independently verified Test and build desktop workflow 46507580553 SUCCESS on test-only corrected HEAD a8e15f5340f89c413ccc3242f094c1de44778fa0: npm run build:web PASS, full 993/993 npm tests PASS, npm audit PASS, Windows intentionally skipped; Web Preview 46507571441 completed SUCCESS on same SHA with 993/993 and standalone HTML. All five runs on corrected HEAD SUCCESS.",
+      "unverifiedMechanics": [
+        "The official published article does not detail backgammon doubling cube, time clock, match points or exact stake rules; this is a single offline 15-checker race, without cube.",
+        "Jawaker original proprietary artwork, bot strategies and remote multiplayer synchronization are not independently verified.",
+        "Browser viewports do not certify physical mobile touch input.",
+        "Public HTTPS multiplayer, reconnect, production security/load QA and Windows are deferred."
+      ],
+      "verifiedAt": "2026-11-30",
+      "acceptanceSourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696",
+      "evidence": {
+        "sourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+        "officialArabic": "https://blog.jawaker.com/sheeshbeesh-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/sheeshbeesh-rules-en/",
+        "focusedRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507580553",
+        "webBuildAndPublishedPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46507571441",
+        "focusedRulesPass": 8,
+        "seededFullGames": 500,
+        "seededActions": 177318,
+        "jsonRestores": 5131,
+        "startingSeatCounts": [
+          250,
+          250
+        ],
+        "chromiumArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696/artifacts/15420682701",
+        "edgeArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46506681696/artifacts/15421685436",
+        "report": "docs/GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+        "additionalSourceLevelGames": 500,
+        "additionalSourceLevelActions": 173498,
+        "additionalSourceLevelRestores": 3523,
+        "additionalBarPriorityObservations": 20511,
+        "siblingMahboosehGames": 50,
+        "siblingTawla31Games": 50,
+        "fullRegressionHeadSha": "a8e15f5340f89c413ccc3242f094c1de44778fa0",
+        "focusedGameSourceSha": "de174ad873eabd62f9f580e5f693e2eb60d8cc09",
+        "previewRegressionPass": 993,
+        "previewConclusion": "success",
+        "previewCommitSha": "f0aff1cb5a9591cbf125a84340910b584679c5ac",
+        "previewHtmlBytes": 459430,
+        "fullRegressionPass": 993,
+        "fullRegressionConclusion": "success"
+      }
+    },
+    {
+      "number": 43,
+      "id": "sevens",
+      "name": "سبعة الديمن",
+      "referenceUrl": "https://blog.jawaker.com/7diamonds-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA 404fafe6b6db4489581fb64de29eeb160a5c6a99: 3/3 Game43 focused jobs SUCCESS; 500 complete seeded matches/318795 actions/8127 rounds/7160 JSON restores, independent per-round score and move oracle; 2 complete real HTML matches each Chromium & Edge across 13 viewports, 2 localStorage reloads each; npm test 996/996 PASS; web build, independent audit and standalone preview PASS. Random initial dealer and official Seven of Diamonds name aligned. Online four-human and proprietary Jawaker parity explicitly unverified.",
+      "unverifiedMechanics": [
+        "Four real human multiplayer seats and draw/bid network interactions not part of offline acceptance.",
+        "Public Jawaker does not publish a penalty for omitting the one-card declaration; local app shows announcement without inventing one."
+      ],
+      "acceptanceSourceSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/7diamonds-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/7diamonds-rules-en/",
+        "independentRulesAndBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184",
+        "fullRegressionAndAuditRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533915042",
+        "offlineHtmlPreviewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902015",
+        "verifiedSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+        "report": "docs/GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184",
+        "pinnedAcceptanceRunVerifiedSha": "404fafe6b6db4489581fb64de29eeb160a5c6a99",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46533902184"
+    },
+    {
+      "number": 44,
+      "id": "batak",
+      "name": "باتاك",
+      "referenceUrl": "https://blog.jawaker.com/en/batak-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source-pinned SHA a07e1950d245db617743232dd3985518299a94ea. Game44 independent oracle: 500 full five-round matches, 177237 actions, 2500 rounds, 32500 tricks, 5500 JSON restores, 1505 pass-penalty events; four dealer seats covered (120,127,128,125). Independent checks: forced dealer four, unscaled scoring, zero-trick pass penalty, follow suit and overtake. Real Chromium and Edge: two complete five-round matches per browser, 13 viewport sizes, 2 native localStorage reloads per match. Full npm test 1000/1000, security audit PASS, web build and offline HTML contract PASS (50 games, 460053 bytes, no external JS/CSS/runtime requests); chess cross-regression Chromium/Edge and independent 500-game suite PASS. Windows skipped by design. Four-human online, public hosted HTTPS, remote reconnect/load, physical mobile UX, and undocumented proprietary Jawaker behavior remain explicitly unaccepted. 2026-12-01 correction to stale caveat: browser GUI options 1/3/5/10 are implemented, selected duration persists through restart/JSON save. Focused 3/3 run 46714549502 SUCCESS at dae92ece; complete web build run 46722812211 SUCCESS 1108/1108 at 72f55a32. This is local configurable-duration acceptance, NOT certified exact Jawaker settings selector.",
+      "unverifiedMechanics": [
+        "Official Jawaker rules article is Turkish (the URL path contains /en/); no independently verified Arabic-language official Batak rules article was located.",
+        "Five-round default is preserved, while 1/3/5/10-round settings now work in the local HTML; their exact correspondence to Jawaker's proprietary selectable values/menu is not independently verified.",
+        "Four-real-human online play, hosted HTTPS, remote synchronization/reconnect, external-network isolation, production abuse/load, physical-device UX, and proprietary Jawaker content parity are outside offline acceptance."
+      ],
+      "acceptanceSourceSha": "a07e1950d245db617743232dd3985518299a94ea",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialRules": "https://blog.jawaker.com/en/batak-rules/",
+        "focusedOracleAndBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046",
+        "fullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536517396",
+        "fullPreviewAndWebBuildRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511040",
+        "chessSharedEngineRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536510895",
+        "verifiedSha": "a07e1950d245db617743232dd3985518299a94ea",
+        "report": "docs/GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046",
+        "pinnedAcceptanceRunVerifiedSha": "a07e1950d245db617743232dd3985518299a94ea",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)",
+        "configurableRoundLocalRegression": {
+          "testSha": "dae92ece2126a07e36474345bff39e98a0accc09",
+          "result": "3/3 focused GitHub workflow jobs SUCCESS",
+          "url": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46714549502",
+          "covered": "Batak 1/3/5/10-round setting, legacy default five, original GUI restart, real Chromium and Edge full 5- and 3-round HTML matches with save/reload",
+          "disclaimer": "Does not certify Jawaker's proprietary settings list or network multiplayer.",
+          "releaseVerifiedSourceSha": "72f55a32fb8eec6ba692ea42bbd56f3bce668bb6",
+          "releaseGate": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46722812211",
+          "releaseGateResult": "SUCCESS: 1108/1108 npm tests, 50-game standalone HTML published to gh-pages and offline-preview"
+        }
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46536511046"
+    },
+    {
+      "number": 45,
+      "id": "tito",
+      "name": "تيتو",
+      "referenceUrl": "https://blog.jawaker.com/tito-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/tito-rules-en/",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on source SHA 33068729fea6fac7441fd188f329069144dfc5c7: all 11 non-Windows GitHub checks SUCCESS, 1007/1007 npm test, Tito specific 21/21 checks and 500 full seeded matches (3915 rounds, 31320 tricks, 187420 actions, 4853 state restores), real Chromium and Edge two full HTML games each with 13 screen sizes and localStorage, web preview and dependency audit PASS. Explicit exclusion: 100% unpublished Jawaker parity, remote 4-human play, mobile hardware, Windows and competitive scoring policies not independently published. Tito 500/600 buyer-only declaration restriction is locally tested but the publicly available source is not fully explicit about opponent eligibility; do not claim independent source confirmation for this nuance.",
+      "unverifiedMechanics": [
+        "Official public Jawaker Tito text does not unambiguously specify if the opposing partnership can announce special 500/600 projects; current local engine restricts those to buyer's partnership. This detail remains a rule-parity caveat.",
+        "Four-human online play, hosted HTTPS, remote synchronization/reconnect, physical mobile UX, Windows build and undocumented proprietary Jawaker behavior are outside offline acceptance."
+      ],
+      "acceptanceSourceSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/tito-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/tito-rules-en/",
+        "focused500GameOracleAndBothBrowsersRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "sameShaFullRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586783264",
+        "webBuildAndPublishRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776069",
+        "independentChessRegressionRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776109",
+        "browserEvidenceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "verifiedSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+        "report": "docs/GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162",
+        "pinnedAcceptanceRunVerifiedSha": "33068729fea6fac7441fd188f329069144dfc5c7",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46586776162"
+    },
+    {
+      "number": 46,
+      "id": "solitaire",
+      "name": "سوليتير",
+      "referenceUrl": "https://blog.jawaker.com/solitaire-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/solitaire-rules-en/",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB for the existing solo four-minute offline practice, tested source SHA 0908cf9b1e581940b48b49ed4c67b1be1492ee26. 14/14 non-Windows GitHub checks success, 1011/1011 full npm tests passed, focused 500 complete sessions (496 timed out, 4 solved; not 500 wins), 79909 actions, 4494 undos, 2997 JSON state restores, 10750 stock recycles and 271819 legal move comparisons. Two complete timed UI sessions in both real Chromium and Edge, 13 viewport sizes, native localStorage restoration and screenshot evidence. Solitaire card layout overlap fixed. A NEW optional two-seat local human-vs-CPU race is implemented/tested on focused CI SHA 627327406c72 (120 seeded matches, DOM, Chromium and Edge), with a provisional publicly disclosed local score formula; no official move/bonus scoring, real human network opponent, HTTPS or Windows certification. Later local-score no-play exploit fixed: no remaining-time bonus for zero foundation progress, source SHA 9176e43e94a712c7b919ced617769370734228fe; focused game46 Node+Chromium+Edge 3/3 SUCCESS run 46670470904. Full Jawaker parity NOT established.",
+      "unverifiedMechanics": [
+        "Jawaker official Solitaire is timed 2-human score competition. Project now has a LOCAL two-seat human-versus-CPU prototype only, not a real two-human online match or official score parity.",
+        "Jawaker official move-point and time-bonus formula remains undisclosed. LOCAL CPU duel uses a NON-OFFICIAL proxy: 10 points per foundation card, published stock-recycle penalty, plus floor(remainingSeconds * foundationCards / 52) upon early submission. Zero-progress submissions receive zero time bonus; no claim of Jawaker point parity.",
+        "Solitaire Solo 15-minute/level-limited game is a distinct unimplemented variant.",
+        "No remote multiplayer, production HTTPS, cross-device reconnect, Windows, physical mobile UX or exact unpublished Jawaker presentation parity claim."
+      ],
+      "acceptanceSourceSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+      "verifiedAt": "2026-12-01",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/solitaire-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/solitaire-rules-en/",
+        "focusedOracleAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670",
+        "fullRegressionAndAudit": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589602640",
+        "standaloneWebBuildAndPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596772",
+        "independentChessRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596725",
+        "verifiedSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+        "report": "docs/GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md",
+        "localCpuRaceFocusedBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669114392",
+        "localCpuRaceVerifiedSha": "627327406c721b139a72ece4b61a2cdc5c1032f3",
+        "latestRaceUiPolishSourceSha": "5930f7d0298aba379a2d431054cd8350be1e40d6",
+        "latestRaceUiFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46669604420",
+        "latestRaceUiFocusedStatus": "SUCCESS",
+        "localCpuNoPlayFixSourceSha": "9176e43e94a712c7b919ced617769370734228fe",
+        "localCpuNoPlayFixFocused3Job": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46670470904",
+        "localCpuNoPlayFixStatus": "SUCCESS",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670",
+        "pinnedAcceptanceRunVerifiedSha": "0908cf9b1e581940b48b49ed4c67b1be1492ee26",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46589596670"
+    },
+    {
+      "number": 47,
+      "id": "oono-plus",
+      "name": "أونو بلس",
+      "referenceUrl": "https://blog.jawaker.com/oonoplus-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/oonoplus-rules-en/",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB on tested source SHA 9823851dbe164c5c79250b9d556f06aaa4d3e30a; 11/11 non-Windows CI checks SUCCESS, Windows skipped, full npm test 1015/1015 PASS twice, npm run build:web and audited standalone HTML PASS. Jawaker OONO Plus 108-card rule oracle: 500 seeded complete bot games (2 players=166, 3=167, 4=167), 29,456 actions, 469 stacked penalty cases, 7,447 draws, 827 JSON restores, 10/10 focused tests PASS. Real Chromium and Edge completed two 4-seat original HTML games per browser, 13 viewport sizes, 2 native localStorage reloads per game, evidence screenshots reviewed for desktop and mobile, no browser errors. Corrected official Arabic published 2-player draw2 followed by draw4 exception forcing 8, and corrected variable-match-length browser QA fixture. The formerly missing OONO Plus 2/3/4-player visible selector, explicit restart confirmation, native storage restoration, and three full original-HTML games in EACH Chromium and Edge (4, 2, 3 seats) are now VERIFIED on code SHA 21e88ba7321150708f22379dca751eb8e198a076 in successful 3/3-job run 46711092771. Latest all-50 npm test / HTML export is a separate gate. Four-human network mode, official online ranking, matchmaking, hosted HTTPS, device UX, Windows, proprietary pixel parity unverified. fullAccepted=false.",
+      "unverifiedMechanics": [
+        "Jawaker Arabic OONO Plus rules specifically describe a 2-player draw2→draw4 special forcing 8; the public English rules omit that special, so the Arabic primary source is used for this tested local behavior.",
+        "No real 2–4-human online multiplayer, matchmaking, remote synchronization/reconnect, public HTTPS, live ranking, production load/abuse, physical-mobile testing, Windows packaging or 100% unpublished Jawaker rules/design parity is claimed."
+      ],
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/oonoplus-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/oonoplus-rules-en/",
+        "testedGameplaySha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+        "focused500GamesAndBothBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291",
+        "fullRegressionAndAudit": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591469733",
+        "independentChessRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463303",
+        "webBuildAndPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463273",
+        "chromiumScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459377547",
+        "edgeScreenshotsArtifact": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291/artifacts/15459412419",
+        "report": "docs/GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md",
+        "localTwoThreeFourSeatFullBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46711092771",
+        "localTwoThreeFourSeatSourceSha": "21e88ba7321150708f22379dca751eb8e198a076",
+        "localSeatSelectorTests": "3/3 PASS, original app DOM, confirmation/cancel, 108-card conservation, 2-seat persisted reload",
+        "localSeatModeChromium": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation",
+        "localSeatModeEdge": "4,2,3 seats: 3/3 complete HTML matches, 13 viewport checks, reload and independent score validation",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291",
+        "pinnedAcceptanceRunVerifiedSha": "9823851dbe164c5c79250b9d556f06aaa4d3e30a",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46591463291"
+    },
+    {
+      "number": 48,
+      "id": "spider",
+      "name": "سوليتير العنكبوت",
+      "referenceUrl": "https://blog.jawaker.com/spidersolitaire-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/spidersolitaire-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO 10-minute Spider practice only. 500 timed-out seeded sessions and independent eight-foundation win fixture; 12/12 focused tests, Chromium and Edge two complete timed HTML sessions each, 13 screen sizes, 106/106 combined last-3 logic checks on SHA 509b81b2. Full npm regression 1023/1023 PASSED on tested SHA 509b81b2. No competitive score or second player verified. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established. Additional source-pinned late acceptance 2026-12-01 SHA f04ffd7e: 14/14 focused Node, Chromium and Edge all 3/3 successful, two browser-pointer last-move eight-foundation wins per browser from prearranged 104-card legal near-win fixtures. 500 standard random sessions still had zero natural wins; not official parity. New 2026-12-01 game48 natural full-win regression source d21f24fb8b: 16/16 Node and Chromium+Edge 3/3; one original random seed111 won from full opening board by 503 legal pointer actions, saved/reloaded at step260, with 8/8 foundations and exactly one recorded victory. Do not generalize or upgrade fullAccepted. Source 451bdd45: focused Game48 Node 18/18 + Chromium and Edge 3/3 SUCCESS; one natural original deal won, visible-only QA policy survey 256 original deals => only 1 success for that policy. Machine JSON artifact. This is not a game solvability or Jawaker scoring claim.",
+      "unverifiedMechanics": [
+        "Official Arabic vs English stock-deal conflict; follows documented English no-deal-on-empty restriction.",
+        "No official timed scoring formula, opponent comparison, public network or proven Jawaker exact presentation; local ten-minute SOLO practice only.",
+        "An entire genuine originally shuffled timed deal (seed 111) was won with 498 legal card moves plus 5 stock deals from zero initial foundations on Chromium and Edge, verified via 503 pointer actions and a midgame localStorage reload. This is one deterministic example, NOT proof of general randomized solvability, official Jawaker scoring, or skill parity. Previous 500 simplistic-policy runs all timed out; that did not mean those deals were unwinnable."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/spidersolitaire-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/spidersolitaire-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46623489545",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "verifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "report": "docs/GAME48_SPIDER_JAWAKER_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630419477",
+        "fullRepoRegressionStatus": "SUCCESS",
+        "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408745",
+        "fullRegressionTests": 1029,
+        "fullRegressionStatus": "SUCCESS",
+        "combinedLogicTests": 112,
+        "eighthFoundationPointerBrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46672256459",
+        "eighthFoundationPointerBrowserSourceSha": "f04ffd7e7405251e583d4e0abb36357b008d6830",
+        "eighthFoundationPointerBrowserJobs": "3/3 SUCCESS; 14/14 Node; Chromium and Edge two final pointer moves each",
+        "naturalFullSeed111SourceSha": "d21f24fb8b7e57d23b6413567ba93bbead8317d9",
+        "naturalFullSeed111BrowserRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46677061595",
+        "naturalFullSeed111Combined484950": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46677061806",
+        "naturalFullSeed111Result": "One full shuffled 104-card original game, 503 actual UI pointer actions, seed111, 8/8 foundations, Chromium+Edge 3/3 PASS; 16/16 Node PASS",
+        "visiblePolicy256SourceSha": "451bdd456ceb317cadc0e624d3989d969a83498a",
+        "visiblePolicy256All3Green": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46679006718",
+        "visiblePolicy256Combined484950": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46679006413",
+        "visiblePolicy256Artifact": "game48-spider-visible-policy-seed256",
+        "visiblePolicy256Summary": "1 of 256 consecutive PRNG seeds won by a simple face-up-only QA policy (111), 134280 actions, 134306 masked decision checks, histogram [32,54,67,67,29,2,4,0,1]. It is NOT a solvability rate or official score parity.",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
+    },
+    {
+      "number": 49,
+      "id": "snakes",
+      "name": "الحية والسلم",
+      "referenceUrl": "https://blog.jawaker.com/snakes-ladders-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/snakes-ladders-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means LOCAL Jawaker-inspired 2/4 seat training against bots, with experimental layout and strictly limited rule-parity claim. 500 full seeded matches/32,834 rolls/2,634 power actions and 16/16 initial focused tests; two completed 2/4-seat HTML games on each Chromium/Edge with 13 screen sizes, combined 106/106 checks on initial source SHA 509b81b2. Full npm regression 1023/1023 PASSED on tested SHA 509b81b2. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established.",
+      "unverifiedMechanics": [
+        "Experimental snake/ladders/obstacle/power tile positions have NOT been verified against proprietary Jawaker map.",
+        "Jawaker-practice UI now automatically draws the first player on every new 2/4-seat match, seat-count change and restart (focused 3/3 CI on SHA 6b77e1df); classic extra still starts seat 0. Exact official dice tie resolution remains unverified and direct engine legacy no-draw fixtures remain supported.",
+        "Reverse semantic, five-space trap penalty, and exact-100 finish condition are local assumptions without published detailed Jawaker validation.",
+        "Public real-human network, HTTPS, production UX and hosted multiplayer parity remains unverified."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/snakes-ladders-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/snakes-ladders-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46625435585",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "verifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "report": "docs/GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630419477",
+        "fullRepoRegressionStatus": "SUCCESS",
+        "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408745",
+        "fullRegressionTests": 1029,
+        "fullRegressionStatus": "SUCCESS",
+        "combinedLogicTests": 112,
+        "focusedDiceDrawAndBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46667124163",
+        "automaticPracticeUIDiceSha": "6b77e1df8a8cab1c7731842727ec0913a84df6dd",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
+    },
+    {
+      "number": 50,
+      "id": "mines",
+      "name": "كاسحة الألغام",
+      "referenceUrl": "https://blog.jawaker.com/minesweeper-rules/",
+      "status": "FINAL_ACCEPTED_OFFLINE_WEB",
+      "checks": {
+        "officialRulesSource": true,
+        "independentRulesOracle": true,
+        "realBotWebOnChromiumAndEdge": true,
+        "fourHumanCompleteMatchStaging": false,
+        "oneToThreeHumanMixedMatchesStaging": false,
+        "stagingRebootReconnect": false,
+        "secureHostedHttpsPublic": false,
+        "externalNetworkFourClients": false,
+        "productionAbuseAndLoadQA": false,
+        "finalHumanUXSignoff": false
+      },
+      "fullAccepted": false,
+      "requiredGates": [
+        "officialRulesSource",
+        "independentRulesOracle",
+        "realBotWebOnChromiumAndEdge"
+      ],
+      "offlineAccepted": true,
+      "englishReferenceUrl": "https://blog.jawaker.com/en/minesweeper-rules-en/",
+      "verifiedAt": "2026-12-01",
+      "acceptanceSourceSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+      "reviewNotes": "FINAL_ACCEPTED_OFFLINE_WEB means SOLO five-minute Minesweeper training only. 500 complete independent sessions (250 timeouts/250 life exits), 14/14 focused tests; two real completed 5-minute HTML sessions per Chromium/Edge, 13 screen sizes, earlier combined 106/106 on SHA 509b81b2. This is NOT Jawaker's two-player shared-grid competitor and full npm regression PASSED 1023/1023. Latest 2026-12-01 scoped offline web QA on SHA 703c15c7: combined 112/112 Node tests PASS, full 1029/1029 npm tests PASS, Chromium/Edge and HTML preview SUCCESS. Jawaker full parity still NOT established. A separate experimental two-seat CPU mode was source-pinned at SHA a8d1420, with identical 40 mine coordinates and initial opening per seat; game50 focused 3/3 CI SUCCESS, 23/23 targeted tests, 250 seeded matches, real human/CPU moves and score on Chromium+Edge. This does NOT establish online client privacy or exact Jawaker tie/board-opening rules.",
+      "unverifiedMechanics": [
+        "A local two-seat CPU simulation now exists with identical 25x10 40-mine maps and independently scored boards, alongside legacy solo five-minute practice. It is NOT the official two-real-human synchronized Jawaker game.",
+        "Actual Jawaker initial exposed opening location and whether its initial safe squares score points, tie resolution, and exact premature match-completion timing are not verified via direct application comparison.",
+        "The bot is deliberately basic and does not implement actual remote human gameplay; shared secrets live on a single local client, which is not safe as a network authority.",
+        "Hosted HTTPS, separate real human sessions, cheat-proof hidden board, public ranking, physical mobile device UX and all full acceptance gates are deferred."
+      ],
+      "evidence": {
+        "officialArabic": "https://blog.jawaker.com/minesweeper-rules/",
+        "officialEnglish": "https://blog.jawaker.com/en/minesweeper-rules-en/",
+        "focusedIndividualRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46625936887",
+        "latestAggregateRulesAndChromiumEdge": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "verifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "report": "docs/GAME50_MINES_JAWAKER_OFFLINE_AUDIT_20261201.md",
+        "fullRepoRegression": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630419477",
+        "fullRepoRegressionStatus": "SUCCESS",
+        "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408745",
+        "fullRegressionTests": 1029,
+        "fullRegressionStatus": "SUCCESS",
+        "combinedLogicTests": 112,
+        "duelFocusedRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46664156946",
+        "duelVerifiedSha": "a8d1420952cc02feb5c2ff5ebf5328f1722d799a",
+        "duelFocusedTests": 23,
+        "duelSeededMatches": 250,
+        "duelBrowsers": "Chromium and Edge: two real HTML sessions per browser, 13 viewport sizes, scoring move + bot action",
+        "duelAcceptanceScope": "LOCAL_TWO_SEAT_CPU_PROTOTYPE_TESTED; not Jawaker multiplayer parity",
+        "pinnedAcceptanceRunVerified": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781",
+        "pinnedAcceptanceRunVerifiedSha": "703c15c7b0a4768580028068c54be47b3c1e1adc",
+        "pinnedAcceptanceResult": "SUCCESS (checked via GitHub Actions API, 2026-12-01)"
+      },
+      "acceptanceWorkflow": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46630408781"
+    }
+  ],
+  "decisionDate": "2026-11-30"
+}

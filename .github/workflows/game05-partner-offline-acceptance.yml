@@ -1,0 +1,121 @@
+name: Game 05 - Jawaker Trix Complex Partnership Offline Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
+      - 'src/app.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'src/views/**'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/game05_partner_offline_browser_gate.py'
+      - 'scripts/qa/game05_partner_nonzero_doubling_browser_gate.py'
+      - 'scripts/qa/resume_flow.py'
+      - 'test/game05-trix-complex-partner-*.test.cjs'
+      - 'test/trix-complex-original-app-draw-record-regression.test.cjs'
+      - '.github/workflows/game05-partner-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/resume_flow.py'
+      - 'scripts/qa/game05_partner_nonzero_doubling_browser_gate.py'
+      - '.github/workflows/game05-partner-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game05-partner-current-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  jawaker-rule-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run 500 independent partnership matches and three result edge cases
+        run: node --test test/game05-trix-complex-partner-500-seeded-independent-oracle.test.cjs
+      - name: Run original app partner tie and win UI regressions
+        run: node --test test/trix-complex-original-app-draw-record-regression.test.cjs
+      - name: Build offline standalone Web package from CURRENT source
+        run: npm run build:web
+      - name: Verify rendered game05 variant and rules flow are embedded
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          for(const needle of ['trix-complex-partner','closedDoubling','pendingDoubles',
+                  'data-active-game','score-team','game-toolbar'])
+            assert.ok(html.includes(needle),'offline bundle missing '+needle);
+          assert.ok(!/<script\s+[^>]*src\s*=/.test(html));
+          console.log('PASS: Game05 executable standalone HTML built from latest source');
+          NODE
+  chromium-offline-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build current offline HTML
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Chromium and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Four entire partner matches, reverse contract, 13 widths and real reload
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game05_partner_offline_browser_gate.py
+      - name: Nonempty secret doubled King, reload and independent 13-trick partner oracle
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
+      - name: Upload actual Game05 browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game05-partner-chromium-ui
+          path: qa-evidence/trix-05/*.png
+          if-no-files-found: warn
+  edge-offline-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build current offline HTML
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Microsoft Edge
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Four entire partner matches, reverse contract, 13 widths and real reload
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game05_partner_offline_browser_gate.py
+      - name: Nonempty secret doubled King, reload and independent 13-trick partner oracle
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game05_partner_nonzero_doubling_browser_gate.py
+      - name: Upload actual Game05 Edge screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game05-partner-edge-ui
+          path: qa-evidence/trix-05/*.png
+          if-no-files-found: warn

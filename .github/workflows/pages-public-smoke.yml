@@ -1,0 +1,32 @@
+name: Verify Actual Public GitHub Pages HTTPS
+
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'scripts/qa/pages_public_smoke.cjs'
+      - 'test/pages-live-smoke.test.cjs'
+      - '.github/workflows/pages-public-smoke.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  public-pages-https:
+    name: Verify real Pages GET and exact HTML blob SHA
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Unit test Pages verifier (SHA, 404 and stale cache rejection)
+        run: node --test test/pages-live-smoke.test.cjs
+      - name: Fetch PUBLIC site and compare exact bytes to gh-pages/index.html
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_URL: https://ibraheemodeh.github.io/fattet-l3bet/
+        run: node scripts/qa/pages_public_smoke.cjs

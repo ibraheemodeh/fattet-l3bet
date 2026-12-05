@@ -1,19 +1,19 @@
 (function(root){
 'use strict';const C=root.Cards||(typeof require==='function'?require('./cards'):null),colors=['red','yellow','green','blue'],names={red:'أحمر',yellow:'أصفر',green:'أخضر',blue:'أزرق'},labels={skip:'تخطي',reverse:'اعكس',draw2:'+2',wild:'اختار لونًا',draw4:'+4'};
 function deck(){let n=0,d=[];for(const color of colors){d.push({id:'u'+n++,color,value:'0'});for(const value of [...Array.from({length:9},(_,i)=>String(i+1)),'skip','reverse','draw2'])for(let i=0;i<2;i++)d.push({id:'u'+n++,color,value});}for(const value of ['wild','draw4'])for(let i=0;i<4;i++)d.push({id:'u'+n++,color:'wild',value});return d;}
-function create(o={}){const d=C.shuffle(deck(),o.rand),hands=Array.from({length:4},()=>d.splice(0,7));const top=d.splice(d.findIndex(c=>/^\d$/.test(c.value)),1)[0];return {kind:'oono',variant:o.variant||'oono',phase:'play',turn:0,hands,stock:d,discard:[top],color:top.color,direction:1,debt:0,drawn:null,announced:false,vulnerable:null,moves:0,dry:0,scores:[0,0,0,0]};}
+function create(o={}){const d=C.shuffle(deck(),o.rand),hands=Array.from({length:Math.max(2,Math.min(4,Number.isInteger(o.players)?o.players:4))},()=>d.splice(0,7));const top=d.splice(d.findIndex(c=>c.color!=='wild'),1)[0];const dealer=Math.floor((o.rand||Math.random)()*hands.length);return {kind:'oono',variant:o.variant||'oono',phase:'play',dealer,turn:(dealer+1)%hands.length,hands,stock:d,discard:[top],color:top.color,direction:1,debt:0,drawn:null,announced:false,vulnerable:null,moves:0,dry:0,scores:hands.map(()=>0)};}
 function take(s,p,n){let drawn=[];while(n--){if(!s.stock.length&&s.discard.length>1){const top=s.discard.pop();s.stock=C.shuffle(s.discard);s.discard=[top];}if(!s.stock.length)break;drawn.push(s.stock.pop());}s.hands[p].push(...drawn);return drawn;}
 function legal(s,p=s.turn){if(s.phase!=='play'||s.turn!==p)return [];const top=s.discard.at(-1);return s.hands[p].filter(c=>{
- if(s.debt)return s.variant==='oono-plus'&&c.value===top.value&&['draw2','draw4'].includes(c.value);
- if(s.drawn&&c.id!==s.drawn)return false;
+ if(s.debt)return s.variant==='oono-plus'&&((c.value==='draw2'&&top.value==='draw2')||(c.value==='draw4'&&['draw2','draw4'].includes(top.value)));
  if(c.value==='draw4'&&s.hands[p].some(x=>x.color===s.color))return false;
+ if(s.drawn&&c.id!==s.drawn)return false;
  return c.color==='wild'||c.color===s.color||c.value===top.value;
  }).map(c=>c.id);}
-function advance(s,skip=0){s.turn=(s.turn+s.direction*(skip+1)+8)%4;s.drawn=null;s.announced=false;s.moves++;return s;}
-function finish(s,p){if(s.debt){take(s,(p+s.direction+4)%4,s.debt);s.debt=0;}s.scores=s.hands.map(h=>h.reduce((n,c)=>n+(/^\d$/.test(c.value)?+c.value:c.color==='wild'?50:20),0));s.phase='over';s.winners=p===null?[]:[p];s.draw=p===null;return s;}
+function advance(s,skip=0){s.turn=(s.turn+s.direction*(skip+1)+s.hands.length*2)%s.hands.length;s.drawn=null;s.announced=false;s.moves++;return s;}
+function finish(s,p){if(s.debt&&p!==null){take(s,(p+s.direction+s.hands.length)%s.hands.length,s.debt);s.debt=0;}s.scores=s.hands.map(h=>h.reduce((n,c)=>n+(/^\d$/.test(c.value)?+c.value:c.color==='wild'?50:20),0));s.phase='over';s.winners=p===null?[]:[p];s.draw=p===null;return s;}
 function play(s,p,id,color){if(!legal(s,p).includes(id))throw Error('طابق اللون أو القيمة');const c=s.hands[p].find(c=>c.id===id);if(c.color==='wild'&&!color){s.phase='color';s.pending=id;return s;}if(c.color==='wild'&&!colors.includes(color))throw Error('اختار لونًا صحيحًا');s.vulnerable=null;const wasTwo=s.hands[p].length===2;const announced=s.announced;s.hands[p]=s.hands[p].filter(c=>c.id!==id);s.discard.push(c);s.color=c.color==='wild'?color:c.color;s.dry=0;let skip=0;
- if(c.value==='reverse')s.direction*=-1;if(c.value==='skip')skip=1;
- if(c.value==='draw2'||c.value==='draw4'){s.debt+=c.value==='draw2'?2:4;if(s.variant!=='oono-plus'){take(s,(p+s.direction+4)%4,s.debt);s.debt=0;skip=1;}}
+ if(c.value==='reverse'){s.direction*=-1;if(s.hands.length===2)skip=1;}if(c.value==='skip')skip=1;
+ if(c.value==='draw2'||c.value==='draw4'){const twoSeatBonus=s.variant==='oono-plus'&&s.hands.length===2&&c.value==='draw4'&&s.debt===2&&s.discard.at(-2)?.value==='draw2'?2:0;s.debt+=(c.value==='draw2'?2:4)+twoSeatBonus;if(s.variant!=='oono-plus'){take(s,(p+s.direction+s.hands.length)%s.hands.length,s.debt);s.debt=0;skip=1;}}
  if(!s.hands[p].length)return finish(s,p);if(wasTwo&&!announced)s.vulnerable=p;return advance(s,skip);
 }
 function draw(s,p){if(s.phase!=='play'||s.turn!==p||s.drawn)throw Error('ليس وقت السحب');s.vulnerable=null;if(s.debt){take(s,p,s.debt);s.debt=0;return advance(s);}const drawn=take(s,p,1);if(!drawn.length){s.dry++;if(s.dry>=4)return finish(s,null);return advance(s);}s.drawn=drawn[0].id;if(!legal(s,p).length)return advance(s);return s;}

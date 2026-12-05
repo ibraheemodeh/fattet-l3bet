@@ -1,0 +1,137 @@
+name: Game 04 - Current HTML Trix Complex Rules and Browsers
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
+      - 'src/app.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/trix_latest_html_browser_gate.py'
+      - 'scripts/qa/trix_real_doubling_browser_gate.py'
+      - 'scripts/qa/resume_flow.py'
+      - 'test/trix-complex-*.test.cjs'
+      - '.github/workflows/game04-trix-complex-current-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'src/catalog.js'
+      - 'src/app.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/trix_latest_html_browser_gate.py'
+      - 'scripts/qa/trix_real_doubling_browser_gate.py'
+      - 'scripts/qa/resume_flow.py'
+      - 'test/trix-complex-*.test.cjs'
+      - '.github/workflows/game04-trix-complex-current-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game04-trix-current-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 independent full Trix Complex matches and official scoring regressions
+        run: >-
+          node --test
+          test/trix-complex-50-seeded-independent-trick-oracle.test.cjs
+          test/trix-complex-draw-outcome-regression.test.cjs
+          test/trix-complex-doubling-score-oracle.test.cjs
+          test/trix-complex-closed-doubling-2025-regression.test.cjs
+          test/trix-complex-owner-review-ui-20261205.test.cjs
+      - run: npm run build:web
+      - name: Require complete, self-contained current HTML bundle
+        run: |
+          node - <<'NODE'
+          const fs = require('node:fs');
+          const assert = require('node:assert/strict');
+          const html = fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          assert.match(html, /pendingDoubles/);
+          assert.doesNotMatch(html, /<script[^>]+src=/);
+          assert.doesNotMatch(html, /<link[^>]+href=/);
+          console.log('Current HTML bundle contains Trix rules and no external JS/CSS');
+          NODE
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Current HTML four full matches, 13 widths and save/resume (Chromium)
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+          QA_BROWSER: chromium
+        run: python scripts/qa/trix_latest_html_browser_gate.py
+      - name: Hidden H13 double, reload, reveal and full contract scoring (Chromium)
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+          QA_BROWSER: chromium
+        run: python scripts/qa/trix_real_doubling_browser_gate.py
+      - name: Upload current-build Chromium game screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-game04-chromium-ui
+          path: qa-evidence/trix-04/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Current HTML four full matches, 13 widths and save/resume (Edge)
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+          QA_BROWSER: edge
+        run: python scripts/qa/trix_latest_html_browser_gate.py
+      - name: Hidden H13 double, reload, reveal and full contract scoring (Edge)
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+          QA_BROWSER: edge
+        run: python scripts/qa/trix_real_doubling_browser_gate.py
+      - name: Upload current-build Edge game screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: current-game04-edge-ui
+          path: qa-evidence/trix-04/*.png
+          if-no-files-found: warn

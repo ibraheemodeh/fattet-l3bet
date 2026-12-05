@@ -1,0 +1,12 @@
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production PORT=8787 HOST=0.0.0.0 ROOMS_FILE=/app/var/rooms.json
+COPY server/ ./server/
+COPY multiplayer/ ./multiplayer/
+COPY src/engines/ ./src/engines/
+RUN mkdir -p /app/var && chown -R node:node /app/var
+USER node
+EXPOSE 8787
+HEALTHCHECK --interval=30s --timeout=5s --start-period=5s --retries=3 \
+  CMD node -e "fetch('http://127.0.0.1:8787/api/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"
+CMD ["node","server/multiplayer.cjs"]

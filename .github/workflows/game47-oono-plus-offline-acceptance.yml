@@ -1,0 +1,86 @@
+name: Game 47 - Jawaker OONO Plus Offline Rules and All Seat Counts
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/oono.js'
+      - 'src/app.js'
+      - 'test/game47-oono-plus-*.test.cjs'
+      - 'scripts/qa/game47_oono_plus_offline_browser_gate.py'
+      - '.github/workflows/game47-oono-plus-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game47-oono-plus-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 complete seeded OONO Plus matches, independent 108-card and score oracle
+        run: node --test test/game47-oono-plus-500-seeded-independent-oracle.test.cjs test/jawaker-oono-plus-debt-regression.test.cjs test/oono-plus-stacking.test.cjs
+      - name: Verify actual app 2/3/4-seat selector, confirmation and save/resume
+        run: node --test test/game47-oono-plus-player-selector-ui.test.cjs
+      - run: npm run build:web
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Two complete OONO Plus HTML matches, 13 screens and native localStorage (Chromium)
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game47_oono_plus_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game47-oono-plus-chromium
+          path: qa-evidence/oono-plus-47/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Two complete OONO Plus HTML matches, 13 screens and native localStorage (Edge)
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game47_oono_plus_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game47-oono-plus-edge
+          path: qa-evidence/oono-plus-47/*.png
+          if-no-files-found: warn

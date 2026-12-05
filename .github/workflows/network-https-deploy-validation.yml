@@ -1,0 +1,22 @@
+name: Network Public HTTPS Deployment - Configuration Gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tls-configuration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      SITE_DOMAIN: example.org
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify HTTPS-only Docker compose is valid
+        run: docker compose -f compose.network-https.yml config --quiet
+      - name: Validate Caddy reverse-proxy config parses with configured hostname
+        run: |
+          docker run --rm -e SITE_DOMAIN=example.org \
+            -v "${PWD}/deploy/Caddyfile.network:/etc/caddy/Caddyfile:ro" \
+            caddy:2.10-alpine caddy validate --config /etc/caddy/Caddyfile --adapter caddyfile
+      - name: Build non-root room server image
+        run: docker build -f Dockerfile.network -t fattet-network:tls-qa .

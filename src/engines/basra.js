@@ -29,7 +29,7 @@ function scoreRound(s){
  if(s.table.length){s.captured[s.lastCapture??s.dealer].push(...s.table);s.table=[];}
  const delta=s.captured.map((pile,p)=>s.basras[p]*10+pile.reduce((n,c)=>n+(c.r===14||c.r===11?1:c.r===2&&c.s==='C'?2:c.r===10&&c.s==='D'?3:0),0));
  const major=s.captured.findIndex(h=>h.length>=27);
- if(major<0)s.carry+=30;else{delta[major]+=30+s.carry;s.carry=0;}
+ if(major<0){s.carry+=30;delta.fill(0);}else{delta[major]+=30+s.carry;s.carry=0;}
  s.scores=s.scores.map((v,p)=>v+delta[p]);s.history.push({round:s.round,delta,cards:s.captured.map(h=>h.length),basras:[...s.basras],carry:s.carry});
  s.phase=Math.max(...s.scores)>=s.target&&s.scores[0]!==s.scores[1]?'over':'roundEnd';if(s.phase==='over')s.winners=[s.scores[0]>s.scores[1]?0:1];return s;
 }
@@ -41,7 +41,7 @@ function play(s,p,id){
  s.lastMove={p,card,picked,basra};s.turn=1-p;
  if(s.hands.every(h=>!h.length)){if(s.stock.length)s.hands=[s.stock.splice(0,4),s.stock.splice(0,4)];else return scoreRound(s);}return s;
 }
-function next(s){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=1-s.dealer;return deal(s);}
+function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');s.dealer=1-s.dealer;return deal(s,rand);}
 function bot(s){if(s.phase!=='play')return s;const p=s.turn;const hand=[...s.hands[p]].sort((a,b)=>capture(s.table,b).length-capture(s.table,a).length||Number(sweep(a))-Number(sweep(b)));return play(s,p,hand[0].id);}
 const api={create,deal,capture,legal,play,next,bot,scoreRound};root.Basra=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

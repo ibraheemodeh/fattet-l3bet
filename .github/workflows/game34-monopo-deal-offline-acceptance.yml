@@ -1,0 +1,80 @@
+name: Game 34 - Jawaker Monopo Deal 4-Seat Independent Offline Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - test/game34-monopo-deal-500-seeded-independent-oracle.test.cjs
+      - scripts/qa/game34_monopo_deal_offline_browser_gate.py
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 complete Jawaker Monopo Deal 106-card seeded matches
+        run: node --test test/game34-monopo-deal-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      - name: Complete regression tests for prior accepted games
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium Monopo Deal complete original GUI matches and 13 viewports
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game34_monopo_deal_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game34-monopo-deal-chromium
+          path: qa-evidence/monopo-deal-34/*.png
+          if-no-files-found: error
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real Edge Monopo Deal complete original GUI matches and 13 viewports
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game34_monopo_deal_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game34-monopo-deal-edge
+          path: qa-evidence/monopo-deal-34/*.png
+          if-no-files-found: error
