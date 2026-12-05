@@ -8546,10 +8546,15 @@ function restoreData(raw){
    if(decision.tiePending){delete repaired.draw;delete repaired.winners;}
    if(Individual.validSaved(repaired)){
     clean.active={...clean.active,state:repaired,...(decision.tiePending?{recorded:false}:{})};
+    // Legacy 400 draws were stored without a provisional flag. If a saved
+    // final draw re-opens for the owner-approved extra scored hand, remove its
+    // stale terminal record so the match is not counted twice. If the new
+    // scoring rule instead establishes a winner, repair that old record too.
+    const sameLegacyMatch=record=>record.id==='400'&&record.key===clean.active.key;
     clean.records=decision.tiePending
-      ?clean.records.filter(record=>!(record.id==='400'&&record.key===clean.active.key&&record.provisional===true))
+      ?clean.records.filter(record=>!sameLegacyMatch(record))
       :clean.records.map(record=>{
-        if(record.id!=='400'||record.key!==clean.active.key||record.provisional!==true)return record;
+        if(!sameLegacyMatch(record))return record;
         const {provisional,...rest}=record;
         return {...rest,draw:false,won:decision.winners.includes(0)};
        });
