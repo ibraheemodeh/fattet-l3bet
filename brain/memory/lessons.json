@@ -310,6 +310,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509005896",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-019",
+      "stage": "save",
+      "severity": "P1",
+      "signature": "shared-fisher-yates-invalid-random-loses-playing-cards",
+      "failure": "خلط الأوراق المشترك كان يقبل RNG يخرج 1 أو NaN؛ نتيجة Fisher–Yates اختارت مؤشرًا خارج حدود المجموعة مما يولّد خانات فارغة وأوراقًا مفقودة في مباريات تعتمد على 52 ورقة.",
+      "rootCause": "الفهرس j=Math.floor(rand()*(i+1)) كان يُحسب من قيمة مولّد عشوائية غير محدودة بنطاق [0,1)، دون رفض القيم النصية أو اللامحدودة.",
+      "prevention": "تحقق من نوع كل قيمة عشوائية وحدودها قبل استخدامها في تبديل Fisher–Yates، واحتفظ بنسخة المدخل دون تعديل، واختبر 250 توزيعًا مستقلًا يحافظ كل منها على هويات 52 ورقة.",
+      "reuseCheck": "هل يمكن لقيمة 1 أو NaN أو قيمة نصية أن تخلق أوراقًا مفقودة أو مكررة في مسار خلط مشترك؟ وهل يحافظ الخلط الصحيح على هويات كل الأوراق؟",
+      "testPath": "test/shared-card-shuffle-rng-integrity.test.cjs",
+      "fixSha": "4001857e47a85167f769788b2268840577ddc492",
+      "verified": {
+        "sourceSha": "11fc8210e7503ef2c18b38f6f299b211f6bd41a6",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509613687",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
