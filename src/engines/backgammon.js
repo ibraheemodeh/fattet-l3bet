@@ -1,6 +1,9 @@
 (function(root){'use strict';
 // Each point is a bottom-to-top stack. Mixed stacks preserve pinned men.
 const clone=s=>({...s,points:s.points.map(a=>a.slice()),bar:[...s.bar],off:[...s.off],released:[...s.released]});
+// Every roll must be an integer 1..6. Validate all injected/random values
+// before changing match state, including the initial starter draw.
+function die(rand){if(typeof rand!=='function')throw Error('مولد النرد غير صالح');const value=rand();if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة النرد العشوائية غير صالحة');return 1+Math.floor(value*6);}
 function index(s,p,progress){return s.variant==='tawla31'?(progress+p*12)%24:p===0?progress:23-progress;}
 function progress(s,p,i){return s.variant==='tawla31'?(i-p*12+24)%24:p===0?i:23-i;}
 function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phase:'roll',turn:0,points:Array.from({length:24},()=>[]),bar:[0,0],off:[0,0],released:[false,false],dice:[],remaining:[],moves:0,last:null,stalled:0};for(let p=0;p<2;p++)for(const [r,n] of s.variant==='shesh'?[[0,2],[11,5],[16,3],[18,5]]:[[0,15]])s.points[index(s,p,r)].push(...Array(n).fill(p));if(['shesh','mahbooseh','tawla31'].includes(s.variant)){
@@ -8,7 +11,7 @@ function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phas
  s.openingRolls=[];
  let chosen=false;
  for(let attempt=0;attempt<128;attempt++){
-  const pair=[1+Math.floor(rng()*6),1+Math.floor(rng()*6)];
+  const pair=[die(rng),die(rng)];
   s.openingRolls.push(pair);
   if(pair[0]!==pair[1]){s.turn=pair[0]>pair[1]?0:1;chosen=true;break;}
  }
@@ -25,7 +28,7 @@ function sequences(s,p,dice){if(!dice.length)return [[]];let out=[];for(const d 
 function legal(s,p=s.turn){if(p!==s.turn||s.phase!=='move')return [];let seq=sequences(s,p,s.remaining),n=Math.max(...seq.map(a=>a.length));seq=seq.filter(a=>a.length===n);if(n===1&&new Set(s.remaining).size>1){const high=Math.max(...seq.map(a=>a[0].die));seq=seq.filter(a=>a[0].die===high);}const seen=new Set();return seq.filter(a=>a.length).map(a=>a[0]).filter(m=>{const k=JSON.stringify(m);if(seen.has(k))return false;seen.add(k);return true;});}
 function finishTurn(s){s.turn=1-s.turn;s.phase='roll';s.remaining=[];return s;}
 function check(s,p){if(s.off[p]===15){s.phase='over';s.winners=[p];s.pointsWon=s.off[1-p]?1:2;return true;}if(s.variant==='mahbooseh'){const q=1-p,a=s.points[index(s,q,0)];if(a.length>=2&&a[0]===q&&a.filter(x=>x===q).length===1&&a.at(-1)===p){s.phase='over';s.winners=[p];s.pointsWon=2;s.heldStart=q;return true;}}return false;}
-function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error('ليس وقت رمي النرد');s.dice=[1+Math.floor(rand()*6),1+Math.floor(rand()*6)];s.remaining=s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();s.phase='move';s.last=null;if(!legal(s).length){s.stalled++;finishTurn(s);if(s.stalled>=200){s.phase='over';s.draw=true;s.winners=[];}}else s.stalled=0;return s;}
+function roll(s,p,rand=Math.random){if(s.turn!==p||s.phase!=='roll')throw Error('ليس وقت رمي النرد');const pair=[die(rand),die(rand)];s.dice=pair;s.remaining=s.dice[0]===s.dice[1]?Array(4).fill(s.dice[0]):s.dice.slice();s.phase='move';s.last=null;if(!legal(s).length){s.stalled++;finishTurn(s);if(s.stalled>=200){s.phase='over';s.draw=true;s.winners=[];}}else s.stalled=0;return s;}
 function choices(s,p=s.turn){if(p!==s.turn)return [];if(s.phase==='roll')return [{id:'roll',label:'ارمِ النرد'}];return legal(s,p).map(m=>({...m,id:[m.from,m.to,m.die].join(':'),label:(m.from===-1?'أدخل من البار':'نقطة '+(m.from+1))+' ← '+(m.to===24?'إخراج':'نقطة '+(m.to+1))+' · نرد '+m.die}));}
 function act(s,p,id){if(id==='roll')return roll(s,p);const m=choices(s,p).find(x=>x.id===id);if(!m)throw Error('استخدم أكبر عدد ممكن من النرد');apply(s,p,m);s.remaining.splice(s.remaining.indexOf(m.die),1);s.moves++;s.last=m;if(!check(s,p)&&(!s.remaining.length||!legal(s).length))finishTurn(s);return s;}
 function bot(s){if(s.phase==='roll')return roll(s,s.turn);const p=s.turn,opts=choices(s),score=m=>{const a=m.to===24?[]:s.points[m.to];return (m.to===24?35:0)+(a.length===1&&a[0]!==p?25:0)+(a.at(-1)===p?4:0)+(m.from===-1?40:0)+(m.from>=0&&s.points[m.from].length===2?-3:0)+Math.random()*3;};return act(s,p,opts.sort((a,b)=>score(b)-score(a))[0].id);}
