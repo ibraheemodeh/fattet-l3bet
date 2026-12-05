@@ -119,8 +119,15 @@ function validSaved(s){
  const decision=decideWinner(s);
  if(s.phase==='over'){
   if(!decision.end||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(decision.winners))return false;
-  if(!!s.draw!==decision.draw)return false;
- }else if(decision.end||(decision.tiePending&&!s.tieBreakAfter))return false;
+  // A finished match must persist a boolean, not an omitted or stringified
+  // value that coincidentally has the same truthiness.
+  if(typeof s.draw!=='boolean'||s.draw!==decision.draw)return false;
+ }else{
+  // Winner and draw flags must never appear in an unfinished saved round.
+  // Reject contradictory metadata instead of restoring a forged result.
+  if(Object.prototype.hasOwnProperty.call(s,'winners')||Object.prototype.hasOwnProperty.call(s,'draw'))return false;
+  if(decision.end||(decision.tiePending&&!s.tieBreakAfter))return false;
+ }
  return true;
  }catch{return false;}
 }
