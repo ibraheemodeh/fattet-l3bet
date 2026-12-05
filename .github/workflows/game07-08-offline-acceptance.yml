@@ -10,8 +10,14 @@ on:
       - 'src/engines/trix.js'
       - 'scripts/bundle.cjs'
       - 'scripts/qa/game07_trix_solo_*.py'
+      - 'scripts/qa/resume_flow.py'
       - 'test/game07-trix-solo-*.test.cjs'
       - 'test/trix-doubling-public-dom-visibility.test.cjs'
+      - '.github/workflows/game07-08-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/resume_flow.py'
       - '.github/workflows/game07-08-offline-acceptance.yml'
   workflow_dispatch:
 concurrency:
