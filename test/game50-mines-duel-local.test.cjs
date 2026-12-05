@@ -220,3 +220,29 @@ test('Game50 duel: timeout settles without drawing RNG, and terminal bot calls a
  assert.equal(JSON.stringify(s),terminal);
  oracle(s);
 });
+
+test('Game50 duel: invalid seat or cell actions never advance clock, including past the deadline',()=>{
+ const invalidCells=[undefined,null,-1,250,1.5,Number.NaN,'42'];
+ const actions=['open','flag','chord'];
+ for(const action of actions){
+  const s=D.create({now:START,rand:seeded(900+actions.indexOf(action))});
+  const validCell=action==='chord'?s.boards[0].cells.findIndex(c=>c.open&&c.n>0):s.boards[0].cells.findIndex(c=>!c.open&&!c.flag);
+  assert.ok(validCell>=0);
+  const before=JSON.stringify(s);
+  for(const seat of [-1,2,null,'0',Number.NaN]){
+   D[action](s,seat,validCell,START+300000);
+   assert.equal(JSON.stringify(s),before,action+' invalid seat='+seat);
+  }
+  for(const cell of invalidCells){
+   D[action](s,0,cell,START+300000);
+   assert.equal(JSON.stringify(s),before,action+' invalid cell='+cell);
+  }
+  // A valid action at the deadline still finalizes the match without
+  // revealing a mine, awarding points, or consuming a flag.
+  D[action](s,0,validCell,START+300000);
+  assert.equal(s.phase,'over',action+' must settle expired clock on valid action');
+  assert.equal(s.timeRemaining,0);
+  assert.deepEqual(s.boards.map(x=>x.reason),['timeout','timeout']);
+  oracle(s);
+ }
+});

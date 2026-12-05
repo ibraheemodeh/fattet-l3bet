@@ -91,8 +91,10 @@ function stop(s,p,reason,now){
  return decide(sync(s));
 }
 function open(s,p,i,now=Date.now()){
- tick(s,now);
+ // Ignore invalid client actions before touching the persisted match clock.
  if(s.phase!=='play'||![0,1].includes(p)||!Number.isInteger(i)||i<0||i>=LENGTH)return s;
+ tick(s,now);
+ if(s.phase!=='play')return s;
  const player=s.boards[p],cells=player.cells,c=cells[i];
  if(player.done||c.open||c.flag)return s;
  if(c.mine){
@@ -108,15 +110,17 @@ function open(s,p,i,now=Date.now()){
  return decide(sync(s));
 }
 function flag(s,p,i,now=Date.now()){
- tick(s,now);
  if(s.phase!=='play'||![0,1].includes(p)||!Number.isInteger(i)||i<0||i>=LENGTH)return s;
+ tick(s,now);
+ if(s.phase!=='play')return s;
  const player=s.boards[p],c=player.cells[i];
  if(!player.done&&!c.open)c.flag=!c.flag;
  return sync(s);
 }
 function chord(s,p,i,now=Date.now()){
- tick(s,now);
  if(s.phase!=='play'||![0,1].includes(p)||!Number.isInteger(i)||i<0||i>=LENGTH)return s;
+ tick(s,now);
+ if(s.phase!=='play')return s;
  const player=s.boards[p],c=player.cells[i];
  if(player.done||!c.open||c.mine||!c.n)return s;
  const around=adjacent(i);
