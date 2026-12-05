@@ -112,3 +112,42 @@ test('Game40: authentic finished game cannot be rewritten as a fabricated six-po
   }
  }
 });
+
+
+test('Game40: blocked dice must pass the turn; never resume a forged zero-legal-move phase',()=>{
+ // One opponent checker on either potential landing point blocks both dice.
+ // The official Tawla31 rule permits no landing on an occupied opponent point.
+ // This tests save-state integrity only, NOT the unsettled rare 6-point finish.
+ const starters=[0.999,0],s=B.create({variant:'tawla31',rand:()=>starters.shift()});
+ assert.equal(s.turn,0);
+ const home=B.index(s,1,0);
+ s.points[home].splice(-2,2);
+ s.points[B.index(s,0,1)].push(1);
+ s.points[B.index(s,0,2)].push(1);
+ s.released[1]=true;
+ s.moves=2;
+ assert.deepEqual(stones(s),[15,15]);
+ assert.equal(B.validSaved(s),true,'legal roll phase with a blocked landing remains restorable');
+ const impossible=copy(s);
+ impossible.phase='move';impossible.dice=[1,2];impossible.remaining=[1,2];
+ assert.deepEqual(B.legal(impossible),[],'neither die has any legal landing');
+ assert.equal(B.validSaved(impossible),false,'a real roll would have advanced, not left this phase');
+ const h=load(impossible);
+ assert.equal(h.eval('data.active'),null,'discard only the forged active state');
+ assert.equal(h.eval('data.records.length'),1,'unrelated history must survive');
+ assert.equal(h.eval('data.profile.name'),'Tawla 31 QA','profile must survive');
+ assert.deepEqual(h.errors,[]);
+
+ const dice=[0,0.2];
+ B.roll(s,0,()=>dice.shift());
+ assert.equal(s.phase,'roll','blocked dice must pass immediately');
+ assert.equal(s.turn,1);
+ assert.equal(s.stalled,1);
+ assert.equal(B.validSaved(s),true,'actual skipped turn stays restorable');
+ const openDice=[0.999,0];
+ const playable=B.create({variant:'tawla31',rand:()=>openDice.shift()});
+ const rollDice=[0,0.2];
+ B.roll(playable,0,()=>rollDice.shift());
+ assert.equal(playable.phase,'move');
+ assert.equal(B.validSaved(playable),true,'a real active move must remain accepted');
+});
