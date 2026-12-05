@@ -3343,10 +3343,10 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .play
 
 /* Trix keeps its signed round points and adds a distinct per-player trick tally.
    A sequence contract has cards rather than tricks, so never invent a trick count. */
-body[data-page="game"] .felt-table > .player > .player-counter:has(>.trix-counter-extra) {
+body[data-page="game"] .felt-table > .player > .player-counter:has(>.seat-counter-extra) {
   min-height:54px;
 }
-body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra {
+body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra {
   display:block;
   width:100%;
   margin-top:2px;
@@ -3357,18 +3357,45 @@ body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-e
   white-space:nowrap;
   text-align:center;
 }
-body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra b {
+body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra b {
   display:inline;
   font-size:10px;
   color:inherit;
   font-weight:800;
 }
 @media(max-width:650px) {
-  body[data-page="game"] .felt-table > .player > .player-counter:has(>.trix-counter-extra) {
+  body[data-page="game"] .felt-table > .player > .player-counter:has(>.seat-counter-extra) {
     min-height:50px;
   }
-  body[data-page="game"] .felt-table > .player > .player-counter > .trix-counter-extra {
+  body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra {
     font-size:8px;
+  }
+}
+
+/* Individual trick subtotals alongside team totals in expanded Kout/Baloot tables. */
+body[data-page="game"] .seat-chip > .player-counter:has(>.seat-counter-extra) {
+  min-height:54px;
+}
+body[data-page="game"] .seat-chip > .player-counter > .seat-counter-extra {
+  display:block;
+  width:100%;
+  margin-top:3px;
+  padding-top:3px;
+  border-top:1px solid #ffffff30;
+  color:#a8e9be;
+  font:700 9px/1.2 Tahoma,sans-serif;
+  text-align:center;
+  white-space:nowrap;
+}
+body[data-page="game"] .seat-chip > .player-counter > .seat-counter-extra b {
+  display:inline;
+  color:inherit;
+  font-weight:800;
+  font-size:10px;
+}
+@media(max-width:650px) {
+  body[data-page="game"] .seat-chip > .player-counter:has(>.seat-counter-extra) {
+    min-height:50px;
   }
 }
 

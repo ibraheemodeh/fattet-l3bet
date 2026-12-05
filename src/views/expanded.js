@@ -23,7 +23,12 @@ function playerProgress(s,p,E,seatCounter){
  const finished=['roundEnd','over'].includes(s.phase);
  const met=target!==null&&(exact?finished&&taken===target:taken>=target);
  const label=team?'أكلات الفريق':'أكلات';
- return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met);
+ // Team-level result remains the primary value; the extra line counts only
+ // tricks actually won by this seat. Old Baloot saves without personalTaken
+ // continue to show the truthful team number rather than fabricated totals.
+ const own=team?(s.kind==='baloot'?s.personalTaken?.[p]:s.taken[p]):null;
+ const extra=Number.isInteger(own)&&own>=0?{label:'أكلاتي',value:own}:null;
+ return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met,extra);
 }
 function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;

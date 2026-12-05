@@ -84,3 +84,27 @@ test('shared trick counter CSS uses detached seat positioning, green success, an
  assert.match(css,/\.seat-chip > \.player-counter\[data-met="true"\]/);
  assert.match(css,/@media \(max-width:650px\)/);
 });
+
+test('Baloot and Kout: team tricks and actually won personal tricks are different quantities',()=>{
+ const B=require('../src/engines/baloot.js');
+ const s=B.create();
+ assert.deepEqual(s.personalTaken,[0,0,0,0]);
+ s.phase='play';s.turn=0;s.trick=[];
+ for(let i=0;i<4;i++){
+  const p=s.turn,options=B.legal(s,p);
+  assert.ok(options.length,'Baloot legal option absent');
+  B.play(s,p,options[0]);
+ }
+ assert.equal(s.taken.reduce((a,b)=>a+b,0),1);
+ assert.equal(s.personalTaken.reduce((a,b)=>a+b,0),1);
+ const h=open('baloot');
+ h.eval("active.state.taken=[2,2];active.state.personalTaken=[1,1,1,1];render()");
+ assert.deepEqual(counters(h).map(x=>x.querySelector('strong')?.textContent),['2','2','2','2'],'team tally preserved');
+ assert.deepEqual(counters(h).map(x=>x.querySelector('.seat-counter-extra b')?.textContent),['1','1','1','1'],'personal tricks visible');
+ h.eval("delete active.state.personalTaken;render()");
+ assert.equal(h.document.querySelectorAll('.seat-counter-extra').length,0,'old save must not invent individual winners');
+ h.eval("createGame('kout4');active.state.taken=[2,1,1,0];render()");
+ assert.deepEqual(counters(h).map(x=>x.querySelector('strong')?.textContent),['3','1','3','1']);
+ assert.deepEqual(counters(h).map(x=>x.querySelector('.seat-counter-extra b')?.textContent),['2','1','1','0']);
+ assert.deepEqual(h.errors,[]);
+});
