@@ -11,7 +11,7 @@
   "decisions": "docs/BRIAN_DECISIONS_LESSONS.md",
   "gamesTracker": "docs/BRIAN_50_GAMES_TRACKER.json",
   "tasksTracker": "docs/BRIAN_33_TASKS_TRACKER.json",
-  "sourceCodeTestedSha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
+  "sourceCodeTestedSha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
   "testedEvidence": {
     "persistence": {
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47411233139",
@@ -158,11 +158,11 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "GAME40_TAWLA31_REACHABLE_STATE_INTEGRITY_WITHOUT_GUESSING_SIX_POINTS",
-    "game": 40,
-    "description": "Game03 #105 is published and its saved pending-owner verdict is explicit; its final tie remains unresolved in issue #76. Game40 Tawla31 published article is insufficient to settle rare six-point home-closure. Review legal 24-point/15-checker state conservation, save-and-resume and browser gameplay for provable defects; do not add undocumented 6-point auto-win.",
-    "secondary": "Game03 final tie/owner UX #76, Game40 official six-point rule #49, Game49 map #47, Spider scoring #46, Mines competitive scoring #48, 48 further UX reviews and later M2 server/windows.",
-    "firstStepNextChat": "Verify public Web SHA 3b0264f... and inspect Game40 saved-state contract and reliable published rules; fix only reproducible bugs, leave official six-point adjudication unresolved."
+    "kind": "GAME49_SNAKES_OFFICIAL_RULES_AND_BOARD_PARITY",
+    "game": 49,
+    "description": "Game40 #107 security fix is published. Next actionable area: Game49 Snakes power cards, exact map and experimental traps remain unverified relative to Jawaker official app. Official article confirms spikes -1, bouncer +1, power one at a time, but lacks board positions and unambiguous Reverse/trap behavior. Inspect reproducible official examples or exact observed app capture before changing unverified behavior; issue #47.",
+    "secondary": "Keep Game40 six-point rare finish (#49), Game03 exact final tie (#76), Spider competitive points (#46), Mines game score (#48), missing human device approvals and M2 networking/Windows open.",
+    "firstStepNextChat": "Study existing Game49 snakeResolve and owned test source against Jawaker official article; implement only source-confirmed discrepancies, do not invent board layout or Reverse behavior."
   },
   "constraints": [
     "Web HTML/local first",
@@ -186,9 +186,9 @@
     "operationsGuide": "docs/BRIAN_AUTOMATION_OPERATIONS.md"
   },
   "latestCandidate": {
-    "sha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
-    "runtimeSha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
-    "description": "Published verified Web executable includes #105 Game03 400 explicit pending-owner tiebreak marker, legacy record migration correction, earlier Game46 undo and clocks. Full PR-head Node 4/4 + audit, focused postmerge 400 rules/Chromium/Edge, 50-game DOM persistence and public Web Preview all passed. Full Jawaker parity, physical owner acceptance and production not done.",
+    "sha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+    "runtimeSha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+    "description": "Publicly published and fully tested Game40 Tawla31 save/restore invariant hardening from PR #107, exact source sha 913aa3ed. Full Web Node 4/4, publish, Game40 independent/Chromium/Edge postmerge 3/3, all 50 HTML persistence success. Official rare six-point closure, physical human UX, remote multiplayer and production parity remain UNACCEPTED.",
     "game50": {
       "status": "SUCCESS",
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434832",
@@ -196,26 +196,26 @@
       "edge": "SUCCESS"
     },
     "persistence": {
-      "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291444"
+      "status": "SUCCESS_POSTMERGE",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708751"
     },
     "webPreview": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172"
     },
     "general": {
       "status": "SUCCESS",
-      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400"
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172"
     }
   },
   "latestGameDevelopment": {
-    "game": 3,
-    "id": "400",
-    "sourceSha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
-    "ciWiringSha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
-    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291304",
-    "description": "#105 merged 400 unresolved exact-tie confidence marker and safe legacy record migration. PR-head audit + 4/4 Node green #47520647979, postmerge 400 independent/Chromium/Edge green #47521291304, all50 save/resume green #47521291444, exact-source Pages green #47521291400.",
-    "status": "MERGED_WEB_CI_BROWSER_AND_PAGES_GREEN_OWNER_RULING_PENDING",
+    "game": 40,
+    "id": "tawla31",
+    "sourceSha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+    "ciWiringSha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+    "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763",
+    "description": "Game40 #107 24-point and 30-stone saved-state validation; PR-head security+Node green 47525166811 and Game40 Chromium/Edge green 47525166685; postmerge Game40 green 47525708763, all50 persistence green 47525708751, exact executable Web Pages green 47525709172. Jawaker six-first-points finish remains unverified in issue #49.",
+    "status": "MERGED_WEB_CI_BROWSER_AND_PAGES_GREEN_OFFICIAL_RULE_OPEN",
     "humanUXSignoff": false
   },
   "latestGame01Work": {
@@ -473,16 +473,17 @@
     "scope": "Machine-readable OWNER_RULING_PENDING only; no owner verdict for second exact total tie, no second extra hand."
   },
   "latestVerifiedWeb": {
-    "sourceSha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
-    "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400",
+    "sourceSha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+    "webPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172",
     "game46Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434768",
     "game50Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434832",
     "game49Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47518434950",
-    "saveResume50": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291444",
-    "fullNode": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400",
+    "saveResume50": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708751",
+    "fullNode": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172",
     "ownerAcceptance": false,
     "productionAcceptance": false,
-    "game03Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291304"
+    "game03Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291304",
+    "game40Browser": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763"
   },
   "pendingPRs": [],
   "recentMergedPRs": [
@@ -510,14 +511,27 @@
       "status": "MERGED_PUBLISHED",
       "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291304",
       "publishRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400"
+    },
+    {
+      "number": 106,
+      "sha": "47c0154842120d0ee8fb37843b70cdb984b030fe",
+      "status": "MERGED_DOCS",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47524611634"
+    },
+    {
+      "number": 107,
+      "sha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
+      "status": "MERGED_PUBLISHED",
+      "run": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525708763",
+      "publishRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172"
     }
   ],
   "nextReleaseCandidate": {
-    "sha": "3b0264f05bcd2a8a7e830299f5f96a7f49b3998b",
+    "sha": "913aa3edaa47106c5fdd3448855a211f5ebda658",
     "branch": "feature/rules-audit-50-20261126",
-    "pr": 105,
-    "sourceBuildStatus": "PASS_NODE_AND_400_NATIVE_BROWSERS",
+    "pr": 107,
+    "sourceBuildStatus": "PASS_FULL_NODE_BROWSER_AND_POSTMERGE",
     "publicPreviewStatus": "SUCCESS",
-    "previewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47521291400"
+    "previewRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47525709172"
   }
 }
