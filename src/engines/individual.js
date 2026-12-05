@@ -106,11 +106,21 @@ function validSaved(s){
  if(['roundEnd','over'].includes(s.phase)){
   if(!s.history.length||s.history.at(-1).round!==s.round||s.history.at(-1).tricks.some((n,p)=>n!==s.tricks[p])||s.history.at(-1).bids.some((n,p)=>n!==s.bids[p]))return false;
  }else if(s.history.length&&s.history.at(-1).round>=s.round)return false;
- const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
+ // A tiebreak marker must point to the immediately preceding equal-score
+ // qualifying finish. The single extra scored hand is the final one.
+ if(s.tieBreakAfter!==undefined){
+  if(s.variant!=='400'||!int(s.tieBreakAfter)||s.tieBreakAfter<1||
+     ![s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history.length))return false;
+  const trigger=s.history[s.tieBreakAfter-1]?.scores;
+  if(!four(trigger)||trigger[0]+trigger[2]!==trigger[1]+trigger[3]||
+     ![0,1].every(t=>[t,t+2].some(p=>trigger[p]>=41&&trigger[(p+2)%4]>0)))return false;
+  if((s.history.length===s.tieBreakAfter+1)!==(s.phase==='over'))return false;
+ }
+ const decision=decideWinner(s);
  if(s.phase==='over'){
-  if(!qualifying.length||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(qualifying.length===2?[0,1,2,3]:[qualifying[0],qualifying[0]+2]))return false;
-  if(!!s.draw!==(qualifying.length===2))return false;
- }else if(qualifying.length)return false;
+  if(!decision.end||!Array.isArray(s.winners)||JSON.stringify(s.winners)!==JSON.stringify(decision.winners))return false;
+  if(!!s.draw!==decision.draw)return false;
+ }else if(decision.end||(decision.tiePending&&!s.tieBreakAfter))return false;
  return true;
  }catch{return false;}
 }
@@ -122,9 +132,13 @@ function bid(s,p,n,rand){
  s.bids[p]=n;s.turn=(p+1)%4;
  if(s.bids.every(x=>x!==null)){
   if(s.bids.reduce((a,b)=>a+b,0)<minTotal(s)){
-   // Stage the redeal: a failed RNG must not consume the fourth bid or destroy the round.
+   // Owner-approved 400 rule: a low-total-bid redeal moves the dealer
+   // one seat forward. Syrian 41 retains its own existing dealer rule.
+   // Stage the entire deal so a failed RNG leaves dealer, cards, turn,
+   // redeal counter and the final bidder untouched.
    try{
-    const candidate={...s,redeals:s.redeals+1};
+    const candidate={...s,redeals:s.redeals+1,
+      dealer:s.variant==='400'?(s.dealer+1)%4:s.dealer};
     deal(candidate,rand);
     Object.assign(s,candidate);
    }catch(error){s.bids=previousBids;s.turn=previousTurn;throw error;}
@@ -140,12 +154,38 @@ function play(s,p,id){
  if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.tricks[s.turn]++;s.phase='collect';}else s.turn=(p+1)%4;return s;
 }
 function points(s,p){const n=s.bids[p];if(s.variant!=='400'||n<=4)return n;if(n<=6)return s.scores[p]>=30?n:n*2;if(n<=8)return n*2;return n===9?27:40;}
+// Owner-approved 400 tie rules apply to 400 only, not Syrian 41:
+// 1. Both teams qualify: higher sum of both players' scores wins.
+// 2. Exactly equal sums: play ONE additional scored hand, no repeat.
+// 3. Exact equality after that hand ends as an unresolved draw (no second hand).
+// tieBreakAfter records the historical hand that first created equal totals;
+// low-total-bid redeals do not consume the one additional scored hand.
+function decideWinner(s){
+ const qualifying=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
+ if(s.variant==='400'&&s.tieBreakAfter){
+  if(s.history.length===s.tieBreakAfter)return {qualifying,winners:[],draw:false,end:false,tiePending:true};
+  const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
+  if(a===b)return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
+  const team=a>b?0:1;
+  return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};
+ }
+ if(!qualifying.length)return {qualifying,winners:[],draw:false,end:false,tiePending:false};
+ if(qualifying.length===1)return {qualifying,winners:[qualifying[0],qualifying[0]+2],draw:false,end:true,tiePending:false};
+ if(s.variant==='400'){
+  const a=s.scores[0]+s.scores[2],b=s.scores[1]+s.scores[3];
+  if(a!==b){const team=a>b?0:1;return {qualifying,winners:[team,team+2],draw:false,end:true,tiePending:false};}
+  return {qualifying,winners:[],draw:false,end:false,tiePending:true};
+ }
+ return {qualifying,winners:[0,1,2,3],draw:true,end:true,tiePending:false};
+}
 function scoreRound(s){
  const delta=s.bids.map((n,p)=>points(s,p)*(s.tricks[p]>=n?1:-1));s.scores=s.scores.map((n,p)=>n+delta[p]);
  s.history.push({round:s.round,bids:[...s.bids],tricks:[...s.tricks],delta,scores:[...s.scores]});
- const teams=[0,1].filter(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));
- s.phase=teams.length?'over':'roundEnd';
- if(teams.length===2){s.draw=true;s.winners=[0,1,2,3];}else if(teams.length)s.winners=[teams[0],teams[0]+2];return s;
+ const result=decideWinner(s);
+ if(result.tiePending&&!s.tieBreakAfter)s.tieBreakAfter=s.history.length;
+ s.phase=result.end?'over':'roundEnd';
+ if(result.end){s.draw=result.draw;s.winners=result.winners;}
+ return s;
 }
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){
@@ -168,5 +208,5 @@ function bot(s,rand){
  if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.tricks[p]>=s.bids[p],false,p).id);
  return s;
 }
-const api={create,deal,validSaved,minBid,minTotal,bid,legal,play,points,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
+const api={create,deal,validSaved,minBid,minTotal,bid,legal,play,points,decideWinner,scoreRound,collect,next,bot};root.Individual=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

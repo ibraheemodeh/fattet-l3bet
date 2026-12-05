@@ -172,25 +172,65 @@ def main():
             page.locator('[data-individual-bid="13"]').click()
             assert page.evaluate('__qa.active.state.bids[0]')==13,'Bid 13 did not register at 320px'
             screenshot(page,'accepted-human-bid',320,700)
-            # UI-only fixture for Jawaker's *undocumented* simultaneous team
-            # qualification. Real scoring remains validated by run_match().
+            # UI-only fixtures for the approved single extra scored hand.
+            # Real 400 match scoring is separately verified by run_match().
             page.evaluate("""() => {
               const s=__qa.active.state;
-              s.scores=[43,42,5,8];s.phase='over';s.draw=true;
-              s.winners=[0,1,2,3];
+              s.scores=[43,42,5,6];s.phase='roundEnd';s.tieBreakAfter=1;
+              s.history=[{round:1,bids:[4,4,4,4],tricks:[4,4,3,2],
+                          delta:[4,4,-4,-4],scores:[43,42,5,6]}];
+              __qa.dispatch(()=>{});
+            }""")
+            heading=page.locator('.result-panel h2').inner_text()
+            assert 'فتّة فاصلة واحدة' in heading,heading
+            assert 'فتّة إضافية واحدة فقط' in page.locator('.game400-decision-note').inner_text()
+            assert page.evaluate('__qa.active.recorded')==False
+            screenshot(page,'one-extra-hand-prompt',390,844)
+            page.locator('[data-action="next-round"]').click()
+            assert page.evaluate('__qa.active.state.phase')=='bid'
+            assert page.evaluate('__qa.active.state.tieBreakAfter')==1
+            page.evaluate("""() => {
+              const s=__qa.active.state;
+              s.scores=[43,42,5,6];s.phase='over';s.draw=true;
+              s.winners=[0,1,2,3];s.tieBreakAfter=1;
+              s.history.push({round:2,bids:[4,4,4,4],tricks:[4,4,3,2],
+                              delta:[4,4,-4,-4],scores:[43,42,5,6]});
               __qa.dispatch(()=>{});
             }""")
             heading=page.locator('.result-panel h2').inner_text()
             note=page.locator('.result-panel .game400-pending-rule').inner_text()
             assert 'حسم الفوز قيد التحقق' in heading and 'تعادل' not in heading,heading
-            assert 'قاعدة الفصل في جواكر' in note,note
+            assert 'لا تُلعب فتّة ثانية تلقائيًا' in note,note
             screenshot(page,'provisional-dual-qualifier',390,844)
             screenshot(page,'provisional-dual-qualifier',1366,900)
             page.locator('.game-toolbar > [data-page="home"]').click()
             page.locator('.nav-item[data-page="records"]').click()
             assert 'حسم قيد التحقق' in page.locator('.record .result').first.inner_text()
-            assert 'مصنّفة مؤقتًا' in page.locator('.game400-pending-record-note').inner_text()
+            assert 'تساوى مجموع الفريقين' in page.locator('.game400-pending-record-note').inner_text()
             assert not errors,errors
+            page.close()
+            # Owner-approved 400 low-bid rule: moving dealer +1 must be
+            # observable in the real offline HTML, survive a page reload,
+            # and preserve the new dealer's thirteen-card hand.
+            page,errors=new_page(browser,html,seed=417)
+            redeal=page.evaluate("""() => {
+              const s=__qa.active.state,former=s.dealer;
+              for(let i=0;i<4;i++)__qa.Individual.bid(s,s.turn,2,()=>0.235);
+              if(s.dealer!==(former+1)%4)throw Error('400 redeal did not rotate dealer');
+              if(s.turn!==(s.dealer+1)%4)throw Error('400 redeal first bid turn is wrong');
+              if(s.redeals!==1||s.phase!=='bid')throw Error('400 failed-bid redeal count or phase wrong');
+              if(!s.hands[s.dealer].some(card=>card.id===s.revealed.id))throw Error('Dealer does not hold revealed card');
+              if(!__qa.Individual.validSaved(s))throw Error('400 rotating-dealer state is not restorable');
+              __qa.dispatch(()=>{});
+              return {former,dealer:s.dealer,turn:s.turn,redeals:s.redeals,round:s.round};
+            }""")
+            saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            page.set_content(html,wait_until='load')
+            page.locator('[data-action="resume"]').first.click()
+            restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            assert saved==restored,'Rotating-dealer save changed after reload'
+            assert not errors,('400 redeal browser errors',redeal,errors)
+            screenshot(page,'next-dealer-after-low-bids',390,844)
             page.close()
             results=[]
             for seed in [15,30,42]:
