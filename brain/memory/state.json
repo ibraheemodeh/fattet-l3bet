@@ -64,7 +64,12 @@
       "testSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
       "ci": "SUCCESS_MERGED_FEATURE_BRANCH",
       "mergedSha": "991454fd519d3d9024940ad2421f7126ae79776f",
-      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567"
+      "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47501337567",
+      "legacyRecordMigration": {
+        "status": "PR_OPEN_CI_RUNNING",
+        "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/88",
+        "sourceSha": "6b6e875c4f86841acd62cdfd53a40ce3f9085468"
+      }
     },
     "breakpoints": {
       "status": "MERGED_QA",
@@ -79,9 +84,14 @@
         "theme": "1"
       },
       "followUp": {
-        "status": "CI_IN_PROGRESS",
+        "status": "MERGED_SUCCESS",
         "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/87",
-        "sha": "b6b5ce7c7cfb7d88f04c20e219b7569ae907de43"
+        "sha": "38edf66a1ee35963d28acea517f7d98842512337",
+        "testedHead": "b6b5ce7c7cfb7d88f04c20e219b7569ae907de43",
+        "evidence": [
+          "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47503466294",
+          "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47503466237"
+        ]
       }
     }
   }
