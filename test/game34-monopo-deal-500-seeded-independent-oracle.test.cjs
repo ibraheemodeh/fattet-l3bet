@@ -31,7 +31,7 @@ function physical(s){
  assert.deepEqual(s.scores,[0,1,2,3].map(p=>D.complete(s,p)),'scores are exactly completed distinct color sets');
  if(s.phase==='over'&&!s.draw){
   assert.equal(s.winners.length,1);
-  assert.equal(s.scores[s.winners[0]],3);
+  assert.ok(s.scores[s.winners[0]]>=3,'the official three-set threshold is reached, even if an opponent completed four before their turn');
  }
 }
 test('Game34: official 4-seat 5-card Monopo Deal and 3 different color complete-set victory',()=>{
@@ -178,7 +178,7 @@ test('Game34: 500 complete four-seat Monopo Deal matches, 106-card physical and 
   }
   assert.equal(s.phase,'over','Monopo Deal four-seat match stalled seed '+seed);
   assert.equal(s.winners.length,1);
-  assert.equal(s.scores[s.winners[0]],3);
+  assert.ok(s.scores[s.winners[0]]>=3,'the official three-set threshold is reached, even if an opponent completed four before their turn');
   games++;maxActions=Math.max(maxActions,step);
  }
  assert.equal(games,500);assert.ok(actions>25000&&restores>=500);
@@ -218,4 +218,33 @@ test('Monopo exchange completes an opponent set but victory waits until their tu
  assert.deepEqual(s.winners,[1]);
  assert.equal(s.stock.length,stock);
  assert.deepEqual(D.choices(s,1),[]);
+});
+
+test('Monopo Deal: four completed genuine physical sets still meet the three-set victory threshold at next turn',()=>{
+ const s=D.create({variant:'monopo-deal',rand:seeded(2234)});
+ const expectedColors=['brown','blue','utility','rail'];
+ for(const color of expectedColors){
+  let needed=D.meta[color].need;
+  for(const pile of [s.stock,...s.hands]){
+   for(let i=pile.length-1;i>=0&&needed;i--){
+    const card=pile[i];
+    if(card.type==='property'&&card.colors.length===1&&card.colors[0]===color){
+     s.plots[1][color].push(pile.splice(i,1)[0]);needed--;
+    }
+   }
+  }
+  assert.equal(needed,0,'actual physical cards must form a complete '+color+' set');
+ }
+ s.scores=[0,1,2,3].map(p=>D.complete(s,p));
+ assert.equal(s.scores[1],4);
+ assert.equal(all(s).length,106);
+ assert.equal(new Set(all(s).map(c=>c.id)).size,106);
+ s.actor=0;s.turn=0;s.phase='action';s.left=0;
+ physical(s);
+ assert.equal(s.phase,'action','opponent four-set victory waits for their own turn');
+ D.act(s,0,'end');
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[1]);
+ assert.equal(s.scores[1],4,'a player meeting the three-set threshold cannot become a non-winner for owning four');
+ physical(s);
 });
