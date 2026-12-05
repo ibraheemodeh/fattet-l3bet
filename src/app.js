@@ -596,5 +596,8 @@ document.addEventListener('input',event=>{
 });
 document.addEventListener('change',event=>{if(event.target.id==='backup-input'){const file=event.target.files?.[0];if(file)void readBackup(file);event.target.value='';}});
 document.addEventListener('submit',event=>{if(event.target.id==='settings-form'){event.preventDefault();const f=new FormData(event.target);data.profile={name:String(f.get('name')).trim().slice(0,24)||'لاعب',speed:+f.get('speed'),theme:f.get('theme'),roomTheme:['1','2'].includes(f.get('roomTheme'))?f.get('roomTheme'):'1',cardStyle:f.get('cardStyle')||'classic',largeCards:f.get('largeCards')==='on',handOrder:(f.get('handOrder')||data.profile.handOrder)==='rank'?'rank':'suit',sound:f.get('sound')==='on'};save();render();$('#settings-form button[type=submit]')?.focus({preventScroll:true});toast(storageOK?'تم حفظ إعداداتك':'تعذر حفظ الإعدادات على هذا الجهاز');}});
+// Direct Game03 approval link. Respect any other unfinished saved game:
+// start() will request confirmation before replacing it.
 render();
+if(/(?:^\\?|&)play=400(?:&|$)/.test(globalThis.location?.search||''))start('400');
 
