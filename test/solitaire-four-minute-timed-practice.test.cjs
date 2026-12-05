@@ -85,3 +85,20 @@ test('Solitaire classic mode remains untimed: undo works in play, never after co
  assert.deepEqual(s,finished,'a completed Solitaire match must not be reopened by undo');
  assert.equal(s.timeRemaining,undefined);
 });
+
+test('Solitaire timed practice rejects malformed startup clocks before dealing or saving',()=>{
+ const invalid=[Number.NaN,Infinity,-Infinity,'1000000',true,{},()=>1000000];
+ for(const start of invalid){
+  let calls=0;
+  assert.throws(()=>Solitaire.create({variant:'jawaker-timed-practice',now:start,rand:()=>{calls++;return .5;}}),/وقت بداية السوليتير غير صالح/);
+  assert.equal(calls,0,'invalid initial time must be rejected before shuffling');
+ }
+ const valid=Solitaire.create({variant:'jawaker-timed-practice',now,rand:seeded(46)});
+ assert.equal(valid.deadlineAt,now+240000);
+ assert.equal(valid.timeRemaining,240);
+ assert.equal(valid.stock.length+valid.waste.length+valid.tableau.flat().length,52);
+ for(const variant of ['classic',undefined]){
+  const untimed=Solitaire.create({variant,now:'unused',rand:seeded(47)});
+  assert.equal(untimed.deadlineAt,undefined,'untimed modes must remain unchanged');
+ }
+});

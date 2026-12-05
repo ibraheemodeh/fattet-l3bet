@@ -71,7 +71,7 @@ function snakeRoll(s,p,n=1+Math.floor(Math.random()*6)){
  return s;
 }
 function snakeBot(s){const p=s.turn;if(s.variant==='jawaker-practice'&&s.held[p]&&!s.usedPower){const power=s.held[p];if(power==='advance')snakeActivate(s,p,power,3);else snakeActivate(s,p,power);}if(s.phase==='play')snakeRoll(s,p);return s;}
-function solitaireCreate(o={}){let d=C.shuffle(C.deck(),o.rand),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));const timed=o.variant==='jawaker-timed-practice';return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[],recycles:0,penalty:0,...(timed?{variant:'jawaker-timed-practice',deadlineAt:(o.now??Date.now())+240000,timeRemaining:240,timedOut:false,finishedEarly:false}:{} )};}
+function solitaireCreate(o={}){const timed=o.variant==='jawaker-timed-practice',now=timed?(o.now??Date.now()):null;if(timed&&!Number.isFinite(now))throw Error('وقت بداية السوليتير غير صالح');let d=C.shuffle(C.deck(),o.rand),tableau=[];for(let i=0;i<7;i++)tableau.push(d.splice(0,i+1).map((c,j)=>({...c,up:j===i})));return {kind:'solitaire',phase:'play',stock:d,waste:[],foundations:C.suits.map(()=>[]),tableau,moves:0,turn:0,undos:[],recycles:0,penalty:0,...(timed?{variant:'jawaker-timed-practice',deadlineAt:now+240000,timeRemaining:240,timedOut:false,finishedEarly:false}:{} )};}
 const red=c=>c.s==='H'||c.s==='D';const solRank=c=>c.r===14?1:c.r;
 function snapshot(s){const {undos,...rest}=s;return JSON.stringify(rest);}
 function getPile(s,loc){if(!loc||typeof loc!=='object'||Array.isArray(loc))return null;return loc.type==='waste'?s.waste:loc.type==='foundation'?s.foundations[loc.index]:loc.type==='tableau'?s.tableau[loc.index]:null;}
