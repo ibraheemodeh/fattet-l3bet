@@ -3209,12 +3209,13 @@ body[data-page="game"] .result-panel button {min-height:44px}
   }
 }
 
-/* Game 03 (400): detached trick/bid tokens sit by the seat, never by its name.
-   Keep the side tokens outside the bidding grid, on 320px through desktop. */
-body[data-page="game"][data-active-game="400"] .felt-table > .player {
+/* Shared detached table-seat counters (including Game 03 / 400).
+   Keep names clear and chips outside the bidding grid, 320px through desktop. */
+/* Game 03 (400): detached trick/bid tokens — maintained for visual regression tests. */
+body[data-page="game"] .felt-table > .player {
   overflow:visible;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+body[data-page="game"] .felt-table > .player > .player-counter {
   position:absolute;
   z-index:9;
   box-sizing:border-box;
@@ -3234,7 +3235,7 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
   box-shadow:0 5px 14px #071e1855;
   text-align:center;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+body[data-page="game"] .felt-table > .player > .player-counter small {
   display:block;
   margin:0;
   color:inherit;
@@ -3244,47 +3245,162 @@ body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-c
   white-space:nowrap;
   overflow-wrap:normal;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter strong {
+body[data-page="game"] .felt-table > .player > .player-counter strong {
   font-size:14px;
   line-height:1.25;
   font-variant-numeric:tabular-nums;
   white-space:nowrap;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > :is(.player-0,.player-2) > .player-counter {
+body[data-page="game"] .felt-table > :is(.player-0,.player-2) > .player-counter {
   left:calc(100% + 5px);
   right:auto;
   top:50%;
   transform:translateY(-50%);
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player-1 > .player-counter {
+body[data-page="game"] .felt-table > .player-1 > .player-counter {
   top:calc(100% + 5px);
   right:0;
   left:auto;
   transform:none;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player-3 > .player-counter {
+body[data-page="game"] .felt-table > .player-3 > .player-counter {
   top:calc(100% + 5px);
   left:0;
   right:auto;
   transform:none;
 }
-body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter[data-met="true"] {
+body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter[data-met="true"],
+body[data-page="game"] .felt-table > .player > .player-counter[data-met="true"] {
   border-color:#7de4a8;
   background:#176a44;
   color:#fff;
 }
 @media (max-width:650px) {
-  body[data-page="game"][data-active-game="400"] .felt-table > .player .player-details > span {
+  body[data-page="game"] .felt-table > .player .player-details > span {
     display:none;
   }
-  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter {
+  body[data-page="game"] .felt-table > .player > .player-counter {
     width:60px;
     min-width:60px;
     max-width:60px;
     min-height:39px;
   }
-  body[data-page="game"][data-active-game="400"] .felt-table > .player > .player-counter small {
+  body[data-page="game"] .felt-table > .player > .player-counter small {
     font-size:8px;
+  }
+}
+
+/* The same progress jewel also appears next to players in expanded table layouts:
+   Kout, Batak, Egyptian Tarneeb, Estimation, Baloot and penalty games. */
+body[data-page="game"] .seat-chip > .player-counter {
+  display:inline-grid;
+  place-content:center;
+  justify-items:center;
+  min-width:64px;
+  min-height:40px;
+  padding:5px 7px;
+  border:1px solid #c4d5a75e;
+  border-radius:11px;
+  background:#172f27;
+  color:#fff6df;
+  box-shadow:0 4px 12px #071e183b;
+  text-align:center;
+}
+body[data-page="game"] .seat-chip > .player-counter[data-met="true"] {
+  border-color:#7de4a8;
+  background:#176a44;
+  color:#fff;
+}
+body[data-page="game"] .seat-chip > .player-counter small {
+  color:inherit;
+  font-weight:700;
+}
+@media (max-width:650px) {
+  body[data-page="game"] .seat-chip > .player-counter {
+    min-width:58px;
+    min-height:38px;
+    padding:4px 5px;
+  }
+  body[data-page="game"] .seat-chip > .player-counter small {
+    font-size:8px;
+  }
+}
+/* A bidding player in Tarneeb shows both personal and team totals. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter {
+  width:76px;
+  max-width:76px;
+  min-width:76px;
+  min-height:46px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter small {
+  white-space:normal;
+  overflow-wrap:normal;
+  font-size:8px;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter {
+    width:68px;
+    min-width:68px;
+    max-width:68px;
+    min-height:42px;
+  }
+}
+
+/* Trix keeps its signed round points and adds a distinct per-player trick tally.
+   A sequence contract has cards rather than tricks, so never invent a trick count. */
+body[data-page="game"] .felt-table > .player > .player-counter:has(>.seat-counter-extra) {
+  min-height:54px;
+}
+body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra {
+  display:block;
+  width:100%;
+  margin-top:2px;
+  padding-top:3px;
+  border-top:1px solid #ffffff30;
+  color:#a8e9be;
+  font:700 9px/1.25 Tahoma,sans-serif;
+  white-space:nowrap;
+  text-align:center;
+}
+body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra b {
+  display:inline;
+  font-size:10px;
+  color:inherit;
+  font-weight:800;
+}
+@media(max-width:650px) {
+  body[data-page="game"] .felt-table > .player > .player-counter:has(>.seat-counter-extra) {
+    min-height:50px;
+  }
+  body[data-page="game"] .felt-table > .player > .player-counter > .seat-counter-extra {
+    font-size:8px;
+  }
+}
+
+/* Individual trick subtotals alongside team totals in expanded Kout/Baloot tables. */
+body[data-page="game"] .seat-chip > .player-counter:has(>.seat-counter-extra) {
+  min-height:54px;
+}
+body[data-page="game"] .seat-chip > .player-counter > .seat-counter-extra {
+  display:block;
+  width:100%;
+  margin-top:3px;
+  padding-top:3px;
+  border-top:1px solid #ffffff30;
+  color:#a8e9be;
+  font:700 9px/1.2 Tahoma,sans-serif;
+  text-align:center;
+  white-space:nowrap;
+}
+body[data-page="game"] .seat-chip > .player-counter > .seat-counter-extra b {
+  display:inline;
+  color:inherit;
+  font-weight:800;
+  font-size:10px;
+}
+@media(max-width:650px) {
+  body[data-page="game"] .seat-chip > .player-counter:has(>.seat-counter-extra) {
+    min-height:50px;
   }
 }
 
@@ -3783,7 +3899,7 @@ const api={create,legal,bid,trump,play,collect,next,bot,scoreRound,validSaved};r
 const labels={king:'شيخ الكبة',queens:'بنات',diamonds:'ديناري',tricks:'لطوش',sequence:'تركس',complex:'كمبلكس',tarneeb:'طرنيب · +١٠ لكل لمة',lasttwo:'آخر لمتين'};
 function contracts(s){return s.variant?.startsWith('kasra')?['complex','tarneeb','lasttwo','sequence']:['complex-cc','cc-partner'].includes(s.variant)?['complex']:s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];}
 function create(opts={}){let s={kind:'trix',variant:opts.variant||'trix',complex:!!opts.complex,partner:!!opts.partner,closedDoubling:opts.closedDoubling??['trix-complex','trix-complex-partner'].includes(opts.variant),kingdom:1,round:0,scores:[0,0,0,0],history:[],names:opts.names||['أنت','عمر','ليان','سامي']};s.hands=C.deal(opts.rand);s.king=s.hands.findIndex(h=>h.some(c=>c.id==='H7'));s.remaining=contracts(s);return reset(s,true);}
-function reset(s,keep=false,rand){s.round++;if(!keep)s.hands=C.deal(rand);s.phase='contract';s.turn=s.king;s.contract=null;s.trump=null;s.taken=0;s.trick=[];s.lastTrick=[];s.delta=[0,0,0,0];s.finished=[];s.board={};s.doubles={};s.pendingDoubles={};s.doubledTurns=0;return s;}
+function reset(s,keep=false,rand){s.round++;if(!keep)s.hands=C.deal(rand);s.phase='contract';s.turn=s.king;s.contract=null;s.trump=null;s.taken=0;s.personalTricks=[0,0,0,0];s.trick=[];s.lastTrick=[];s.delta=[0,0,0,0];s.finished=[];s.board={};s.doubles={};s.pendingDoubles={};s.doubledTurns=0;return s;}
 function choose(s,p,type){if(s.phase!=='contract'||p!==s.turn||!s.remaining.includes(type))throw Error('طلبة غير متاحة');s.contract=type;s.remaining=s.remaining.filter(c=>c!==type);s.phase=type==='tarneeb'?'trump':type==='sequence'?'sequence':['king','queens','complex'].includes(type)?'double':'play';s.turn=s.king;return s;}
 function eligible(s,p){return s.hands[p].filter(c=>(['king','complex'].includes(s.contract)&&c.id==='H13')||(['queens','complex'].includes(s.contract)&&c.r===12));}
 function double(s,p,ids){if(s.phase!=='double'||p!==s.turn)throw Error('ليس دور التدبيل');const valid=eligible(s,p).map(c=>c.id);if(!Array.isArray(ids)||new Set(ids).size!==ids.length||ids.some(id=>!valid.includes(id)))throw Error('ورقة لا يمكن تدبيلها');const target=s.closedDoubling?(s.pendingDoubles??={}):s.doubles;for(const id of ids)target[id]=p;s.doubledTurns++;s.turn=(p+1)%4;if(s.doubledTurns===4){if(s.closedDoubling){s.doubles={...s.pendingDoubles};s.pendingDoubles={};}s.phase='play';s.turn=s.king;}return s;}
@@ -3791,7 +3907,7 @@ function legal(s,p=s.turn){if(p!==s.turn)return [];if(s.phase==='play')return C.
 function penalty(c,contract){let n=0;if((contract==='king'||contract==='complex')&&c.id==='H13')n+=75;if((contract==='queens'||contract==='complex')&&c.r===12)n+=25;if((contract==='diamonds'||contract==='complex')&&c.s==='D')n+=10;return n;}
 function end(s){s.scores=s.scores.map((v,i)=>v+s.delta[i]);s.history.push({round:s.round,contract:s.contract,delta:[...s.delta],scores:[...s.scores]});s.phase=s.kingdom===4&&!s.remaining.length?'over':'roundEnd';if(s.phase==='over'){let scores=s.partner?[s.scores[0]+s.scores[2],s.scores[1]+s.scores[3]]:s.scores;const max=Math.max(...scores);s.draw=scores.filter(v=>v===max).length>1;s.winners=[0,1,2,3].filter(i=>scores[s.partner?i%2:i]===max);}return s;}
 function advanceSequence(s){if(s.finished.length>=3){const last=[0,1,2,3].find(p=>!s.finished.includes(p));s.delta[last]=50;s.finished.push(last);return end(s);}do{s.turn=(s.turn+1)%4;}while(s.finished.includes(s.turn));return s;}
-function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ورقة غير متاحة');const card=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];if(s.phase==='sequence'){const b=s.board[card.s];s.board[card.s]=b?{lo:Math.min(b.lo,card.r),hi:Math.max(b.hi,card.r)}:{lo:11,hi:11};if(!s.hands[p].length){s.delta[p]=200-50*s.finished.length;s.finished.push(p);}return advanceSequence(s);}s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.taken++;let loss=['complex','tricks'].includes(s.contract)?15:0;for(const x of s.trick){let n=penalty(x.card,s.contract);if(Object.hasOwn(s.doubles,x.card.id)){const base=x.card.id==='H13'?75:25;loss+=base;s.delta[s.doubles[x.card.id]]+=base;}loss+=n;}s.delta[s.turn]-=loss;if(s.contract==='tarneeb')s.delta[s.turn]+=10;if(s.contract==='lasttwo')s.delta[s.turn]-=s.taken===12?60:s.taken===13?70:0;s.phase='collect';}else s.turn=(p+1)%4;return s;}
+function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ورقة غير متاحة');const card=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];if(s.phase==='sequence'){const b=s.board[card.s];s.board[card.s]=b?{lo:Math.min(b.lo,card.r),hi:Math.max(b.hi,card.r)}:{lo:11,hi:11};if(!s.hands[p].length){s.delta[p]=200-50*s.finished.length;s.finished.push(p);}return advanceSequence(s);}s.trick.push({p,card});if(s.trick.length===4){s.turn=C.winner(s.trick,s.trump);s.taken++;if(Array.isArray(s.personalTricks))s.personalTricks[s.turn]++;let loss=['complex','tricks'].includes(s.contract)?15:0;for(const x of s.trick){let n=penalty(x.card,s.contract);if(Object.hasOwn(s.doubles,x.card.id)){const base=x.card.id==='H13'?75:25;loss+=base;s.delta[s.doubles[x.card.id]]+=base;}loss+=n;}s.delta[s.turn]-=loss;if(s.contract==='tarneeb')s.delta[s.turn]+=10;if(s.contract==='lasttwo')s.delta[s.turn]-=s.taken===12?60:s.taken===13?70:0;s.phase='collect';}else s.turn=(p+1)%4;return s;}
 function pass(s,p){if(s.phase!=='sequence'||p!==s.turn||legal(s,p).length)throw Error('لديك ورقة متاحة');return advanceSequence(s);}
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.trick=[];if(s.hands.every(h=>!h.length))return end(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');if(!s.remaining.length){s.kingdom++;s.king=(s.king+1)%4;s.remaining=contracts(s);}return reset(s,false,rand);}
@@ -4666,7 +4782,7 @@ const api={create,choices,act,legal,play,collect,next,bot,end,win,deck};root.Auc
 'use strict';const C=root.Cards||(typeof require==='function'?require('./cards'):null);
 const normal=[7,8,9,11,12,13,10,14],strong=[7,8,12,13,10,14,9,11],sequence=[7,8,9,10,11,12,13,14];
 function create(o={}){return deal({kind:'baloot',variant:o.variant||'baloot',partner:true,dealer:3,round:0,scores:[0,0],history:[]},o.rand);}
-function deal(s,rand){const d=C.shuffle(C.deck().filter(c=>c.r>=7),rand);s.hands=Array.from({length:4},()=>C.sort(d.splice(0,5)));s.offer=d.shift();s.stock=d;s.round++;s.phase='buy';s.buyRound=1;s.seen=0;s.turn=(s.dealer+1)%4;s.buyer=null;s.mode=null;s.trump=null;s.ashkal=false;s.multiplier=1;s.closed=false;s.trick=[];s.taken=[0,0];s.raw=[0,0];s.declarations=[[],[],[],[]];s.projects=[0,0];s.baloot=[0,0];s.declared=0;return s;}
+function deal(s,rand){const d=C.shuffle(C.deck().filter(c=>c.r>=7),rand);s.hands=Array.from({length:4},()=>C.sort(d.splice(0,5)));s.offer=d.shift();s.stock=d;s.round++;s.phase='buy';s.buyRound=1;s.seen=0;s.turn=(s.dealer+1)%4;s.buyer=null;s.mode=null;s.trump=null;s.ashkal=false;s.multiplier=1;s.closed=false;s.trick=[];s.taken=[0,0];s.personalTaken=[0,0,0,0];s.raw=[0,0];s.declarations=[[],[],[],[]];s.projects=[0,0];s.baloot=[0,0];s.declared=0;return s;}
 function projectOptions(s,p){const h=s.hands[p],out=[];let k=0;
  for(const suit of C.suits)for(let start=0;start<sequence.length;start++)for(let n=3;n<=5&&start+n<=sequence.length;n++){if(n===5&&s.mode!=='hukm')continue;const run=sequence.slice(start,start+n);if(run.every(r=>h.some(c=>c.s===suit&&c.r===r)))out.push({id:'p'+k++,cards:run.map(r=>suit+r),points:(n===3?2:n===4?5:10)*(s.mode==='hukm'?1:2),rank:n===5?100:n===4?50:20,high:run.at(-1),label:(n===3?'سرا':n===4?'خمسين':'مية')+' '+C.symbol[suit]+' '+C.label({r:run[0]})+'–'+C.label({r:run.at(-1)})});}
  // Jawaker: K-Q-J-10 of one suit is also a 100 project, but only in Hukm.
@@ -4720,7 +4836,7 @@ function power(s,c){return (s.mode==='tito'||s.mode==='hukm'&&c.s===s.trump?stro
 function win(s,trick=s.trick){const led=trick[0].card.s;return trick.reduce((best,x)=>{const a=(x.card.s===s.trump?100:x.card.s===led?50:0)+power(s,x.card),b=(best.card.s===s.trump?100:best.card.s===led?50:0)+power(s,best.card);return a>b?x:best;}).p;}
 function legal(s,p=s.turn){if(s.phase!=='play'||p!==s.turn)return [];let h=s.hands[p],opts=C.legal(h,s.trick);if(!s.trick.length&&s.closed&&s.mode==='hukm'&&h.some(c=>c.s!==s.trump))opts=h.filter(c=>c.s!==s.trump);if(s.trick.length&&win(s)%2!==p%2){if(s.mode==='hukm'&&!h.some(c=>c.s===s.trick[0].card.s)&&h.some(c=>c.s===s.trump))opts=h.filter(c=>c.s===s.trump);if(s.mode==='tito'||s.mode==='hukm'&&opts.some(c=>c.s===s.trump)){const higher=opts.filter(c=>win(s,[...s.trick,{p,card:c}])===p);if(higher.length)opts=higher;}}return opts.map(c=>c.id);}
 function value(s,c){return (s.mode==='tito'||s.mode==='hukm'&&c.s===s.trump?{9:14,10:10,11:20,12:3,13:4,14:11}:{10:10,11:2,12:3,13:4,14:11})[c.r]||0;}
-function play(s,p,id){if(!legal(s,p).includes(id))throw Error('اتبع نوع الورقة وقواعد الحكم');const c=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];s.trick.push({p,card:c});if(s.trick.length===4){s.turn=win(s);s.taken[s.turn%2]++;s.raw[s.turn%2]+=s.trick.reduce((n,x)=>n+value(s,x.card),0);s.phase='collect';}else s.turn=(p+1)%4;return s;}
+function play(s,p,id){if(!legal(s,p).includes(id))throw Error('اتبع نوع الورقة وقواعد الحكم');const c=s.hands[p].splice(s.hands[p].findIndex(c=>c.id===id),1)[0];s.trick.push({p,card:c});if(s.trick.length===4){s.turn=win(s);s.taken[s.turn%2]++;if(Array.isArray(s.personalTaken))s.personalTaken[s.turn]++;s.raw[s.turn%2]+=s.trick.reduce((n,x)=>n+value(s,x.card),0);s.phase='collect';}else s.turn=(p+1)%4;return s;}
 function rounded(s,n){const r=n%10;if(s.mode==='hukm')return Math.floor(n/10)+(r>5?1:0);const half=s.mode==='tito'?4:5;return Math.floor(n/10)*2+(r===half?1:r>half?2:0);}
 function end(s){s.raw[s.turn%2]+=10;const t=s.buyer%2,bonus=s.projects.map((v,i)=>v+s.baloot[i]),strength=s.raw.map((v,i)=>v+bonus[i]*(s.mode==='hukm'?10:5));const won=s.mode==='tito'?strength[t]>=strength[1-t]:strength[t]>strength[1-t],winner=won?t:1-t;const total=s.mode==='hukm'?16:s.mode==='tito'?52:26;let delta=s.raw.map((n,i)=>rounded(s,n)+bonus[i]);
  if(!won||s.multiplier>1){delta=[0,0];delta[winner]=(total+bonus.reduce((a,b)=>a+b,0))*(s.multiplier===5?1:s.multiplier);}
@@ -5282,8 +5398,13 @@ function playerProgress(s,p,E,seatCounter){
  const target=Number.isInteger(bid)&&bid>=(exact?0:1)?bid:null;
  const finished=['roundEnd','over'].includes(s.phase);
  const met=target!==null&&(exact?finished&&taken===target:taken>=target);
- const label=team?'لمات الفريق':'لمات';
- return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met);
+ const label=team?'أكلات الفريق':'أكلات';
+ // Team-level result remains the primary value; the extra line counts only
+ // tricks actually won by this seat. Old Baloot saves without personalTaken
+ // continue to show the truthful team number rather than fabricated totals.
+ const own=team?(s.kind==='baloot'?s.personalTaken?.[p]:s.taken[p]):null;
+ const extra=Number.isInteger(own)&&own>=0?{label:'أكلاتي',value:own}:null;
+ return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met,extra);
 }
 function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;
@@ -9192,8 +9313,9 @@ function penaltyTeamScores(s){
 }
 function scores(s){if(s.kind==='penalties'&&s.partner)return penaltyTeamScores(s);if(s.kind==='rummy'&&s.partner&&s.scores.length===4)return `<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`;if(s.kind==='oldmaid'&&s.scores)return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;if(MoreViews.supported.includes(s.kind)&&s.scores)return `<div class="individual-scores">${s.scores.map((n,p)=>`<span>${s.partner&&s.scores.length===2?(p===0?'فريقك':'الفريق الآخر'):esc(name(p))}<b>${n}</b></span>`).join('')}</div>`;if(s.kind==='individual'&&s.variant==='400')return `<div class="game400-team-totals" role="group" aria-label="مجموع نقاط الفريقين">${[0,1].map(team=>`<div class="game400-team-score" data-400-team="${team}" aria-label="${team===0?'فريقك':'الفريق الآخر'}، المجموع ${s.scores[team]+s.scores[team+2]} نقطة"><small>${team===0?'فريقك':'الفريق الآخر'}</small><strong dir="ltr" data-400-team-total="${team}">${s.scores[team]+s.scores[team+2]}</strong><div class="game400-team-members">${[team,team+2].map(p=>`<span>${esc(name(p))}<b dir="ltr" data-400-player-score="${p}">${s.scores[p]}</b></span>`).join('')}</div></div>`).join('')}</div>`;if(s.kind==='individual')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}${p===2?' · شريكك':''}<b>${v}</b>${s.variant==='syrian'?`<small>طلب ${s.bids[p]??'—'} · أخذ ${s.tricks[p]}</small>`:''}</span>`).join('')}</div>`;if(s.kind==='basra')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b><small>${s.captured[p].length} ورقة · ${s.basras[p]} باصرة</small></span>`).join('')}</div>`;if(s.kind==='mines'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${esc(s.scores[0])}</b></span><span>الكمبيوتر<b>${esc(s.scores[1])}</b></span></div>`;if(s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))return `<div class="score-team"><small>نقاطك${s.phase==='over'&&s.variant==='jawaker-timed-practice'?' النهائية':''}</small><b>${s.phase==='over'&&s.variant==='jawaker-timed-practice'?s.totalScore:s.score}</b></div>`;if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${s.scores[0]}</b></span><span>الكمبيوتر<b>${s.scores[1]}</b></span></div>`;if(s.kind==='spider')return `<span class="game-mode">${s.completed.length} / 8 سلاسل · ${s.moves} حركة</span>`;if(s.kind==='tarneeb'||s.kind==='domino'||(s.kind==='sevens'&&s.scores))return `<div class="score-team"><small>فريقك${s.kind==='domino'&&!s.partner?' — أنت':''}</small><b>${s.scores[0]}</b></div><span class="score-divider">:</span><div class="score-team"><small>الخصم</small><b>${s.scores[1]}</b></div>`;if(s.kind==='trix')return s.partner?`<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`:`<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;return `<span class="game-mode">${s.kind==='chess'?'أنت بالأبيض':s.kind==='solitaire'?s.moves+' حركة':s.kind==='mines'?(s.bombs+' ألغام'):'ضد الكمبيوتر'}</span>`;}
 function syrianTrickBadge(s,p){if(s.kind!=='individual'||s.variant!=='syrian')return '';const bid=s.bids?.[p]??null,taken=s.tricks?.[p]??0,met=bid!==null&&taken>=bid;return `<output class="syrian-trick-badge ${met?'is-met':'is-pending'}" data-syrian-tricks="${p}" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: الأكلات ${taken}، الطلب ${bid===null?'لم يحدد بعد':bid}"><small>أكلات / طلب</small><strong dir="ltr">${taken} / ${bid===null?'—':bid}</strong></output>`;}
-function seatCounter(p,label,value,met=false){
- return `<output class="table-progress player-counter" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: ${esc(label)} ${esc(value)}${met?'، تحقق الطلب':''}"><small>${esc(label)}</small><strong dir="ltr">${esc(value)}</strong></output>`;
+function seatCounter(p,label,value,met=false,extra=null){
+ const detail=extra?`<span class="seat-counter-extra" ${extra.label==='أكلات'?`data-trix-tricks="${p}"`:''} aria-label="${esc(extra.label)} ${esc(extra.value)}">${esc(extra.label)} <b dir="ltr">${esc(extra.value)}</b></span>`:'';
+ return `<output class="table-progress player-counter" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: ${esc(label)} ${esc(value)}${extra?'، '+esc(extra.label)+' '+esc(extra.value):''}${met?'، تحقق الطلب':''}"><small>${esc(label)}</small><strong dir="ltr">${esc(value)}</strong>${detail}</output>`;
 }
 function playerCounter(s,p){
  if(s.kind==='tarneeb'){
@@ -9209,17 +9331,21 @@ function playerCounter(s,p){
   const bid=s.bids[p],taken=s.tricks[p];
   return seatCounter(p,'أكلات / طلب',`${taken} / ${bid??'—'}`,bid!==null&&taken>=bid);
  }
- if(s.kind==='trix')return seatCounter(p,'نقاط الجولة',s.delta[p]);
+ if(s.kind==='trix'){
+   // Preserve the signed round score as the primary counter. A separate small
+   // line reports completed tricks, never confusing negative points with tricks.
+   const extra=s.contract==='sequence'?{label:'أوراق',value:s.hands[p].length}:Array.isArray(s.personalTricks)?{label:'أكلات',value:s.personalTricks[p]}:null;
+   return seatCounter(p,'نقاط الجولة',s.delta[p],false,extra);
+  }
  if(s.hands?.[p])return seatCounter(p,s.kind==='domino'?'أحجار':'أوراق',s.hands[p].length);
  return '';
 }
 function player(s,p){
  const syrian=s.kind==='individual'&&s.variant==='syrian';
- const fourHundred=s.kind==='individual'&&s.variant==='400';
  const counter=syrian?'':playerCounter(s,p);
  const seatInfo=`<span>${p===0?'أنت':'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' ورقة':''}</span>`;
- // The 400 counter lives in its own table-side chip, never inside the name.
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${fourHundred?seatInfo:(counter||seatInfo)}</div>${fourHundred?counter:''}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ // Every standard card/table counter sits beside the player, never inside the name.
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${counter}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${C.label(c)} ${C.suitName[c.s]}" title="${C.label(c)} ${C.suitName[c.s]}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face" aria-hidden="true"><span class="royal-crown">♛</span><strong>${C.label(c)}</strong><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span></button>`;}
