@@ -498,10 +498,16 @@ function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة ل
  * display-only, generated solely from the public s.board bounds; no card
  * from an opponent's hidden hand is ever exposed.
  */
+/* Physical-feel, low-cost Trix card cascades.
+ * J anchors each suit; ranks grow above toward A and below toward 2.
+ * Draw only public played bounds and immediately available slots.
+ * Identical readable corner/large-center symbol language to owner-approved
+ * clean playing cards; no image assets and no hidden-hand data read.
+ */
 function trixSequenceBoard(s){
  const order=[14,13,12,11,10,9,8,7,6,5,4,3,2];
  let total=0;
- const lanes=C.suits.map(suit=>{
+ const lanes=C.suits.map((suit,suitIndex)=>{
   const bounds=s.board?.[suit]||null;
   const playedCount=bounds?bounds.hi-bounds.lo+1:0;
   total+=playedCount;
@@ -513,13 +519,21 @@ function trixSequenceBoard(s){
    const target=next.includes(rank)&&rank>=2&&rank<=14;
    if(!done&&!target)return '';
    const display=C.label({r:rank});
-   const desc=display+' '+label+(done?' على الطاولة':' — الموضع التالي');
+   const desc=display+' '+label+(done?' على الطاولة':' — مكان الورقة التالية');
+   // Small, deterministic offsets produce a genuine hand-laid card cascade.
+   // No random draw or animation; stable after saves, rerenders, and reloads.
+   const shift=((rank*7+suitIndex*3)%5-2)*0.9;
+   const tilt=((rank*3+suitIndex*7)%5-2)*0.3;
    return '<span class="trix-seq-card '+(done?'is-played':'is-target')+
       (rank===11?' is-anchor':'')+(red?' red':'')+'" '+
       'data-trix-seq-card="'+suit+rank+'" data-trix-seq-rank="'+rank+'" '+
       'data-trix-seq-state="'+(done?'played':'next')+'" '+
-      'style="--trix-seq-slot:'+slot+'" role="listitem" aria-label="'+desc+'">'+
-      '<strong>'+display+'</strong><b aria-hidden="true">'+C.symbol[suit]+'</b></span>';
+      'style="--trix-seq-slot:'+slot+';--trix-seq-shift:'+shift+
+      'px;--trix-seq-tilt:'+tilt+'deg" role="listitem" aria-label="'+desc+'">'+
+      '<span class="trix-seq-card-index"><strong>'+display+'</strong>'+
+      '<i aria-hidden="true">'+C.symbol[suit]+'</i></span>'+
+      '<b class="trix-seq-card-face" aria-hidden="true">'+C.symbol[suit]+'</b>'+
+      '</span>';
   }).join('');
   return '<div class="trix-seq-lane'+(red?' is-red':'')+
     '" data-trix-seq-suit="'+suit+'" role="group" aria-label="'+label+'، '+playedCount+' من 13">'+
@@ -529,7 +543,7 @@ function trixSequenceBoard(s){
  }).join('');
  return '<div class="trix-sequence-board" role="region" aria-label="ترتيب أوراق تركس على الطاولة" data-trix-seq-total="'+total+'">'+
   '<div class="trix-sequence-heading"><strong>تركس · ترتيب الأوراق</strong>'+
-  '<span>ابدأ بـ J، ثم Q K A للأعلى و10 إلى 2 للأسفل</span></div>'+
+  '<span>تبدأ كل سلسلة بالشب J وتتوسّع صعودًا ونزولًا</span></div>'+
   '<div class="trix-seq-lanes" dir="ltr">'+lanes+'</div></div>';
 }
 
