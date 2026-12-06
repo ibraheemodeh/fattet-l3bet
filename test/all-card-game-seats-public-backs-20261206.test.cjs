@@ -33,9 +33,9 @@ function checkTable(h,s,id){
  }
 }
 test('every catalog multiplayer card game (including Jackaroo) renders counts and anonymous opponent card backs',()=>{
- const h=harness();
  const visited=[];
  for(const {id} of multiplayer){
+  const h=harness();
   const s=enter(h,id);
   if(s.kind==='basra'){
    assert.equal(h.document.querySelectorAll('[data-card-hand-count-seat]').length,2);
@@ -48,24 +48,24 @@ test('every catalog multiplayer card game (including Jackaroo) renders counts an
 });
 
 test('count and opponent fan update from current hand state, never an initial 13-card constant',()=>{
- const h=harness();
  for(const id of ['trix-complex','tarneeb','400','oldmaid','sevens','oono','hand','baloot','basra']){
+  const h=harness();
   const s=enter(h,id);
   if(!Array.isArray(s.hands?.[1])||s.hands[1].length<2)continue;
   h.eval('active.state.hands[1].pop();render()');
-  const after=h.state();
+  const afterCount=h.eval('active.state.hands[1].length');
   const badge=h.document.querySelector('[data-card-hand-count-seat="1"]');
   const fan=h.document.querySelector('[data-card-back-seat="1"],[data-fan-seat="1"]');
   assert.equal(+badge.getAttribute('data-card-hand-count'),after.hands[1].length,id);
   assert.equal(fan.querySelectorAll('.mobile-fan-card,.card-back-mini').length,
-   Math.min(h.document.querySelector('.expanded-game')?18:13,after.hands[1].length),id);
+   Math.min(h.document.querySelector('.expanded-game')?18:13,afterCount),id);
  }
  assert.deepEqual(h.errors,[]);
 });
 
 test('single-player solitaire and spider retain their genuine visible stock and face-down tableau, not fake opponents',()=>{
- const h=harness();
  for(const id of twoSolo){
+  const h=harness();
   enter(h,id);
   assert.equal(h.document.querySelectorAll('[data-card-hand-count-seat],[data-card-back-seat]').length,0,id);
   assert.ok(h.document.querySelector('.card-back,.stock,.spider-scroll'),id+' must retain genuine stock/tableau backs');
