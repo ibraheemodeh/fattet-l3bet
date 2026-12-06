@@ -5365,3 +5365,232 @@ body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hove
 body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
   transform:translateY(-10px)!important;
 }
+
+
+/* 2026-12-07 Game05 owner UAT: thirteen cards stay in their normal row
+   throughout doubling. A quiet BLUE card outline is the sole pick indicator.
+   No rising/tilting, oversized ×٢ chip, spotlight or occluding hover effect. */
+body[data-page="game"] .hand.trix-doubling-hand,
+body[data-page="game"] .hand:has(>.playing-card.trix-card-doubled){
+  padding-top:11px!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:none!important;
+  animation:none!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:none!important;
+  animation:none!important;
+  border-color:#70cbff!important;
+  outline:2px solid #72d9ff!important;
+  outline-offset:-2px!important;
+  box-shadow:0 0 0 2px #53baff6b,0 0 7px #329efb7a!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked{
+  outline:2px solid #1a8ae6!important;
+  box-shadow:inset 0 0 0 2px #9feaff,0 0 0 2px #50bfff85,0 0 9px #1689ffad!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card>.trix-double-pick-mark,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled>.trix-double-mark,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card>.trix-double-pick-mark{
+  display:none!important;
+}
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:not(:disabled):hover,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:focus-visible{
+  transform:none!important;
+  animation:none!important;
+  outline:2px solid #78d4ff!important;
+  outline-offset:-2px!important;
+  box-shadow:0 0 0 2px #5fc4ff77,0 0 8px #1689ff8f!important;
+}
+
+/* Four rotating Trix kingdoms: persistent results LEFT, public previous trick
+   RIGHT, neither over the player's thirteen cards. Also for normal Trix and
+   Kasra kingdoms; only 2-contract Complex displays individual contract chips. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+  position:relative;
+  padding-top:248px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.kingdom-results-panel{
+  box-sizing:border-box;
+  position:absolute;
+  top:10px;
+  left:clamp(9px,2.5vw,38px);
+  right:auto;
+  z-index:2;
+  width:min(238px,calc((100% - 36px)/2));
+  max-width:none;
+  padding:8px 9px 9px;
+  border:1px solid #cfbf9d;
+  border-radius:12px;
+  background:#faf7ef;
+  color:#25483c;
+  box-shadow:0 3px 11px #182e2319;
+  overflow:visible;
+  direction:rtl;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.last-trick-panel{
+  right:clamp(9px,2.5vw,38px);
+  left:auto;
+  width:min(183px,calc((100% - 36px)/2))!important;
+  max-width:none;
+}
+body[data-page="game"] .kingdom-results-panel>header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:3px;
+  padding-bottom:5px;
+  border-bottom:1px solid #e5dcc7;
+}
+body[data-page="game"] .kingdom-results-panel>header>strong{
+  font:800 11px/1.35 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-results-panel>header>small{
+  font:600 9px/1.3 Tahoma,"Segoe UI",sans-serif;
+  color:#5e7165;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-totals{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 7px;
+  padding:6px 1px;
+  font:700 9px/1.25 Tahoma,"Segoe UI",sans-serif;
+  color:#335a49;
+}
+body[data-page="game"] .kingdom-totals>span{
+  display:inline-flex;
+  gap:4px;
+  align-items:center;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-totals b{
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+body[data-page="game"] .kingdom-result-list{
+  display:grid;
+  gap:4px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+body[data-page="game"] .kingdom-result-row{
+  min-width:0;
+  display:grid;
+  gap:4px;
+  padding:5px 6px;
+  border:1px solid #e3e7df;
+  border-radius:7px;
+  background:#fffefa;
+}
+body[data-page="game"] .kingdom-result-row.is-current{
+  border-color:#78b79a;
+  background:#edf6ee;
+}
+body[data-page="game"] .kingdom-row-head{
+  min-width:0;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:5px;
+  font:700 10px/1.2 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .kingdom-row-head>b{
+  color:#174d3b;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-owner{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#405a4e;
+}
+body[data-page="game"] .kingdom-round-score{
+  display:inline-block;
+  white-space:nowrap;
+  font:750 9px/1.2 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:#184c39;
+}
+body[data-page="game"] .kingdom-contracts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+}
+body[data-page="game"] .kingdom-contract{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 4px;
+  border-radius:5px;
+  border:1px solid #dfe6e0;
+  background:#f2f3ed;
+  color:#728276;
+  font:700 9px/1.2 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-contract.is-done{
+  border-color:#b6d9c4;
+  color:#1e714b;
+  background:#e9f6ee;
+}
+body[data-page="game"] .kingdom-contract.is-current{
+  border-color:#96bdda;
+  color:#146c9e;
+  background:#eaf4fb;
+}
+body[data-page="game"] .kingdom-contract-count{
+  font:700 9px/1.3 Tahoma,"Segoe UI",sans-serif;
+  color:#426659;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+    padding-top:275px!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.kingdom-results-panel{
+    top:8px;
+    left:7px;
+    width:calc((100% - 21px)/2);
+    padding:7px 6px;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.last-trick-panel{
+    top:8px;
+    right:7px;
+    width:calc((100% - 21px)/2)!important;
+    padding-inline:5px;
+  }
+  body[data-page="game"] .kingdom-results-panel>header>strong{font-size:10px}
+  body[data-page="game"] .kingdom-results-panel>header>small{font-size:8px}
+  body[data-page="game"] .kingdom-totals{font-size:8px;gap:2px 4px}
+  body[data-page="game"] .kingdom-totals b{font-size:10px}
+  body[data-page="game"] .kingdom-result-list{gap:3px}
+  body[data-page="game"] .kingdom-result-row{padding:4px 4px;gap:3px}
+  body[data-page="game"] .kingdom-row-head{gap:3px;font-size:9px}
+  body[data-page="game"] .kingdom-round-score{font-size:8px}
+  body[data-page="game"] .kingdom-contract{font-size:8px;padding:2px 3px}
+  body[data-page="game"] .last-trick-cards>.last-trick-play{width:39px}
+}
+@media(max-width:360px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+    padding-top:287px!important;
+  }
+  body[data-page="game"] .kingdom-row-head{grid-template-columns:auto minmax(0,1fr)}
+  body[data-page="game"] .kingdom-round-score{grid-column:1/-1;justify-self:start}
+}
