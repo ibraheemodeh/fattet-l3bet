@@ -103,7 +103,12 @@ test('compact mobile layout fits 13 layered cards without animated overhead',()=
  assert.match(css,/@media\(max-width:360px\)/);
  assert.match(css,/--trix-seq-step:14px/);
  assert.match(css,/height:236px/);
- assert.doesNotMatch(css.slice(css.lastIndexOf('/* Game04 physical card-laying table')),/box-shadow:(?!none)|text-shadow:|trix-seq-empty|trix-seq-stack::before/);
+ // Scope shadowless tabletop checks to the sequence surface only.
+ // Subsequent owner-requested glowing doubled cards intentionally have shadows.
+ const flatStart=css.lastIndexOf('/* Game04 physical card-laying table');
+ const flatEnd=css.indexOf('/* Game04 complete table visibility',flatStart);
+ assert.ok(flatStart>=0 && flatEnd>flatStart,'find the distinct Trix sequence CSS surface');
+ assert.doesNotMatch(css.slice(flatStart,flatEnd),/box-shadow:(?!none)|text-shadow:|trix-seq-empty|trix-seq-stack::before/);
  assert.match(css,/width:min\(100%,47px\);height:64px/);
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.doesNotMatch(css,/\.trix-seq-next-mark|\.trix-seq-lane-head|\.trix-sequence-heading/);
