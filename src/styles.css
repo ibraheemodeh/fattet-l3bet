@@ -3937,3 +3937,47 @@ body[data-page="game"] .playing-card.classic-deck-card.trix-card-doubled .classi
 @media(max-width:650px){
  body[data-page="game"] .playing-card.classic-deck-card .classic-card-art{border-radius:6px}
 }
+
+
+/* Approved deck remains the default. Heritage Ink is opt-in through one
+ * in-game comparison switch. It is a vector recoloring and engraving of the
+ * same traditional English-pattern shapes, not an unrelated deck. */
+body[data-page="game"] .card-art-button{
+  min-width:80px;
+  padding-inline:9px;
+  flex:0 0 auto;
+  font:700 11px/1.25 Tahoma,'Segoe UI',sans-serif!important;
+  white-space:nowrap;
+  border-color:#c3a773;
+}
+body[data-page="game"][data-card-style="refined"] .card-art-button{
+  border-color:#e7c881;
+  background:linear-gradient(150deg,#3c4b51,#24303c);
+  color:#ffedc4;
+}
+body[data-page="game"][data-card-style="refined"] .playing-card.classic-deck-card{
+  border-color:#c0a26c;
+  background:#fff9ef!important;
+}
+body[data-page="game"][data-card-style="refined"] .playing-card.classic-deck-card .classic-card-art{
+  border-radius:inherit;
+}
+/* Raised blue doubles still override all decorative borders/glow. */
+body[data-page="game"][data-card-style="refined"] .playing-card.classic-deck-card.trix-card-doubled{
+  border-color:#64c9ff!important;
+}
+@media(max-width:650px){
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools .card-art-button{
+    display:grid;
+    place-items:center;
+    box-sizing:border-box;
+    width:auto;min-width:72px;height:44px;min-height:44px;
+    padding:0 7px;
+    font-size:10px!important;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"]:has(.game-toolbar) .game-toolbar .table-tools .card-art-button{
+    width:76px;min-width:76px;
+  }
+}
