@@ -466,7 +466,7 @@ function player(s,p){
  const doubleTurn=s.kind==='trix'&&s.phase==='double'?
   (s.turn===p?'يدبّل الآن':((p-s.king+4)%4)<(s.doubledTurns||0)?'أنهى دوره':'بانتظار دوره'):'';
  const doubleTurnChip=doubleTurn?
-  '<span class="trix-double-turn-chip '+(s.turn===p?'trix-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
+  '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
  const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
@@ -487,7 +487,7 @@ function card(c,opts={}){
  const symbol=C.symbol[c.s];
  return '<button class="playing-card clean-deck-card '+(red?'red ':'')+
   (opts.selected?'picked ':'')+(opts.hint?'hinted ':'')+
-  (opts.dim?'dim ':'')+(opts.doubleEligible?'trix-double-eligible ':'')+(doubled?'trix-card-doubled':'')+
+  (opts.dim?'dim ':'')+(opts.doubleEligible?'trix-double-eligible card-double-eligible ':'')+(doubled?'trix-card-doubled card-doubled':'')+
   '" '+(opts.disabled?'disabled ':'')+(opts.attr||'')+
   ' aria-label="'+label+'" title="'+label+'" style="'+(opts.style||'')+'">'+
   '<span class="card-corner">'+C.label(c)+'<i>'+symbol+'</i></span>'+
