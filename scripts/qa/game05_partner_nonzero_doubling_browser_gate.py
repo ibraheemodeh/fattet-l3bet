@@ -101,9 +101,14 @@ def main():
                 page.locator('[data-contract="complex"]').click()
                 s = state(page)
                 assert s['phase'] == 'double' and s['turn'] == 0
-                eligible = page.locator('[name="double-card"][value="H13"]')
+                eligible = page.locator('[data-trix-double-card="H13"]')
                 assert eligible.count() == 1
-                eligible.check()
+                assert eligible.get_attribute('aria-pressed') == 'false'
+                assert 'trix-double-eligible' in (eligible.get_attribute('class') or '')
+                assert eligible.evaluate('(el) => getComputedStyle(el).boxShadow') != 'none'
+                eligible.click()
+                assert page.locator('[data-trix-double-selected-count]').get_attribute('data-trix-double-selected-count') == '1'
+                assert eligible.get_attribute('aria-pressed') == 'true'
                 page.locator('[data-action="double"]').click()
                 s = state(page)
                 assert s['pendingDoubles'].get('H13') == 0
