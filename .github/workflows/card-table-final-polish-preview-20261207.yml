@@ -6,6 +6,7 @@ on:
       - 'src/app.js'
       - 'src/styles.css'
       - 'test/card-table-final-polish-20261207.test.cjs'
+      - 'test/trix-kingdom-auto-next-uat-20261207.test.cjs'
       - '.github/workflows/card-table-final-polish-preview-20261207.yml'
   workflow_dispatch:
 permissions:
@@ -28,6 +29,7 @@ jobs:
         run: >
           node --test
           test/card-table-final-polish-20261207.test.cjs
+          test/trix-kingdom-auto-next-uat-20261207.test.cjs
           test/last-public-trick-cards-20261207.test.cjs
           test/shared-card-table-doubling-owner-20261207.test.cjs
           test/trix-direct-hand-doubling-20261207.test.cjs
@@ -37,7 +39,7 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
-          for(const token of ['data-last-trick-panel','data-last-trick-card','data-result-outcome','result-eyebrow','result-round-detail','trix-double-pick-mark','last-trick-winning-seat','owner polish: compact markers'])assert.ok(html.includes(token),token);
+          for(const token of ['data-trix-kingdom-results','data-kingdom-number','has-kingdom-results','data-last-trick-panel','data-last-trick-card','data-result-outcome','result-eyebrow','result-round-detail','trix-double-pick-mark','last-trick-winning-seat','owner polish: compact markers'])assert.ok(html.includes(token),token);
           assert.doesNotMatch(html,/<script\s+[^>]*src=/);
           console.log('Validated compact visual UAT source '+process.env.GITHUB_SHA);
           NODE
