@@ -48,7 +48,7 @@ const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"
 '<title>فتّة لعبت | ترتيب أوراق تركس</title><style>'+css+'</style><style>'+overlay+'</style></head>'+
 '<body data-page="game" data-room-theme="1" data-theme="emerald" data-active-game="trix-complex">'+
 '<main class="visual-gallery"><div class="visual-grid">'+cards+'</div>'+
-'<div class="visual-footer"><a href="trix-plain-table-20261206.html?play=trix-complex">العب تركس كمبلكس</a></div></main></body></html>';
+'<div class="visual-footer"><a href="trix-flat-no-markers-20261206.html?play=trix-complex">العب تركس كمبلكس</a></div></main></body></html>';
 if((html.match(/data-trix-seq-suit="/g)||[]).length!==12)throw Error('Expected 4 suits in each stage');
 const out=path.join(root,'dist','trix-layout-showcase.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
 console.log('Built real renderer gallery, 3 stages, '+Math.round(Buffer.byteLength(html)/1024)+' KiB');
