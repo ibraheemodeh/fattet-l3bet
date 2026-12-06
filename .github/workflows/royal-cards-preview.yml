@@ -1,0 +1,39 @@
+name: Owner preview — royal cards and blue doubling
+on:
+  push:
+    branches:
+      - feature/royal-portraits-doubling-preview-20261206
+    paths:
+      - '.github/workflows/royal-cards-preview.yml'
+      - 'src/**'
+permissions:
+  contents: write
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build single-file HTML preview
+        run: npm run build:web
+      - name: Verify gameplay tests
+        run: npm test
+      - name: Publish separate preview, preserve current Pages homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/royal-doubling-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/royal-doubling-20261206.html
+          git commit -m "Publish owner preview: royal face cards and Trix doubling"
+          git push origin HEAD:gh-pages
