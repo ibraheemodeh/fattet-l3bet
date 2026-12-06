@@ -1,0 +1,88 @@
+name: Game 38 - Jawaker Bank El-Haz Offline Rules and Browsers
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/deal.js'
+      - 'src/views/expanded.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/styles.css'
+      - 'test/game38-bank-*.test.cjs'
+      - 'scripts/qa/game38_bank_offline_browser_gate.py'
+      - '.github/workflows/game38-bank-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game38-bank-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 seeded full matches and independent official bank card rules
+        run: node --test test/game38-bank-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      # Full npm test also required in existing web-preview and PR workflows.
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Bank El-Haz two complete original HTML games, 13 sizes, localStorage on Chromium
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game38_bank_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game38-bank-chromium
+          path: qa-evidence/bank-38/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Bank El-Haz two complete original HTML games, 13 sizes, localStorage on Edge
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game38_bank_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game38-bank-edge
+          path: qa-evidence/bank-38/*.png
+          if-no-files-found: warn

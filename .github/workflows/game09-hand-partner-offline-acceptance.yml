@@ -1,0 +1,77 @@
+name: Game 09 - Hand Partnership Offline Web Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-node-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - name: 500 five-round partnership matches, golden totals, real DOM
+        run: node --test test/game09-hand-partner-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Four full real-browser partner matches, scores, save and 13 widths
+        env:
+          QA_BROWSER: chromium
+        run: |
+          python scripts/qa/game09_hand_partner_offline_browser_gate.py
+          python scripts/qa/game09_hand_partner_real_gui_opening_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game09-hand-partner-chromium-ui
+          path: qa-evidence/hand-09/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Four full real-browser partner matches, scores, save and 13 widths
+        env:
+          QA_BROWSER: edge
+        run: |
+          python scripts/qa/game09_hand_partner_offline_browser_gate.py
+          python scripts/qa/game09_hand_partner_real_gui_opening_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game09-hand-partner-edge-ui
+          path: qa-evidence/hand-09/*.png
+          if-no-files-found: warn

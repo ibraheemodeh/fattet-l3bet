@@ -1,0 +1,58 @@
+name: M1 All 50 Public Desktop 1366 and 1920 QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/m1_all50_public_desktop_viewports.py'
+      - '.github/workflows/m1-public-50-desktop-qa.yml'
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/m1_all50_public_desktop_viewports.py'
+      - '.github/workflows/m1-public-50-desktop-qa.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: m1-all50-desktop-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = chromium ]; then
+            python -m playwright install chromium
+          else
+            command -v microsoft-edge || command -v microsoft-edge-stable
+          fi
+      - name: Verify live Pages HTTPS content matches published tested source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPOSITORY: ${{ github.repository }}
+        run: node scripts/qa/pages_public_smoke.cjs
+      - name: Check all 50 games on 1366x768 and 1920x1080 live public Pages
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+          PAGES_URL: https://ibraheemodeh.github.io/fattet-l3bet/
+        run: python scripts/qa/m1_all50_public_desktop_viewports.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-public-50-desktop-${{ matrix.browser }}
+          path: qa-evidence/public-desktop-50-${{ matrix.browser }}/**
+          if-no-files-found: warn
+          retention-days: 14

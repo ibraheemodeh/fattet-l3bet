@@ -1,0 +1,58 @@
+name: Jawaker Official Rules - Games 01 to 04 - Golden Acceptance Gates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independently-derived-official-rule-oracles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate Jawaker official scoring, auction, doubling, turn and deal fixtures
+        run: |
+          node --test \
+            test/jawaker-official-first-four-golden-oracles.test.cjs \
+            test/trix-complex-50-seeded-independent-trick-oracle.test.cjs
+      - name: Verify indexed catalog of 50 distinct game IDs (not an approval of locked games)
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const assert=require('node:assert/strict');
+          const rows=require('./src/catalog.js');
+          assert.equal(rows.length,50);
+          assert.equal(new Set(rows.map(r=>r.id)).size,50);
+          assert.deepEqual(rows.slice(0,4).map(r=>r.id),['tarneeb','syrian','400','trix-complex']);
+          assert.equal(rows[4].id,'trix-complex-partner');
+          console.log('PASS: 50 unique catalog identifiers; only Games 01-04 gated for final acceptance');
+          NODE
+      - name: Reject unsupported final approvals for any of the fifty games
+        run: |
+          node scripts/qa/check_jawaker_50_final_acceptance.cjs
+          if node scripts/qa/check_jawaker_50_final_acceptance.cjs --strict; then
+            echo 'Unexpected: all 50 final acceptance gates are clear' >&2
+            exit 1
+          else
+            echo 'Expected: release gate remains closed until the requirements are complete'
+          fi
+  real-http-four-games:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Four-client authenticated room, private hands, reboot and race
+        run: |
+          node --test \
+            test/network-four-games-api.test.cjs \
+            test/network-four-client-rounds.test.cjs \
+            test/network-reboot-auth-race.test.cjs
+      - name: Four human end-to-end matches and 12 bot-mix matches
+        run: |
+          node --test test/network-four-full-matches.integration.cjs
+          node --test test/network-mixed-full-matches.integration.cjs

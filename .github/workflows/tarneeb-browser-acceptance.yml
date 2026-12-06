@@ -1,0 +1,102 @@
+name: Tarneeb Browser Acceptance (Manual Web QA)
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'src/**'
+      - 'test/e2e/tarneeb_*.py'
+      - 'test/tarneeb-*.test.cjs'
+      - 'test/jawaker-tarneeb-*.test.cjs'
+      - '.github/workflows/tarneeb-browser-acceptance.yml'
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'src/**'
+      - 'test/e2e/tarneeb_*.py'
+      - 'test/tarneeb-*.test.cjs'
+      - 'test/jawaker-tarneeb-*.test.cjs'
+      - '.github/workflows/tarneeb-browser-acceptance.yml'
+permissions:
+  contents: read
+jobs:
+  tarneeb-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Test the actual feature SHA, not GitHub's ephemeral pull-request merge commit.
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Pin checked-out Tarneeb source SHA
+        id: source
+        shell: bash
+        run: |
+          checked="$(git rev-parse HEAD)"
+          expected="${{ github.event.pull_request.head.sha || github.sha }}"
+          test "$checked" = "$expected"
+          echo "sha=$checked" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install JavaScript dependencies
+        run: npm ci --ignore-scripts
+      - name: Build single-file offline HTML
+        run: npm run build:web
+      - name: Check all fifty catalog entries and offline HTML contract
+        run: node scripts/verify-web-preview.cjs
+      - name: Run Tarneeb engine and HTML rendering regression tests
+        run: |
+          node --test test/tarneeb-*.test.cjs test/jawaker-tarneeb-*.test.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium browser test prerequisites
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium msedge
+      - name: Execute offline Tarneeb Chromium acceptance at 1366 and 1920
+        run: python test/e2e/tarneeb_chromium_smoke.py dist/Fattet-L3bet.html
+      - name: Assert no mobile and tablet horizontal overflow
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - name: Verify fresh-page mid-trick restore and bot recovery in Chromium
+        run: python test/e2e/tarneeb_resume_midtrick.py dist/Fattet-L3bet.html
+      - name: Execute offline Tarneeb Microsoft Edge acceptance
+        env:
+          TARNEEB_BROWSER_CHANNEL: msedge
+        run: python test/e2e/tarneeb_chromium_smoke.py dist/Fattet-L3bet.html
+      - name: Check Tarneeb responsive GUI in Microsoft Edge
+        env:
+          TARNEEB_BROWSER_CHANNEL: msedge
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - name: Verify fresh-page mid-trick restore and bot recovery in Edge
+        env:
+          TARNEEB_BROWSER_CHANNEL: msedge
+        run: python test/e2e/tarneeb_resume_midtrick.py dist/Fattet-L3bet.html
+      - name: Upload Tarneeb GUI screenshots (Chromium and Edge)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-gui-chromium-edge
+          path: artifacts/tarneeb-gui/*.png
+          if-no-files-found: warn
+
+      - name: Preserve exact successful source SHA for offline owner review
+        if: success()
+        run: |
+          printf '%s\n' "${{ steps.source.outputs.sha }}" > dist/SOURCE_SHA.txt
+          printf 'Open Fattet-L3bet.html directly in Chromium or Edge. No web server or sign-in is needed. Source SHA is recorded in SOURCE_SHA.txt.\n' > dist/START_HERE.txt
+      - name: Upload tested offline Tarneeb owner-review HTML
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-owner-review-${{ steps.source.outputs.sha }}
+          path: |
+            dist/Fattet-L3bet.html
+            dist/SOURCE_SHA.txt
+            dist/START_HERE.txt
+          if-no-files-found: error
+          retention-days: 14

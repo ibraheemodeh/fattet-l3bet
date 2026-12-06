@@ -1,0 +1,38 @@
+name: Phase 2 Local HTML Package
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build-verify-and-package:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Build portable offline HTML
+        run: npm run build:web
+      - name: Run all tests
+        run: npm test
+      - name: Write standalone build to phase2-preview branch
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/phase2"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/phase2/Fattet-L3bet.html"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin phase2-preview:refs/remotes/origin/phase2-preview || true
+          git switch --orphan phase2-preview
+          git rm -rf . || true
+          cp "$RUNNER_TEMP/phase2/Fattet-L3bet.html" Fattet-L3bet.html
+          printf '# فتة لعبت - النسخة المحلية\n\nافتح Fattet-L3bet.html في Chrome أو Edge. لا تحتاج إنترنت أثناء اللعب.\n' > README.md
+          git add Fattet-L3bet.html README.md
+          git commit -m "Tested offline HTML: phase 2"
+          git push --force-with-lease origin HEAD:refs/heads/phase2-preview

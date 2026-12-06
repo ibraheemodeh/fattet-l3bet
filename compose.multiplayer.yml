@@ -1,0 +1,21 @@
+services:
+  fattet-network:
+    build:
+      context: .
+      dockerfile: Dockerfile.multiplayer
+    restart: unless-stopped
+    environment:
+      PORT: "8787"
+      HOST: "0.0.0.0"
+      ROOMS_FILE: "/app/var/rooms.json"
+    ports:
+      - "127.0.0.1:8787:8787"
+    volumes:
+      - multiplayer_state:/app/var
+    security_opt:
+      - no-new-privileges:true
+    read_only: true
+    tmpfs:
+      - /tmp
+volumes:
+  multiplayer_state:

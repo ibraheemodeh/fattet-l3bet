@@ -4,7 +4,18 @@ const suits=['S','H','D','C'];
 const symbol={S:'♠',H:'♥',D:'♦',C:'♣',R:'★',B:'★',N:'∅'};
 const suitName={S:'بستوني',H:'كبة',D:'ديناري',C:'سنك',R:'جوكر أحمر',B:'جوكر أسود',N:'بدون طرنيب'};
 const label=c=>c.joker||['R','B'].includes(c.s)?'★':c.ronda?String(c.r):({11:'J',12:'Q',13:'K',14:'A'}[c.r]||String(c.r));
-function shuffle(a,rand=Math.random){a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function shuffle(a,rand=Math.random){
+ if(typeof rand!=='function')throw Error('مولد خلط الأوراق غير صالح');
+ a=[...a];
+ for(let i=a.length-1;i>0;i--){
+  const value=rand();
+  // A value of 1 picks index i+1 and silently creates a sparse, oversized
+  // deck. NaN and other invalid values can likewise destroy a match.
+  if(typeof value!=='number'||!Number.isFinite(value)||value<0||value>=1)throw Error('نتيجة خلط الأوراق العشوائية غير صالحة');
+  const j=Math.floor(value*(i+1));[a[i],a[j]]=[a[j],a[i]];
+ }
+ return a;
+}
 function deck(){return suits.flatMap(s=>Array.from({length:13},(_,i)=>({id:s+(i+2),s,r:i+2})));}
 function sort(a){return a.sort((a,b)=>suits.indexOf(a.s)-suits.indexOf(b.s)||a.r-b.r);}
 function deal(rand){const d=shuffle(deck(),rand);return Array.from({length:4},(_,i)=>sort(d.slice(i*13,i*13+13)));}

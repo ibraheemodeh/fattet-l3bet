@@ -1,0 +1,77 @@
+name: Game 04 Trix Complex - Final Cross-Browser Gates
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  rule-engine:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the published standalone HTML equals current original sources
+        run: node scripts/qa/check_trix_latest_html.cjs
+      - name: Run original HTML, independent rules and draw regressions in real Node
+        run: |
+          node --test \
+            test/trix-complex-pinned-html-25-playthroughs.test.cjs \
+            test/trix-complex-50-seeded-independent-trick-oracle.test.cjs \
+            test/trix-complex-draw-outcome-regression.test.cjs \
+            test/trix-complex-original-app-draw-record-regression.test.cjs
+  chromium-complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Chromium and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Three full matches, 13 viewports, native reload, capture gameplay screenshots
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/trix_latest_html_browser_gate.py
+      - name: H13 nonempty closed doubling from UI with independent 13-trick scoring oracle
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/trix_real_doubling_browser_gate.py
+      - name: Upload actual Chromium UI screenshots for human review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game04-chromium-ui
+          path: qa-evidence/trix-04/*.png
+          if-no-files-found: warn
+  edge-complete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install REAL Microsoft Edge browser and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Three full matches, 13 viewports, native reload, capture gameplay screenshots
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/trix_latest_html_browser_gate.py
+      - name: H13 nonempty closed doubling from UI with independent 13-trick scoring oracle
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/trix_real_doubling_browser_gate.py
+      - name: Upload actual Microsoft Edge UI screenshots for human review
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: game04-edge-ui
+          path: qa-evidence/trix-04/*.png
+          if-no-files-found: warn

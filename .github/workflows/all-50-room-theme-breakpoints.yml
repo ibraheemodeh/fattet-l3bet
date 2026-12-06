@@ -1,0 +1,57 @@
+name: All 50 Games - Theme Responsive Breakpoints
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/all_50_room_theme_breakpoints.py'
+      - 'scripts/qa/all_50_dual_room_theme_browser_gate.py'
+      - '.github/workflows/all-50-room-theme-breakpoints.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/all_50_room_theme_breakpoints.py'
+      - 'scripts/qa/all_50_dual_room_theme_browser_gate.py'
+      - '.github/workflows/all-50-room-theme-breakpoints.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+  workflow_dispatch:
+concurrency:
+  group: all50-theme-breakpoints-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build current offline HTML
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and real browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps ${{ matrix.browser == 'edge' && 'msedge' || 'chromium' }}
+      - name: 50 games × 15 breakpoints × both table themes (real controls)
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/all_50_room_theme_breakpoints.py
+      - name: Upload 320px/1920px image evidence and all breakpoint diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all50-theme-breakpoints-${{ matrix.browser }}
+          path: qa-evidence/room-themes-50/
+          if-no-files-found: warn

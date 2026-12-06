@@ -1,0 +1,27 @@
+name: Trix 04-07 - Doubling DOM Reveal Regression
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/engines/trix.js'
+      - 'src/engines/cards.js'
+      - 'test/trix-doubling-public-dom-visibility.test.cjs'
+      - '.github/workflows/trix-doubling-dom-regression.yml'
+  workflow_dispatch:
+concurrency:
+  group: trix-doubling-dom-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  verify-visibility-and-secrecy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify real original app DOM on public and closed doubles, including reload
+        run: node --test test/trix-doubling-public-dom-visibility.test.cjs

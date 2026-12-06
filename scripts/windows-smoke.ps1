@@ -67,7 +67,7 @@ try {
  [NativeWindow]::SetForegroundWindow($process.MainWindowHandle) | Out-Null
  $script:root=[Windows.Automation.AutomationElement]::FromHandle($process.MainWindowHandle)
  $checks.Add('Native EXE launched and created a window')
- Wait-Button 'يلا نلعب طرنيب' | Out-Null
+ Wait-Button 'العب طرنيب' | Out-Null
  $checks.Add('Arabic home screen rendered and exposed working controls')
  Save-Evidence '01-home'
  $transform=$script:root.GetCurrentPattern([Windows.Automation.TransformPattern]::Pattern)
@@ -77,7 +77,7 @@ try {
  Save-Evidence '01-home-compact'
  $transform.Resize($original.Width,$original.Height)
  Start-Sleep -Milliseconds 500
- Invoke-Button 'يلا نلعب طرنيب'
+ Invoke-Button 'العب طرنيب'
  Wait-Button '^باس$' | Out-Null
  $checks.Add('Tarneeb opened and human bid controls appeared')
  Save-Evidence '02-tarneeb-bidding'
@@ -114,6 +114,44 @@ try {
   Wait-Button 'وزّع صفًا · 5' | Out-Null
   $checks.Add('Spider opened, dealt ten cards and undid the deal')
   Save-Evidence '07-spider'
+  Invoke-Button 'جرّب تحدي 10 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button '^إنهاء التدريب$' | Out-Null
+  Save-Evidence '07-spider-ten-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Spider ten-minute local practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب سوليتير$'
+  # A finished Spider practice may launch Solitaire without a restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب تحدي 4 دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء وتسليم النتيجة' | Out-Null
+  Save-Evidence '08-solitaire-time-trial'
+  Invoke-Button 'إنهاء وتسليم النتيجة'
+  Invoke-Button 'تأكيد إنهاء التدريب'
+  $checks.Add('Solitaire timed practice opened and submitted through native Windows UI')
+  Invoke-Button '^الألعاب$'
+  Invoke-Button '^العب كاسحة الألغام$'
+  # A finished Solitaire trial may launch Mines directly, with no restart prompt.
+  $restartAvailable=$false
+  foreach($el in (Read-Elements)){
+   if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+  }
+  if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
+  Invoke-Button 'جرّب شبكة جواكر'
+  Invoke-Button 'تدريب ٥ دقائق'
+  Invoke-Button '^تأكيد وبدء لعبة جديدة$'
+  Wait-Button 'إنهاء التدريب' | Out-Null
+  Save-Evidence '09-mines-five-minute-practice'
+  Invoke-Button '^إنهاء التدريب$'
+  Invoke-Button '^تأكيد إنهاء التدريب$'
+  $checks.Add('Mines five-minute practice opened and submitted through native Windows UI')
  }
  if($AllGames){
   $catalogPath=Join-Path $OutputDirectory 'catalog.json'
@@ -123,10 +161,15 @@ try {
   if($games.Count -ne 50){throw 'Expected exactly 50 games in the packaged catalog test'}
   foreach($g in $games){
    Write-Output ("Testing catalog game: "+$g.id)
-   Invoke-Button '^▦\s+الألعاب\s+50$'
+   Invoke-Button '^الألعاب$'
    if($g.id -eq 'tarneeb'){Save-Evidence '08-library'}
    Invoke-Button ('^العب '+[regex]::Escape($g.name)+'$')
-   Invoke-Button '^ابدأ الجديدة$'
+   # A completed previous game can launch directly without a restart prompt.
+   $restartAvailable=$false
+   foreach($el in (Read-Elements)){
+    if($el.Current.ControlType -eq [Windows.Automation.ControlType]::Button -and $el.Current.Name -match '^ابدأ الجديدة$' -and $el.Current.IsEnabled){$restartAvailable=$true;break}
+   }
+   if($restartAvailable){Invoke-Button '^ابدأ الجديدة$'}
    Wait-Button '^قواعد اللعبة$' | Out-Null
    Invoke-Button '^قواعد اللعبة$'
    Invoke-Button '^فهمت، كمّل$'

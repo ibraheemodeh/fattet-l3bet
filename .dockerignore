@@ -1,0 +1,15 @@
+.git
+.github
+node_modules
+dist
+release
+coverage
+qa-evidence
+test
+docs
+*.log
+*.tmp
+*.zip
+*.exe
+.env
+.env.*

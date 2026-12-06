@@ -12,7 +12,7 @@
 | المصري والاستيميشن | [المصري](https://blog.jawaker.com/en/tarneeb-masrawy-rules-en/) و[الاستيميشن بالعربية](https://blog.jawaker.com/estimation-rules/) |
 | البلوت والتيتو | [البلوت](https://blog.jawaker.com/en/baloot-rules-en/) و[التيتو](https://blog.jawaker.com/en/tito-rules-en/) |
 | الهاند والبناكل | [الهاند](https://blog.jawaker.com/en/hand-rules-en/) و[السعودي](https://blog.jawaker.com/en/hand-saudi-rules-en/) و[البناكل](https://blog.jawaker.com/en/banakil-rules-en/) |
-| الكونكان | [Bicycle — Conquian](https://bicyclecards.com/how-to-play/conquian) |
+| الكونكان | [قواعد الكونكان الرسمية — جواكر](https://blog.jawaker.com/concan-rules/) و[الشرح الإنجليزي الرسمي](https://blog.jawaker.com/en/concan-rules-en/)؛ اللعبة الموجودة في المكتبة تستخدم `src/engines/rummy.js`، وليس المحرك القديم `src/engines/concan.js`. |
 | أونو | [أونو](https://blog.jawaker.com/en/oono-rules-en/) و[بلس](https://blog.jawaker.com/en/oonoplus-rules-en/) |
 | التونج | [القواعد](https://blog.jawaker.com/en/tonj-rules-en/) و[شرح Crapette](https://www.pagat.com/patience/crapette.html) |
 | الديل | [السعودي](https://blog.jawaker.com/en/saudi-deal-rules-en/) و[المونوبو](https://blog.jawaker.com/en/monopodeal-rules-en/) و[بنك الحظ](https://blog.jawaker.com/en/bank-al7az-rules-en/) |

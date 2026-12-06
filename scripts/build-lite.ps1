@@ -15,7 +15,11 @@ Copy-Item "$sdk/runtimes/win-x64/native/WebView2Loader.dll" $out
 Copy-Item "$sdk/LICENSE.txt" (Join-Path $out 'WebView2-LICENSE.txt')
 Copy-Item 'src' $out -Recurse -Force
 $compiler=Join-Path $env:WINDIR 'Microsoft.NET/Framework64/v4.0.30319/csc.exe'
-& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$out/Fattet L3bet.exe" /win32manifest:desktop-lite/app.manifest /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll "/reference:$out/Microsoft.Web.WebView2.Core.dll" "/reference:$out/Microsoft.Web.WebView2.WinForms.dll" desktop-lite/Program.cs
+$program=Join-Path $root 'desktop-lite/Program.cs'
+$manifest=Join-Path $root 'desktop-lite/app.manifest'
+if(!(Test-Path -LiteralPath $program)){throw "Missing program source: $program"}
+if(!(Test-Path -LiteralPath $manifest)){throw "Missing application manifest: $manifest"}
+& $compiler /nologo /target:winexe /platform:x64 /optimize+ "/out:$out/Fattet L3bet.exe" "/win32manifest:$manifest" /reference:System.dll /reference:System.Core.dll /reference:System.Drawing.dll /reference:System.Windows.Forms.dll "/reference:$out/Microsoft.Web.WebView2.Core.dll" "/reference:$out/Microsoft.Web.WebView2.WinForms.dll" "$program"
 if($LASTEXITCODE -ne 0){throw 'Lite native compilation failed'}
 @'
 <?xml version="1.0" encoding="utf-8"?>

@@ -1,0 +1,26 @@
+name: Games 07 and 08 - Jawaker Solo Trix and Hand 500-Match Rules QA
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game07-trix-solo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Run 500 entire solo Trix matches and independent scoring oracle
+        run: node --test test/game07-trix-solo-500-seeded-independent-oracle.test.cjs
+  game08-hand:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify 500 five-round Hand matches, 106-card integrity, Jawaker scoring
+        run: node --test test/game08-hand-500-seeded-independent-oracle.test.cjs test/game08-hand-fire-joker-51-golden.test.cjs
