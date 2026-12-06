@@ -36,7 +36,7 @@ test('All 12 classic J/Q/K portraits render as local image on the real playing-c
   assert.match(html,/aria-label="[^"]+"/);
   // Trix public-double table overlays construct rank+suit cards without id.
   const detached=h.eval(`card({s:'${suit}',r:${rank}})`);
-  assert.match(detached,new RegExp('src="assets/classic-courts/'+id+'\\\\.svg"'));
+  assert.match(detached,new RegExp('src="assets/classic-courts/'+id+'\\.svg"'));
  }
  assert.deepEqual(h.errors,[]);
 });
