@@ -1,0 +1,58 @@
+name: Game04 flat shadowless Trix — Chromium and Edge
+on:
+  push:
+    branches:
+      - feature/trix-flat-no-guides-jack-rule-20261206
+    paths:
+      - '.github/workflows/trix-flat-no-markers-browser.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'scripts/qa/trix_realistic_sequence_browser_gate.py'
+      - 'scripts/qa/build_trix_sequence_gallery.cjs'
+permissions:
+  contents: read
+concurrency:
+  group: game04-flat-no-marker-browser-20261206
+  cancel-in-progress: false
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 42
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build flat standalone HTML and clean three-stage gallery
+        run: |
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and selected browser
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = "edge" ]; then
+            python -m playwright install --with-deps msedge
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Verify realistic Trix piles on 13 screen widths, save and no text
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/trix_realistic_sequence_browser_gate.py
+      - name: Store actual screenshots and geometry reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trix-flat-no-markers-${{ matrix.browser }}-screenshots
+          path: qa-evidence/trix-realistic/
+          if-no-files-found: warn
