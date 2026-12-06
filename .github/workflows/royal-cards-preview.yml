@@ -1,11 +1,12 @@
-name: Owner preview — royal cards and blue doubling
+name: Owner preview — polished table and playing cards
 on:
   push:
     branches:
-      - feature/royal-portraits-doubling-preview-20261206
+      - feature/table-card-visual-upgrade-20261206
     paths:
       - '.github/workflows/royal-cards-preview.yml'
       - 'src/**'
+      - 'test/card-room-visual-upgrade.test.cjs'
 permissions:
   contents: write
 jobs:
@@ -22,18 +23,20 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Build single-file HTML preview
         run: npm run build:web
+      - name: Check application JavaScript syntax
+        run: node --check src/app.js
       - name: Verify gameplay tests
-        run: node --test test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
+        run: node --test test/card-room-visual-upgrade.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
       - name: Publish separate preview, preserve current Pages homepage
         shell: bash
         run: |
           git fetch origin gh-pages
           git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
           mkdir -p "$RUNNER_TEMP/site/preview"
-          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/royal-doubling-20261206.html"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/table-card-upgrade-20261206.html"
           cd "$RUNNER_TEMP/site"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/royal-doubling-20261206.html
-          git commit -m "Publish owner preview: royal face cards and Trix doubling"
+          git add preview/table-card-upgrade-20261206.html
+          git commit -m "Publish owner preview: polished table and playing cards"
           git push origin HEAD:gh-pages
