@@ -1,54 +1,88 @@
 'use strict';
-// Read production Trix renderer and stylesheet. No parallel/demo card engine.
+// Render actual Game04 suit stacks, actual opponent backs, actual seat count
+// and actual public-doubling card functions. Example states are illustrative.
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const root=path.join(__dirname,'..','..');
 const app=fs.readFileSync(path.join(root,'src/app.js'),'utf8');
 const css=fs.readFileSync(path.join(root,'src/styles.css'),'utf8');
 const C=require(path.join(root,'src/engines/cards.js'));
-const a=app.indexOf('function trixSequenceBoard(s){');
-const b=app.indexOf('\nfunction sequenceBoard(s)',a);
-if(a<0||b<a)throw Error('Live Trix sequence renderer not found');
-const draw=vm.runInNewContext(app.slice(a,b)+'\ntrixSequenceBoard;',{C});
+function bodyOf(from,to){
+ const a=app.indexOf(from),b=app.indexOf(to,a+from.length);
+ if(a<0||b<a)throw Error('Production renderer not found: '+from);
+ return app.slice(a,b);
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const names=['أنت','عمر','ليان','سامي'],name=p=>names[p];
+const shared={C,esc,name};
+const drawBoard=vm.runInNewContext(bodyOf('function trixSequenceBoard(s){','\nfunction sequenceBoard(s)')+'\ntrixSequenceBoard;',shared);
+const drawCard=vm.runInNewContext(bodyOf('function card(c,opts={})','\nfunction tableHandAttrs(')+'\ncard;',shared);
+const drawCount=vm.runInNewContext(bodyOf('function trixSeatHandBadge(s,p){','\nfunction player(s,p)')+'\ntrixSeatHandBadge;',shared);
+const drawFans=vm.runInNewContext(bodyOf('function mobileOpponentFans(s){','\nfunction tableCards(s)')+'\nmobileOpponentFans;',shared);
+const drawDoubles=vm.runInNewContext(bodyOf('function trixSeatDoubles(s,p){','\nfunction tarneebRoundHud(s)')+'\ntrixSeatDoubles;',{...shared,card:drawCard});
 const stages=[
- {title:'1. بداية بناء السلاسل',description:'تبدأ الرزم من J، وتظهر Q و10 كأماكن تالية',board:{S:{lo:11,hi:12},H:{lo:10,hi:11},D:{lo:11,hi:11}}},
- {title:'2. وسط اللعب',description:'رزم متفاوتة الطول، مع ورق حقيقي وأماكن تالية منقطة',board:{S:{lo:8,hi:12},H:{lo:9,hi:13},D:{lo:10,hi:11},C:{lo:11,hi:11}}},
- {title:'3. ترتيب شبه مكتمل',description:'اختبار وضوح الأرقام والتداخل عندما تتراكم أوراق كثيرة',board:{S:{lo:5,hi:14},H:{lo:2,hi:12},D:{lo:8,hi:14},C:{lo:7,hi:13}}}
+ {title:'بداية تركيب الورق',board:{S:{lo:11,hi:12},H:{lo:10,hi:11},D:{lo:11,hi:11}},counts:[12,12,12,11],phase:'sequence'},
+ {title:'ترتيب منتصف اللعب',board:{S:{lo:8,hi:12},H:{lo:9,hi:13},D:{lo:10,hi:11},C:{lo:11,hi:11}},counts:[10,10,10,9],phase:'sequence'},
+ {title:'ترتيب شبه مكتمل',board:{S:{lo:5,hi:14},H:{lo:2,hi:12},D:{lo:8,hi:14},C:{lo:7,hi:13}},counts:[5,4,4,4],phase:'sequence'},
+ {title:'التدبيل العلني في طلبة كمبلكس',board:{},counts:[10,10,10,10],phase:'play',
+  contract:'complex',doubles:{H13:1,S12:2,D12:3}}
 ];
-const overlay=[
+const styles=[
 'html{scroll-behavior:smooth}',
-'body[data-page="game"]{margin:0;min-width:0;overflow-x:hidden;background:radial-gradient(circle at 40% 0%,#24483a,#091912 85%);color:#f9eed6;font-family:Tahoma,"Segoe UI",sans-serif}',
-'body[data-page="game"] .visual-gallery{width:min(100%,1210px);box-sizing:border-box;margin-inline:auto;padding:18px clamp(10px,2vw,30px) 50px}',
-'body[data-page="game"] .visual-header{text-align:center;margin:0 auto 24px;max-width:700px}',
-'body[data-page="game"] .visual-header small{color:#d8b96a;font:700 12px Tahoma,"Segoe UI",sans-serif}',
-'body[data-page="game"] .visual-header h1{font:800 clamp(24px,3vw,35px)/1.4 Tahoma,"Segoe UI",sans-serif;color:#ffdb9a;margin:8px 0 12px}',
-'body[data-page="game"] .visual-header p{color:#e3ddca;font-size:13px;line-height:1.9}',
-'body[data-page="game"] .visual-header a{display:inline-flex;margin:10px 5px 0;padding:12px 18px;background:#f2cd86;color:#183b30;border-radius:11px;font-weight:700;font-size:14px;text-decoration:none}',
-'body[data-page="game"] .visual-footer{text-align:center;margin-top:24px}body[data-page="game"] .visual-footer a{display:inline-block;padding:12px 20px;border-radius:10px;background:#e9c584;color:#1a342a;font-weight:700;text-decoration:none}',
-'body[data-page="game"] .visual-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}',
-'body[data-page="game"] .visual-stage{box-sizing:border-box;min-width:0;padding:13px 10px 13px;border-radius:20px;background:#1b352b;border:1px solid #b7a77a61;box-shadow:0 9px 24px #0003}',
-'body[data-page="game"] .visual-stage h2{font:700 18px/1.4 Tahoma,"Segoe UI",sans-serif;color:#fff0c8;margin:2px 8px 8px}',
-'body[data-page="game"] .visual-stage>p{color:#d2dfd1;font:400 12px/1.8 Tahoma,"Segoe UI",sans-serif;margin:0 8px 10px;min-height:43px}',
-'body[data-page="game"] .visual-stage .felt-table.wide-center{position:relative;box-sizing:border-box;margin:0 auto;width:100%;max-width:550px;border-radius:40px;min-height:470px;border:7px solid #856d4c;background:radial-gradient(ellipse at 50% 46%,#26634f,#124334 72%,#0a2d23);box-shadow:inset 0 0 0 3px #d6b77a6a,inset 0 0 50px #07180fa0,0 5px 0 #342b20}',
-'body[data-page="game"] .visual-stage .felt-table.wide-center::before{border-radius:32px}',
-'body[data-page="game"] .visual-stage .felt-table.wide-center .table-center{inset:31px 8px 34px;display:grid;place-items:center}',
-'body[data-page="game"] .visual-stage .trix-sequence-board{max-width:410px}',
-'body[data-page="game"] .visual-footnote{margin:24px auto 0;max-width:850px;text-align:center;color:#c0d1c6;font-size:12px;line-height:1.9}',
-'@media(min-width:1040px){body[data-page="game"] .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}',
-'@media(max-width:650px){body[data-page="game"] .visual-stage{padding:11px 6px}body[data-page="game"] .visual-stage>p{min-height:0}body[data-page="game"] .visual-stage .felt-table.wide-center{min-height:440px!important;border-radius:26px;border-width:5px}body[data-page="game"] .visual-stage .felt-table.wide-center .table-center{inset:48px 5px 35px}}',
-'@media(max-width:360px){body[data-page="game"] .visual-stage .felt-table.wide-center{min-height:426px!important}}'
+'body[data-page="game"]{margin:0;min-width:0;overflow-x:hidden;background:#142b21;color:#f4e8d2;font-family:Tahoma,"Segoe UI",sans-serif}',
+'body[data-page="game"] .visual-gallery{box-sizing:border-box;max-width:1250px;margin:0 auto;padding:38px 18px 48px}',
+'body[data-page="game"] .visual-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:42px}',
+'body[data-page="game"] .visual-stage{min-width:0;padding:25px 18px 30px;border:1px solid #81755d4b;border-radius:19px;background:#1d3d30}',
+'body[data-page="game"] .visual-stage .felt-table.wide-center{position:relative;box-sizing:border-box;width:100%;max-width:550px;min-height:500px;margin:18px auto 20px;border:6px solid #836b49;border-radius:45px;background:radial-gradient(ellipse at center,#26775c,#144834 75%,#0f3428);box-shadow:none!important}',
+'body[data-page="game"] .visual-stage .felt-table.wide-center .table-center{inset:45px 15px 35px;display:grid;place-items:center}',
+'body[data-page="game"] .visual-stage .trix-sequence-board{max-width:390px}',
+'body[data-page="game"] .visual-stage .felt-table>.player>.player-counter{display:none}',
+'body[data-page="game"] .demo-trick-cards{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap}',
+'body[data-page="game"] .demo-trick-cards>.playing-card{width:65px;min-width:65px;height:92px;transform:none!important}',
+'body[data-page="game"] .visual-footer{margin:15px auto 0;text-align:center;line-height:1.8;color:#cbd5c9;font-size:12px}',
+'body[data-page="game"] .visual-footer a{display:inline-block;margin:12px 5px 4px;padding:12px 17px;background:#e2c58c;color:#183429;border-radius:10px;font-size:14px;font-weight:800;text-decoration:none}',
+'@media(min-width:1060px){body[data-page="game"] .visual-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}}',
+'@media(max-width:650px){body[data-page="game"] .visual-gallery{padding:25px 7px 30px}body[data-page="game"] .visual-grid{gap:34px}body[data-page="game"] .visual-stage{padding:22px 5px 23px}body[data-page="game"] .visual-stage .felt-table.wide-center{min-height:470px!important;border-width:4px;margin-top:24px;margin-bottom:20px;border-radius:25px}body[data-page="game"] .visual-stage .felt-table.wide-center .table-center{inset:52px 9px 38px}body[data-page="game"] .visual-stage .felt-table>.player-1{right:-9px}body[data-page="game"] .visual-stage .felt-table>.player-3{left:-9px}}',
+'@media(max-width:360px){body[data-page="game"] .visual-stage .felt-table.wide-center{min-height:460px!important}body[data-page="game"] .visual-stage .felt-table>.player-1{right:-6px}body[data-page="game"] .visual-stage .felt-table>.player-3{left:-6px}}'
 ].join('\n');
-const cards=stages.map((v,i)=>{
- const board=draw({kind:'trix',phase:'sequence',board:v.board});
- const total=Object.values(v.board).reduce((n,x)=>n+x.hi-x.lo+1,0);
- if(!board.includes('data-trix-seq-total="'+total+'"'))throw Error('Production renderer mismatch');
- return '<section class="visual-stage" id="stage-'+(i+1)+'" aria-label="'+v.title+'">'+
- '<div class="felt-table wide-center"><div class="table-center">'+board+'</div></div></section>';
+const boards=stages.map((v,i)=>{
+ const s={kind:'trix',variant:'trix-complex',closedDoubling:true,
+  phase:v.phase,contract:v.contract||'sequence',board:v.board,doubles:v.doubles||{},
+  hands:v.counts.map(n=>Array.from({length:n},()=>({})))};
+ const seats=[0,1,2,3].map(p=>
+  '<div class="player player-'+p+'"><span class="avatar">'+names[p].slice(0,1)+'</span>'+
+  '<div class="player-details"><b>'+names[p]+'</b></div>'+drawCount(s,p)+
+  drawDoubles(s,p)+'</div>').join('');
+ let center;
+ if(v.phase==='sequence'){
+  center=drawBoard(s);
+  const played=Object.values(v.board).reduce((n,x)=>n+x.hi-x.lo+1,0);
+  if(!center.includes('data-trix-seq-total="'+played+'"'))throw Error('Trix board inconsistent');
+ }else{
+  center='<div class="demo-trick-cards">'+
+  drawCard({id:'S10',s:'S',r:10},{disabled:true})+
+  drawCard({id:'D9',s:'D',r:9},{disabled:true})+
+  '</div>';
+ }
+ const html='<section class="visual-stage" aria-label="'+v.title+'" data-stage="'+i+'">'+
+  '<div class="mobile-premium-table"><div class="felt-table wide-center">'+
+  drawFans(s)+seats+'<div class="table-center">'+center+'</div></div></div></section>';
+ if((html.match(/data-trix-hand-count-seat=/g)||[]).length!==4)throw Error('Missing seat counts');
+ if((html.match(/data-fan-seat=/g)||[]).length!==3)throw Error('Missing opponent backs');
+ if(i===3&&(html.match(/data-doubled-card=/g)||[]).length!==3)throw Error('Missing declared public doubles');
+ return html;
 }).join('');
-const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'+
-'<title>فتّة لعبت | ترتيب أوراق تركس</title><style>'+css+'</style><style>'+overlay+'</style></head>'+
-'<body data-page="game" data-room-theme="1" data-theme="emerald" data-active-game="trix-complex">'+
-'<main class="visual-gallery"><div class="visual-grid">'+cards+'</div>'+
-'<div class="visual-footer"><a href="trix-flat-no-markers-20261206.html?play=trix-complex">العب تركس كمبلكس</a></div></main></body></html>';
-if((html.match(/data-trix-seq-suit="/g)||[]).length!==12)throw Error('Expected 4 suits in each stage');
-const out=path.join(root,'dist','trix-layout-showcase.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
-console.log('Built real renderer gallery, 3 stages, '+Math.round(Buffer.byteLength(html)/1024)+' KiB');
+const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">'+
+'<meta name="viewport" content="width=device-width,initial-scale=1">'+
+'<title>فتّة لعبت | اللاعبون وأوراقهم وتدبيلهم</title>'+
+'<style>'+css+'</style><style>'+styles+'</style></head>'+
+'<body data-page="game" data-active-game="trix-complex" data-room-theme="1" data-theme="emerald">'+
+'<main class="visual-gallery"><div class="visual-grid">'+boards+'</div>'+
+'<div class="visual-footer">هذه حالات توضيحية: تظهر أوراق الخصوم من الخلف وأعدادها فقط. الأوراق المدبّلة تظهر عند صاحبها بعد إعلان التدبيل، وليس خلال إعلانه السري.'+
+'<div><a href="trix-seats-doubles-20261206.html?play=trix-complex">العب تركس كمبلكس</a></div></div>'+
+'</main></body></html>';
+if((html.match(/data-trix-hand-count-seat=/g)||[]).length!==16)throw Error('Four seats at four demo tables required');
+if((html.match(/data-doubled-card=/g)||[]).length!==3)throw Error('Only three PUBLIC example double identities required');
+if((html.match(/data-trix-seq-suit=/g)||[]).length!==12)throw Error('3 sequence boards, each 4 suits');
+const dest=path.join(root,'dist','trix-layout-showcase.html');
+fs.mkdirSync(path.dirname(dest),{recursive:true});fs.writeFileSync(dest,html);
+console.log('Four full Trix table stages with visible seat counts, backs, and post-reveal doubled cards; '+Math.round(Buffer.byteLength(html)/1024)+' KiB');
