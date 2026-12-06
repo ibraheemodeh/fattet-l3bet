@@ -483,7 +483,7 @@ function trixIsPublicDouble(s,c){
 function card(c,opts={}){
  const red=c.s==='H'||c.s==='D'||c.s==='R';
  const doubled=opts.doubled===true;
- const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':'');
+ const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':opts.doubleEligible?(opts.selected?'، اخترتها للتدبيل':'، قابلة للتدبيل'):'');
  const symbol=C.symbol[c.s];
  return '<button class="playing-card clean-deck-card '+(red?'red ':'')+
   (opts.selected?'picked ':'')+(opts.hint?'hinted ':'')+
@@ -493,6 +493,7 @@ function card(c,opts={}){
   '<span class="card-corner">'+C.label(c)+'<i>'+symbol+'</i></span>'+
   '<b class="clean-card-center" aria-hidden="true">'+symbol+'</b>'+
   (doubled?'<span class="trix-double-mark" aria-hidden="true">×٢</span>':'')+
+  (opts.doubleEligible&&opts.selected?'<span class="trix-double-pick-mark" aria-hidden="true">×٢</span>':'')+
   '</button>';
 }
 
