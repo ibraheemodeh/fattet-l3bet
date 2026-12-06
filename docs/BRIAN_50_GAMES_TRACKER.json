@@ -198,11 +198,25 @@
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46244885358"
       },
       "humanUXSignoff": false,
-      "verificationStatus": "PENDING_PARITY_AND_PRODUCTION",
-      "nextAction": "Review unverified official-rule edge cases, score/win, UX UAT, multiplayer and production gates",
+      "verificationStatus": "GAME05_LATEST_SOURCE_TECHNICAL_OFFLINE_PASS_OWNER_UAT_PENDING",
+      "nextAction": "Game05 current-source technical Chromium/Edge/500-match + full CI PASS and PR #137 merged. Owner must play the Web preview and explicitly accept the partnership GUI and gameplay before Game06 or humanUXSignoff count increases.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Offline evidence is scoped; do not conflate with full Jawaker parity"
+      "note": "Historical technical offline acceptance exists (Nov 29) on older SHA. Latest owner-approved clean card table/anonymous backs/visible per-seat counts and secret/public doubling reviewed on 2026-12-06. Matching-source Game05 Chromium+Edge, independent 500 matches, Node suite and audit passed; current owner signoff remains pending. No network/production claim.",
+      "ownerUATIssue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/138",
+      "ownerCandidateBranch": "feature/rules-audit-50-20261126",
+      "currentVerification": {
+        "sourceSha": "c4ee01c9c1470356b07859b22adbffcccede2953",
+        "mergedSha": "cfb634ccd7cf7498895458f010b26ea3f438d9ca",
+        "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/137",
+        "game05RulesBrowsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47701051016",
+        "generalNodeAudit": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47701051028",
+        "cardTablePrivacy": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47701050935",
+        "previewUrl": "https://ibraheemodeh.github.io/fattet-l3bet/preview/all-card-tables-approved-20261206.html?play=trix-complex-partner",
+        "previewSourceSha": "9551cb923f36c18923d2a3435e2401aa5a595a41",
+        "previewExecutableSourceUnchanged": true,
+        "ownerUAT": "PENDING"
+      }
     },
     {
       "number": 6,
