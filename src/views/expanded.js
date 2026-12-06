@@ -30,11 +30,11 @@ function playerProgress(s,p,E,seatCounter){
  const extra=Number.isInteger(own)&&own>=0?{label:'أكلاتي',value:own}:null;
  return seatCounter(p,target===null?label:label+' / طلب',target===null?taken:`${taken} / ${target}`,met,extra);
 }
-function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
+function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge}=h,C=root.Cards,sel=Array.isArray(selection)?selection:[];
  const btn=(label,attr,disabled=false,cls='ghost')=>`<button class="${cls}" ${attr} ${disabled?'disabled':''}>${esc(label)}</button>`;
  const cards=(a,interactive=false,ownHand=false)=>`<div class="more-cards" ${ownHand?tableHandAttrs():''}>${(a||[]).map(c=>card(c,{disabled:!interactive||s.turn!==0,selected:sel.includes(c.id)||selection===c.id,attr:interactive?`data-more-card="${c.id}"`:''})).join('')}</div>`;
  const ludoSeats=s.kind==='race'&&!s.jack&&s.players===2?[0,2]:s.kind==='race'&&!s.jack&&s.players===3?[0,1,2]:[0,1,2,3];
- const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b>${playerProgress(s,p,E,seatCounter)}</div>`).join('');
+ const players=(s.hands||s.positions||Array.from({length:2})).map((a,p)=>s.kind==='race'&&!s.jack&&!ludoSeats.includes(p)?'':`<div class="seat-chip ${p===s.turn?'current':''}"><i class="pawn pawn-${p}">${p+1}</i><b>${esc(name(p))}${p===2&&s.partner?' · شريكك':''}</b>${playerProgress(s,p,E,seatCounter)}${trixSeatHandBadge(s,p)}${cardBackFan(s,p)}</div>`).join('');
  let options=s.turn===0?(E.choices?.(s,0)||[]):[];
  if(s.phase!=='placePayment'&&typeof selection==='string'&&['deal','race'].includes(s.kind)){options=options.filter(x=>!x.id.includes(':')||x.id.split(':').includes(selection));}
  const choices=()=>`<div class="action-grid" aria-label="الحركات المتاحة">${options.map(x=>btn(x.label,`data-game-choice="${esc(x.id)}"`,false,'choice-button')).join('')}</div>`;
