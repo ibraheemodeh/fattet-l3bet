@@ -74,6 +74,7 @@ def main():
    assert page.locator('[data-trix-seq-card="H11"].is-played').count()==1
    assert page.locator('.trix-seq-card.is-played .trix-seq-corner-rear').count()==13
    assert page.locator('.trix-seq-empty').count()==0
+   assert page.locator('.trix-seq-empty, .trix-seq-next-mark').count()==0
    assert page.locator('.trix-seq-card.is-played').count()==13
    assert page.locator('.trix-seq-card.is-target, .trix-seq-next-mark, .trix-sequence-heading').count()==0
    assert not errors,errors
@@ -90,11 +91,13 @@ def main():
          width:r.width,height:r.height,shadow:cs.boxShadow,transform:cs.transform};
       });
       return {overflow:document.documentElement.scrollWidth-innerWidth,
+       tableShadow:getComputedStyle(document.querySelector('.felt-table.wide-center')).boxShadow,
        table:{left:table.left,right:table.right,top:table.top,bottom:table.bottom},
        board:{left:board.left,right:board.right,top:board.top,bottom:board.bottom},
        cards};
     }""")
     assert geometry['overflow']<=3, f'Horizontal overflow {width}: {geometry["overflow"]}'
+    assert geometry['tableShadow']=='none',f'Shadow on table at {width}: {geometry["tableShadow"]}'
     table=geometry['table']
     board=geometry['board']
     assert board['left']>=table['left']-4 and board['right']<=table['right']+4, f'Board exceeds table width at {width}'
@@ -114,6 +117,7 @@ def main():
      assert card['left']>=table['left']-5 and card['right']<=table['right']+5, f'Card off table horizontally: {width}'
      assert card['top']>=table['top']-5 and card['bottom']<=table['bottom']+5, f'Card off table vertically: {width}'
      assert card['transform']!='none', 'Missing stable hand-laid offset'
+     assert card['shadow']=='none',f'Shadow on card at {width}: {card["shadow"]}'
     report['pages'].append({'width':width,'height':height,'cards':len(geometry['cards'])})
     if width in (320,390,768,1366):
      page.screenshot(path=str(ARTIFACTS/f'{name}-{width}.png'),full_page=True)
@@ -127,8 +131,8 @@ def main():
    gallery=ROOT/'dist'/'trix-layout-showcase.html'
    if gallery.is_file():
     page.goto(url.replace(HTML.name,gallery.name),wait_until='domcontentloaded')
-    assert page.locator('.visual-stage').count()==4
-    assert page.locator('.trix-seq-lane').count()==16
+    assert page.locator('.visual-stage').count()==3
+    assert page.locator('.trix-seq-lane').count()==12
     assert page.locator('.visual-stage h2, .visual-stage p, .visual-header').count()==0
     for gallery_width in (320,390,1366):
      page.set_viewport_size({'width':gallery_width,'height':844})
