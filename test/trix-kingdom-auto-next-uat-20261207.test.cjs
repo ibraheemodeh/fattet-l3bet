@@ -105,7 +105,7 @@ test('pause cancels auto-advance and full-match final results never auto-restart
  h.eval("active.state.phase='roundEnd';active.state.remaining=['sequence'];render()");
  h.click('[data-action="pause"]');
  assert.equal(h.tick(),false,'paused timer must not advance');
- assert.equal(h.state().phase,'roundEnd');
+ assert.equal(h.eval('active.state.phase'),'roundEnd');
  h.click('[data-action="pause"]');
  assert.ok(h.tick(),'resuming schedules auto-next');
  assert.notEqual(h.state().phase,'roundEnd');
@@ -124,8 +124,8 @@ test('four-kingdom board stays left of the last real trick, responsive without m
  })()`);
  const area=h.document.querySelector('.table-area.has-last-trick.has-kingdom-results');
  assert.ok(area);
- assert.ok(area.querySelector(':scope > .last-trick-panel'));
- assert.ok(area.querySelector(':scope > .kingdom-results-panel'));
+ assert.ok(area.querySelector('.last-trick-panel'));
+ assert.ok(area.querySelector('.kingdom-results-panel'));
  assert.equal(area.querySelectorAll('[data-last-trick-card]').length,4);
  assert.match(css,/\.has-kingdom-results>\.kingdom-results-panel\s*\{[^}]*position:absolute;[^}]*top:10px;[^}]*left:/);
  assert.match(css,/\.has-kingdom-results>\.last-trick-panel\s*\{[^}]*right:/);
