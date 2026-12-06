@@ -510,7 +510,7 @@ function hand(s){
  const seq=s.kind==='trix'&&s.phase==='sequence';
  const suitSorted=data.profile.handOrder!=='rank';
  const playable=seq&&s.turn===0?legal.length:0;
- const message=doubling?(eligibleDoubles.size?'الأوراق المضيئة قابلة للتدبيل؛ اضغط الورقة لاختيارها أو إلغاء اختيارها':'ليس معك ورق قابل للتدبيل؛ أكمل بدون تدبيل'):seq?(s.turn===0?(playable?'الورق المضيء فقط قابل للتركيب ('+playable+')':'لا توجد ورقة قانونية — اختر باس'):'بانتظار دورك، الأوراق غير المتاحة معتمة'):
+ const message=doubling?'':seq?(s.turn===0?(playable?'الورق المضيء فقط قابل للتركيب ('+playable+')':'لا توجد ورقة قانونية — اختر باس'):'بانتظار دورك، الأوراق غير المتاحة معتمة'):
    s.turn===0&&['play','sequence'].includes(s.phase)?'اضغط ورقة مضيئة لتلعبها':'الأوراق محفوظة لك';
  const cards=h.map((c,i)=>{
   const canPlay=legalSet.has(c.id);
@@ -525,13 +525,13 @@ function hand(s){
     dim:doubling?!eligibleDoubles.has(c.id):['play','sequence'].includes(s.phase)&&!canPlay,
     selected:doubling&&chosenDoubles.includes(c.id),doubleEligible:doubling&&eligibleDoubles.has(c.id),
     hint:hint===c.id,doubled,attr,
-    style:'--angle:'+((i-(h.length-1)/2)*1.4)+'deg;--lift:'+Math.abs(i-(h.length-1)/2)*2+'px;z-index:'+(i+1)});
+    style:'--angle:'+(doubling||doubled?0:(i-(h.length-1)/2)*1.4)+'deg;--lift:+Math.abs(i-(h.length-1)/2)*2+'px;z-index:'+(i+1)});
  }).join('');
  return '<div class="hand-label"><span>أوراقك <b>'+h.length+'</b></span>'+
-  '<span>'+message+'</span>'+
+  (message?'<span>'+message+'</span>':'')+
   '<button class="hand-sort" data-action="sort-hand" aria-label="ترتيب الأوراق" title="تغيير ترتيب أوراقك">⇅ '+
   (data.profile.handOrder==='rank'?'حسب الرقم':'حسب النوع')+'</button></div>'+
-  '<div class="hand'+(seq?' trix-sequence-hand':'')+(doubling?' trix-doubling-hand':'')+'" '+(doubling?'data-trix-doubling-hand ':'')+tableHandAttrs(doubling?'أوراقك: اضغط الورقة المضيئة لاختيار التدبيل أو إلغائه':undefined)+'>'+cards+'</div>';
+  '<div class="hand'+(seq?' trix-sequence-hand':'')+(doubling?' trix-doubling-hand':'')+'" '+(doubling?'data-trix-doubling-hand ':'')+tableHandAttrs(doubling?'أوراقك أثناء التدبيل':undefined)+'>'+cards+'</div>';
 }
 
 function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة لعبت</span></div>`;if(s.kind==='individual'&&s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">طلبات فردية · الطرنيب ${C.symbol[s.trump]}</span><h2>${s.turn===0?'كم لمة بتقدر تجيب لحالك؟':esc(name(s.turn))+' يختار طلبه'}</h2><p>الحد الأدنى لمجموع الطلبات ${Individual.minTotal(s)}${s.variant==='syrian'?' · الورقة المكشوفة '+C.label(s.revealed)+' '+C.symbol[s.revealed.s]:''}</p>${s.redeals?`<small>أعيد التوزيع ${s.redeals} مرة لأن الطلبات قليلة</small>`:''}${s.turn===0?`<div class="bid-options">${Array.from({length:14-Individual.minBid(s,0)},(_,i)=>i+Individual.minBid(s,0)).map(n=>`<button data-individual-bid="${n}">${n}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">المزايدة</span><h2>${s.bidder===null?'مين بيفتح الطلب؟':esc(name(s.bidder))+' طلب '+s.bid+' لمات'}</h2><p>${s.turn===0?'اختر عدد اللمات مباشرة من ٧ إلى ١٣، و١٣ كبّوت':'بانتظار '+esc(name(s.turn))}</p>${s.auction?.length?`<div class="tarneeb-auction-log" role="log" aria-label="سجل المزايدة">${s.auction.map(x=>`<span>${esc(name(x.p))}: ${x.bid===null?'باس':'طلب '+x.bid}</span>`).join('')}</div>`:''}${s.turn===0?`<div class="bid-options tarneeb-bid-options">${Array.from({length:7},(_,i)=>i+7).map(n=>`<button data-bid="${n}" aria-label="طلب ${n} لمات${n===13?'، كبّوت':''}" title="${n===13?'كبّوت — ':''}طلب ${n} لمات" ${n<=s.bid?'disabled':''}><strong>${n}</strong><small>${n===13?'كبّوت':'لمّات'}</small></button>`).join('')}</div><button class="ghost light" data-action="bid-pass">باس</button>`:''}</div>`;}else if(s.phase==='trump'){out=`<div class="center-panel"><h2>${s.turn===0?'اختار الطرنيب':esc(name(s.turn))+' يختار الطرنيب'}</h2>${s.turn===0?`<div class="suit-options">${C.suits.map(su=>`<button data-trump="${su}" class="${['H','D'].includes(su)?'red':''}">${C.symbol[su]}<small>${C.suitName[su]}</small></button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='contract'){out=`<div class="center-panel"><span class="eyebrow">المملكة ${s.kingdom} من ٤</span><h2>${s.turn===0?'شو طلبتك؟':esc(name(s.turn))+' يختار الطلبة'}</h2>${s.turn===0?`<div class="contract-options">${s.remaining.map(c=>`<button class="ghost light" data-contract="${c}">${Trix.labels[c]}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='double'){
@@ -540,8 +540,8 @@ function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة ل
  const step=Math.min(4,(s.doubledTurns||0)+1);
  out=`<div class="center-panel trix-double-panel" data-trix-double-stage="true" role="group" aria-label="مرحلة التدبيل">
   <span class="eyebrow">التدبيل · اللاعب ${step} من ٤</span>
-  <h2>${myTurn?'دورك تدبّل من أوراقك':esc(name(s.turn))+' عليه دور التدبيل'}</h2>
-  ${myTurn?`<p>اضغط على الورقة المضيئة في شدتك لتدبّلها، واضغطها مرة ثانية لإلغاء الاختيار.</p><strong class="trix-double-selection-count" data-trix-double-selected-count="${selected.length}" aria-live="polite">اخترت ${selected.length} ورقة</strong><button class="primary trix-double-confirm" data-action="double">${selected.length?'تأكيد تدبيل '+selected.length+' ورقة':'كمّل بدون تدبيل'}</button>`:'<p>بانتظار اللاعب الحالي. لن تظهر الأوراق المختارة قبل انتهاء تدبيل الجميع.</p>'}
+  <h2>${myTurn?'دورك':esc(name(s.turn))}</h2>
+  ${myTurn?`<strong class="trix-double-selection-count" data-trix-double-selected-count="${selected.length}" aria-live="polite">اخترت ${selected.length} ورقة</strong><button class="primary trix-double-confirm" data-action="double">${selected.length?'تأكيد تدبيل '+selected.length+' ورقة':'كمّل بدون تدبيل'}</button>` :''}
  </div>`;}else if(s.phase==='sequence'){out=s.kind==='trix'?trixSequenceBoard(s):sequenceBoard(s);}else if(s.trick?.length){out=`<div class="trick-cards">${s.trick.map(x=>`<div class="trick-pos trick-${x.p}">${card(x.card,{disabled:true,doubled:trixIsPublicDouble(s,x.card),attr:trixIsPublicDouble(s,x.card)?'data-trix-doubled-played="'+x.card.id+'"':''})}<span>${esc(name(x.p))}</span></div>`).join('')}</div>`;}return out;}
 /* Jawaker-compatible Trix pile presentation, *separate* from Sevens.
  * J opens a suit, Q/K/A grow above it and 10..2 grow below it. This is
@@ -595,7 +595,7 @@ function trixSequenceBoard(s){
 }
 
 function sequenceBoard(s){return `<div class="sequence-board">${C.suits.map(su=>{const b=s.board[su];return `<div class="sequence-row"><span class="${su==='H'||su==='D'?'red':''}">${C.symbol[su]}</span><div>${Array.from({length:s.kind==='sevens'&&s.scores?8:13},(_,i)=>i+(s.kind==='sevens'&&s.scores?7:2)).map(r=>`<i class="sequence-cell ${b&&r>=b.lo&&r<=b.hi?'filled':''} ${['H','D'].includes(su)?'red':''}">${b&&r>=b.lo&&r<=b.hi?C.label({r}):'·'}</i>`).join('')}</div></div>`;}).join('')}</div>`;}
-function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل: اختر الورق المضيء من شدتك':esc(name(s.turn))+' عليه دور التدبيل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?'دورك، خذ راحتك':esc(name(s.turn))+' يفكّر…';}
+function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل':esc(name(s.turn))+' يدبّل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?'دورك، خذ راحتك':esc(name(s.turn))+' يفكّر…';}
 function trixSeatDoubles(s,p){
   if(s.kind!=='trix'||(s.closedDoubling&&s.phase==='double'))return '';
   // "doubles" is the publicly revealed card-id -> declaring player mapping.
