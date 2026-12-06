@@ -6,6 +6,13 @@ on:
       - 'src/app.js'
       - 'src/styles.css'
       - 'src/views/expanded.js'
+      - 'src/engines/tarneeb.js'
+      - 'src/engines/individual.js'
+      - 'src/engines/trix.js'
+      - 'src/engines/auction.js'
+      - 'src/engines/baloot.js'
+      - 'src/engines/penalties.js'
+      - 'test/last-public-trick-cards-20261207.test.cjs'
       - 'test/shared-card-table-doubling-owner-20261207.test.cjs'
       - 'test/trix-direct-hand-doubling-20261207.test.cjs'
       - '.github/workflows/trix-direct-card-doubling-preview-20261207.yml'
@@ -27,14 +34,14 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Direct card-click doubling, secrecy, mark and seat status tests
-        run: node --test test/shared-card-table-doubling-owner-20261207.test.cjs test/trix-direct-hand-doubling-20261207.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/game05-current-owner-card-table-20261206.test.cjs
+        run: node --test test/last-public-trick-cards-20261207.test.cjs test/shared-card-table-doubling-owner-20261207.test.cjs test/trix-direct-hand-doubling-20261207.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/game05-current-owner-card-table-20261206.test.cjs
       - name: Build offline self-contained HTML
         run: |
           npm run build:web
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
-          for(const token of ['data-trix-double-card','trix-double-eligible','trix-double-pick-mark','trix-double-turn-chip','pendingDoubles'])assert.ok(html.includes(token),token);
+          for(const token of ['data-last-trick-panel','data-last-trick-card','last-trick-cards','data-trix-double-card','trix-double-eligible','trix-double-pick-mark','trix-double-turn-chip','pendingDoubles'])assert.ok(html.includes(token),token);
           assert.doesNotMatch(html,/<script\\s+[^>]*src=/);
           console.log('Verified direct-card Trix HTML',process.env.GITHUB_SHA);
           NODE
