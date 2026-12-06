@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "manager": "Brian",
   "project": "Fattet L3bet",
-  "snapshotDate": "2026-12-05",
+  "snapshotDate": "2026-12-06",
   "sourceFiles": [
     "src/catalog.js",
     "docs/jawaker-50-acceptance-machine-register.json"
@@ -11,7 +11,7 @@
     "games": 50,
     "offlineAccepted": 50,
     "fullAccepted": 0,
-    "humanUXSignoff": 3
+    "humanUXSignoff": 4
   },
   "fullAcceptanceRequires": [
     "officialRulesSource",
@@ -158,14 +158,28 @@
         "commitSha": "cf499f7c6977d98de29018ab34428fc9ce19d5b8",
         "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/46235385287"
       },
-      "humanUXSignoff": false,
-      "verificationStatus": "GAME04_LATEST_SOURCE_OWNER_UAT_IN_PROGRESS",
-      "nextAction": "Finish latest-head PR Game04 independent+Chromium+Edge+general CI, publish direct review link, then obtain explicit owner UX acceptance; do not start Game05.",
+      "humanUXSignoff": true,
+      "verificationStatus": "GAME04_OFFLINE_WEB_CLOSED_OWNER_ACCEPTED_PRODUCTION_GATES_DEFERRED",
+      "nextAction": "Game04 owner-approved for local Web against 3 bots. Retain cross-game regression checks; do not reopen unless a verified defect. Advance sequentially to Game05 offline owner UAT; networking and production launch remain deferred.",
       "blockers": [],
       "lastFullJawakerComparisonVerifiedAt": null,
-      "note": "Historically technically accepted offline at issue #39 on 2026-11-29. User has requested current version to be completed; explicit owner visual/gameplay acceptance still missing; fullAccepted is false under network/production gates.",
+      "note": "Owner explicitly approved latest Trix Complex local Web gameplay and GUI on 2026-12-06. Includes approved unified clean cards, realistic no-shadow Trix board, accurate card counts and public seat-owned doubles. Prior independent scoring and full browser gates passed. Approval does not cover live networking or final 50-game release.",
       "ownerUATIssue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/116",
-      "ownerCandidateBranch": "feature/game04-trix-complex-owner-uat-20261205"
+      "ownerCandidateBranch": "feature/game04-trix-complex-owner-uat-20261205",
+      "ownerAcceptedAt": "2026-12-06",
+      "offlineWebClosed": true,
+      "postAcceptanceAuditComplete": true,
+      "closureSourceSha": "9551cb923f36c18923d2a3435e2401aa5a595a41",
+      "closureEvidence": {
+        "uiIntegrationPr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/136",
+        "uiMergeSha": "41cd6e95c138da42d09f81ee5aec045e69933537",
+        "fullLatestUIChecks": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47697871573",
+        "game04Browsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47697871495",
+        "mergedGeneralCI": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47698790807",
+        "offlineWebPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47698784673",
+        "isolatedApprovedPreview": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47698784780",
+        "ownerUATIssue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/116"
+      }
     },
     {
       "number": 5,
