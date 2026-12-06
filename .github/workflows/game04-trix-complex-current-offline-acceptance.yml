@@ -7,6 +7,7 @@ on:
       - 'src/engines/cards.js'
       - 'src/catalog.js'
       - 'src/app.js'
+      - 'test/trix-direct-hand-doubling-20261207.test.cjs'
       - 'src/index.html'
       - 'src/styles.css'
       - 'scripts/bundle.cjs'
@@ -22,6 +23,7 @@ on:
       - 'src/engines/cards.js'
       - 'src/catalog.js'
       - 'src/app.js'
+      - 'test/trix-direct-hand-doubling-20261207.test.cjs'
       - 'src/index.html'
       - 'src/styles.css'
       - 'scripts/bundle.cjs'
@@ -55,6 +57,8 @@ jobs:
           test/trix-complex-doubling-score-oracle.test.cjs
           test/trix-complex-closed-doubling-2025-regression.test.cjs
           test/trix-complex-owner-review-ui-20261205.test.cjs
+      - name: Verify click-to-double actual cards, turn display and sealed privacy
+        run: node --test test/trix-direct-hand-doubling-20261207.test.cjs
       - run: npm run build:web
       - name: Require complete, self-contained current HTML bundle
         run: |
