@@ -525,7 +525,7 @@ function hand(s){
     dim:doubling?!eligibleDoubles.has(c.id):['play','sequence'].includes(s.phase)&&!canPlay,
     selected:doubling&&chosenDoubles.includes(c.id),doubleEligible:doubling&&eligibleDoubles.has(c.id),
     hint:hint===c.id,doubled,attr,
-    style:'--angle:'+(doubling||doubled?0:(i-(h.length-1)/2)*1.4)+'deg;--lift:+Math.abs(i-(h.length-1)/2)*2+'px;z-index:'+(i+1)});
+    style:'--angle:'+(doubling||doubled?0:(i-(h.length-1)/2)*1.4)+'deg;--lift:'+Math.abs(i-(h.length-1)/2)*2+'px;z-index:'+(i+1)});
  }).join('');
  return '<div class="hand-label"><span>أوراقك <b>'+h.length+'</b></span>'+
   (message?'<span>'+message+'</span>':'')+
