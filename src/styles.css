@@ -4105,6 +4105,10 @@ body[data-page="game"] .trix-seq-corner-rear i{
   font-size:10px;
   font-style:normal;
 }
+/* Keep the owner's blue doubled-card outline while removing ordinary card shadows. */
+body[data-page="game"] .trix-sequence-hand .playing-card.clean-deck-card:not(.trix-card-doubled){
+  box-shadow:none!important;
+}
 body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-playable]{
   border-color:#e8c77a!important;
   
