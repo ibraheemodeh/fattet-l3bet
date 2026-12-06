@@ -31,7 +31,7 @@ for(const variant of ['trix-complex','trix-complex-partner']){
   const candidates=[...h.document.querySelectorAll('.hand [data-trix-double-card]')];
   assert.ok(candidates.length>0);
   assert.deepEqual(candidates.map(el=>el.dataset.trixDoubleCard).sort(),
-   h.eval('Trix.eligible(active.state,0).map(c=>c.id).sort()'));
+   [...h.eval('Trix.eligible(active.state,0).map(c=>c.id).sort()')] );
   assert.ok(h.document.querySelector('.hand').classList.contains('trix-doubling-hand'));
   assert.ok(h.document.querySelector('[data-trix-double-card="H13"]').classList.contains('trix-double-eligible'));
   assert.equal(h.document.querySelector('[data-trix-double-card="H13"]').disabled,false);
