@@ -484,7 +484,31 @@ function royalCardArt(c){
   +'</svg>';
 }
 
-function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);const doubled=opts.doubled===true;const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':'');return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''} ${doubled?'trix-card-doubled':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${label}" title="${label}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face royal-portrait royal-portrait-${c.r}" aria-hidden="true">${royalCardArt(c)}<span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span>${doubled?'<span class="trix-double-mark" aria-hidden="true">×٢</span>':''}</button>`;}
+
+/* Traditional pip arrangement for A, 2–10; vector text only, no image download. */
+function pipCardArt(c){
+ const placements={
+  2:[[40,19],[40,91]],
+  3:[[40,19],[40,55],[40,91]],
+  4:[[23,21],[57,21],[23,89],[57,89]],
+  5:[[23,21],[57,21],[40,55],[23,89],[57,89]],
+  6:[[23,18],[57,18],[23,55],[57,55],[23,92],[57,92]],
+  7:[[23,18],[57,18],[40,36],[23,55],[57,55],[23,92],[57,92]],
+  8:[[23,18],[57,18],[40,36],[23,55],[57,55],[40,74],[23,92],[57,92]],
+  9:[[23,16],[57,16],[23,38],[57,38],[40,55],[23,72],[57,72],[23,94],[57,94]],
+  10:[[23,15],[57,15],[23,35],[57,35],[23,55],[57,55],[23,75],[57,75],[23,95],[57,95]]
+ };
+ const ace=c.r===14;
+ const pts=ace?[[40,55]]:(placements[c.r]||[[40,55]]);
+ const size=ace?55:c.r>=9?17:c.r>=6?20:25;
+ const marks=pts.map(([x,y],i)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-family="Georgia,serif" font-weight="700" font-size="'+size+'"'+(y>56&&!ace?' transform="rotate(180 '+x+' '+y+')"':'')+'>'+C.symbol[c.s]+'</text>').join('');
+ return '<svg class="pip-art" viewBox="0 0 80 110" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+  +'<path d="M40 7V11M40 99V103M8 55H12M68 55H72" stroke="currentColor" stroke-width="1" opacity=".25"/>'
+  +(ace?'<path d="M40 24C61 24 70 42 70 55S61 86 40 86S10 69 10 55S19 24 40 24Z" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".18"/>':'')
+  +'<g fill="currentColor">'+marks+'</g></svg>';
+}
+
+function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);const pip=(c.r===14||c.r>=2&&c.r<=10)&&['H','D','C','S'].includes(c.s);const doubled=opts.doubled===true;const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':'');return `<button class="playing-card ${face?'card-royal':''} ${pip?'card-pips':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''} ${doubled?'trix-card-doubled':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${label}" title="${label}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face royal-portrait royal-portrait-${c.r}" aria-hidden="true">${royalCardArt(c)}<span class="royal-suit">${C.symbol[c.s]}</span></span>`:pip?pipCardArt(c):C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span>${doubled?'<span class="trix-double-mark" aria-hidden="true">×٢</span>':''}</button>`;}
 function tableHandAttrs(label='أوراقك، اسحب أفقيًا لاستعراض جميع الأوراق'){
  return `data-table-hand tabindex="0" role="region" aria-label="${esc(label)}"`;
 }
