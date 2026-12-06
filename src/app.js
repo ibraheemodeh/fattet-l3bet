@@ -435,7 +435,7 @@ function player(s,p){
 function classicCourtSrc(c){
  // All 12 portraits are local, CC0 art. Built single-file HTML sets this map
  // to embedded data URLs; normal desktop/web uses the local SVG assets.
- const id=c.id;
+ const id=c.id||((['H','D','C','S'].includes(c.s)&&[11,12,13].includes(c.r))?c.s+String(c.r):'');
  return globalThis.FattetCourtFaces?.[id]||('assets/classic-courts/'+id+'.svg');
 }
 function card(c,opts={}){
