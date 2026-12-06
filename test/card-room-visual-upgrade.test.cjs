@@ -27,6 +27,7 @@ test('all 52 traditional SVG playing cards are bundled for offline games',()=>{
  assert.equal(suits.length*ranks.length,52);
  assert.match(bundler,/window\.CLASSIC_CARDS/);
  assert.match(bundler,/Object\.keys\(classicCards\)\.length!==52/);
+ assert.match(bundler,/Object\.keys\(refinedCards\)\.length!==52/);
 });
 test('card source resolves by suit and rank and previews use inline assets',()=>{
  const begin=app.indexOf('function classicDeckSrc(c){');
