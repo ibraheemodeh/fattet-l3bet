@@ -439,7 +439,52 @@ function player(s,p){
 function trixIsPublicDouble(s,c){
  return s?.kind==='trix'&&!(s.closedDoubling&&s.phase==='double')&&Object.hasOwn(s.doubles||{},c.id);
 }
-function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);const doubled=opts.doubled===true;const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':'');return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''} ${doubled?'trix-card-doubled':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${label}" title="${label}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face royal-portrait royal-portrait-${c.r}" aria-hidden="true"><svg class="royal-art" viewBox="0 0 72 104" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="2" width="68" height="100" rx="3" fill="#fff7e8" stroke="currentColor" stroke-width="1.3"/><path d="M7 17L36 5L65 17M7 87L36 99L65 87" fill="none" stroke="currentColor" opacity=".45"/><path d="M8 101V74Q17 63 30 61H43Q58 65 64 75V101Z" fill="${c.r===12?'#274e7d':c.r===13?'#8a2639':'#315c49'}" stroke="#1b2934" stroke-width="2"/><path d="M31 62L36 77L42 62M21 68L28 89M51 68L44 89" fill="none" stroke="#e9bd65" stroke-width="3"/><path d="M23 41Q17 32 23 21Q35 12 49 22Q55 35 49 47L45 56L26 56Z" fill="${c.r===12?'#563124':c.r===13?'#45301f':'#654229'}"/><ellipse cx="36" cy="42" rx="15" ry="20" fill="#f0bb8c" stroke="#8e5c44" stroke-width="1"/><path d="M24 40Q30 36 34 40M39 40Q44 36 49 40" fill="none" stroke="#483229" stroke-width="1.3"/><circle cx="30" cy="42" r="1.4" fill="#26313a"/><circle cx="43" cy="42" r="1.4" fill="#26313a"/><path d="M36 44L34 50H38M31 54Q36 57 42 54" fill="none" stroke="#925b4d" stroke-width="1.4"/>${c.r===13?'<path d="M28 56Q36 72 45 56L43 64L36 70L29 64Z" fill="#553622"/>':''}${c.r===12?'<path d="M20 30Q15 48 23 66M52 29Q59 48 51 66" fill="none" stroke="#59342e" stroke-width="7"/>':''}<path d="${c.r===11?'M20 26L17 14L28 21L35 9L44 21L56 14L51 27Z':c.r===12?'M18 28L19 17L27 22L36 9L45 22L53 17L54 28Z':'M17 29L16 14L27 20L36 7L45 20L56 14L55 29Z'}" fill="#e7b849" stroke="#805726" stroke-width="1.5"/><circle cx="36" cy="16" r="3" fill="${c.r===12?'#b63c54':'#3772a3'}"/><path d="M11 75L18 70M54 70L61 75M30 89H43" stroke="#f2ca70" stroke-width="2"/></svg><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span>${doubled?'<span class="trix-double-mark" aria-hidden="true">×٢</span>':''}</button>`;}
+
+/* Original two-headed court-card paintings: lightweight scalable vector,
+ * distinct Jack/Queen/King figures; no borrowed commercial card images. */
+function royalCardArt(c){
+ const rank=c.r;
+ const queen=rank===12, king=rank===13, jack=rank===11;
+ const red=c.s==='H'||c.s==='D';
+ const cloth=red?'#a83f48':'#234c6b';
+ const shadow=red?'#63283a':'#1b304c';
+ const accent=red?'#e8b257':'#cba763';
+ const border=red?'#a94b58':'#395779';
+ const hair=queen?'#53342b':king?'#513b29':'#795038';
+ const neck=queen?'#e9b085':'#e0a47a';
+ const frame='<rect x="2.4" y="2.4" width="91.2" height="127.2" rx="3.5" fill="#fff8e8" stroke="'+border+'" stroke-width="1.2"/>'
+  +'<rect x="6" y="6" width="84" height="120" rx="2" fill="none" stroke="'+accent+'" stroke-width=".9"/>'
+  +'<path d="M12 9L22 9M74 9L84 9M12 123L22 123M74 123L84 123" stroke="'+border+'" stroke-width="1.5"/>';
+ const gown='<path d="M17 65Q19 50 36 49L48 58L60 49Q77 50 79 65Z" fill="'+cloth+'" stroke="'+shadow+'" stroke-width="2"/>'
+  +'<path d="M29 53L45 65M67 53L51 65" stroke="'+accent+'" stroke-width="2.4"/>'
+  +'<path d="M38 53L48 62L58 53" fill="none" stroke="#fff0c8" stroke-width="2.4"/>'
+  +'<path d="M24 61L34 58M72 61L62 58" stroke="#f6ca75" stroke-width="1.2"/>'
+  +'<circle cx="48" cy="61.5" r="3.3" fill="'+(queen?'#d66b84':'#7cb0bb')+'" stroke="'+accent+'" stroke-width="1.2"/>';
+ const mantle=king?'<path d="M17 64L29 51L35 55L27 64M79 64L67 51L61 55L69 64" fill="#f9e7c1" stroke="'+accent+'" stroke-width="1.3"/>':'';
+ const hairShape=queen?'<path d="M33 37Q24 25 33 21Q48 9 63 22Q70 31 63 39L66 56L57 53L59 34Q48 22 37 34L38 52L30 56Z" fill="'+hair+'" stroke="#382820" stroke-width="1.1"/>'
+  :'<path d="M32 33Q26 20 39 20L58 20Q69 27 63 35L56 31L43 31L34 36Z" fill="'+hair+'"/>';
+ const face='<path d="M36 32Q48 27 60 33L59 45Q58 52 48 55Q38 52 37 45Z" fill="'+neck+'" stroke="#966548" stroke-width="1"/>'
+  +'<path d="M39 40Q43 38 46 40M50 40Q53 38 57 40" fill="none" stroke="#4a342e" stroke-width="1.3"/>'
+  +'<circle cx="43" cy="42" r="1.2" fill="#233542"/><circle cx="53" cy="42" r="1.2" fill="#233542"/>'
+  +'<path d="M48 43L46.5 48L49 48M44 50Q48 52 52 50" fill="none" stroke="#a56855" stroke-width="1.1"/>';
+ const crown=king?'<path d="M30 30L27 14L37 22L47 10L57 22L69 14L65 30Z" fill="#f2c368" stroke="#805128" stroke-width="1.6"/><path d="M31 26H64" stroke="#fff0ac" stroke-width="2"/>'
+  :queen?'<path d="M33 29L32 18L39 23L48 11L57 23L65 18L63 29Z" fill="#edbd56" stroke="#8f562a" stroke-width="1.4"/><path d="M34 27H62" stroke="#fff1a6" stroke-width="1.4"/>'
+  :'<path d="M29 31Q32 17 45 20L61 24L65 32L58 35L34 34Z" fill="'+cloth+'" stroke="'+accent+'" stroke-width="2"/><path d="M59 25Q72 10 70 6" fill="none" stroke="#eacb72" stroke-width="3"/>';
+ const ear=queen?'<circle cx="35" cy="46" r="2.1" fill="#d49a44"/><circle cx="61" cy="46" r="2.1" fill="#d49a44"/>':'';
+ const facial=king?'<path d="M39 50Q41 60 48 62Q55 60 57 50Q52 56 48 54Q44 56 39 50Z" fill="'+hair+'" stroke="#3d2c24" stroke-width=".9"/><path d="M40 49Q44 46 48 49Q52 46 56 49" fill="none" stroke="'+hair+'" stroke-width="2.5"/>'
+  :jack?'<path d="M42 49Q48 52 54 49" stroke="#6c4337" stroke-width="1.2" fill="none"/>':'';
+ const prop=queen?'<path d="M72 18L73 58" stroke="'+accent+'" stroke-width="3"/><path d="M67 17L73 9L79 17L73 24Z" fill="#d45b69" stroke="'+accent+'" stroke-width="1.5"/>'
+  :king?'<path d="M72 12V62" stroke="'+accent+'" stroke-width="2.7"/><path d="M67 20L72 10L77 20L72 26Z" fill="#d7a54b" stroke="#735532"/>'
+  :'<path d="M74 14L71 61" stroke="#b5c7cf" stroke-width="3"/><path d="M67 52L76 52M68 55L75 55" stroke="'+accent+'" stroke-width="2"/>';
+ const half='<g>'+gown+mantle+prop+hairShape+face+crown+ear+facial+'</g>';
+ return '<svg class="royal-art" viewBox="0 0 96 132" role="presentation" focusable="false" xmlns="http://www.w3.org/2000/svg">'
+  +frame+'<g>'+half+'<g transform="rotate(180 48 66)">'+half+'</g></g>'
+  +'<path d="M11 65.5H85" stroke="'+accent+'" stroke-width="2.2"/>'
+  +'<path d="M42 66L48 61L54 66L48 71Z" fill="'+cloth+'" stroke="'+accent+'" stroke-width="1"/>'
+  +'</svg>';
+}
+
+function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);const doubled=opts.doubled===true;const label=C.label(c)+' '+C.suitName[c.s]+(doubled?'، ورقة مدبّلة':'');return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''} ${doubled?'trix-card-doubled':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${label}" title="${label}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face royal-portrait royal-portrait-${c.r}" aria-hidden="true">${royalCardArt(c)}<span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span>${doubled?'<span class="trix-double-mark" aria-hidden="true">×٢</span>':''}</button>`;}
 function tableHandAttrs(label='أوراقك، اسحب أفقيًا لاستعراض جميع الأوراق'){
  return `data-table-hand tabindex="0" role="region" aria-label="${esc(label)}"`;
 }
