@@ -525,11 +525,7 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
 .sol-race-done{border:1px solid #dae4d6;background:#f7f8f3;padding:14px;border-radius:12px;text-align:center;line-height:1.8}
 @media(max-width:650px){.sol-race-header{padding:12px;gap:9px}.sol-race-header h2{font-size:15px}.sol-race-header>.individual-scores{gap:6px}.sol-race-header>.individual-scores>span{padding:8px 7px;font-size:11px}.sol-race-header .sol-mode-note{font-size:11px}}
 
-/* Public Trix double declarations: readable at 320px without table/hand overflow. */
-.trix-double-announcements{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;max-width:calc(100% - 24px);margin:8px auto 0;padding:7px 10px;border:1px solid #c7b68166;border-radius:10px;background:#e8e3ce;color:#304c3b;font-size:12px;text-align:center;overflow-wrap:anywhere}
-.trix-double-announcements strong{font-size:11px;color:#34533b}
-.trix-double-announcements [data-doubled-card]{display:inline-block;padding:4px 7px;border-radius:7px;background:#fffaf0;border:1px solid #b7b197;unicode-bidi:isolate}
-@media(max-width:650px){.trix-double-announcements{gap:5px;padding:6px 7px;font-size:11px}}
+/* Trix public doubles: actual raised cards replace the former text announcement. */
 
 /* Game32 Ronda: put player capture/bonus totals in a separate accessible row.
    Previously this unstyled paragraph visually touched the bottom edge of felt. */
@@ -3560,28 +3556,947 @@ body[data-page="game"][data-active-game="400"] .game400-team-members b {
   }
 }
 
-/* Classic court artwork: the original K/Q/J illustrations rather than
-   decorative rank placeholders. Art is local and licensed CC0. */
-body[data-page="game"] .playing-card.card-classic-court{
-  background:#fff;
-  color:#131d2b;
-  padding:0;
+
+/* Owner-requested revealed doubling: glow belongs to the actual playing card.
+   Applies to both room themes and all Trix variants. A sealed declaration has
+   no .trix-card-doubled markup until the engine reveals it publicly. */
+body[data-page="game"] .playing-card.trix-card-doubled{
   position:relative;
-  box-sizing:border-box;
+  border:2px solid #68c8ff !important;
+  outline:1px solid #c4efff;
+  outline-offset:1px;
+  box-shadow:0 0 0 3px #439dff55,0 0 12px 3px #3da9ffb8,0 0 23px 5px #236dfc75,0 11px 20px #102e5999 !important;
+  animation:trix-card-blue-pulse 2s ease-in-out infinite;
+  z-index:65 !important;
+  isolation:isolate;
 }
-body[data-page="game"] .playing-card.card-classic-court>.classic-court-image{
+@keyframes trix-card-blue-pulse{
+  0%,100%{box-shadow:0 0 0 2px #58b9ff70,0 0 10px 2px #238aff9a,0 0 16px 4px #295afb55,0 8px 17px #0d28538a}
+  50%{box-shadow:0 0 0 4px #8ce3ffb8,0 0 17px 5px #3fbbffeb,0 0 29px 8px #397affaa,0 12px 22px #0b276299}
+}
+body[data-page="game"] .playing-card.trix-card-doubled .trix-double-mark{
+  position:absolute;
+  z-index:3;
+  top:-10px;
+  right:-9px;
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:21px;
+  border-radius:12px;
+  border:1px solid #c0eeff;
+  background:linear-gradient(145deg,#0f8af1,#174bb2);
+  color:#fff;
+  box-shadow:0 0 9px 2px #31acff9c;
+  font:800 12px/1 Tahoma,'Segoe UI',sans-serif;
+  pointer-events:none;
+}
+body[data-page="game"] .hand:has(>.trix-card-doubled){padding-top:max(19px,1.2rem)}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:rotate(var(--angle,0deg)) translateY(calc(var(--lift,0px) - 13px)) !important;
+}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:rotate(var(--angle,0deg)) translateY(-25px) !important;
+}
+body[data-page="game"] .trick-pos>.playing-card.trix-card-doubled{
+  transform:translateY(-8px) !important;
+}
+/* Revealed Trix doubles belong to the declaring seat, not a player-zero row.
+   Absolute positioning keeps the normal avatar and score counter intact. */
+body[data-page="game"][data-active-game^="trix"] .felt-table>.player:has(>.trix-seat-doubles){
+  z-index:14;
+  overflow:visible;
+}
+body[data-page="game"] .felt-table>.player>.trix-seat-doubles{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:max-content;
+  max-width:min(230px,70vw);
+  z-index:17;
+  pointer-events:none;
+  direction:ltr;
+  isolation:isolate;
+}
+body[data-page="game"] .felt-table>.player-0>.trix-seat-doubles{
+  left:50%;
+  bottom:calc(100% + 9px);
+  transform:translateX(-50%);
+}
+body[data-page="game"] .felt-table>.player-2>.trix-seat-doubles{
+  left:50%;
+  top:calc(100% + 9px);
+  transform:translateX(-50%);
+}
+body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles{
+  right:calc(100% + 8px);
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  grid-template-columns:repeat(2,42px);
+}
+body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{
+  left:calc(100% + 8px);
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  grid-template-columns:repeat(2,42px);
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+  box-sizing:border-box;
+  position:relative;
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  min-width:42px;
+  max-width:42px;
+  height:61px;
+  min-height:61px;
+  padding:4px;
+  border-radius:7px;
+  transform:translateY(-6px) !important;
+  pointer-events:none;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>b{font-size:23px}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner{
+  font-size:10px;
+  top:3px;left:4px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner i{font-size:9px}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .royal-face{border-width:1px}
+body[data-page="game"] .felt-table .trix-seat-doubles .trix-double-mark{
+  color:white;
+  top:-8px;
+  right:-7px;
+  width:20px;
+  height:18px;
+  font-size:11px;
+}
+@media(max-width:650px){
+  body[data-page="game"] .felt-table>.player>.trix-seat-doubles{
+    gap:4px;
+    max-width:min(198px,70vw);
+  }
+  body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles,
+  body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{
+    grid-template-columns:repeat(2,33px);
+    gap:4px;
+  }
+  body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles{right:calc(100% + 5px)}
+  body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{left:calc(100% + 5px)}
+  body[data-page="game"] .felt-table>.player-0>.trix-seat-doubles{bottom:calc(100% + 6px)}
+  body[data-page="game"] .felt-table>.player-2>.trix-seat-doubles{top:calc(100% + 6px)}
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+    flex-basis:33px;
+    width:33px;min-width:33px;max-width:33px;
+    height:48px;min-height:48px;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>b{font-size:18px}
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner{font-size:9px;top:2px;left:3px}
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+    transform:translateY(-11px) !important;
+  }
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+    transform:translateY(-19px) !important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card.trix-card-doubled{animation:none !important}
+}
+
+
+/* Fattet L3bet 2026 card-room visual refresh — CSS-only geometry-safe skin.
+ * Keep PC layout, 320px scrolling, both room themes and declared-double glow. */
+body[data-page="game"] .mobile-premium-table {
+  --room-polish-gold:#dfbe7f;
+  --room-polish-deep:#13382d;
+  --room-polish-seam:#e8c99363;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table {
+  --room-polish-gold:#cad0c5;
+  --room-polish-deep:#17382d;
+  --room-polish-seam:#e0e8dc55;
+}
+/* The table material is layered woven felt over a dark wood and metallic rim.
+ * Geometry deliberately stays under the existing tested breakpoints. */
+body[data-page="game"] .mobile-premium-table .felt-table {
+  border-color:#796048;
+  background:
+    radial-gradient(ellipse at 49% 46%,transparent 0 19%,#d4b57c1d 19.4% 19.8%,transparent 20.2% 39%,#efd7a70e 39.4% 40%,transparent 40.5%),
+    repeating-linear-gradient(48deg,#f2e5c406 0 1px,#08251b09 1px 3px,transparent 3px 8px),
+    radial-gradient(ellipse at 48% 34%,#2c7b5d 0%,#1d5f4c 51%,#103c34 82%,#092a27 100%);
+  box-shadow:
+    inset 0 0 0 2px #ebce94,
+    inset 0 0 0 6px #3c3022,
+    inset 0 0 0 9px #8d744e,
+    inset 0 0 85px #071e1aa3,
+    0 4px 0 #32271e,0 13px 0 #241b17,
+    0 22px 40px #0005;
+}
+body[data-page="game"] .mobile-premium-table .felt-table::before {
+  border:1px dashed var(--room-polish-seam);
+  box-shadow:0 0 0 1px #16282039,inset 0 0 10px #09271c40;
+  pointer-events:none;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table {
+  border-color:#535a57;
+  background:
+    radial-gradient(ellipse at 49% 45%,transparent 0 20%,#d5e4d313 20.4% 20.8%,transparent 21.2%),
+    repeating-linear-gradient(42deg,#ffffff06 0 1px,#041e1708 1px 4px,transparent 4px 8px),
+    radial-gradient(ellipse at 45% 36%,#286950,#194a3b 70%,#0c2c27);
+  box-shadow:inset 0 0 0 2px #d5d9d0,inset 0 0 0 7px #37463f,
+    inset 0 0 75px #071d19ac,0 5px 0 #333d39,0 14px 28px #0a1d1b7a;
+}
+body[data-page="game"] .mobile-premium-table .player {
+  background:linear-gradient(155deg,#2c4438f7,#122921f2);
+  border-color:#ddc086a3;
+  box-shadow:inset 0 1px #ffffff19,0 6px 18px #061e1a8c;
+  text-shadow:0 1px 2px #0007;
+}
+body[data-page="game"] .mobile-premium-table .player .avatar {
+  background:radial-gradient(circle at 34% 26%,#f8dea0 0%,#c79d5b 37%,#694b35 95%);
+  border:2px solid #e8c987;
+  box-shadow:inset 0 1px 2px #fff7,0 3px 9px #0006;
+  color:#2a2017;
+}
+body[data-page="game"] .mobile-premium-table .player.current {
+  border-color:#ffe29b;
+  box-shadow:0 0 0 2px #ffe29b9e,0 0 19px #eac17472,
+    inset 0 1px #fff4,0 6px 18px #0005;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .player {
+  background:linear-gradient(160deg,#213a32f3,#122b25f5);
+  border-color:#b9c7b790;
+}
+body[data-page="game"] .mobile-premium-table .table-status {
+  background:linear-gradient(155deg,#163d33ee,#071e1deb);
+  border:1px solid #d1b37d91;
+  box-shadow:inset 0 1px #ffffff20,0 3px 12px #0005;
+  color:#fff4d8;
+  text-shadow:0 1px 2px #0008;
+}
+/* Fine paper rim and better corner legibility without changing click targets. */
+body[data-page="game"] .playing-card {
+  border-color:#bcab8f;
+  border-radius:9px;
+  -webkit-font-smoothing:antialiased;
+}
+body[data-page="game"] .playing-card::before {
+  content:"";
+  position:absolute;inset:3px;
+  border:1px solid #ab946140;
+  border-radius:5px;
+  pointer-events:none;
+  z-index:0;
+}
+body[data-page="game"] .playing-card > .card-corner {
+  z-index:2;
+  font-weight:800;
+  text-shadow:0 1px #fff8;
+}
+body[data-page="game"] .playing-card:not(.card-royal) > b {
+  filter:drop-shadow(0 2px 1px #15291d18);
+}
+body[data-page="game"] .playing-card.card-royal > b {
+  inset:13% 17%;
+  z-index:1;
+}
+body[data-page="game"] .playing-card.card-royal .royal-face.royal-portrait {
+  border:1px solid #ae8755;
+  border-radius:3px;
+  background:#fff8e8;
+  box-shadow:0 1px 3px #30211432;
+}
+body[data-page="game"] .playing-card.card-royal .royal-face.royal-portrait .royal-art {
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+body[data-page="game"] .playing-card.card-royal .royal-portrait .royal-suit {
+  display:none; /* the original deck-art already has clear corner suit marks */
+}
+body[data-card-style="luxury"][data-page="game"] .playing-card::before {
+  border-color:#e5c88965;
+}
+body[data-card-style="minimal"][data-page="game"] .playing-card::before {
+  border-color:#b6c5cf55;
+}
+/* Do not mask the blue highlight on revealed Trix doubled cards. */
+body[data-page="game"] .playing-card.trix-card-doubled::before {
+  border-color:#a6ecff;
+  box-shadow:inset 0 0 6px #57c4ff2c;
+}
+@media(max-width:650px) {
+  body[data-page="game"]:not([data-room-theme="1"]) .mobile-premium-table .felt-table {
+    border-color:#bd935e;
+    background:
+      radial-gradient(ellipse at 50% 51%,transparent 0 43px,#ffd7a01b 44px 45px,transparent 46px 76px),
+      repeating-linear-gradient(48deg,#ffead007 0 1px,#12050a09 1px 3px,transparent 3px 8px),
+      radial-gradient(ellipse at 48% 35%,#682c42 0%,#4b1832 59%,#230c1c 100%);
+    box-shadow:inset 0 0 0 2px #eed1a0,inset 0 0 0 7px #674334,
+      inset 0 0 62px #160715aa,0 4px 0 #5b3a29,0 13px 23px #0008;
+  }
+  body[data-page="game"] .playing-card.card-royal > b {inset:16% 17%}
+  body[data-page="game"] .mobile-premium-table .player .avatar {
+    box-shadow:inset 0 1px #fff6,0 3px 7px #0008;
+  }
+  body[data-page="game"] .playing-card::before {inset:2px;border-radius:4px}
+}
+@media(max-width:360px) {
+  body[data-page="game"] .playing-card.card-royal > b {inset:19% 18%}
+  body[data-page="game"] .mobile-premium-table .player {text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card {transition:none}
+}
+
+
+
+/* ONE APPROVED DECK — 2026-12-06
+   Original Jawaker-like gameplay presentation approved by owner:
+   bold corner rank + suit, a single large suit in the middle, clean white
+   rounded cardstock. The same artwork is used in every card-game renderer,
+   for ranks 2..10, J/Q/K/A, and special joker cards.
+   No royal portraits, pip grids, or selectable alternative card skins. */
+body[data-page="game"] .playing-card.clean-deck-card{
+  background:linear-gradient(165deg,#ffffff 0%,#fdfdfd 62%,#f2f3f5 100%)!important;
+  border:1px solid #cfd3d7!important;
+  border-radius:9px!important;
+  color:#181b20!important;
+  padding:0!important;
+  font-family:Georgia,"Segoe UI",sans-serif;
+  overflow:visible;
+  text-shadow:none;
+  -webkit-font-smoothing:antialiased;
+}
+body[data-page="game"] .playing-card.clean-deck-card.red{
+  color:#d40822!important;
+}
+body[data-page="game"] .playing-card.clean-deck-card:not(.trix-card-doubled){
+  box-shadow:inset 0 1px 0 #ffffff,0 3px 5px #071a1b2a,0 7px 13px #0a171526;
+}
+body[data-page="game"] .playing-card.clean-deck-card:not(.trix-card-doubled)::before{
+  content:none!important;
+}
+body[data-page="game"] .playing-card.clean-deck-card>.card-corner{
+  position:absolute;
+  top:6px;left:7px;right:auto;bottom:auto;
+  z-index:3;
+  display:flex;flex-direction:column;align-items:center;
+  margin:0;
+  color:inherit;
+  text-shadow:none;
+  font:800 23px/.95 Georgia,Arial,sans-serif;
+  letter-spacing:-.025em;
+}
+body[data-page="game"] .playing-card.clean-deck-card>.card-corner i{
+  display:block;
+  margin-top:4px;
+  font:700 17px/1 Georgia,"Segoe UI Symbol",sans-serif;
+  color:inherit;
+}
+body[data-page="game"] .playing-card.clean-deck-card>b.clean-card-center{
+  display:grid!important;
+  place-items:center!important;
+  position:absolute!important;
+  inset:15% 7% 8%!important;
+  margin:0!important;
+  padding:0!important;
+  color:inherit!important;
+  font:700 clamp(32px,4.5vw,63px)/1 Georgia,"Segoe UI Symbol",sans-serif!important;
+  text-align:center;
+  text-shadow:none!important;
+  filter:none!important;
+  pointer-events:none;
+}
+body[data-page="game"] .playing-card.clean-deck-card:focus-visible{
+  outline:3px solid #f0c77c;
+  outline-offset:3px;
+}
+body[data-page="game"] .playing-card.clean-deck-card.picked{
+  box-shadow:0 0 0 3px #f0bd64,0 8px 17px #0004;
+}
+/* Seat-local doubled cards remain smaller and keep their BLUE glow on top. */
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.clean-deck-card>.card-corner{
+  font-size:11px;top:3px;left:4px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.clean-deck-card>.card-corner i{
+  margin-top:1px;font-size:9px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.clean-deck-card>b.clean-card-center{
+  inset:21% 9% 7%!important;
+  font-size:24px!important;
+}
+body[data-page="game"] .playing-card.clean-deck-card.trix-card-doubled{
+  border-color:#64c8ff!important;
+}
+/* Compact card slots and nested hands use the same picture, smaller type. */
+body[data-page="game"] .more-cards .playing-card.clean-deck-card>.card-corner{
+  font-size:16px;top:4px;left:4px;
+}
+body[data-page="game"] .more-cards .playing-card.clean-deck-card>.card-corner i{
+  margin-top:2px;font-size:12px;
+}
+body[data-page="game"] .more-cards .playing-card.clean-deck-card>b.clean-card-center{
+  font-size:36px!important;
+}
+@media(max-width:650px){
+  body[data-page="game"] .playing-card.clean-deck-card>.card-corner{
+    font-size:19px;top:5px;left:5px;
+  }
+  body[data-page="game"] .playing-card.clean-deck-card>.card-corner i{
+    margin-top:2px;font-size:14px;
+  }
+  body[data-page="game"] .playing-card.clean-deck-card>b.clean-card-center{
+    inset:19% 7% 7%!important;
+    font-size:39px!important;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.clean-deck-card>b.clean-card-center{
+    font-size:20px!important;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .playing-card.clean-deck-card>b.clean-card-center{
+    font-size:35px!important;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.clean-deck-card>.card-corner{
+    font-size:10px;
+  }
+}
+
+
+/* Game04 physical card-laying table: four natural overlapping stacks.
+ * Keep the owner's clean playing-card faces. No instructional text, badges,
+ * per-suit counters, fake target cards, '+' markers, shadow bands, or J guides.
+ * Flat light paper, no drop shadows, and no looping motion or raster assets.
+ */
+body[data-page="game"] .felt-table.wide-center{
+  box-shadow:none!important;
+  min-height:clamp(445px,56svh,560px);
+}
+body[data-page="game"] .felt-table.wide-center .table-center{
+  inset:30px 36px 34px;
+  z-index:2;
+  pointer-events:none;
+}
+body[data-page="game"] .trix-sequence-board{
+  box-sizing:border-box;
+  width:min(100%,390px);
+  padding:0;
+  margin:0 auto;
+  border:0;
+  border-radius:0;
+  background:transparent;
+  color:inherit;
+  direction:ltr;
+}
+body[data-page="game"] .trix-seq-lanes{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  align-items:start;
+  justify-items:center;
+  gap:12px;
+  width:100%;
+  direction:ltr;
+}
+body[data-page="game"] .trix-seq-lane{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  padding:0;
+  border:0;
+  background:transparent;
+  border-radius:0;
+  
+}
+body[data-page="game"] .trix-seq-stack{
+  --trix-seq-step:17px;
+  box-sizing:border-box;
+  position:relative;
+  isolation:isolate;
+  width:100%;
+  height:280px;
+  padding:0;
+  background:transparent;
+  direction:ltr;
+}
+body[data-page="game"] .trix-seq-card.is-played{
+  box-sizing:border-box;
+  position:absolute;
+  top:calc(var(--trix-seq-slot) * var(--trix-seq-step));
+  left:50%;
+  width:min(100%,64px);
+  height:82px;
+  min-width:0;
+  padding:0;
+  z-index:calc(var(--trix-seq-slot) + 2);
+  transform:translateX(calc(-50% + var(--trix-seq-shift,0px))) rotate(var(--trix-seq-tilt,0deg));
+  transform-origin:50% 12px;
+  border:1px solid #d3d0c9;
+  border-radius:6px;
+  background:#fff;
+  color:#171b21;
+  
+  pointer-events:none;
+  overflow:hidden;
+  -webkit-font-smoothing:antialiased;
+  font-variant-numeric:lining-nums;
+}
+body[data-page="game"] .trix-seq-card.is-played.red{
+  color:#cf1831;
+}
+body[data-page="game"] .trix-seq-card.is-played::after{
+  content:"";
+  position:absolute;
+  inset:2px;
+  border-radius:4px;
+  border:1px solid #e2ded647;
+  pointer-events:none;
+}
+body[data-page="game"] .trix-seq-card.is-anchor.is-played{
+  border-color:#cfc8b7;
+}
+body[data-page="game"] .trix-seq-card-index{
+  position:absolute;
+  left:4px;
+  top:3px;
+  z-index:3;
+  display:flex;
+  align-items:center;
+  gap:3px;
+  color:inherit;
+  white-space:nowrap;
+  line-height:1;
+  direction:ltr;
+}
+body[data-page="game"] .trix-seq-card-index strong{
+  font:800 15px/1 Georgia,"Segoe UI",serif;
+  letter-spacing:-.03em;
+  color:inherit;
+}
+body[data-page="game"] .trix-seq-card-index i{
+  font:700 12px/1 Georgia,"Segoe UI Symbol",serif;
+  font-style:normal;
+}
+body[data-page="game"] .trix-seq-card>b.trix-seq-card-face{
+  display:grid;
+  place-items:center;
+  position:absolute;
+  inset:17px 4px 5px;
+  color:inherit;
+  font:700 34px/1 Georgia,"Segoe UI Symbol",serif;
+  pointer-events:none;
+}
+body[data-page="game"] .trix-seq-corner-rear{
+  position:absolute;
+  right:4px;
+  bottom:3px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  transform:rotate(180deg);
+  font:700 10px/1 Georgia,"Segoe UI Symbol",serif;
+  color:inherit;
+  opacity:.78;
+}
+body[data-page="game"] .trix-seq-corner-rear i{
+  font-size:10px;
+  font-style:normal;
+}
+/* Keep the owner's blue doubled-card outline while removing ordinary card shadows. */
+body[data-page="game"] .trix-sequence-hand .playing-card.clean-deck-card:not(.trix-card-doubled){
+  box-shadow:none!important;
+}
+body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-playable]{
+  border-color:#e8c77a!important;
+  
+}
+body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]{
+  margin-left:-7px!important;
+}
+body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]:first-child{
+  margin-left:0!important;
+}
+body[data-page="game"] .trix-sequence-hand .playing-card:disabled{
+  cursor:not-allowed;
+}
+@media(max-width:650px){
+  body[data-page="game"] .felt-table.wide-center{min-height:440px!important}
+  body[data-page="game"] .felt-table.wide-center .table-center{inset:41px 7px 42px}
+  body[data-page="game"] .trix-sequence-board{width:min(100%,314px)}
+  body[data-page="game"] .trix-seq-lanes{gap:6px}
+  body[data-page="game"] .trix-seq-stack{
+    --trix-seq-step:15px;
+    height:256px;
+  }
+  body[data-page="game"] .trix-seq-card.is-played{
+    width:min(100%,53px);
+    height:70px;
+    border-radius:5px;
+  }
+  body[data-page="game"] .trix-seq-card-index{left:3px;top:2px;gap:2px}
+  body[data-page="game"] .trix-seq-card-index strong{font-size:13px}
+  body[data-page="game"] .trix-seq-card-index i{font-size:10px}
+  body[data-page="game"] .trix-seq-card>b.trix-seq-card-face{font-size:28px}
+  body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]{
+    margin-left:0!important;
+  }
+  body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]:not(:first-child){
+    margin-inline-start:8px!important;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .felt-table.wide-center{min-height:426px!important}
+  body[data-page="game"] .trix-sequence-board{width:min(100%,286px)}
+  body[data-page="game"] .trix-seq-lanes{gap:4px}
+  body[data-page="game"] .trix-seq-stack{
+    --trix-seq-step:14px;
+    height:236px;
+  }
+  body[data-page="game"] .trix-seq-card.is-played{width:min(100%,47px);height:64px}
+  body[data-page="game"] .trix-seq-card-index strong{font-size:12px}
+  body[data-page="game"] .trix-seq-card-index i{font-size:9px}
+  body[data-page="game"] .trix-seq-card>b.trix-seq-card-face{font-size:25px}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .trix-seq-card,
+  body[data-page="game"] .trix-sequence-hand .playing-card{
+    animation:none!important;
+    transition:none!important;
+  }
+}
+
+
+/* Game04 complete table visibility, 2026-12-06:
+   Keep the now-approved flat paper piles while restoring the actual players'
+   face-down cards and hand counts at every size. Seat-local public doubles
+   use existing blue glow. Never render secret pending doubled identities. */
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player{
+  z-index:7;
+  overflow:visible;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+  display:inline-flex!important;
+  align-items:center;
+  gap:3px;
+  flex:0 0 auto;
+  box-sizing:border-box;
+  min-width:37px;
+  min-height:26px;
+  padding:4px 6px;
+  margin:0;
+  border:1px solid #ddcd9b9c;
+  border-radius:8px;
+  background:#1b4335;
+  color:#fff0bb;
+  font:800 14px/1.1 "Segoe UI",Tahoma,sans-serif;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+  display:inline!important;
+  margin:0!important;
+  color:inherit!important;
+  font:700 9px/1 Tahoma,sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.player-details>span{
+  display:block;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-premium-table .mobile-opponent-fan{
   display:block;
   position:absolute;
-  inset:0;
-  width:100%;
-  height:100%;
-  max-width:100%;
-  max-height:100%;
-  object-fit:fill;
-  border-radius:inherit;
+  z-index:3;
+  overflow:visible;
   pointer-events:none;
   user-select:none;
-  -webkit-user-drag:none;
+  opacity:.97;
 }
-body[data-card-style=luxury] .playing-card .classic-court-image,
-body[data-card-style=minimal] .playing-card .classic-court-image{display:none}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan .mobile-fan-card{
+  position:absolute;
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:50px;
+  border:1px solid #bda98d;
+  border-radius:5px;
+  background:repeating-linear-gradient(45deg,#31546b 0px 3px,#29485e 3px 6px);
+  color:#e8dfc6;
+  box-shadow:none!important;
+  font:700 14px/1 Georgia,serif;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan .mobile-fan-card i{
+  display:block;
+  font:700 17px/1 Georgia,serif;
+  font-style:normal;
+  color:#e6d4a3;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2{
+  top:17px;
+  left:50%;
+  width:196px;
+  height:74px;
+  transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2 .mobile-fan-card{
+  top:2px;
+  left:calc(50% + var(--fan-left) - 17px);
+  transform:rotate(var(--fan-angle));
+  transform-origin:50% 90%;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1,
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{
+  top:31%;
+  width:40px;
+  height:148px;
+  transform:none;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1{right:7px;left:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{left:7px;right:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1 .mobile-fan-card,
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3 .mobile-fan-card{
+  top:calc(50% + var(--fan-top) - 25px);
+  height:48px;
+  width:31px;
+  transform:rotate(var(--fan-side-angle));
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1 .mobile-fan-card{right:0;left:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3 .mobile-fan-card{left:0;right:auto}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-doubles{
+  z-index:20;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-doubles .playing-card.trix-card-doubled{
+  opacity:1;
+  visibility:visible;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.player-details>span{
+    display:none;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+    min-height:23px;
+    min-width:30px;
+    padding:3px 4px;
+    font-size:12px;
+    gap:2px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+    font-size:8px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2{
+    top:22px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1,
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{
+    top:32%;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+    font-size:11px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+    font-size:7px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1{right:3px}
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{left:3px}
+}
+
+
+/* All card games — owner approved 2026-12-06.
+ * Actual public hand counts and anonymous card backs on every multiplayer
+ * card table; NO opponents' private faces, no secret doubles. This shared
+ * layer intentionally does not style noncard boards (chess, dice, ludo).
+ * Retains the already accepted flat Game04 playing-pile treatment.
+ */
+body[data-page="game"] .felt-table>.player>.card-seat-hand-count,
+body[data-page="game"] .basra-layout .card-seat-hand-count{
+  display:inline-flex!important;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  box-sizing:border-box;
+  padding:4px 6px;
+  min-width:36px;
+  min-height:25px;
+  flex:0 0 auto;
+  border:1px solid #ddc98c;
+  border-radius:7px;
+  color:#f9e8b6;
+  background:#1d4838;
+  white-space:nowrap;
+  direction:ltr;
+  font:800 13px/1.1 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+body[data-page="game"] .felt-table>.player>.card-seat-hand-count>span,
+body[data-page="game"] .basra-layout .card-seat-hand-count>span{
+  display:inline!important;
+  margin:0!important;
+  color:inherit!important;
+  font:700 9px/1.1 Tahoma,sans-serif;
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan{
+  display:block;
+  position:absolute;
+  z-index:3;
+  overflow:visible;
+  pointer-events:none;
+  user-select:none;
+  opacity:.96;
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan .mobile-fan-card{
+  position:absolute;
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:50px;
+  border:1px solid #baa987;
+  border-radius:5px;
+  background:repeating-linear-gradient(45deg,#31536b 0 3px,#27465b 3px 6px);
+  color:#e6d7aa;
+  box-shadow:none;
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan .mobile-fan-card i{
+  display:block;
+  font:700 17px/1 Georgia,serif;
+  font-style:normal;
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--2{
+  top:14px;
+  left:50%;
+  width:196px;
+  height:72px;
+  transform:translateX(-50%);
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--2 .mobile-fan-card{
+  top:2px;
+  left:calc(50% + var(--fan-left) - 17px);
+  transform:rotate(var(--fan-angle));
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1,
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3{
+  top:31%;
+  width:40px;
+  height:150px;
+  transform:none;
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1{right:8px;left:auto}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3{left:8px;right:auto}
+body[data-page="game"] .mobile-premium-table :is(.mobile-opponent-fan--1,.mobile-opponent-fan--3) .mobile-fan-card{
+  top:calc(50% + var(--fan-top) - 25px);
+  width:30px;
+  height:48px;
+  transform:rotate(var(--fan-side-angle));
+}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1 .mobile-fan-card{right:0;left:auto}
+body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3 .mobile-fan-card{left:0;right:auto}
+/* Expanded card-room seats: compact real-backed cards directly beneath each
+ * seat, exact count in a separate visible output. Card backs never include id,
+ * rank, suit, or private declaration metadata. */
+body[data-page="game"] .expanded-game .seat-chip:has(>.card-seat-hand-count){
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  align-content:center;
+  justify-content:flex-start;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+  flex:1 1 136px;
+  box-sizing:border-box;
+}
+body[data-page="game"] .expanded-game .seat-chip>.card-seat-hand-count{
+  display:inline-flex;
+  align-items:center;
+  gap:3px;
+  margin:0;
+  padding:3px 5px;
+  flex:0 0 auto;
+  border:1px solid #aabdaa;
+  border-radius:7px;
+  background:#1d4838;
+  color:#fff1c9;
+  font:800 12px/1.1 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+}
+body[data-page="game"] .expanded-game .seat-chip>.card-seat-hand-count span{
+  font:700 9px/1.2 Tahoma,sans-serif;
+}
+body[data-page="game"] .card-back-fan{
+  display:flex;
+  align-items:flex-start;
+  justify-content:flex-start;
+  box-sizing:border-box;
+  flex:0 0 100%;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:30px;
+  padding:1px 3px;
+  overflow:hidden;
+  direction:ltr;
+  pointer-events:none;
+}
+body[data-page="game"] .card-back-mini{
+  box-sizing:border-box;
+  display:block;
+  flex:0 0 20px;
+  width:20px;
+  height:28px;
+  border:1px solid #a2bdc4;
+  border-radius:3px;
+  background:repeating-linear-gradient(45deg,#335b71 0 3px,#25445b 3px 6px);
+  box-shadow:none;
+}
+body[data-page="game"] .card-back-mini+.card-back-mini{
+  margin-inline-start:-11px;
+}
+body[data-page="game"] .basra-opponent{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:8px;
+}
+body[data-page="game"] .basra-opponent .card-back-fan{
+  flex:1 1 100px;
+  max-width:180px;
+}
+body[data-page="game"] .basra-layout .hand-label .card-seat-hand-count{
+  margin-inline:5px;
+}
+@media(max-width:650px){
+  body[data-page="game"] .felt-table>.player>.card-seat-hand-count{
+    padding:3px 4px;
+    font-size:11px;
+    min-height:22px;
+  }
+  body[data-page="game"] .felt-table>.player>.card-seat-hand-count>span{
+    font-size:8px;
+  }
+  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--2{top:20px}
+  body[data-page="game"] .expanded-game .seat-chip:has(>.card-seat-hand-count){
+    flex:1 1 124px;
+    padding:7px;
+  }
+  body[data-page="game"] .expanded-game .seat-chip>.card-seat-hand-count{
+    font-size:11px;
+  }
+  body[data-page="game"] .expanded-game .seat-chip>.player-counter{
+    flex:0 1 auto;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--1{right:3px}
+  body[data-page="game"] .mobile-premium-table .mobile-opponent-fan--3{left:3px}
+  body[data-page="game"] .expanded-game .seat-chip:has(>.card-seat-hand-count){
+    flex-basis:121px;
+    min-width:0;
+  }
+}

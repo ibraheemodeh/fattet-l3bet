@@ -137,7 +137,8 @@ def check_settings(page):
     page.locator('[name="speed"]').select_option('1400')
     page.locator('[name="theme"]').select_option('midnight')
     page.locator('[name="roomTheme"]').select_option('2')
-    page.locator('[name="cardStyle"]').select_option('luxury')
+    # Owner selected a single clean card deck; legacy selector must not return.
+    assert page.locator('[name="cardStyle"]').count() == 0, "Rejected card skins must stay removed"
     page.locator('[name="handOrder"]').select_option('rank')
     page.locator('[name="largeCards"]').check()
     page.locator('[name="sound"]').uncheck()
@@ -146,7 +147,7 @@ def check_settings(page):
     profile = saved_data(page)['profile']
     assert profile == {
         'name': 'ليان', 'speed': 1400, 'theme': 'midnight', 'roomTheme': '2',
-        'cardStyle': 'luxury', 'handOrder': 'rank', 'largeCards': True, 'sound': False
+        'cardStyle': 'clean', 'handOrder': 'rank', 'largeCards': True, 'sound': False
     }, profile
     page.reload()
     wait_for_view(page, 'settings')

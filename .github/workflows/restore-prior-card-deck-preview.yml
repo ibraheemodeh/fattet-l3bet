@@ -1,0 +1,54 @@
+name: Restore playing cards before latest two deck variants
+on:
+  push:
+    branches:
+      - feature/remove-last-two-card-decks-20261206
+    paths:
+      - .github/workflows/restore-prior-card-deck-preview.yml
+      - src/**
+      - scripts/**
+permissions:
+  contents: write
+concurrency:
+  group: restore-prior-card-deck-preview
+  cancel-in-progress: false
+jobs:
+  build-test-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify that both recently added decks were removed
+        run: |
+          node -e "const fs=require('node:fs');const a=fs.readFileSync('src/app.js','utf8');const b=fs.readFileSync('scripts/bundle.cjs','utf8');for(const t of ['classicDeckSrc','CLASSIC_CARDS','REFINED_CARDS','classic-deck-card','card-art-button'])if(a.includes(t)||b.includes(t))throw Error('Recent deck still present: '+t);if(fs.existsSync('src/assets/cards')||fs.existsSync('src/assets/cards-refined'))throw Error('Old deck assets still present');if(!a.includes('function card(c,opts={})')||!a.includes('trix-card-doubled'))throw Error('Game cards or doubling missing')"
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts
+      - name: Syntax-check app and build script
+        run: |
+          node --check src/app.js
+          node --check scripts/bundle.cjs
+      - name: Build standalone HTML with earlier playing-card art
+        run: npm run build:web
+      - name: Test earlier card renderer and doubling integration
+        run: node --test test/card-room-visual-upgrade.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
+      - name: Publish separate rollback preview without touching homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/cards-before-last-two-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/cards-before-last-two-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish card deck preview without last two variants"
+            git push origin HEAD:gh-pages
+          else
+            echo "Previous-design preview is already published"
+          fi

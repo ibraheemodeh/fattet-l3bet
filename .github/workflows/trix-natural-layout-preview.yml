@@ -1,0 +1,70 @@
+name: Game04 improved natural card piles — visual preview
+on:
+  push:
+    branches:
+      - feature/trix-natural-card-layout-20261206
+    paths:
+      - '.github/workflows/trix-natural-layout-preview.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-jawaker-sequence-display-20261206.test.cjs'
+      - 'scripts/qa/build_trix_sequence_gallery.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: trix-natural-layout-20261206
+  cancel-in-progress: false
+jobs:
+  test-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install reproducible dependencies
+        run: npm ci --ignore-scripts
+      - name: Build standalone game and actual board gallery
+        run: |
+          node --check src/app.js
+          node --check scripts/qa/build_trix_sequence_gallery.cjs
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - name: Validate four visual stages and portable game
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const s=fs.readFileSync('dist/trix-layout-showcase.html','utf8');
+          assert.equal((s.match(/class="visual-stage"/g)||[]).length,4);
+          assert.equal((s.match(/data-trix-seq-suit="/g)||[]).length,16);
+          assert.match(s,/trix-seq-next-mark/);
+          assert.match(s,/trix-seq-corner-rear/);
+          const game=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          assert.match(game,/trix-seq-card/);
+          assert.doesNotMatch(game,/<script[^>]+src=/);
+          NODE
+      - name: Trix rules, visual layering, privacy, mobile and old-game regressions
+        run: |
+          node --test test/trix-jawaker-sequence-display-20261206.test.cjs test/trix-complex-sequence-oracle.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/card-room-visual-upgrade.test.cjs test/ui.test.cjs
+      - name: Check saved games and legacy card preference migration
+        run: node --test test/all-50-dom-save-resume.test.cjs
+      - name: Publish new game and instant stage gallery without touching homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-natural-stacks-20261206.html"
+          cp dist/trix-layout-showcase.html "$RUNNER_TEMP/site/preview/trix-layout-showcase-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/trix-natural-stacks-20261206.html preview/trix-layout-showcase-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish improved Trix physical card layout and four-stage gallery"
+            git push origin HEAD:gh-pages
+          else
+            echo "Preview files already match"
+          fi

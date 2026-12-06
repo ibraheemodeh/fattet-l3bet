@@ -22,7 +22,13 @@ def screenshot(page,name,width,height):
 
 def instrument(html):
     before,tag,after=html.rpartition('</script>')
-    if not tag or not (before.strip().endswith('render();') or before.strip().endswith("start('400');") or before.strip().endswith('if(approvalGame)start(approvalGame);')):
+    # The accepted all-card preview added an allowlisted deep-link guard;
+    # preserve a strict module-end check rather than rejecting that new ending.
+    script=before.strip()
+    legacy_ending=script.endswith(('render();',"start('400');",'if(approvalGame)start(approvalGame);'))
+    guarded_preview=script.endswith('start(approvalGame);') and (
+        'const approvalGame=' in script and 'if(approvalGame&&Catalog.some' in script)
+    if not tag or not (legacy_ending or guarded_preview):
         raise AssertionError('Standalone app module terminator changed')
     return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)}};\n"+tag+after
 

@@ -371,7 +371,7 @@ test('corrupt profile settings never stall a restored bot or invalidate the game
   assert.deepEqual(recovered.errors,[],'startup with damaged settings failed');
   assert.equal(recovered.eval('data.profile.speed'),850,'invalid AI delay must reset');
   assert.equal(recovered.eval('data.profile.theme'),'emerald');
-  assert.equal(recovered.eval('data.profile.cardStyle'),'classic');
+  assert.equal(recovered.eval('data.profile.cardStyle'),'clean','corrupt saved style must migrate to the sole approved design');
   assert.equal(recovered.eval('data.profile.handOrder'),'suit');
   assert.equal(recovered.eval('data.profile.sound'),true);
   assert.equal(recovered.eval('data.profile.largeCards'),false);
@@ -394,7 +394,7 @@ test('corrupt profile settings never stall a restored bot or invalidate the game
  assert.deepEqual(valid.errors,[]);
  assert.equal(valid.eval('data.profile.speed'),1400,'old numeric-string speed should upgrade cleanly');
  assert.equal(valid.eval('data.profile.theme'),'royal');
- assert.equal(valid.eval('data.profile.cardStyle'),'luxury');
+ assert.equal(valid.eval('data.profile.cardStyle'),'clean','legacy luxury style must migrate to the sole approved design');
  assert.equal(valid.eval('data.profile.handOrder'),'rank');
  assert.equal(valid.eval('data.profile.sound'),false);
  assert.equal(valid.eval('data.profile.largeCards'),true);
