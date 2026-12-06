@@ -3,7 +3,7 @@
   "project": "Fattet L3bet",
   "manager": "Brian",
   "owner": "Project owner",
-  "checkedAt": "2026-12-05",
+  "checkedAt": "2026-12-06",
   "repo": "ibraheemodeh/fattet-l3bet",
   "branch": "feature/rules-audit-50-20261126",
   "plan": "docs/BRIAN_MASTER_PLAN.md",
@@ -104,7 +104,7 @@
       "games": 50,
       "offlineAccepted": 50,
       "fullAccepted": 0,
-      "humanUXSignoff": 3
+      "humanUXSignoff": 4
     },
     "taskCounts": {
       "total": 33,
@@ -124,12 +124,6 @@
       "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/33",
       "title": "Web Pages externally opened on owner device and final human acceptance",
       "status": "OWNER_REVIEW_PENDING"
-    },
-    {
-      "number": 76,
-      "url": "https://github.com/ibraheemodeh/fattet-l3bet/issues/76",
-      "title": "Game03 400: exact tie after single extra scored hand and final human UI approval",
-      "status": "OWNER_RULE_DECISION_AND_UX_PENDING"
     },
     {
       "number": 49,
@@ -158,11 +152,11 @@
   ],
   "nextAction": {
     "priority": "P1",
-    "kind": "GAME04_TRIX_COMPLEX_LATEST_SOURCE_OWNER_UAT",
-    "game": 4,
-    "description": "Owner accepted Game03 400 and issue #76 is closed. Game04 Trix Complex is the sole active Web-local workstream: finish latest PR-head Node and Chromium/Edge, publish identical SHA to Pages, then request explicit owner visual/play signoff. Do not open Game05 or other games.",
-    "secondary": "Owner UX acceptance is pending for Game04 only. Multiplayer/Windows/main remain deferred. PR #114 remains frozen.",
-    "firstStepNextChat": "Read Game04 UAT issue #116 and PR #117. Validate all latest-head checks, publish current Web build, give direct ?play=trix-complex link to owner. Do not mark Game04 humanUXSignoff until explicit approval."
+    "kind": "GAME05_TRIX_COMPLEX_PARTNER_LATEST_SOURCE_OWNER_UAT",
+    "game": 5,
+    "description": "Game04 Trix Complex was explicitly accepted by owner on 2026-12-06; issue #116 is closed and owner signoffs are 4/50. Advance exclusively to Game05 Trix Complex Partner on the current 50-game development source. Verify latest Node rules and Chromium/Edge responsive browsers, per-seat counts and only public doubles; publish a separate tested preview and seek explicit owner approval before counting game05.",
+    "secondary": "Continue with local Web against three computer players only. Network multiplayer, production, Windows native release, and main merge remain deferred.",
+    "firstStepNextChat": "Verify Game05 matching-source 500 complete match oracle and full browser gates. Provide direct trial link ?play=trix-complex-partner, get owner sign-off and then advance to Game06 only."
   },
   "constraints": [
     "Web HTML/local first",
@@ -524,7 +518,11 @@
     "branch": "feature/game04-trix-complex-owner-uat-20261205",
     "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/117",
     "issue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/116",
-    "ownerAccepted": false,
-    "officialRules": "https://blog.jawaker.com/trix-complex-rules/"
+    "ownerAccepted": true,
+    "officialRules": "https://blog.jawaker.com/trix-complex-rules/",
+    "ownerAcceptedAt": "2026-12-06",
+    "ownerAcceptanceDoc": "docs/GAME04_TRIX_COMPLEX_OWNER_FINAL_OFFLINE_ACCEPTANCE_20261206.md",
+    "integrationPr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/136",
+    "integrationSha": "41cd6e95c138da42d09f81ee5aec045e69933537"
   }
 }
