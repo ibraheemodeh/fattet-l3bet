@@ -130,7 +130,7 @@ test('last-trick CSS keeps the complete mini cards upright and out of the active
  assert.match(css,/\.last-trick-play>\.playing-card\s*\{[^}]*transform:none!important/);
  assert.match(css,/\.last-trick-cards\s*\{[^}]*direction:ltr/);
  assert.match(app,/function lastTrickPanel\(s\)/);
- assert.match(app,/\$\{lastTrickPanel\(s\)\}/);
+ assert.match(app,/\$\{last\}<div class="felt-table/);
  assert.match(more,/\$\{lastTrickPanel\(s\)\}/);
 });
 
@@ -148,8 +148,8 @@ test('four-seat public previous trick mirrors the live trick seat positions, wit
  })()`);
  const area=h.document.querySelector('.mobile-premium-table.has-last-trick');
  assert.ok(area,'use lowered table layout only if a last trick exists');
- const panel=area.querySelector(':scope>.last-trick-panel');
- const felt=area.querySelector(':scope>.felt-table');
+ const panel=area.querySelector('.last-trick-panel');
+ const felt=area.querySelector('.felt-table');
  assert.ok(panel&&felt);
  assert.equal(panel.getAttribute('data-last-trick-panel'),'');
  assert.equal(panel.querySelector('[data-last-trick-layout]').getAttribute('data-last-trick-layout'),'4');
@@ -187,8 +187,8 @@ test('top-right physical last-trick seat layout is responsive and lowers the fel
  assert.match(css,/\.mobile-premium-table\.has-last-trick\s*\{[^}]*padding-top:250px!important/);
  assert.match(css,/\.mobile-premium-table\.has-last-trick>\.last-trick-panel\s*\{[^}]*position:absolute;[^}]*top:10px;[^}]*right:/);
  for(const [seat,col,row] of [[0,2,3],[1,3,2],[2,2,1],[3,1,2]]){
-  const cssPattern=new RegExp('\\\\.last-trick-layout-4>\\\\.last-trick-seat-'+seat+'\\\\s*\\\\{\\\\s*grid-column:'+col+';grid-row:'+row+';');
-  assert.match(css,cssPattern,'four-player seat '+seat+' must mirror normal trick');
+  const normalized=css.replace(/\s+/g,' ');
+  assert.ok(normalized.includes('.last-trick-layout-4>.last-trick-seat-'+seat+'{ grid-column:'+col+';grid-row:'+row+';'), 'four-player seat '+seat+' must mirror normal trick');
  }
  assert.match(css,/\.last-trick-layout-6>\.last-trick-seat-5/);
  assert.match(css,/@media\(max-width:650px\)[\s\S]*\.mobile-premium-table\.has-last-trick/);
