@@ -86,7 +86,7 @@ def main():
    })""")
    assert int(layer['played'])>int(layer['next']),layer
    assert layer['next']=='0',layer
-   assert layer['downTop']=='auto',layer
+   assert layer['downBottom']=='2px',layer
    assert not errors,errors
    ARTIFACTS.mkdir(parents=True,exist_ok=True)
    for width,height in VIEWPORTS:
