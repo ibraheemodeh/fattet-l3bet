@@ -505,10 +505,10 @@ function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة ل
  * clean playing cards; no image assets and no hidden-hand data read.
  */
 /* GAME04 plain real-table layout.
- * No instructional headings, status labels, artificial card placeholders or
- * plus markers are drawn over the felt. Only public played cards are rendered,
- * as four ordinary overlapping paper stacks. Unstarted suits have a subtle
- * felt-printed J/suit guide, not a fake card. The engine still owns legality.
+ * No instructional headings, status labels, blank placeholders, J markers or
+ * plus signs are drawn over the felt. Only public played cards are rendered,
+ * as four flat overlapping paper stacks. Unstarted suits stay empty.
+ * The engine owns legality; a held playable J is a mandatory move.
  */
 function trixSequenceBoard(s){
  const order=[14,13,12,11,10,9,8,7,6,5,4,3,2];
@@ -536,11 +536,9 @@ function trixSequenceBoard(s){
       '<span class="trix-seq-corner-rear" aria-hidden="true">'+display+
       '<i>'+C.symbol[suit]+'</i></span></span>';
   }).join('');
-  const empty=playedCount?'':'<span class="trix-seq-empty'+(red?' red':'')+
-    '" aria-hidden="true">J<i>'+C.symbol[suit]+'</i></span>';
   return '<div class="trix-seq-lane'+(red?' is-red':'')+
     '" data-trix-seq-suit="'+suit+'" role="group" aria-label="'+label+'، '+playedCount+' ورقة على الطاولة">'+
-    '<div class="trix-seq-stack" role="list" aria-label="سلسلة '+label+'">'+empty+cards+'</div></div>';
+    '<div class="trix-seq-stack" role="list" aria-label="سلسلة '+label+'">'+cards+'</div></div>';
  }).join('');
  return '<div class="trix-sequence-board" role="region" aria-label="ترتيب أوراق تركس على الطاولة" data-trix-seq-total="'+total+'">'+
   '<div class="trix-seq-lanes" dir="ltr">'+lanes+'</div></div>';
