@@ -10,10 +10,9 @@ const b=app.indexOf('\nfunction sequenceBoard(s)',a);
 if(a<0||b<a)throw Error('Live Trix sequence renderer not found');
 const draw=vm.runInNewContext(app.slice(a,b)+'\ntrixSequenceBoard;',{C});
 const stages=[
- {title:'1. بداية ترتيب تركس',description:'أربعة أماكن للشب J قبل لعب أي ورقة',board:{}},
- {title:'2. بداية بناء السلاسل',description:'تبدأ الرزم من J، وتظهر Q و10 كأماكن تالية',board:{S:{lo:11,hi:12},H:{lo:10,hi:11},D:{lo:11,hi:11}}},
- {title:'3. وسط اللعب',description:'رزم متفاوتة الطول، مع ورق حقيقي وأماكن تالية منقطة',board:{S:{lo:8,hi:12},H:{lo:9,hi:13},D:{lo:10,hi:11},C:{lo:11,hi:11}}},
- {title:'4. ترتيب شبه مكتمل',description:'اختبار وضوح الأرقام والتداخل عندما تتراكم أوراق كثيرة',board:{S:{lo:5,hi:14},H:{lo:2,hi:12},D:{lo:8,hi:14},C:{lo:7,hi:13}}}
+ {title:'1. بداية بناء السلاسل',description:'تبدأ الرزم من J، وتظهر Q و10 كأماكن تالية',board:{S:{lo:11,hi:12},H:{lo:10,hi:11},D:{lo:11,hi:11}}},
+ {title:'2. وسط اللعب',description:'رزم متفاوتة الطول، مع ورق حقيقي وأماكن تالية منقطة',board:{S:{lo:8,hi:12},H:{lo:9,hi:13},D:{lo:10,hi:11},C:{lo:11,hi:11}}},
+ {title:'3. ترتيب شبه مكتمل',description:'اختبار وضوح الأرقام والتداخل عندما تتراكم أوراق كثيرة',board:{S:{lo:5,hi:14},H:{lo:2,hi:12},D:{lo:8,hi:14},C:{lo:7,hi:13}}}
 ];
 const overlay=[
 'html{scroll-behavior:smooth}',
@@ -50,6 +49,6 @@ const html='<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"
 '<body data-page="game" data-room-theme="1" data-theme="emerald" data-active-game="trix-complex">'+
 '<main class="visual-gallery"><div class="visual-grid">'+cards+'</div>'+
 '<div class="visual-footer"><a href="trix-plain-table-20261206.html?play=trix-complex">العب تركس كمبلكس</a></div></main></body></html>';
-if((html.match(/data-trix-seq-suit="/g)||[]).length!==16)throw Error('Expected 4 suits in each stage');
+if((html.match(/data-trix-seq-suit="/g)||[]).length!==12)throw Error('Expected 4 suits in each stage');
 const out=path.join(root,'dist','trix-layout-showcase.html');fs.mkdirSync(path.dirname(out),{recursive:true});fs.writeFileSync(out,html);
-console.log('Built real renderer gallery, 4 stages, '+Math.round(Buffer.byteLength(html)/1024)+' KiB');
+console.log('Built real renderer gallery, 3 stages, '+Math.round(Buffer.byteLength(html)/1024)+' KiB');
