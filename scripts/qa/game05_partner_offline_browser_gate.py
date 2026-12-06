@@ -146,7 +146,22 @@ def main():
                                     toolbar: !!document.querySelector('.game-toolbar'),
                                     width: document.documentElement.scrollWidth,
                                     inner: innerWidth,
-                                    hands: document.querySelectorAll('.hand [data-card]').length
+                                    hands: document.querySelectorAll('.hand [data-card]').length,
+                                    seatCounts: [...document.querySelectorAll('.felt-table>.player [data-card-hand-count-seat]')].map(el=>({
+                                        seat:Number(el.getAttribute('data-card-hand-count-seat')),
+                                        count:Number(el.getAttribute('data-card-hand-count')),
+                                        visible:el.getBoundingClientRect().width>=20&&el.getBoundingClientRect().height>=15
+                                    })),
+                                    backs:[1,2,3].map(p=>{
+                                        const el=document.querySelector('[data-fan-seat="'+p+'"]');
+                                        return {seat:p, exists:!!el,
+                                            count:el?Number(el.getAttribute('data-fan-count')):null,
+                                            painted:el?el.querySelectorAll('.mobile-fan-card').length:0,
+                                            anonymous:el?el.getAttribute('aria-hidden')==='true' &&
+                                                !/data-card=|data-rank=|data-suit=|data-doubled-card=|data-double-owner=/.test(el.outerHTML):false,
+                                            visible:el?el.getBoundingClientRect().width>0&&getComputedStyle(el).display!=='none':false
+                                        };
+                                    })
                                 })""")
                                 score_bidi = page.evaluate("""() => {
                                     const nodes=[...document.querySelectorAll('.scoreboard .score-team b')];
@@ -156,6 +171,15 @@ def main():
                                 assert score_bidi, f'Incorrect negative-score bidi direction at {width}px'
                                 assert view['toolbar'], f'No toolbar at {width}px'
                                 assert view['hands'] == 13, f'Incorrect human hand at {width}px'
+                                assert len(view['seatCounts'])==4, f'Missing partner seat counters at {width}px: {view}'
+                                assert sorted((row['seat'],row['count']) for row in view['seatCounts'])==[(p,13) for p in range(4)], (
+                                    f'Partner counts must show 13 genuine cards at all four seats: {width}px {view}'
+                                )
+                                assert all(row['visible'] for row in view['seatCounts']), f'Hidden partner count at {width}px'
+                                assert len(view['backs'])==3 and all(
+                                    row['exists'] and row['count']==13 and row['painted']==13
+                                    and row['anonymous'] and row['visible'] for row in view['backs']
+                                ), f'Opponents must show only 13 anonymous card backs at {width}px: {view}'
                                 assert view['width'] - view['inner'] <= 2, (
                                     f'Horizontal page overflow at {width}px: {view}'
                                 )
