@@ -93,3 +93,28 @@ test('visual CSS highlights eligible cards across widths and respects reduced-mo
  assert.match(css,/@media\(max-width:650px\)/);
  assert.match(css, /@media\(prefers-reduced-motion:reduce\)/);
 });
+
+for(const variant of ['trix-complex','trix-complex-partner']){
+ test(variant+': doubling is instruction-free and selected/revealed double cards stay perfectly upright',()=>{
+  const h=start(variant);
+  const textBefore=h.document.querySelector('.trix-double-panel').textContent;
+  const handLabel=h.document.querySelector('.hand-label').textContent;
+  assert.doesNotMatch(textBefore,/اضغط|إلغاء الاختيار|المضيئة|بانتظار اللاعب|لن تظهر الأوراق/);
+  assert.doesNotMatch(handLabel,/اضغط|المضيئة|قابلة للتدبيل/);
+  assert.equal(h.document.querySelector('[data-trix-double-card="H13"]').style.getPropertyValue('--angle'),'0deg');
+  h.click('[data-trix-double-card="H13"]');
+  assert.equal(h.document.querySelector('[data-trix-double-card="H13"]').style.getPropertyValue('--angle'),'0deg');
+  h.click('[data-action="double"]');
+  assert.doesNotMatch(h.document.querySelector('.trix-double-panel').textContent,/اضغط|إلغاء الاختيار|المضيئة|بانتظار اللاعب|لن تظهر الأوراق/);
+  h.eval('for(let i=0;i<3;i++)Trix.double(active.state,active.state.turn,[]);save();render()');
+  assert.equal(h.state().phase,'play');
+  assert.equal(h.document.querySelector('[data-trix-doubled-hand="H13"]').style.getPropertyValue('--angle'),'0deg');
+  const css=fs.readFileSync('src/styles.css','utf8');
+  const publicDouble=css.match(/\.hand>\.playing-card\.trix-card-doubled\s*\{([^}]*)\}/);
+  const picked=css.match(/\.hand\.trix-doubling-hand>\.playing-card\.trix-double-eligible\.picked\s*\{([^}]*)\}/);
+  assert.ok(publicDouble && picked);
+  assert.doesNotMatch(publicDouble[1],/rotate\(/);
+  assert.doesNotMatch(picked[1],/rotate\(/);
+  assert.deepEqual(h.errors,[]);
+ });
+}
