@@ -62,7 +62,7 @@ function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter
  const own=(interactive=true)=>`<div class="hand-label">أوراقك${s.kind==='rummy'?' · اضغط لاختيار عدة أوراق':''}</div>${cards(s.hands?.[0],interactive,true)}`;
  let body='';
  if(['auction','baloot','penalties'].includes(s.kind)){
-  body=`<div class="more-felt">${s.offer?`<div class="offer-card"><span>المعروضة</span>${card(s.offer,{disabled:true})}</div>`:''}<div class="trick-row">${(s.trick||[]).map(x=>`<div>${card(x.card,{disabled:true})}<small>${esc(name(x.p))}</small></div>`).join('')||'<span class="felt-emblem">♠</span>'}</div><p>${s.mode?esc(({sun:'صن',hukm:'حكم',tito:'تيتو'})[s.mode]||s.mode):''} ${s.trump?'الطرنيب '+C.symbol[s.trump]:''}${s.bid?' · الطلب '+s.bid:''}${s.multiplier?' · المضاعفة '+s.multiplier:''}</p></div>${lastTrickPanel(s)}`;
+  body=`${lastTrickPanel(s)}<div class="more-felt">${s.offer?`<div class="offer-card"><span>المعروضة</span>${card(s.offer,{disabled:true})}</div>`:''}<div class="trick-row">${(s.trick||[]).map(x=>`<div>${card(x.card,{disabled:true})}<small>${esc(name(x.p))}</small></div>`).join('')||'<span class="felt-emblem">♠</span>'}</div><p>${s.mode?esc(({sun:'صن',hukm:'حكم',tito:'تيتو'})[s.mode]||s.mode):''} ${s.trump?'الطرنيب '+C.symbol[s.trump]:''}${s.bid?' · الطلب '+s.bid:''}${s.multiplier?' · المضاعفة '+s.multiplier:''}</p></div>`;
   if(s.kind==='penalties'&&s.turn===0){
    if(s.phase==='exchange')body+=`<p class="penalty-exchange-hint" role="note">اختار ثلاث أوراق من يدك ثم أكّد التبادل.</p>${btn('بادل الأوراق الثلاث','data-more-action="exchange"',sel.length!==3,'primary')}`;
    if(penaltyDoublePhase(s)){
