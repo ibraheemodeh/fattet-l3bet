@@ -184,6 +184,12 @@ def main():
     for gallery_width in (320,390,1366):
      page.set_viewport_size({'width':gallery_width,'height':844})
      overflow=page.evaluate('document.documentElement.scrollWidth-innerWidth')
+     if overflow>3:
+      offenders=page.evaluate("""() => [...document.querySelectorAll('body *')].map(e=>{
+        const b=e.getBoundingClientRect();
+        return {tag:e.tagName,cls:String(e.className).slice(0,90),left:Math.round(b.left),right:Math.round(b.right),width:Math.round(b.width)};
+       }).filter(x=>x.right>innerWidth+3||x.left< -3).slice(0,30)""")
+      print('GALLERY_OVERFLOW',gallery_width,overflow,offenders,flush=True)
      assert overflow<=3,f'Gallery overflow at {gallery_width}: {overflow}'
      page.screenshot(path=str(ARTIFACTS/f'{name}-gallery-{gallery_width}.png'),full_page=True)
     report['gallery_screenshots']=3
