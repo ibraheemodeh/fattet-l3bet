@@ -133,3 +133,65 @@ test('last-trick CSS keeps the complete mini cards upright and out of the active
  assert.match(app,/\$\{lastTrickPanel\(s\)\}/);
  assert.match(more,/\$\{lastTrickPanel\(s\)\}/);
 });
+
+test('four-seat public previous trick mirrors the live trick seat positions, with names and the actually played card',()=>{
+ const h=start('trix-complex-partner');
+ h.eval(`(()=>{
+  const s=active.state;s.phase='play';s.contract='complex';
+  s.lastTrick=[
+   {p:2,card:{id:'H11',s:'H',r:11}},
+   {p:3,card:{id:'H12',s:'H',r:12}},
+   {p:0,card:{id:'H13',s:'H',r:13}},
+   {p:1,card:{id:'H14',s:'H',r:14}}
+  ];
+  s.lastTrickWinner=1;s.doubles={H13:0};render();
+ })()`);
+ const area=h.document.querySelector('.mobile-premium-table.has-last-trick');
+ assert.ok(area,'use lowered table layout only if a last trick exists');
+ const panel=area.querySelector(':scope>.last-trick-panel');
+ const felt=area.querySelector(':scope>.felt-table');
+ assert.ok(panel&&felt);
+ assert.equal(panel.getAttribute('data-last-trick-panel'),'');
+ assert.equal(panel.querySelector('[data-last-trick-layout]').getAttribute('data-last-trick-layout'),'4');
+ const played=[...panel.querySelectorAll('.last-trick-play')];
+ assert.deepEqual(played.map(el=>Number(el.getAttribute('data-last-trick-seat'))),[2,3,0,1],
+  'keep actual play order in DOM and have CSS place them by seat');
+ const expected={0:'H13',1:'H14',2:'H11',3:'H12'};
+ for(const [seat,id] of Object.entries(expected)){
+  const el=panel.querySelector('[data-last-trick-seat="'+seat+'"]');
+  assert.ok(el&&el.classList.contains('last-trick-seat-'+seat));
+  assert.equal(el.querySelector('[data-last-trick-card]').getAttribute('data-last-trick-card'),id);
+  assert.ok(el.querySelector('small')?.textContent.trim(),'show player name at card');
+ }
+ assert.ok(panel.querySelector('[data-last-trick-seat="1"]').classList.contains('last-trick-winning-seat'));
+ assert.ok(panel.querySelector('[data-last-trick-seat="0"] .trix-double-mark'),'public double kept on thrown card');
+ assert.deepEqual(h.errors,[]);
+});
+test('six-seat Kout previous trick uses six distinct physical player positions',()=>{
+ const h=start('kout6');
+ h.eval(`(()=>{
+   const s=active.state;s.phase='play';
+   s.lastTrick=Array.from({length:6},(_,p)=>({p,card:{id:'S'+(p+2),s:'S',r:p+2}}));
+   s.lastTrickWinner=4;render();
+ })()`);
+ const panel=h.document.querySelector('.last-trick-panel');
+ assert.equal(panel.querySelector('[data-last-trick-layout]').getAttribute('data-last-trick-layout'),'6');
+ assert.equal(panel.querySelectorAll('[data-last-trick-card]').length,6);
+ assert.deepEqual([...panel.querySelectorAll('[data-last-trick-seat]')].map(x=>x.getAttribute('data-last-trick-seat')),['0','1','2','3','4','5']);
+ assert.deepEqual(h.errors,[]);
+});
+test('top-right physical last-trick seat layout is responsive and lowers the felt without covering the player hands',()=>{
+ const css=fs.readFileSync('src/styles.css','utf8');
+ const app=fs.readFileSync('src/app.js','utf8');
+ const expanded=fs.readFileSync('src/views/expanded.js','utf8');
+ assert.match(css,/\.mobile-premium-table\.has-last-trick\s*\{[^}]*padding-top:250px!important/);
+ assert.match(css,/\.mobile-premium-table\.has-last-trick>\.last-trick-panel\s*\{[^}]*position:absolute;[^}]*top:10px;[^}]*right:/);
+ for(const [seat,col,row] of [[0,2,3],[1,3,2],[2,2,1],[3,1,2]]){
+  const cssPattern=new RegExp('\\\\.last-trick-layout-4>\\\\.last-trick-seat-'+seat+'\\\\s*\\\\{\\\\s*grid-column:'+col+';grid-row:'+row+';');
+  assert.match(css,cssPattern,'four-player seat '+seat+' must mirror normal trick');
+ }
+ assert.match(css,/\.last-trick-layout-6>\.last-trick-seat-5/);
+ assert.match(css,/@media\(max-width:650px\)[\s\S]*\.mobile-premium-table\.has-last-trick/);
+ assert.match(app,/\$\{last\}<div class="felt-table/);
+ assert.match(expanded,/body=`\$\{lastTrickPanel\(s\)\}<div class="more-felt">/);
+});
