@@ -68,25 +68,14 @@ def main():
    assert page.locator('.trix-sequence-board').count()==1, 'Trix board not restored'
    assert page.locator('.trix-seq-lane').count()==4
    assert page.locator('.trix-seq-card.is-played').count()==13
-   assert page.locator('.trix-seq-card.is-target').count()==8
-   assert page.locator('[data-trix-seq-card="H14"].is-target').count()==1
-   assert page.locator('[data-trix-seq-card="H8"].is-target').count()==1
+   assert page.locator('.trix-seq-card.is-target').count()==0
+   assert page.locator('.trix-sequence-heading, .trix-seq-lane-head').count()==0
+   assert page.locator('.trix-seq-next-mark').count()==0
    assert page.locator('[data-trix-seq-card="H11"].is-played').count()==1
-   assert page.locator('.trix-seq-card.is-target .trix-seq-next-mark').count()==8
    assert page.locator('.trix-seq-card.is-played .trix-seq-corner-rear').count()==13
-   # Empty placements stay BEHIND real paper, rather than hiding the latest
-   # played card. The downwards opening shows its rank at the bottom edge.
-   layer=page.evaluate("""() => ({
-    played:getComputedStyle(document.querySelector('[data-trix-seq-card="H11"]')).zIndex,
-    next:getComputedStyle(document.querySelector('[data-trix-seq-card="H8"]')).zIndex,
-    downTop:getComputedStyle(document.querySelector(
-     '[data-trix-seq-card="H8"] .trix-seq-card-index')).top,
-    downBottom:getComputedStyle(document.querySelector(
-     '[data-trix-seq-card="H8"] .trix-seq-card-index')).bottom
-   })""")
-   assert int(layer['played'])>int(layer['next']),layer
-   assert layer['next']=='0',layer
-   assert layer['downBottom']=='2px',layer
+   assert page.locator('.trix-seq-empty').count()==0
+   assert page.locator('.trix-seq-card.is-played').count()==13
+   assert page.locator('.trix-seq-card.is-target, .trix-seq-next-mark, .trix-sequence-heading').count()==0
    assert not errors,errors
    ARTIFACTS.mkdir(parents=True,exist_ok=True)
    for width,height in VIEWPORTS:
@@ -140,6 +129,7 @@ def main():
     page.goto(url.replace(HTML.name,gallery.name),wait_until='domcontentloaded')
     assert page.locator('.visual-stage').count()==4
     assert page.locator('.trix-seq-lane').count()==16
+    assert page.locator('.visual-stage h2, .visual-stage p, .visual-header').count()==0
     for gallery_width in (320,390,1366):
      page.set_viewport_size({'width':gallery_width,'height':844})
      overflow=page.evaluate('document.documentElement.scrollWidth-innerWidth')
