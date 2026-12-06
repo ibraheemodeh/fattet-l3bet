@@ -5594,3 +5594,11 @@ body[data-page="game"] .kingdom-contract-count{
   body[data-page="game"] .kingdom-row-head{grid-template-columns:auto minmax(0,1fr)}
   body[data-page="game"] .kingdom-round-score{grid-column:1/-1;justify-self:start}
 }
+
+
+/* The four-kingdom result MUST remain readable during the brief round-end
+   panel and the final match dialog. Disabled actions are still non-interactive. */
+body[data-page="game"] .play-surface.trix>.finished-surface{
+  opacity:1!important;
+  pointer-events:none;
+}
