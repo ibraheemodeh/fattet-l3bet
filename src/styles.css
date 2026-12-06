@@ -4500,3 +4500,90 @@ body[data-page="game"] .basra-layout .hand-label .card-seat-hand-count{
     min-width:0;
   }
 }
+
+
+/* 2026-12-07: the human chooses Trix doubling on the actual card in hand.
+   Eligibility is local to the active human seat, never a public declaration. */
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible {
+  opacity:1 !important;
+  filter:brightness(1.06) saturate(1.14) !important;
+  outline:2px solid #9fe9ff !important;
+  outline-offset:1px;
+  border-color:#63c6ff !important;
+  box-shadow:0 0 0 2px #72ddff80,0 0 15px 5px #208bffb5 !important;
+  animation:trix-double-eligible-pulse 1.8s ease-in-out infinite;
+  cursor:pointer;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.dim {
+  opacity:.32 !important;
+  filter:grayscale(.9) brightness(.8) !important;
+  box-shadow:none !important;
+  cursor:not-allowed;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked {
+  border-color:#e7faff !important;
+  outline:3px solid #b6efff !important;
+  box-shadow:0 0 0 4px #35b9ffab,0 0 20px 7px #147affdf !important;
+  transform:rotate(var(--angle,0deg)) translateY(-17px) !important;
+  animation:none;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible {
+  transform:rotate(var(--angle,0deg)) translateY(-20px) !important;
+}
+@keyframes trix-double-eligible-pulse {
+  0%,100%{box-shadow:0 0 0 2px #72ddff80,0 0 10px 3px #208bff8f}
+  50%{box-shadow:0 0 0 3px #abecffb5,0 0 21px 8px #1388ffde}
+}
+body[data-page="game"] .trix-double-panel {
+  display:grid;
+  gap:10px;
+  justify-items:center;
+}
+body[data-page="game"] .trix-double-selection-count {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:5px 10px;
+  border:1px solid #9edfff;
+  border-radius:999px;
+  background:#eaf8ff;
+  color:#12558d;
+  font-size:13px;
+}
+body[data-page="game"] .trix-double-confirm {min-height:43px}
+body[data-page="game"] .felt-table .trix-double-turn-chip {
+  display:block;
+  width:max-content;
+  max-width:130px;
+  padding:3px 7px;
+  border-radius:8px;
+  background:#ecf2f2;
+  color:#405766;
+  font-size:10px;
+  line-height:1.5;
+  white-space:nowrap;
+}
+body[data-page="game"] .felt-table .trix-double-turn-chip.trix-double-active {
+  color:#fff;
+  background:#156da9;
+  border:1px solid #9cdeff;
+  box-shadow:0 0 9px 2px #168fff75;
+  font-weight:700;
+}
+@media(max-width:650px) {
+  body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked {
+    transform:translateY(-13px) !important;
+  }
+  body[data-page="game"] .felt-table .trix-double-turn-chip {
+    max-width:90px;
+    overflow:hidden;
+    font-size:9px;
+    text-overflow:ellipsis;
+  }
+}
+@media(prefers-reduced-motion:reduce) {
+  body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible {
+    animation:none;
+  }
+}
