@@ -72,6 +72,21 @@ def main():
    assert page.locator('[data-trix-seq-card="H14"].is-target').count()==1
    assert page.locator('[data-trix-seq-card="H8"].is-target').count()==1
    assert page.locator('[data-trix-seq-card="H11"].is-played').count()==1
+   assert page.locator('.trix-seq-card.is-target .trix-seq-next-mark').count()==8
+   assert page.locator('.trix-seq-card.is-played .trix-seq-corner-rear').count()==13
+   # Empty placements stay BEHIND real paper, rather than hiding the latest
+   # played card. The downwards opening shows its rank at the bottom edge.
+   layer=page.evaluate("""() => ({
+    played:getComputedStyle(document.querySelector('[data-trix-seq-card="H11"]')).zIndex,
+    next:getComputedStyle(document.querySelector('[data-trix-seq-card="H8"]')).zIndex,
+    downTop:getComputedStyle(document.querySelector(
+     '[data-trix-seq-card="H8"] .trix-seq-card-index')).top,
+    downBottom:getComputedStyle(document.querySelector(
+     '[data-trix-seq-card="H8"] .trix-seq-card-index')).bottom
+   })""")
+   assert int(layer['played'])>int(layer['next']),layer
+   assert layer['next']=='0',layer
+   assert layer['downTop']=='auto',layer
    assert not errors,errors
    ARTIFACTS.mkdir(parents=True,exist_ok=True)
    for width,height in VIEWPORTS:
@@ -118,6 +133,19 @@ def main():
    page.reload(wait_until='domcontentloaded')
    assert page.locator('.trix-seq-lane').count()==4
    report['state_persists']=True
+   # The separate comparison gallery must be available instantly, without
+   # playing through several contracts to reach the Trix sequence.
+   gallery=ROOT/'dist'/'trix-layout-showcase.html'
+   if gallery.is_file():
+    page.goto(url.replace(HTML.name,gallery.name),wait_until='domcontentloaded')
+    assert page.locator('.visual-stage').count()==4
+    assert page.locator('.trix-seq-lane').count()==16
+    for gallery_width in (320,390,1366):
+     page.set_viewport_size({'width':gallery_width,'height':844})
+     overflow=page.evaluate('document.documentElement.scrollWidth-innerWidth')
+     assert overflow<=3,f'Gallery overflow at {gallery_width}: {overflow}'
+     page.screenshot(path=str(ARTIFACTS/f'{name}-gallery-{gallery_width}.png'),full_page=True)
+    report['gallery_screenshots']=3
    assert not errors,errors
    context.close()
    browser.close()
