@@ -445,9 +445,9 @@ function trixIsPublicDouble(s,c){
  * generated illustrations. Declarations and gameplay state stay unchanged. */
 function classicDeckSrc(c){
  const key=c.s+'-'+C.label(c);
- const refined=data.profile.cardStyle==='refined';
- const table=refined?window?.REFINED_CARDS:window?.CLASSIC_CARDS;
- if(typeof window!=='undefined'&&table&&table[key])return table[key];
+ const refined=typeof data!=='undefined'&&data.profile?.cardStyle==='refined';
+ const table=typeof window==='undefined'?null:(refined?window.REFINED_CARDS:window.CLASSIC_CARDS);
+ if(table&&table[key])return table[key];
  return 'assets/'+(refined?'cards-refined':'cards')+'/'+key+'.svg';
 }
 function card(c,opts={}){
