@@ -7,6 +7,7 @@ on:
       - 'src/engines/cards.js'
       - 'src/catalog.js'
       - 'src/app.js'
+      - 'test/trix-direct-hand-doubling-20261207.test.cjs'
       - 'src/index.html'
       - 'src/styles.css'
       - 'src/views/**'
@@ -38,6 +39,8 @@ jobs:
           node-version: '22'
       - name: Run 500 full partnership matches and independently score all 5 contracts
         run: node --test test/game06-trix-partner-500-seeded-independent-oracle.test.cjs
+      - name: Verify click-to-double actual cards, turn display and sealed privacy
+        run: node --test test/trix-direct-hand-doubling-20261207.test.cjs
       - name: Validate published rules path and build offline bundle from checked-out source
         run: |
           npm run build:web
