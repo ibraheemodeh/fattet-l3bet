@@ -15,9 +15,17 @@ from playwright.sync_api import sync_playwright
 WIDTHS=[320,360,375,390,414,560,650,651,700,768,850,1366,1920]
 
 def instrument(html):
+    # Append QA hooks inside the *last app module* rather than assuming render()
+    # is the final statement. The app can legitimately add safe deep links or
+    # startup steps after render(); those changes must not disable browser QA.
     before,tag,after=html.rpartition('</script>')
-    if not tag or not before.strip().endswith('render();'):
-        raise AssertionError('Standalone app module terminator changed')
+    module_marker='<script type="module">'
+    start=before.rfind(module_marker)
+    if not tag or start<0 or html.count(module_marker)!=1:
+        raise AssertionError('Standalone application module not found')
+    module=before[start+len(module_marker):]
+    if 'function dispatch(' not in module or 'render();' not in module:
+        raise AssertionError('Unexpected standalone application module')
     return before+"\nglobalThis.__qa={get active(){return active},dispatch,Individual,clearPending(){clearTimeout(timer)},startGame(id){createGame(id)}};\n"+tag+after
 
 def new_page(browser,html,seed=12345):
