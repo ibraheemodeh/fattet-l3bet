@@ -41,6 +41,14 @@ def main():
    browser=pw.chromium.launch(headless=True)
    context=browser.new_context(viewport={'width':390,'height':844},locale='ar')
    page=context.new_page()
+   # Freeze automated bot advances during static geometry snapshots. Bot
+   # legality and state changes are tested separately by the engine suites.
+   # A background move otherwise changes hands halfway through a viewport
+   # sweep and compares new DOM against an older saved snapshot.
+   page.add_init_script("""() => {
+     const nativeSetTimeout=window.setTimeout.bind(window);
+     window.setTimeout=(fn,ms,...args)=>ms>=200?0:nativeSetTimeout(fn,ms,...args);
+   }""")
    page.on('pageerror',lambda error:errors.append(str(error)))
    for gid in GAMES:
     # A distinct game is loaded from its original real catalog/engine.
