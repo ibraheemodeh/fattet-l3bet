@@ -424,6 +424,16 @@ function playerCounter(s,p){
  if(s.hands?.[p])return seatCounter(p,s.kind==='domino'?'أحجار':'أوراق',s.hands[p].length);
  return '';
 }
+/* A game-04 seat must show an explicit remaining-hand count even on phones.
+ * Only a NUMBER is public: never output opponent card identities here.
+ * The original name/score layout and all other games remain unchanged. */
+function trixSeatHandBadge(s,p){
+ if(s.kind!=='trix'||s.variant!=='trix-complex'||!Array.isArray(s.hands))return '';
+ const remaining=s.hands[p]?.length??0;
+ return '<output class="trix-seat-hand-count" data-trix-hand-count-seat="'+p+
+   '" data-trix-hand-count="'+remaining+'" aria-label="'+esc(name(p))+
+   ': '+remaining+' ورقة متبقية">'+remaining+' <span>ورقة</span></output>';
+}
 function player(s,p){
  const syrian=s.kind==='individual'&&s.variant==='syrian';
  const counter=syrian?'':playerCounter(s,p);
@@ -431,7 +441,8 @@ function player(s,p){
  // Doubled cards belong beside the *declaring player's seat*, never in the
  // human player's shared area. Keep the existing score chip detached.
  const playerDoubles=trixSeatDoubles(s,p);
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const handBadge=trixSeatHandBadge(s,p);
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
@@ -572,7 +583,7 @@ function mobileOpponentFans(s){
    const offset=i-(count-1)/2;
    return '<span class="mobile-fan-card" style="--fan-left:'+(offset*12)+'px;--fan-top:'+(offset*8)+'px;--fan-angle:'+(offset*4.5)+'deg;--fan-side-angle:'+(offset*1.7)+'deg"><i>✦</i></span>';
   }).join('');
-  return '<div class="mobile-opponent-fan mobile-opponent-fan--'+p+'" data-fan-seat="'+p+'" aria-hidden="true">'+cards+'</div>';
+  return '<div class="mobile-opponent-fan mobile-opponent-fan--'+p+'" data-fan-seat="'+p+'" data-fan-count="'+count+'" aria-hidden="true">'+cards+'</div>';
  }).join('');
 }
 function tableCards(s){return `<div class="table-area mobile-premium-table">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
