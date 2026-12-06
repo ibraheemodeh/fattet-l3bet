@@ -4636,8 +4636,8 @@ body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-
 body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:not(:disabled):hover{
   transform:translateY(-16px)!important;
 }
-body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked::after{
-  content:"×٢";
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked>.trix-double-pick-mark{
+  display:grid;
   position:absolute;
   z-index:6;
   top:-12px;
