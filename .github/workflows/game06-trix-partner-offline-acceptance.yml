@@ -37,6 +37,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install exact Node dependencies for DOM regression
+        run: npm ci --ignore-scripts
       - name: Run 500 full partnership matches and independently score all 5 contracts
         run: node --test test/game06-trix-partner-500-seeded-independent-oracle.test.cjs
       - name: Verify click-to-double actual cards, turn display and sealed privacy
