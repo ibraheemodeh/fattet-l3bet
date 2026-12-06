@@ -4520,6 +4520,22 @@ body[data-page="game"] .hand.trix-doubling-hand>.playing-card.dim {
   box-shadow:none !important;
   cursor:not-allowed;
 }
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card .trix-double-pick-mark {
+  position:absolute;
+  z-index:5;
+  right:-7px;
+  top:-10px;
+  min-width:26px;
+  height:22px;
+  padding:3px 5px;
+  border:1px solid #e8faff;
+  border-radius:12px;
+  background:#1376c9;
+  color:#fff;
+  font:800 12px/1 Tahoma,'Segoe UI',sans-serif;
+  box-shadow:0 0 11px #0c8dff90;
+  pointer-events:none;
+}
 body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked {
   border-color:#e7faff !important;
   outline:3px solid #b6efff !important;
