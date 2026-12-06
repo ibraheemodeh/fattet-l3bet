@@ -42,3 +42,21 @@ test('Trix raised public doubles retain blue marking and never expose closed dec
  assert.match(app,/trix-card-doubled/);
  assert.match(css,/\.playing-card\.trix-card-doubled::before/);
 });
+
+
+test('all numbered suits render as true multi-pip card faces',()=>{
+ const begin=app.indexOf('function pipCardArt(c){');
+ const finish=app.indexOf('\nfunction card(c,opts={})',begin);
+ assert.ok(begin>=0 && finish>begin,'pip SVG renderer present');
+ const C={symbol:{H:'♥',D:'♦',C:'♣',S:'♠'}};
+ const draw=vm.runInNewContext(app.slice(begin,finish)+'\npipCardArt;',{C});
+ for(const rank of [2,3,4,5,6,7,8,9,10,14]){
+  const html=draw({r:rank,s:'H'});
+  assert.match(html,/^<svg class="pip-art"/);
+  const count=(html.match(/<text /g)||[]).length;
+  assert.equal(count,rank===14?1:rank,'pip count for rank '+rank);
+ }
+ assert.match(app,/pip\?pipCardArt\(c\)/);
+ assert.match(app,/card-pips/);
+ assert.match(css,/\.playing-card\.card-pips>b/);
+});
