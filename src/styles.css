@@ -3892,3 +3892,48 @@ body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.card-pips>b 
   body[data-page="game"] .playing-card.card-pips>b {inset:19% 17% 17%}
   body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.card-pips>b {inset:21% 20%}
 }
+
+
+/* Authentic English-pattern cards — standard CC0 deck. The full actual card
+ * illustration covers the earlier placeholder face; fallback corner text
+ * remains beneath the SVG should an asset fail. Geometry remains unchanged. */
+body[data-page="game"] .playing-card.classic-deck-card{
+ background:#fff!important;
+ color:#1a2525;
+ padding:0!important;
+ border-color:#d7d9d7;
+ overflow:visible;
+ isolation:isolate;
+}
+body[data-page="game"] .playing-card.classic-deck-card>.card-corner{
+ color:#1c2730;
+ text-shadow:none;
+}
+body[data-page="game"] .playing-card.classic-deck-card.red>.card-corner{
+ color:#cc242a;
+}
+body[data-page="game"] .playing-card.classic-deck-card .classic-card-art{
+ position:absolute;
+ display:block;
+ inset:0;
+ width:100%;
+ height:100%;
+ object-fit:fill;
+ border-radius:inherit;
+ pointer-events:none;
+ user-select:none;
+ -webkit-user-drag:none;
+ z-index:2;
+}
+body[data-page="game"] .playing-card.classic-deck-card .trix-double-mark{
+ z-index:5;
+}
+body[data-page="game"] .playing-card.classic-deck-card.trix-card-doubled{
+ border-color:#65c8ff!important;
+}
+body[data-page="game"] .playing-card.classic-deck-card.trix-card-doubled .classic-card-art{
+ border-radius:5px;
+}
+@media(max-width:650px){
+ body[data-page="game"] .playing-card.classic-deck-card .classic-card-art{border-radius:6px}
+}
