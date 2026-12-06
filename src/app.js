@@ -744,8 +744,9 @@ document.addEventListener('submit',event=>{if(event.target.id==='settings-form')
 // Direct Game03 approval link. Respect any other unfinished saved game:
 // start() will request confirmation before replacing it.
 render();
-// UAT deep links open only explicitly whitelisted offline games, never an arbitrary catalog id.
-// start() preserves the unfinished saved match and prompts before replacing another game.
-const approvalGame=/(?:^\?|&)play=(400|trix-complex)(?:&|$)/.exec(globalThis.location?.search||'')?.[1];
-if(approvalGame)start(approvalGame);
+// Owner previews may deep-link to any local card game. Reject unknown and
+// non-card IDs, and keep existing start() confirmation for unfinished saves.
+const approvalGame=/(?:^\?|&)play=([a-z0-9-]+)(?:&|$)/.exec(globalThis.location?.search||'')?.[1];
+if(approvalGame&&Catalog.some(g=>g.id===approvalGame&&g.engine&&
+ (g.category==='ورق'||['jackaroo','jackaroo-complex','solitaire','spider'].includes(g.id))))start(approvalGame);
 
