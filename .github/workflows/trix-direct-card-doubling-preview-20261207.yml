@@ -1,0 +1,64 @@
+name: Trix direct-card doubling isolated Web preview
+on:
+  push:
+    branches: [feature/trix-direct-card-doubling-20261207]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-direct-hand-doubling-20261207.test.cjs'
+      - '.github/workflows/trix-direct-card-doubling-preview-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trix-direct-card-doubling-preview-20261207
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Direct card-click doubling, secrecy, mark and seat status tests
+        run: node --test test/trix-direct-hand-doubling-20261207.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/game05-current-owner-card-table-20261206.test.cjs
+      - name: Build offline self-contained HTML
+        run: |
+          npm run build:web
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          for(const token of ['data-trix-double-card','trix-double-eligible','trix-double-pick-mark','trix-double-turn-chip','pendingDoubles'])assert.ok(html.includes(token),token);
+          assert.doesNotMatch(html,/<script\\s+[^>]*src=/);
+          console.log('Verified direct-card Trix HTML',process.env.GITHUB_SHA);
+          NODE
+      - name: Publish NEW isolated preview without changing owner-approved preview or homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-direct-card-doubling-20261207.html"
+          printf '{"sourceSha":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/site/preview/trix-direct-card-doubling-20261207.meta.json"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/trix-direct-card-doubling-20261207.html preview/trix-direct-card-doubling-20261207.meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish isolated Trix direct-card doubling preview"
+            git push origin HEAD:gh-pages
+          else
+            echo "Exact Trix direct-card preview already present"
+          fi
+      - name: Upload actual self-contained HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: trix-direct-card-doubling-offline-html
+          path: dist/Fattet-L3bet.html
+          if-no-files-found: warn
+          retention-days: 30
