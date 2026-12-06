@@ -4251,3 +4251,140 @@ body[data-page="game"] .trix-sequence-hand .playing-card:disabled{
   transition:none!important;
  }
 }
+
+
+/* 2026-12-06 owner visual pass: a real four-pile Trix cascade.
+ * Layer rules: played cards occupy the top physical layer, while next-card
+ * vacancies peek from BEHIND. A lower vacancy exposes its bottom corner;
+ * an upper vacancy exposes its top corner. This avoids a fake/empty card
+ * covering the last genuinely played card.
+ * Paper finish uses only cheap CSS gradients; no image requests/animations. */
+body[data-page="game"] .trix-sequence-board{
+  max-width:412px;
+  padding-inline:10px;
+  border-radius:16px;
+  background:radial-gradient(ellipse at 50% 34%,#ffffff0d,#10352606 66%,transparent 100%);
+}
+body[data-page="game"] .trix-seq-lane{
+  border:1px solid #d1c99c22;
+  border-radius:13px;
+  padding:0 3px 5px;
+  background:linear-gradient(180deg,#071b153c,#06271e12 38%,#07261d22 100%);
+  box-shadow:inset 0 1px 0 #ffffff10;
+}
+body[data-page="game"] .trix-seq-lane-head>span{
+  background:radial-gradient(circle at 38% 28%,#3c6c53,#0c2821 72%);
+  border:1px solid #dbc59578;
+  box-shadow:inset 0 1px 0 #ffffff20,0 2px 5px #001b176b;
+}
+body[data-page="game"] .trix-seq-stack::before{
+  background:linear-gradient(90deg,transparent,#020d0a29 34%,#000e0962 50%,#04180c2e 75%,transparent);
+  border-radius:27px;
+}
+body[data-page="game"] .trix-seq-card.is-played{
+  z-index:calc(var(--trix-seq-slot) + 2);
+  border:1px solid #d8d4c9;
+  background:linear-gradient(148deg,#fffefa 0%,#fff 46%,#f8f5ed 86%,#eeeadf 100%);
+  box-shadow:inset 1px 1px 0 #ffffff,
+    inset -1px -1px 0 #d1c9bc80,
+    0 1px 0 #b8b5a8,0 3px 2px #0d211b52,0 6px 9px #04130eb3;
+}
+body[data-page="game"] .trix-seq-card.is-played::before{
+  content:"";
+  position:absolute;
+  inset:0 auto 0 0;
+  width:3px;
+  border-radius:5px 0 0 5px;
+  background:linear-gradient(90deg,#dbd5ca88,transparent);
+  pointer-events:none;
+}
+body[data-page="game"] .trix-seq-card.is-played::after{
+  border-color:#dfdcd45c;
+}
+body[data-page="game"] .trix-seq-card.is-anchor.is-played{
+  border-color:#d4bd7e;
+  box-shadow:inset 1px 1px 0 #ffffff,0 1px 0 #b4a480,
+    0 3px 3px #0d1c1869,0 6px 11px #04140bba;
+}
+body[data-page="game"] .trix-seq-card-index{
+  padding:1px 3px 1px 1px;
+  border-radius:3px;
+  color:inherit;
+}
+body[data-page="game"] .trix-seq-card-index strong{
+  font-family:Georgia,serif;
+  font-variant-numeric:lining-nums;
+}
+body[data-page="game"] .trix-seq-card>b.trix-seq-card-face{
+  text-shadow:0 1px 0 #fff8;
+}
+body[data-page="game"] .trix-seq-corner-rear{
+  position:absolute;
+  right:4px;
+  bottom:3px;
+  display:flex;
+  align-items:center;
+  gap:2px;
+  transform:rotate(180deg);
+  font:700 10px/1 Georgia,"Segoe UI Symbol",serif;
+  color:inherit;
+  opacity:.75;
+}
+body[data-page="game"] .trix-seq-corner-rear i{
+  font-style:normal;
+  font-size:10px;
+}
+body[data-page="game"] .trix-seq-card.is-target{
+  z-index:0;
+  opacity:1;
+  border:1px dashed #e5d19c;
+  background:linear-gradient(140deg,#25524572,#17463560);
+  color:#ffeac3;
+  box-shadow:inset 0 0 0 1px #ffeac323;
+}
+body[data-page="game"] .trix-seq-card.is-target.red{
+  color:#ffd9d6;
+}
+body[data-page="game"] .trix-seq-card.is-target>b.trix-seq-card-face{
+  opacity:.13;
+  text-shadow:none;
+}
+body[data-page="game"] .trix-seq-card.is-target[data-trix-seq-direction="down"] .trix-seq-card-index{
+  top:auto;
+  bottom:2px;
+}
+body[data-page="game"] .trix-seq-next-mark{
+  position:absolute;
+  top:2px;
+  right:3px;
+  display:grid;
+  place-items:center;
+  width:13px;
+  height:13px;
+  border-radius:50%;
+  color:#173329;
+  background:#f7d892;
+  font:800 13px/13px Arial,sans-serif;
+  box-shadow:0 1px 3px #062b2388;
+}
+body[data-page="game"] .trix-seq-card.is-target[data-trix-seq-direction="down"] .trix-seq-next-mark{
+  top:auto;
+  bottom:2px;
+}
+body[data-page="game"] .trix-seq-card.is-target[data-trix-seq-direction="start"] .trix-seq-next-mark{
+  top:3px;
+  right:3px;
+}
+@media(max-width:650px){
+ body[data-page="game"] .trix-sequence-board{padding-inline:3px}
+ body[data-page="game"] .trix-seq-lane{padding-inline:1px;border-radius:8px}
+ body[data-page="game"] .trix-seq-next-mark{width:12px;height:12px;font-size:12px}
+ body[data-page="game"] .trix-seq-corner-rear{font-size:9px;right:2px}
+ body[data-page="game"] .trix-seq-corner-rear i{font-size:9px}
+}
+@media(max-width:360px){
+ body[data-page="game"] .trix-sequence-board{padding-inline:0}
+ body[data-page="game"] .trix-seq-lane{padding-inline:0}
+ body[data-page="game"] .trix-seq-card-index{padding-right:0}
+ body[data-page="game"] .trix-seq-next-mark{right:2px}
+}
