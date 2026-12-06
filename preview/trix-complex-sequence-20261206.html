@@ -9977,10 +9977,10 @@ function card(c,opts={}){
 function tableHandAttrs(label='أوراقك، اسحب أفقيًا لاستعراض جميع الأوراق'){
  return `data-table-hand tabindex="0" role="region" aria-label="${esc(label)}"`;
 }
-function viewCards(cards){const order=data.profile.handOrder==='rank'?'rank':'suit';return [...cards].sort((a,b)=>order==='rank'?b.r-a.r||C.suits.indexOf(a.s)-C.suits.indexOf(b.s):C.suits.indexOf(a.s)-C.suits.indexOf(b.s)||b.r-a.r);}
+function viewCards(cards,s){const order=data.profile.handOrder==='rank'?'rank':'suit';const trixSequence=s?.kind==='trix'&&s.phase==='sequence';return [...cards].sort((a,b)=>order==='rank'?b.r-a.r||C.suits.indexOf(a.s)-C.suits.indexOf(b.s):C.suits.indexOf(a.s)-C.suits.indexOf(b.s)||(trixSequence?a.r-b.r:b.r-a.r));}
 function hand(s){
  const E=ENGINES[s.kind],legal=E?.legal?.(s,0)||[],legalSet=new Set(legal);
- const h=viewCards(s.hands?.[0]||[]);
+ const h=viewCards(s.hands?.[0]||[],s);
  const seq=s.kind==='trix'&&s.phase==='sequence';
  const suitSorted=data.profile.handOrder!=='rank';
  const playable=seq&&s.turn===0?legal.length:0;
