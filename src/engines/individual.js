@@ -16,7 +16,7 @@ function deal(s,rand){
  s.hands=Array.from({length:4},()=>[]);
  for(let i=0;i<4;i++)s.hands[(s.dealer+1+i)%4]=C.sort(deck.slice(i*13,i*13+13));
  s.trump=s.variant==='400'?'H':({S:'C',C:'S',H:'D',D:'H'}[s.revealed.s]);
- s.round++;s.trick=[];s.lastTrick=[];s.tricks=[0,0,0,0];s.bids=[null,null,null,null];s.phase='bid';s.turn=(s.dealer+1)%4;return s;
+ s.round++;s.trick=[];s.lastTrick=[];s.lastTrickWinner=null;s.tricks=[0,0,0,0];s.bids=[null,null,null,null];s.phase='bid';s.turn=(s.dealer+1)%4;return s;
 }
 // Reject forged or corrupted Syrian 41 and 400 sessions before the renderer/bot resumes.
 // Completed tricks are counted without retaining their cards in active hands.
@@ -200,7 +200,7 @@ function scoreRound(s){
  if(result.end){s.draw=result.draw;s.winners=result.winners;}
  return s;
 }
-function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
+function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=s.trick;s.lastTrickWinner=s.turn;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){
  if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');
  // Prepare the complete new round before advancing the dealer or mutating the saved state.
