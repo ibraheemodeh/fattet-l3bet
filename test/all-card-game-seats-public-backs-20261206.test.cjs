@@ -42,9 +42,9 @@ test('every catalog multiplayer card game (including Jackaroo) renders counts an
    assert.ok(h.document.querySelector('.basra-opponent [data-card-back-seat="1"]'));
   }else checkTable(h,s,id);
   visited.push(id);
+  assert.deepEqual(h.errors,[],id);
  }
  assert.ok(visited.length>=28,'entire catalog multiplayer card list must be exercised');
- assert.deepEqual(h.errors,[]);
 });
 
 test('count and opponent fan update from current hand state, never an initial 13-card constant',()=>{
@@ -56,11 +56,11 @@ test('count and opponent fan update from current hand state, never an initial 13
   const afterCount=h.eval('active.state.hands[1].length');
   const badge=h.document.querySelector('[data-card-hand-count-seat="1"]');
   const fan=h.document.querySelector('[data-card-back-seat="1"],[data-fan-seat="1"]');
-  assert.equal(+badge.getAttribute('data-card-hand-count'),after.hands[1].length,id);
+  assert.equal(+badge.getAttribute('data-card-hand-count'),afterCount,id);
   assert.equal(fan.querySelectorAll('.mobile-fan-card,.card-back-mini').length,
    Math.min(h.document.querySelector('.expanded-game')?18:13,afterCount),id);
+  assert.deepEqual(h.errors,[],id);
  }
- assert.deepEqual(h.errors,[]);
 });
 
 test('single-player solitaire and spider retain their genuine visible stock and face-down tableau, not fake opponents',()=>{
@@ -69,8 +69,8 @@ test('single-player solitaire and spider retain their genuine visible stock and 
   enter(h,id);
   assert.equal(h.document.querySelectorAll('[data-card-hand-count-seat],[data-card-back-seat]').length,0,id);
   assert.ok(h.document.querySelector('.card-back,.stock,.spider-scroll'),id+' must retain genuine stock/tableau backs');
+  assert.deepEqual(h.errors,[],id);
  }
- assert.deepEqual(h.errors,[]);
 });
 
 test('shared presentation is scoped to card tables, does not reveal opponent identities or private declarations',()=>{
