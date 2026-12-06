@@ -1,0 +1,46 @@
+name: Publish exact playing-card gallery
+on:
+  push:
+    branches:
+      - preview/card-gallery-20261206
+    paths:
+      - scripts/build-card-gallery.cjs
+      - .github/workflows/card-gallery-preview.yml
+permissions:
+  contents: write
+concurrency:
+  group: card-gallery-20261206
+  cancel-in-progress: false
+jobs:
+  gallery:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check gallery generator syntax
+        run: node --check scripts/build-card-gallery.cjs
+      - name: Render exact original SVGs from both project card decks
+        run: node scripts/build-card-gallery.cjs
+      - name: Check 52 + 52 actual images were embedded
+        run: |
+          node -e "const s=require('fs').readFileSync('dist/card-gallery.html','utf8');const m=(s.match(/data:image\/svg\+xml;base64,/g)||[]).length;if(m!==128)throw Error('Need 128 gallery images; got '+m);"
+      - name: Publish separate gallery, preserve game and other previews
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/card-gallery.html "$RUNNER_TEMP/site/preview/card-gallery-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/card-gallery-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish 52-card approved vs refined visual gallery"
+            git push origin HEAD:gh-pages
+          else
+            echo "Gallery already published"
+          fi
