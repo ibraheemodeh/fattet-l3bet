@@ -7,6 +7,7 @@ on:
       - 'src/styles.css'
       - 'test/card-table-final-polish-20261207.test.cjs'
       - 'test/trix-kingdom-auto-next-uat-20261207.test.cjs'
+      - 'test/last-public-trick-cards-20261207.test.cjs'
       - '.github/workflows/card-table-final-polish-preview-20261207.yml'
   workflow_dispatch:
 permissions:
