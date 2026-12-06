@@ -124,11 +124,28 @@ test('four-kingdom board stays left of the last real trick, responsive without m
  })()`);
  const area=h.document.querySelector('.table-area.has-last-trick.has-kingdom-results');
  assert.ok(area);
- assert.ok(area.querySelector('.last-trick-panel'));
- assert.ok(area.querySelector('.kingdom-results-panel'));
- assert.equal(area.querySelectorAll('[data-last-trick-card]').length,4);
- assert.match(css,/\.has-kingdom-results>\.kingdom-results-panel\s*\{[^}]*position:absolute;[^}]*top:10px;[^}]*left:/);
- assert.match(css,/\.has-kingdom-results>\.last-trick-panel\s*\{[^}]*right:/);
- assert.match(css,/@media\(max-width:650px\)[\s\S]*?\.has-kingdom-results/);
+ const pair=area.querySelector('[data-trix-summary-pair]');
+ assert.ok(pair,'scorecard and last trick must share one adjacent pair');
+ assert.equal(pair.children.length,2);
+ assert.ok(pair.children[0].classList.contains('kingdom-results-panel'),'result is on the LEFT');
+ assert.ok(pair.children[1].classList.contains('last-trick-panel'),'last trick is on the RIGHT');
+ assert.equal(pair.querySelectorAll('[data-last-trick-card]').length,4);
+ assert.equal(pair.querySelectorAll('[data-kingdom-number]').length,4);
+ assert.match(css,/\.has-kingdom-results>\.trix-summary-pair\s*\{[^}]*display:grid;[^}]*grid-template-columns:/);
+ assert.match(css,/\.trix-summary-pair>\.kingdom-results-panel,[\s\S]*?position:relative!important/);
+ assert.match(css,/@media\(max-width:650px\)[\s\S]*?\.trix-summary-pair/);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Trix score strip displays an empty last-trick placeholder until the first real trick without showing secret cards',()=>{
+ const h=start();
+ const pair=h.document.querySelector('[data-trix-summary-pair]');
+ assert.ok(pair);
+ assert.equal(pair.children.length,2);
+ assert.ok(pair.children[1].classList.contains('trix-empty-last-trick'));
+ assert.equal(pair.querySelectorAll('[data-last-trick-card]').length,0);
+ h.eval("active.state.pendingDoubles={H13:1};active.state.phase='double';active.state.closedDoubling=true;render()");
+ const hidden=h.document.querySelector('[data-trix-summary-pair]').outerHTML;
+ assert.doesNotMatch(hidden,/H13|data-doubled-card/);
  assert.deepEqual(h.errors,[]);
 });
