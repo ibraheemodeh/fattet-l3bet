@@ -254,10 +254,21 @@ def main():
               return {former,dealer:s.dealer,turn:s.turn,redeals:s.redeals,round:s.round};
             }""")
             saved=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            # Navigate to Home before the simulated HTML reload. The app now
+            # correctly restores the '#game' route automatically, so the old
+            # assumption that a Resume button must be visible after reload
+            # was wrong. Staying on #game may also advance a bot during the
+            # long image-backed HTML load and falsely change the saved snapshot.
+            page.evaluate("location.hash='#home'")
+            page.locator('body[data-page="home"]').wait_for(state='visible')
             page.set_content(html,wait_until='load')
+            assert page.locator('body').get_attribute('data-page')=='home'
+            loaded=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
+            assert saved==loaded,'Rotating-dealer state changed during HTML reload'
             page.locator('[data-action="resume"]').first.click()
+            page.evaluate("__qa.clearPending()")
             restored=page.evaluate("JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.state")
-            assert saved==restored,'Rotating-dealer save changed after reload'
+            assert saved==restored,'Rotating-dealer save changed after explicit Home resume'
             assert not errors,('400 redeal browser errors',redeal,errors)
             screenshot(page,'next-dealer-after-low-bids',390,844)
             page.close()
