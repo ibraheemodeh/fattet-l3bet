@@ -3707,3 +3707,22 @@ body[data-page="game"] .felt-table .trix-seat-doubles .trix-double-mark{
 @media(prefers-reduced-motion:reduce){
   body[data-page="game"] .playing-card.trix-card-doubled{animation:none !important}
 }
+
+
+/* Original lightweight court portraits: independent of third-party card imagery. */
+.playing-card.card-royal .royal-face.royal-portrait{background:#fff7e8;border:1px solid currentColor;overflow:hidden;display:block}
+.playing-card.card-royal .royal-face.royal-portrait:before,
+.playing-card.card-royal .royal-face.royal-portrait .royal-crown{display:none}
+.playing-card.card-royal .royal-portrait .royal-art{display:block;width:100%;height:100%;overflow:hidden}
+.playing-card.card-royal .royal-portrait .royal-suit{position:absolute;bottom:3%;right:6%;font:700 11px/1 Georgia,serif;text-shadow:0 1px #fff;z-index:2}
+.more-cards .playing-card.card-royal .royal-face.royal-portrait{background:#fff7e8}
+.more-cards .playing-card.card-royal .royal-portrait .royal-art{display:block}
+.more-cards .playing-card.card-royal .royal-portrait .royal-suit{display:block;font-size:9px}
+body[data-card-style=luxury] .playing-card.card-royal .royal-face.royal-portrait{background:#fff7e8}
+@media(max-width:650px){
+ .playing-card.card-royal>b{inset:17% 19%}
+ .playing-card.card-royal .royal-portrait .royal-suit{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="game"] .playing-card.trix-card-doubled{animation:none!important}
+}
