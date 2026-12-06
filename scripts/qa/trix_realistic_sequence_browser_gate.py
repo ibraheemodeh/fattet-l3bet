@@ -95,6 +95,16 @@ def main():
     board=geometry['board']
     assert board['left']>=table['left']-4 and board['right']<=table['right']+4, f'Board exceeds table width at {width}'
     assert board['top']>=table['top']-4 and board['bottom']<=table['bottom']+4, f'Board exceeds table height at {width}'
+    # Actual rank positions must be vertically separated, not collapsed by
+    # unsupported CSS arithmetic or overridden by mobile media rules.
+    h12=page.locator('[data-trix-seq-card="H12"]').bounding_box()
+    h11=page.locator('[data-trix-seq-card="H11"]').bounding_box()
+    h10=page.locator('[data-trix-seq-card="H10"]').bounding_box()
+    assert h12 and h11 and h10
+    assert h12['y']+5 < h11['y'] < h10['y']-5, (
+     f'Trix sequence cascade collapsed at {width}: '
+     f'{h12["y"]}, {h11["y"]}, {h10["y"]}'
+    )
     for card in geometry['cards']:
      assert card['width']>=35 and card['height']>=60, f'Unreadably small paper at {width}'
      assert card['left']>=table['left']-5 and card['right']<=table['right']+5, f'Card off table horizontally: {width}'
@@ -103,8 +113,7 @@ def main():
     report['pages'].append({'width':width,'height':height,'cards':len(geometry['cards'])})
     if width in (320,390,768,1366):
      page.screenshot(path=str(ARTIFACTS/f'{name}-{width}.png'),full_page=True)
-   saved=json.loads(page.evaluate('localStorage.getItem(arguments[0])' if False else
-     "key => localStorage.getItem(key)",KEY))
+   saved=json.loads(page.evaluate("key => localStorage.getItem(key)",KEY))
    assert saved['active']['state']['board']['H']=={'lo':9,'hi':13}
    page.reload(wait_until='domcontentloaded')
    assert page.locator('.trix-seq-lane').count()==4
