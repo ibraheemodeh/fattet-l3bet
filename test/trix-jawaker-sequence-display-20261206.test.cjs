@@ -76,6 +76,7 @@ test('the actual Trix Complex DOM uses responsive suit piles and legal hand high
  assert.ok(h.document.querySelector('[data-trix-seq-card="H10"][data-trix-seq-state="next"]'));
  assert.ok(h.document.querySelector('[data-trix-seq-card="H12"][data-trix-seq-state="next"]'));
  assert.equal(h.document.querySelectorAll('.trix-sequence-hand [data-trix-seq-playable]').length,3);
+ assert.deepEqual(Array.from(h.document.querySelectorAll('.trix-sequence-hand [data-card]'),el=>el.dataset.card),['S2','H10','H12','D11'],'Trix hand groups suits and sorts each ascending like the reference');
  assert.ok(h.document.querySelector('.trix-sequence-hand [data-card="S2"][disabled]'));
  assert.ok(h.document.querySelector('[data-trix-suit-start]'));
  assert.equal(h.document.querySelector('.sequence-board'),null,'do not reuse tiny Sevens tiles for Game04');
@@ -89,6 +90,7 @@ test('the selected clean cards, other games and private Trix doubles remain unaf
  assert.match(app,/function sequenceBoard\(s\)/,'Sevens retains its own existing board');
  assert.match(app,/function hand\(s\)/);
  assert.match(app,/new Set\(legal\)/,'use O(1) hand legality for responsive UI');
+ assert.match(app,/trixSequence\?a\.r-b\.r:b\.r-a\.r/,'Trix sequence chooses ascending per suit without altering other games');
  assert.match(css,/GAME04: J-anchored Trix piles/);
  assert.match(css,/\.felt-table\.wide-center/);
  assert.match(css,/\.trix-sequence-hand \.playing-card\[data-trix-seq-playable\]/);
