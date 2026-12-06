@@ -16,7 +16,9 @@ const names=['أنت','عمر','ليان','سامي'],name=p=>names[p];
 const shared={C,esc,name};
 const drawBoard=vm.runInNewContext(bodyOf('function trixSequenceBoard(s){','\nfunction sequenceBoard(s)')+'\ntrixSequenceBoard;',shared);
 const drawCard=vm.runInNewContext(bodyOf('function card(c,opts={})','\nfunction tableHandAttrs(')+'\ncard;',shared);
-const drawCount=vm.runInNewContext(bodyOf('function trixSeatHandBadge(s,p){','\nfunction player(s,p)')+'\ntrixSeatHandBadge;',shared);
+// This standalone preview evaluates the production functions in an isolated VM.
+// Include publicHand because the shared badge calls it after the cross-game UI update.
+const drawCount=vm.runInNewContext(bodyOf('function publicHand(s,p){','\nfunction player(s,p)')+'\ntrixSeatHandBadge;',shared);
 const drawFans=vm.runInNewContext(bodyOf('function mobileOpponentFans(s){','\nfunction tableCards(s)')+'\nmobileOpponentFans;',shared);
 const drawDoubles=vm.runInNewContext(bodyOf('function trixSeatDoubles(s,p){','\nfunction tarneebRoundHud(s)')+'\ntrixSeatDoubles;',{...shared,card:drawCard});
 const stages=[
