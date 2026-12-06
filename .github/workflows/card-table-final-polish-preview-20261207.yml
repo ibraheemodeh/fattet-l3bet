@@ -40,7 +40,7 @@ jobs:
           node - <<'NODE'
           const fs=require('node:fs'),assert=require('node:assert/strict');
           const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
-          for(const token of ['data-trix-kingdom-results','data-kingdom-number','has-kingdom-results','data-last-trick-panel','data-last-trick-card','data-result-outcome','result-eyebrow','result-round-detail','trix-double-pick-mark','last-trick-winning-seat','owner polish: compact markers'])assert.ok(html.includes(token),token);
+          for(const token of ['data-score-layout="wide-adjacent-v2"','data-trix-kingdom-results','data-kingdom-number','has-kingdom-results','data-last-trick-panel','data-last-trick-card','data-result-outcome','result-eyebrow','result-round-detail','trix-double-pick-mark','last-trick-winning-seat','owner polish: compact markers'])assert.ok(html.includes(token),token);
           assert.doesNotMatch(html,/<script\s+[^>]*src=/);
           console.log('Validated compact visual UAT source '+process.env.GITHUB_SHA);
           NODE
@@ -51,11 +51,13 @@ jobs:
           git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
           mkdir -p "$RUNNER_TEMP/site/preview"
           cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.html"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-complex-partner-scoreboard-v2-20261207.html"
           printf '{"sourceSha":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.meta.json"
+          cp "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.meta.json" "$RUNNER_TEMP/site/preview/trix-complex-partner-scoreboard-v2-20261207.meta.json"
           cd "$RUNNER_TEMP/site"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/card-table-polish-uat-20261207.html preview/card-table-polish-uat-20261207.meta.json
+          git add preview/card-table-polish-uat-20261207.html preview/card-table-polish-uat-20261207.meta.json preview/trix-complex-partner-scoreboard-v2-20261207.html preview/trix-complex-partner-scoreboard-v2-20261207.meta.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish isolated compact shared card-table preview"
             git push origin HEAD:gh-pages
