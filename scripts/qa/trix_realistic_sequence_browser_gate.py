@@ -60,6 +60,7 @@ def main():
      };
      state.finished=[];
      state.trick=[];
+     state.hands=state.hands.map((hand,i)=>hand.slice(0,[10,10,10,9][i]));
      localStorage.setItem(key,JSON.stringify(data));
    }""",KEY)
    page.reload(wait_until='domcontentloaded')
@@ -68,6 +69,12 @@ def main():
    assert page.locator('.trix-sequence-board').count()==1, 'Trix board not restored'
    assert page.locator('.trix-seq-lane').count()==4
    assert page.locator('.trix-seq-card.is-played').count()==13
+   assert page.locator('[data-trix-hand-count-seat]').count()==4
+   assert page.locator('[data-fan-seat]').count()==3
+   for seat,count in enumerate([10,10,10,9]):
+    assert page.locator(f'[data-trix-hand-count-seat="{seat}"]').get_attribute('data-trix-hand-count')==str(count)
+   for seat,count in [(1,10),(2,10),(3,9)]:
+    assert page.locator(f'[data-fan-seat="{seat}"] .mobile-fan-card').count()==count
    assert page.locator('.trix-seq-card.is-target').count()==0
    assert page.locator('.trix-sequence-heading, .trix-seq-lane-head').count()==0
    assert page.locator('.trix-seq-next-mark').count()==0
@@ -112,6 +119,16 @@ def main():
      f'Trix sequence cascade collapsed at {width}: '
      f'{h12["y"]}, {h11["y"]}, {h10["y"]}'
     )
+    # Opponent backs must be visible on desktop AND phone, with accurate
+    # seat-local public hand counts.
+    for seat in [1,2,3]:
+     display=page.locator(f'[data-fan-seat="{seat}"]').evaluate("(e) => getComputedStyle(e).display")
+     assert display!='none',f'Opponent card backs hidden at {width}, seat {seat}'
+     first=page.locator(f'[data-fan-seat="{seat}"] .mobile-fan-card').first.bounding_box()
+     assert first and first['width']>=25 and first['height']>=42,f'Back card invisible at {width}, seat {seat}'
+    for seat in [0,1,2,3]:
+     badge=page.locator(f'[data-trix-hand-count-seat="{seat}"]')
+     assert badge.is_visible(),f'Seat count hidden at {width}, seat {seat}'
     for card in geometry['cards']:
      assert card['width']>=35 and card['height']>=60, f'Unreadably small paper at {width}'
      assert card['left']>=table['left']-5 and card['right']<=table['right']+5, f'Card off table horizontally: {width}'
@@ -126,13 +143,43 @@ def main():
    page.reload(wait_until='domcontentloaded')
    assert page.locator('.trix-seq-lane').count()==4
    report['state_persists']=True
+   # In closed doubling, an incomplete announcement is SECRET. No seat may
+   # show the pending card identity until the phase is over.
+   page.evaluate("""key => {
+     const d=JSON.parse(localStorage.getItem(key));
+     const s=d.active.state;
+     s.phase='double';s.contract='complex';s.closedDoubling=true;
+     s.pendingDoubles={H13:2};s.doubles={};
+     localStorage.setItem(key,JSON.stringify(d));
+   }""",KEY)
+   page.reload(wait_until='domcontentloaded')
+   assert page.locator('.trix-seat-doubles [data-doubled-card]').count()==0, 'Secret doubles revealed prematurely'
+   page.evaluate("""key => {
+     const d=JSON.parse(localStorage.getItem(key));
+     const s=d.active.state;
+     s.phase='play';s.contract='complex';
+     s.pendingDoubles={C12:0};
+     s.doubles={H13:2,D12:1,S12:3};
+     localStorage.setItem(key,JSON.stringify(d));
+   }""",KEY)
+   page.reload(wait_until='domcontentloaded')
+   for card,seat in [('H13',2),('D12',1),('S12',3)]:
+    target=page.locator(f'.felt-table>.player-{seat} .trix-seat-doubles [data-doubled-card="{card}"]')
+    assert target.count()==1, f'Public doubled card {card} missing at player {seat}'
+    assert target.is_visible(), f'Public doubled card {card} hidden at player {seat}'
+   assert page.locator('[data-doubled-card="C12"]').count()==0, 'Pending choice leaked'
+   page.screenshot(path=str(ARTIFACTS/f'{name}-doubles.png'),full_page=True)
+   report['doubles_seat_local']=True
    # The separate comparison gallery must be available instantly, without
    # playing through several contracts to reach the Trix sequence.
    gallery=ROOT/'dist'/'trix-layout-showcase.html'
    if gallery.is_file():
     page.goto(url.replace(HTML.name,gallery.name),wait_until='domcontentloaded')
-    assert page.locator('.visual-stage').count()==3
+    assert page.locator('.visual-stage').count()==4
     assert page.locator('.trix-seq-lane').count()==12
+    assert page.locator('[data-trix-hand-count-seat]').count()==16
+    assert page.locator('[data-fan-seat]').count()==12
+    assert page.locator('[data-doubled-card]').count()==3
     assert page.locator('.visual-stage h2, .visual-stage p, .visual-header').count()==0
     for gallery_width in (320,390,1366):
      page.set_viewport_size({'width':gallery_width,'height':844})
