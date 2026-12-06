@@ -504,6 +504,12 @@ function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة ل
  * Identical readable corner/large-center symbol language to owner-approved
  * clean playing cards; no image assets and no hidden-hand data read.
  */
+/* GAME04 plain real-table layout.
+ * No instructional headings, status labels, artificial card placeholders or
+ * plus markers are drawn over the felt. Only public played cards are rendered,
+ * as four ordinary overlapping paper stacks. Unstarted suits have a subtle
+ * felt-printed J/suit guide, not a fake card. The engine still owns legality.
+ */
 function trixSequenceBoard(s){
  const order=[14,13,12,11,10,9,8,7,6,5,4,3,2];
  let total=0;
@@ -511,42 +517,32 @@ function trixSequenceBoard(s){
   const bounds=s.board?.[suit]||null;
   const playedCount=bounds?bounds.hi-bounds.lo+1:0;
   total+=playedCount;
-  const next=bounds?[bounds.lo-1,bounds.hi+1]:[11];
   const label=C.suitName[suit];
   const red=suit==='H'||suit==='D';
   const cards=order.map((rank,slot)=>{
-   const done=!!bounds&&rank>=bounds.lo&&rank<=bounds.hi;
-   const target=next.includes(rank)&&rank>=2&&rank<=14;
-   if(!done&&!target)return '';
+   if(!bounds||rank<bounds.lo||rank>bounds.hi)return '';
    const display=C.label({r:rank});
-   const desc=display+' '+label+(done?' على الطاولة':' — مكان الورقة التالية');
-   // Small, deterministic offsets produce a genuine hand-laid card cascade.
-   // No random draw or animation; stable after saves, rerenders, and reloads.
-   const shift=((rank*7+suitIndex*3)%7-3)*0.7;
-   const tilt=((rank*5+suitIndex*3)%9-4)*0.27;
-   return '<span class="trix-seq-card '+(done?'is-played':'is-target')+
+   const shift=((rank*7+suitIndex*3)%7-3)*0.6;
+   const tilt=((rank*5+suitIndex*3)%9-4)*0.2;
+   return '<span class="trix-seq-card is-played'+
       (rank===11?' is-anchor':'')+(red?' red':'')+'" '+
       'data-trix-seq-card="'+suit+rank+'" data-trix-seq-rank="'+rank+'" '+
-      'data-trix-seq-state="'+(done?'played':'next')+'" '+
-      'data-trix-seq-direction="'+(rank===11?'start':rank>11?'up':'down')+'" '+
+      'data-trix-seq-state="played" '+
       'style="--trix-seq-slot:'+slot+';--trix-seq-shift:'+shift+
-      'px;--trix-seq-tilt:'+tilt+'deg" role="listitem" aria-label="'+desc+'">'+
+      'px;--trix-seq-tilt:'+tilt+'deg" role="listitem" aria-label="'+display+' '+label+' على الطاولة">'+
       '<span class="trix-seq-card-index"><strong>'+display+'</strong>'+
       '<i aria-hidden="true">'+C.symbol[suit]+'</i></span>'+
       '<b class="trix-seq-card-face" aria-hidden="true">'+C.symbol[suit]+'</b>'+
-      (done?'<span class="trix-seq-corner-rear" aria-hidden="true">'+display+'<i>'+C.symbol[suit]+'</i></span>':
-        '<span class="trix-seq-next-mark" aria-hidden="true">+</span>')+
-      '</span>';
+      '<span class="trix-seq-corner-rear" aria-hidden="true">'+display+
+      '<i>'+C.symbol[suit]+'</i></span></span>';
   }).join('');
+  const empty=playedCount?'':'<span class="trix-seq-empty'+(red?' red':'')+
+    '" aria-hidden="true">J<i>'+C.symbol[suit]+'</i></span>';
   return '<div class="trix-seq-lane'+(red?' is-red':'')+
-    '" data-trix-seq-suit="'+suit+'" role="group" aria-label="'+label+'، '+playedCount+' من 13">'+
-    '<div class="trix-seq-lane-head"><span aria-hidden="true">'+C.symbol[suit]+'</span>'+
-    '<small>'+playedCount+'/13</small></div>'+
-    '<div class="trix-seq-stack" role="list" aria-label="تسلسل '+label+'">'+cards+'</div></div>';
+    '" data-trix-seq-suit="'+suit+'" role="group" aria-label="'+label+'، '+playedCount+' ورقة على الطاولة">'+
+    '<div class="trix-seq-stack" role="list" aria-label="سلسلة '+label+'">'+empty+cards+'</div></div>';
  }).join('');
  return '<div class="trix-sequence-board" role="region" aria-label="ترتيب أوراق تركس على الطاولة" data-trix-seq-total="'+total+'">'+
-  '<div class="trix-sequence-heading"><strong>تركس · ترتيب الأوراق</strong>'+
-  '<span>تبدأ كل سلسلة بالشب J وتتوسّع صعودًا ونزولًا</span></div>'+
   '<div class="trix-seq-lanes" dir="ltr">'+lanes+'</div></div>';
 }
 
