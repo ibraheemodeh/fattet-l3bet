@@ -12091,14 +12091,14 @@ function trixKingdomResults(s){
  }).join('');
  return '<aside class="kingdom-results-panel" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
   '" role="group" aria-label="نتيجة الممالك الأربع وأصحابها">'+
-  '<header><div class="kingdom-headline"><span class="kingdom-headline-symbol" aria-hidden="true">◆</span><strong>سجل الممالك</strong></div><small class="kingdom-current-number">مملكة '+s.kingdom+' / ٤</small></header>'+
+  '<header><div class="kingdom-headline"><span class="kingdom-headline-symbol" aria-hidden="true">◆</span><strong>لوحة النتائج</strong></div><small class="kingdom-current-number">مملكة '+s.kingdom+' / ٤</small></header>'+
   '<div class="kingdom-totals" role="group" aria-label="مجموع النقاط">'+totals+'</div>'+
   '<ol class="kingdom-result-list">'+rows+'</ol></aside>';
 }
 function tableCards(s){
  const last=lastTrickPanel(s),kingdom=trixKingdomResults(s);
  const summary=kingdom?
-  '<div class="trix-summary-pair" data-trix-summary-pair>'+kingdom+
+  '<div class="trix-summary-pair" data-trix-summary-pair data-score-layout="wide-adjacent-v2">'+kingdom+
    (last||'<div class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمّة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></div>')+
    '</div>':last;
  return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${kingdom?' has-kingdom-results':''}">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${summary}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
