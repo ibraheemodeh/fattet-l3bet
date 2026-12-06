@@ -5015,3 +5015,342 @@ body[data-page="game"] .expanded-game>.last-trick-panel+.more-felt{
     flex-basis:49px;
   }
 }
+
+
+/* 2026-12-07 owner polish: compact markers above cards, not over rank, suit
+   or neighbouring cards. Applies to all Trix card-doubling tables and Bent. */
+body[data-page="game"] .playing-card.trix-card-doubled{
+  border-color:#65baf1!important;
+  outline:1px solid #90dfff!important;
+  outline-offset:1px;
+  box-shadow:0 0 0 2px #52bcff55,0 0 9px #368dff88!important;
+}
+body[data-page="game"] .playing-card.trix-card-doubled>.trix-double-mark,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card>.trix-double-pick-mark,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card>.trix-double-pick-mark{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:-13px!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:6;
+  width:22px!important;
+  min-width:22px!important;
+  height:15px!important;
+  min-height:15px!important;
+  padding:0 2px!important;
+  border:1px solid #e9faff!important;
+  border-radius:5px!important;
+  background:#1476ba!important;
+  color:#fff!important;
+  box-shadow:0 1px 3px #0b456077!important;
+  font:800 10px/1 Tahoma,"Segoe UI",sans-serif!important;
+  animation:none!important;
+  pointer-events:none;
+}
+body[data-page="game"] .hand:has(>.playing-card.trix-card-doubled),
+body[data-page="game"] .hand.trix-doubling-hand{
+  padding-top:33px!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible{
+  box-shadow:0 0 0 2px #72ddff67,0 0 8px #168dff77!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked{
+  box-shadow:0 0 0 3px #52c7ff99,0 0 10px #168dff99!important;
+  transform:translateY(-9px)!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:not(:disabled):hover,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:focus-visible{
+  transform:translateY(-11px)!important;
+}
+body[data-page="game"] .expanded-game .penalty-doubling-hand{
+  padding-top:26px!important;
+  row-gap:18px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles{
+  gap:5px;
+  max-width:min(174px,58vw);
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+  transform:none!important;
+  box-shadow:0 0 0 1px #4caeff55!important;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>.trix-double-mark{
+  top:-12px!important;
+  width:19px!important;
+  min-width:19px!important;
+  height:13px!important;
+  min-height:13px!important;
+  font-size:9px!important;
+}
+body[data-page="game"] .expanded-game .card-seat-doubles>.playing-card>.trix-double-mark{
+  top:-10px!important;
+  width:18px!important;
+  min-width:18px!important;
+  height:12px!important;
+  min-height:12px!important;
+  font-size:8px!important;
+}
+
+/* 2026-12-07: miniature diamond of played cards, physically mapped by seat.
+   Reduce oversized number markings without removing card identity. */
+body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+  padding-top:222px!important;
+}
+body[data-page="game"] .last-trick-panel{
+  width:183px;
+  max-width:calc(100vw - 24px);
+  border:1px solid #cfbf9d;
+  border-radius:12px;
+  background:#faf7ef;
+  color:#23463e;
+  padding:7px 9px 8px;
+  gap:4px;
+  box-shadow:0 3px 11px #182e2319;
+}
+body[data-page="game"] .last-trick-title{
+  gap:5px;
+  font:700 10px/1.3 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .last-trick-title>strong{
+  white-space:nowrap;
+}
+body[data-page="game"] .last-trick-winner{
+  display:block;
+  min-width:0;
+  max-width:104px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#176d4a;
+  font-size:9px;
+}
+body[data-page="game"] .last-trick-panel .last-trick-cards{
+  grid-template-rows:repeat(3,55px);
+  height:165px;
+  gap:0 1px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play{
+  width:48px;
+  gap:2px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+  width:34px!important;
+  min-width:34px!important;
+  height:45px!important;
+  min-height:45px!important;
+  flex:0 0 45px;
+  border-radius:4px;
+  box-shadow:none!important;
+  transform:none!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .card-corner{
+  top:2px!important;
+  left:3px!important;
+  font-size:10px!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .card-corner i{
+  font-size:8px!important;
+  margin-top:1px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .clean-card-center{
+  font-size:17px!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>small{
+  font-size:8px;
+  line-height:10px;
+  min-height:10px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card>.trix-double-mark{
+  top:-8px!important;
+  width:16px!important;
+  min-width:16px!important;
+  height:11px!important;
+  min-height:11px!important;
+  font-size:8px!important;
+}
+body[data-page="game"] .last-trick-winning-seat>.playing-card{
+  outline:2px solid #2a9d6d!important;
+  outline-offset:1px;
+}
+body[data-page="game"] .expanded-game>.last-trick-panel{
+  margin:0 0 11px auto!important;
+}
+@media(max-width:650px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+    padding-top:215px!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick>.last-trick-panel{
+    top:8px;
+    right:10px;
+  }
+  body[data-page="game"] .last-trick-panel{
+    width:177px;
+    padding:7px 8px;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles{
+    gap:3px;
+    max-width:min(140px,55vw);
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .last-trick-panel{width:174px}
+  body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+    width:33px!important;
+    min-width:33px!important;
+    height:44px!important;
+    min-height:44px!important;
+    flex-basis:44px;
+  }
+}
+
+/* Unified round/game results: preserve all existing score calculations,
+   game-specific decisions, and accessible next-round actions. */
+body[data-page="game"] .result-panel{
+  --result-accent:#306a56;
+  box-sizing:border-box;
+  width:min(520px,calc(100% - 22px));
+  min-width:0;
+  max-width:calc(100% - 22px);
+  max-height:min(80vh,690px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:22px clamp(14px,3vw,28px);
+  border:1px solid #d6d9c9;
+  border-top:4px solid var(--result-accent);
+  border-radius:18px;
+  background:#fffdf8;
+  color:#213d32;
+  box-shadow:0 17px 45px #071d1940;
+  text-align:center;
+}
+body[data-page="game"] .result-panel[data-result-outcome="win"]{--result-accent:#198052}
+body[data-page="game"] .result-panel[data-result-outcome="loss"]{--result-accent:#a14a48}
+body[data-page="game"] .result-panel[data-result-outcome="draw"]{--result-accent:#bc8a33}
+body[data-page="game"] .result-panel[data-result-outcome="round"]{--result-accent:#35789b}
+body[data-page="game"] .result-panel .result-eyebrow{
+  display:block;
+  margin:0 auto 9px;
+  font:750 10px/1.5 Tahoma,"Segoe UI",sans-serif;
+  color:var(--result-accent);
+  letter-spacing:.02em;
+}
+body[data-page="game"] .result-panel .result-medal{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  margin:0 auto 9px;
+  border:1px solid color-mix(in srgb,var(--result-accent) 27%,#fff);
+  border-radius:50%;
+  background:color-mix(in srgb,var(--result-accent) 9%,#fff);
+  color:var(--result-accent);
+  font:32px/1 Georgia,serif;
+}
+body[data-page="game"] .result-panel h2{
+  font:800 clamp(17px,3.3vw,24px)/1.45 Tahoma,"Segoe UI",sans-serif;
+  margin:0 0 16px;
+  color:#173a2d;
+}
+body[data-page="game"] .result-panel .result-scores{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 auto 13px;
+  max-width:100%;
+}
+body[data-page="game"] .result-panel .result-scores>.score-team,
+body[data-page="game"] .result-panel .result-scores .individual-scores>span,
+body[data-page="game"] .result-panel .result-scores .game400-team-score{
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #e0e7de;
+  border-radius:12px;
+  background:#f4f8f3;
+  box-shadow:none;
+}
+body[data-page="game"] .result-panel .result-scores .individual-scores{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  flex:1 1 100%;
+  width:100%;
+  max-width:100%;
+}
+body[data-page="game"] .result-panel .result-scores .individual-scores>span{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:center;
+  overflow-wrap:anywhere;
+}
+body[data-page="game"] .result-panel .result-scores b,
+body[data-page="game"] .result-panel .result-scores strong{
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+body[data-page="game"] .result-panel .result-scores .score-team b{
+  display:block;
+  font-size:clamp(21px,4vw,29px);
+  font-weight:800;
+}
+body[data-page="game"] .result-panel .result-scores .score-divider{
+  align-self:center;
+  color:#688075;
+  font-size:21px;
+  font-weight:800;
+}
+body[data-page="game"] .result-panel .result-round-detail{
+  margin:11px 0;
+  padding:9px 11px;
+  border-radius:10px;
+  background:#f2f4ec;
+  color:#54675b;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+body[data-page="game"] .result-panel .dialog-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin-top:16px;
+}
+body[data-page="game"] .result-panel .dialog-actions button{
+  min-width:140px;
+  min-height:44px;
+  flex:1 1 150px;
+  margin:0;
+  border-radius:10px;
+}
+@media(max-width:650px){
+  body[data-page="game"] .result-panel{
+    padding:16px 12px;
+    max-height:74vh;
+  }
+  body[data-page="game"] .result-panel .result-scores .game400-team-totals{
+    width:100%;
+    gap:7px;
+  }
+  body[data-page="game"] .result-panel .result-scores .individual-scores>span{
+    padding:8px 6px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card.trix-card-doubled,
+  body[data-page="game"] .playing-card.trix-double-eligible,
+  body[data-page="game"] .playing-card.card-double-eligible{
+    animation:none!important;
+  }
+}
