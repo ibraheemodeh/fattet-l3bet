@@ -40,7 +40,7 @@ test('Jawaker Trix sequences require J first, then exactly adjacent ranks to A o
 test('Trix piles show four distinct suit columns with central J and adjoining targets',()=>{
  const html=renderBoard({phase:'sequence',board:{H:{lo:10,hi:12},S:{lo:11,hi:11}},kind:'trix'});
  assert.match(html,/class="trix-sequence-board"/);
- assert.equal((html.match(/class="trix-seq-lane/g)||[]).length,8,'four lane and four lane-head class occurrences');
+ assert.equal((html.match(/class="trix-seq-lane(?: is-red)?"/g)||[]).length,4,'exactly four suit lanes');
  for(const suit of C.suits)assert.match(html,new RegExp('data-trix-seq-suit="'+suit+'"'));
  for(const rank of [10,11,12])assert.match(html,new RegExp('data-trix-seq-card="H'+rank+'"[^>]*data-trix-seq-state="played"'));
  for(const rank of [9,13])assert.match(html,new RegExp('data-trix-seq-card="H'+rank+'"[^>]*data-trix-seq-state="next"'));
