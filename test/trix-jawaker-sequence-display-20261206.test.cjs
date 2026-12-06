@@ -131,3 +131,35 @@ test('realistic vertical pile geometry holds full 13-card span on small phones',
  assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
  assert.doesNotMatch(css,/trix-seq-card[^\n]*animation:\s*.*infinite/);
 });
+
+
+test('physical Trix layout keeps vacant next slots behind played cards in both directions',()=>{
+ const board=renderBoard({kind:'trix',phase:'sequence',board:{
+  H:{lo:10,hi:12},S:{lo:11,hi:11}
+ }});
+ for(const [id,direction,state] of [['H9','down','next'],['H13','up','next'],
+  ['H10','down','played'],['H11','start','played'],['H12','up','played']]){
+  assert.match(board,new RegExp('data-trix-seq-card="'+id+'"[^>]*data-trix-seq-state="'+state+'"[^>]*data-trix-seq-direction="'+direction+'"'));
+ }
+ assert.equal((board.match(/class="trix-seq-next-mark"/g)||[]).length,6,
+  'only adjacent legal vacancies get a + marker, not playable physical cards');
+ assert.equal((board.match(/class="trix-seq-corner-rear"/g)||[]).length,4,
+  'only played cards get a mirrored rank and suit');
+ assert.match(css,/\.trix-seq-card\.is-played\s*\{\s*z-index:calc\(var\(--trix-seq-slot\) \+ 2\)/);
+ assert.match(css,/\.trix-seq-card\.is-target\s*\{\s*z-index:0/);
+ assert.match(css,/\.is-target\[data-trix-seq-direction="down"\] \.trix-seq-card-index/);
+ assert.match(css,/\.trix-seq-next-mark/);
+ assert.match(css,/\.trix-seq-corner-rear/);
+});
+
+test('Trix layout changes are visual only and full public sequence remains deterministic',()=>{
+ const state={kind:'trix',phase:'sequence',board:{D:{lo:2,hi:14},S:{lo:11,hi:11}}};
+ const a=renderBoard(state),b=renderBoard(state);
+ assert.equal(a,b,'stable pile placement across rerenders and reloads');
+ assert.match(a,/data-trix-seq-total="14"/);
+ assert.equal((a.match(/data-trix-seq-state="played"/g)||[]).length,14);
+ assert.doesNotMatch(a,/data-trix-seq-card="D15"|data-trix-seq-card="D1"/);
+ assert.doesNotMatch(a,/pendingDoubles|s\.hands\[|private/);
+ assert.match(css,/@media\(max-width:360px\)/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+});
