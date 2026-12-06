@@ -1,0 +1,65 @@
+name: Publish classic CC0 card deck owner preview
+on:
+  push:
+    branches:
+      - feature/classic-standard-deck-cc0-20261206
+    paths:
+      - .github/workflows/classic-deck-preview.yml
+      - scripts/fetch-classic-cards.cjs
+permissions:
+  contents: write
+concurrency:
+  group: classic-cc0-deck-preview
+  cancel-in-progress: false
+jobs:
+  import-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Download pinned public-domain standard 52-card deck
+        run: node scripts/fetch-classic-cards.cjs
+      - name: Save complete deck in feature branch for offline/desktop gameplay
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/cards
+          if ! git diff --cached --quiet; then
+            git commit -m "Vendor complete CC0 classic SVG playing-card set"
+            git push origin HEAD:feature/classic-standard-deck-cc0-20261206
+          fi
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Check renderer syntax
+        run: |
+          node --check src/app.js
+          node --check scripts/bundle.cjs
+      - name: Build standalone, offline HTML (including all 52 card images)
+        run: npm run build:web
+      - name: Focused card-display and doubling regressions
+        run: |
+          node --test test/card-room-visual-upgrade.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
+      - name: Publish independent preview without overwriting live homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/classic-deck-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/classic-deck-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish classic English-pattern deck preview"
+            git push origin HEAD:gh-pages
+          else
+            echo "Preview already published identically"
+          fi
