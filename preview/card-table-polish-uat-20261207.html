@@ -5359,6 +5359,17 @@ body[data-page="game"] .result-panel .dialog-actions button{
     animation:none!important;
   }
 }
+
+
+/* Keep raised, publicly doubled cards and their outside badges inside the
+   scrollable hand even on pointer hover or keyboard focus. */
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:translateY(-7px)!important;
+}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:translateY(-10px)!important;
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
