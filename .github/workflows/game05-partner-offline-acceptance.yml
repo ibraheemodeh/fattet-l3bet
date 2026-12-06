@@ -44,7 +44,9 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
       - name: Run 500 independent partnership matches and three result edge cases
         run: node --test test/game05-trix-complex-partner-500-seeded-independent-oracle.test.cjs
       - name: Run original app partner tie and win UI regressions
