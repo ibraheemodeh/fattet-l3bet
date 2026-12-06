@@ -464,8 +464,75 @@ function tableHandAttrs(label='أوراقك، اسحب أفقيًا لاستعر
  return `data-table-hand tabindex="0" role="region" aria-label="${esc(label)}"`;
 }
 function viewCards(cards){const order=data.profile.handOrder==='rank'?'rank':'suit';return [...cards].sort((a,b)=>order==='rank'?b.r-a.r||C.suits.indexOf(a.s)-C.suits.indexOf(b.s):C.suits.indexOf(a.s)-C.suits.indexOf(b.s)||b.r-a.r);}
-function hand(s){const E=ENGINES[s.kind],legal=E?.legal?.(s,0)||[],h=viewCards(s.hands?.[0]||[]);return `<div class="hand-label"><span>أوراقك <b>${h.length}</b></span><span>${s.turn===0&&['play','sequence'].includes(s.phase)?'اضغط ورقة مضيئة لتلعبها':'الأوراق محفوظة لك'}</span><button class="hand-sort" data-action="sort-hand" aria-label="ترتيب الأوراق" title="تغيير ترتيب أوراقك">⇅ ${data.profile.handOrder==='rank'?'حسب الرقم':'حسب النوع'}</button></div><div class="hand" ${tableHandAttrs()}>${h.map((c,i)=>card(c,{disabled:s.turn!==0||!legal.includes(c.id),dim:['play','sequence'].includes(s.phase)&&!legal.includes(c.id),hint:hint===c.id,doubled:trixIsPublicDouble(s,c),attr:`data-card="${c.id}"${trixIsPublicDouble(s,c)?' data-trix-doubled-hand="'+c.id+'"':''}`,style:`--angle:${(i-(h.length-1)/2)*1.4}deg;--lift:${Math.abs(i-(h.length-1)/2)*2}px;z-index:${i+1}`})).join('')}</div>`;}
-function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة لعبت</span></div>`;if(s.kind==='individual'&&s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">طلبات فردية · الطرنيب ${C.symbol[s.trump]}</span><h2>${s.turn===0?'كم لمة بتقدر تجيب لحالك؟':esc(name(s.turn))+' يختار طلبه'}</h2><p>الحد الأدنى لمجموع الطلبات ${Individual.minTotal(s)}${s.variant==='syrian'?' · الورقة المكشوفة '+C.label(s.revealed)+' '+C.symbol[s.revealed.s]:''}</p>${s.redeals?`<small>أعيد التوزيع ${s.redeals} مرة لأن الطلبات قليلة</small>`:''}${s.turn===0?`<div class="bid-options">${Array.from({length:14-Individual.minBid(s,0)},(_,i)=>i+Individual.minBid(s,0)).map(n=>`<button data-individual-bid="${n}">${n}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">المزايدة</span><h2>${s.bidder===null?'مين بيفتح الطلب؟':esc(name(s.bidder))+' طلب '+s.bid+' لمات'}</h2><p>${s.turn===0?'اختر عدد اللمات مباشرة من ٧ إلى ١٣، و١٣ كبّوت':'بانتظار '+esc(name(s.turn))}</p>${s.auction?.length?`<div class="tarneeb-auction-log" role="log" aria-label="سجل المزايدة">${s.auction.map(x=>`<span>${esc(name(x.p))}: ${x.bid===null?'باس':'طلب '+x.bid}</span>`).join('')}</div>`:''}${s.turn===0?`<div class="bid-options tarneeb-bid-options">${Array.from({length:7},(_,i)=>i+7).map(n=>`<button data-bid="${n}" aria-label="طلب ${n} لمات${n===13?'، كبّوت':''}" title="${n===13?'كبّوت — ':''}طلب ${n} لمات" ${n<=s.bid?'disabled':''}><strong>${n}</strong><small>${n===13?'كبّوت':'لمّات'}</small></button>`).join('')}</div><button class="ghost light" data-action="bid-pass">باس</button>`:''}</div>`;}else if(s.phase==='trump'){out=`<div class="center-panel"><h2>${s.turn===0?'اختار الطرنيب':esc(name(s.turn))+' يختار الطرنيب'}</h2>${s.turn===0?`<div class="suit-options">${C.suits.map(su=>`<button data-trump="${su}" class="${['H','D'].includes(su)?'red':''}">${C.symbol[su]}<small>${C.suitName[su]}</small></button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='contract'){out=`<div class="center-panel"><span class="eyebrow">المملكة ${s.kingdom} من ٤</span><h2>${s.turn===0?'شو طلبتك؟':esc(name(s.turn))+' يختار الطلبة'}</h2>${s.turn===0?`<div class="contract-options">${s.remaining.map(c=>`<button class="ghost light" data-contract="${c}">${Trix.labels[c]}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='double'){out=`<div class="center-panel"><h2>${s.turn===0?'بدك تدبّل؟':esc(name(s.turn))+' يراجع التدبيل'}</h2>${s.turn===0?`<p>اختار الأوراق اللي بدك تضاعفها، أو كمّل بدون تدبيل.</p><div class="double-options">${Trix.eligible(s,0).map(c=>`<label><input type="checkbox" name="double-card" value="${c.id}">${C.label(c)} ${C.symbol[c.s]}</label>`).join('')}</div><button class="primary" data-action="double">كمّل</button>`:''}</div>`;}else if(s.phase==='sequence'){out=sequenceBoard(s);}else if(s.trick?.length){out=`<div class="trick-cards">${s.trick.map(x=>`<div class="trick-pos trick-${x.p}">${card(x.card,{disabled:true,doubled:trixIsPublicDouble(s,x.card),attr:trixIsPublicDouble(s,x.card)?'data-trix-doubled-played="'+x.card.id+'"':''})}<span>${esc(name(x.p))}</span></div>`).join('')}</div>`;}return out;}
+function hand(s){
+ const E=ENGINES[s.kind],legal=E?.legal?.(s,0)||[],legalSet=new Set(legal);
+ const h=viewCards(s.hands?.[0]||[]);
+ const seq=s.kind==='trix'&&s.phase==='sequence';
+ const suitSorted=data.profile.handOrder!=='rank';
+ const playable=seq&&s.turn===0?legal.length:0;
+ const message=seq?(s.turn===0?(playable?'الورق المضيء فقط قابل للتركيب ('+playable+')':'لا توجد ورقة قانونية — اختر باس'):'بانتظار دورك، الأوراق غير المتاحة معتمة'):
+   s.turn===0&&['play','sequence'].includes(s.phase)?'اضغط ورقة مضيئة لتلعبها':'الأوراق محفوظة لك';
+ const cards=h.map((c,i)=>{
+  const canPlay=legalSet.has(c.id);
+  const doubled=trixIsPublicDouble(s,c);
+  const firstSuit=seq&&suitSorted&&(i===0||h[i-1].s!==c.s);
+  const attr='data-card="'+c.id+'"'+
+   (doubled?' data-trix-doubled-hand="'+c.id+'"':'')+
+   (seq&&s.turn===0&&canPlay?' data-trix-seq-playable="'+c.id+'"':'')+
+   (firstSuit?' data-trix-suit-start="'+c.s+'"':'');
+  return card(c,{disabled:s.turn!==0||!canPlay,
+    dim:['play','sequence'].includes(s.phase)&&!canPlay,
+    hint:hint===c.id,doubled,attr,
+    style:'--angle:'+((i-(h.length-1)/2)*1.4)+'deg;--lift:'+Math.abs(i-(h.length-1)/2)*2+'px;z-index:'+(i+1)});
+ }).join('');
+ return '<div class="hand-label"><span>أوراقك <b>'+h.length+'</b></span>'+
+  '<span>'+message+'</span>'+
+  '<button class="hand-sort" data-action="sort-hand" aria-label="ترتيب الأوراق" title="تغيير ترتيب أوراقك">⇅ '+
+  (data.profile.handOrder==='rank'?'حسب الرقم':'حسب النوع')+'</button></div>'+
+  '<div class="hand'+(seq?' trix-sequence-hand':'')+'" '+tableHandAttrs()+'>'+cards+'</div>';
+}
+
+function trickCenter(s){let out=`<div class="table-watermark">♠<span>فتة لعبت</span></div>`;if(s.kind==='individual'&&s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">طلبات فردية · الطرنيب ${C.symbol[s.trump]}</span><h2>${s.turn===0?'كم لمة بتقدر تجيب لحالك؟':esc(name(s.turn))+' يختار طلبه'}</h2><p>الحد الأدنى لمجموع الطلبات ${Individual.minTotal(s)}${s.variant==='syrian'?' · الورقة المكشوفة '+C.label(s.revealed)+' '+C.symbol[s.revealed.s]:''}</p>${s.redeals?`<small>أعيد التوزيع ${s.redeals} مرة لأن الطلبات قليلة</small>`:''}${s.turn===0?`<div class="bid-options">${Array.from({length:14-Individual.minBid(s,0)},(_,i)=>i+Individual.minBid(s,0)).map(n=>`<button data-individual-bid="${n}">${n}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='bid'){out=`<div class="center-panel"><span class="eyebrow">المزايدة</span><h2>${s.bidder===null?'مين بيفتح الطلب؟':esc(name(s.bidder))+' طلب '+s.bid+' لمات'}</h2><p>${s.turn===0?'اختر عدد اللمات مباشرة من ٧ إلى ١٣، و١٣ كبّوت':'بانتظار '+esc(name(s.turn))}</p>${s.auction?.length?`<div class="tarneeb-auction-log" role="log" aria-label="سجل المزايدة">${s.auction.map(x=>`<span>${esc(name(x.p))}: ${x.bid===null?'باس':'طلب '+x.bid}</span>`).join('')}</div>`:''}${s.turn===0?`<div class="bid-options tarneeb-bid-options">${Array.from({length:7},(_,i)=>i+7).map(n=>`<button data-bid="${n}" aria-label="طلب ${n} لمات${n===13?'، كبّوت':''}" title="${n===13?'كبّوت — ':''}طلب ${n} لمات" ${n<=s.bid?'disabled':''}><strong>${n}</strong><small>${n===13?'كبّوت':'لمّات'}</small></button>`).join('')}</div><button class="ghost light" data-action="bid-pass">باس</button>`:''}</div>`;}else if(s.phase==='trump'){out=`<div class="center-panel"><h2>${s.turn===0?'اختار الطرنيب':esc(name(s.turn))+' يختار الطرنيب'}</h2>${s.turn===0?`<div class="suit-options">${C.suits.map(su=>`<button data-trump="${su}" class="${['H','D'].includes(su)?'red':''}">${C.symbol[su]}<small>${C.suitName[su]}</small></button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='contract'){out=`<div class="center-panel"><span class="eyebrow">المملكة ${s.kingdom} من ٤</span><h2>${s.turn===0?'شو طلبتك؟':esc(name(s.turn))+' يختار الطلبة'}</h2>${s.turn===0?`<div class="contract-options">${s.remaining.map(c=>`<button class="ghost light" data-contract="${c}">${Trix.labels[c]}</button>`).join('')}</div>`:''}</div>`;}else if(s.phase==='double'){out=`<div class="center-panel"><h2>${s.turn===0?'بدك تدبّل؟':esc(name(s.turn))+' يراجع التدبيل'}</h2>${s.turn===0?`<p>اختار الأوراق اللي بدك تضاعفها، أو كمّل بدون تدبيل.</p><div class="double-options">${Trix.eligible(s,0).map(c=>`<label><input type="checkbox" name="double-card" value="${c.id}">${C.label(c)} ${C.symbol[c.s]}</label>`).join('')}</div><button class="primary" data-action="double">كمّل</button>`:''}</div>`;}else if(s.phase==='sequence'){out=s.kind==='trix'?trixSequenceBoard(s):sequenceBoard(s);}else if(s.trick?.length){out=`<div class="trick-cards">${s.trick.map(x=>`<div class="trick-pos trick-${x.p}">${card(x.card,{disabled:true,doubled:trixIsPublicDouble(s,x.card),attr:trixIsPublicDouble(s,x.card)?'data-trix-doubled-played="'+x.card.id+'"':''})}<span>${esc(name(x.p))}</span></div>`).join('')}</div>`;}return out;}
+/* Jawaker-compatible Trix pile presentation, *separate* from Sevens.
+ * J opens a suit, Q/K/A grow above it and 10..2 grow below it. This is
+ * display-only, generated solely from the public s.board bounds; no card
+ * from an opponent's hidden hand is ever exposed.
+ */
+function trixSequenceBoard(s){
+ const order=[14,13,12,11,10,9,8,7,6,5,4,3,2];
+ let total=0;
+ const lanes=C.suits.map(suit=>{
+  const bounds=s.board?.[suit]||null;
+  const playedCount=bounds?bounds.hi-bounds.lo+1:0;
+  total+=playedCount;
+  const next=bounds?[bounds.lo-1,bounds.hi+1]:[11];
+  const label=C.suitName[suit];
+  const red=suit==='H'||suit==='D';
+  const cards=order.map((rank,slot)=>{
+   const done=!!bounds&&rank>=bounds.lo&&rank<=bounds.hi;
+   const target=next.includes(rank)&&rank>=2&&rank<=14;
+   if(!done&&!target)return '';
+   const display=C.label({r:rank});
+   const desc=display+' '+label+(done?' على الطاولة':' — الموضع التالي');
+   return '<span class="trix-seq-card '+(done?'is-played':'is-target')+
+      (rank===11?' is-anchor':'')+(red?' red':'')+'" '+
+      'data-trix-seq-card="'+suit+rank+'" data-trix-seq-rank="'+rank+'" '+
+      'data-trix-seq-state="'+(done?'played':'next')+'" '+
+      'style="--trix-seq-slot:'+slot+'" role="listitem" aria-label="'+desc+'">'+
+      '<strong>'+display+'</strong><b aria-hidden="true">'+C.symbol[suit]+'</b></span>';
+  }).join('');
+  return '<div class="trix-seq-lane'+(red?' is-red':'')+
+    '" data-trix-seq-suit="'+suit+'" role="group" aria-label="'+label+'، '+playedCount+' من 13">'+
+    '<div class="trix-seq-lane-head"><span aria-hidden="true">'+C.symbol[suit]+'</span>'+
+    '<small>'+playedCount+'/13</small></div>'+
+    '<div class="trix-seq-stack" role="list" aria-label="تسلسل '+label+'">'+cards+'</div></div>';
+ }).join('');
+ return '<div class="trix-sequence-board" role="region" aria-label="ترتيب أوراق تركس على الطاولة" data-trix-seq-total="'+total+'">'+
+  '<div class="trix-sequence-heading"><strong>تركس · ترتيب الأوراق</strong>'+
+  '<span>ابدأ بـ J، ثم Q K A للأعلى و10 إلى 2 للأسفل</span></div>'+
+  '<div class="trix-seq-lanes" dir="ltr">'+lanes+'</div></div>';
+}
+
 function sequenceBoard(s){return `<div class="sequence-board">${C.suits.map(su=>{const b=s.board[su];return `<div class="sequence-row"><span class="${su==='H'||su==='D'?'red':''}">${C.symbol[su]}</span><div>${Array.from({length:s.kind==='sevens'&&s.scores?8:13},(_,i)=>i+(s.kind==='sevens'&&s.scores?7:2)).map(r=>`<i class="sequence-cell ${b&&r>=b.lo&&r<=b.hi?'filled':''} ${['H','D'].includes(su)?'red':''}">${b&&r>=b.lo&&r<=b.hi?C.label({r}):'·'}</i>`).join('')}</div></div>`;}).join('')}</div>`;}
 function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?'دورك، خذ راحتك':esc(name(s.turn))+' يفكّر…';}
 function trixSeatDoubles(s,p){
