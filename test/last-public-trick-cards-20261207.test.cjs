@@ -47,8 +47,8 @@ for(const variant of trickVariants){
   assert.match(panel.textContent,/آخر لمّة/);
   assert.match(panel.textContent,/أخذها/);
   const cards=[...panel.querySelectorAll('[data-last-trick-card]')];
-  assert.deepEqual(cards.map(el=>el.getAttribute('data-last-trick-card')),played.map(x=>x.id));
-  assert.deepEqual(cards.map(el=>Number(el.getAttribute('data-last-trick-player'))),played.map(x=>x.p));
+  assert.deepEqual(cards.map(el=>el.getAttribute('data-last-trick-card')),Array.from(played,x=>x.id));
+  assert.deepEqual(cards.map(el=>Number(el.getAttribute('data-last-trick-player'))),Array.from(played,x=>x.p));
   assert.ok(cards.every(el=>el.disabled),'read-only played cards');
   assert.ok(cards.every(el=>el.classList.contains('clean-deck-card')),'use approved real card faces');
   for(const x of played){
