@@ -525,11 +525,7 @@ body[data-page=game] .solitaire-board .sol-pile .playing-card{position:absolute;
 .sol-race-done{border:1px solid #dae4d6;background:#f7f8f3;padding:14px;border-radius:12px;text-align:center;line-height:1.8}
 @media(max-width:650px){.sol-race-header{padding:12px;gap:9px}.sol-race-header h2{font-size:15px}.sol-race-header>.individual-scores{gap:6px}.sol-race-header>.individual-scores>span{padding:8px 7px;font-size:11px}.sol-race-header .sol-mode-note{font-size:11px}}
 
-/* Public Trix double declarations: readable at 320px without table/hand overflow. */
-.trix-double-announcements{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;max-width:calc(100% - 24px);margin:8px auto 0;padding:7px 10px;border:1px solid #c7b68166;border-radius:10px;background:#e8e3ce;color:#304c3b;font-size:12px;text-align:center;overflow-wrap:anywhere}
-.trix-double-announcements strong{font-size:11px;color:#34533b}
-.trix-double-announcements [data-doubled-card]{display:inline-block;padding:4px 7px;border-radius:7px;background:#fffaf0;border:1px solid #b7b197;unicode-bidi:isolate}
-@media(max-width:650px){.trix-double-announcements{gap:5px;padding:6px 7px;font-size:11px}}
+/* Trix public doubles: actual raised cards replace the former text announcement. */
 
 /* Game32 Ronda: put player capture/bonus totals in a separate accessible row.
    Previously this unstyled paragraph visually touched the bottom edge of felt. */
@@ -3558,4 +3554,156 @@ body[data-page="game"][data-active-game="400"] .game400-team-members b {
   body[data-page="game"][data-active-game="400"] .game-toolbar .game400-team-members b {
     font-size:10px;
   }
+}
+
+
+/* Owner-requested revealed doubling: glow belongs to the actual playing card.
+   Applies to both room themes and all Trix variants. A sealed declaration has
+   no .trix-card-doubled markup until the engine reveals it publicly. */
+body[data-page="game"] .playing-card.trix-card-doubled{
+  position:relative;
+  border:2px solid #68c8ff !important;
+  outline:1px solid #c4efff;
+  outline-offset:1px;
+  box-shadow:0 0 0 3px #439dff55,0 0 12px 3px #3da9ffb8,0 0 23px 5px #236dfc75,0 11px 20px #102e5999 !important;
+  animation:trix-card-blue-pulse 2s ease-in-out infinite;
+  z-index:65 !important;
+  isolation:isolate;
+}
+@keyframes trix-card-blue-pulse{
+  0%,100%{box-shadow:0 0 0 2px #58b9ff70,0 0 10px 2px #238aff9a,0 0 16px 4px #295afb55,0 8px 17px #0d28538a}
+  50%{box-shadow:0 0 0 4px #8ce3ffb8,0 0 17px 5px #3fbbffeb,0 0 29px 8px #397affaa,0 12px 22px #0b276299}
+}
+body[data-page="game"] .playing-card.trix-card-doubled .trix-double-mark{
+  position:absolute;
+  z-index:3;
+  top:-10px;
+  right:-9px;
+  display:grid;
+  place-items:center;
+  width:24px;
+  height:21px;
+  border-radius:12px;
+  border:1px solid #c0eeff;
+  background:linear-gradient(145deg,#0f8af1,#174bb2);
+  color:#fff;
+  box-shadow:0 0 9px 2px #31acff9c;
+  font:800 12px/1 Tahoma,'Segoe UI',sans-serif;
+  pointer-events:none;
+}
+body[data-page="game"] .hand:has(>.trix-card-doubled){padding-top:max(19px,1.2rem)}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:rotate(var(--angle,0deg)) translateY(calc(var(--lift,0px) - 13px)) !important;
+}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:rotate(var(--angle,0deg)) translateY(-25px) !important;
+}
+body[data-page="game"] .trick-pos>.playing-card.trix-card-doubled{
+  transform:translateY(-8px) !important;
+}
+/* Revealed Trix doubles belong to the declaring seat, not a player-zero row.
+   Absolute positioning keeps the normal avatar and score counter intact. */
+body[data-page="game"][data-active-game^="trix"] .felt-table>.player:has(>.trix-seat-doubles){
+  z-index:14;
+  overflow:visible;
+}
+body[data-page="game"] .felt-table>.player>.trix-seat-doubles{
+  position:absolute;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  width:max-content;
+  max-width:min(230px,70vw);
+  z-index:17;
+  pointer-events:none;
+  direction:ltr;
+  isolation:isolate;
+}
+body[data-page="game"] .felt-table>.player-0>.trix-seat-doubles{
+  left:50%;
+  bottom:calc(100% + 9px);
+  transform:translateX(-50%);
+}
+body[data-page="game"] .felt-table>.player-2>.trix-seat-doubles{
+  left:50%;
+  top:calc(100% + 9px);
+  transform:translateX(-50%);
+}
+body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles{
+  right:calc(100% + 8px);
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  grid-template-columns:repeat(2,42px);
+}
+body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{
+  left:calc(100% + 8px);
+  top:50%;
+  transform:translateY(-50%);
+  display:grid;
+  grid-template-columns:repeat(2,42px);
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+  box-sizing:border-box;
+  position:relative;
+  display:block;
+  flex:0 0 42px;
+  width:42px;
+  min-width:42px;
+  max-width:42px;
+  height:61px;
+  min-height:61px;
+  padding:4px;
+  border-radius:7px;
+  transform:translateY(-6px) !important;
+  pointer-events:none;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>b{font-size:23px}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner{
+  font-size:10px;
+  top:3px;left:4px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner i{font-size:9px}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .royal-face{border-width:1px}
+body[data-page="game"] .felt-table .trix-seat-doubles .trix-double-mark{
+  color:white;
+  top:-8px;
+  right:-7px;
+  width:20px;
+  height:18px;
+  font-size:11px;
+}
+@media(max-width:650px){
+  body[data-page="game"] .felt-table>.player>.trix-seat-doubles{
+    gap:4px;
+    max-width:min(198px,70vw);
+  }
+  body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles,
+  body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{
+    grid-template-columns:repeat(2,33px);
+    gap:4px;
+  }
+  body[data-page="game"] .felt-table>.player-1>.trix-seat-doubles{right:calc(100% + 5px)}
+  body[data-page="game"] .felt-table>.player-3>.trix-seat-doubles{left:calc(100% + 5px)}
+  body[data-page="game"] .felt-table>.player-0>.trix-seat-doubles{bottom:calc(100% + 6px)}
+  body[data-page="game"] .felt-table>.player-2>.trix-seat-doubles{top:calc(100% + 6px)}
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+    flex-basis:33px;
+    width:33px;min-width:33px;max-width:33px;
+    height:48px;min-height:48px;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>b{font-size:18px}
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card .card-corner{font-size:9px;top:2px;left:3px}
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+    transform:translateY(-11px) !important;
+  }
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+  body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+    transform:translateY(-19px) !important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card.trix-card-doubled{animation:none !important}
 }
