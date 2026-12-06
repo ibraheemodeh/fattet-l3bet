@@ -3593,11 +3593,11 @@ body[data-page="game"] .playing-card.trix-card-doubled .trix-double-mark{
 }
 body[data-page="game"] .hand:has(>.trix-card-doubled){padding-top:max(19px,1.2rem)}
 body[data-page="game"] .hand>.playing-card.trix-card-doubled{
-  transform:rotate(var(--angle,0deg)) translateY(calc(var(--lift,0px) - 13px)) !important;
+  transform:translateY(calc(var(--lift,0px) - 13px)) !important;
 }
 body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
 body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
-  transform:rotate(var(--angle,0deg)) translateY(-25px) !important;
+  transform:translateY(-25px) !important;
 }
 body[data-page="game"] .trick-pos>.playing-card.trix-card-doubled{
   transform:translateY(-8px) !important;
@@ -4540,12 +4540,12 @@ body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligib
   border-color:#e7faff !important;
   outline:3px solid #b6efff !important;
   box-shadow:0 0 0 4px #35b9ffab,0 0 20px 7px #147affdf !important;
-  transform:rotate(var(--angle,0deg)) translateY(-17px) !important;
+  transform:translateY(-17px) !important;
   animation:none;
 }
 body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
 body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible {
-  transform:rotate(var(--angle,0deg)) translateY(-20px) !important;
+  transform:translateY(-20px) !important;
 }
 @keyframes trix-double-eligible-pulse {
   0%,100%{box-shadow:0 0 0 2px #72ddff80,0 0 10px 3px #208bff8f}
