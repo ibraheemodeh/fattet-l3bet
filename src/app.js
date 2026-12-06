@@ -432,7 +432,19 @@ function player(s,p){
  const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${counter}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
-function card(c,opts={}){const red=c.s==='H'||c.s==='D'||c.s==='R';const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);return `<button class="playing-card ${face?'card-royal':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${C.label(c)} ${C.suitName[c.s]}" title="${C.label(c)} ${C.suitName[c.s]}" style="${opts.style||''}"><span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face" aria-hidden="true"><span class="royal-crown">♛</span><strong>${C.label(c)}</strong><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span></button>`;}
+function classicCourtSrc(c){
+ // All 12 portraits are local, CC0 art. Built single-file HTML sets this map
+ // to embedded data URLs; normal desktop/web uses the local SVG assets.
+ const id=c.id;
+ return globalThis.FattetCourtFaces?.[id]||('assets/classic-courts/'+id+'.svg');
+}
+function card(c,opts={}){
+ const red=c.s==='H'||c.s==='D'||c.s==='R';
+ const face=[11,12,13].includes(c.r)&&['H','D','C','S'].includes(c.s);
+ const illustrated=face&&data.profile.cardStyle==='classic';
+ const label=C.label(c)+' '+C.suitName[c.s];
+ return `<button class="playing-card ${face?'card-royal':''} ${illustrated?'card-classic-court':''} ${red?'red':''} ${opts.selected?'picked':''} ${opts.hint?'hinted':''} ${opts.dim?'dim':''}" ${opts.disabled?'disabled':''} ${opts.attr||''} aria-label="${label}" title="${label}" style="${opts.style||''}">${illustrated?`<img class="classic-court-image" src="${classicCourtSrc(c)}" alt="" aria-hidden="true" draggable="false">`:`<span class="card-corner">${C.label(c)}<i>${C.symbol[c.s]}</i></span><b>${face?`<span class="royal-face" aria-hidden="true"><span class="royal-crown">♛</span><strong>${C.label(c)}</strong><span class="royal-suit">${C.symbol[c.s]}</span></span>`:C.symbol[c.s]}</b><span class="card-corner bottom">${C.label(c)}<i>${C.symbol[c.s]}</i></span>`}</button>`;
+}
 function tableHandAttrs(label='أوراقك، اسحب أفقيًا لاستعراض جميع الأوراق'){
  return `data-table-hand tabindex="0" role="region" aria-label="${esc(label)}"`;
 }
