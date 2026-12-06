@@ -1,0 +1,54 @@
+name: All card games — player backs and exact remaining counts
+on:
+  push:
+    branches:
+      - feature/all-card-games-visible-hands-20261206
+    paths:
+      - .github/workflows/all-card-tables-hands-preview.yml
+      - src/app.js
+      - src/styles.css
+      - src/views/expanded.js
+      - test/all-card-game-seats-public-backs-20261206.test.cjs
+permissions:
+  contents: write
+concurrency:
+  group: all-card-visibility-owner-preview-20261206
+  cancel-in-progress: false
+jobs:
+  validate-and-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build real portable game
+        run: |
+          node --check src/app.js
+          node --check src/views/expanded.js
+          npm run build:web
+      - name: Check ALL multiplayer catalog card tables and private-hand safety
+        run: node --test test/all-card-game-seats-public-backs-20261206.test.cjs
+      - name: Check Game04 seat counts, doubles and unchanged Trix gameplay
+        run: |
+          node --test test/trix-seat-hands-counts-doubles-20261206.test.cjs test/trix-jawaker-sequence-display-20261206.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-sequence-oracle.test.cjs
+      - name: Save/reload across all 50 games
+        run: node --test test/all-50-dom-save-resume.test.cjs
+      - name: Publish all-card-visibility game without altering main
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/all-card-tables-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/all-card-tables-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish game with visible player backs and counts across all card tables"
+            git push origin HEAD:gh-pages
+          fi

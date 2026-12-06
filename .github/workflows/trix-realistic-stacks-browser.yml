@@ -1,0 +1,56 @@
+name: Game04 realistic Trix card piles — real browsers
+on:
+  push:
+    branches:
+      - feature/trix-realistic-card-stacks-20261206
+    paths:
+      - '.github/workflows/trix-realistic-stacks-browser.yml'
+      - 'scripts/qa/trix_realistic_sequence_browser_gate.py'
+      - 'src/app.js'
+      - 'src/styles.css'
+permissions:
+  contents: read
+concurrency:
+  group: trix-realistic-browser-20261206
+  cancel-in-progress: false
+jobs:
+  browser-geometry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned web runtime
+        run: npm ci --ignore-scripts
+      - name: Build owner preview HTML from this exact commit
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Playwright and test browser
+        shell: bash
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = "edge" ]; then
+            python -m playwright install --with-deps msedge
+          else
+            python -m playwright install --with-deps chromium
+          fi
+      - name: Render real suit piles on 13 screen sizes and check overflow, z-order, save
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/trix_realistic_sequence_browser_gate.py
+      - name: Keep screenshot evidence of mobile/desktop Trix stacks
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: realistic-trix-${{ matrix.browser }}-screenshots
+          path: qa-evidence/trix-realistic
+          if-no-files-found: warn

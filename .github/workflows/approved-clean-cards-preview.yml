@@ -1,0 +1,55 @@
+name: Owner approved — single clean card deck preview
+on:
+  push:
+    branches:
+      - feature/approved-clean-card-deck-20261206
+    paths:
+      - '.github/workflows/approved-clean-cards-preview.yml'
+      - 'src/**'
+      - 'test/card-room-visual-upgrade.test.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: approved-single-clean-deck-preview
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Verify obsolete card sets cannot render
+        run: |
+          node -e "const fs=require('fs');const a=fs.readFileSync('src/app.js','utf8');const b=fs.readFileSync('scripts/bundle.cjs','utf8');for(const old of ['royalCardArt','pipCardArt','classicDeckSrc','CLASSIC_CARDS','REFINED_CARDS'])if(a.includes(old)||b.includes(old))throw Error('Old deck still referenced: '+old);for(const folder of ['src/assets/cards','src/assets/cards-refined'])if(fs.existsSync(folder))throw Error('Obsolete card assets: '+folder);if(!a.includes('clean-deck-card')||!a.includes(\"cardStyle:'clean'\"))throw Error('New deck missing')"
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+      - name: Check app and bundler syntax
+        run: |
+          node --check src/app.js
+          node --check scripts/bundle.cjs
+      - name: Build standalone offline game
+        run: npm run build:web
+      - name: Verify every card, all four suits, doubled cards and mobile layout
+        run: |
+          node --test test/card-room-visual-upgrade.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
+      - name: Publish preview without changing main or existing homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/approved-clean-cards-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/approved-clean-cards-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish owner-approved single clean playing-card preview"
+            git push origin HEAD:gh-pages
+          else
+            echo "Exact preview already published"
+          fi

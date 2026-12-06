@@ -46,25 +46,25 @@ test('navigating and closing a stale tab preserves moves saved by another tab',(
 });
 
 
-test('premium options render and persisted preferences restore card style, scale and theme',()=>{
+test('approved single card style persists; old saved card styles migrate safely',()=>{
  const h=harness();h.click('[data-page="settings"]');
  const form=h.document.querySelector('#settings-form');
- assert.ok(form.querySelector('[name="cardStyle"]'));
- assert.ok(form.querySelector('[name="cardStyle"] option[value="luxury"]'));
+ assert.equal(form.querySelector('[name="cardStyle"]'),null,'obsolete deck selector is removed');
  assert.ok(form.querySelector('[name="largeCards"]'));
  assert.ok(form.querySelector('[name="theme"] option[value="royal"]'));
- // LinkeDOM does not implement native select/FormData state exactly like browsers.
- // Exercise persisted settings and final UI separately from the browser-only submit.
+ // Simulate a legacy saved luxury choice. UI must always render the approved
+ // clean cards, while unrelated theme/size settings remain user-controlled.
  h.eval("data.profile={...data.profile,cardStyle:'luxury',largeCards:true,theme:'royal'};save();render()");
- assert.equal(h.document.body.dataset.cardStyle,'luxury');
+ assert.equal(h.document.body.dataset.cardStyle,'clean');
  assert.equal(h.document.body.dataset.largeCards,'yes');
  assert.equal(h.document.body.dataset.theme,'royal');
  const restored=harness(h.storage);
- assert.equal(restored.document.body.dataset.cardStyle,'luxury');
+ assert.equal(restored.document.body.dataset.cardStyle,'clean');
  assert.equal(restored.document.body.dataset.largeCards,'yes');
+ assert.equal(restored.document.body.dataset.theme,'royal');
  restored.click('[data-launch="tarneeb"]');
  assert.ok(restored.document.querySelector('.felt-table'));
- assert.ok(restored.document.querySelector('.playing-card'));
+ assert.ok(restored.document.querySelector('.playing-card.clean-deck-card'));
 });
 
 test('playing cards have accessible names, readable labels and tooltip',()=>{
@@ -100,23 +100,19 @@ test('legal-card hint never changes the game state',()=>{
 });
 
 
-test('classic illustrated royal cards are local and accessible; luxury preserves decorative face',()=>{
+test('approved card ranks J/Q/K/A use only large suit symbols with accessible labels',()=>{
  const h=harness();
- const classic=h.eval('card({id:"S13",r:13,s:"S"})');
- assert.match(classic,/card-royal/);
- assert.match(classic,/card-classic-court/);
- assert.match(classic,/classic-court-image/);
- assert.match(classic,/assets\/classic-courts\/S13\.svg/);
- assert.match(classic,/aria-label=/);
- h.eval("data.profile.cardStyle='luxury'");
- const luxury=h.eval('card({id:"S13",r:13,s:"S"})');
- assert.match(luxury,/card-royal/);
- assert.match(luxury,/royal-face/);
- assert.doesNotMatch(luxury,/classic-court-image/);
+ for(const rank of [11,12,13,14]){
+  const html=h.eval('card({id:"S'+rank+'",r:'+rank+',s:"S"})');
+  assert.match(html,/clean-deck-card/);
+  assert.match(html,/clean-card-center/);
+  assert.match(html,/aria-label=/);
+  assert.doesNotMatch(html,/card-royal|royal-face|royal-portrait|card-pips|pip-art|<img/);
+ }
  const ordinary=h.eval('card({id:"S10",r:10,s:"S"})');
- assert.doesNotMatch(ordinary,/royal-face|classic-court-image/);
+ assert.match(ordinary,/clean-card-center/);
+ assert.doesNotMatch(ordinary,/royal-face|card-pips/);
 });
-
 
 test('phase 3: hand sorting only changes visual order and persists choice, never underlying cards',()=>{
  const h=harness();h.click('[data-launch="tarneeb"]');
