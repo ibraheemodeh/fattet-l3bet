@@ -4731,3 +4731,120 @@ body[data-page="game"] .expanded-game .more-cards>.playing-card.card-doubled{
 @media(prefers-reduced-motion:reduce){
   body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible{animation:none}
 }
+
+/* Previous completed trick gallery — public played cards only, no hidden
+   hands, no ghost placeholders and no instruction copy.
+   The compact component lives underneath the felt, never over seat labels. */
+body[data-page="game"] .last-trick-panel{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  width:max-content;
+  max-width:100%;
+  margin:10px 0 0 auto;
+  padding:9px 11px 10px;
+  border:1px solid #c4ad70;
+  border-radius:12px;
+  background:#f7f5ed;
+  color:#234c40;
+  box-shadow:none;
+  overflow:visible;
+}
+body[data-page="game"] .last-trick-title{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  font:700 12px/1.3 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .last-trick-winner{
+  font:600 11px/1.3 Tahoma,"Segoe UI",sans-serif;
+  color:#366c58;
+}
+body[data-page="game"] .last-trick-cards{
+  display:flex;
+  direction:ltr;
+  flex-wrap:nowrap;
+  align-items:flex-start;
+  justify-content:center;
+  gap:6px;
+}
+body[data-page="game"] .last-trick-play{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:3px;
+  width:43px;
+  min-width:43px;
+}
+body[data-page="game"] .last-trick-play>.playing-card{
+  box-sizing:border-box;
+  width:40px!important;
+  min-width:40px!important;
+  height:58px!important;
+  min-height:58px!important;
+  margin:0!important;
+  padding:0!important;
+  border-radius:5px;
+  opacity:1!important;
+  transform:none!important;
+  position:relative;
+  box-shadow:none!important;
+  cursor:default!important;
+  animation:none!important;
+}
+body[data-page="game"] .last-trick-play>.playing-card .card-corner{
+  top:3px;
+  left:4px;
+  right:auto;
+  font-size:11px;
+  line-height:1;
+}
+body[data-page="game"] .last-trick-play>.playing-card .card-corner i{
+  font-size:10px;
+}
+body[data-page="game"] .last-trick-play>.playing-card .clean-card-center{
+  font-size:24px;
+  margin:0;
+}
+body[data-page="game"] .last-trick-play>.playing-card .trix-double-mark{
+  top:-4px;
+  right:-6px;
+  min-width:17px;
+  padding:1px 3px;
+  font-size:9px;
+}
+body[data-page="game"] .last-trick-play>small{
+  display:block;
+  max-width:48px;
+  color:#31574f;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  font:700 9px/1.3 Tahoma,"Segoe UI",sans-serif;
+  text-align:center;
+}
+body[data-page="game"] .expanded-game>.last-trick-panel{
+  margin:10px 0 13px auto;
+}
+@media(max-width:650px){
+  body[data-page="game"] .last-trick-panel{
+    margin:9px auto;
+    padding:7px 9px;
+  }
+  body[data-page="game"] .last-trick-cards{gap:4px}
+  body[data-page="game"] .last-trick-play{width:41px;min-width:41px}
+  body[data-page="game"] .expanded-game>.last-trick-panel{
+    margin:9px auto 13px;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .last-trick-play{width:38px;min-width:38px}
+  body[data-page="game"] .last-trick-play>.playing-card{
+    width:37px!important;
+    min-width:37px!important;
+    height:55px!important;
+    min-height:55px!important;
+  }
+}
