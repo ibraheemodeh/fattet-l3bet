@@ -5,6 +5,8 @@ on:
     paths:
       - 'src/app.js'
       - 'src/styles.css'
+      - 'src/views/expanded.js'
+      - 'test/shared-card-table-doubling-owner-20261207.test.cjs'
       - 'test/trix-direct-hand-doubling-20261207.test.cjs'
       - '.github/workflows/trix-direct-card-doubling-preview-20261207.yml'
   workflow_dispatch:
@@ -25,7 +27,7 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Direct card-click doubling, secrecy, mark and seat status tests
-        run: node --test test/trix-direct-hand-doubling-20261207.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/game05-current-owner-card-table-20261206.test.cjs
+        run: node --test test/shared-card-table-doubling-owner-20261207.test.cjs test/trix-direct-hand-doubling-20261207.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/game05-current-owner-card-table-20261206.test.cjs
       - name: Build offline self-contained HTML
         run: |
           npm run build:web
