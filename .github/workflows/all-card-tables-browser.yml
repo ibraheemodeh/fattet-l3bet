@@ -1,0 +1,45 @@
+name: All card-table opponents — real Chromium visibility QA
+on:
+  push:
+    branches:
+      - feature/all-card-games-visible-hands-20261206
+    paths:
+      - .github/workflows/all-card-tables-browser.yml
+      - scripts/qa/all_card_tables_browser_gate.py
+      - src/app.js
+      - src/styles.css
+      - src/views/expanded.js
+permissions:
+  contents: read
+concurrency:
+  group: all-card-opponent-browser-20261206
+  cancel-in-progress: false
+jobs:
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build exact current game
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Chromium and Playwright
+        run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps chromium
+      - name: Test real back cards and counters across card game categories and 13 sizes
+        run: python scripts/qa/all_card_tables_browser_gate.py
+      - name: Upload screenshot and count evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: all-card-tables-real-browser-evidence
+          path: qa-evidence/all-card-seats
+          if-no-files-found: warn
