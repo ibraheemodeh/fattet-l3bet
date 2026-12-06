@@ -1,0 +1,79 @@
+name: Approved card tables - integrated privacy and browser acceptance
+on:
+  push:
+    branches:
+      - integration/approved-card-tables-20261206
+    paths:
+      - '.github/workflows/integrated-card-tables-acceptance.yml'
+      - 'src/**'
+      - 'scripts/**'
+      - 'test/**'
+  pull_request:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - '.github/workflows/integrated-card-tables-acceptance.yml'
+      - 'src/**'
+      - 'scripts/**'
+      - 'test/**'
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: |
+          node --check src/app.js
+          node --check src/views/expanded.js
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - name: Test owner-approved deck, counts, doubles, and 50-game save/resume
+        run: >-
+          node --test --test-concurrency=2
+          test/all-card-game-seats-public-backs-20261206.test.cjs
+          test/trix-seat-hands-counts-doubles-20261206.test.cjs
+          test/trix-doubling-public-dom-visibility.test.cjs
+          test/trix-jawaker-sequence-display-20261206.test.cjs
+          test/trix-complex-sequence-oracle.test.cjs
+          test/all-50-dom-save-resume.test.cjs
+          test/ui.test.cjs
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: |
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Verify real game hands, counts, privacy and Trix geometry
+        env:
+          QA_BROWSER: chromium
+        run: |
+          python scripts/qa/all_card_tables_browser_gate.py
+          python scripts/qa/trix_realistic_sequence_browser_gate.py
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: integrated-card-tables-browser-evidence
+          path: |
+            qa-evidence/all-card-seats
+            qa-evidence/trix-realistic
+          if-no-files-found: warn
