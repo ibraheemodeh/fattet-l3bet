@@ -1,0 +1,4 @@
+Publication refresh for the existing, standalone Trix direct-card doubling HTML preview.
+Game: preview/trix-direct-card-doubling-20261207.html
+HTML source SHA: 3f8adf3ac0de57452f79e94dbc78bd7e9262d691
+This marker adds no gameplay logic and does not change the homepage.
