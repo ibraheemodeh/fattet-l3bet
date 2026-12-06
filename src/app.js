@@ -522,8 +522,8 @@ function trixSequenceBoard(s){
    const desc=display+' '+label+(done?' على الطاولة':' — مكان الورقة التالية');
    // Small, deterministic offsets produce a genuine hand-laid card cascade.
    // No random draw or animation; stable after saves, rerenders, and reloads.
-   const shift=((rank*7+suitIndex*3)%5-2)*0.9;
-   const tilt=((rank*3+suitIndex*7)%5-2)*0.3;
+   const shift=((rank*7+suitIndex*3)%7-3)*0.7;
+   const tilt=((rank*5+suitIndex*3)%9-4)*0.27;
    return '<span class="trix-seq-card '+(done?'is-played':'is-target')+
       (rank===11?' is-anchor':'')+(red?' red':'')+'" '+
       'data-trix-seq-card="'+suit+rank+'" data-trix-seq-rank="'+rank+'" '+
@@ -533,6 +533,8 @@ function trixSequenceBoard(s){
       '<span class="trix-seq-card-index"><strong>'+display+'</strong>'+
       '<i aria-hidden="true">'+C.symbol[suit]+'</i></span>'+
       '<b class="trix-seq-card-face" aria-hidden="true">'+C.symbol[suit]+'</b>'+
+      (done?'<span class="trix-seq-corner-rear" aria-hidden="true">'+display+'<i>'+C.symbol[suit]+'</i></span>':
+        '<span class="trix-seq-next-mark" aria-hidden="true">+</span>')+
       '</span>';
   }).join('');
   return '<div class="trix-seq-lane'+(red?' is-red':'')+
