@@ -1,0 +1,66 @@
+name: Owner preview — Approved classic vs Heritage Ink
+on:
+  push:
+    branches:
+      - feature/approved-classic-refined-art-20261206
+    paths:
+      - .github/workflows/refined-card-art-preview.yml
+      - scripts/refine-classic-deck.cjs
+permissions:
+  contents: write
+concurrency:
+  group: heritage-ink-owner-preview
+  cancel-in-progress: false
+jobs:
+  build-test-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Generate refined drawings while preserving approved classics
+        run: node scripts/refine-classic-deck.cjs
+      - name: Commit offline SVG assets in feature branch
+        shell: bash
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/assets/cards-refined
+          if ! git diff --cached --quiet; then
+            git commit -m "Add complete Heritage Ink 52-card SVG variant"
+            git push origin HEAD:feature/approved-classic-refined-art-20261206
+          fi
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts
+      - name: Validate JavaScript syntax
+        run: |
+          node --check src/app.js
+          node --check scripts/refine-classic-deck.cjs
+          node --check scripts/bundle.cjs
+      - name: Build self-contained HTML with both 52-card decks
+        run: npm run build:web
+      - name: Verify both decks and Trix public doubling
+        run: |
+          node --test test/card-room-visual-upgrade.test.cjs test/refined-card-art.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
+      - name: Publish separate owner preview preserving the original game homepage
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/heritage-ink-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/heritage-ink-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish comparison: approved classic vs Heritage Ink"
+            git push origin HEAD:gh-pages
+          else
+            echo "Preview is already published with identical bytes"
+          fi
