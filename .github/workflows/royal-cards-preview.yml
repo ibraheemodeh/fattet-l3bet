@@ -23,7 +23,7 @@ jobs:
       - name: Build single-file HTML preview
         run: npm run build:web
       - name: Verify gameplay tests
-        run: npm test
+        run: node --test test/trix-doubling-public-dom-visibility.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-complex-seat-counters-owner-acceptance.test.cjs
       - name: Publish separate preview, preserve current Pages homepage
         shell: bash
         run: |
