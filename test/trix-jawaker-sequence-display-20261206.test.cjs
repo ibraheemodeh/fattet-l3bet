@@ -91,10 +91,43 @@ test('the selected clean cards, other games and private Trix doubles remain unaf
  assert.match(app,/function hand\(s\)/);
  assert.match(app,/new Set\(legal\)/,'use O(1) hand legality for responsive UI');
  assert.match(app,/trixSequence\?a\.r-b\.r:b\.r-a\.r/,'Trix sequence chooses ascending per suit without altering other games');
- assert.match(css,/GAME04: J-anchored Trix piles/);
+ assert.match(css,/Game04 physical card-laying table/);
  assert.match(css,/\.felt-table\.wide-center/);
  assert.match(css,/\.trix-sequence-hand \.playing-card\[data-trix-seq-playable\]/);
  assert.match(css,/@media\(max-width:360px\)/);
  assert.match(css,/ONE APPROVED DECK — 2026-12-06/);
  assert.doesNotMatch(app,/function royalCardArt|function pipCardArt|classicDeckSrc/);
+});
+
+
+test('cards are genuine layered paper faces, not tiny numbered table cells',()=>{
+ const s={kind:'trix',phase:'sequence',board:{H:{lo:9,hi:13},S:{lo:11,hi:11}}};
+ const board=renderBoard(s);
+ assert.match(board,/class="trix-seq-card-index"/);
+ assert.match(board,/class="trix-seq-card-face"/);
+ assert.match(board,/--trix-seq-shift:-?\d+(?:\.\d+)?px;--trix-seq-tilt:-?\d+(?:\.\d+)?deg/);
+ assert.match(board,/data-trix-seq-card="H11"[^>]*data-trix-seq-state="played"/);
+ assert.match(board,/data-trix-seq-card="H8"[^>]*data-trix-seq-state="next"/);
+ assert.match(board,/data-trix-seq-card="H14"[^>]*data-trix-seq-state="next"/);
+ assert.equal(board,renderBoard(s),'stable physical offsets across every rerender');
+ assert.ok(board.includes('<i aria-hidden="true">♥</i>'),'mini suit shown beside court rank');
+ assert.doesNotMatch(board,/<img\b|<canvas\b|pendingDoubles|s\.hands|data-private-card/);
+ assert.match(css,/\.trix-seq-card\s*\{/);
+ assert.match(css,/box-shadow:0 1px 0 #f6f6f2,0 2px 0 #adb8b4/);
+ assert.match(css,/transform:translateX\(calc\(-50% \+ var\(--trix-seq-shift/);
+ assert.match(css,/body\[data-page="game"\] \.trix-seq-card\.is-target/);
+});
+
+test('realistic vertical pile geometry holds full 13-card span on small phones',()=>{
+ // Max offset 12 × 15px + 67px card height = 247px, less than
+ // the 257px reserved for the 320-360px version of the stack.
+ assert.match(css,/@media\(max-width:360px\)\{/);
+ assert.match(css,/--trix-seq-step:15px/);
+ assert.match(css,/height:257px/);
+ assert.match(css,/height:67px/);
+ assert.match(css,/grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.felt-table\.wide-center\s*\{/);
+ assert.match(css,/min-height:472px!important/);
+ assert.match(css,/@media\(prefers-reduced-motion:reduce\)/);
+ assert.doesNotMatch(css,/trix-seq-card[^\n]*animation:\s*.*infinite/);
 });
