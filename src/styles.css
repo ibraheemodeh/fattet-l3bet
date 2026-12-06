@@ -4167,3 +4167,141 @@ body[data-page="game"] .trix-sequence-hand .playing-card:disabled{
     transition:none!important;
   }
 }
+
+
+/* Game04 complete table visibility, 2026-12-06:
+   Keep the now-approved flat paper piles while restoring the actual players'
+   face-down cards and hand counts at every size. Seat-local public doubles
+   use existing blue glow. Never render secret pending doubled identities. */
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player{
+  z-index:7;
+  overflow:visible;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+  display:inline-flex!important;
+  align-items:center;
+  gap:3px;
+  flex:0 0 auto;
+  box-sizing:border-box;
+  min-width:37px;
+  min-height:26px;
+  padding:4px 6px;
+  margin:0;
+  border:1px solid #ddcd9b9c;
+  border-radius:8px;
+  background:#1b4335;
+  color:#fff0bb;
+  font:800 14px/1.1 "Segoe UI",Tahoma,sans-serif;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+  display:inline!important;
+  margin:0!important;
+  color:inherit!important;
+  font:700 9px/1 Tahoma,sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.player-details>span{
+  display:block;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-premium-table .mobile-opponent-fan{
+  display:block;
+  position:absolute;
+  z-index:3;
+  overflow:visible;
+  pointer-events:none;
+  user-select:none;
+  opacity:.97;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan .mobile-fan-card{
+  position:absolute;
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:34px;
+  height:50px;
+  border:1px solid #bda98d;
+  border-radius:5px;
+  background:repeating-linear-gradient(45deg,#31546b 0px 3px,#29485e 3px 6px);
+  color:#e8dfc6;
+  box-shadow:none!important;
+  font:700 14px/1 Georgia,serif;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan .mobile-fan-card i{
+  display:block;
+  font:700 17px/1 Georgia,serif;
+  font-style:normal;
+  color:#e6d4a3;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2{
+  top:17px;
+  left:50%;
+  width:196px;
+  height:74px;
+  transform:translateX(-50%);
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2 .mobile-fan-card{
+  top:2px;
+  left:calc(50% + var(--fan-left) - 17px);
+  transform:rotate(var(--fan-angle));
+  transform-origin:50% 90%;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1,
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{
+  top:31%;
+  width:40px;
+  height:148px;
+  transform:none;
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1{right:7px;left:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{left:7px;right:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1 .mobile-fan-card,
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3 .mobile-fan-card{
+  top:calc(50% + var(--fan-top) - 25px);
+  height:48px;
+  width:31px;
+  transform:rotate(var(--fan-side-angle));
+}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1 .mobile-fan-card{right:0;left:auto}
+body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3 .mobile-fan-card{left:0;right:auto}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-doubles{
+  z-index:20;
+}
+body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-doubles .playing-card.trix-card-doubled{
+  opacity:1;
+  visibility:visible;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.player-details>span{
+    display:none;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+    min-height:23px;
+    min-width:30px;
+    padding:3px 4px;
+    font-size:12px;
+    gap:2px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+    font-size:8px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--2{
+    top:22px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1,
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{
+    top:32%;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count{
+    font-size:11px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .felt-table>.player>.trix-seat-hand-count>span{
+    font-size:7px;
+  }
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--1{right:3px}
+  body[data-page="game"][data-active-game="trix-complex"] .mobile-opponent-fan--3{left:3px}
+}
