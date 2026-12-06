@@ -101,9 +101,14 @@ def one_case(contract, card_id):
                 page.locator(f'[data-contract="{contract}"]').click()
                 s = state(page)
                 assert s['phase'] == 'double' and s['turn'] == 0
-                eligible = page.locator(f'[name="double-card"][value="{card_id}"]')
+                eligible = page.locator(f'[data-trix-double-card="{card_id}"]')
                 assert eligible.count() == 1
-                eligible.check()
+                assert eligible.get_attribute('aria-pressed') == 'false'
+                assert 'trix-double-eligible' in (eligible.get_attribute('class') or '')
+                assert eligible.evaluate('(el) => getComputedStyle(el).boxShadow') != 'none'
+                eligible.click()
+                assert page.locator('[data-trix-double-selected-count]').get_attribute('data-trix-double-selected-count') == '1'
+                assert eligible.get_attribute('aria-pressed') == 'true'
                 page.locator('[data-action="double"]').click()
                 s = state(page)
                 assert s['doubles'].get(card_id) == 0
@@ -113,7 +118,12 @@ def one_case(contract, card_id):
                 notice = page.locator(f'[data-doubled-card="{card_id}"]')
                 assert notice.count() == 1 and notice.is_visible(), (
                     'Open doubling missing from actual player-facing HTML')
-                assert 'التدبيل المعلن' in page.locator('.trix-double-announcements').inner_text()
+                owner_seat = page.locator(
+                    f'.felt-table>.player-0 [data-doubled-card="{card_id}"][data-double-owner="0"]')
+                assert owner_seat.count() == 1 and owner_seat.is_visible(), (
+                    'Open double must appear on the declaring player seat, not at table center')
+                assert page.locator('.trix-double-announcements').count() == 0, (
+                    'Old centralized doubling announcements must not reappear')
                 summary['public_before_play'] = True
                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                 page.reload(wait_until='domcontentloaded')

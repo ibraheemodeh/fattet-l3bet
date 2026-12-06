@@ -15,7 +15,7 @@ function deal(s,rand,dealer=s.dealer){
     if(!Number.isFinite(n)||n<0||n>=1)throw Error('نتيجة خلط الأوراق غير صالحة');
     return n;
   });
-  s.dealer=dealer;s.round++;s.hands=hands;s.trick=[];s.lastTrick=[];
+  s.dealer=dealer;s.round++;s.hands=hands;s.trick=[];s.lastTrick=[];s.lastTrickWinner=null;
   s.tricks=[0,0];s.personalTricks=[0,0,0,0];s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
   s.trump=null;s.phase='bid';s.turn=(s.dealer+1)%4;return s;
 }
@@ -31,7 +31,7 @@ function play(s,p,id){if(!legal(s,p).includes(id))throw Error('يجب اتباع
 // Stable public facade: scoring lives in its own Game01 module.
 const fullSweepPoints=Scoring.fullSweepPoints;
 function scoreRound(s){return Scoring.scoreRound(s);}
-function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
+function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.lastTrickWinner=s.turn;s.trick=[];if(s.hands.every(h=>!h.length))return scoreRound(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');return deal(s,rand,(s.dealer+1)%4);}
 function estimate(hand){let best={s:'S',value:0};for(const suit of C.suits){const h=hand.filter(c=>c.s===suit),honors=hand.filter(c=>c.r===14||c.r===13).length;const v=h.length+Math.max(0,h.filter(c=>c.r>=11).length-1)*.45+honors*.5;if(v>best.value)best={s:suit,value:v};}return {s:best.s,n:Math.max(6,Math.min(13,Math.floor(best.value+1.4)))};}
 function bot(s,rand){const p=s.turn;if(s.phase==='bid'){const e=estimate(s.hands[p]);return bid(s,p,e.n>s.bid?e.n:null,rand);}if(s.phase==='trump')return trump(s,p,estimate(s.hands[p]).s);if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,true,false,p).id);if(s.phase==='collect')return collect(s);return s;}
