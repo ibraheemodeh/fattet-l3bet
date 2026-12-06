@@ -4874,6 +4874,152 @@ body[data-page="game"] .expanded-game>.last-trick-panel{
     gap:3px;
   }
 }
+
+/* 2026-12-07: Owner requested last completed trick ABOVE and to the RIGHT of the lowered table.
+   Match the ACTIVE four-player trick positions exactly: self bottom (seat 0),
+   seat 1 right, partner seat 2 top, seat 3 left. Six-player Kout uses
+   the corresponding ring of six unique seats. The gallery never replaces
+   the active trick, overlays anyone's hand, or changes the game's scoring. */
+body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+  position:relative;
+  padding-top:250px!important; /* reserve ABOVE the lowered felt */
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-last-trick>.last-trick-panel{
+  position:absolute;
+  top:10px;
+  right:clamp(16px,4vw,52px);
+  left:auto;
+  z-index:2;
+  margin:0!important;
+}
+body[data-page="game"] .last-trick-panel{
+  width:203px;
+  min-width:0;
+  max-width:calc(100vw - 26px);
+  padding:8px 10px 9px;
+  gap:4px;
+  background:#f7f5ed;
+}
+body[data-page="game"] .last-trick-panel .last-trick-cards{
+  display:grid;
+  direction:ltr;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,62px);
+  gap:0 2px;
+  align-items:center;
+  justify-items:center;
+  width:100%;
+  height:186px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:2px;
+  width:53px;
+  min-width:0;
+  max-width:100%;
+  align-self:center;
+  justify-self:center;
+  margin:0!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+  width:38px!important;
+  min-width:38px!important;
+  height:50px!important;
+  min-height:50px!important;
+  flex:0 0 50px;
+  transform:none!important;
+  box-shadow:none!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play .clean-card-center{
+  font-size:22px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>small{
+  display:block;
+  width:100%;
+  max-width:none;
+  min-height:10px;
+  line-height:10px;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  font-size:9px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-winning-seat>small{
+  color:#126d48;
+  font-weight:900;
+}
+/* The compact past trick mirrors current .trick-0 .. .trick-3,
+   but never rotates or tilts the selected/doubled card. */
+body[data-page="game"] .last-trick-layout-4>.last-trick-seat-0{
+  grid-column:2;grid-row:3;
+}
+body[data-page="game"] .last-trick-layout-4>.last-trick-seat-1{
+  grid-column:3;grid-row:2;
+}
+body[data-page="game"] .last-trick-layout-4>.last-trick-seat-2{
+  grid-column:2;grid-row:1;
+}
+body[data-page="game"] .last-trick-layout-4>.last-trick-seat-3{
+  grid-column:1;grid-row:2;
+}
+/* In Kout6 the six seats form a miniature six-player ring. */
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-0{
+  grid-column:2;grid-row:3;
+}
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-1{
+  grid-column:3;grid-row:3;
+}
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-2{
+  grid-column:3;grid-row:1;
+}
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-3{
+  grid-column:2;grid-row:1;
+}
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-4{
+  grid-column:1;grid-row:1;
+}
+body[data-page="game"] .last-trick-layout-6>.last-trick-seat-5{
+  grid-column:1;grid-row:3;
+}
+/* Expanded Baloot, Bent and auction tables put the box BEFORE the felt,
+   which naturally moves the felt lower, without masking the seat chips. */
+body[data-page="game"] .expanded-game>.last-trick-panel{
+  position:relative;
+  margin:0 0 12px auto!important;
+}
+body[data-page="game"] .expanded-game>.last-trick-panel+.more-felt{
+  clear:both;
+}
+@media(max-width:650px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+    padding-top:247px!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick>.last-trick-panel{
+    top:8px;
+    right:12px;
+    left:auto;
+    margin:0!important;
+  }
+  body[data-page="game"] .expanded-game>.last-trick-panel{
+    margin:0 0 11px auto!important;
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .last-trick-panel{
+    width:193px;
+    padding:7px 8px 8px;
+  }
+  body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+    width:36px!important;
+    min-width:36px!important;
+    height:49px!important;
+    min-height:49px!important;
+    flex-basis:49px;
+  }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -6748,7 +6894,7 @@ function render(s,h){const {esc,name,card,E,selection,tableHandAttrs,seatCounter
  const own=(interactive=true)=>`<div class="hand-label">أوراقك${s.kind==='rummy'?' · اضغط لاختيار عدة أوراق':''}</div>${cards(s.hands?.[0],interactive,true)}`;
  let body='';
  if(['auction','baloot','penalties'].includes(s.kind)){
-  body=`<div class="more-felt">${s.offer?`<div class="offer-card"><span>المعروضة</span>${card(s.offer,{disabled:true})}</div>`:''}<div class="trick-row">${(s.trick||[]).map(x=>`<div>${card(x.card,{disabled:true})}<small>${esc(name(x.p))}</small></div>`).join('')||'<span class="felt-emblem">♠</span>'}</div><p>${s.mode?esc(({sun:'صن',hukm:'حكم',tito:'تيتو'})[s.mode]||s.mode):''} ${s.trump?'الطرنيب '+C.symbol[s.trump]:''}${s.bid?' · الطلب '+s.bid:''}${s.multiplier?' · المضاعفة '+s.multiplier:''}</p></div>${lastTrickPanel(s)}`;
+  body=`${lastTrickPanel(s)}<div class="more-felt">${s.offer?`<div class="offer-card"><span>المعروضة</span>${card(s.offer,{disabled:true})}</div>`:''}<div class="trick-row">${(s.trick||[]).map(x=>`<div>${card(x.card,{disabled:true})}<small>${esc(name(x.p))}</small></div>`).join('')||'<span class="felt-emblem">♠</span>'}</div><p>${s.mode?esc(({sun:'صن',hukm:'حكم',tito:'تيتو'})[s.mode]||s.mode):''} ${s.trump?'الطرنيب '+C.symbol[s.trump]:''}${s.bid?' · الطلب '+s.bid:''}${s.multiplier?' · المضاعفة '+s.multiplier:''}</p></div>`;
   if(s.kind==='penalties'&&s.turn===0){
    if(s.phase==='exchange')body+=`<p class="penalty-exchange-hint" role="note">اختار ثلاث أوراق من يدك ثم أكّد التبادل.</p>${btn('بادل الأوراق الثلاث','data-more-action="exchange"',sel.length!==3,'primary')}`;
    if(penaltyDoublePhase(s)){
@@ -10921,17 +11067,17 @@ function lastTrickPanel(s){
  const displayed=cards.map(x=>{
   const doubled=(s.kind==='trix'&&trixIsPublicDouble(s,x.card))||
    (s.kind==='penalties'&&s.variant==='bent'&&Object.hasOwn(s.doubles||{},x.card.id));
-  return '<div class="last-trick-play" data-last-trick-seat="'+x.p+'">'+
+  return '<div class="last-trick-play last-trick-seat-'+x.p+(s.lastTrickWinner===x.p?' last-trick-winning-seat':'')+'" data-last-trick-seat="'+x.p+'">'+
    card(x.card,{disabled:true,doubled,
     attr:'data-last-trick-card="'+x.card.id+'" data-last-trick-player="'+x.p+'"'})+
    '<small>'+esc(name(x.p))+'</small></div>';
  }).join('');
  return '<aside class="last-trick-panel" data-last-trick-panel role="group" aria-label="أوراق آخر لمة">'+
   '<div class="last-trick-title"><strong>آخر لمّة</strong>'+winner+'</div>'+
-  '<div class="last-trick-cards">'+displayed+'</div></aside>';
+  '<div class="last-trick-cards last-trick-layout-'+cards.length+'" data-last-trick-layout="'+cards.length+'">'+displayed+'</div></aside>';
 }
 
-function tableCards(s){return `<div class="table-area mobile-premium-table">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div>${lastTrickPanel(s)}</div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+function tableCards(s){const last=lastTrickPanel(s);return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${last}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
