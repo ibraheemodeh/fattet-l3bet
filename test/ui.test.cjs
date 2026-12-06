@@ -100,13 +100,21 @@ test('legal-card hint never changes the game state',()=>{
 });
 
 
-test('original royal cards render self-contained decorative faces with accessible labels',()=>{
+test('classic illustrated royal cards are local and accessible; luxury preserves decorative face',()=>{
  const h=harness();
- const html=h.eval('card({id:"S13",r:13,s:"S"})');
- assert.match(html,/card-royal/);assert.match(html,/royal-face/);
- assert.match(html,/aria-label=/);
+ const classic=h.eval('card({id:"S13",r:13,s:"S"})');
+ assert.match(classic,/card-royal/);
+ assert.match(classic,/card-classic-court/);
+ assert.match(classic,/classic-court-image/);
+ assert.match(classic,/assets\/classic-courts\/S13\.svg/);
+ assert.match(classic,/aria-label=/);
+ h.eval("data.profile.cardStyle='luxury'");
+ const luxury=h.eval('card({id:"S13",r:13,s:"S"})');
+ assert.match(luxury,/card-royal/);
+ assert.match(luxury,/royal-face/);
+ assert.doesNotMatch(luxury,/classic-court-image/);
  const ordinary=h.eval('card({id:"S10",r:10,s:"S"})');
- assert.doesNotMatch(ordinary,/royal-face/);
+ assert.doesNotMatch(ordinary,/royal-face|classic-court-image/);
 });
 
 
