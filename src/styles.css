@@ -3726,3 +3726,169 @@ body[data-card-style=luxury] .playing-card.card-royal .royal-face.royal-portrait
 @media(prefers-reduced-motion:reduce){
  body[data-page="game"] .playing-card.trix-card-doubled{animation:none!important}
 }
+
+
+/* Fattet L3bet 2026 card-room visual refresh — CSS-only geometry-safe skin.
+ * Keep PC layout, 320px scrolling, both room themes and declared-double glow. */
+body[data-page="game"] .mobile-premium-table {
+  --room-polish-gold:#dfbe7f;
+  --room-polish-deep:#13382d;
+  --room-polish-seam:#e8c99363;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table {
+  --room-polish-gold:#cad0c5;
+  --room-polish-deep:#17382d;
+  --room-polish-seam:#e0e8dc55;
+}
+/* The table material is layered woven felt over a dark wood and metallic rim.
+ * Geometry deliberately stays under the existing tested breakpoints. */
+body[data-page="game"] .mobile-premium-table .felt-table {
+  border-color:#796048;
+  background:
+    radial-gradient(ellipse at 49% 46%,transparent 0 19%,#d4b57c1d 19.4% 19.8%,transparent 20.2% 39%,#efd7a70e 39.4% 40%,transparent 40.5%),
+    repeating-linear-gradient(48deg,#f2e5c406 0 1px,#08251b09 1px 3px,transparent 3px 8px),
+    radial-gradient(ellipse at 48% 34%,#2c7b5d 0%,#1d5f4c 51%,#103c34 82%,#092a27 100%);
+  box-shadow:
+    inset 0 0 0 2px #ebce94,
+    inset 0 0 0 6px #3c3022,
+    inset 0 0 0 9px #8d744e,
+    inset 0 0 85px #071e1aa3,
+    0 4px 0 #32271e,0 13px 0 #241b17,
+    0 22px 40px #0005;
+}
+body[data-page="game"] .mobile-premium-table .felt-table::before {
+  border:1px dashed var(--room-polish-seam);
+  box-shadow:0 0 0 1px #16282039,inset 0 0 10px #09271c40;
+  pointer-events:none;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .felt-table {
+  border-color:#535a57;
+  background:
+    radial-gradient(ellipse at 49% 45%,transparent 0 20%,#d5e4d313 20.4% 20.8%,transparent 21.2%),
+    repeating-linear-gradient(42deg,#ffffff06 0 1px,#041e1708 1px 4px,transparent 4px 8px),
+    radial-gradient(ellipse at 45% 36%,#286950,#194a3b 70%,#0c2c27);
+  box-shadow:inset 0 0 0 2px #d5d9d0,inset 0 0 0 7px #37463f,
+    inset 0 0 75px #071d19ac,0 5px 0 #333d39,0 14px 28px #0a1d1b7a;
+}
+body[data-page="game"] .mobile-premium-table .player {
+  background:linear-gradient(155deg,#2c4438f7,#122921f2);
+  border-color:#ddc086a3;
+  box-shadow:inset 0 1px #ffffff19,0 6px 18px #061e1a8c;
+  text-shadow:0 1px 2px #0007;
+}
+body[data-page="game"] .mobile-premium-table .player .avatar {
+  background:radial-gradient(circle at 34% 26%,#f8dea0 0%,#c79d5b 37%,#694b35 95%);
+  border:2px solid #e8c987;
+  box-shadow:inset 0 1px 2px #fff7,0 3px 9px #0006;
+  color:#2a2017;
+}
+body[data-page="game"] .mobile-premium-table .player.current {
+  border-color:#ffe29b;
+  box-shadow:0 0 0 2px #ffe29b9e,0 0 19px #eac17472,
+    inset 0 1px #fff4,0 6px 18px #0005;
+}
+body[data-page="game"][data-room-theme="1"] .mobile-premium-table .player {
+  background:linear-gradient(160deg,#213a32f3,#122b25f5);
+  border-color:#b9c7b790;
+}
+body[data-page="game"] .mobile-premium-table .table-status {
+  background:linear-gradient(155deg,#163d33ee,#071e1deb);
+  border:1px solid #d1b37d91;
+  box-shadow:inset 0 1px #ffffff20,0 3px 12px #0005;
+  color:#fff4d8;
+  text-shadow:0 1px 2px #0008;
+}
+/* Fine paper rim and better corner legibility without changing click targets. */
+body[data-page="game"] .playing-card {
+  border-color:#bcab8f;
+  border-radius:9px;
+  -webkit-font-smoothing:antialiased;
+}
+body[data-page="game"] .playing-card::before {
+  content:"";
+  position:absolute;inset:3px;
+  border:1px solid #ab946140;
+  border-radius:5px;
+  pointer-events:none;
+  z-index:0;
+}
+body[data-page="game"] .playing-card > .card-corner {
+  z-index:2;
+  font-weight:800;
+  text-shadow:0 1px #fff8;
+}
+body[data-page="game"] .playing-card:not(.card-royal) > b {
+  filter:drop-shadow(0 2px 1px #15291d18);
+}
+body[data-page="game"] .playing-card.card-royal > b {
+  inset:13% 17%;
+  z-index:1;
+}
+body[data-page="game"] .playing-card.card-royal .royal-face.royal-portrait {
+  border:1px solid #ae8755;
+  border-radius:3px;
+  background:#fff8e8;
+  box-shadow:0 1px 3px #30211432;
+}
+body[data-page="game"] .playing-card.card-royal .royal-face.royal-portrait .royal-art {
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+body[data-page="game"] .playing-card.card-royal .royal-portrait .royal-suit {
+  display:none; /* the original deck-art already has clear corner suit marks */
+}
+body[data-card-style="luxury"][data-page="game"] .playing-card::before {
+  border-color:#e5c88965;
+}
+body[data-card-style="minimal"][data-page="game"] .playing-card::before {
+  border-color:#b6c5cf55;
+}
+/* Do not mask the blue highlight on revealed Trix doubled cards. */
+body[data-page="game"] .playing-card.trix-card-doubled::before {
+  border-color:#a6ecff;
+  box-shadow:inset 0 0 6px #57c4ff2c;
+}
+@media(max-width:650px) {
+  body[data-page="game"]:not([data-room-theme="1"]) .mobile-premium-table .felt-table {
+    border-color:#bd935e;
+    background:
+      radial-gradient(ellipse at 50% 51%,transparent 0 43px,#ffd7a01b 44px 45px,transparent 46px 76px),
+      repeating-linear-gradient(48deg,#ffead007 0 1px,#12050a09 1px 3px,transparent 3px 8px),
+      radial-gradient(ellipse at 48% 35%,#682c42 0%,#4b1832 59%,#230c1c 100%);
+    box-shadow:inset 0 0 0 2px #eed1a0,inset 0 0 0 7px #674334,
+      inset 0 0 62px #160715aa,0 4px 0 #5b3a29,0 13px 23px #0008;
+  }
+  body[data-page="game"] .playing-card.card-royal > b {inset:16% 17%}
+  body[data-page="game"] .mobile-premium-table .player .avatar {
+    box-shadow:inset 0 1px #fff6,0 3px 7px #0008;
+  }
+  body[data-page="game"] .playing-card::before {inset:2px;border-radius:4px}
+}
+@media(max-width:360px) {
+  body[data-page="game"] .playing-card.card-royal > b {inset:19% 18%}
+  body[data-page="game"] .mobile-premium-table .player {text-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card {transition:none}
+}
+
+
+/* Real suit-pip arrangements, sized to the actual card surface. */
+body[data-page="game"] .playing-card.card-pips>b {
+  position:absolute;inset:17% 20% 16%;
+  display:grid;place-items:center;
+  margin:0;min-width:0;max-width:none;
+  font-size:inherit;line-height:1;
+}
+body[data-page="game"] .playing-card.card-pips .pip-art {
+  display:block;width:100%;height:100%;
+  color:inherit;overflow:visible;
+  filter:drop-shadow(0 1px 0 #fff7);
+}
+body[data-page="game"] .more-cards .playing-card.card-royal>b {inset:21% 23%}
+body[data-page="game"] .more-cards .playing-card.card-pips>b {inset:19% 22%}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.card-royal>b {inset:22% 21%}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.card-pips>b {inset:21% 19%}
+@media(max-width:650px){
+  body[data-page="game"] .playing-card.card-pips>b {inset:19% 17% 17%}
+  body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.card-pips>b {inset:21% 20%}
+}
