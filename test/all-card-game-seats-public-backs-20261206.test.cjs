@@ -78,7 +78,9 @@ test('shared presentation is scoped to card tables, does not reveal opponent ide
  assert.match(app,/function cardBackFan\(s,p\)/);
  assert.match(app,/function trixSeatHandBadge\(s,p\)/);
  assert.match(app,/cardBackFan,trixSeatHandBadge/);
- assert.match(more,/trixSeatHandBadge\(s,p\)\}\$\{cardBackFan\(s,p\)\}/);
+ // Other public seat information (double turn + public declared card) now
+ // sits between the count chip and opaque backs; private back rendering stays.
+ assert.match(more,/trixSeatHandBadge\\(s,p\\)\\}\\$\\{penaltyDoubleTurn\\(s,p\\)\\}\\$\\{penaltyDoubleSeat\\(s,p,card,esc,name\\)\\}\\$\\{cardBackFan\\(s,p\\)\\}/);
  assert.match(css,/All card games — owner approved 2026-12-06/);
  assert.match(css,/\.expanded-game \.seat-chip:has\(>\.card-seat-hand-count\)/);
  assert.match(css,/\.mobile-premium-table \.mobile-opponent-fan\s*\{\s*display:block/);
