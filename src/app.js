@@ -528,6 +528,7 @@ function trixSequenceBoard(s){
       (rank===11?' is-anchor':'')+(red?' red':'')+'" '+
       'data-trix-seq-card="'+suit+rank+'" data-trix-seq-rank="'+rank+'" '+
       'data-trix-seq-state="'+(done?'played':'next')+'" '+
+      'data-trix-seq-direction="'+(rank===11?'start':rank>11?'up':'down')+'" '+
       'style="--trix-seq-slot:'+slot+';--trix-seq-shift:'+shift+
       'px;--trix-seq-tilt:'+tilt+'deg" role="listitem" aria-label="'+desc+'">'+
       '<span class="trix-seq-card-index"><strong>'+display+'</strong>'+
