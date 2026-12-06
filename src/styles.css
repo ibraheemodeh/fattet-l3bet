@@ -3969,10 +3969,11 @@ body[data-page="game"] .more-cards .playing-card.clean-deck-card>b.clean-card-ce
 
 /* Game04 physical card-laying table: four natural overlapping stacks.
  * Keep the owner's clean playing-card faces. No instructional text, badges,
- * per-suit counters, fake target cards, '+' markers or decorated lanes.
- * All graphics are basic CSS; no looping motion or raster assets.
+ * per-suit counters, fake target cards, '+' markers, shadow bands, or J guides.
+ * Flat light paper, no drop shadows, and no looping motion or raster assets.
  */
 body[data-page="game"] .felt-table.wide-center{
+  box-shadow:none!important;
   min-height:clamp(445px,56svh,560px);
 }
 body[data-page="game"] .felt-table.wide-center .table-center{
@@ -4008,7 +4009,7 @@ body[data-page="game"] .trix-seq-lane{
   border:0;
   background:transparent;
   border-radius:0;
-  box-shadow:none;
+  
 }
 body[data-page="game"] .trix-seq-stack{
   --trix-seq-step:17px;
@@ -4020,18 +4021,6 @@ body[data-page="game"] .trix-seq-stack{
   padding:0;
   background:transparent;
   direction:ltr;
-}
-body[data-page="game"] .trix-seq-stack::before{
-  content:"";
-  position:absolute;
-  top:45px;
-  left:50%;
-  transform:translateX(-50%);
-  width:min(68px,92%);
-  height:190px;
-  border-radius:45%;
-  background:linear-gradient(90deg,transparent,#041b1430 42%,#04181140 55%,transparent);
-  pointer-events:none;
 }
 body[data-page="game"] .trix-seq-card.is-played{
   box-sizing:border-box;
@@ -4047,9 +4036,9 @@ body[data-page="game"] .trix-seq-card.is-played{
   transform-origin:50% 12px;
   border:1px solid #d3d0c9;
   border-radius:6px;
-  background:linear-gradient(145deg,#fff 0%,#fff 70%,#f6f5f1 100%);
+  background:#fff;
   color:#171b21;
-  box-shadow:inset 1px 1px 0 #fff,0 1px 0 #b2b1ac,0 3px 5px #001b146b,0 5px 8px #00130f3c;
+  
   pointer-events:none;
   overflow:hidden;
   -webkit-font-smoothing:antialiased;
@@ -4116,31 +4105,9 @@ body[data-page="game"] .trix-seq-corner-rear i{
   font-size:10px;
   font-style:normal;
 }
-body[data-page="game"] .trix-seq-empty{
-  position:absolute;
-  top:calc(3 * var(--trix-seq-step));
-  left:50%;
-  transform:translateX(-50%);
-  width:min(100%,64px);
-  height:60px;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  gap:4px;
-  font:700 19px/1 Georgia,"Segoe UI Symbol",serif;
-  color:#d4d5c0;
-  opacity:.26;
-  text-shadow:0 1px 2px #032119;
-  pointer-events:none;
-}
-body[data-page="game"] .trix-seq-empty.red{color:#e0aba7}
-body[data-page="game"] .trix-seq-empty i{
-  font-size:21px;
-  font-style:normal;
-}
 body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-playable]{
   border-color:#e8c77a!important;
-  box-shadow:0 0 0 2px #e7cb839c,0 6px 13px #0003!important;
+  
 }
 body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]{
   margin-left:-7px!important;
@@ -4169,8 +4136,6 @@ body[data-page="game"] .trix-sequence-hand .playing-card:disabled{
   body[data-page="game"] .trix-seq-card-index strong{font-size:13px}
   body[data-page="game"] .trix-seq-card-index i{font-size:10px}
   body[data-page="game"] .trix-seq-card>b.trix-seq-card-face{font-size:28px}
-  body[data-page="game"] .trix-seq-empty{font-size:16px}
-  body[data-page="game"] .trix-seq-empty i{font-size:18px}
   body[data-page="game"] .trix-sequence-hand .playing-card[data-trix-seq-suit-start]{
     margin-left:0!important;
   }
