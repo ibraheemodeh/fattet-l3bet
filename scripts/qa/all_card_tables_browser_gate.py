@@ -57,41 +57,64 @@ def main():
     page.evaluate("localStorage.clear()")
     page.goto(url+'?play='+gid,wait_until='domcontentloaded')
     page.locator('[data-card-hand-count-seat="0"]').wait_for(timeout=12000)
-    state=page.evaluate("""key => JSON.parse(localStorage.getItem(key)).active""",KEY)
-    assert state['id']==gid,f'Preview deep link did not start {gid}: {state["id"]}'
-    s=state['state']
-    hands=s.get('hands')
-    if not hands:
-     assert gid=='tonj'
-     hands=s['stocks']
-    assert len(hands)>=2,f'Expected multiplayer card game: {gid}'
+    # The app can advance a CPU turn between separate Playwright locator calls.
+    # Read the saved engine state, DOM counts, fan metadata and geometry in ONE
+    # browser event-loop task, so a legal bot move cannot create a false mismatch.
+    # If the DOM genuinely disagrees with the saved state, this still fails.
     sizes=FULL_SWEEP if gid in ('tarneeb','trix-complex','hand','oono','basra') else WIDTHS
     for width in sizes:
      page.set_viewport_size({'width':width,'height':850})
-     seats=page.locator('[data-card-hand-count-seat]')
-     assert seats.count()==len(hands),f'{gid} at {width}: expected {len(hands)} public hand counts'
-     for p,hand in enumerate(hands):
-      badge=page.locator(f'[data-card-hand-count-seat="{p}"]')
-      count=int(badge.get_attribute('data-card-hand-count'))
-      assert count==len(hand),f'{gid} seat {p}: actual {count}, expected {len(hand)}'
-      assert badge.is_visible(),f'{gid} seat {p} count hidden at {width}'
-      box=badge.bounding_box()
-      assert box and box['width']>=20 and box['height']>=15,f'{gid} badge collapsed {p} at {width}'
+     snap=page.evaluate("""key => {
+       const active=JSON.parse(localStorage.getItem(key)).active;
+       const hands=Array.isArray(active.state.hands)?active.state.hands:active.state.stocks;
+       const geometry=el=>{
+         if(!el)return null;
+         const rect=el.getBoundingClientRect(),css=getComputedStyle(el);
+         return {width:rect.width,height:rect.height,
+           visible:css.display!=='none'&&css.visibility!=='hidden'&&
+             rect.width>0&&rect.height>0};
+       };
+       const badges=[...document.querySelectorAll('[data-card-hand-count-seat]')];
+       return {id:active.id,counts:hands.map(hand=>hand.length),
+         seats:badges.map(badge=>{
+           const seat=Number(badge.getAttribute('data-card-hand-count-seat'));
+           const fan=document.querySelector('[data-fan-seat="'+seat+'"],[data-card-back-seat="'+seat+'"]');
+           return {seat,count:Number(badge.getAttribute('data-card-hand-count')),
+             badge:geometry(badge),fan:fan?{
+               count:Number(fan.getAttribute('data-fan-count')||fan.getAttribute('data-card-back-count')),
+               hidden:fan.getAttribute('aria-hidden'),
+               geometry:geometry(fan),
+               cards:fan.querySelectorAll('.mobile-fan-card,.card-back-mini').length,
+               html:fan.outerHTML
+             }:null};
+         })};
+     }""",KEY)
+     assert snap['id']==gid,f'Preview deep link did not start {gid}: {snap["id"]}'
+     counts=snap['counts']
+     assert len(counts)>=2,f'Expected multiplayer card game: {gid}'
+     assert len(snap['seats'])==len(counts),f'{gid} at {width}: expected {len(counts)} public hand counts'
+     by_seat={entry['seat']:entry for entry in snap['seats']}
+     assert len(by_seat)==len(counts),f'{gid} at {width}: duplicated seat counters'
+     for p,expected in enumerate(counts):
+      entry=by_seat.get(p)
+      assert entry is not None,f'{gid} at {width}: missing seat {p}'
+      assert entry['count']==expected,f'{gid} seat {p} at {width}: actual {entry["count"]}, expected {expected}'
+      geom=entry['badge']
+      assert geom and geom['visible'],f'{gid} seat {p} count hidden at {width}'
+      assert geom['width']>=20 and geom['height']>=15,f'{gid} badge collapsed {p} at {width}'
       if p>0:
-       fan=page.locator(f'[data-fan-seat="{p}"],[data-card-back-seat="{p}"]')
-       assert fan.count()==1,f'{gid} seat {p} backs missing at {width}'
-       assert fan.get_attribute('aria-hidden')=='true',f'{gid} back fan leaks accessibility metadata'
-       total=int(fan.get_attribute('data-fan-count') or fan.get_attribute('data-card-back-count'))
-       assert total==len(hand),f'{gid} wrong fan count at {width}'
-       assert fan.is_visible(),f'{gid} opponent backs invisible at {width}'
-       assert fan.locator('.mobile-fan-card,.card-back-mini').count()>0 or not hand
-       content=fan.evaluate('(e)=>e.outerHTML')
+       fan=entry['fan']
+       assert fan is not None,f'{gid} seat {p} backs missing at {width}'
+       assert fan['hidden']=='true',f'{gid} back fan leaks accessibility metadata'
+       assert fan['count']==expected,f'{gid} wrong fan count at {width}'
+       assert fan['geometry'] and fan['geometry']['visible'],f'{gid} opponent backs invisible at {width}'
+       assert fan['cards']>0 or expected==0,f'{gid} seat {p} has no visible backs'
        for private in ('data-rank=','data-suit=','data-double-owner=','data-doubled-card=','data-card="'):
-        assert private not in content,f'{gid} leaked private {private}'
+        assert private not in fan['html'],f'{gid} leaked private {private}'
      if gid in ('tarneeb','trix-complex','hand','oono','basra') and width in (320,390,1366):
       page.screenshot(path=str(OUT/f'{gid}-{width}.png'),full_page=True)
-     report.append({'game':gid,'width':width,'players':len(hands),
-      'hand_counts':[len(x) for x in hands]})
+     report.append({'game':gid,'width':width,'players':len(counts),
+      'hand_counts':counts})
    assert not errors,f'Unexpected browser errors: {errors[:8]}'
    context.close();browser.close()
  finally:
