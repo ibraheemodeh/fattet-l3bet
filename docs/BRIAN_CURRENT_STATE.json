@@ -156,7 +156,7 @@
     "game": 5,
     "description": "Game04 Trix Complex was explicitly accepted by owner on 2026-12-06; issue #116 is closed and owner signoffs are 4/50. Advance exclusively to Game05 Trix Complex Partner on the current 50-game development source. Verify latest Node rules and Chromium/Edge responsive browsers, per-seat counts and only public doubles; publish a separate tested preview and seek explicit owner approval before counting game05.",
     "secondary": "Continue with local Web against three computer players only. Network multiplayer, production, Windows native release, and main merge remain deferred.",
-    "firstStepNextChat": "Verify Game05 matching-source 500 complete match oracle and full browser gates. Provide direct trial link ?play=trix-complex-partner, get owner sign-off and then advance to Game06 only."
+    "firstStepNextChat": "Game05 PR #137 and technical Chromium/Edge + 500 independent matches are green and merged. Invite owner to test ?play=trix-complex-partner with both themes/phone/PC, verify team scores and private doubles. Obtain explicit acceptance before Game06. Keep 4/50 signoffs."
   },
   "constraints": [
     "Web HTML/local first",
@@ -524,5 +524,17 @@
     "ownerAcceptanceDoc": "docs/GAME04_TRIX_COMPLEX_OWNER_FINAL_OFFLINE_ACCEPTANCE_20261206.md",
     "integrationPr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/136",
     "integrationSha": "41cd6e95c138da42d09f81ee5aec045e69933537"
+  },
+  "latestGame05Work": {
+    "variant": "trix-complex-partner",
+    "scope": "OFFLINE_WEB_BOTS",
+    "status": "TECHNICAL_QA_DONE_OWNER_SIGNOFF_PENDING",
+    "pr": "https://github.com/ibraheemodeh/fattet-l3bet/pull/137",
+    "mergedSha": "cfb634ccd7cf7498895458f010b26ea3f438d9ca",
+    "ownerIssue": "https://github.com/ibraheemodeh/fattet-l3bet/issues/138",
+    "game05Browsers": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47701051016",
+    "generalTests": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47701051028",
+    "preview": "https://ibraheemodeh.github.io/fattet-l3bet/preview/all-card-tables-approved-20261206.html?play=trix-complex-partner",
+    "note": "No owner signoff yet. Do not start Game06 or merge main before owner decision."
   }
 }
