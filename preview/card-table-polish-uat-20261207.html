@@ -6440,6 +6440,31 @@ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-m
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:first-child{width:63%!important}
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:last-child{width:37%!important}
 }
+
+/* Restore pre-resize LAST TRICK box dimensions only; leave compact results intact.
+   Original UAT measured widths are provided by the existing responsive grid. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ min-height:399px!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:392px!important;
+ }
+}
+@media(max-width:560px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:362px!important;
+ }
+}
+@media(max-width:400px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:447px!important;
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
