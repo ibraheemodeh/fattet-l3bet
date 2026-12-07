@@ -21,7 +21,13 @@ test('Game05 latest table: opposite partners, two team totals and four truthful 
   const h=start(),s=h.state();
   assert.equal(s.hands.length,4);
   assert.deepEqual(s.hands.map(hand=>hand.length),[13,13,13,13]);
-  assert.equal(h.document.querySelectorAll('.scoreboard .score-team').length,2);
+  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0,'old duplicate toolbar score must stay removed');
+  const panel=h.document.querySelector('[data-trix-kingdom-results]');
+  assert.ok(panel,'single four-kingdom score panel must be visible');
+  assert.equal(panel.querySelectorAll('.kingdom-totals>.kingdom-team').length,2);
+  assert.equal(panel.querySelector('.kingdom-team-us small')?.textContent,'فريقك');
+  assert.equal(panel.querySelector('.kingdom-team-them small')?.textContent,'الخصم');
+  assert.equal(panel.querySelectorAll('.kingdom-result-row').length,4);
   assert.match(h.document.querySelector('.felt-table>.player-2 .player-details').textContent,/شريكك/);
   for(let p=0;p<4;p++){
     const badge=h.document.querySelector('.felt-table>.player-'+p+'>[data-card-hand-count-seat="'+p+'"]');

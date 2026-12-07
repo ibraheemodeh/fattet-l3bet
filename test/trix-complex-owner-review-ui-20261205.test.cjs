@@ -17,7 +17,8 @@ test('Game04 owner review: four SOLO scores and seat progress persist in both th
  assert.equal(new Set(opening).size,52);
  h.eval("active.state.scores=[150,-50,75,-175];active.state.delta=[-15,0,-25,0];save();render()");
  const before=JSON.stringify(h.state());
- const values=()=>[...h.document.querySelectorAll('.game-toolbar .scoreboard .individual-scores b')].map(x=>x.textContent);
+ const values=()=>[...h.document.querySelectorAll('[data-trix-kingdom-results] .kingdom-totals>.kingdom-team>b')].map(x=>x.textContent);
+ assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0,'no duplicate score display');
  assert.deepEqual(values(),['150','-50','75','-175']);
  const badges=()=>[...h.document.querySelectorAll('.felt-table .player [data-seat-counter]')]
      .sort((a,b)=>Number(a.dataset.seatCounter)-Number(b.dataset.seatCounter));
