@@ -12693,7 +12693,8 @@ function player(s,p){
  const remaining=timedTurn?game05RemainingMs(s):0;
  const timeRingAttrs=timedTurn?'data-turn-seconds="'+Math.ceil(remaining/1000)+
   '" data-game05-turn-ring="'+p+'" style="--trix-turn-duration:'+Math.max(1,Math.ceil(remaining))+
-  'ms" aria-label="'+esc(name(p))+': الدور الحالي، المتبقي '+Math.ceil(remaining/1000)+' ثانية"':'';
+  'ms;--trix-turn-start:'+Math.max(1,Math.ceil(remaining/1000))+
+  '" aria-label="'+esc(name(p))+': الدور الحالي، المتبقي '+Math.ceil(remaining/1000)+' ثانية"':'';
  const doubleTurnChip=doubleTurn&&!waitingDouble?
   '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
  const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b class="player-name${timedTurn?' trix-turn-timer-name':''}${timedTurn&&game05TurnClock?.paused?' trix-turn-timer-paused':''}" ${timeRingAttrs}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
