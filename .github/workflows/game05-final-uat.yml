@@ -1,0 +1,33 @@
+name: Game05 Trix Complex Partner Final UAT
+on:
+  push:
+    branches:
+      - feature/card-table-doubling-trick-results-polish-20261207
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-complex-partner-final-rules-uat.test.cjs'
+      - '.github/workflows/game05-final-uat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Run Game05 seeded four-kingdom official-rules regression
+        run: node --test test/trix-complex-partner-final-rules-uat.test.cjs
+      - name: Run all installed project test suites
+        run: npm test
+      - name: Build offline playable web version
+        run: npm run build:web
