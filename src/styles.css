@@ -6180,3 +6180,27 @@ body[data-page="game"] .trix-summary-pair .kingdom-result-list{
  body[data-page="game"] .trix-summary-pair .kingdom-round-table td{padding:3px 1px}
  body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{font-size:7px}
 }
+
+/* One and only one Trix score display: detailed round-by-round kingdom table.
+   Keep it at the upper LEFT of the play field, not in a separate upper score bar. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ margin:0 auto 12px!important;
+ align-items:start!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-panel{
+ height:auto!important;
+ min-height:228px!important;
+ overflow:visible!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-list{
+ display:flex!important;
+ flex-direction:column!important;
+ grid-template-columns:none!important;
+ grid-template-rows:none!important;
+ max-height:min(380px,55vh)!important;
+ overflow-y:auto!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contracts{
+ display:block!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table{margin-top:3px}
