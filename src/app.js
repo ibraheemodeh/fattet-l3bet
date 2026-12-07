@@ -477,9 +477,10 @@ function player(s,p){
  const handBadge=trixSeatHandBadge(s,p);
  const doubleTurn=s.kind==='trix'&&s.phase==='double'?
   (s.turn===p?'يدبّل الآن':((p-s.king+4)%4)<(s.doubledTurns||0)?'أنهى دوره':'بانتظار دوره'):'';
- const doubleTurnChip=doubleTurn?
+ const waitingDouble=doubleTurn==='بانتظار دوره';
+ const doubleTurnChip=doubleTurn&&!waitingDouble?
   '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b class="player-name${waitingDouble?' trix-turn-timer-name':''}" ${waitingDouble?'data-turn-seconds="20" aria-label="ينتظر دوره — 20 ثانية"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
