@@ -6185,6 +6185,30 @@ body[data-page="game"] .trix-summary-pair .kingdom-result-list{
  body[data-page="game"] .trix-summary-pair .kingdom-round-table td{padding:3px 1px}
  body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{font-size:7px}
 }
+
+/* One and only one Trix score display: detailed round-by-round kingdom table.
+   Keep it at the upper LEFT of the play field, not in a separate upper score bar. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ margin:0 auto 12px!important;
+ align-items:start!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-panel{
+ height:auto!important;
+ min-height:228px!important;
+ overflow:visible!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-list{
+ display:flex!important;
+ flex-direction:column!important;
+ grid-template-columns:none!important;
+ grid-template-rows:none!important;
+ max-height:min(380px,55vh)!important;
+ overflow-y:auto!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contracts{
+ display:block!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table{margin-top:3px}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -12264,11 +12288,6 @@ function trixKingdomResults(s){
   s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];
  const history=Array.isArray(s.history)?s.history:[];
  const roundScore=n=>(n>0?'+':'')+n;
- const total=s.partner?[s.scores[0]+s.scores[2],s.scores[1]+s.scores[3]]:s.scores;
- const totals=s.partner?
-  '<span class="kingdom-team kingdom-team-us"><small>فريقك</small><b dir="ltr">'+roundScore(total[0])+'</b></span>'+
-  '<span class="kingdom-team kingdom-team-them"><small>الخصم</small><b dir="ltr">'+roundScore(total[1])+'</b></span>':
-  total.map((score,p)=>'<span class="kingdom-team"><small>'+esc(name(p))+'</small><b dir="ltr">'+roundScore(score)+'</b></span>').join('');
  const rows=Array.from({length:4},(_,i)=>{
   const number=i+1,owner=((s.king+number-s.kingdom)%4+4)%4;
   const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
@@ -12309,7 +12328,7 @@ function trixKingdomResults(s){
  return '<aside class="kingdom-results-panel" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
   '" role="group" aria-label="نتيجة الممالك الأربع وأصحابها">'+
   '<header><div class="kingdom-headline"><span class="kingdom-headline-symbol" aria-hidden="true">◆</span><strong>لوحة النتائج</strong></div><small class="kingdom-current-number">مملكة '+s.kingdom+' / ٤</small></header>'+
-  '<div class="kingdom-totals" role="group" aria-label="مجموع النقاط">'+totals+'</div>'+
+  
   '<ol class="kingdom-result-list">'+rows+'</ol></aside>';
 }
 function tableCards(s){
