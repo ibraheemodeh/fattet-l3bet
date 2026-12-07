@@ -22,8 +22,11 @@ test('Game05 kingdom score board starts with four owners in turn rotation, paral
  assert.deepEqual([...board.querySelectorAll('[data-kingdom-owner]')].map(el=>Number(el.getAttribute('data-kingdom-owner'))),
   [s.king,(s.king+1)%4,(s.king+2)%4,(s.king+3)%4]);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
- assert.ok(board.querySelector('.kingdom-totals').textContent.includes('فريقك'));
- assert.ok(board.querySelector('.kingdom-totals').textContent.includes('الخصم'));
+ assert.equal(board.querySelectorAll('.kingdom-totals').length,0,'the duplicate upper totals strip must be removed');
+ assert.equal(board.querySelectorAll('.kingdom-round-table').length,4);
+ assert.equal(board.querySelectorAll('.kingdom-round-table tbody tr').length,8);
+ assert.match(board.querySelector('.kingdom-round-table thead').textContent,/فريقك/);
+ assert.match(board.querySelector('.kingdom-round-table thead').textContent,/الخصم/);
  assert.equal(board.querySelectorAll('[data-contract-status="done"]').length,0);
  assert.deepEqual(h.errors,[]);
 });
