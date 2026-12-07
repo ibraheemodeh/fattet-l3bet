@@ -6142,3 +6142,41 @@ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>
    font-size:10px!important;
  }
 }
+
+/* Kingdom-by-kingdom, round-by-round scorecard. Left panel remains beside the last trick. */
+body[data-page="game"] .trix-summary-pair .kingdom-round-table{
+ width:100%;border-collapse:collapse;table-layout:fixed;direction:rtl;
+ font:700 10px/1.4 Tahoma,"Segoe UI",sans-serif;color:#e9f5f0;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-round-table td{
+ padding:4px 3px;border-bottom:1px solid #d5e8dc23;
+ overflow:hidden;text-overflow:ellipsis;text-align:center;white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table th:first-child{
+ text-align:right;width:46%;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{
+ color:#e6c98f;font-size:9px;background:#ffffff0c;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table tbody tr.is-current{
+ color:#a8ffe0;background:#21654a75;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table tbody tr.is-upcoming{
+ color:#a1bcb7;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table td{
+ font-variant-numeric:tabular-nums;font-weight:800;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-row{
+ align-content:start!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-list{
+ max-height:min(390px,56vh);overflow-y:auto;scrollbar-width:thin;
+}
+@media(max-width:560px){
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table{font-size:8px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table td{padding:3px 1px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{font-size:7px}
+}
