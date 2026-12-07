@@ -6384,12 +6384,7 @@ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-m
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:10px!important}
 }
 
-/* Dec 2026 compact results-size UAT: reduce kingdom scoreboard footprint without modifying last trick visuals. */
-body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
- width:min(100%,675px)!important;max-width:675px!important;
- grid-template-columns:minmax(0,1.78fr) minmax(176px,220px)!important;
- gap:9px!important;align-items:start!important;margin:0 auto 10px!important;
-}
+/* Dec 2026 compact results-size UAT: compact only the results card; retain the prior layout/size of the right-side last-trick card. */
 body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
  min-width:0!important;min-height:0!important;height:auto!important;padding:7px 8px 8px!important;border-radius:11px!important;
 }
@@ -6418,7 +6413,6 @@ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-s
 body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total th,
 body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total td{padding:5px 4px!important}
 @media(max-width:700px){
- body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{width:100%!important;grid-template-columns:minmax(0,1.18fr) minmax(138px,1fr)!important;gap:7px!important}
  body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{padding:5px 4px 6px!important;border-radius:10px!important}
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only>header{padding:0 0 3px!important;margin:0 0 3px!important}
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-headline>strong{font-size:10px!important}
