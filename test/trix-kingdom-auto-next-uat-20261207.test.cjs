@@ -185,3 +185,73 @@ test('approved 2x2 design keeps all four kingdom cards, compact totals, and righ
  assert.match(css,/\.kingdom-card-grid\{[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('Game05: glowing ring is only around the active name and a 20-second timeout makes a legal contract choice',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ const rings=h.document.querySelectorAll('[data-game05-turn-ring]');
+ assert.equal(rings.length,1,'only the player whose turn it is has the clock');
+ assert.equal(rings[0].getAttribute('data-game05-turn-ring'),'0');
+ assert.match(rings[0].getAttribute('style'),/--trix-turn-duration:\d+ms/);
+ assert.doesNotMatch(h.document.querySelector('.felt-table').textContent,/بانتظار دوره/);
+ assert.match(css,/game05TurnCount/);
+ assert.match(css,/--trix-turn-duration/);
+ const expires=h.eval('game05TurnClock.deadline');
+ h.eval("render()");
+ assert.equal(h.eval('game05TurnClock.deadline'),expires,'a repaint cannot reset remaining time');
+ assert.equal(h.eval('game05TurnClock.remaining'),20000);
+ assert.ok(h.tick(),'20-second timer is scheduled');
+ assert.equal(h.state().phase,'double','engine selected the first legal contract on expiry');
+ assert.equal(h.state().contract,'complex');
+ assert.equal(h.document.querySelectorAll('[data-game05-turn-ring]').length,1);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Game05: timeout during double passes legally and timeout during play lays a legal card',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='double';active.state.contract='complex';active.state.doubledTurns=0;render()");
+ assert.ok(h.tick());
+ assert.equal(h.state().phase,'double');
+ assert.equal(h.state().turn,1);
+ assert.equal(h.state().doubledTurns,1,'timed out doubling counts as an empty legal declaration');
+ assert.deepEqual(h.state().pendingDoubles,{});
+ h.eval("active.state.turn=0;active.state.phase='play';active.state.contract='complex';active.state.trick=[];render()");
+ const before=h.state().hands[0].length;
+ assert.ok(h.tick());
+ assert.equal(h.state().hands[0].length,before-1);
+ assert.equal(h.state().trick.length,1,'the timeout never skips the legal trick');
+ assert.equal(h.state().turn,1);
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Game05: a timer can legally pass Trix only with no playable card',()=>{
+ const h=start();
+ h.eval("(()=>{const s=active.state;s.phase='sequence';s.contract='sequence';s.turn=0;s.finished=[];s.board={S:{lo:2,hi:14},H:{lo:2,hi:14},D:{lo:2,hi:14},C:{lo:2,hi:14}};render()})()");
+ assert.equal(h.eval('Trix.legal(active.state,0).length'),0);
+ assert.ok(h.tick());
+ assert.equal(h.state().phase,'sequence');
+ assert.equal(h.state().turn,1);
+ assert.equal(h.state().hands[0].length,13,'passing does not discard any card');
+ assert.deepEqual(h.errors,[]);
+});
+
+test('Game05: pausing freezes the deadline; resuming allows legal timeout; other Trix games are unaffected',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ const before=h.eval('game05TurnClock.deadline');
+ h.click('[data-action="pause"]');
+ assert.equal(h.eval('game05TurnClock.paused'),true);
+ assert.equal(h.document.querySelectorAll('.trix-turn-timer-paused').length,1);
+ assert.equal(h.tick(),false,'pausing cancels the automatic move');
+ assert.equal(h.state().phase,'contract');
+ h.click('[data-action="pause"]');
+ assert.equal(h.eval('game05TurnClock.paused'),false);
+ assert.ok(h.tick());
+ assert.equal(h.state().phase,'double');
+ assert.ok(before>0);
+ assert.deepEqual(h.errors,[]);
+ const other=start('trix-complex');
+ assert.equal(other.document.querySelectorAll('[data-game05-turn-ring]').length,0,'timer is intentionally limited to Game05');
+ assert.deepEqual(other.errors,[]);
+});
