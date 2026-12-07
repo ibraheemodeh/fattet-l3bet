@@ -6521,3 +6521,30 @@ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] 
  }
  body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{padding:1px!important;min-width:0!important}
 }
+
+/* Approved alignment: scores at TOP LEFT, last trick at TOP RIGHT. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ display:grid!important;width:100%!important;max-width:none!important;
+ margin:0 0 10px!important;direction:ltr!important;
+ justify-content:space-between!important;align-items:start!important;
+ grid-template-columns:minmax(0,417px) minmax(0,185px)!important;gap:8px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ grid-column:2!important;grid-row:1!important;justify-self:end!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;max-width:none!important;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,.9fr)!important;gap:6px!important;
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;max-width:none!important;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)!important;gap:4px!important;
+ }
+}
