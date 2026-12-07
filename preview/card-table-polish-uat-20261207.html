@@ -6465,6 +6465,67 @@ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>
   min-height:447px!important;
  }
 }
+
+
+/* Owner UAT: BOTH summary panels compact, scores left and last-trick right. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ width:min(100%,610px)!important;max-width:610px!important;
+ grid-template-columns:minmax(0,1fr) 185px!important;gap:8px!important;align-items:start!important;margin:0 auto 10px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ min-height:0!important;height:auto!important;padding:6px 7px 7px!important;border-radius:10px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only>header{
+ padding:0 0 2px!important;margin:0 0 2px!important;min-height:0!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-headline>strong{font-size:11px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-current-number{font-size:8px!important;padding:1px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-legend{font-size:8px!important;gap:7px!important;margin:0 0 2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table{font-size:9px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:2px 3px!important;line-height:1.05!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th{font-size:8px!important;padding:3px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table tbody .kingdom-owner-cell{padding:2px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-index{width:15px!important;height:15px!important;font-size:8px!important;margin-inline-end:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:9px!important;gap:0!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:8px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{gap:2px!important;margin-top:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{gap:2px!important;min-height:14px!important;padding:1px 2px!important;border-radius:4px!important;font-size:8px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-icon{font-size:10px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-status{font-size:9px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-pair{gap:1px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:12px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:10px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total td{padding:3px 3px!important}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ min-height:0!important;height:205px!important;max-height:none!important;padding:8px 5px!important;border-radius:10px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{gap:14px!important}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .last-trick-cards{
+ min-height:118px!important;height:118px!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:min(100%,344px)!important;max-width:344px!important;grid-template-columns:minmax(0,1.16fr) minmax(0,.9fr)!important;gap:6px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{padding:5px 4px 5px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:2px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:7px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:10px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{height:188px!important;padding:7px 4px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)!important;gap:4px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{padding:1px!important;min-width:0!important}
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
