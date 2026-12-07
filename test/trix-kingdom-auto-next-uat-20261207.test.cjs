@@ -23,11 +23,12 @@ test('Game05 kingdom score board starts with four owners in turn rotation, paral
   [s.king,(s.king+1)%4,(s.king+2)%4,(s.king+3)%4]);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
  assert.equal(board.querySelectorAll('.kingdom-totals').length,0,'the duplicate upper totals strip must be removed');
- assert.equal(board.getAttribute('data-score-style'),'three','the chosen third layout is used');
+ assert.equal(board.getAttribute('data-score-style'),'totals-only','the chosen third layout is used');
  assert.equal(board.querySelectorAll('.kingdom-round-table').length,1,'one wide kingdom results table');
  assert.equal(board.querySelectorAll('.kingdom-round-table tbody tr').length,4,'one row per kingdom');
- assert.match(board.querySelector('.kingdom-round-table thead').textContent,/كمبلكس/);
- assert.match(board.querySelector('.kingdom-round-table thead').textContent,/تركس/);
+ assert.equal(board.querySelectorAll('.kingdom-round-table thead th').length,2,'only kingdom and totals columns');
+ assert.match(board.querySelector('[data-kingdom-number="1"]').textContent,/كمبلكس/);
+ assert.match(board.querySelector('[data-kingdom-number="1"]').textContent,/تركس/);
  assert.match(board.querySelector('.kingdom-score-legend').textContent,/فريقك/);
  assert.match(board.querySelector('.kingdom-score-legend').textContent,/الخصم/);
  assert.equal(board.querySelectorAll('[data-contract-status="done"]').length,0);
@@ -174,12 +175,12 @@ test('all Trix tables show only one permanent result board beside last trick, ot
 test('approved third design keeps exact four kingdom rows and preserves both teams per round',()=>{
  const h=start();
  const board=h.document.querySelector('[data-trix-kingdom-results]');
- assert.equal(board.getAttribute('data-score-style'),'three');
+ assert.equal(board.getAttribute('data-score-style'),'totals-only');
  assert.equal(board.querySelectorAll('tbody > tr').length,4);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
  assert.equal(board.querySelectorAll('.kingdom-totals').length,0);
  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0);
  assert.ok(h.document.querySelector('[data-trix-summary-pair] > .trix-empty-last-trick'));
- assert.match(css,/Owner-approved style #3/);
+ assert.match(css,/Owner-approved totals-only kingdom board/);
  assert.deepEqual(h.errors,[]);
 });
