@@ -6642,3 +6642,72 @@ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-co
  body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-icon{font-size:9px!important}
  body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-status{font-size:10px!important}
 }
+
+
+/* Game05 balanced player placements, with independent trick/round score chips.
+   The four kingdom cards and last-trick placement are intentionally unchanged. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player{
+ z-index:8!important;box-sizing:border-box!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;border-radius:18px!important;
+ padding:6px 7px!important;overflow:visible!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details{min-width:0!important;text-align:center!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:11px!important;line-height:1.3!important;white-space:nowrap!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .avatar{flex-shrink:0!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+ left:50%!important;right:auto!important;width:180px!important;min-width:0!important;max-width:180px!important;
+ transform:translateX(-50%)!important;flex-direction:row!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0{bottom:-28px!important;top:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{top:-28px!important;bottom:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{
+ width:78px!important;min-width:0!important;max-width:78px!important;
+ top:43%!important;bottom:auto!important;flex-direction:column!important;
+ transform:translateY(-38%)!important;padding:6px 4px!important;gap:4px!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1{right:-38px!important;left:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{left:-38px!important;right:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1 .player-details,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3 .player-details{width:100%!important;max-width:100%!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player>.player-counter{border-radius:9px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--2{top:34px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important;left:auto!important;top:29%!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important;right:auto!important;top:29%!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player{padding:5px 4px!important;gap:3px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{width:160px!important;max-width:160px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{
+ width:66px!important;max-width:66px!important;top:43%!important;transform:translateY(-38%)!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1{right:-10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{left:-10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{width:140px!important;max-width:140px!important}
+}
+
+/* 20-second name ring replaces the waiting-turn text; no game-engine timeout is implied. */
+@property --trix-turn-angle{syntax:'<angle>';inherits:false;initial-value:360deg}
+body[data-page="game"] .player .player-name{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;isolation:isolate}
+body[data-page="game"] .player .player-name.trix-turn-timer-name{padding:6px 10px}
+body[data-page="game"] .player .player-name.trix-turn-timer-name:before{
+ content:'';position:absolute;inset:-4px;border-radius:999px;padding:2px;
+ background:conic-gradient(#f3d57a var(--trix-turn-angle),#305346 0);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;animation:trixTurnCountdown 20s linear forwards;
+ box-shadow:0 0 8px #e8ce6d55;
+}
+body[data-page="game"] .player .player-name.trix-turn-timer-name:after{
+ content:attr(data-turn-seconds) 's';position:absolute;left:50%;bottom:-10px;
+ transform:translateX(-50%);font:700 7px/1 Tahoma,sans-serif;color:#eedc98;
+ letter-spacing:.2px;background:#173327;padding:1px 4px;border-radius:999px;border:1px solid #7a8d63
+}
+@keyframes trixTurnCountdown{from{--trix-turn-angle:360deg}to{--trix-turn-angle:0deg}}
