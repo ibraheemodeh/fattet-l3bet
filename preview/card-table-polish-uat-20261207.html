@@ -12243,20 +12243,28 @@ function trixKingdomResults(s){
   const earned=s.partner?[teamPoints[0]+teamPoints[2],teamPoints[1]+teamPoints[3]]:teamPoints;
   const score=completed.length?
    (s.partner?earned.map(roundScore).join(' / '):earned.map(roundScore).join(' · ')):'—';
-  const contractsHtml=contracts.length>2?
-   '<span class="kingdom-contract-count">'+completed.length+' / '+contracts.length+' طلبات'+
-   (current&&s.contract?' · '+esc(Trix.labels[s.contract]||s.contract):'')+'</span>':
+  // Every actual completed contract is shown as its own scored round.
+  // Never manufacture points for a pending contract.
+  const contractsHtml='<table class="kingdom-round-table" aria-label="جولات مملكة '+number+'">'+
+   '<thead><tr><th scope="col">الجولة</th><th scope="col">'+(s.partner?'فريقك':'النقاط')+'</th>'+
+   (s.partner?'<th scope="col">الخصم</th>':'')+'</tr></thead><tbody>'+
    contracts.map(contract=>{
-    const done=completed.some(rec=>rec.contract===contract);
-    const playing=current&&s.contract===contract&&!done;
-    return '<span class="kingdom-contract '+(done?'is-done':playing?'is-current':'is-upcoming')+
-     '" data-kingdom-contract="'+contract+'" data-contract-status="'+(done?'done':playing?'active':'pending')+'">'+
-     esc(Trix.labels[contract]||contract)+(done?' ✓':playing?' •':'')+'</span>';
-   }).join('');
+    const rec=completed.find(x=>x.contract===contract);
+    const playing=current&&s.contract===contract&&!rec;
+    const delta=Array.isArray(rec?.delta)&&rec.delta.length===4?rec.delta:null;
+    const scoreCells=s.partner?
+     '<td dir="ltr">'+(delta?roundScore(delta[0]+delta[2]):'—')+'</td>'+
+     '<td dir="ltr">'+(delta?roundScore(delta[1]+delta[3]):'—')+'</td>':
+     '<td dir="ltr">'+(delta?delta.map(roundScore).join(' / '):'—')+'</td>';
+    return '<tr class="'+(rec?'is-done':playing?'is-current':'is-upcoming')+
+     '" data-kingdom-contract="'+contract+'" data-contract-status="'+(rec?'done':playing?'active':'pending')+'">'+
+     '<th scope="row">'+esc(Trix.labels[contract]||contract)+(playing?' ●':'')+'</th>'+
+     scoreCells+'</tr>';
+   }).join('')+'</tbody></table>';
   return '<li class="kingdom-result-row '+(current?'is-current':'')+
    '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
    '<div class="kingdom-row-head"><b>م'+number+'</b>'+
-   '<span class="kingdom-owner" title="'+esc(name(owner))+'">'+esc(name(owner))+'</span>'+
+   '<span class="kingdom-owner" title="'+esc(name(owner))+'">'+(current?'مملكة ':'')+esc(name(owner))+'</span>'+
    '<output class="kingdom-round-score" dir="ltr" title="نقاط هذه المملكة">'+score+'</output></div>'+
    '<div class="kingdom-contracts">'+contractsHtml+'</div></li>';
  }).join('');
