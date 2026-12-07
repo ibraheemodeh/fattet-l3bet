@@ -23,14 +23,13 @@ test('Game05 kingdom score board starts with four owners in turn rotation, paral
   [s.king,(s.king+1)%4,(s.king+2)%4,(s.king+3)%4]);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
  assert.equal(board.querySelectorAll('.kingdom-totals').length,0,'the duplicate upper totals strip must be removed');
- assert.equal(board.getAttribute('data-score-style'),'totals-only','the chosen third layout is used');
- assert.equal(board.querySelectorAll('.kingdom-round-table').length,1,'one wide kingdom results table');
- assert.equal(board.querySelectorAll('.kingdom-round-table tbody tr').length,4,'one row per kingdom');
- assert.equal(board.querySelectorAll('.kingdom-round-table thead th').length,2,'only kingdom and totals columns');
- assert.match(board.querySelector('[data-kingdom-number="1"]').textContent,/كمبلكس/);
- assert.match(board.querySelector('[data-kingdom-number="1"]').textContent,/تركس/);
- assert.match(board.querySelector('.kingdom-score-legend').textContent,/فريقك/);
- assert.match(board.querySelector('.kingdom-score-legend').textContent,/الخصم/);
+ assert.equal(board.getAttribute('data-score-style'),'cards-2x2','owner-approved four-card layout');
+ assert.equal(board.querySelectorAll('.kingdom-card-grid > .kingdom-mini-card').length,4,'two-by-two cards');
+ assert.equal(board.querySelectorAll('.kingdom-round-table').length,0,'no extra table');
+ assert.equal(board.querySelectorAll('.kingdom-round-score').length,4,'one score on each kingdom card');
+ assert.equal(board.querySelectorAll('.kingdom-mini-card.is-current').length,1);
+ assert.equal(board.querySelector('[data-kingdom-number="1"] [data-kingdom-contract="complex"]').getAttribute('title'),'كمبلكس');
+ assert.equal(board.querySelector('[data-kingdom-number="1"] [data-kingdom-contract="sequence"]').getAttribute('title'),'تركس');
  assert.equal(board.querySelectorAll('[data-contract-status="done"]').length,0);
  assert.deepEqual(h.errors,[]);
 });
@@ -81,7 +80,7 @@ test('completed two-contract kingdom displays actual per-team deltas, owner and 
  assert.equal(k1.getAttribute('data-kingdom-owner'),'0');
  assert.equal(k1.querySelectorAll('[data-contract-status="done"]').length,2);
  assert.ok(k1.querySelector('.kingdom-round-score').textContent.includes('+225'));
- assert.ok(k1.querySelector('.kingdom-round-score').textContent.includes('+125'));
+ assert.equal(k1.querySelectorAll('.kingdom-mini-total').length,1,'a single visible score, not separate team columns');
  assert.ok(h.document.querySelector('.result-panel'),'result briefly remains visible');
  const previousKey=h.state().kind;
  assert.equal(previousKey,'trix');
@@ -172,15 +171,17 @@ test('all Trix tables show only one permanent result board beside last trick, ot
  assert.deepEqual(tarneeb.errors,[]);
 });
 
-test('approved third design keeps exact four kingdom rows and preserves both teams per round',()=>{
+test('approved 2x2 design keeps all four kingdom cards, compact totals, and right last-trick',()=>{
  const h=start();
  const board=h.document.querySelector('[data-trix-kingdom-results]');
- assert.equal(board.getAttribute('data-score-style'),'totals-only');
- assert.equal(board.querySelectorAll('tbody > tr').length,4);
+ assert.equal(board.getAttribute('data-score-style'),'cards-2x2');
+ assert.equal(board.querySelectorAll('.kingdom-card-grid > .kingdom-mini-card').length,4);
+ assert.equal(board.querySelectorAll('.kingdom-mini-total').length,4);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
  assert.equal(board.querySelectorAll('.kingdom-totals').length,0);
  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0);
  assert.ok(h.document.querySelector('[data-trix-summary-pair] > .trix-empty-last-trick'));
- assert.match(css,/Owner-approved totals-only kingdom board/);
+ assert.match(css,/Owner-approved 4 compact kingdom cards/);
+ assert.match(css,/\.kingdom-card-grid\{[\s\S]*grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  assert.deepEqual(h.errors,[]);
 });
