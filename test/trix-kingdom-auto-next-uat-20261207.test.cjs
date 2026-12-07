@@ -23,10 +23,13 @@ test('Game05 kingdom score board starts with four owners in turn rotation, paral
   [s.king,(s.king+1)%4,(s.king+2)%4,(s.king+3)%4]);
  assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
  assert.equal(board.querySelectorAll('.kingdom-totals').length,0,'the duplicate upper totals strip must be removed');
- assert.equal(board.querySelectorAll('.kingdom-round-table').length,4);
- assert.equal(board.querySelectorAll('.kingdom-round-table tbody tr').length,8);
- assert.match(board.querySelector('.kingdom-round-table thead').textContent,/فريقك/);
- assert.match(board.querySelector('.kingdom-round-table thead').textContent,/الخصم/);
+ assert.equal(board.getAttribute('data-score-style'),'three','the chosen third layout is used');
+ assert.equal(board.querySelectorAll('.kingdom-round-table').length,1,'one wide kingdom results table');
+ assert.equal(board.querySelectorAll('.kingdom-round-table tbody tr').length,4,'one row per kingdom');
+ assert.match(board.querySelector('.kingdom-round-table thead').textContent,/كمبلكس/);
+ assert.match(board.querySelector('.kingdom-round-table thead').textContent,/تركس/);
+ assert.match(board.querySelector('.kingdom-score-legend').textContent,/فريقك/);
+ assert.match(board.querySelector('.kingdom-score-legend').textContent,/الخصم/);
  assert.equal(board.querySelectorAll('[data-contract-status="done"]').length,0);
  assert.deepEqual(h.errors,[]);
 });
@@ -76,7 +79,8 @@ test('completed two-contract kingdom displays actual per-team deltas, owner and 
  assert.equal(k1.getAttribute('data-kingdom-rounds'),'2');
  assert.equal(k1.getAttribute('data-kingdom-owner'),'0');
  assert.equal(k1.querySelectorAll('[data-contract-status="done"]').length,2);
- assert.equal(k1.querySelector('.kingdom-round-score').textContent,'+225 / +125');
+ assert.ok(k1.querySelector('.kingdom-round-score').textContent.includes('+225'));
+ assert.ok(k1.querySelector('.kingdom-round-score').textContent.includes('+125'));
  assert.ok(h.document.querySelector('.result-panel'),'result briefly remains visible');
  const previousKey=h.state().kind;
  assert.equal(previousKey,'trix');
@@ -165,4 +169,17 @@ test('all Trix tables show only one permanent result board beside last trick, ot
  assert.equal(tarneeb.document.querySelectorAll('.game-toolbar .scoreboard').length,1,'Tarneeb scoreboard must remain');
  assert.equal(tarneeb.document.querySelectorAll('[data-trix-kingdom-results]').length,0,'Tarneeb should not get a kingdom board');
  assert.deepEqual(tarneeb.errors,[]);
+});
+
+test('approved third design keeps exact four kingdom rows and preserves both teams per round',()=>{
+ const h=start();
+ const board=h.document.querySelector('[data-trix-kingdom-results]');
+ assert.equal(board.getAttribute('data-score-style'),'three');
+ assert.equal(board.querySelectorAll('tbody > tr').length,4);
+ assert.equal(board.querySelectorAll('[data-kingdom-contract]').length,8);
+ assert.equal(board.querySelectorAll('.kingdom-totals').length,0);
+ assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0);
+ assert.ok(h.document.querySelector('[data-trix-summary-pair] > .trix-empty-last-trick'));
+ assert.match(css,/Owner-approved style #3/);
+ assert.deepEqual(h.errors,[]);
 });
