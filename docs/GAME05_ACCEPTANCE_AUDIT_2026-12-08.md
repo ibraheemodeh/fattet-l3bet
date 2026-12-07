@@ -3,7 +3,7 @@
 ## Scope and owner decisions
 - Game: `trix-complex-partner`, 4 players, opposite-seat partnerships.
 - **Owner-approved UI**: top-left four compact kingdom result cards in a 2x2 layout; kingdom owner, single team total and marked Complex/Trix completion state. Last trick remains top right.
-- **Owner-approved seats**: four symmetric positions, independent trick/round point counters, anonymous opponent card backs, 20-second circular **visual** indicator in place of waiting text.
+- **Owner-approved seats and timer**: four symmetric positions, separate trick/round counters, anonymous opponent backs, and a glowing 20-second circular clock around the **active** player's name. The owner subsequently requested that expiry make the next legal move and advance play.
 - Keep all changes off `main` pending explicit final approval. Network/multiplayer is deferred by the project-wide plan until later games.
 
 ## Official rules cross-check
@@ -20,11 +20,12 @@ Reference: [Jawaker Trix Complex rules](https://blog.jawaker.com/trix-complex-ru
 - 300 additional seeded complete matches with randomized legal plays, contract selection order and selective doubling, plus focused rule edge cases: local tests passed.
 - Source-controlled regression suite: `test/trix-complex-partner-final-rules-uat.test.cjs` (6 checks, 300 whole-match trajectories).
 - Branch-only CI: `.github/workflows/game05-final-uat.yml`; runs focused rules tests, then `npm test`, then builds a standalone web version.
-- Existing UI checks: `test/trix-kingdom-auto-next-uat-20261207.test.cjs` confirm result panel placement, last trick, automatic transition between deals, and private doubling secrecy.
+- UI regression checks: `test/trix-kingdom-auto-next-uat-20261207.test.cjs` confirm scorecard and last-trick placement, auto-next-round, hidden declarations, and new 20-second real clock: active-seat-only ring, legal fallback on contract/double/play/sequence/pass, pause/resume, no reset on rerender, and other games unaffected.
+- Relevant isolated GitHub CI run **47938555693 passed**; official offline bundle produced. Manual Chromium headless preview also showed the 20-second clock advancing a contract legally.
 
 ## Open acceptance boundaries
 1. **Owner hands-on acceptance of Game05** is still required. Prior owner approvals cover UI subcomponents, not the entire game.
-2. The **20-second ring is a visual CSS countdown**, not a server-enforced deadline or automatic move. Do not claim otherwise. Implementing auto-play on timeout needs an explicit gameplay rule decision.
+2. The **20-second clock is now enforced locally**: it expires via an actual JavaScript deadline and automatically calls the existing Trix engine's legal action (choose first available contract, no-double declaration, legal played card, or legal Trix pass). It is not a server-enforced multiplayer deadline; refreshing the offline page starts a new local clock.
 3. Cross-device browser behavior should be checked by the owner on actual hardware; tests are not a substitute for manual play.
 4. Online multiplayer remains deferred by owner instruction, not a blocker for the current offline versus-computer prototype.
 
