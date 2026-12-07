@@ -6716,6 +6716,43 @@ body[data-page="game"] .player .player-name.trix-turn-timer-name:after{
  letter-spacing:.2px;background:#173327;padding:1px 4px;border-radius:999px;border:1px solid #7a8d63
 }
 @keyframes trixTurnCountdown{from{--trix-turn-angle:360deg}to{--trix-turn-angle:0deg}}
+
+
+/* Real Game05 20-second turn deadline: only the active seat glows; the previous
+   waiting-player mock timer must never run or suggest multiple simultaneous clocks.
+   CSS animation is synced with the engine's remaining deadline per render. */
+@property --trix-turn-count{syntax:'<integer>';inherits:false;initial-value:20}
+@keyframes game05TurnCount{from{--trix-turn-count:var(--trix-turn-start,20)}to{--trix-turn-count:0}}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ position:relative!important;padding:7px 11px!important;border-radius:999px!important;
+ color:#fff9d7!important;background:#204634!important;
+ z-index:0!important;isolation:isolate!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::before{
+ content:''!important;position:absolute!important;inset:-5px!important;
+ border-radius:999px!important;padding:3px!important;z-index:-1!important;
+ background:conic-gradient(from -90deg,#fee38a var(--trix-turn-angle),#446454 0)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+ animation:trixTurnCountdown var(--trix-turn-duration,20000ms) linear forwards!important;
+ box-shadow:0 0 12px #e6ce6777!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::after{
+ counter-reset:game05seconds var(--trix-turn-count)!important;
+ content:counter(game05seconds)!important;
+ position:absolute!important;bottom:-12px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ min-width:19px!important;padding:2px 4px!important;
+ border:1px solid #d4b66d!important;border-radius:9px!important;
+ background:#17392d!important;color:#ffe6a2!important;
+ text-align:center!important;font:800 9px/1.1 Tahoma,sans-serif!important;
+ animation:game05TurnCount var(--trix-turn-duration,20000ms) steps(var(--trix-turn-start,20),end) forwards!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-paused::before,
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-paused::after{
+ animation-play-state:paused!important;
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
