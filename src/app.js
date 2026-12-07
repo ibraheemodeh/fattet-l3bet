@@ -673,21 +673,11 @@ function trixKingdomResults(s){
   s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];
  const history=Array.isArray(s.history)?s.history:[];
  const fmt=n=>(n>0?'+':'')+n;
- const scorePair=delta=>{
-  if(!Array.isArray(delta)||delta.length!==4)return '<span class="kingdom-score-pending">—</span>';
-  if(s.partner){
-   const our=delta[0]+delta[2],their=delta[1]+delta[3];
-   return '<span class="kingdom-score-pair"><b class="kingdom-score-us '+(our<0?'negative':'positive')+'" dir="ltr">'+fmt(our)+'</b>'+
-    '<small class="kingdom-score-them '+(their<0?'negative':'positive')+'" dir="ltr">'+fmt(their)+'</small></span>';
-  }
-  return '<span class="kingdom-score-pair"><b class="kingdom-score-us '+(delta[0]<0?'negative':'positive')+'" dir="ltr">'+fmt(delta[0])+'</b>'+
-   '<small class="kingdom-score-them" dir="ltr">'+delta.slice(1).map(fmt).join(' / ')+'</small></span>';
- };
  const badges={complex:['♛','كمبلكس'],sequence:['J↗A','تركس'],king:['♥','شيخ الكبة'],queens:['Q','بنات'],diamonds:['♦','ديناري'],tricks:['♣','لطوش'],tarneeb:['♠','طرنيب'],lasttwo:['Ⅱ','آخر لمتين']};
- const rows=Array.from({length:4},(_,i)=>{
+ const cards=Array.from({length:4},(_,i)=>{
   const number=i+1,owner=((s.king+number-s.kingdom)%4+4)%4;
-  const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
   const current=number===s.kingdom;
+  const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
   const markers=contracts.map(contract=>{
    const rec=completed.find(item=>item.contract===contract);
    const done=Array.isArray(rec?.delta)&&rec.delta.length===4;
@@ -695,35 +685,24 @@ function trixKingdomResults(s){
    const status=done?'done':playing?'active':'pending';
    const [symbol,label]=badges[contract]||['◆',Trix.labels[contract]||contract];
    return '<span class="kingdom-contract-mark '+status+'" data-kingdom-contract="'+contract+
-     '" data-contract-status="'+status+'" title="'+esc(label)+'" aria-label="'+esc(label)+(done?' مكتملة':playing?' جارية':' لم تلعب')+'">'+
-     '<b class="kingdom-mark-icon">'+esc(symbol)+'</b><small>'+esc(label)+'</small>'+
-     '<span class="kingdom-mark-status" aria-hidden="true">'+(done?'✓':playing?'●':'○')+'</span></span>';
+    '" data-contract-status="'+status+'" title="'+esc(label)+'" aria-label="'+esc(label)+(done?' مكتملة':playing?' جارية':' لم تلعب')+'">'+
+    '<b class="kingdom-mark-icon">'+esc(symbol)+'</b>'+
+    '<span class="kingdom-mark-status" aria-hidden="true">'+(done?'✓':playing?'●':'○')+'</span></span>';
   }).join('');
   const points=completed.reduce((acc,item)=>{
    if(Array.isArray(item.delta)&&item.delta.length===4)for(let p=0;p<4;p++)acc[p]+=item.delta[p];
    return acc;
   },[0,0,0,0]);
-  const scored=completed.some(item=>Array.isArray(item.delta)&&item.delta.length===4);
-  return '<tr class="kingdom-result-row '+(current?'is-current':'')+
+  const total=s.partner?points[0]+points[2]:points[0];
+  return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
    '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
-   '<th scope="row" class="kingdom-owner-cell"><span class="kingdom-index">'+number+'</span>'+
-   '<span class="kingdom-owner" title="'+esc(name(owner))+'">المملكة '+number+' <small>'+esc(name(owner))+'</small></span>'+
-   (current?'<span class="kingdom-current-arrow" title="المملكة الحالية">▶</span>':'')+
-   '<span class="kingdom-contract-marks">'+markers+'</span></th>'+
-   '<td class="kingdom-round-score" title="مجموع هذه المملكة">'+
-   scorePair(scored?points:null)+'</td></tr>';
+   '<div class="kingdom-mini-title"><span class="kingdom-mini-owner" title="'+esc(name(owner))+'">م'+number+' '+esc(name(owner))+'</span></div>'+
+   '<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>'+
+   '<div class="kingdom-contract-marks" role="group" aria-label="حالة طلبات المملكة">'+markers+'</div></li>';
  }).join('');
- return '<aside class="kingdom-results-panel kingdom-results-style-3 kingdom-results-total-only" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
-  '" data-score-style="totals-only" role="group" aria-label="جدول نتائج الممالك الأربع">'+
-  '<header><div class="kingdom-headline"><span class="kingdom-headline-symbol" aria-hidden="true">◆</span><strong>جدول النتائج</strong></div>'+
-  '<small class="kingdom-current-number">المملكة '+s.kingdom+' من ٤</small></header>'+
-  '<div class="kingdom-score-legend"><span><i class="kingdom-legend-us"></i>'+(s.partner?'فريقك':'أنت')+'</span>'+
-  '<span><i class="kingdom-legend-them"></i>'+(s.partner?'الخصم':'الآخرون')+'</span></div>'+
-  '<div class="kingdom-result-list kingdom-table-scroll"><table class="kingdom-round-table" aria-label="نتيجة كل جولة في كل مملكة">'+
-  '<thead><tr><th scope="col">المملكة والطلبات</th><th scope="col">المجموع</th></tr></thead>'+
-  '<tbody>'+rows+'</tbody><tfoot><tr class="kingdom-match-total"><th scope="row">مجموع المباراة</th><td>'+
-  scorePair(history.some(item=>Array.isArray(item.delta)&&item.delta.length===4)?s.scores:null)+
-  '</td></tr></tfoot></table></div></aside>';
+ return '<aside class="kingdom-results-panel kingdom-results-cards-2x2" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
+  '" data-score-style="cards-2x2" role="group" aria-label="نتائج الممالك الأربع أعلى يسار الطاولة">'+
+  '<ol class="kingdom-result-list kingdom-card-grid">'+cards+'</ol></aside>';
 }
 function tableCards(s){
  const last=lastTrickPanel(s),kingdom=trixKingdomResults(s);
