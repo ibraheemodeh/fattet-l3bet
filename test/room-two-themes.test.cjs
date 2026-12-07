@@ -82,7 +82,7 @@ test('Trick badges use individual, partnership and exact-bid scoring',()=>{
 test('Corner scoreboard shows team or personal totals and keeps round progress by the seat',()=>{
  const h=harness();
  const scores=selector=>[...h.document.querySelectorAll(selector)].map(e=>Number(e.textContent));
- h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];render()");
+ h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];save();render()");
  // Current approved Game05 has four kingdom cards; the duplicate toolbar
  // scoreboard is intentionally absent. Match scores remain in engine state.
  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0);
