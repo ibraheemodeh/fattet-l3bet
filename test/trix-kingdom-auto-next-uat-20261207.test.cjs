@@ -149,3 +149,17 @@ test('Trix score strip displays an empty last-trick placeholder until the first 
  assert.doesNotMatch(hidden,/H13|data-doubled-card/);
  assert.deepEqual(h.errors,[]);
 });
+
+test('all Trix tables show only one permanent result board beside last trick, other games retain top scores',()=>{
+ for(const id of ['trix-complex-partner','trix-complex','trix-partner','trix','kasra-partner','kasra']){
+  const h=start(id);
+  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0,id+' duplicated the points header');
+  assert.equal(h.document.querySelectorAll('[data-trix-kingdom-results]').length,1,id+' must have one persistent kingdom board');
+  assert.equal(h.document.querySelectorAll('.trix-summary-pair').length,1,id+' must keep the last trick adjacent');
+  assert.deepEqual(h.errors,[],id);
+ }
+ const tarneeb=start('tarneeb');
+ assert.equal(tarneeb.document.querySelectorAll('.game-toolbar .scoreboard').length,1,'Tarneeb scoreboard must remain');
+ assert.equal(tarneeb.document.querySelectorAll('[data-trix-kingdom-results]').length,0,'Tarneeb should not get a kingdom board');
+ assert.deepEqual(tarneeb.errors,[]);
+});
