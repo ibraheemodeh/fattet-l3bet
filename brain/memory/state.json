@@ -6,8 +6,8 @@
   "brainBranch": "brain/independent-lab",
   "gameDevelopmentBranch": "feature/rules-audit-50-20261126",
   "sourceSnapshotSha": "5ecbbaab3534d146e75df917fb734ef7a94d449a",
-  "lastOfflineClosedGame": 2,
-  "nextOfflineGame": 3,
+  "lastOfflineClosedGame": 6,
+  "nextOfflineGame": 7,
   "ownerApprovals": {
     "game01OfflineUX": true,
     "mergeToMain": false,
@@ -167,5 +167,24 @@
       "checks": "5 required green; optional Windows skipped",
       "regression": "test/shared-card-shuffle-rng-integrity.test.cjs"
     }
-  }
+  },
+  "currentOwnerApproval": {
+    "sourceBranch": "owner/approved-game-reference-20261208",
+    "referencePath": "docs/OWNER_APPROVAL_50_GAMES.json",
+    "sourceBlobSha": "fa6f8e613f51b064b0ad5bdfe5fb50e5adc68097",
+    "approvedOfflineGames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "nextPendingGame": 7,
+    "scope": "OFFLINE_WEB_ONLY",
+    "networkApproved": 0,
+    "asOf": "2026-12-08",
+    "sourceRequiresLiveAudit": true
+  },
+  "nextGameDevelopmentBranch": "feature/game07-trix-solo-final-uat-20261208"
 }
