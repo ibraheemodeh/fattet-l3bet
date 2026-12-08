@@ -5495,6 +5495,24 @@ body[data-page="game"] .approved-standard-scores .individual-scores>span>small{
   left:calc(100% + 2px);
  }
 }
+
+/* Browser evidence #145: guaranteed phone-sized switch control even during
+   approved-seat clock redraws; maintain owner-visible theme options. */
+@media (max-width:650px) {
+ body[data-page="game"] .game-toolbar .table-tools .room-theme-button {
+  display:inline-grid!important; box-sizing:border-box!important;
+  flex:0 0 64px!important; width:64px!important; min-width:64px!important;
+  height:44px!important; min-height:44px!important;
+ }
+}
+/* At exactly 320px, the top Tarneeb name chip is wider than the lower
+   name chip. Offset the complete upper seat (name + detached counter), not
+   the score alone, so the 68px badge remains on-screen and never overlaps. */
+@media (max-width:340px) {
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player-2 {
+  left:calc(50% - 8px);
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
