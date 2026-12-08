@@ -5,6 +5,9 @@ on:
       - feature/game07-trix-solo-final-uat-20261208
     paths:
       - '.github/workflows/game07-trix-solo-visual-smoke.yml'
+      - 'src/styles.css'
+      - 'src/app.js'
+      - 'src/engines/trix.js'
   workflow_dispatch:
 permissions:
   contents: read
