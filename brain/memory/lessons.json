@@ -344,6 +344,23 @@
         "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47509924463",
         "result": "SUCCESS"
       }
+    },
+    {
+      "id": "BL-021",
+      "stage": "governance",
+      "severity": "P1",
+      "signature": "owner-reference-updated-without-append-only-lock",
+      "failure": "CI حماية سجل اعتماد الألعاب الخمسين فشل بعد توسيع SH-10 للألعاب 01–06، لأن الملف الرئيسي تغيّر بينما قفل 0001.json التاريخي بقي يمثل قرار Game05 السابق.",
+      "rootCause": "غياب إنشاء قفل اعتماد جديد مترابط مع تصريح المالك عند تغيير sharedDecisions وinheritedSharedDecisions، مع وجوب عدم تغيير قفل قديم.",
+      "prevention": "لا تعدّل قفل 0001 أو اختبار الحماية. أنشئ نسخة 0002 أو التالية مع ownerQuote وownerDecisionDate وchangedFields؛ اعتمد نسخة المرجع الحالية كصورة كاملة وافحص CI على نفس SHA.",
+      "reuseCheck": "بعد كل اعتماد أو تعديل، هل يوجد قفل تسلسلي جديد يوثّق النص الدقيق للمالك وكل الحقول المعدلة، وهل نجح فحص سجل الاعتمادات على SHA التغيير نفسه؟",
+      "testPath": "test/owner-approved-register.test.cjs",
+      "fixSha": "f03b22f915b419b7b843dcee8e4e93f7437078b7",
+      "verified": {
+        "sourceSha": "f03b22f915b419b7b843dcee8e4e93f7437078b7",
+        "ciRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/48062514725",
+        "result": "SUCCESS"
+      }
     }
   ]
 }
