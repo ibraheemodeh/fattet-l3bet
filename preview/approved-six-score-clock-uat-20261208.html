@@ -5462,6 +5462,17 @@ body[data-page="game"] .approved-turn-seconds{
   font-size:9px;
  }
 }
+
+/* The actual upper-left scoreboard (not the hidden legacy DOM oracle) keeps
+   Syrian bid/taken captions readable in its compact two-column grid. */
+body[data-page="game"] .approved-standard-scores .individual-scores>span>small{
+ display:block;
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.35;
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -11292,8 +11303,9 @@ function syncApprovedTurnClock(freeze=false){
    save();
   }
  }else if(!Number.isFinite(t.startedAt)){
+  // Runtime start does not itself rewrite the persisted save.
+  // Pagehide/pause store the exact remaining time instead.
   t.startedAt=Date.now();
-  save();
  }
 }
 function approvedClockRemaining(){
@@ -11316,11 +11328,14 @@ function scheduleApprovedClockLabel(s,signature){
  const tick=()=>{
   if(page!=='game'||paused||$('#dialog').open||document.hidden||active?.state!==s||
     !approvedClockApplies(s)||active?.turnClock?.signature!==signature)return;
-  const seconds=Math.ceil(approvedClockRemaining()/1000);
+  const left=approvedClockRemaining(),seconds=Math.ceil(left/1000);
   const label=document.querySelector('[data-turn-seconds-seat="'+s.turn+'"]');
   const ring=document.querySelector('[data-turn-timer-seat="'+s.turn+'"]');
   if(label)label.textContent=String(seconds);
-  if(ring)ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
+  if(ring){
+   ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
+   ring.setAttribute('data-turn-timer-left-ms',String(Math.ceil(left)));
+  }
   if(seconds>0)turnTicker=setTimeout(tick,1000);
  };
  turnTicker=setTimeout(tick,1000);
