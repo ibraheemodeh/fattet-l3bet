@@ -8,6 +8,7 @@ const candidates=[
  ['htmlpreview-branch','https://htmlpreview.github.io/?https://github.com/'+base+'/blob/ui/trix-kingdom-score-crowns-20261208/Fattet-L3bet.html'],
  ['htmlpreview-blob','https://htmlpreview.github.io/?https://github.com/'+base+'/blob/'+ref+'/Fattet-L3bet.html'],
  ['htmlpreview-raw','https://htmlpreview.github.io/?https://raw.githubusercontent.com/'+base+'/'+ref+'/Fattet-L3bet.html'],
+ ['dedicated-github-pages','https://ibraheemodeh.github.io/fattet-l3bet/preview/trix-kingdom-score-crowns-20261208.html'],
  ['github-pages','https://ibraheemodeh.github.io/fattet-l3bet/']
 ];
 const cp=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(fs.existsSync);
@@ -24,11 +25,13 @@ async function main(){
     const found=await page.locator('[data-launch="trix-complex"]').count();
     const message=await page.locator('body').innerText().catch(()=>'<unavailable>');
     let launched=false;
+    let detail='';
     if(found){
      await page.locator('[data-launch="trix-complex"]').first().click();
      launched=await page.locator('.trix-kingdom-scores').count()===1;
+     detail=(await page.locator('body').innerText().catch(()=>'' )).slice(0,180);
     }
-    console.log(JSON.stringify({candidate:label,url,status:response?.status(),title,found,launched,excerpt:message.slice(0,140)}));
+    console.log(JSON.stringify({candidate:label,url,status:response?.status(),title,found,launched,detail,excerpt:message.slice(0,140)}));
    }catch(error){
     console.log(JSON.stringify({candidate:label,url,error:String(error).slice(0,400)}));
    }finally{await page.close()}
