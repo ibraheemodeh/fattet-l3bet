@@ -5166,7 +5166,7 @@ body[data-page="game"] .table-area.has-approved-score.has-last-trick>.last-trick
 }
 
 /* The 20-second arc surrounds ONLY the active Game05 player's name. */
-body[data-page="game"][data-active-game="trix-complex-partner"] .approved-timed-name{
+body[data-page="game"] .approved-timed-name{
  box-sizing:border-box;
  position:relative;
  display:inline-flex;
@@ -5421,4 +5421,39 @@ body[data-page="game"] .game-toolbar>.scoreboard.scoreboard-compat{
  padding:0!important;
  border:0!important;
  box-shadow:none!important;
+}
+
+
+/* Owner 8 Dec: identical 20s countdown on every approved table (1–6). */
+body[data-page="game"] .approved-timed-name{
+ min-width:48px;
+ overflow:visible;
+}
+body[data-page="game"] .approved-turn-seconds{
+ position:absolute;
+ z-index:3;
+ right:-7px;
+ bottom:-13px;
+ display:grid;
+ place-items:center;
+ box-sizing:border-box;
+ min-width:22px;
+ height:18px;
+ border-radius:12px;
+ border:1px solid #d3b77f;
+ background:#123628;
+ color:#f7e4b1;
+ font:800 10px/1 Tahoma,"Segoe UI",sans-serif;
+ font-variant-numeric:tabular-nums;
+ pointer-events:none;
+ box-shadow:0 1px 4px #001a1260;
+}
+@media(max-width:650px){
+ body[data-page="game"] .approved-turn-seconds{
+  min-width:19px;
+  height:16px;
+  right:-5px;
+  bottom:-11px;
+  font-size:9px;
+ }
 }
