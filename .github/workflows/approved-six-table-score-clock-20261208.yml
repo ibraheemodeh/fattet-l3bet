@@ -1,0 +1,51 @@
+name: Approved six scoreboards, contract counters and Game05 clock QA
+on:
+  push:
+    branches:
+      - fix/approved-six-table-score-clock-20261208
+  pull_request:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/approved-six-table-score-clock-20261208.test.cjs'
+      - '.github/workflows/approved-six-table-score-clock-20261208.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: approved-six-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  six-locked-tables:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate patched JavaScript syntax
+        run: node --check src/app.js
+      - name: Run owner-requested six-table regression and existing seat counters
+        run: >-
+          node --test
+          test/approved-six-table-score-clock-20261208.test.cjs
+          test/all-tables-trick-counters.test.cjs
+          test/player-seat-counter-accessibility.test.cjs
+          test/last-public-trick-cards-20261207.test.cjs
+      - name: Compile standalone offline browser app
+        run: npm run build:web
+      - name: Confirm exact source widgets made it into the standalone HTML
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          for(const v of ['approvedSixScorePanel','approvedClockRemaining','approved-turn-ring','data-approved-six-scoreboard','last-trick-seat-0'])
+           assert.ok(html.includes(v),v+' missing from bundle');
+          assert.doesNotMatch(html,/<script[^>]+src=/);
+          console.log('Approved six audit bundle is self-contained:',process.env.GITHUB_SHA);
+          NODE
