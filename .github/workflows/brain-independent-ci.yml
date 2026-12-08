@@ -27,6 +27,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/owner-reference-audit.cjs
+      - name: Preflight current Game07 against real owner decisions and verified lessons
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/owner-preflight.cjs --game 7
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
       - name: Validate zero-budget task registry and linked lessons
