@@ -84,6 +84,17 @@ def main():
                             let p=(s.dealer+1)%4;
                             while(p!==0){s.bids[p]=2;p=(p+1)%4;}
                           }
+                          if(s.kind==='tarneeb'&&s.phase==='bid'){
+                            // The Tarneeb saved-state validator replays every
+                            // auction entry and rejects a forged seat order.
+                            s.bid=6;s.bidder=null;s.passed=[];s.auction=[];
+                            let p=(s.dealer+1)%4;
+                            while(p!==0){
+                              s.passed.push(p);
+                              s.auction.push({p,bid:null});
+                              p=(p+1)%4;
+                            }
+                          }
                           s.turn=0;
                           if(s.kind==='trix'&&s.phase==='contract')s.king=0;
                           delete data.active.turnClock;
