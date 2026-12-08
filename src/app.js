@@ -205,7 +205,7 @@ function dialog(title,body){
  d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="icon-button" data-action="close-dialog" aria-label="إغلاق">×</button></div><div class="dialog-content">${body}</div>`;
  if(!d.open)d.showModal();
 }
-$('#dialog').addEventListener('close',()=>{if(page==='game'&&active?.state?.variant==='trix-complex-partner')render();else schedule();});
+$('#dialog').addEventListener('close',()=>{if(page==='game'&&['trix-complex-partner','trix-partner'].includes(active?.state?.variant))render();else schedule();});
 function game(){return Catalog.find(g=>g.id===active?.id);}
 function name(p){return p===0?data.profile.name:['','عمر','ليان','سامي','نور','زيد'][p]||'الكمبيوتر';}
 function heading(){
