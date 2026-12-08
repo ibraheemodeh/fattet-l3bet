@@ -5255,6 +5255,158 @@ body[data-page="game"] .approved-turn-arc{
 @media(prefers-reduced-motion:reduce){
  body[data-page="game"] .approved-turn-arc{animation:none}
 }
+
+/* Owner-approved 4 compact kingdom cards, 2x2 within ONE panel at TOP LEFT.
+   Last-trick remains at top right, completely unchanged. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+ display:block!important;box-sizing:border-box!important;position:relative!important;
+ width:min(100%,327px)!important;max-width:327px!important;height:auto!important;min-height:0!important;
+ padding:7px!important;margin:0!important;overflow:visible!important;
+ border:2px solid #c5a25d!important;border-radius:14px!important;
+ background:linear-gradient(155deg,#043b2c,#03281e)!important;
+ box-shadow:0 6px 13px #031d1454!important;direction:rtl!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2::before,
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2::after{display:none!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-card-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:6px!important;margin:0!important;padding:0!important;
+ max-height:none!important;overflow:visible!important;flex:none!important;list-style:none!important;
+ direction:ltr!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:space-between!important;box-sizing:border-box!important;position:relative!important;
+ width:100%!important;min-width:0!important;min-height:84px!important;height:auto!important;
+ gap:4px!important;margin:0!important;padding:5px!important;border-radius:10px!important;
+ border:1px solid #b99a56!important;background:linear-gradient(160deg,#0b5038,#043525)!important;
+ box-shadow:0 2px 4px #031f1d4d!important;color:#effcf1!important;direction:rtl!important;
+ overflow:hidden!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card.is-current{
+ border-color:#e4e978!important;background:linear-gradient(160deg,#176f46,#08442d)!important;
+ box-shadow:0 0 0 1px #e8dc74,0 0 12px #b5ee4e75!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-title{
+ display:flex;align-items:center;justify-content:center;
+ min-width:0!important;min-height:20px!important;
+ margin:-5px -5px 0!important;padding:2px 3px!important;
+ border-radius:8px 8px 0 0!important;background:#efd38a!important;
+ color:#123c2d!important;text-align:center!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-owner{
+ display:block;max-width:100%;font:800 11px/1.3 Tahoma,"Segoe UI",sans-serif!important;
+ color:#13392c!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-round-score{
+ display:block!important;grid-column:auto!important;justify-self:stretch!important;
+ align-self:center!important;box-sizing:border-box!important;width:88%!important;
+ margin:0 auto!important;padding:2px 5px!important;line-height:1!important;text-align:center!important;
+ border:1px solid #368a56!important;border-radius:50px!important;background:#003722!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total{
+ font:900 17px/1.15 Tahoma,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums;
+ color:#f3f8f0!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total.positive{color:#8df28d!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total.negative{color:#f46e6b!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-marks{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:4px!important;margin:0!important;min-height:18px!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;padding:1px 2px!important;min-height:16px!important;
+ border:0!important;background:transparent!important;color:#e9e4c5!important;
+ font:700 10px/1.05 Tahoma,"Segoe UI",sans-serif!important;white-space:nowrap;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-icon{
+ color:#ead087!important;font-size:12px!important;font-weight:900!important;line-height:1!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-status{
+ color:#b0c5bc!important;font-size:12px!important;font-weight:900!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.done .kingdom-mark-status{color:#83f8a6!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.active .kingdom-mark-status{color:#f6d77a!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.pending{opacity:.72!important}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+  width:100%!important;max-width:none!important;padding:4px!important;border-radius:10px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-card-grid{gap:3px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card{
+  min-height:76px!important;padding:3px 2px!important;gap:3px!important;border-radius:7px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-title{
+  min-height:18px!important;margin:-3px -2px 0!important;padding:2px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-owner{font-size:9px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total{font-size:13px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-marks{gap:0!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark{gap:1px!important;padding:0 1px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-icon{font-size:9px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-status{font-size:10px!important}
+}
+
+
+
+/* Preserve absolute upper-left placement alongside the approved upper-right
+   last trick; only the kingdom-card appearance is imported from blob 5e60472. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+ position:absolute!important;
+ left:clamp(10px,2.4vw,28px)!important;
+ top:10px!important;
+ right:auto!important;
+ width:min(327px,calc(52% - 24px))!important;
+ max-width:327px!important;
+ margin:0!important;
+ z-index:2!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+ box-sizing:border-box;
+ position:absolute;
+ z-index:2;
+ top:10px;
+ right:clamp(10px,2.4vw,28px);
+ left:auto;
+ width:203px;
+ min-height:205px;
+ border-radius:14px;
+ border:2px solid #b49c67;
+ background:radial-gradient(ellipse at 50% 20%,#235142,#0e3028 85%);
+ color:#f1e5c1;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:16px;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick strong{
+ color:#f7d989;
+ font-size:12px;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick span{
+ color:#efdb9d;
+ opacity:.64;
+ font-size:24px;
+}
+@media(max-width:650px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+  left:7px!important;
+  top:8px!important;
+  width:calc(50% - 11px)!important;
+  max-width:none!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  top:8px;
+  right:7px;
+  width:calc(50% - 11px);
+  min-height:202px;
+  border-radius:10px;
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -11376,31 +11528,52 @@ function lastTrickPanel(s){
 /* Owner-approved games 1–6: results left, last public trick right.
  * Trix 4–6 use four 2x2 kingdom cells, not the withdrawn crowns. */
 const APPROVED_SIX_IDS=new Set(['tarneeb','syrian','400','trix-complex','trix-complex-partner','trix-partner']);
+function trixKingdomResults(s){
+ if(s?.kind!=='trix'||!Number.isInteger(s.kingdom)||s.kingdom<1||s.kingdom>4)return '';
+ const contracts=s.variant?.startsWith('kasra')?['complex','tarneeb','lasttwo','sequence']:
+  ['complex-cc','cc-partner'].includes(s.variant)?['complex']:
+  s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];
+ const history=Array.isArray(s.history)?s.history:[];
+ const fmt=n=>(n>0?'+':'')+n;
+ const badges={complex:['♛','كمبلكس'],sequence:['J↗A','تركس'],king:['♥','شيخ الكبة'],queens:['Q','بنات'],diamonds:['♦','ديناري'],tricks:['♣','لطوش'],tarneeb:['♠','طرنيب'],lasttwo:['Ⅱ','آخر لمتين']};
+ const cards=Array.from({length:4},(_,i)=>{
+  const number=i+1,owner=((s.king+number-s.kingdom)%4+4)%4;
+  const current=number===s.kingdom;
+  const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
+  const markers=contracts.map(contract=>{
+   const rec=completed.find(item=>item.contract===contract);
+   const done=Array.isArray(rec?.delta)&&rec.delta.length===4;
+   const playing=current&&s.contract===contract&&!done;
+   const status=done?'done':playing?'active':'pending';
+   const [symbol,label]=badges[contract]||['◆',Trix.labels[contract]||contract];
+   return '<span class="kingdom-contract-mark '+status+'" data-kingdom-contract="'+contract+
+    '" data-contract-status="'+status+'" title="'+esc(label)+'" aria-label="'+esc(label)+(done?' مكتملة':playing?' جارية':' لم تلعب')+'">'+
+    '<b class="kingdom-mark-icon">'+esc(symbol)+'</b>'+
+    '<span class="kingdom-mark-status" aria-hidden="true">'+(done?'✓':playing?'●':'○')+'</span></span>';
+  }).join('');
+  const points=completed.reduce((acc,item)=>{
+   if(Array.isArray(item.delta)&&item.delta.length===4)for(let p=0;p<4;p++)acc[p]+=item.delta[p];
+   return acc;
+  },[0,0,0,0]);
+  const total=s.partner?points[0]+points[2]:points[0];
+  return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
+   '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
+   '<div class="kingdom-mini-title"><span class="kingdom-mini-owner" title="'+esc(name(owner))+'">م'+number+' '+esc(name(owner))+'</span></div>'+
+   '<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>'+
+   '<div class="kingdom-contract-marks" role="group" aria-label="حالة طلبات المملكة">'+markers+'</div></li>';
+ }).join('');
+ return '<aside class="approved-six-score-panel kingdom-results-panel kingdom-results-cards-2x2" data-approved-six-scoreboard data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
+  '" data-score-style="cards-2x2" role="group" aria-label="نتائج الممالك الأربع أعلى يسار الطاولة">'+
+  '<ol class="kingdom-result-list kingdom-card-grid">'+cards+'</ol></aside>';
+}
 function approvedSixScorePanel(s){
  if(!APPROVED_SIX_IDS.has(active?.id))return '';
- if(s.kind!=='trix')return '<aside class="approved-six-score-panel approved-standard-scores" role="group" data-approved-six-scoreboard aria-label="جدول النتائج">'+
+ if(s.kind==='trix')return trixKingdomResults(s);
+ return '<aside class="approved-six-score-panel approved-standard-scores" role="group" data-approved-six-scoreboard aria-label="جدول النتائج">'+
   '<strong class="approved-score-heading">جدول النتائج</strong><div class="scoreboard-values">'+scores(s)+'</div></aside>';
- const count=s.complex?2:5,history=Array.isArray(s.history)?s.history:[];
- const cells=[1,2,3,4].map(k=>{
-  const rounds=history.slice((k-1)*count,k*count);
-  const owner=(s.king+k-s.kingdom+8)%4;
-  const totals=[0,1,2,3].map(p=>rounds.reduce((sum,x)=>sum+(Number.isFinite(x?.delta?.[p])?x.delta[p]:0),0));
-  const players=[0,1,2,3].map(p=>'<span class="approved-kingdom-player" data-score-seat="'+p+'"><small>'+
-   esc(name(p))+'</small><b dir="ltr">'+totals[p]+'</b></span>').join('');
-  return '<article class="approved-kingdom-tile'+(s.kingdom===k&&s.phase!=='over'?' is-current':'')+
-   '" data-kingdom-cell="'+k+'" data-kingdom-owner="'+owner+'">'+
-   '<div class="approved-kingdom-title"><b>المملكة '+k+'</b><span>'+rounds.length+'/'+count+'</span></div>'+
-   '<small class="approved-kingdom-owner">ملكها: '+esc(name(owner))+'</small>'+
-   '<div class="approved-kingdom-players">'+players+'</div></article>';
- }).join('');
- const total=s.partner?'فريقك '+(s.scores[0]+s.scores[2])+' · الخصم '+(s.scores[1]+s.scores[3]):
-  'الإجمالي: '+s.scores.join(' / ');
- return '<aside class="approved-six-score-panel approved-kingdom-board" role="group" data-approved-six-scoreboard aria-label="نتائج الممالك الأربع">'+
-  '<div class="approved-score-heading"><strong>جدول النتائج</strong><small>'+esc(total)+'</small></div>'+
-  '<div class="approved-kingdom-grid">'+cells+'</div></aside>';
 }
 
-function tableCards(s){const last=lastTrickPanel(s),score=approvedSixScorePanel(s);return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${score?' has-approved-score':''}">${score}${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${last}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+function tableCards(s){const last=lastTrickPanel(s),score=approvedSixScorePanel(s);const placeholder=s.kind==='trix'&&!last?'<aside class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></aside>':'';return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${score?' has-approved-score':''}">${score}${placeholder}${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${last}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
