@@ -9,6 +9,7 @@ on:
       - 'src/styles.css'
       - 'test/game06-trix-partner-owner-uat-20261208.test.cjs'
       - 'test/game06-trix-partner-ui-uat-20261208.test.cjs'
+      - 'test/game06-trix-partner-full-ui-human-play-20261208.test.cjs'
       - '.github/workflows/game06-trix-partner-uat.yml'
   workflow_dispatch:
 permissions:
@@ -16,7 +17,7 @@ permissions:
 jobs:
   game06-rules-ui-and-web:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -27,7 +28,11 @@ jobs:
       - name: Build standalone offline game
         run: npm run build:web
       - name: Verify Game06 twenty contracts, rule scoring, doubling and approved table UI
-        run: node --test test/game06-trix-partner-owner-uat-20261208.test.cjs test/game06-trix-partner-ui-uat-20261208.test.cjs test/trix-complex-partner-final-rules-uat.test.cjs test/trix-kingdom-auto-next-uat-20261207.test.cjs
+        run: node --test test/game06-trix-partner-owner-uat-20261208.test.cjs test/game06-trix-partner-ui-uat-20261208.test.cjs test/game06-trix-partner-full-ui-human-play-20261208.test.cjs test/trix-complex-partner-final-rules-uat.test.cjs test/trix-kingdom-auto-next-uat-20261207.test.cjs
+      - name: Full project regression (all games)
+        run: npm test
+      - name: Verify offline bundle before owner testing
+        run: node --test test/ui.test.cjs
       - name: Save offline HTML for owner testing
         uses: actions/upload-artifact@v4
         with:
