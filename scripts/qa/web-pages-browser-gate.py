@@ -108,7 +108,15 @@ def check_game_nav_labels(page, width):
         assert home.count()==1 and home.is_visible(), ('mobile navigation inaccessible',width)
         # Bots and timed turns rerender the toolbar. Read its bounds via a
         # locator-backed evaluate, which retries after transient DOM detach.
-        bounds=home.evaluate('(el)=>{const r=el.getBoundingClientRect();return {width:r.width,height:r.height}}')
+        # A bot can repaint the toolbar between is_visible() and geometry.
+        # Retry until one connected, rendered 44px target is observable.
+        page.wait_for_function("""() => {
+          const el=document.querySelector('.game-toolbar > [data-page="home"]');
+          if(!el||!el.isConnected)return false;
+          const r=el.getBoundingClientRect();
+          return r.width>=44&&r.height>=44;
+        }""", timeout=3500)
+        bounds=home.bounding_box()
         assert bounds and bounds['width']>=44 and bounds['height']>=44, (
             'mobile home target too small',width,bounds)
     if width in (390,1366):
