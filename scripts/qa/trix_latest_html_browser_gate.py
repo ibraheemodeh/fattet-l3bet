@@ -21,6 +21,7 @@ import os
 import pathlib
 import socketserver
 import threading
+import datetime
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -123,6 +124,12 @@ def main():
                 # 20s timeout or queued bot must not race the presentation test.
                 # The independent timed-play tests cover real turn progression.
                 review_page.clock.install()
+                # install() only mocks timers; it does NOT freeze their flow.
+                # Freeze *before navigation* so an automated bot cannot take
+                # a legal turn while verifying that switching room themes
+                # preserves the initial four hands. Clock expiry is tested
+                # separately with time advancement in the six-game gate.
+                review_page.clock.pause_at(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=1))
                 review_errors=[]
                 review_page.on('pageerror',lambda err:review_errors.append(str(err)))
                 try:
