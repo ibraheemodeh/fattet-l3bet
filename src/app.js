@@ -122,7 +122,7 @@ let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.a
 const GAME05_TURN_MS=20000;
 let game05TurnClock=null;
 function game05TimedPhase(s){
- return s?.kind==='trix'&&['trix-complex-partner','trix-partner'].includes(s.variant)&&
+ return s?.kind==='trix'&&['trix-complex-partner','trix-partner','trix'].includes(s.variant)&&
   ['contract','double','play','sequence'].includes(s.phase);
 }
 function game05TurnSignature(s){
@@ -205,7 +205,7 @@ function dialog(title,body){
  d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="icon-button" data-action="close-dialog" aria-label="إغلاق">×</button></div><div class="dialog-content">${body}</div>`;
  if(!d.open)d.showModal();
 }
-$('#dialog').addEventListener('close',()=>{if(page==='game'&&['trix-complex-partner','trix-partner'].includes(active?.state?.variant))render();else schedule();});
+$('#dialog').addEventListener('close',()=>{if(page==='game'&&['trix-complex-partner','trix-partner','trix'].includes(active?.state?.variant))render();else schedule();});
 function game(){return Catalog.find(g=>g.id===active?.id);}
 function name(p){return p===0?data.profile.name:['','عمر','ليان','سامي','نور','زيد'][p]||'الكمبيوتر';}
 function heading(){
@@ -688,7 +688,7 @@ function trixSequenceBoard(s){
 }
 
 function sequenceBoard(s){return `<div class="sequence-board">${C.suits.map(su=>{const b=s.board[su];return `<div class="sequence-row"><span class="${su==='H'||su==='D'?'red':''}">${C.symbol[su]}</span><div>${Array.from({length:s.kind==='sevens'&&s.scores?8:13},(_,i)=>i+(s.kind==='sevens'&&s.scores?7:2)).map(r=>`<i class="sequence-cell ${b&&r>=b.lo&&r<=b.hi?'filled':''} ${['H','D'].includes(su)?'red':''}">${b&&r>=b.lo&&r<=b.hi?C.label({r}):'·'}</i>`).join('')}</div></div>`;}).join('')}</div>`;}
-function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل':esc(name(s.turn))+' يدبّل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?(['trix-complex-partner','trix-partner'].includes(s.variant)?'دورك — العداد 20 ثانية':'دورك، خذ راحتك'):esc(name(s.turn))+' يفكّر…';}
+function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل':esc(name(s.turn))+' يدبّل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?(['trix-complex-partner','trix-partner','trix'].includes(s.variant)?'دورك — العداد 20 ثانية':'دورك، خذ راحتك'):esc(name(s.turn))+' يفكّر…';}
 function trixSeatDoubles(s,p){
   if(s.kind!=='trix'||(s.closedDoubling&&s.phase==='double'))return '';
   // "doubles" is the publicly revealed card-id -> declaring player mapping.
@@ -775,10 +775,20 @@ function trixKingdomResults(s){
    return acc;
   },[0,0,0,0]);
   const total=s.partner?points[0]+points[2]:points[0];
+  // Solo Trix is NOT a team game: every kingdom must display all four
+  // individual scores. Do not silently present the human's total as though
+  // it represented everyone or add a second toolbar scoreboard.
+  const solo=s.variant==='trix'&&!s.partner;
+  const soloPoints=solo?'<div class="kingdom-solo-scores" role="group" aria-label="نقاط جميع اللاعبين في المملكة '+number+'">'+
+   points.map((v,p)=>'<span class="kingdom-solo-seat '+(p===0?'is-human':'')+
+    '" data-solo-kingdom-player="'+p+'" data-solo-kingdom-score="'+v+
+    '" aria-label="'+esc(name(p))+' '+fmt(v)+'"><small>'+esc(name(p))+
+    '</small><b dir="ltr">'+fmt(v)+'</b></span>').join('')+
+   '</div>':'';
   return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
    '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
    '<div class="kingdom-mini-title"><span class="kingdom-mini-owner" title="'+esc(name(owner))+'">م'+number+' '+esc(name(owner))+'</span></div>'+
-   '<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>'+
+   (solo?soloPoints:'<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>')+
    '<div class="kingdom-contract-marks" role="group" aria-label="حالة طلبات المملكة">'+markers+'</div></li>';
  }).join('');
  return '<aside class="kingdom-results-panel kingdom-results-cards-2x2" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
