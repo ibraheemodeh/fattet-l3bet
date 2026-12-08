@@ -75,9 +75,17 @@ def main():
                           if(!raw)return;
                           const data=JSON.parse(raw);
                           if(!data.active)return;
-                          data.active.state.turn=0;
-                          if(data.active.state.kind==='trix'&&data.active.state.phase==='contract')
-                           data.active.state.king=0;
+                          const s=data.active.state;
+                          // Individual engine validates dealer/bid order on restore.
+                          // Make the prefix of legal minimum bids leading up to
+                          // human seat 0 instead of forging an impossible turn.
+                          if(s.kind==='individual'&&s.phase==='bid'){
+                            s.bids=[null,null,null,null];
+                            let p=(s.dealer+1)%4;
+                            while(p!==0){s.bids[p]=2;p=(p+1)%4;}
+                          }
+                          s.turn=0;
+                          if(s.kind==='trix'&&s.phase==='contract')s.king=0;
                           delete data.active.turnClock;
                           localStorage.setItem(key,JSON.stringify(data));
                         })()""")
