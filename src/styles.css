@@ -6882,3 +6882,21 @@ body[data-page="game"][data-active-game="trix-complex-partner"] .hand{
  body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.table-tools{gap:4px!important}
  body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-owner{font-size:8px!important}
 }
+
+
+/* Game05 name-ring spacing refinement: avoid touching the public card-count
+   badge in compact north/south seats without shifting their accepted centers. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name{padding:7px 5px!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+  width:178px!important;max-width:178px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::before{inset:-3px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+  width:162px!important;max-width:162px!important
+ }
+}
