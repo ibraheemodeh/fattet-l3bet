@@ -111,7 +111,7 @@ async function run(){
     const first=await panel.locator('[data-kingdom-owner]').first().evaluate(el=>({contractCount:el.querySelectorAll('.kingdom-contract-mark').length}));
     assert.equal(first.contractCount,g.id==='trix-partner'?5:2,'contract count matches rules');
     if(vp.width===1440||vp.width===390)
-      if(g.id==='trix-complex-partner')console.log('SEAT_RESULT_IMAGE_'+vp.width+'='+ (await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'})).toString('base64')); else await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
+      if(g.id==='trix-complex-partner')console.log('SEAT_RESULT_IMAGE_'+vp.width+'='+ (await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'})).toString('base64')); else if((g.id==='tarneeb'&&vp.width===1440)||(g.id==='400'&&vp.width===390))console.log('NONTRIX_IMAGE_'+g.id+'_'+vp.width+'='+(await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'})).toString('base64')); else await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
    }else{
     assert.equal(await page.locator('.kingdom-results-panel').count(),0,'Tarneeb/400 must not show kingdoms');
     assert.equal(await score.count(),0,'Scoreboard must move off toolbar to upper-left felt corner');
