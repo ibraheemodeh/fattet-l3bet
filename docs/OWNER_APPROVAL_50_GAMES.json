@@ -1,0 +1,2169 @@
+{
+  "schema": "fattet-l3bet.owner-game-approvals",
+  "version": "1.0.0",
+  "asOf": "2026-12-08",
+  "authority": "المالك وحده؛ لا يُترجم نجاح الاختبارات أو حالة هندسية تاريخية إلى موافقة بشرية",
+  "canonicalRepo": "ibraheemodeh/fattet-l3bet",
+  "referenceBranch": "owner/approved-game-reference-20261208",
+  "developmentBranch": "feature/rules-audit-50-20261126",
+  "baselines": {
+    "approvedWebPage": {
+      "branch": "gh-pages",
+      "path": "index.html",
+      "blobSha": "5e60472a26b28410d22d263553dd47c4be427b39",
+      "verifiedAt": "2026-12-08",
+      "preview": "https://ibraheemodeh.github.io/fattet-l3bet/"
+    },
+    "approvedTrixResults": {
+      "branch": "gh-pages",
+      "path": "preview/trix-complex-partner-scoreboard-v2-20261207.html",
+      "blobSha": "5e60472a26b28410d22d263553dd47c4be427b39"
+    }
+  },
+  "counts": {
+    "total": 50,
+    "approvedByOwnerOffline": 6,
+    "awaitingOwner": 44,
+    "networkApproved": 0
+  },
+  "governance": {
+    "approvalTrigger": "Explicit owner approval for that game only",
+    "changeTrigger": "Explicit owner instruction naming the exact approved game and fields to change",
+    "changeWorkflow": "Clone baseline, patch only named fields, append change log with exact owner decision and date, run related tests, present diff, then publish on approved SHA; do not alter main or other games",
+    "unauthorizedChanges": "FORBIDDEN",
+    "technicalEvidenceNotOwnerApproval": true
+  },
+  "sharedDecisions": [
+    {
+      "id": "SH-01",
+      "scope": "حوكمة",
+      "text": "لا تعديل أو حذف أو استبدال لأي قاعدة أو واجهة أو عداد أو ترتيب أو طريقة احتساب سبق اعتمادها إلا بأمر جديد صريح من المالك يحدد ما سيتغير. يُحفظ كل إصدار وسجل القرار السابق."
+    },
+    {
+      "id": "SH-02",
+      "scope": "نطاق",
+      "text": "الاعتماد الحالي للعب المحلي على الويب/HTML ضد الكمبيوتر؛ اللعب الشبكي العام وما يلزمه من استضافة وحسابات وأمن وأحمال مؤجل إلى ما بعد إكمال الألعاب الـ50 محليًا. لا يُمس main ولا إصدارات Windows أو الجوال دون تصريح منفصل."
+    },
+    {
+      "id": "SH-03",
+      "scope": "واجهة",
+      "text": "ثيم 1 وثيم 2، المحافظة على جودة ترتيب الطاولة المكتبية، والتكيف مع شاشات الهواتف والتابلت ومقاسات 320/390/768/1440 وغيرها. لا قبول لتداخل الأزرار أو خروج العناصر من الشاشة."
+    },
+    {
+      "id": "SH-04",
+      "scope": "شدة",
+      "text": "اعتماد تصميم ورق شدة واحد نظيف ومقروء، وإلغاء جميع أشكال الشدة البديلة التي رفضها المالك؛ ترتيب أوراق طبيعي بلا ظلال/علامات وهمية أو إمالة غير مطلوبة."
+    },
+    {
+      "id": "SH-05",
+      "scope": "مقاعد",
+      "text": "كل لاعب بمقعد مستقل مع اسم واضح وعدد أوراقه الحقيقية وعداد أكلاته حيث تنطبق؛ لا تُكشف وجوه أوراق المنافسين، بل ظهور أعدادها وظهورها الخلفي فقط."
+    },
+    {
+      "id": "SH-06",
+      "scope": "آخر لمّة",
+      "text": "مربع آخر لمّة أعلى يمين الطاولة؛ يعرض الورقة التي رماها كل لاعب من الأربعة، مستقلًا عن مقاعد اللاعبين وعن النتائج."
+    },
+    {
+      "id": "SH-07",
+      "scope": "نتائج تركس",
+      "text": "الجدول المعتمد للممالك الأربع مكون من أربع بطاقات 2×2 أعلى يسار الطاولة بموازاة مربع آخر لمّة؛ يوضح أصحاب الممالك والنتائج وحالات الطلبات. لا يحل محله جدول نقاط رأس الصفحة أو تيجان مضيئة جديدة. النسخة المرجعية: preview/trix-complex-partner-scoreboard-v2-20261207.html على gh-pages."
+    },
+    {
+      "id": "SH-08",
+      "scope": "تدبيل",
+      "text": "اختيار التدبيل من الورقة نفسها؛ الأوراق المؤهلة فقط تضيء وتبقى مصفوفة طبيعيًا، وبعد الإعلان يظهر وهج أزرق على الأوراق المعلنة لدى صاحبها ولا تغطي باقي الأوراق؛ لا إمالة أو نصوص تعليمات زائدة. لا تُكشف اختيارات التدبيل المغلق قبل إغلاق التصريحات."
+    },
+    {
+      "id": "SH-09",
+      "scope": "انتقال جولات",
+      "text": "عند انتهاء جولة تركس، تُعرض نتيجتها لحظة ثم ينتقل اللعب للجولة التالية تلقائيًا دون زر انتقال إجباري؛ تحفظ كل مملكة وكل عقد ونقاطه دون فقدان."
+    },
+    {
+      "id": "SH-10",
+      "scope": "عداد الدور",
+      "text": "لعبة 05 تركس كمبلكس شراكة: حلقة مضيئة 20 ثانية حول اسم صاحب الدور النشط فقط؛ عند انتهاء الزمن يختار المحرك حركة قانونية ويكمل الدور (لا يتجاوز القواعد). يبقى التوقيت صحيحًا بعد الإيقاف والاستئناف والحفظ. لا يعمّم هذا المؤقت على غير اللعبة 05 دون اعتماد."
+    },
+    {
+      "id": "SH-11",
+      "scope": "عدّادات",
+      "text": "عدد الأكلات بجوار كل لاعب بوضوح وبشكل منفصل عن الاسم؛ الطلب والعدد الأخضر في الحالات المتفق عليها؛ تظهر نتائج اللاعبين/الفرق بالطريقة الخاصة بكل لعبة دون نسخ جدول الممالك إلى طرنيب أو 400."
+    },
+    {
+      "id": "SH-12",
+      "scope": "توثيق واعتماد",
+      "text": "نجاح الاختبارات أو عبارة FINAL_ACCEPTED_OFFLINE_WEB في الوثائق الهندسية القديمة لا يساوي موافقة المالك. لا تُغير حالة اعتماد بشري إلا بعد طلب صريح؛ كل نسخة جديدة تمُرّ بفحص حفظ جميع الميزات المعتمدة والاختبارات على SHA مطابق."
+    }
+  ],
+  "games": [
+    {
+      "number": 1,
+      "id": "tarneeb",
+      "name": "طرنيب",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "tarneeb",
+      "summary": "شراكة • ٣١ / ٤١ / ٦١ نقطة",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-03",
+        "decisionEvidence": "تصريح المالك المباشر المثبت في تاريخ اعتماده، مع وثيقة GitHub",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G01-01",
+          "scope": "rules",
+          "statement": "4 لاعبين، 13 ورقة لكل لاعب، شراكة بين المتقابلين وطرنيب/حكم يُختار بعد المزاد؛ أهداف 31/41/61 ضمن النسخة المقبولة.",
+          "locked": true
+        },
+        {
+          "id": "G01-02",
+          "scope": "rules",
+          "statement": "الطلبات الظاهرة من 7 إلى 13 حصريًا (وليست 1–7). طلب 13 كبّوت يقفل المزاد فورًا ويختار صاحبه الطرنيب.",
+          "locked": true
+        },
+        {
+          "id": "G01-03",
+          "scope": "scoring",
+          "statement": "فشل طلب 13 كبّوت = خصم 16 نقطة (−16) في النظام الحالي؛ السجلات القديمة ذات نسخة أخرى تحفظ تاريخيًا ولا يعاد كتابتها.",
+          "locked": true
+        },
+        {
+          "id": "G01-04",
+          "scope": "scoring",
+          "statement": "جمع لاعب واحد جميع اللمات 13 = +26 له؛ جمعها للفريق موزعة بين الشريكين = +16 للفريق.",
+          "locked": true
+        },
+        {
+          "id": "G01-05",
+          "scope": "scoring",
+          "statement": "عند تساوي مجموع نقاط الفريقين تمامًا تُلعب فتّة فاصلة واحدة فقط. انتقال الموزع للاعب التالي في الجولة التالية.",
+          "locked": true
+        },
+        {
+          "id": "G01-06",
+          "scope": "ui",
+          "statement": "عرض الطلب والأكلات المنجزة بالأخضر، وعداد الأكلات منفصلًا قرب اللاعب؛ الحفاظ على لوحة طرنيب المعتمدة ومقاس أزرار المزاد على الجوال.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-11",
+        "SH-12"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "GAME01_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": true,
+        "technicalDocs": [
+          "docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md",
+          "docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md",
+          "docs/GAME01_TARNEEB_POST_ACCEPTANCE_CODE_AUDIT.md"
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "id": "syrian",
+      "name": "طرنيب سوري ٤١",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "individual",
+      "summary": "شراكة • مزايدة",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-04",
+        "decisionEvidence": "تصريح المالك المباشر المثبت في تاريخ اعتماده، مع وثيقة GitHub",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G02-01",
+          "scope": "rules",
+          "statement": "طرنيب سوري 41، أربعة لاعبين ضمن شراكة؛ مزايدة فردية بنطاق 2–13 بحسب القاعدة المنفذة والمختبرة.",
+          "locked": true
+        },
+        {
+          "id": "G02-02",
+          "scope": "rules",
+          "statement": "حكم السوري المرتبط بإعلان ورقة الموزع، وإعادة التوزيع عند انخفاض مجموع الطلبات عن حد القاعدة الموثق (11).",
+          "locked": true
+        },
+        {
+          "id": "G02-03",
+          "scope": "scoring",
+          "statement": "هدف 41 ونقاط الطلبات الفردية وحالة الشريك الموجب وفق نسخة اللعبة المحلية التي اعتمدها المالك.",
+          "locked": true
+        },
+        {
+          "id": "G02-04",
+          "scope": "ui",
+          "statement": "العدادات المنفصلة للأكلات لكل لاعب، وترتيب الأوراق والطاولة على الهاتف والكمبيوتر كما في الإصدار المعتمد.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-11",
+        "SH-12"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "GAME02_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": true,
+        "technicalDocs": [
+          "docs/GAME02_SYRIAN41_JAWAKER_OFFLINE_AUDIT_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "id": "400",
+      "name": "٤٠٠",
+      "category": "ورق",
+      "symbol": "♥",
+      "engine": "individual",
+      "summary": "شراكة • طلبات فردية",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-05",
+        "decisionEvidence": "تصريح المالك المباشر المثبت في تاريخ اعتماده، مع وثيقة GitHub",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G03-01",
+          "scope": "rules",
+          "statement": "400 بطرنيب الكبة الثابت وطلبات فردية، وتدرج الحد الأدنى للطلب بحسب النقاط 2/3/4/5، وحد مجموع الطلبات 11/12/13/14 بحسب الحالة.",
+          "locked": true
+        },
+        {
+          "id": "G03-02",
+          "scope": "scoring",
+          "statement": "إذا تساوى مجموع الفريقين عند الحسم تُلعب فتّة فاصلة أولى. إذا استمر التعادل تُلعب فتّة فاصلة ثانية. إذا استمر بعد الثانية تنتهي المباراة بالتعادل. لا تُضاف فتّة فاصلة ثالثة.",
+          "locked": true
+        },
+        {
+          "id": "G03-03",
+          "scope": "ui",
+          "statement": "عرض نتيجة كل فريق في لوحته الخاصة، وعدم استبداله بجدول الممالك. تُحفظ النتائج بعد استعادة اللعب.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-11",
+        "SH-12"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "GAME03_OFFLINE_WEB_CLOSED_PRODUCTION_GATES_DEFERRED",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": true,
+        "technicalDocs": [
+          "docs/FIRST_THREE_FINAL_OFFLINE_WEB_ACCEPTANCE_20261129.md",
+          "docs/GAME400_OFFLINE_PARTIAL_ACCEPTANCE_20261128.md"
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "id": "trix-complex",
+      "name": "تركس كمبلكس",
+      "category": "ورق",
+      "symbol": "K",
+      "engine": "trix",
+      "summary": "٤ ممالك • كمبلكس وتركس",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-06",
+        "decisionEvidence": "تصريح المالك المباشر المثبت في تاريخ اعتماده، مع وثيقة GitHub",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G04-01",
+          "scope": "rules",
+          "statement": "4 ممالك × طلبتين (كمبلكس وتركس) = 8 طلبات، 4 لاعبين دون شراكة. مملكة البداية لصاحب سبعة الكبة.",
+          "locked": true
+        },
+        {
+          "id": "G04-02",
+          "scope": "scoring",
+          "statement": "نقاط الكمبلكس الأساسية: شيخ الكبة −75، كل بنت −25، كل ديناري −10، كل لطش −15، مع قواعد التدبيل. طلبة تركس: +200/+150/+100/+50 حسب الترتيب.",
+          "locked": true
+        },
+        {
+          "id": "G04-03",
+          "scope": "rules",
+          "statement": "في تركس يبدأ تسلسل النوع من J صعودًا/نزولًا؛ من لا يستطيع اللعب يمر، ولا تُخرق الحركة الإجبارية القانونية.",
+          "locked": true
+        },
+        {
+          "id": "G04-04",
+          "scope": "ui",
+          "statement": "نتائج الممالك 2×2 أعلى اليسار، آخر لمّة أعلى اليمين، أربع مقاعد مستقلة، عدّادات أكل وأوراق، ترتيب ورق طبيعي وثيمان.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-07",
+        "SH-08",
+        "SH-09",
+        "SH-11",
+        "SH-12"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "GAME04_OFFLINE_WEB_CLOSED_OWNER_ACCEPTED_PRODUCTION_GATES_DEFERRED",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": true,
+        "technicalDocs": [
+          "docs/GAME04_TRIX_COMPLEX_OWNER_FINAL_OFFLINE_ACCEPTANCE_20261206.md",
+          "docs/GAME04_CURRENT_WEB_GATE_20261201.md",
+          "docs/GAME04_TRIX_COMPLEX_OWNER_UAT_20261205.md"
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "id": "trix-complex-partner",
+      "name": "تركس كمبلكس شراكة",
+      "category": "ورق",
+      "symbol": "K",
+      "engine": "trix",
+      "summary": "فريقان • ٤ ممالك",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-07",
+        "decisionEvidence": "قرار المالك المباشر في محادثات 7 ديسمبر 2026 الأحدث من وثائق GitHub القديمة",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G05-01",
+          "scope": "rules",
+          "statement": "4 ممالك × كمبلكس وتركس = 8 طلبات، 4 لاعبين، الفريق الأول 0+2 والثاني 1+3؛ النتيجة النهائية تجمع نقاط الشريكين.",
+          "locked": true
+        },
+        {
+          "id": "G05-02",
+          "scope": "scoring",
+          "statement": "كمبلكس: شيخ الكبة −75، البنت −25، الديناري −10، اللطش −15؛ تركس +200/+150/+100/+50. التدبيل القانوني فقط لشيخ الكبة والبنات.",
+          "locked": true
+        },
+        {
+          "id": "G05-03",
+          "scope": "rules",
+          "statement": "التدبيل المغلق: اختيار كل لاعب يبقى سريًا حتى اكتمال إعلانات اللاعبين، ثم يظهر عند مقعد صاحب الورقة لا عند يد اللاعب البشري.",
+          "locked": true
+        },
+        {
+          "id": "G05-04",
+          "scope": "ui",
+          "statement": "احتفاظ بجدول الممالك الأربع 2×2 أعلى يسار الطاولة وبمربع آخر لمّة أعلى اليمين؛ لا إعادة تصميمهما من تلقاء أنفسنا.",
+          "locked": true
+        },
+        {
+          "id": "G05-05",
+          "scope": "timing",
+          "statement": "مؤقت حلقي 20 ثانية حول اسم صاحب الدور؛ عند انتهائه ينفّذ المحرك حركة قانونية، ثم يذهب الدور التالي وفق القواعد. الإيقاف والحفظ والاسترجاع لا يُعيد تعيينه دون سبب.",
+          "locked": true
+        },
+        {
+          "id": "G05-06",
+          "scope": "flow",
+          "statement": "الجولة التالية تبدأ آليًا بعد عرض النتيجة دون الحاجة للضغط. عدم تكرار مجموع النتائج أو نقلها أسفل الطاولة.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-07",
+        "SH-08",
+        "SH-09",
+        "SH-11",
+        "SH-12",
+        "SH-10"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "GAME05_LATEST_SOURCE_TECHNICAL_OFFLINE_PASS_OWNER_UAT_PENDING",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME05_TRIX_COMPLEX_PARTNER_CURRENT_OWNER_UAT_20261206.md",
+          "docs/GAME05_JAWAKER_RULES_AND_OWNER_ACCEPTANCE_REVIEW_20261207.md",
+          "docs/GAME05_TRIX_COMPLEX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "id": "trix-partner",
+      "name": "تركس شراكة",
+      "category": "ورق",
+      "symbol": "Q",
+      "engine": "trix",
+      "summary": "فريقان • ٥ طلبات",
+      "ownerApproval": {
+        "status": "APPROVED_OFFLINE_WEB",
+        "decisionDate": "2026-12-07",
+        "decisionEvidence": "قرار المالك المباشر في محادثات 7 ديسمبر 2026 الأحدث من وثائق GitHub القديمة",
+        "locked": true,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [
+        {
+          "id": "G06-01",
+          "scope": "rules",
+          "statement": "4 ممالك × 5 طلبات = 20 طلبة: شيخ الكبة، البنات، الديناري، اللطوش، تركس. صاحب المملكة يختار ترتيب طلباته.",
+          "locked": true
+        },
+        {
+          "id": "G06-02",
+          "scope": "scoring",
+          "statement": "عقود العقوبات الكاملة: شيخ الكبة −75، البنات −100، الديناري −130، اللطوش −195؛ تركس إجمالي +500 موزعًا (+200/+150/+100/+50).",
+          "locked": true
+        },
+        {
+          "id": "G06-03",
+          "scope": "rules",
+          "statement": "التدبيل العلني لشيخ الكبة والبنات فقط في هذا النمط، مع اتباع نوع اللمة، وعدم تجاوز دور قانوني.",
+          "locked": true
+        },
+        {
+          "id": "G06-04",
+          "scope": "scoring",
+          "statement": "شريكان متقابلان 0+2 مقابل 1+3؛ حسم الفريقين بمجموع نقاط الشريكين.",
+          "locked": true
+        },
+        {
+          "id": "G06-05",
+          "scope": "ui",
+          "statement": "جدول الممالك المعتمد 2×2 أعلى اليسار، آخر لمّة في اليمين، ظهور أوراق وعدّادات كل لاعب والثيمان.",
+          "locked": true
+        }
+      ],
+      "inheritedSharedDecisions": [
+        "SH-01",
+        "SH-02",
+        "SH-03",
+        "SH-04",
+        "SH-05",
+        "SH-06",
+        "SH-07",
+        "SH-08",
+        "SH-09",
+        "SH-11",
+        "SH-12"
+      ],
+      "provisionalUnapprovedTechnicalInfo": null,
+      "requirementsToFillBeforeFutureApproval": [],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME06_TRIX_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+          "docs/GAME06_TRIX_PARTNER_OFFLINE_QA_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "id": "trix",
+      "name": "تركس",
+      "category": "ورق",
+      "symbol": "Q",
+      "engine": "trix",
+      "summary": "٤ لاعبين • ٥ طلبات",
+      "ownerApproval": {
+        "status": "IN_PROGRESS_OWNER_UAT",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "توجد وثائق واختبارات لمحرك تركس الفردي (4 ممالك × 5 طلبات) لكن لم يعتمد المالك واجهته النهائية في المرحلة الحالية.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME07_08_PARALLEL_OFFLINE_QA_20261129.md",
+          "docs/GAME07_GAME08_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+          "docs/GAME07_TRIX_SOLO_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "id": "hand",
+      "name": "هاند",
+      "category": "ورق",
+      "symbol": "J",
+      "engine": "rummy",
+      "summary": "تركيب مجموعات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME08_HAND_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 9,
+      "id": "hand-partner",
+      "name": "هاند شراكة",
+      "category": "ورق",
+      "symbol": "J",
+      "engine": "rummy",
+      "summary": "مجموعات • شراكة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME09_HAND_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 10,
+      "id": "hand-saudi",
+      "name": "هاند سعودي",
+      "category": "ورق",
+      "symbol": "J",
+      "engine": "rummy",
+      "summary": "قواعد الهاند السعودي",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME10_HAND_SAUDI_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 11,
+      "id": "hand-saudi-partner",
+      "name": "هاند سعودي شراكة",
+      "category": "ورق",
+      "symbol": "J",
+      "engine": "rummy",
+      "summary": "هاند سعودي • فريقان",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME11_HAND_SAUDI_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 12,
+      "id": "banakil",
+      "name": "بناكل",
+      "category": "ورق",
+      "symbol": "♣",
+      "engine": "rummy",
+      "summary": "ورق • تركيب",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME12_BANAKIL_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+          "docs/GAME12_BANAKIL_OFFLINE_QA_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 13,
+      "id": "complex-cc",
+      "name": "كمبلكس سي سي",
+      "category": "ورق",
+      "symbol": "Q",
+      "engine": "trix",
+      "summary": "كمبلكس • قواعد سي سي",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME13_COMPLEX_CC_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+          "docs/GAME13_COMPLEX_CC_JAWAKER_AUDIT_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 14,
+      "id": "cc-partner",
+      "name": "سي سي شراكة",
+      "category": "ورق",
+      "symbol": "Q",
+      "engine": "trix",
+      "summary": "سي سي • فريقان",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME14_CC_PARTNER_FINAL_OFFLINE_ACCEPTANCE_20261129.md",
+          "docs/GAME14_CC_PARTNER_JAWAKER_AUDIT_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 15,
+      "id": "kasra",
+      "name": "كسرة",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "trix",
+      "summary": "ورق • تحدي",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME15_KASRA_JAWAKER_AUDIT_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 16,
+      "id": "kasra-partner",
+      "name": "كسرة شراكة",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "trix",
+      "summary": "كسرة • فريقان",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME16_KASRA_PARTNER_JAWAKER_AUDIT_20261129.md"
+        ]
+      }
+    },
+    {
+      "number": 17,
+      "id": "kout4",
+      "name": "كوت بو أربعة",
+      "category": "ورق",
+      "symbol": "♣",
+      "engine": "auction",
+      "summary": "٤ لاعبين • مزايدة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME17_GAME18_KOUTBO_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 18,
+      "id": "kout6",
+      "name": "كوت بو ستة",
+      "category": "ورق",
+      "symbol": "♣",
+      "engine": "auction",
+      "summary": "٦ لاعبين • مزايدة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": []
+      }
+    },
+    {
+      "number": 19,
+      "id": "baloot",
+      "name": "بلوت",
+      "category": "ورق",
+      "symbol": "A",
+      "engine": "baloot",
+      "summary": "صن وحكم • شراكة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": []
+      }
+    },
+    {
+      "number": 20,
+      "id": "leekha",
+      "name": "ليخة",
+      "category": "ورق",
+      "symbol": "♥",
+      "engine": "penalties",
+      "summary": "تجنب النقاط",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME20_LEEKHA_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME20_LEEKHA_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 21,
+      "id": "bent",
+      "name": "بنت السبيت",
+      "category": "ورق",
+      "symbol": "Q",
+      "engine": "penalties",
+      "summary": "تجنب بنت السبيت",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME21_BENT_SABEET_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 22,
+      "id": "basra",
+      "name": "بصرة",
+      "category": "ورق",
+      "symbol": "♦",
+      "engine": "basra",
+      "summary": "جمع ورق الطاولة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME22_BASRA_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 23,
+      "id": "egyptian",
+      "name": "طرنيب مصري",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "auction",
+      "summary": "طلبات • أنواع الطرنيب",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME23_EGYPTIAN_TARNEEB_FINAL_OFFLINE_ACCEPTANCE_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 24,
+      "id": "estimation",
+      "name": "استيميشن",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "auction",
+      "summary": "توقع عدد اللمات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME24_ESTIMATION_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 25,
+      "id": "jackaroo",
+      "name": "جاكارو",
+      "category": "طاولة",
+      "symbol": "◉",
+      "engine": "race",
+      "summary": "كرات وورق • شراكة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME25_JACKAROO_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME25_JACKAROO_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 26,
+      "id": "jackaroo-complex",
+      "name": "جاكارو كمبلكس",
+      "category": "طاولة",
+      "symbol": "◉",
+      "engine": "race",
+      "summary": "جاكارو • قواعد موسعة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME26_JACKAROO_COMPLEX_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME26_JACKAROO_COMPLEX_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 27,
+      "id": "dama",
+      "name": "داما",
+      "category": "طاولة",
+      "symbol": "●",
+      "engine": "dama",
+      "summary": "أحجار • استراتيجية",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME27_DAMA_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 28,
+      "id": "tonj",
+      "name": "تونج",
+      "category": "ورق",
+      "symbol": "♣",
+      "engine": "tonj",
+      "summary": "تركيب • مجموعات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME28_TONJ_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME28_TONJ_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 29,
+      "id": "concan",
+      "name": "كونكان",
+      "category": "ورق",
+      "symbol": "♣",
+      "engine": "rummy",
+      "summary": "٥ جولات • نسخة تجريبية",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME29_CONCAN_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME29_CONCAN_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 30,
+      "id": "domino",
+      "name": "دومينو",
+      "category": "طاولة",
+      "symbol": "⚄",
+      "engine": "domino",
+      "summary": "أنت والكمبيوتر • ١٠٠ نقطة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME30_DOMINO_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME30_DOMINO_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 31,
+      "id": "domino-partner",
+      "name": "دومينو شراكة",
+      "category": "طاولة",
+      "symbol": "⚄",
+      "engine": "domino",
+      "summary": "٤ لاعبين • فريقان",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME31_DOMINO_PARTNER_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 32,
+      "id": "ronda",
+      "name": "روندة",
+      "category": "ورق",
+      "symbol": "♦",
+      "engine": "ronda",
+      "summary": "جمع الورق",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME32_RONDA_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 33,
+      "id": "saudi-deal",
+      "name": "سعودي ديل",
+      "category": "ورق",
+      "symbol": "▤",
+      "engine": "deal",
+      "summary": "مجموعات وممتلكات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME33_SAUDI_DEAL_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 34,
+      "id": "monopo-deal",
+      "name": "مونوبو ديل",
+      "category": "ورق",
+      "symbol": "▤",
+      "engine": "deal",
+      "summary": "مجموعات وممتلكات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME34_MONOPO_DEAL_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 35,
+      "id": "oono",
+      "name": "أونو",
+      "category": "ورق",
+      "symbol": "8",
+      "engine": "oono",
+      "summary": "ألوان • تخلص من الورق",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME35_OONO_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 36,
+      "id": "chess",
+      "name": "شطرنج",
+      "category": "طاولة",
+      "symbol": "♞",
+      "engine": "chess",
+      "summary": "أنت والأبيض • ضد الكمبيوتر",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME36_CHESS_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME36_CHESS_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 37,
+      "id": "ludo",
+      "name": "لودو",
+      "category": "طاولة",
+      "symbol": "⚅",
+      "engine": "race",
+      "summary": "سباق القطع • عادي وسريع • ٢–٤ لاعبين",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME37_LUDO_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME37_LUDO_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 38,
+      "id": "bank",
+      "name": "بنك الحظ",
+      "category": "ورق",
+      "symbol": "⌂",
+      "engine": "deal",
+      "summary": "بطاقات أملاك • أكشاك وقهاوي",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME38_BANK_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME38_BANK_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 39,
+      "id": "mahbooseh",
+      "name": "محبوسة",
+      "category": "طاولة",
+      "symbol": "●",
+      "engine": "backgammon",
+      "summary": "طاولة • حبس الأحجار",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME39_MAHBOOSEH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME39_MAHBOOSEH_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 40,
+      "id": "tawla31",
+      "name": "طاولة ٣١",
+      "category": "طاولة",
+      "symbol": "⚂",
+      "engine": "backgammon",
+      "summary": "نرد وأحجار",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME40_TAWLA31_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME40_TAWLA31_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 41,
+      "id": "oldmaid",
+      "name": "الشايب",
+      "category": "ورق",
+      "symbol": "K",
+      "engine": "oldmaid",
+      "summary": "٤٩ ورقة • خمس جولات • اسحب من السابق",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME41_OLDMAID_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME41_OLDMAID_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 42,
+      "id": "shesh",
+      "name": "شيش بيش",
+      "category": "طاولة",
+      "symbol": "⚄",
+      "engine": "backgammon",
+      "summary": "نرد • إخراج الأحجار",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME42_SHESH_FINAL_OFFLINE_ACCEPTANCE_20261130.md",
+          "docs/GAME42_SHESH_JAWAKER_AUDIT_20261130.md"
+        ]
+      }
+    },
+    {
+      "number": 43,
+      "id": "sevens",
+      "name": "سبعة الديمن",
+      "category": "ورق",
+      "symbol": "7",
+      "engine": "sevens",
+      "summary": "ابدأ بسبعة الديناري • ٥٠٠ نقطة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME43_SEVENS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 44,
+      "id": "batak",
+      "name": "باتاك",
+      "category": "ورق",
+      "symbol": "♠",
+      "engine": "auction",
+      "summary": "طلبات • لمات",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME44_BATAK_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 45,
+      "id": "tito",
+      "name": "تيتو",
+      "category": "ورق",
+      "symbol": "♦",
+      "engine": "baloot",
+      "summary": "ورق • تحدي",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME45_TITO_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 46,
+      "id": "solitaire",
+      "name": "سوليتير",
+      "category": "فردي",
+      "symbol": "A",
+      "engine": "solitaire",
+      "summary": "كلوندايك • سحب ثلاث أوراق",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME46_SOLITAIRE_FINAL_OFFLINE_PRACTICE_ACCEPTANCE_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 47,
+      "id": "oono-plus",
+      "name": "أونو بلس",
+      "category": "ورق",
+      "symbol": "+4",
+      "engine": "oono",
+      "summary": "ألوان • قواعد إضافية",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME47_OONO_PLUS_FINAL_OFFLINE_ACCEPTANCE_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 48,
+      "id": "spider",
+      "name": "سوليتير العنكبوت",
+      "category": "فردي",
+      "symbol": "♠",
+      "engine": "spider",
+      "summary": "ثماني سلاسل كاملة",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME48_SPIDER_256_SEED_VISIBLE_POLICY_BASELINE_20261201.md",
+          "docs/GAME48_SPIDER_JAWAKER_AUDIT_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 49,
+      "id": "snakes",
+      "name": "الحية والسلم",
+      "category": "طاولة",
+      "symbol": "↗",
+      "engine": "snakes",
+      "summary": "٤ لاعبين • سباق إلى ١٠٠",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME49_SNAKES_JAWAKER_OFFLINE_AUDIT_20261201.md"
+        ]
+      }
+    },
+    {
+      "number": 50,
+      "id": "mines",
+      "name": "كاسحة الألغام",
+      "category": "فردي",
+      "symbol": "✧",
+      "engine": "mines",
+      "summary": "٩ × ٩ • ١٠ ألغام",
+      "ownerApproval": {
+        "status": "NOT_YET_OWNER_APPROVED",
+        "decisionDate": null,
+        "decisionEvidence": null,
+        "locked": false,
+        "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
+        "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
+      },
+      "frozenDecisions": [],
+      "inheritedSharedDecisions": [],
+      "provisionalUnapprovedTechnicalInfo": "وصف الكتالوج والاختبارات التاريخية ليسا اعتمادًا بشريًا. تفاصيل القوانين والنتائج والتصميم والحالات الخاصة والحفظ والمخرجات تنتظر قرار المالك.",
+      "requirementsToFillBeforeFutureApproval": [
+        "قواعد اللعبة والحالات الخاصة",
+        "حساب النتائج وشروط الفوز/التعادل",
+        "تصميم الطاولة والمقاعد والأوراق والعدادات",
+        "الحفظ والاستعادة والذكاء الاصطناعي",
+        "اختبارات المتصفح والموبايل/الكمبيوتر على SHA مطابق",
+        "تاريخ وعبارة موافقة المالك الصريحة"
+      ],
+      "traceability": {
+        "technicalTrackerStatusAt20261206": "PENDING_PARITY_AND_PRODUCTION",
+        "historicalOfflineAccepted": true,
+        "historicalOwnerUXFlag": false,
+        "technicalDocs": [
+          "docs/GAME50_MINES_JAWAKER_OFFLINE_AUDIT_20261201.md"
+        ]
+      }
+    }
+  ],
+  "changeLog": [
+    {
+      "date": "2026-12-03",
+      "game": 1,
+      "kind": "OWNER_ACCEPT",
+      "summary": "إغلاق طرنيب محليًا وقاعدة -16 للكبوت."
+    },
+    {
+      "date": "2026-12-04",
+      "game": 2,
+      "kind": "OWNER_ACCEPT",
+      "summary": "اعتماد طرنيب سوري 41 محليًا."
+    },
+    {
+      "date": "2026-12-05",
+      "game": 3,
+      "kind": "OWNER_ACCEPT",
+      "summary": "اعتماد 400؛ إذا استمر التعادل بعد فتّتين فاصلتين تنتهي بالتعادل."
+    },
+    {
+      "date": "2026-12-06",
+      "game": 4,
+      "kind": "OWNER_ACCEPT",
+      "summary": "اعتماد تركس كمبلكس محليًا وواجهة الشدة والعدادات والثيمين."
+    },
+    {
+      "date": "2026-12-07",
+      "game": 5,
+      "kind": "OWNER_ACCEPT",
+      "summary": "اعتماد تركس كمبلكس شراكة محليًا، مع المؤقت الدائري 20 ثانية وواجهة اللعبة."
+    },
+    {
+      "date": "2026-12-07",
+      "game": 6,
+      "kind": "OWNER_ACCEPT",
+      "summary": "اعتماد تركس شراكة والانتقال لاستكمال تركس الفردي السابعة."
+    },
+    {
+      "date": "2026-12-08",
+      "game": null,
+      "kind": "RESTORE_APPROVED_UI",
+      "summary": "إعادة جدول نتائج الممالك 2×2 إلى أعلى اليسار بجوار آخر لمّة، وعدم استبداله بمؤشرات تيجان جديدة."
+    },
+    {
+      "date": "2026-12-08",
+      "game": null,
+      "kind": "CREATE_CANONICAL_REFERENCE",
+      "summary": "إنشاء سجل مستقل للخمسين لعبة؛ لا تعديل على موافقات المالك دون قرار جديد."
+    }
+  ]
+}
