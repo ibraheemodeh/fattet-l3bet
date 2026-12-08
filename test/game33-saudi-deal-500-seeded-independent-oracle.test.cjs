@@ -162,3 +162,45 @@ test('creditor chooses the color of a dual-color debt payment before deciding vi
  assert.equal(state.turn,2);
  assert.equal(state.phase,'respond');
 });
+
+
+test('Game33: non-acting player immediately wins on third different-color set received in a swap',()=>{
+ const s=D.create({variant:'saudi-deal',rand:seeded(330117)});
+ const land=(id,color)=>({id,type:'property',colors:[color],value:1,label:color});
+ for(const color of ['blue','utility'])for(let i=0;i<2;i++)s.plots[1][color].push(land(color+i,color));
+ s.plots[1].brown.push(land('recipient-brown','brown'));
+ s.plots[1].sky.push(land('target-sky','sky'));
+ s.plots[0].brown.push(land('actor-brown','brown'));
+ assert.equal(D.complete(s,1),2);
+ assert.equal(D.complete(s,0),0);
+ Object.assign(s,{actor:0,turn:1,phase:'respond',pending:{
+  type:'swap',targets:[1],target:1,cancelled:false,
+  color:'sky',property:'target-sky',ownColor:'brown',ownProperty:'actor-brown'
+ }});
+ assert.ok(D.choices(s,1).some(x=>x.id==='accept'));
+ D.act(s,1,'accept');
+ assert.equal(s.phase,'over','any participant reaching third set ends the match on the transfer');
+ assert.deepEqual(s.winners,[1],'recipient wins even when they are not the acting player');
+ assert.equal(s.turn,1);
+ assert.deepEqual(s.scores,[0,3,0,0]);
+ assert.equal(D.complete(s,1),3);
+ assert.ok(s.plots[1].brown.some(x=>x.id==='actor-brown'));
+ assert.ok(s.plots[0].sky.some(x=>x.id==='target-sky'));
+ assert.deepEqual(D.choices(s,1),[],'no fourth set can be collected after a winner');
+});
+test('Game33: Saudi Deal winner check does not change Monopo Deal actor-only settlement',()=>{
+ const s=D.create({variant:'monopo-deal',rand:seeded(33917)});
+ const land=(id,color)=>({id,type:'property',colors:[color],value:1,label:color});
+ for(const color of ['blue','utility'])for(let i=0;i<2;i++)s.plots[1][color].push(land(color+i,color));
+ s.plots[1].brown.push(land('recipient-brown','brown'));
+ s.plots[1].sky.push(land('target-sky','sky'));
+ s.plots[0].brown.push(land('actor-brown','brown'));
+ Object.assign(s,{actor:0,turn:1,phase:'respond',pending:{
+  type:'swap',targets:[1],target:1,cancelled:false,
+  color:'sky',property:'target-sky',ownColor:'brown',ownProperty:'actor-brown'
+ }});
+ D.act(s,1,'accept');
+ assert.deepEqual(s.scores,[0,3,0,0]);
+ assert.equal(s.phase,'action','Monopo Deal retains its pre-existing actor-only check contract');
+ assert.equal(s.winners,undefined);
+});

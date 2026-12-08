@@ -16,7 +16,20 @@ function complete(s,p){return groups.filter(g=>full(s,p,g[0])).length;}
 function draw(s,p,n){while(n--){if(!s.stock.length&&s.discard.length){s.stock=C.shuffle(s.discard);s.discard=[];}if(!s.stock.length)break;s.hands[p].push(s.stock.pop());}}
 function assets(s,p){return [...s.banks[p].map(c=>({area:'bank',c})),...groups.flatMap(g=>s.plots[p][g[0]].filter(c=>c.value>0).map(c=>({area:g[0],c})))];}
 function rent(s,p,color){const count=s.plots[p][color].length;if(!count||s.plots[p][color].every(c=>c.colors.length>1))return 0;return meta[color].rent[Math.min(count,meta[color].need)-1]+s.buildings[p][color].reduce((n,c)=>n+(c.action==='house'?3:4),0);}
-function check(s){s.scores=[0,1,2,3].map(p=>complete(s,p));if(s.scores[s.actor]>=3){s.phase='over';s.turn=s.actor;s.winners=[s.actor];}return s;}
+function check(s){
+ s.scores=[0,1,2,3].map(p=>complete(s,p));
+ // Saudi Deal can complete the THIRD land set for a non-acting participant:
+ // e.g. the active player swaps a property INTO the other participant's set.
+ // The published win rule applies to *any player*, not just the actor.
+ // Preserve the legacy Monopo Deal winner policy; if a single atomic action
+ // somehow completes both seats, prefer the initiating player.
+ const seats=s.variant==='saudi-deal'
+  ?[s.actor,...[0,1,2,3].filter(p=>p!==s.actor)]
+  :[s.actor];
+ const winner=seats.find(p=>s.scores[p]>=3);
+ if(winner!==undefined){s.phase='over';s.turn=winner;s.winners=[winner];}
+ return s;
+}
 function choices(s,p=s.turn){if(p!==s.turn)return [];const out=[];
  if(s.phase==='draw')return [{id:'draw',label:'اسحب '+(s.hands[p].length?2:5)+' أوراق وابدأ دورك'}];
  if(s.phase==='respond'){out.push({id:'accept',label:s.pending.cancelled?'اقبل إلغاء الطلب':'اقبل الطلب'});s.hands[p].filter(c=>c.action==='no').forEach(c=>out.push({id:'no:'+c.id,label:'لا! · '+(s.pending.cancelled?'ارفض الإلغاء':'ألغِ الطلب')}));return out;}

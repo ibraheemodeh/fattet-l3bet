@@ -18,6 +18,18 @@ function create(o={}){const s={kind:'backgammon',variant:o.variant||'shesh',phas
  if(!chosen)throw Error('تعذر تحديد البادئ: النرد متعادل باستمرار');
  s.startTurn=s.turn;
 }return s;}
+// Published Jawaker rule names a rare six-first-points closure. This pure
+// board predicate proves ONLY occupancy; opponent-arrival history and final
+// scoring are not specified by the published article. Do NOT auto-win here.
+function firstSixOccupied(s,p){
+ if(s?.variant!=='tawla31'||(p!==0&&p!==1)||
+    !Array.isArray(s.points)||s.points.length!==24)return false;
+ for(let step=0;step<6;step++){
+  const pile=s.points[index(s,p,step)];
+  if(!Array.isArray(pile)||!pile.length||pile.some(checker=>checker!==p))return false;
+ }
+ return true;
+}
 function pinnedHome(s,p){
  return s.variant==='mahbooseh'&&s.points.some((a,i)=>progress(s,p,i)>=18&&a.includes(p)&&a.at(-1)!==p);
 }
@@ -97,5 +109,5 @@ function validSaved(s){
   return true;
  }catch{return false;}
 }
-const api={create,index,progress,raw,legal,choices,act,bot,roll,allHome,sequences,apply,pinnedHome,validSaved};root.Backgammon=api;if(typeof module!=='undefined')module.exports=api;
+const api={create,index,progress,raw,legal,choices,act,bot,roll,allHome,sequences,apply,pinnedHome,firstSixOccupied,validSaved};root.Backgammon=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
