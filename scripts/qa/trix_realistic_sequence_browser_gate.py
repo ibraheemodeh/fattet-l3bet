@@ -40,6 +40,14 @@ def main():
             else pw.chromium.launch(headless=True))
    context=browser.new_context(viewport={'width':390,'height':844},locale='ar')
    page=context.new_page()
+   # The app saves its in-memory clock on pagehide. Visual-only test fixtures
+   # are restored once on the next load to remain independent of this save.
+   page.add_init_script("""(() => {
+     const mark='qa-sequence-next-reload',fixture=sessionStorage.getItem(mark);
+     if(!fixture)return;
+     localStorage.setItem('fattet-l3bet-v1',fixture);
+     sessionStorage.removeItem(mark);
+   })()""")
    errors=[]
    page.on('pageerror',lambda err:errors.append(str(err)))
    page.goto(url+'?play=trix-complex',wait_until='domcontentloaded',timeout=20000)
@@ -62,6 +70,7 @@ def main():
      state.trick=[];
      state.hands=state.hands.map((hand,i)=>hand.slice(0,[10,10,10,9][i]));
      localStorage.setItem(key,JSON.stringify(data));
+     sessionStorage.setItem('qa-sequence-next-reload',JSON.stringify(data));
    }""",KEY)
    page.reload(wait_until='domcontentloaded')
    if not page.locator('.trix-sequence-board').count() and page.locator('[data-action="resume"]').count():
@@ -151,6 +160,7 @@ def main():
      s.phase='double';s.contract='complex';s.closedDoubling=true;
      s.pendingDoubles={H13:2};s.doubles={};
      localStorage.setItem(key,JSON.stringify(d));
+     sessionStorage.setItem('qa-sequence-next-reload',JSON.stringify(d));
    }""",KEY)
    page.reload(wait_until='domcontentloaded')
    assert page.locator('.trix-seat-doubles [data-doubled-card]').count()==0, 'Secret doubles revealed prematurely'
@@ -161,6 +171,7 @@ def main():
      s.pendingDoubles={C12:0};
      s.doubles={H13:2,D12:1,S12:3};
      localStorage.setItem(key,JSON.stringify(d));
+     sessionStorage.setItem('qa-sequence-next-reload',JSON.stringify(d));
    }""",KEY)
    page.reload(wait_until='domcontentloaded')
    for card,seat in [('H13',2),('D12',1),('S12',3)]:

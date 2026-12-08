@@ -101,18 +101,24 @@ def one_case(contract, card_id):
                 page.locator(f'[data-contract="{contract}"]').click()
                 s = state(page)
                 assert s['phase'] == 'double' and s['turn'] == 0
-                eligible = page.locator(f'[name="double-card"][value="{card_id}"]')
-                assert eligible.count() == 1
-                eligible.check()
+                # Owner-approved direct-card selection: no legacy checkboxes.
+                eligible = page.locator(f'.hand[data-trix-doubling-hand] [data-trix-double-card="{card_id}"]')
+                assert eligible.count() == 1 and eligible.is_visible(), 'Eligible double must illuminate the physical card'
+                assert eligible.get_attribute('aria-pressed') == 'false'
+                eligible.click()
+                assert page.locator(f'[data-trix-double-card="{card_id}"]').get_attribute('aria-pressed') == 'true'
+                assert page.locator('[data-trix-double-selected-count]').inner_text().strip() == 'اخترت 1 ورقة'
                 page.locator('[data-action="double"]').click()
                 s = state(page)
                 assert s['doubles'].get(card_id) == 0
                 assert s['pendingDoubles'] == {} and s['phase'] == 'double'
-                notice = page.locator(f'[data-doubled-card="{card_id}"]')
+                notice = page.locator(f'.felt-table>.player-0 [data-doubled-card="{card_id}"][data-double-owner="0"]')
                 assert notice.count() == 1 and notice.is_visible(), (
-                    'Open Trix solo double is recorded but not displayed to the human')
-                assert 'التدبيل المعلن' in page.locator('.trix-double-announcements').inner_text()
-                assert 'QA' in notice.inner_text(), 'Public doubling notice missing owner name'
+                    'Open Trix solo doubled card must appear next to its declaring seat')
+                assert page.locator('.trix-double-announcements').count() == 0, (
+                    'Rejected central doubling announcement must not return')
+                assert 'QA' in page.locator('.felt-table>.player-0').inner_text(), (
+                    'Public doubled card must be attached to the correct player')
                 summary['public_before_play'] = True
                 before = json.dumps(s, sort_keys=True, ensure_ascii=False)
                 page.reload(wait_until='domcontentloaded')

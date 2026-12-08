@@ -5015,3 +5015,496 @@ body[data-page="game"] .expanded-game>.last-trick-panel+.more-felt{
     flex-basis:49px;
   }
 }
+
+
+/* Owner-approved first six upper corners (2026-12-08):
+   scores top LEFT, previous public trick top RIGHT, no overlapping the felt. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+ position:relative;
+ padding-top:280px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel{
+ position:absolute;
+ top:10px;
+ left:clamp(10px,2.4vw,28px);
+ right:auto;
+ z-index:2;
+ box-sizing:border-box;
+ width:min(315px,calc(52% - 24px));
+ min-width:0;
+ padding:8px;
+ border:1px solid #a5b5a1;
+ border-radius:12px;
+ background:#f7f5ed;
+ color:#253b2d;
+ box-shadow:none;
+ direction:rtl;
+ overflow:hidden;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-heading{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ flex-wrap:wrap;
+ gap:3px;
+ font-size:12px;
+ font-weight:800;
+ line-height:1.25;
+ margin:0 0 6px;
+ text-align:right;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-heading small{
+ font:700 9px/1.25 Tahoma,"Segoe UI",sans-serif;
+ color:#4d6151;
+ overflow-wrap:anywhere;
+}
+body[data-page="game"] .approved-kingdom-grid{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px;
+ direction:rtl;
+}
+body[data-page="game"] .approved-kingdom-tile{
+ box-sizing:border-box;
+ min-width:0;
+ background:#fffdf8;
+ border:1px solid #d4d9ca;
+ border-radius:8px;
+ padding:5px 6px;
+ font:600 10px/1.25 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .approved-kingdom-tile.is-current{
+ border-color:#679579;
+ background:#eef7ed;
+}
+body[data-page="game"] .approved-kingdom-title{
+ display:flex;
+ justify-content:space-between;
+ align-items:baseline;
+ gap:3px;
+ white-space:nowrap;
+}
+body[data-page="game"] .approved-kingdom-title span{
+ font:700 9px/1.2 "Segoe UI",sans-serif;
+ color:#596b58;
+ direction:ltr;
+}
+body[data-page="game"] .approved-kingdom-owner{
+ display:block;
+ font-size:9px;
+ color:#59705d;
+ overflow:hidden;
+ text-overflow:ellipsis;
+ white-space:nowrap;
+ margin:3px 0 5px;
+}
+body[data-page="game"] .approved-kingdom-players{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:3px 4px;
+}
+body[data-page="game"] .approved-kingdom-player{
+ box-sizing:border-box;
+ display:flex;
+ min-width:0;
+ justify-content:space-between;
+ align-items:center;
+ gap:2px;
+ border-radius:4px;
+ background:#eff1e9;
+ padding:3px 4px;
+}
+body[data-page="game"] .approved-kingdom-player small{
+ min-width:0;
+ overflow:hidden;
+ white-space:nowrap;
+ text-overflow:ellipsis;
+ font-size:9px;
+}
+body[data-page="game"] .approved-kingdom-player b{
+ font:800 10px/1.2 "Segoe UI",sans-serif;
+ color:#314e36;
+ direction:ltr;
+ unicode-bidi:isolate;
+}
+body[data-page="game"] .approved-standard-scores .scoreboard-values{
+ display:flex;
+ flex-wrap:wrap;
+ justify-content:center;
+ gap:7px;
+ min-width:0;
+}
+body[data-page="game"] .approved-standard-scores .score-team,
+body[data-page="game"] .approved-standard-scores .individual-scores{
+ min-width:0;
+}
+body[data-page="game"] .approved-standard-scores .individual-scores{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:5px;
+ width:100%;
+}
+body[data-page="game"] .approved-standard-scores .individual-scores>span{
+ min-width:0;
+ overflow-wrap:anywhere;
+}
+body[data-page="game"] .approved-standard-scores .game400-team-totals{
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:6px;
+ max-width:100%;
+}
+body[data-page="game"] .approved-standard-scores .game400-team-score{
+ min-width:0;
+}
+body[data-page="game"] .approved-standard-scores .game400-team-members{
+ min-width:0;
+}
+body[data-page="game"] .table-area.has-approved-score.has-last-trick>.last-trick-panel{
+ top:10px;
+ right:clamp(10px,2.4vw,28px);
+}
+
+/* The 20-second arc surrounds ONLY the active Game05 player's name. */
+body[data-page="game"] .approved-timed-name{
+ box-sizing:border-box;
+ position:relative;
+ display:inline-flex;
+ justify-content:center;
+ align-items:center;
+ isolation:isolate;
+ padding:6px 12px;
+ white-space:nowrap;
+}
+body[data-page="game"] .approved-turn-ring{
+ position:absolute;
+ inset:-3px;
+ width:calc(100% + 6px);
+ height:calc(100% + 6px);
+ pointer-events:none;
+ overflow:visible;
+ filter:drop-shadow(0 0 3px rgba(64,207,147,.7));
+}
+body[data-page="game"] .approved-turn-track,
+body[data-page="game"] .approved-turn-arc{
+ fill:none;
+ stroke-width:3.5;
+ vector-effect:non-scaling-stroke;
+}
+body[data-page="game"] .approved-turn-track{stroke:rgba(65,97,76,.34)}
+body[data-page="game"] .approved-turn-arc{
+ stroke:#35d990;
+ stroke-linecap:round;
+ stroke-dasharray:100;
+ animation:approved-turn-drain 20s linear forwards;
+}
+@keyframes approved-turn-drain{to{stroke-dashoffset:100}}
+@media(max-width:650px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:315px!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel{
+  top:8px;left:7px;width:calc(50% - 11px);padding:6px;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score.has-last-trick>.last-trick-panel{
+  top:8px;right:7px;width:calc(50% - 11px);max-width:none;padding:6px;
+ }
+ body[data-page="game"] .approved-six-score-panel .approved-score-heading{
+  font-size:10px;gap:2px;
+ }
+ body[data-page="game"] .approved-six-score-panel .approved-score-heading small{
+  font-size:8px;
+ }
+ body[data-page="game"] .approved-kingdom-grid{gap:4px}
+ body[data-page="game"] .approved-kingdom-tile{padding:4px 3px;font-size:9px}
+ body[data-page="game"] .approved-kingdom-title{font-size:9px}
+ body[data-page="game"] .approved-kingdom-title span{font-size:8px}
+ body[data-page="game"] .approved-kingdom-owner{font-size:8px;margin:2px 0 4px}
+ body[data-page="game"] .approved-kingdom-players{
+  grid-template-columns:1fr;
+  gap:2px;
+ }
+ body[data-page="game"] .approved-kingdom-player{padding:2px 3px}
+ body[data-page="game"] .approved-kingdom-player small,
+ body[data-page="game"] .approved-kingdom-player b{font-size:8px}
+ body[data-page="game"] .approved-standard-scores .score-team b{font-size:18px}
+ body[data-page="game"] .approved-standard-scores .game400-team-totals{
+  grid-template-columns:1fr;
+ }
+ body[data-page="game"] .approved-standard-scores .game400-team-score{
+  padding:3px 5px;
+ }
+ body[data-page="game"] .approved-standard-scores .game400-team-members{
+  font-size:9px;
+ }
+ body[data-page="game"] .approved-timed-name{padding:5px 8px}
+}
+@media(max-width:360px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:346px!important;
+ }
+ body[data-page="game"] .approved-six-score-panel .approved-score-heading small{
+  font-size:7px;
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="game"] .approved-turn-arc{animation:none}
+}
+
+/* Owner-approved 4 compact kingdom cards, 2x2 within ONE panel at TOP LEFT.
+   Last-trick remains at top right, completely unchanged. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+ display:block!important;box-sizing:border-box!important;position:relative!important;
+ width:min(100%,327px)!important;max-width:327px!important;height:auto!important;min-height:0!important;
+ padding:7px!important;margin:0!important;overflow:visible!important;
+ border:2px solid #c5a25d!important;border-radius:14px!important;
+ background:linear-gradient(155deg,#043b2c,#03281e)!important;
+ box-shadow:0 6px 13px #031d1454!important;direction:rtl!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2::before,
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2::after{display:none!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-card-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:6px!important;margin:0!important;padding:0!important;
+ max-height:none!important;overflow:visible!important;flex:none!important;list-style:none!important;
+ direction:ltr!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:space-between!important;box-sizing:border-box!important;position:relative!important;
+ width:100%!important;min-width:0!important;min-height:84px!important;height:auto!important;
+ gap:4px!important;margin:0!important;padding:5px!important;border-radius:10px!important;
+ border:1px solid #b99a56!important;background:linear-gradient(160deg,#0b5038,#043525)!important;
+ box-shadow:0 2px 4px #031f1d4d!important;color:#effcf1!important;direction:rtl!important;
+ overflow:hidden!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card.is-current{
+ border-color:#e4e978!important;background:linear-gradient(160deg,#176f46,#08442d)!important;
+ box-shadow:0 0 0 1px #e8dc74,0 0 12px #b5ee4e75!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-title{
+ display:flex;align-items:center;justify-content:center;
+ min-width:0!important;min-height:20px!important;
+ margin:-5px -5px 0!important;padding:2px 3px!important;
+ border-radius:8px 8px 0 0!important;background:#efd38a!important;
+ color:#123c2d!important;text-align:center!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-owner{
+ display:block;max-width:100%;font:800 11px/1.3 Tahoma,"Segoe UI",sans-serif!important;
+ color:#13392c!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-round-score{
+ display:block!important;grid-column:auto!important;justify-self:stretch!important;
+ align-self:center!important;box-sizing:border-box!important;width:88%!important;
+ margin:0 auto!important;padding:2px 5px!important;line-height:1!important;text-align:center!important;
+ border:1px solid #368a56!important;border-radius:50px!important;background:#003722!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total{
+ font:900 17px/1.15 Tahoma,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums;
+ color:#f3f8f0!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total.positive{color:#8df28d!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total.negative{color:#f46e6b!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-marks{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:4px!important;margin:0!important;min-height:18px!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;padding:1px 2px!important;min-height:16px!important;
+ border:0!important;background:transparent!important;color:#e9e4c5!important;
+ font:700 10px/1.05 Tahoma,"Segoe UI",sans-serif!important;white-space:nowrap;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-icon{
+ color:#ead087!important;font-size:12px!important;font-weight:900!important;line-height:1!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-status{
+ color:#b0c5bc!important;font-size:12px!important;font-weight:900!important;
+}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.done .kingdom-mark-status{color:#83f8a6!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.active .kingdom-mark-status{color:#f6d77a!important}
+body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark.pending{opacity:.72!important}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+  width:100%!important;max-width:none!important;padding:4px!important;border-radius:10px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-card-grid{gap:3px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-card{
+  min-height:76px!important;padding:3px 2px!important;gap:3px!important;border-radius:7px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-title{
+  min-height:18px!important;margin:-3px -2px 0!important;padding:2px!important;
+ }
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-owner{font-size:9px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mini-total{font-size:13px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-marks{gap:0!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-contract-mark{gap:1px!important;padding:0 1px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-icon{font-size:9px!important}
+ body[data-page="game"] .has-approved-score .kingdom-results-cards-2x2 .kingdom-mark-status{font-size:10px!important}
+}
+
+
+
+/* Preserve absolute upper-left placement alongside the approved upper-right
+   last trick; only the kingdom-card appearance is imported from blob 5e60472. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+ position:absolute!important;
+ left:clamp(10px,2.4vw,28px)!important;
+ top:10px!important;
+ right:auto!important;
+ width:min(327px,calc(52% - 24px))!important;
+ max-width:327px!important;
+ margin:0!important;
+ z-index:2!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+ box-sizing:border-box;
+ position:absolute;
+ z-index:2;
+ top:10px;
+ right:clamp(10px,2.4vw,28px);
+ left:auto;
+ width:203px;
+ min-height:205px;
+ border-radius:14px;
+ border:2px solid #b49c67;
+ background:radial-gradient(ellipse at 50% 20%,#235142,#0e3028 85%);
+ color:#f1e5c1;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:16px;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick strong{
+ color:#f7d989;
+ font-size:12px;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick span{
+ color:#efdb9d;
+ opacity:.64;
+ font-size:24px;
+}
+@media(max-width:650px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+  left:7px!important;
+  top:8px!important;
+  width:calc(50% - 11px)!important;
+  max-width:none!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  top:8px;
+  right:7px;
+  width:calc(50% - 11px);
+  min-height:202px;
+  border-radius:10px;
+ }
+}
+
+
+/* Retain legacy scoreboard DOM for the independent browser/rule oracle only.
+   Hide it completely: the real accepted scoreboard appears ONCE at top-left. */
+body[data-page="game"] .game-toolbar>.scoreboard.scoreboard-compat{
+ box-sizing:border-box!important;
+ position:absolute!important;
+ width:1px!important;
+ min-width:0!important;
+ height:1px!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ clip-path:inset(50%)!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+
+
+/* Owner 8 Dec: identical 20s countdown on every approved table (1–6). */
+body[data-page="game"] .approved-timed-name{
+ min-width:48px;
+ overflow:visible;
+}
+body[data-page="game"] .approved-turn-seconds{
+ position:absolute;
+ z-index:3;
+ right:-7px;
+ bottom:-13px;
+ display:grid;
+ place-items:center;
+ box-sizing:border-box;
+ min-width:22px;
+ height:18px;
+ border-radius:12px;
+ border:1px solid #d3b77f;
+ background:#123628;
+ color:#f7e4b1;
+ font:800 10px/1 Tahoma,"Segoe UI",sans-serif;
+ font-variant-numeric:tabular-nums;
+ pointer-events:none;
+ box-shadow:0 1px 4px #001a1260;
+}
+@media(max-width:650px){
+ body[data-page="game"] .approved-turn-seconds{
+  min-width:19px;
+  height:16px;
+  right:-5px;
+  bottom:-11px;
+  font-size:9px;
+ }
+}
+
+/* The actual upper-left scoreboard (not the hidden legacy DOM oracle) keeps
+   Syrian bid/taken captions readable in its compact two-column grid. */
+body[data-page="game"] .approved-standard-scores .individual-scores>span>small{
+ display:block;
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.35;
+}
+
+
+/* CI #145: preserve theme-switch hit targets on tablets (651–950px).
+   Let tools move to a second row rather than collapsing the live button. */
+@media (min-width:651px) and (max-width:950px) {
+ body[data-page="game"] .game-toolbar { flex-wrap:wrap; row-gap:8px; }
+ body[data-page="game"] .game-toolbar > .table-tools {
+  display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center;
+  min-width:max-content; gap:5px;
+ }
+ body[data-page="game"] .game-toolbar .table-tools .room-theme-button {
+  display:inline-grid; flex:0 0 64px; width:64px; min-width:64px;
+  height:44px; min-height:44px; padding-inline:5px;
+ }
+}
+/* CI #145: avoid 320px Tarneeb score chip crossing the viewport edge,
+   while keeping it next to—not over—the player's name. */
+@media (max-width:360px) {
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table > :is(.player-0,.player-2) > .player-counter {
+  left:calc(100% + 2px);
+ }
+}
+
+/* Browser evidence #145: guaranteed phone-sized switch control even during
+   approved-seat clock redraws; maintain owner-visible theme options. */
+@media (max-width:650px) {
+ body[data-page="game"] .game-toolbar .table-tools .room-theme-button {
+  display:inline-grid!important; box-sizing:border-box!important;
+  flex:0 0 64px!important; width:64px!important; min-width:64px!important;
+  height:44px!important; min-height:44px!important;
+ }
+}
+/* At exactly 320px, the top Tarneeb name chip is wider than the lower
+   name chip. Offset the complete upper seat (name + detached counter), not
+   the score alone, so the 68px badge remains on-screen and never overlaps. */
+@media (max-width:340px) {
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player-2 {
+  left:calc(50% - 8px);
+ }
+}

@@ -3,7 +3,8 @@
 A genuine URL reload at #game opens the game directly. A test fixture that
 injects an active save while visiting the un-hashed base URL opens Home.
 Both entry routes are valid and must resume through a VISIBLE control.
-This helper requires native browser localStorage and asserts it is unchanged.
+This helper requires native browser localStorage and checks that the actual
+match stays identical; the separate live turn clock may freeze/restart.
 Do not use it for archived HTML or the about:blank storage shim.
 """
 
@@ -48,6 +49,30 @@ def resume_saved_game(page):
     assert page.evaluate("location.hash") == '#game', (
         'Home Resume did not enter the active game'
     )
-    assert page.evaluate("localStorage.getItem('fattet-l3bet-v1')") == saved, (
-        'Navigating Home and resuming changed the saved match'
+    restored = page.evaluate("localStorage.getItem('fattet-l3bet-v1')")
+    assert restored, 'Resume erased the saved match'
+    before = __import__('json').loads(saved)
+    after = __import__('json').loads(restored)
+    before_active = before.get('active') or {}
+    after_active = after.get('active') or {}
+    before_clock = before_active.pop('turnClock', None)
+    after_clock = after_active.pop('turnClock', None)
+    assert before == after, (
+        'Navigating Home and resuming changed the match state, scores, hands, or rules'
     )
+    # An approved 20s name timer legitimately changes its startedAt/remainingMs
+    # while Home freezes it and Resume restarts it. Comparing raw JSON is wrong:
+    # preserve the complete game byte-for-byte except this ephemeral time state.
+    if before_clock is not None or after_clock is not None:
+        assert before_clock and after_clock, 'Resume dropped the active turn clock'
+        assert before_clock['signature'] == after_clock['signature'], (
+            'Resume started a different seat/turn timer'
+        )
+        now = page.evaluate('Date.now()')
+        def remaining(clock):
+            since = clock.get('startedAt')
+            elapsed = max(0, now - since) if isinstance(since, (int, float)) else 0
+            return max(0, clock['remainingMs'] - elapsed)
+        assert remaining(after_clock) <= remaining(before_clock) + 1000, (
+            'Resume reset the active seat timer rather than preserving elapsed time'
+        )

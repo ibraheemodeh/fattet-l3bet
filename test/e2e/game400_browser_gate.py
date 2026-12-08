@@ -306,9 +306,9 @@ def main():
                 assert page.evaluate('JSON.stringify(__qa.active.state)')==original, 'Theme changed game state'
                 for width in (320,390,651,1366,1920):
                     page.set_viewport_size({'width':width,'height':max(844,width)})
-                    sums=page.locator('.game-toolbar [data-400-team-total]').all_inner_texts()
+                    sums=page.locator('[data-approved-six-scoreboard] [data-400-team-total]').all_inner_texts()
                     assert sums==['51','37'], f'400 team totals wrong at {width}, theme {theme}: {sums}'
-                    seat_scores=page.locator('.game-toolbar [data-400-player-score]').all_inner_texts()
+                    seat_scores=page.locator('[data-approved-six-scoreboard] [data-400-player-score]').all_inner_texts()
                     assert seat_scores==['43','8','42','-5'], f'400 seats wrong at {width}, theme {theme}: {seat_scores}'
                     badges=page.locator('.felt-table > .player > .player-counter')
                     assert badges.count()==4, f'Seat counters missing in theme {theme}'
@@ -329,7 +329,7 @@ def main():
             assert direct.locator('body').get_attribute('data-active-game')=='400', (
                 'Dedicated Game03 review link failed to open 400 directly')
             assert direct.locator('.felt-table > .player').count()==4
-            assert direct.locator('.game-toolbar [data-400-team-total]').count()==2
+            assert direct.locator('[data-approved-six-scoreboard] [data-400-team-total]').count()==2
             screenshot(direct,'direct-approval-link',390,844)
             assert not direct_errors,direct_errors
             direct.close()

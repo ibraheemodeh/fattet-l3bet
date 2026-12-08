@@ -1,0 +1,105 @@
+name: Approved six scoreboards, contract counters and six 20s turn clocks QA
+on:
+  push:
+    branches:
+      - fix/approved-six-table-score-clock-20261208
+  pull_request:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/approved-six-table-score-clock-20261208.test.cjs'
+      - 'test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs'
+      - 'scripts/qa/approved_six_live_timer_browser_gate.py'
+      - '.github/workflows/approved-six-table-score-clock-20261208.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: approved-six-audit-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  six-locked-tables:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Validate patched JavaScript syntax
+        run: node --check src/app.js
+      - name: Run owner-requested six-table regression and existing seat counters
+        run: >-
+          node --test
+          test/approved-six-table-score-clock-20261208.test.cjs
+          test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs
+          test/all-tables-trick-counters.test.cjs
+          test/player-seat-counter-accessibility.test.cjs
+          test/last-public-trick-cards-20261207.test.cjs
+      - name: Compile standalone offline browser app
+        run: npm run build:web
+      - name: Confirm exact source widgets made it into the standalone HTML
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          for(const v of ['approvedSixScorePanel','approvedClockRemaining','approved-turn-ring','data-approved-six-scoreboard','last-trick-seat-0'])
+           assert.ok(html.includes(v),v+' missing from bundle');
+          assert.doesNotMatch(html,/<script[^>]+src=/);
+          console.log('Approved six audit bundle is self-contained:',process.env.GITHUB_SHA);
+          NODE
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real-browser test environment
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium acceptance of all six live timers, layouts, save and timeout
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+        run: python scripts/qa/approved_six_live_timer_browser_gate.py
+      - name: Upload six-game browser screenshot evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-six-browser-screenshots
+          path: qa-evidence/approved-six-timer/*.png
+          if-no-files-found: ignore
+          retention-days: 14
+
+      - name: Publish isolated owner UAT HTML without touching approved homepage
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/six-uat" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/six-uat/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/six-uat/preview/approved-six-score-clock-uat-20261208.html"
+          printf '{"sourceSha":"%s","sha256":"%s"}\\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/six-uat/preview/approved-six-score-clock-uat-20261208.meta.json"
+          cd "$RUNNER_TEMP/six-uat"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/approved-six-score-clock-uat-20261208.html preview/approved-six-score-clock-uat-20261208.meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish validated six-table owner UAT preview"
+            for n in 1 2 3 4; do
+              if git push origin HEAD:gh-pages; then exit 0; fi
+              git fetch origin gh-pages
+              git rebase origin/gh-pages
+            done
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-six-score-clock-offline-uat-html
+          path: dist/Fattet-L3bet.html
+          if-no-files-found: warn
+          retention-days: 14

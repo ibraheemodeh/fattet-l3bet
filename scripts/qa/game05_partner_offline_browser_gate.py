@@ -118,9 +118,17 @@ def main():
                             # from production-dealt 52-card state: make human
                             # the first kingdom owner so we can choose Trix
                             # (sequence) BEFORE Complex via actual UI button.
-                            page.evaluate("""key => {
-                                const store=JSON.parse(localStorage.getItem(key));
-                                const s=store.active.state;
+                            # Correct pagehide persists the running timer and
+                            # can overwrite an external localStorage test fixture.
+                            # Apply the 52-card owner swap once, on next load
+                            # before app.js reads the saved game.
+                            page.add_init_script("""(() => {
+                                const marker='qa-first-kingdom-sequence-once';
+                                if(sessionStorage.getItem(marker))return;
+                                sessionStorage.setItem(marker,'1');
+                                const key='fattet-l3bet-v1',raw=localStorage.getItem(key);
+                                if(!raw)return;
+                                const store=JSON.parse(raw),s=store.active.state;
                                 const owner=s.hands.findIndex(h=>h.some(c=>c.id==='H7'));
                                 if(owner!==0){
                                     const from=s.hands[owner].findIndex(c=>c.id==='H7');
@@ -129,8 +137,9 @@ def main():
                                     s.hands[owner][from]=spare;
                                 }
                                 s.king=0;s.turn=0;
+                                delete store.active.turnClock;
                                 localStorage.setItem(key,JSON.stringify(store));
-                            }""", KEY)
+                            })()""")
                             page.reload(wait_until='domcontentloaded')
                             resume_saved_game(page)
                         start = state(page)

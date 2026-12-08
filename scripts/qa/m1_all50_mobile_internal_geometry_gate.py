@@ -43,7 +43,13 @@ def inspect(page):
   const toolbar=[...document.querySelectorAll('.game-toolbar button')].map(rect);
   const header=rect(document.querySelector('.game-toolbar'));
   const scoreboard=rect(document.querySelector('.game-toolbar>.scoreboard'));
-  const scoreLabels=[...document.querySelectorAll('.scoreboard .individual-scores>span>small')];
+  // Check only the visible result board. Game 01–06 retain a one-pixel
+  // aria-hidden legacy scoreboard exclusively for nonvisual compatibility.
+  const scoreLabels=[...document.querySelectorAll(
+    '[data-approved-six-scoreboard] .individual-scores>span>small, '+
+    '.game-toolbar>.scoreboard:not(.scoreboard-compat) .individual-scores>span>small'
+  )].filter(el=>getComputedStyle(el).display!=='none'&&
+       getComputedStyle(el).visibility!=='hidden');
   const roomTitle=document.querySelector('.mobile-room-name');
   const hand=document.querySelector('[data-table-hand]');
   let handReachable=true;

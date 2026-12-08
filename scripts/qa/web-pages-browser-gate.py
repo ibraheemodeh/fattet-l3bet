@@ -106,6 +106,16 @@ def check_game_nav_labels(page, width):
         # Requiring the visible game-toolbar back control prevents a dead end.
         home=page.locator('.game-toolbar > [data-page="home"]')
         assert home.count()==1 and home.is_visible(), ('mobile navigation inaccessible',width)
+        # Bots and timed turns rerender the toolbar. Read its bounds via a
+        # locator-backed evaluate, which retries after transient DOM detach.
+        # A bot can repaint the toolbar between is_visible() and geometry.
+        # Retry until one connected, rendered 44px target is observable.
+        page.wait_for_function("""() => {
+          const el=document.querySelector('.game-toolbar > [data-page="home"]');
+          if(!el||!el.isConnected)return false;
+          const r=el.getBoundingClientRect();
+          return r.width>=44&&r.height>=44;
+        }""", timeout=3500)
         bounds=home.bounding_box()
         assert bounds and bounds['width']>=44 and bounds['height']>=44, (
             'mobile home target too small',width,bounds)
@@ -198,7 +208,13 @@ def check_game_controls(page, width):
     page.get_by_role('dialog', name='اختر ثيم الطاولة').wait_for()
     page.locator('[data-room-theme="1"]').click()
     assert page.locator('body').get_attribute('data-room-theme') == '1'
-    assert saved_data(page)['active'] == saved_game, 'switching themes changed the match'
+    # The 20-second turn clock legitimately freezes and restarts around a theme
+    # dialog. Preserve every game rule/score/hand while allowing that time delta.
+    restored_game=saved_data(page)['active']
+    assert {k:v for k,v in restored_game.items() if k!='turnClock'} == {k:v for k,v in saved_game.items() if k!='turnClock'}, 'switching themes changed the deal or game state'
+    if 'turnClock' in saved_game:
+        assert restored_game['turnClock']['signature']==saved_game['turnClock']['signature'], 'theme changed the active seat clock'
+        assert restored_game['turnClock']['remainingMs']<=saved_game['turnClock']['remainingMs']+1000, 'theme reset the turn clock'
     page.locator('.game-toolbar [data-action="rules"]').click()
     page.get_by_role('dialog', name='٤٠٠').wait_for()
     page.get_by_role('button', name='إغلاق').click()
@@ -206,9 +222,9 @@ def check_game_controls(page, width):
     check_game_nav_labels(page, width)
     # Game03's approved HUD now groups four original seat points beneath two team totals.
     # Preserve the actual points rather than testing an obsolete flat DOM shape.
-    assert page.locator('.scoreboard [data-400-team-total]').count() == 2
-    assert page.locator('.scoreboard [data-400-player-score]').count() == 4
-    assert [int(x) for x in page.locator('.scoreboard [data-400-team-total]').all_inner_texts()] == [0, 0]
+    assert page.locator('[data-approved-six-scoreboard] [data-400-team-total]').count() == 2
+    assert page.locator('[data-approved-six-scoreboard] [data-400-player-score]').count() == 4
+    assert [int(x) for x in page.locator('[data-approved-six-scoreboard] [data-400-team-total]').all_inner_texts()] == [0, 0]
     page.locator('.game-toolbar > [data-page="home"]').click()
     wait_for_view(page, 'home')
     page.locator('[data-action="resume"]').click()
