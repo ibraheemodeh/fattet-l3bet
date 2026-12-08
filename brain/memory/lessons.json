@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "date": "2026-12-05",
-  "currentCompletedGame": 2,
-  "nextGame": 3,
+  "date": "2026-12-08",
+  "currentCompletedGame": 6,
+  "nextGame": 7,
   "mode": "evidence-based-process-learning-not-model-weights",
   "lessons": [
     {
