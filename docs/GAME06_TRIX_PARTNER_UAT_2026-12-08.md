@@ -1,8 +1,18 @@
 # Game06 — تركس شراكة (Trix Partner) · Web/HTML UAT · 2026-12-08
 
+## Owner final acceptance — 8 December 2026
+
+**FULL APPROVAL CONFIRMED.** The owner said «اعتمدها» in direct response to the tested final Game06 **تركس شراكة (Trix Partner)** HTML preview and the explicit request to review it for final acceptance.
+
+- Acceptance scope: **offline local Web/HTML vs computer**, 4 kingdoms × 5 requests, partnership scores, private doubling, automatic legal action after the active 20-second timer expires, results, save/resume, responsive table and current theme.
+- Final verified Game06 source SHA: `4c76fba81972fac17c0c0f3ff9f97778aee30edf`, successfully built in [GitHub Actions run 47988804356](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47988804356): **39/39 focused, 1,680/1,680 full-project, 22/22 offline bundle tests PASSED**.
+- **Owner-approved progress: 6/50**. Game01–Game06 closed for the agreed local web testing scope. **Next Game07 = `trix` (تركس فردي)** in `src/catalog.js`. Game07 needs separate testing and owner approval.
+- This approval does **not** authorize merging into `main`, network multiplayer, native Windows/mobile builds, or claim that every unseen proprietary Jawaker app interaction was reproduced.
+- Acceptance tracking: [Game06 GitHub issue #141](https://github.com/ibraheemodeh/fattet-l3bet/issues/141) closed as complete.
+
 ## Acceptance status
-- **Game05 is fully accepted by owner** for offline Web against computer: [closed #138](https://github.com/ibraheemodeh/fattet-l3bet/issues/138). **5/50 accepted total.**
-- Game06 is **in active review, NOT approved by owner**: [#141](https://github.com/ibraheemodeh/fattet-l3bet/issues/141).
+- **Game05 and Game06 both fully accepted** for offline Web/HTML vs computer by owner. **6/50 accepted total**.
+- Game06 **fully accepted on 8 December 2026**: [closed #141](https://github.com/ibraheemodeh/fattet-l3bet/issues/141). The next game is Game07 Trix (individual).
 - This branch is `feature/game06-trix-partner-uat-20261208`; no change to `main`. Windows, mobile and online play are deferred.
 
 ## Official rules baseline
@@ -43,7 +53,7 @@ Jawaker closed doubling family update: https://blog.jawaker.com/en/closed-doubli
 
 ## Final Game06 owner-review candidate — 8 December 2026
 
-**Candidate is technically ready for the owner's gameplay acceptance, but is NOT yet owner-approved.** The fifth game remains approved; Game06 is next.
+**Final Game06 candidate passed its technical acceptance gate and was subsequently approved by owner on 8 December 2026.**
 
 - Exact tested source (excluding doc-only additions): `4c76fba81972fac17c0c0f3ff9f97778aee30edf`.
 - [Final GitHub Actions run #47988804356](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47988804356) **SUCCESS**:
@@ -54,9 +64,9 @@ Jawaker closed doubling family update: https://blog.jawaker.com/en/closed-doubli
 - Verified final CI HTML in headless Chromium at 1440×900, 390×844, 320×720: **4 players, 4 kingdom cards, 20 contract icons, 1 live active clock, zero page errors, zero horizontal overflow**. On mobile, the rules modal test confirmed the 20s ring resumes visually and logically after it closes.
 - The owner-review standalone HTML is built from the exact GitHub artifact with a **single packaging-only change to default-open `trix-partner`**. It is playable without network access via Chrome/Edge; packaged ZIP includes Arabic instructions.
 - The full 20-deal human-button match in an earlier Game06 browser build completed and recorded a result. The later two source refinements (Game06 bot private doubles and clock UI modal resume) are regression-tested and included in this final successful CI. This does not imply full actual Edge, Safari, or owner physical-device certification.
-- **Still pending:** owner plays Game06, confirms the rules/UI, and explicitly approves it; do not close #141 or mark 6/50 until then.
+- **Owner approval received** on 8 December 2026 and issue #141 closed; **6/50** approved.
 
-## Remaining before owner acceptance
-1. Owner play-through and visual feedback for **Game06**.
-2. Additional Chrome/Edge, game-state persistence, all five contract orderings, and random seed scenario reviews.
-3. Final in-app acceptance check and GitHub record. Do not claim full Game06 acceptance before owner says so.
+## After acceptance / future scope
+- Game06's owner review for local HTML vs computer is closed. Future browser/platform-specific regressions can be documented as maintenance but are not a reason to undo the owner's recorded approval.
+- Online/network multiplayer, native Windows/mobile packaging, and merging into main remain deferred pending separate explicit authorization.
+- Continue next with Game07 individual Trix, which is **not yet accepted**.
