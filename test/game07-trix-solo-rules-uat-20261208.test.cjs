@@ -146,14 +146,29 @@ test('Game07: 500 complete shuffled matches (4 kingdoms × 5 unique requests)',(
   assert.equal(s.draw,s.scores.filter(x=>x===top).length>1);
  }
 });
-test('Game07 individual scoring must NOT aggregate opposite seats like partnership',()=>{
+test('Game07 explicit final outcome: solo champion can win while opposite-seat team sum loses',()=>{
  const s=Trix.create({variant:'trix',partner:false,rand:rng(3)});
- s.kingdom=4;s.remaining=[];s.phase='play';
- s.scores=[100,80,95,-275];s.delta=[0,0,0,0];s.contract='king';
- // The solo winner is seat 0 even if the opposite-seat pair is outscored.
- // Simulate exact final request accounting through the same public engine.
- Trix.collect; // direct end is internal; drive only through natural finished state in randomized UAT.
- assert.equal(s.partner,false);
- assert.equal(Math.max(...s.scores),100);
- assert.notEqual(s.scores[0]+s.scores[2],s.scores[0]);
+ // One legal final Trix card closes the 20th request and triggers real end().
+ s.kingdom=4;s.remaining=[];s.phase='sequence';s.contract='sequence';
+ s.finished=[0,1,2];s.turn=3;s.hands=[[],[],[],[{id:'D2',s:'D',r:2}]];
+ s.board={D:{lo:3,hi:14}};s.delta=[0,0,0,0];
+ s.scores=[200,190,-700,100];
+ Trix.play(s,3,'D2');
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.scores,[200,190,-700,150]);
+ assert.deepEqual(s.winners,[0]);assert.equal(s.draw,false);
+ assert.ok(s.scores[0]+s.scores[2]<s.scores[1]+s.scores[3],
+  'seat 0 wins solo despite seats 0+2 losing by combined score');
+});
+test('Game07 explicit final draw: two highest individuals tie regardless of team totals',()=>{
+ const s=Trix.create({variant:'trix',partner:false,rand:rng(4)});
+ s.kingdom=4;s.remaining=[];s.phase='sequence';s.contract='sequence';
+ s.finished=[0,1,2];s.turn=3;s.hands=[[],[],[],[{id:'H2',s:'H',r:2}]];
+ s.board={H:{lo:3,hi:14}};s.delta=[0,0,0,0];
+ s.scores=[200,200,-700,50];
+ Trix.play(s,3,'H2');
+ assert.equal(s.phase,'over');
+ assert.deepEqual(s.winners,[0,1]);
+ assert.equal(s.draw,true);
+ assert.notEqual(s.scores[0]+s.scores[2],s.scores[1]+s.scores[3]);
 });
