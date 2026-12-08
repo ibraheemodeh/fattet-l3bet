@@ -449,11 +449,14 @@ function scheduleApprovedClockLabel(s,signature){
  const tick=()=>{
   if(page!=='game'||paused||$('#dialog').open||document.hidden||active?.state!==s||
     !approvedClockApplies(s)||active?.turnClock?.signature!==signature)return;
-  const seconds=Math.ceil(approvedClockRemaining()/1000);
+  const left=approvedClockRemaining(),seconds=Math.ceil(left/1000);
   const label=document.querySelector('[data-turn-seconds-seat="'+s.turn+'"]');
   const ring=document.querySelector('[data-turn-timer-seat="'+s.turn+'"]');
   if(label)label.textContent=String(seconds);
-  if(ring)ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
+  if(ring){
+   ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
+   ring.setAttribute('data-turn-timer-left-ms',String(Math.ceil(left)));
+  }
   if(seconds>0)turnTicker=setTimeout(tick,1000);
  };
  turnTicker=setTimeout(tick,1000);
