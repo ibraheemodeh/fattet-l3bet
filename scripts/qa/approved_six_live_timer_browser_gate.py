@@ -112,7 +112,7 @@ def main():
                         shown=int(page.locator('[data-turn-seconds-seat="0"]').inner_text())
                         assert 15 <= shown <= 17, f'{game}: seconds indicator stuck: {shown}'
 
-                        page.locator('[data-action="pause"]').click()
+                        page.locator('.game-toolbar [data-action="pause"]').click()
                         paused_ms=remaining(page)
                         frozen_state=saved(page)['active']['state']
                         page.clock.run_for(30000)
@@ -122,7 +122,7 @@ def main():
                         assert saved(page)['active']['state']==frozen_state, (
                           f'{game}: paused game progressed anyway'
                         )
-                        page.locator('[data-action="pause"]').click()
+                        page.locator('.game-toolbar [data-action="pause"]').click()
                         assert remaining(page)<=paused_ms+200, f'{game}: resume reset clock'
                         assert saved(page)['active']['state']==frozen_state, (
                           f'{game}: resume changed cards, kingdom or score'
