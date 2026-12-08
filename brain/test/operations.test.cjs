@@ -5,7 +5,7 @@ const memory=readMemory();
 test('overview retrieves next tasks and lessons with no paid AI execution',async()=>{
  const output=await execute(['overview'],{memory});
  assert.equal(output.summary.total,10);
- assert.equal(output.nextActions[0].id,'GAME-002');
+ assert.equal(output.nextActions[0].id,'GAME-006');
  assert.equal(output.quality.attempts,0);
  assert.equal(output.paidCallsMade,0);
 });
@@ -13,7 +13,7 @@ test('read-only searches and scorecards work without a model',async()=>{
  const matches=await execute(['search','kaboot'],{memory});
  assert.ok(matches.matches.some(x=>x.lessonId==='BL-001'));
  const direct=await execute(['lessons','GAME-002'],{memory});
- assert.ok(direct.direct.some(x=>x.lessonId==='BL-009'));
+ assert.ok(direct.direct.some(x=>x.lessonId==='BL-021'));
  const q=await execute(['quality'],{memory});
  assert.equal(q.recordedPasses,0);
 });
