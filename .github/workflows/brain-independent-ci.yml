@@ -31,6 +31,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/owner-preflight.cjs --game 7
+      - name: Read-only audit of approved GitHub Pages UI baseline and known timer gap
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/approved-ui-audit.cjs
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
       - name: Validate zero-budget task registry and linked lessons
