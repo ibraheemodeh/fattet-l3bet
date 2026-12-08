@@ -113,21 +113,41 @@ async function run(){
     if(vp.width===1440||vp.width===390)
       if(g.id==='trix-complex-partner')console.log('SEAT_RESULT_IMAGE_'+vp.width+'='+ (await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'})).toString('base64')); else await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
    }else{
-    assert.equal(await page.locator('.kingdom-results-panel').count(),0,'Tarneeb/400 must not show kingdom layout');
-    await score.first().waitFor({state:'visible'});
-    assert.equal(await score.count(),1,'Regular scoreboard should remain');
-    if(g.id==='400')assert.equal(await score.locator('[data-400-team-total]').count(),2,'400 team totals');
-    if(g.id==='syrian'){
-      assert.equal(await page.locator('.syrian-trick-badge').count(),4,'Syrian tricks vs bids independently per player');
-      const l=await page.locator('.syrian-trick-badge').allTextContents();
-      assert.ok(l.every(x=>x.includes('أكلات / طلب')),'Syrian bids and tricks');
+    assert.equal(await page.locator('.kingdom-results-panel').count(),0,'Tarneeb/400 must not show kingdoms');
+    assert.equal(await score.count(),0,'Scoreboard must move off toolbar to upper-left felt corner');
+    const panel=page.locator('[data-approved-score-panel]');
+    await panel.waitFor({state:'visible',timeout:8000});
+    const pair=page.locator('.trix-summary-pair');
+    const last=pair.locator('.last-trick-panel,.trix-empty-last-trick');
+    assert.equal(await last.count(),1,'Last Trick must remain opposite upper-left results');
+    const left=await panel.boundingBox(),right=await last.boundingBox();
+    assert.ok(left&&right&&left.x+left.width<=right.x+2,g.id+' scoreboard left of Last Trick '+vp.width+' '+JSON.stringify({left,right}));
+    assert.ok(left.x>=-1&&right.x+right.width<=vp.width+1,g.id+' two result boxes within viewport');
+    if(g.id==='tarneeb'){
+     assert.equal(await panel.locator('[data-score-team-total]').count(),2,'Tarneeb has two TEAM totals');
+     assert.equal(await panel.locator('[data-score-total]').count(),0,'Tarneeb must not invent four individual match totals');
+     assert.equal(await page.locator('.player-counter').count(),4,'Tarneeb per-seat eaten tricks');
     }else{
-      assert.equal(await page.locator('.player-counter').count(),4,'Tarneeb/400 per-seat counters');
-      if(g.id==='400'){
-       const l=await page.locator('.player-counter').allTextContents();
-       assert.ok(l.every(x=>x.includes('أكلات / طلب')),'400 bids and tricks');
-      }
+     const cards=panel.locator('[data-score-seat]');
+     assert.equal(await cards.count(),4,g.id+' results for four players');
+     const positions=await cards.evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {p:Number(el.dataset.scoreSeat),x:r.x+r.width/2,y:r.y+r.height/2}}));
+     const c=Object.fromEntries(positions.map(x=>[x.p,x]));
+     assert.ok(c[2].y<c[1].y&&c[1].y<c[0].y,g.id+' seat order vertical top/right/bottom');
+     assert.ok(c[3].x<c[2].x&&c[2].x<c[1].x,g.id+' seat order left/top/right');
+     if(g.id==='400'){
+      assert.equal(await panel.locator('[data-400-team-total]').count(),2,'400 two team totals');
+      assert.equal(await page.locator('.player-counter').count(),4,'400 per-seat bid vs tricks');
+      const labels=await page.locator('.player-counter').allTextContents();
+      assert.ok(labels.every(x=>x.includes('أكلات / طلب')),'400 only bid/trick counters');
+     }else{
+      assert.equal(await page.locator('.syrian-trick-badge').count(),4,'Syrian personal tricks / bid');
+      const labels=await page.locator('.syrian-trick-badge').allTextContents();
+      assert.ok(labels.every(x=>x.includes('أكلات / طلب')),'Syrian counters preserved');
+     }
     }
+    if(vp.width===1440||vp.width===390)
+      await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
+
    }
    assert.deepEqual(errs,[],g.id+' runtime page errors');
    checked.push(g.id+'@'+vp.width);passed++;
