@@ -10,7 +10,7 @@ function open(id){
  h.eval("createGame("+JSON.stringify(id)+",{randomDealer:false});active.state.turn=0;render()");
  return h;
 }
-function accelerate(h,ms=20001){
+function accelerate(h,ms=30001){
  h.eval("active.turnClock.startedAt=Date.now()-"+ms+";render()");
  assert.equal(h.eval('approvedClockRemaining()'),0);
  assert.equal(h.tick(),true,'the expired deadline must run exactly one legal engine move');
@@ -27,9 +27,9 @@ for(const id of six){
    assert.ok(name,'clock must surround active NAME, not trick/scoreboard');
    const seconds=name.querySelector('[data-turn-seconds-seat="'+p+'"]');
    assert.ok(seconds,'visible countdown must be present');
-   assert.equal(seconds.textContent,'20');
+   assert.equal(seconds.textContent,'30');
    const remaining=Number(h.document.querySelector('[data-turn-timer-seat]').getAttribute('data-turn-timer-left-ms'));
-   assert.ok(remaining>19500&&remaining<=20000,'fresh name timer must be 20 seconds, got '+remaining);
+   assert.ok(remaining>29500&&remaining<=30000,'fresh name timer must be 30 seconds, got '+remaining);
    assert.equal(h.document.querySelectorAll('[data-seat-counter]').length,4);
   }
   assert.deepEqual(h.errors,[]);
@@ -43,17 +43,17 @@ for(const id of six){
   if(['syrian','400'].includes(id))assert.notEqual(h.state().bids[0],null,'individual bid must respect minBid and rules');
   if(trix.includes(id))assert.ok(h.state().contract,'Trix owner must select an actual available contract');
  });
- test(id+' turn ring suspends and resumes without restarting at 20 seconds',()=>{
+ test(id+' turn ring suspends and resumes without restarting at 30 seconds',()=>{
   const h=open(id);
   h.eval('active.turnClock.startedAt=Date.now()-5600;render()');
   const remaining=h.eval('approvedClockRemaining()');
-  assert.ok(remaining>12000&&remaining<15100);
+  assert.ok(remaining>22000&&remaining<25100);
   h.click('[data-action="pause"]');
   assert.equal(h.eval('active.turnClock.startedAt'),null);
   assert.ok(Math.abs(h.eval('approvedClockRemaining()')-remaining)<600);
   assert.equal(h.state().phase,h.eval('active.state.phase'));
   h.click('[data-action="pause"]');
-  assert.ok(h.eval('approvedClockRemaining()')<=remaining+500,'resume cannot return a full 20 seconds');
+  assert.ok(h.eval('approvedClockRemaining()')<=remaining+500,'resume cannot return a full 30 seconds');
   assert.deepEqual(h.errors,[]);
  });
 }
@@ -104,7 +104,7 @@ test('countdown label actually updates without resetting the hand, score, or tim
  assert.equal(h.tick(),true,'one-second label refresh');
  const seconds=h.document.querySelector('[data-turn-seconds-seat="0"]');
  assert.ok(seconds);
- assert.ok(Number(seconds.textContent)<=17&&Number(seconds.textContent)>=16);
+ assert.ok(Number(seconds.textContent)<=27&&Number(seconds.textContent)>=26);
  assert.equal(h.state().hands[0].length,13);
  assert.equal(h.document.querySelectorAll('[data-approved-six-scoreboard]').length,1);
 });
@@ -121,11 +121,11 @@ test('saved pause/reload resumes same clock deadline and correct seat',()=>{
  assert.equal(restored.document.querySelector('[data-turn-timer-seat]').getAttribute('data-turn-timer-seat'),'0');
  assert.deepEqual(restored.errors,[]);
 });
-test('no six-table countdown leaks into game07 or non-approved engines',()=>{
+test('new 30-second countdown also runs in previously non-approved game07 and Sevens',()=>{
  for(const id of ['trix','sevens']){
   const h=open(id);
-  assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,0,id);
-  assert.equal(h.eval('approvedClockApplies()'),false,id);
+  assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,1,id);
+  assert.equal(h.eval('approvedClockApplies()'),true,id);
   assert.deepEqual(h.errors,[]);
  }
 });
@@ -139,7 +139,7 @@ test('reopening a saved game does not silently rewrite persistent cards, scores 
   next.eval("openWebPage('game')");
   assert.equal(h.storage.get('fattet-l3bet-v1'),frozen,
    id+': re-entering game must not rewrite frozen saved JSON merely to start clock');
-  assert.ok(next.eval('approvedClockRemaining()')>19000,id);
+  assert.ok(next.eval('approvedClockRemaining()')>29000,id);
   assert.equal(next.document.querySelectorAll('[data-turn-timer-seat]').length,1);
   assert.deepEqual(next.errors,[]);
  }

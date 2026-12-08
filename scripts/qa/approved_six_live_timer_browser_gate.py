@@ -1,4 +1,4 @@
-"""Real-browser 20-second clock acceptance for all six owner-approved card tables.
+"""Real-browser 30-second clock acceptance for all six owner-approved card tables.
 
 Runs only on the current built standalone HTML, not a historical preview.
 Real DOM, timers, layout, pause, saved state and legal engine timeout.
@@ -108,10 +108,10 @@ def main():
                         assert page.locator('[data-approved-six-scoreboard]').count() == 1
                         assert page.locator('[data-turn-timer-seat]').count() == 1
                         assert page.locator('[data-turn-timer-seat="0"]').is_visible()
-                        assert page.locator('[data-turn-seconds-seat="0"]').inner_text() == '20'
+                        assert page.locator('[data-turn-seconds-seat="0"]').inner_text() == '30'
                         assert page.locator('.approved-timed-name [data-turn-timer-seat="0"]').count() == 1
                         start_ms = remaining(page)
-                        assert 19500 <= start_ms <= 20000, f'{game}: initial 20-second ring {start_ms}ms'
+                        assert 29500 <= start_ms <= 30000, f'{game}: initial 30-second ring {start_ms}ms'
 
                         for width,height in ((320,740),(390,844),(768,900),(1366,900)):
                             page.set_viewport_size({'width': width, 'height': height})
@@ -127,9 +127,9 @@ def main():
 
                         page.clock.run_for(4200)
                         mid_ms=remaining(page)
-                        assert 15000 <= mid_ms <= 16500, f'{game}: timer did not count down: {mid_ms}'
+                        assert 25000 <= mid_ms <= 26500, f'{game}: timer did not count down: {mid_ms}'
                         shown=int(page.locator('[data-turn-seconds-seat="0"]').inner_text())
-                        assert 15 <= shown <= 17, f'{game}: seconds indicator stuck: {shown}'
+                        assert 25 <= shown <= 27, f'{game}: seconds indicator stuck: {shown}'
 
                         page.locator('.game-toolbar [data-action="pause"]').click()
                         paused_ms=remaining(page)
@@ -147,14 +147,14 @@ def main():
                           f'{game}: resume changed cards, kingdom or score'
                         )
 
-                        page.clock.run_for(17000)
+                        page.clock.run_for(27000)
                         assert saved(page)['active']['state'] != frozen_state, (
                           f'{game}: expired clock made no legal engine move'
                         )
                         assert not errors, f'{game}: browser JavaScript errors: {errors}'
                         report['six_game_results'].append({
                             'game':game, 'status':'PASS',
-                            'clock_seconds':20, 'live_seconds':True,
+                            'clock_seconds':30, 'live_seconds':True,
                             'pause_resume':'PASS', 'legal_timeout':'PASS',
                             'viewports':[320,390,768,1366]
                         })
