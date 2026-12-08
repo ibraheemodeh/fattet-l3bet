@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "sourceBranch": "owner/approved-game-reference-20261208",
+  "sourcePath": "docs/OWNER_APPROVAL_50_GAMES.json",
+  "sourceBlobSha": "fa6f8e613f51b064b0ad5bdfe5fb50e5adc68097",
+  "observedAt": "2026-12-08",
+  "scope": "owner-offline-web-approval-only",
+  "expected": {
+    "totalGames": 50,
+    "approvedOfflineGames": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "nextUnapprovedGame": 7,
+    "networkApproved": 0,
+    "mandatorySharedDecisionIds": [
+      "SH-06",
+      "SH-07",
+      "SH-08",
+      "SH-09",
+      "SH-10",
+      "SH-11"
+    ]
+  },
+  "safeguards": {
+    "neverInferApprovalFromCi": true,
+    "neverEditOwnerSourceFromBrain": true,
+    "neverEditMain": true,
+    "changedSourcePolicy": "STOP_AND_REQUIRE_OWNER_REFERENCE_REVIEW"
+  },
+  "limitations": "Pinned snapshot only. Verify the owner-reference source at the exact Git blob SHA before planning; this does not prove a running game UI, CI success, an approved release, or model self-training."
+}
