@@ -16,7 +16,44 @@ const games=[
 const screens=[{width:1440,height:900},{width:768,height:1024},{width:390,height:844},{width:320,height:720}];
 const shotdir=path.resolve(__dirname,'../test-artifacts');fs.mkdirSync(shotdir,{recursive:true});
 function center(a){return {x:a.x+a.width/2,y:a.y+a.height/2}}
+/* Score calculation regression: each box belongs to its seat/player, not the
+ * local human's score copied across every kingdom as in the discarded prototype. */
+function checkHistoricalScoreCards(){
+ const html=fs.readFileSync(file,'utf8');
+ const start=html.indexOf('function trixKingdomResults(s){');
+ const end=html.indexOf('function tableCards(s){',start);
+ assert.ok(start>0&&end>start,'Trix kingdom result function missing');
+ const fn=new Function('Trix','esc','name',html.slice(start,end)+'return trixKingdomResults;')(
+  {labels:{complex:'كمبلكس',sequence:'تركس'}},
+  v=>String(v).replace(/&/g,'&amp;').replace(/</g,'&lt;'),
+  p=>['أنا','عمر','ليان','سامي'][p]
+ );
+ const game={
+  kind:'trix',variant:'trix-complex-partner',complex:true,partner:true,
+  kingdom:2,king:1,contract:'complex',phase:'contract',
+  scores:[125,150,75,150],
+  history:[
+   {contract:'complex',delta:[-75,0,-25,100]},
+   {contract:'sequence',delta:[200,150,100,50]}
+  ]
+ };
+ const markup=fn(game);
+ const cards=[...markup.matchAll(/<li class="kingdom-result-row[^]*?(?=<\/li>)/g)];
+ assert.equal(cards.length,4,'four score boxes required');
+ const pScores=[125,150,75,150];
+ for(const p of [0,1,2,3]){
+  const matched=cards.find(m=>m[0].includes('data-kingdom-owner="'+p+'"'));
+  assert.ok(matched,'missing owner seat '+p);
+  assert.ok(matched[0].includes('data-results-player="'+p+'"'),'missing personal score '+p);
+  const expected=(pScores[p]>0?'+':'')+pScores[p];
+  assert.ok(matched[0].includes('>'+expected+'</output>'),'wrong owner cumulative score '+p);
+ }
+ assert.equal((cards[0][0].match(/data-contract-status="done"/g)||[]).length,2,'first kingdom should have two completed contracts');
+ assert.equal((cards[1][0].match(/data-contract-status="done"/g)||[]).length,0,'second kingdom should be unplayed');
+ console.log('PASS historical-score ownership and contract status');
+}
 async function run(){
+ checkHistoricalScoreCards();
  const browser=await chromium.launch({executablePath:chrome,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});
  let passed=0,checked=[];
  try {
