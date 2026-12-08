@@ -1,0 +1,37 @@
+name: Game05 Trix Complex Partner Final UAT
+on:
+  push:
+    branches:
+      - feature/card-table-doubling-trick-results-polish-20261207
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-complex-partner-final-rules-uat.test.cjs'
+      - 'test/trix-kingdom-auto-next-uat-20261207.test.cjs'
+      - 'test/game05-current-owner-card-table-20261206.test.cjs'
+      - 'test/room-two-themes.test.cjs'
+      - 'test/trix-complex-owner-review-ui-20261205.test.cjs'
+      - '.github/workflows/game05-final-uat.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build offline playable web version before testing its contents
+        run: npm run build:web
+      - name: Run Game05 rules, timer, kingdom and regression tests
+        run: node --test test/trix-complex-partner-final-rules-uat.test.cjs test/trix-kingdom-auto-next-uat-20261207.test.cjs test/game05-current-owner-card-table-20261206.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/room-two-themes.test.cjs test/ui.test.cjs
+      - name: Run all installed project test suites
+        run: npm test

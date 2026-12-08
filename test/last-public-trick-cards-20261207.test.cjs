@@ -130,7 +130,9 @@ test('last-trick CSS keeps the complete mini cards upright and out of the active
  assert.match(css,/\.last-trick-play>\.playing-card\s*\{[^}]*transform:none!important/);
  assert.match(css,/\.last-trick-cards\s*\{[^}]*direction:ltr/);
  assert.match(app,/function lastTrickPanel\(s\)/);
- assert.match(app,/\$\{last\}<div class="felt-table/);
+ assert.match(app,/function trixKingdomResults\(s\)/);
+ assert.match(app,/\$\{summary\}<div class="felt-table/);
+ assert.match(app,/data-trix-summary-pair/);
  assert.match(more,/\$\{lastTrickPanel\(s\)\}/);
 });
 
@@ -192,6 +194,7 @@ test('top-right physical last-trick seat layout is responsive and lowers the fel
  }
  assert.match(css,/\.last-trick-layout-6>\.last-trick-seat-5/);
  assert.match(css,/@media\(max-width:650px\)[\s\S]*\.mobile-premium-table\.has-last-trick/);
- assert.match(app,/\$\{last\}<div class="felt-table/);
+ assert.match(app,/\$\{summary\}<div class="felt-table/);
+ assert.match(app,/data-trix-summary-pair/);
  assert.match(expanded,/body=`\$\{lastTrickPanel\(s\)\}<div class="more-felt">/);
 });

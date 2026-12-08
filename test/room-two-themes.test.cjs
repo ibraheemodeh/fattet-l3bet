@@ -82,10 +82,17 @@ test('Trick badges use individual, partnership and exact-bid scoring',()=>{
 test('Corner scoreboard shows team or personal totals and keeps round progress by the seat',()=>{
  const h=harness();
  const scores=selector=>[...h.document.querySelectorAll(selector)].map(e=>Number(e.textContent));
- h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];render()");
- const board=h.document.querySelector('.game-toolbar .scoreboard[aria-labelledby="scoreboard-label"]');
- assert.equal(board.querySelector('#scoreboard-label').textContent,'النتيجة');
- assert.deepEqual(scores('.scoreboard .score-team > b'),[42,-3]);
+ h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];save();render()");
+ // Current approved Game05 has four kingdom cards; the duplicate toolbar
+ // scoreboard is intentionally absent. Match scores remain in engine state.
+ assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0);
+ const kingdomPanel=h.document.querySelector('[data-trix-kingdom-results]');
+ assert.ok(kingdomPanel);
+ assert.equal(kingdomPanel.querySelectorAll('.kingdom-card-grid>.kingdom-mini-card').length,4);
+ assert.equal(kingdomPanel.querySelectorAll('.kingdom-round-score').length,4);
+ assert.deepEqual(h.state().scores,[12,-8,30,5]);
+ assert.equal(h.state().scores[0]+h.state().scores[2],42);
+ assert.equal(h.state().scores[1]+h.state().scores[3],-3);
  assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
  h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
  assert.deepEqual(scores('.scoreboard [data-400-team-total]'),[11,1],

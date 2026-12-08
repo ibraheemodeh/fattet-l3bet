@@ -1,0 +1,72 @@
+name: Shared table marker and results isolated Web preview
+on:
+  push:
+    branches: [feature/card-table-doubling-trick-results-polish-20261207]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/card-table-final-polish-20261207.test.cjs'
+      - 'test/trix-kingdom-auto-next-uat-20261207.test.cjs'
+      - 'test/last-public-trick-cards-20261207.test.cjs'
+      - '.github/workflows/card-table-final-polish-preview-20261207.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: card-table-final-polish-preview-20261207
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Verify compact marker, last public trick, every result state and private doubling secrecy
+        run: >
+          node --test
+          test/card-table-final-polish-20261207.test.cjs
+          test/trix-kingdom-auto-next-uat-20261207.test.cjs
+          test/last-public-trick-cards-20261207.test.cjs
+          test/shared-card-table-doubling-owner-20261207.test.cjs
+          test/trix-direct-hand-doubling-20261207.test.cjs
+      - name: Build offline self-contained HTML
+        run: |
+          npm run build:web
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          for(const token of ['data-score-layout="wide-adjacent-v2"','data-trix-kingdom-results','data-kingdom-number','has-kingdom-results','data-last-trick-panel','data-last-trick-card','data-result-outcome','result-eyebrow','result-round-detail','trix-double-pick-mark','last-trick-winning-seat','owner polish: compact markers'])assert.ok(html.includes(token),token);
+          assert.doesNotMatch(html,/<script\s+[^>]*src=/);
+          console.log('Validated compact visual UAT source '+process.env.GITHUB_SHA);
+          NODE
+      - name: Publish isolated visual UAT only (do not replace homepage or earlier previews)
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.html"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-complex-partner-scoreboard-v2-20261207.html"
+          printf '{"sourceSha":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.meta.json"
+          cp "$RUNNER_TEMP/site/preview/card-table-polish-uat-20261207.meta.json" "$RUNNER_TEMP/site/preview/trix-complex-partner-scoreboard-v2-20261207.meta.json"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/card-table-polish-uat-20261207.html preview/card-table-polish-uat-20261207.meta.json preview/trix-complex-partner-scoreboard-v2-20261207.html preview/trix-complex-partner-scoreboard-v2-20261207.meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish isolated compact shared card-table preview"
+            git push origin HEAD:gh-pages
+          fi
+      - name: Upload self-contained UAT HTML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: card-table-final-polish-offline-uat
+          path: dist/Fattet-L3bet.html
+          if-no-files-found: warn
+          retention-days: 30

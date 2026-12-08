@@ -21,7 +21,16 @@ test('Game05 latest table: opposite partners, two team totals and four truthful 
   const h=start(),s=h.state();
   assert.equal(s.hands.length,4);
   assert.deepEqual(s.hands.map(hand=>hand.length),[13,13,13,13]);
-  assert.equal(h.document.querySelectorAll('.scoreboard .score-team').length,2);
+  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard').length,0,'old duplicate toolbar score must stay removed');
+  const panel=h.document.querySelector('[data-trix-kingdom-results]');
+  assert.ok(panel,'single four-kingdom score panel must be visible');
+  // Owner replaced the old global team strip with ONE total per kingdom card.
+  // The scores from individual deals are in history, not invented from empty history.
+  assert.equal(panel.querySelectorAll('.kingdom-totals>.kingdom-team').length,0);
+  assert.equal(panel.querySelectorAll('.kingdom-card-grid>.kingdom-mini-card').length,4);
+  assert.equal(panel.querySelectorAll('.kingdom-round-score').length,4);
+  assert.equal(panel.querySelectorAll('.kingdom-mini-card.is-current').length,1);
+  assert.equal(panel.getAttribute('data-score-style'),'cards-2x2');
   assert.match(h.document.querySelector('.felt-table>.player-2 .player-details').textContent,/شريكك/);
   for(let p=0;p<4;p++){
     const badge=h.document.querySelector('.felt-table>.player-'+p+'>[data-card-hand-count-seat="'+p+'"]');
