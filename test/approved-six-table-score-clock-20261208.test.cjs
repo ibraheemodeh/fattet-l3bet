@@ -22,13 +22,14 @@ for(const id of six){
   assert.equal(h.document.querySelector('.game-toolbar>.scoreboard'),null,'no duplicated header score');
   assert.equal(h.document.querySelectorAll('[data-seat-counter]').length,4);
   if(trix.includes(id)){
-   assert.equal(panel.querySelectorAll('[data-kingdom-cell]').length,4);
-   assert.equal(panel.querySelectorAll('.approved-kingdom-player').length,16);
-   assert.match(panel.textContent,/المملكة ١|المملكة 1/);
+   assert.equal(panel.querySelectorAll('.kingdom-mini-card').length,4);
+   assert.equal(panel.querySelectorAll('.kingdom-contract-mark').length,id==='trix-partner'?20:8);
+   assert.ok(panel.classList.contains('kingdom-results-cards-2x2'),'must preserve approved kingdom box style');
+   assert.match(panel.textContent,/م1 /);
    assert.equal(panel.querySelectorAll('[data-400-team-total]').length,0);
    assert.match(h.document.querySelector('[data-seat-counter]').textContent,/نقاط الجولة/);
   }else{
-   assert.equal(panel.querySelectorAll('[data-kingdom-cell]').length,0,'ordinary games must not use kingdom cells');
+   assert.equal(panel.querySelectorAll('.kingdom-mini-card').length,0,'ordinary games must not use kingdom cells');
    assert.match(h.document.querySelector('[data-seat-counter]').textContent,/أكلات/);
    if(id==='400')assert.equal(panel.querySelectorAll('[data-400-team-total]').length,2);
   }
@@ -89,7 +90,7 @@ test('position rules keep previous trick at top-right opposite a four-tile upper
  const css=fs.readFileSync('src/styles.css','utf8');
  assert.match(css,/has-approved-score>\.approved-six-score-panel\s*\{[\s\S]*?position:absolute;[\s\S]*?left:/);
  assert.match(css,/has-approved-score\.has-last-trick>\.last-trick-panel/);
- assert.match(css,/\.approved-kingdom-grid\s*\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
+ assert.match(css,/\.has-approved-score \.kingdom-results-cards-2x2 \.kingdom-card-grid\s*\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  for(let p=0;p<4;p++)assert.match(css,new RegExp('last-trick-layout-4>\\.last-trick-seat-'+p));
  assert.match(css,/approved-turn-arc/);
 });
