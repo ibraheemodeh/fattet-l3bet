@@ -25,7 +25,10 @@
       "SH-09",
       "SH-10",
       "SH-11"
-    ]
+    ],
+    "approvedWebBaselineBlobSha": "5e60472a26b28410d22d263553dd47c4be427b39",
+    "approvedWebBaselineBranch": "gh-pages",
+    "approvedWebBaselinePath": "index.html"
   },
   "safeguards": {
     "neverInferApprovalFromCi": true,
