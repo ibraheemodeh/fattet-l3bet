@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-08",
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "policy": "Never promote a reported failure to a verified lesson without a new source SHA, a reproduced regression, and passing CI on the repaired source.",
+  "records": [
+    {
+      "id": "INC-20261208-001",
+      "severity": "P1",
+      "status": "OPEN_FIX_NOT_VERIFIED",
+      "signature": "owner-approval-sh10-append-only-lock-divergence",
+      "scope": "owner-reference",
+      "observation": "Owner reference SH-10 now applies the 20-second turn timer to games 01–06, while immutable approval-locks/0001.json contains the earlier Game05-only wording.",
+      "provenance": "CONFIRMED_GITHUB_ACTIONS_FAILURE",
+      "evidence": {
+        "runUrl": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/48047392000",
+        "failingSourceSha": "eaa9c4734663bb065a2881c3dde35a870dd06f6e",
+        "conclusion": "failure"
+      },
+      "suspectedRootCause": "The owner decision updated the JSON reference without an additional append-only approval lock.",
+      "prevention": "Append a new approval lock with the exact owner decision and changedFields; keep 0001.json unchanged. Require approval-register CI on the same SHA.",
+      "forbiddenShortcut": "Do not rewrite 0001.json, remove the test, or label the 6 games unapproved.",
+      "repairedSourceSha": null,
+      "verifiedFixCiRun": null,
+      "verifiedLessonId": null
+    },
+    {
+      "id": "INC-20261208-002",
+      "severity": "P1",
+      "status": "OWNER_REPORTED_REGRESSION_UNVERIFIED_FIX",
+      "signature": "approved-ui-lost-during-whole-file-restore",
+      "scope": "game05-ui-and-shared-approved-elements",
+      "observation": "A prior whole-file restore replaced the accepted 2x2 kingdom results and working Game05 turn timer with an older HTML version.",
+      "provenance": "OWNER_REPORT_PLUS_BASELINE_RECORDED",
+      "evidence": {
+        "referenceBlobSha": "5e60472a26b28410d22d263553dd47c4be427b39",
+        "referenceBranch": "gh-pages",
+        "referencePath": "preview/trix-complex-partner-scoreboard-v2-20261207.html"
+      },
+      "suspectedRootCause": "A whole HTML file was replaced to undo one UI change, bypassing a before/after approved-feature comparison.",
+      "prevention": "Patch the smallest component; verify the approved 2x2 left board, previous trick right, 20-second live timer and legal timeout behavior using Chromium and CI on the exact published SHA.",
+      "forbiddenShortcut": "Do not claim that a screenshot proves the timer works, or reuse CI from a previous SHA.",
+      "repairedSourceSha": null,
+      "verifiedFixCiRun": null,
+      "verifiedLessonId": null
+    }
+  ]
+}
