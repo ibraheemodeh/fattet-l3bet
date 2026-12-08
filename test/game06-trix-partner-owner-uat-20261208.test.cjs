@@ -127,3 +127,28 @@ test('Game06: 250 complete random 20-deal / 4-kingdom partnership matches',()=>{
   assert.deepEqual(norm(s.winners),norm(ours===theirs?[0,1,2,3]:ours>theirs?[0,2]:[1,3]));
  }
 });
+
+
+test('Game06 opponent bots may privately double safe queens or heart king; accepted Game05 bot behavior stays isolated',()=>{
+ const s=create(88);
+ s.phase='double';s.contract='queens';s.turn=1;s.doubledTurns=0;
+ s.hands[1]=[{id:'D2',s:'D',r:2},{id:'D5',s:'D',r:5},
+  {id:'D7',s:'D',r:7},{id:'D12',s:'D',r:12},{id:'D14',s:'D',r:14}];
+ Trix.bot(s);
+ assert.equal(s.turn,2);
+ assert.deepEqual(s.pendingDoubles,{D12:1},'positive doubling decision is private before all seats finish');
+ assert.equal(Object.keys(s.doubles).length,0);
+ Trix.double(s,2,[]);Trix.double(s,3,[]);Trix.double(s,0,[]);
+ assert.equal(s.phase,'play');
+ assert.deepEqual(s.doubles,{D12:1},'revealed only after last declaration');
+ const weak=create(90);
+ weak.phase='double';weak.contract='queens';weak.turn=1;
+ weak.hands[1]=[{id:'S12',s:'S',r:12},{id:'D2',s:'D',r:2}];
+ Trix.bot(weak);
+ assert.deepEqual(weak.pendingDoubles,{},'an undefended singleton queen should not be doubled');
+ const prior=Trix.create({variant:'trix-complex-partner',complex:true,partner:true,rand:rng(10)});
+ prior.phase='double';prior.contract='complex';prior.turn=1;
+ prior.hands[1]=[{id:'D2',s:'D',r:2},{id:'D5',s:'D',r:5},{id:'D7',s:'D',r:7},{id:'D12',s:'D',r:12},{id:'D14',s:'D',r:14}];
+ Trix.bot(prior);
+ assert.deepEqual(prior.pendingDoubles,{},'previously accepted Game05 bot must not change');
+});
