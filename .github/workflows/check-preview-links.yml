@@ -1,0 +1,21 @@
+name: Verify playable preview URLs
+on:
+  push:
+    paths:
+      - 'tests/check-preview-links.cjs'
+      - '.github/workflows/check-preview-links.yml'
+permissions:
+  contents: read
+jobs:
+  verify-url:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser driver
+        run: npm install --no-save --no-package-lock playwright-core@1.55.1
+      - name: Probe working preview links in Chromium
+        run: node tests/check-preview-links.cjs
