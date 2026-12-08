@@ -7,8 +7,8 @@ test('owner overview joins dependencies, historic lessons and attempts with zero
  assert.equal(report.summary.total,10);
  assert.equal(report.summary.done,0);
  assert.equal(report.summary.zeroPaidApiBudgetUsd,0);
- assert.deepEqual(report.nextActions.map(x=>x.id),['GAME-002','GAME-004','BRIAN-008']);
- assert.ok(report.nextActions[0].priorLessons.direct.some(x=>x.lessonId==='BL-009'));
+ assert.deepEqual(report.nextActions.map(x=>x.id),['GAME-006','GAME-002','BRIAN-008']);
+ assert.ok(report.nextActions[0].priorLessons.direct.some(x=>x.lessonId==='BL-007'));
  assert.equal(report.quality.attempts,0);
  assert.equal(report.githubWrites,false);
  assert.equal(report.modelConnected,false);
