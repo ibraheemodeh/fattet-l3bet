@@ -7142,3 +7142,287 @@ body[data-page="game"][data-active-game="trix-partner"] .felt-table>.player .pla
   width:162px!important;max-width:162px!important
  }
 }
+
+/* Game07 Trix Partner visual parity: reuse the already-approved four-seat green/gold styling while preserving 5 distinct contract icons per kingdom. */
+/* Game07 balanced player placements, with independent trick/round score chips.
+   The four kingdom cards and last-trick placement are intentionally unchanged. */
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player{
+ z-index:8!important;box-sizing:border-box!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;border-radius:18px!important;
+ padding:6px 7px!important;overflow:visible!important;
+}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player .player-details{min-width:0!important;text-align:center!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:11px!important;line-height:1.3!important;white-space:nowrap!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player .avatar{flex-shrink:0!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{
+ left:50%!important;right:auto!important;width:180px!important;min-width:0!important;max-width:180px!important;
+ transform:translateX(-50%)!important;flex-direction:row!important;
+}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0{bottom:-28px!important;top:auto!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{top:-28px!important;bottom:auto!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-1,
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-3{
+ width:78px!important;min-width:0!important;max-width:78px!important;
+ top:43%!important;bottom:auto!important;flex-direction:column!important;
+ transform:translateY(-38%)!important;padding:6px 4px!important;gap:4px!important;
+}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-1{right:-38px!important;left:auto!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-3{left:-38px!important;right:auto!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-1 .player-details,
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-3 .player-details{width:100%!important;max-width:100%!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player>.player-counter{border-radius:9px!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .mobile-opponent-fan--2{top:34px!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important;left:auto!important;top:29%!important}
+body[data-page="game"][data-active-game="trix"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important;right:auto!important;top:29%!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player{padding:5px 4px!important;gap:3px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:10px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{width:160px!important;max-width:160px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-1,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-3{
+ width:66px!important;max-width:66px!important;top:43%!important;transform:translateY(-38%)!important
+ }
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-1{right:-10px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-3{left:-10px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important}
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{width:140px!important;max-width:140px!important}
+}
+
+
+/* Real Game07 20-second turn deadline: only the active seat glows; the previous
+   waiting-player mock timer must never run or suggest multiple simultaneous clocks.
+   CSS animation is synced with the engine's remaining deadline per render. */
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ position:relative!important;padding:7px 11px!important;border-radius:999px!important;
+ color:#fff9d7!important;background:#204634!important;
+ z-index:0!important;isolation:isolate!important;
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name::before{
+ content:''!important;position:absolute!important;inset:-5px!important;
+ border-radius:999px!important;padding:3px!important;z-index:-1!important;
+ background:conic-gradient(from -90deg,#fee38a var(--trix-turn-angle),#446454 0)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+ animation:trixTurnCountdown var(--trix-turn-duration,20000ms) linear forwards!important;
+ box-shadow:0 0 12px #e6ce6777!important;
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name::after{
+ counter-reset:game05seconds var(--trix-turn-count)!important;
+ content:counter(game05seconds)!important;
+ position:absolute!important;bottom:-12px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ min-width:19px!important;padding:2px 4px!important;
+ border:1px solid #d4b66d!important;border-radius:9px!important;
+ background:#17392d!important;color:#ffe6a2!important;
+ text-align:center!important;font:800 9px/1.1 Tahoma,sans-serif!important;
+ animation:game05TurnCount var(--trix-turn-duration,20000ms) steps(var(--trix-turn-start,20),end) forwards!important;
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-paused::before,
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-paused::after{
+ animation-play-state:paused!important;
+}
+
+
+
+/* Game07 approved layout — visual refinement, no rule or turn-clock changes.
+   Four separate seats/counters; kingdom scorecard left, last trick right. */
+body[data-page="game"][data-active-game="trix"] .game-toolbar{border-radius:16px!important}
+body[data-page="game"][data-active-game="trix"] .game-toolbar .table-tools button{
+ border-radius:11px!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important
+}
+body[data-page="game"][data-active-game="trix"] .game-toolbar .table-tools button:focus-visible,
+body[data-page="game"][data-active-game="trix"] .playing-card:focus-visible{
+ outline:3px solid #eecb71!important;outline-offset:3px!important
+}
+body[data-page="game"][data-active-game="trix"] .session-status{border-radius:12px!important}
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair{align-items:stretch!important}
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.kingdom-results-panel{
+ align-self:stretch!important;box-sizing:border-box!important;min-height:205px!important;
+ border-radius:14px!important;border:2px solid #ba9349!important;
+ background:linear-gradient(145deg,#143f30,#0e3026)!important;
+ box-shadow:0 7px 16px #001c1640,0 0 0 1px #f5d68845 inset!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-card-grid{
+ height:100%!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-mini-card{
+ min-width:0!important;border:1px solid #b79c5685!important;border-radius:9px!important;
+ background:linear-gradient(155deg,#15533e,#0b3a2b)!important;
+ box-shadow:0 1px 0 #f6df9c28 inset!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-mini-card.is-current{
+ border-color:#eed27b!important;
+ box-shadow:0 0 0 1px #f5d88f88 inset,0 0 13px #efd57155!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-mini-owner{
+ display:block!important;white-space:nowrap!important;overflow:hidden!important;
+ text-overflow:ellipsis!important;color:#f7e6b6!important;font-weight:800!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-round-score{
+ background:#063c2d!important;border-radius:7px!important;border:1px solid #3e9375!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-mini-total{
+ font-weight:900!important;letter-spacing:.15px!important
+}
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.trix-empty-last-trick,
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.last-trick-panel{
+ align-self:stretch!important;box-sizing:border-box!important;min-height:205px!important;
+ border-radius:14px!important;border:2px solid #b49c67!important;
+ background:radial-gradient(ellipse at 50% 20%,#235142,#0e3028 85%)!important;
+ color:#f1e5c1!important;
+ box-shadow:0 8px 17px #071a1640,0 1px 0 #e7d9a233 inset!important
+}
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.trix-empty-last-trick strong,
+body[data-page="game"][data-active-game="trix"] .last-trick-title strong{
+ color:#f7d989!important;font-size:12px!important
+}
+body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.trix-empty-last-trick>span{
+ color:#efdb9d!important;opacity:.64!important
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player{
+ border:1px solid #d8c68d78!important;
+ box-shadow:0 4px 12px #051e1855,0 1px 0 #d6d5a022 inset!important;
+ background:linear-gradient(165deg,#173e30,#102d26)!important
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player.current{
+ border-color:#f1d47f!important;
+ box-shadow:0 0 0 1px #eace7c70,0 0 17px #eed8804a,0 5px 12px #04140c88!important
+}
+/* Counters remain physically independent from seat identity cards. */
+body[data-page="game"][data-active-game="trix"] .felt-table>.player>.player-counter{
+ background:linear-gradient(150deg,#183e31,#0c2c25)!important;
+ border:1px solid #8da46c70!important;border-radius:10px!important;
+ box-shadow:0 5px 12px #06130f55!important
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-details>span{
+ display:none!important /* the separate card-count badge already states remaining cards */
+}
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .avatar{
+ background:linear-gradient(155deg,#f5ebc8,#aaa987)!important;
+ color:#153527!important;border:1px solid #f8e6a6!important;
+ box-shadow:0 2px 5px #001b164d!important
+}
+body[data-page="game"][data-active-game="trix"] .table-status{
+ border:1px solid #dac4857a!important;border-radius:999px!important;
+ background:#102e26e8!important;color:#f7edcd!important;
+ box-shadow:0 4px 10px #05120d5a!important
+}
+body[data-page="game"][data-active-game="trix"] .hand{
+ border:1px solid #beaa7b40!important;border-radius:16px!important;
+ box-shadow:0 3px 12px #071e1633!important
+}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix"] .game-toolbar{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;
+  grid-template-rows:42px 44px!important;
+  grid-template-areas:"title back" "tools tools"!important;
+  align-items:center!important;justify-items:stretch!important;
+  gap:5px 8px!important;height:auto!important;min-height:0!important;
+  padding:7px 10px!important;border-radius:0 0 14px 14px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .game-toolbar>.ghost{
+  grid-area:back!important;justify-self:end!important;width:42px!important;height:42px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .game-toolbar>.mobile-room-name{
+  grid-area:title!important;justify-self:start!important;align-self:center!important;
+  font-size:18px!important;line-height:1.3!important;margin:0!important;
+  text-align:start!important;white-space:nowrap!important
+ }
+ body[data-page="game"][data-active-game="trix"] .game-toolbar>.table-tools{
+  grid-area:tools!important;width:100%!important;height:44px!important;min-width:0!important;
+  justify-content:center!important;gap:8px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .game-toolbar .table-tools>button{
+  min-width:42px!important;height:42px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.kingdom-results-panel,
+ body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.trix-empty-last-trick,
+ body[data-page="game"][data-active-game="trix"] .trix-summary-pair>.last-trick-panel{
+  min-height:188px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .kingdom-card-grid{gap:3px!important}
+ body[data-page="game"][data-active-game="trix"] .kingdom-mini-card{padding:4px 3px!important}
+ body[data-page="game"][data-active-game="trix"] .kingdom-mini-owner{font-size:9px!important}
+ body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-details>b{color:#ffefbb!important}
+ body[data-page="game"][data-active-game="trix"] .felt-table>.player-1,
+ body[data-page="game"][data-active-game="trix"] .felt-table>.player-3{padding:7px 4px!important}
+ body[data-page="game"][data-active-game="trix"] .hand-label{
+  min-height:0!important;height:auto!important;padding-top:12px!important;
+  padding-bottom:7px!important;margin-top:4px!important;margin-bottom:3px!important
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix"] .game-toolbar>.mobile-room-name{font-size:16px!important}
+ body[data-page="game"][data-active-game="trix"] .game-toolbar>.table-tools{gap:4px!important}
+ body[data-page="game"][data-active-game="trix"] .kingdom-mini-owner{font-size:8px!important}
+}
+
+
+/* Game07 name-ring spacing refinement: avoid touching the public card-count
+   badge in compact north/south seats without shifting their accepted centers. */
+body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name{padding:7px 5px!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{
+  width:178px!important;max-width:178px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name::before{inset:-3px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{
+  width:162px!important;max-width:162px!important
+ }
+}
+
+
+/* Game07: each kingdom shows all four INDIVIDUAL player totals.
+   Names are represented by their first letter on compact mobile cards;
+   accessibility labels contain the exact names and signed scores. */
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-scores{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:2px!important;direction:rtl!important;margin:3px 0!important;width:100%!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:2px!important;
+ min-width:0!important;border:1px solid #6eaa8377!important;border-radius:5px!important;
+ padding:1px 3px!important;background:#092e25d9!important;color:#ede7cc!important;
+ font:700 9px/1.2 Tahoma,Arial,sans-serif!important;white-space:nowrap!important;
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat.is-human{
+ border-color:#edcd78!important;background:#2d5239!important;color:#fff2bd!important
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small{
+ flex:0 0 auto!important;font:800 9px/1.2 Tahoma,Arial,sans-serif!important;
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{
+ flex:0 1 auto!important;min-width:0!important;font:900 9px/1.2 Tahoma,Arial,sans-serif!important;
+ text-align:left!important;color:inherit!important;
+}
+body[data-page="game"][data-active-game="trix"] .kingdom-mini-card{overflow:hidden!important}
+body[data-page="game"][data-active-game="trix"] .kingdom-contract-marks{margin-top:auto!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix"] .kingdom-mini-card{
+  padding:3px 3px!important;min-height:0!important
+ }
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-scores{gap:1px!important;margin:2px 0!important}
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat{
+  padding:1px 2px!important;font-size:8px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small,
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{
+  font-size:8px!important
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small,
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{font-size:7px!important}
+}
