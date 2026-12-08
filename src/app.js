@@ -413,6 +413,17 @@ function approvedClockSignature(s){
 }
 function syncApprovedTurnClock(freeze=false){
  if(!approvedClockApplies())return;
+ if(freeze){
+  // A native pagehide/visibilitychange must NEVER undo a newer saved game
+  // written to localStorage by another app session or valid restore fixture.
+  // This check is especially important after sharing the clock with all 50
+  // engines: legacy games used to have no pagehide clock writer at all.
+  try{
+   const saved=JSON.parse(localStorage.getItem(KEY)||'null');
+   if(saved?.active?.key===active?.key&&
+      JSON.stringify(saved.active.state)!==JSON.stringify(active.state))return;
+  }catch{}
+ }
  const sig=approvedClockSignature(active.state);
  if(!active.turnClock||active.turnClock.signature!==sig||active.turnClock.durationMs!==APPROVED_TURN_MS){
   active.turnClock={signature:sig,remainingMs:APPROVED_TURN_MS,durationMs:APPROVED_TURN_MS,startedAt:null};
