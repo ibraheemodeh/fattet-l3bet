@@ -5,6 +5,7 @@ const base='ibraheemodeh/fattet-l3bet';
 const ref='1f8a3a0dfbcac063d7eb6aea4a5b94b49d8ee4e6';
 const candidates=[
  ['raw-githack','https://raw.githack.com/'+base+'/'+ref+'/Fattet-L3bet.html'],
+ ['htmlpreview-branch','https://htmlpreview.github.io/?https://github.com/'+base+'/blob/ui/trix-kingdom-score-crowns-20261208/Fattet-L3bet.html'],
  ['htmlpreview-blob','https://htmlpreview.github.io/?https://github.com/'+base+'/blob/'+ref+'/Fattet-L3bet.html'],
  ['htmlpreview-raw','https://htmlpreview.github.io/?https://raw.githubusercontent.com/'+base+'/'+ref+'/Fattet-L3bet.html'],
  ['github-pages','https://ibraheemodeh.github.io/fattet-l3bet/']
@@ -18,7 +19,9 @@ async function main(){
    try{
     const response=await page.goto(url,{waitUntil:'domcontentloaded',timeout:30000});
     await page.waitForTimeout(2500);
-    const title=await page.title(),found=await page.locator('[data-launch="trix-complex"]').count();
+    const title=await page.title();
+    if(await page.locator('[data-page="library"]').count())await page.locator('[data-page="library"]').first().click();
+    const found=await page.locator('[data-launch="trix-complex"]').count();
     const message=await page.locator('body').innerText().catch(()=>'<unavailable>');
     let launched=false;
     if(found){
