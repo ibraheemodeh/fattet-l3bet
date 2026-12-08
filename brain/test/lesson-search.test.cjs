@@ -15,7 +15,7 @@ test('real prior lessons are retrieved by textual evidence, not fabricated',()=>
 test('explicit task links are distinct from heuristic recommendations',()=>{
  const task=board.tasks.find(t=>t.id==='GAME-002');
  const a=adviceForTask(task,memory);
- assert.deepEqual(a.direct.map(x=>x.lessonId),['BL-001','BL-009']);
+ assert.deepEqual(a.direct.map(x=>x.lessonId),['BL-021','BL-007','BL-006']);
  assert.ok(a.related.every(x=>x.reason==='text-match-only-not-validated-relevance'));
  assert.ok(a.related.every(x=>!task.lessonIds.includes(x.lessonId)));
 });
