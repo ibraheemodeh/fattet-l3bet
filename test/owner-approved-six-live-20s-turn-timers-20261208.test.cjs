@@ -129,3 +129,18 @@ test('no six-table countdown leaks into game07 or non-approved engines',()=>{
   assert.deepEqual(h.errors,[]);
  }
 });
+
+test('reopening a saved game does not silently rewrite persistent cards, scores or timer',()=>{
+ for(const id of six){
+  const h=open(id);
+  h.eval('syncApprovedTurnClock(true)');
+  const frozen=h.storage.get('fattet-l3bet-v1');
+  const next=harness(h.storage);
+  next.eval("openWebPage('game')");
+  assert.equal(h.storage.get('fattet-l3bet-v1'),frozen,
+   id+': re-entering game must not rewrite frozen saved JSON merely to start clock');
+  assert.ok(next.eval('approvedClockRemaining()')>19000,id);
+  assert.equal(next.document.querySelectorAll('[data-turn-timer-seat]').length,1);
+  assert.deepEqual(next.errors,[]);
+ }
+});
