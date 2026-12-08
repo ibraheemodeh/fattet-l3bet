@@ -1,0 +1,41 @@
+name: Game07 Trix Solo Final UAT
+on:
+  push:
+    branches:
+      - feature/game07-trix-solo-final-uat-20261208
+    paths:
+      - 'src/engines/trix.js'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/game07-trix-solo-rules-uat-20261208.test.cjs'
+      - 'test/game07-trix-solo-ui-uat-20261208.test.cjs'
+      - 'test/game07-trix-solo-full-ui-human-play-20261208.test.cjs'
+      - '.github/workflows/game07-trix-solo-final-uat.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game07-solo-rules-ui-full-match:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build self-contained HTML
+        run: npm run build:web
+      - name: Verify Game07 all four kingdoms, scoring, private doubles, timed UI, 500 simulated and 4 full human UI matches
+        run: node --test test/game07-trix-solo-rules-uat-20261208.test.cjs test/game07-trix-solo-ui-uat-20261208.test.cjs test/game07-trix-solo-full-ui-human-play-20261208.test.cjs test/game06-trix-partner-owner-uat-20261208.test.cjs test/game06-trix-partner-ui-uat-20261208.test.cjs test/trix-complex-partner-final-rules-uat.test.cjs
+      - name: Full project regression
+        run: npm test
+      - name: Independent HTML output and library tests
+        run: node --test test/ui.test.cjs
+      - name: Upload exact tested offline HTML for owner review
+        uses: actions/upload-artifact@v4
+        with:
+          name: game07-trix-solo-owner-uat
+          path: dist/Fattet-L3bet.html
+          retention-days: 30
