@@ -29,7 +29,7 @@ jobs:
       - name: Build self-contained HTML
         run: npm run build:web
       - name: Verify Game07 all four kingdoms, scoring, private doubles, timed UI, 500 simulated and 4 full human UI matches
-        run: node --test test/game07-trix-solo-rules-uat-20261208.test.cjs test/game07-trix-solo-ui-uat-20261208.test.cjs test/game07-trix-solo-full-ui-human-play-20261208.test.cjs test/game06-trix-partner-owner-uat-20261208.test.cjs test/game06-trix-partner-ui-uat-20261208.test.cjs test/trix-complex-partner-final-rules-uat.test.cjs
+        run: node --test test/game07-trix-solo-rules-uat-20261208.test.cjs test/game07-trix-solo-ui-uat-20261208.test.cjs test/game07-trix-solo-full-ui-human-play-20261208.test.cjs test/game06-trix-partner-owner-uat-20261208.test.cjs test/game06-trix-partner-ui-uat-20261208.test.cjs test/trix-complex-partner-final-rules-uat.test.cjs test/trix-complex-closed-doubling-2025-regression.test.cjs
       - name: Full project regression
         run: npm test
       - name: Independent HTML output and library tests
