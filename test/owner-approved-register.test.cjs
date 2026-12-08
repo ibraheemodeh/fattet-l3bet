@@ -119,7 +119,7 @@ test('approved table and timer baseline pins are recorded',()=>{
  assert.equal(register.baselines.approvedWebPage.path,'index.html');
  assert.equal(register.baselines.approvedTrixResults.blobSha,'5e60472a26b28410d22d263553dd47c4be427b39');
  const shared=register.sharedDecisions.map(x=>x.text).join(' ');
- assert.ok(shared.includes('2×2')&&shared.includes('20 ثانية')&&shared.includes('آخر لمّة'));
- assert.ok(register.games[4].frozenDecisions.some(x=>x.statement.includes('20 ثانية')));
+ assert.ok(shared.includes('2×2')&&shared.includes('30 ثانية')&&shared.includes('آخر لمّة'));
+ assert.ok(register.games[4].frozenDecisions.some(x=>x.statement.includes('30 ثانية')));
  assert.equal(register.games[6].ownerApproval.locked,false);
 });
