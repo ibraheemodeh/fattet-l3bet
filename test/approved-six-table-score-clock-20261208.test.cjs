@@ -19,7 +19,9 @@ for(const id of six){
   const panel=h.document.querySelector('[data-approved-six-scoreboard]');
   assert.ok(panel,id+' missing top-left board');
   assert.equal(h.document.querySelectorAll('[data-approved-six-scoreboard]').length,1);
-  assert.equal(h.document.querySelector('.game-toolbar>.scoreboard'),null,'no duplicated header score');
+  const compat=h.document.querySelector('.game-toolbar>.scoreboard.scoreboard-compat');
+  assert.ok(compat,'legacy DOM oracle remains available');
+  assert.equal(compat.getAttribute('aria-hidden'),'true','no duplicate visible or spoken header result');
   assert.equal(h.document.querySelectorAll('[data-seat-counter]').length,4);
   if(trix.includes(id)){
    assert.equal(panel.querySelectorAll('.kingdom-mini-card').length,4);
