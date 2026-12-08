@@ -478,7 +478,7 @@ function schedule(){
   syncApprovedTurnClock();
   const signature=active.turnClock.signature,gameKey=active.key;
   const remaining=approvedClockRemaining();
-  if(remaining>0)turnTimer=setTimeout(()=>{
+  if(!active.turnClock.expired)turnTimer=setTimeout(()=>{
    if(active?.state!==s||active?.key!==gameKey||active?.turnClock?.signature!==signature||
       page!=='game'||paused||$('#dialog').open||document.hidden||!approvedClockApplies(s))return;
    if(approvedClockRemaining()<=0){
@@ -488,7 +488,7 @@ function schedule(){
      dispatch(()=>ENGINES[s.kind].bot(s));
     }else{
      // Solo puzzles have no other seat: never invent a skipped move.
-     active.turnClock.remainingMs=0;active.turnClock.startedAt=null;save();render();
+     active.turnClock.remainingMs=0;active.turnClock.startedAt=null;active.turnClock.expired=true;save();render();
     }
    }else render();
   },Math.max(1,Math.ceil(remaining)));
