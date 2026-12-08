@@ -52,11 +52,14 @@ async function run(){
    });
    assert.equal(styles.background,'rgb(29, 38, 33)',label+': dark readable background required');
    assert.ok(styles.scrollWidth<=styles.clientWidth+3,label+': internal scoreboard overflow '+JSON.stringify(styles));
-   await board.screenshot({path:path.join(output,'trix-kingdom-'+label+'.png')});
+   const shot=await board.screenshot({path:path.join(output,'trix-kingdom-'+label+'.png')});
+   if(label==='desktop'||label==='phone')console.log('TRIX_SCREENSHOT_'+label+'='+shot.toString('base64'));
 
    /* Simulate public round progression without exposing hidden opponent cards. */
    await page.evaluate(()=>{
-    const state=active.state;
+    const data=JSON.parse(localStorage.getItem('fattet-l3bet-v1'));
+    if(!data?.active?.state)throw Error('Saved game state unavailable');
+    const state=data.active.state;
     state.kingdom=2;
     state.king=(state.king+1)%4;
     state.phase='play';
@@ -66,8 +69,10 @@ async function run(){
       {kingdom:1,contract:'sequence',round:1},
       {kingdom:1,contract:'complex',round:2}
     ];
-    render();
+    localStorage.setItem('fattet-l3bet-v1',JSON.stringify(data));
    });
+   await page.reload({waitUntil:'load'});
+   await page.locator('[data-action="resume"]').first().click();
    const next=page.locator('.trix-scoreboard');
    assert.equal(await next.locator('.trix-round-code.is-done').count(),2,label+': finished first kingdom must fade');
    assert.equal(await next.locator('.trix-round-code.is-active').count(),1,label+': active round only');
