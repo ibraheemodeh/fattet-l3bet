@@ -34,6 +34,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install DOM parser used by real player-facing Trix visibility tests
+        run: npm ci --ignore-scripts --no-audit --no-fund
       - name: 500 full solo Trix matches 20 contracts with independent rule oracles
         run: node --test test/game07-trix-solo-500-seeded-independent-oracle.test.cjs
       - name: Verify player-facing Trix public and closed double announcements

@@ -97,7 +97,7 @@ test('Corner scoreboard shows team or personal totals and keeps round progress b
  assert.ok(board,'approved Trix scoreboard must be on the felt at top-left');
  assert.equal(board.getAttribute('data-score-style'),'cards-2x2');
  assert.equal(board.querySelectorAll('[data-kingdom-number]').length,4,'four visible owner kingdoms required');
- assert.deepEqual(h.eval('[active.state.scores[0]+active.state.scores[2],active.state.scores[1]+active.state.scores[3]]'),[42,-3]);
+ assert.deepEqual(Array.from(h.eval('[active.state.scores[0]+active.state.scores[2],active.state.scores[1]+active.state.scores[3]]')),[42,-3]);
  assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard.scoreboard-compat').length,1,'legacy scoreboard remains hidden');
  assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
  h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
