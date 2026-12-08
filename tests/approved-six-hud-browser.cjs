@@ -145,8 +145,10 @@ async function run(){
       assert.ok(labels.every(x=>x.includes('أكلات / طلب')),'Syrian counters preserved');
      }
     }
-    if(vp.width===1440||vp.width===390)
-      await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
+    if(vp.width===1440||vp.width===390){
+      const photo=await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
+      if((g.id==='tarneeb'&&vp.width===1440)||(g.id==='400'&&vp.width===390))console.log('NONTRIX_IMAGE_'+g.id+'_'+vp.width+'='+photo.toString('base64'));
+    }
 
    }
    assert.deepEqual(errs,[],g.id+' runtime page errors');
