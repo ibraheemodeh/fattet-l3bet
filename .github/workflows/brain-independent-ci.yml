@@ -37,6 +37,8 @@ jobs:
         run: node brain/bin/approved-ui-audit.cjs
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
+      - name: Report actual learned regressions, incident debt and 90-10 effort evidence
+        run: node brain/bin/learning-report.cjs
       - name: Validate zero-budget task registry and linked lessons
         run: |
           node brain/bin/tasks.cjs check
