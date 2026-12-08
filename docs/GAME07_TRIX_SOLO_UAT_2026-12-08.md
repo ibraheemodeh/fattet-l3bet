@@ -32,3 +32,13 @@ The highest **individual** cumulative score wins; ties among highest individuals
 - [ ] Direct Chromium desktop/mobile screenshots and interactions with exact CI-built artifact.
 - [ ] Package GitHub-tested HTML into owner-review ZIP and verify offline startup and game-specific initial state.
 - [ ] **Owner tests and explicitly approves Game07**. Until then count stays **6/50**, and no move to Game08 under the one-game-at-a-time acceptance plan.
+
+## Final review-ready source update — 8 December 2026
+
+- Fixed one **outdated** automated Trix test that assumed open doubles remained the default. The public official Jawaker update defines closed doubling; the revised test verifies the current closed default and separately verifies explicitly saved old open-doubling matches still work.
+- [Game07 project-wide run #47998003024](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47998003024) succeeded with **51/51 focused tests, 1,703/1,703 project tests, and 22/22 offline HTML checks**.
+- Final solo visual refinement from real Chromium inspections: mobile four scores per kingdom now display in four readable rows inside each of the four 2×2 kingdom cards. Expanded north/south player labels at 320px to avoid timer-ring/card-counter collision, without altering earlier approved games. Source CSS commit `0a2e8c6df67ae6bcfb1150c316b8dda794a0068b`.
+- [Final visual run #47998600296](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47998600296) passed; the self-contained HTML from exact branch source `fbb4573464c792fcbd23c0969df5a7c89e22cabf` opened correctly in headless Chromium on **1440×900, 390×844, 320×720**: 4 players, 4 independent counters, 4 kingdoms, 16 individual score chips, 20 contract indicators, exactly one glowing turn-ring, no page errors, and no horizontal overflow.
+- [Complete regression for the final CSS source #47998567202](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47998567202) is separately tracked; do not claim success until completed.
+- Standalone Game07 owner-review HTML and ZIP have been assembled from the CI-verified visual artifact. Only the default game launcher is set to `trix`, leaving rules, UI, and timers unchanged.
+- **Acceptance is not automatic**; Game07 stays unapproved, leaving **6/50** owner-accepted offline Web games until the owner explicitly approves.
