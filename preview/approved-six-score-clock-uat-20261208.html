@@ -5473,6 +5473,28 @@ body[data-page="game"] .approved-standard-scores .individual-scores>span>small{
  overflow-wrap:anywhere;
  line-height:1.35;
 }
+
+
+/* CI #145: preserve theme-switch hit targets on tablets (651–950px).
+   Let tools move to a second row rather than collapsing the live button. */
+@media (min-width:651px) and (max-width:950px) {
+ body[data-page="game"] .game-toolbar { flex-wrap:wrap; row-gap:8px; }
+ body[data-page="game"] .game-toolbar > .table-tools {
+  display:flex; flex:0 0 auto; flex-wrap:wrap; align-items:center;
+  min-width:max-content; gap:5px;
+ }
+ body[data-page="game"] .game-toolbar .table-tools .room-theme-button {
+  display:inline-grid; flex:0 0 64px; width:64px; min-width:64px;
+  height:44px; min-height:44px; padding-inline:5px;
+ }
+}
+/* CI #145: avoid 320px Tarneeb score chip crossing the viewport edge,
+   while keeping it next to—not over—the player's name. */
+@media (max-width:360px) {
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table > :is(.player-0,.player-2) > .player-counter {
+  left:calc(100% + 2px);
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
