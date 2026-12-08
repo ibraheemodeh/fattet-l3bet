@@ -15,7 +15,17 @@ function play(s,p,id){if(!legal(s,p).includes(id))throw Error('ورقة غير �
 function pass(s,p){if(s.phase!=='sequence'||p!==s.turn||legal(s,p).length)throw Error('لديك ورقة متاحة');return advanceSequence(s);}
 function collect(s){if(s.phase!=='collect')throw Error('لا توجد لمة');s.lastTrick=[...s.trick];s.lastTrickWinner=s.turn;s.trick=[];if(s.hands.every(h=>!h.length))return end(s);s.phase='play';return s;}
 function next(s,rand){if(s.phase!=='roundEnd')throw Error('الجولة لم تنته');if(!s.remaining.length){s.kingdom++;s.king=(s.king+1)%4;s.remaining=contracts(s);}return reset(s,false,rand);}
-function bot(s){const p=s.turn;if(s.phase==='contract')return choose(s,p,s.remaining[0]);if(s.phase==='double')return double(s,p,[]);if(s.phase==='trump')return trump(s,p,[...C.suits].sort((a,b)=>s.hands[p].filter(c=>c.s===b).length-s.hands[p].filter(c=>c.s===a).length)[0]);if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.partner,s.contract!=='tarneeb',p).id);if(s.phase==='sequence'){let l=legal(s,p);return l.length?play(s,p,l[0]):pass(s,p);}if(s.phase==='collect')return collect(s);return s;}
+function bot(s){const p=s.turn;if(s.phase==='contract')return choose(s,p,s.remaining[0]);if(s.phase==='double'){
+ // In Game06 only, computer players may double an eligible card when the
+ // holding suit has enough low cards to defend. This is a local bot heuristic,
+ // not a claim about Jawaker's proprietary opponent AI.
+ const picks=s.variant==='trix-partner'&&p!==0?eligible(s,p).filter(c=>{
+  const suited=s.hands[p].filter(x=>x.s===c.s);
+  const lower=suited.filter(x=>x.r<c.r).length;
+  return c.id==='H13'?lower>=2:lower>=2&&suited.length>=4;
+ }).map(c=>c.id):[];
+ return double(s,p,picks);
+}if(s.phase==='trump')return trump(s,p,[...C.suits].sort((a,b)=>s.hands[p].filter(c=>c.s===b).length-s.hands[p].filter(c=>c.s===a).length)[0]);if(s.phase==='play')return play(s,p,C.pick(s.hands[p],s.trick,s.trump,s.partner,s.contract!=='tarneeb',p).id);if(s.phase==='sequence'){let l=legal(s,p);return l.length?play(s,p,l[0]):pass(s,p);}if(s.phase==='collect')return collect(s);return s;}
 function trump(s,p,suit){if(s.phase!=='trump'||s.turn!==p||!C.suits.includes(suit))throw Error('اختيار غير مسموح');s.trump=suit;s.phase='play';return s;}
 const api={trump,create,choose,eligible,double,legal,play,pass,collect,next,bot,labels};root.Trix=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);
