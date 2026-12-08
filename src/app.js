@@ -715,31 +715,52 @@ function lastTrickPanel(s){
 /* Owner-approved games 1–6: results left, last public trick right.
  * Trix 4–6 use four 2x2 kingdom cells, not the withdrawn crowns. */
 const APPROVED_SIX_IDS=new Set(['tarneeb','syrian','400','trix-complex','trix-complex-partner','trix-partner']);
+function trixKingdomResults(s){
+ if(s?.kind!=='trix'||!Number.isInteger(s.kingdom)||s.kingdom<1||s.kingdom>4)return '';
+ const contracts=s.variant?.startsWith('kasra')?['complex','tarneeb','lasttwo','sequence']:
+  ['complex-cc','cc-partner'].includes(s.variant)?['complex']:
+  s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];
+ const history=Array.isArray(s.history)?s.history:[];
+ const fmt=n=>(n>0?'+':'')+n;
+ const badges={complex:['♛','كمبلكس'],sequence:['J↗A','تركس'],king:['♥','شيخ الكبة'],queens:['Q','بنات'],diamonds:['♦','ديناري'],tricks:['♣','لطوش'],tarneeb:['♠','طرنيب'],lasttwo:['Ⅱ','آخر لمتين']};
+ const cards=Array.from({length:4},(_,i)=>{
+  const number=i+1,owner=((s.king+number-s.kingdom)%4+4)%4;
+  const current=number===s.kingdom;
+  const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
+  const markers=contracts.map(contract=>{
+   const rec=completed.find(item=>item.contract===contract);
+   const done=Array.isArray(rec?.delta)&&rec.delta.length===4;
+   const playing=current&&s.contract===contract&&!done;
+   const status=done?'done':playing?'active':'pending';
+   const [symbol,label]=badges[contract]||['◆',Trix.labels[contract]||contract];
+   return '<span class="kingdom-contract-mark '+status+'" data-kingdom-contract="'+contract+
+    '" data-contract-status="'+status+'" title="'+esc(label)+'" aria-label="'+esc(label)+(done?' مكتملة':playing?' جارية':' لم تلعب')+'">'+
+    '<b class="kingdom-mark-icon">'+esc(symbol)+'</b>'+
+    '<span class="kingdom-mark-status" aria-hidden="true">'+(done?'✓':playing?'●':'○')+'</span></span>';
+  }).join('');
+  const points=completed.reduce((acc,item)=>{
+   if(Array.isArray(item.delta)&&item.delta.length===4)for(let p=0;p<4;p++)acc[p]+=item.delta[p];
+   return acc;
+  },[0,0,0,0]);
+  const total=s.partner?points[0]+points[2]:points[0];
+  return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
+   '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
+   '<div class="kingdom-mini-title"><span class="kingdom-mini-owner" title="'+esc(name(owner))+'">م'+number+' '+esc(name(owner))+'</span></div>'+
+   '<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>'+
+   '<div class="kingdom-contract-marks" role="group" aria-label="حالة طلبات المملكة">'+markers+'</div></li>';
+ }).join('');
+ return '<aside class="approved-six-score-panel kingdom-results-panel kingdom-results-cards-2x2" data-approved-six-scoreboard data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
+  '" data-score-style="cards-2x2" role="group" aria-label="نتائج الممالك الأربع أعلى يسار الطاولة">'+
+  '<ol class="kingdom-result-list kingdom-card-grid">'+cards+'</ol></aside>';
+}
 function approvedSixScorePanel(s){
  if(!APPROVED_SIX_IDS.has(active?.id))return '';
- if(s.kind!=='trix')return '<aside class="approved-six-score-panel approved-standard-scores" role="group" data-approved-six-scoreboard aria-label="جدول النتائج">'+
+ if(s.kind==='trix')return trixKingdomResults(s);
+ return '<aside class="approved-six-score-panel approved-standard-scores" role="group" data-approved-six-scoreboard aria-label="جدول النتائج">'+
   '<strong class="approved-score-heading">جدول النتائج</strong><div class="scoreboard-values">'+scores(s)+'</div></aside>';
- const count=s.complex?2:5,history=Array.isArray(s.history)?s.history:[];
- const cells=[1,2,3,4].map(k=>{
-  const rounds=history.slice((k-1)*count,k*count);
-  const owner=(s.king+k-s.kingdom+8)%4;
-  const totals=[0,1,2,3].map(p=>rounds.reduce((sum,x)=>sum+(Number.isFinite(x?.delta?.[p])?x.delta[p]:0),0));
-  const players=[0,1,2,3].map(p=>'<span class="approved-kingdom-player" data-score-seat="'+p+'"><small>'+
-   esc(name(p))+'</small><b dir="ltr">'+totals[p]+'</b></span>').join('');
-  return '<article class="approved-kingdom-tile'+(s.kingdom===k&&s.phase!=='over'?' is-current':'')+
-   '" data-kingdom-cell="'+k+'" data-kingdom-owner="'+owner+'">'+
-   '<div class="approved-kingdom-title"><b>المملكة '+k+'</b><span>'+rounds.length+'/'+count+'</span></div>'+
-   '<small class="approved-kingdom-owner">ملكها: '+esc(name(owner))+'</small>'+
-   '<div class="approved-kingdom-players">'+players+'</div></article>';
- }).join('');
- const total=s.partner?'فريقك '+(s.scores[0]+s.scores[2])+' · الخصم '+(s.scores[1]+s.scores[3]):
-  'الإجمالي: '+s.scores.join(' / ');
- return '<aside class="approved-six-score-panel approved-kingdom-board" role="group" data-approved-six-scoreboard aria-label="نتائج الممالك الأربع">'+
-  '<div class="approved-score-heading"><strong>جدول النتائج</strong><small>'+esc(total)+'</small></div>'+
-  '<div class="approved-kingdom-grid">'+cells+'</div></aside>';
 }
 
-function tableCards(s){const last=lastTrickPanel(s),score=approvedSixScorePanel(s);return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${score?' has-approved-score':''}">${score}${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${last}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+function tableCards(s){const last=lastTrickPanel(s),score=approvedSixScorePanel(s);const placeholder=s.kind==='trix'&&!last?'<aside class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></aside>':'';return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${score?' has-approved-score':''}">${score}${last||placeholder}${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
