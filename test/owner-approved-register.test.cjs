@@ -4,7 +4,7 @@ const path=require('node:path');
 const assert=require('node:assert/strict');
 const {test}=require('node:test');
 const {execFileSync}=require('node:child_process');
-const root=path.resolve(__dirname,'../..');
+const root=path.resolve(__dirname,'..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const md=fs.readFileSync(path.join(root,'docs/OWNER_APPROVAL_50_GAMES.md'),'utf8');
 const register=read('docs/OWNER_APPROVAL_50_GAMES.json');
