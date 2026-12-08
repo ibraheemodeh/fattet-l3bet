@@ -3,6 +3,7 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const {harness}=require('./harness.cjs');
 const KEY='fattet-l3bet-v1';
+function withoutLiveTurnClock(value){const v=typeof value==='string'?JSON.parse(value):structuredClone(value);if(v.active)delete v.active.turnClock;return v;}
 
 function seededMatch(){
  const storage=new Map(),h=harness(storage);
@@ -33,7 +34,9 @@ test('M1 backup: export serializes current active game, favorite IDs, settings a
  assert.ok(json,'backup export must produce downloadable JSON contents');
  assert.match(h.eval('globalThis.exportType'),/application\/json/);
  const saved=JSON.parse(json);
- assert.deepEqual(saved.active,expected.active);
+ assert.deepEqual(withoutLiveTurnClock(saved).active,withoutLiveTurnClock(expected).active);
+ assert.equal(saved.active.turnClock?.signature,expected.active.turnClock?.signature,'backup keeps the same seat/phase clock');
+ assert.ok(saved.active.turnClock.remainingMs<=expected.active.turnClock.remainingMs,'export cannot reset a running turn clock');
  assert.deepEqual(saved.records,expected.records);
  assert.deepEqual(saved.favorites,expected.favorites);
  assert.deepEqual(saved.profile,expected.profile);
@@ -67,14 +70,14 @@ test('M1 backup: cancel and malformed, unsupported or oversized imports never er
  await chooseImport(h,JSON.stringify({...expected,active:{id:'chess',state:{kind:'chess',phase:'play'}}}));
  assert.equal(h.document.querySelector('dialog').open,true);
  h.click('[data-action="close-dialog"]');
- assert.equal(storage.get(KEY),original,'cancelled confirmation must not mutate data');
+ assert.deepEqual(withoutLiveTurnClock(storage.get(KEY)),withoutLiveTurnClock(original),'cancelled import must not mutate game, results or settings');
  for(const raw of ['{invalid','[]',JSON.stringify({...expected,version:99})]){
   await chooseImport(h,raw);
-  assert.equal(storage.get(KEY),original);
+  assert.deepEqual(withoutLiveTurnClock(storage.get(KEY)),withoutLiveTurnClock(original));
   assert.equal(h.document.querySelector('dialog').open,false);
  }
  await chooseImport(h,JSON.stringify(expected),6*1024*1024);
- assert.equal(storage.get(KEY),original);
+ assert.deepEqual(withoutLiveTurnClock(storage.get(KEY)),withoutLiveTurnClock(original));
  assert.equal(h.document.querySelector('dialog').open,false);
  assert.deepEqual(h.errors,[]);
 });
