@@ -5020,6 +5020,1891 @@ body[data-page="game"] .expanded-game>.last-trick-panel+.more-felt{
     flex-basis:49px;
   }
 }
+
+
+/* 2026-12-07 owner polish: compact markers above cards, not over rank, suit
+   or neighbouring cards. Applies to all Trix card-doubling tables and Bent. */
+body[data-page="game"] .playing-card.trix-card-doubled{
+  border-color:#65baf1!important;
+  outline:1px solid #90dfff!important;
+  outline-offset:1px;
+  box-shadow:0 0 0 2px #52bcff55,0 0 9px #368dff88!important;
+}
+body[data-page="game"] .playing-card.trix-card-doubled>.trix-double-mark,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card>.trix-double-pick-mark,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card>.trix-double-pick-mark{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  position:absolute;
+  top:-13px!important;
+  bottom:auto!important;
+  left:50%!important;
+  right:auto!important;
+  transform:translateX(-50%)!important;
+  z-index:6;
+  width:22px!important;
+  min-width:22px!important;
+  height:15px!important;
+  min-height:15px!important;
+  padding:0 2px!important;
+  border:1px solid #e9faff!important;
+  border-radius:5px!important;
+  background:#1476ba!important;
+  color:#fff!important;
+  box-shadow:0 1px 3px #0b456077!important;
+  font:800 10px/1 Tahoma,"Segoe UI",sans-serif!important;
+  animation:none!important;
+  pointer-events:none;
+}
+body[data-page="game"] .hand:has(>.playing-card.trix-card-doubled),
+body[data-page="game"] .hand.trix-doubling-hand{
+  padding-top:33px!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible{
+  box-shadow:0 0 0 2px #72ddff67,0 0 8px #168dff77!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked{
+  box-shadow:0 0 0 3px #52c7ff99,0 0 10px #168dff99!important;
+  transform:translateY(-9px)!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:not(:disabled):hover,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:focus-visible{
+  transform:translateY(-11px)!important;
+}
+body[data-page="game"] .expanded-game .penalty-doubling-hand{
+  padding-top:26px!important;
+  row-gap:18px;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles{
+  gap:5px;
+  max-width:min(174px,58vw);
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card.trix-card-doubled{
+  transform:none!important;
+  box-shadow:0 0 0 1px #4caeff55!important;
+}
+body[data-page="game"] .felt-table .trix-seat-doubles>.playing-card>.trix-double-mark{
+  top:-12px!important;
+  width:19px!important;
+  min-width:19px!important;
+  height:13px!important;
+  min-height:13px!important;
+  font-size:9px!important;
+}
+body[data-page="game"] .expanded-game .card-seat-doubles>.playing-card>.trix-double-mark{
+  top:-10px!important;
+  width:18px!important;
+  min-width:18px!important;
+  height:12px!important;
+  min-height:12px!important;
+  font-size:8px!important;
+}
+
+/* 2026-12-07: miniature diamond of played cards, physically mapped by seat.
+   Reduce oversized number markings without removing card identity. */
+body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+  padding-top:222px!important;
+}
+body[data-page="game"] .last-trick-panel{
+  width:183px;
+  max-width:calc(100vw - 24px);
+  border:1px solid #cfbf9d;
+  border-radius:12px;
+  background:#faf7ef;
+  color:#23463e;
+  padding:7px 9px 8px;
+  gap:4px;
+  box-shadow:0 3px 11px #182e2319;
+}
+body[data-page="game"] .last-trick-title{
+  gap:5px;
+  font:700 10px/1.3 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .last-trick-title>strong{
+  white-space:nowrap;
+}
+body[data-page="game"] .last-trick-winner{
+  display:block;
+  min-width:0;
+  max-width:104px;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#176d4a;
+  font-size:9px;
+}
+body[data-page="game"] .last-trick-panel .last-trick-cards{
+  grid-template-rows:repeat(3,55px);
+  height:165px;
+  gap:0 1px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play{
+  width:48px;
+  gap:2px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+  width:34px!important;
+  min-width:34px!important;
+  height:45px!important;
+  min-height:45px!important;
+  flex:0 0 45px;
+  border-radius:4px;
+  box-shadow:none!important;
+  transform:none!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .card-corner{
+  top:2px!important;
+  left:3px!important;
+  font-size:10px!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .card-corner i{
+  font-size:8px!important;
+  margin-top:1px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card .clean-card-center{
+  font-size:17px!important;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>small{
+  font-size:8px;
+  line-height:10px;
+  min-height:10px;
+}
+body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card>.trix-double-mark{
+  top:-8px!important;
+  width:16px!important;
+  min-width:16px!important;
+  height:11px!important;
+  min-height:11px!important;
+  font-size:8px!important;
+}
+body[data-page="game"] .last-trick-winning-seat>.playing-card{
+  outline:2px solid #2a9d6d!important;
+  outline-offset:1px;
+}
+body[data-page="game"] .expanded-game>.last-trick-panel{
+  margin:0 0 11px auto!important;
+}
+@media(max-width:650px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick{
+    padding-top:215px!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-last-trick>.last-trick-panel{
+    top:8px;
+    right:10px;
+  }
+  body[data-page="game"] .last-trick-panel{
+    width:177px;
+    padding:7px 8px;
+  }
+  body[data-page="game"] .felt-table .trix-seat-doubles{
+    gap:3px;
+    max-width:min(140px,55vw);
+  }
+}
+@media(max-width:360px){
+  body[data-page="game"] .last-trick-panel{width:174px}
+  body[data-page="game"] .last-trick-cards>.last-trick-play>.playing-card{
+    width:33px!important;
+    min-width:33px!important;
+    height:44px!important;
+    min-height:44px!important;
+    flex-basis:44px;
+  }
+}
+
+/* Unified round/game results: preserve all existing score calculations,
+   game-specific decisions, and accessible next-round actions. */
+body[data-page="game"] .result-panel{
+  --result-accent:#306a56;
+  box-sizing:border-box;
+  width:min(520px,calc(100% - 22px));
+  min-width:0;
+  max-width:calc(100% - 22px);
+  max-height:min(80vh,690px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  padding:22px clamp(14px,3vw,28px);
+  border:1px solid #d6d9c9;
+  border-top:4px solid var(--result-accent);
+  border-radius:18px;
+  background:#fffdf8;
+  color:#213d32;
+  box-shadow:0 17px 45px #071d1940;
+  text-align:center;
+}
+body[data-page="game"] .result-panel[data-result-outcome="win"]{--result-accent:#198052}
+body[data-page="game"] .result-panel[data-result-outcome="loss"]{--result-accent:#a14a48}
+body[data-page="game"] .result-panel[data-result-outcome="draw"]{--result-accent:#bc8a33}
+body[data-page="game"] .result-panel[data-result-outcome="round"]{--result-accent:#35789b}
+body[data-page="game"] .result-panel .result-eyebrow{
+  display:block;
+  margin:0 auto 9px;
+  font:750 10px/1.5 Tahoma,"Segoe UI",sans-serif;
+  color:var(--result-accent);
+  letter-spacing:.02em;
+}
+body[data-page="game"] .result-panel .result-medal{
+  display:grid;
+  place-items:center;
+  width:48px;
+  height:48px;
+  margin:0 auto 9px;
+  border:1px solid color-mix(in srgb,var(--result-accent) 27%,#fff);
+  border-radius:50%;
+  background:color-mix(in srgb,var(--result-accent) 9%,#fff);
+  color:var(--result-accent);
+  font:32px/1 Georgia,serif;
+}
+body[data-page="game"] .result-panel h2{
+  font:800 clamp(17px,3.3vw,24px)/1.45 Tahoma,"Segoe UI",sans-serif;
+  margin:0 0 16px;
+  color:#173a2d;
+}
+body[data-page="game"] .result-panel .result-scores{
+  display:flex;
+  align-items:stretch;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin:0 auto 13px;
+  max-width:100%;
+}
+body[data-page="game"] .result-panel .result-scores>.score-team,
+body[data-page="game"] .result-panel .result-scores .individual-scores>span,
+body[data-page="game"] .result-panel .result-scores .game400-team-score{
+  min-width:0;
+  padding:10px 12px;
+  border:1px solid #e0e7de;
+  border-radius:12px;
+  background:#f4f8f3;
+  box-shadow:none;
+}
+body[data-page="game"] .result-panel .result-scores .individual-scores{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:8px;
+  flex:1 1 100%;
+  width:100%;
+  max-width:100%;
+}
+body[data-page="game"] .result-panel .result-scores .individual-scores>span{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  align-items:center;
+  overflow-wrap:anywhere;
+}
+body[data-page="game"] .result-panel .result-scores b,
+body[data-page="game"] .result-panel .result-scores strong{
+  font-variant-numeric:tabular-nums;
+  direction:ltr;
+  unicode-bidi:isolate;
+}
+body[data-page="game"] .result-panel .result-scores .score-team b{
+  display:block;
+  font-size:clamp(21px,4vw,29px);
+  font-weight:800;
+}
+body[data-page="game"] .result-panel .result-scores .score-divider{
+  align-self:center;
+  color:#688075;
+  font-size:21px;
+  font-weight:800;
+}
+body[data-page="game"] .result-panel .result-round-detail{
+  margin:11px 0;
+  padding:9px 11px;
+  border-radius:10px;
+  background:#f2f4ec;
+  color:#54675b;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+}
+body[data-page="game"] .result-panel .dialog-actions{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:9px;
+  margin-top:16px;
+}
+body[data-page="game"] .result-panel .dialog-actions button{
+  min-width:140px;
+  min-height:44px;
+  flex:1 1 150px;
+  margin:0;
+  border-radius:10px;
+}
+@media(max-width:650px){
+  body[data-page="game"] .result-panel{
+    padding:16px 12px;
+    max-height:74vh;
+  }
+  body[data-page="game"] .result-panel .result-scores .game400-team-totals{
+    width:100%;
+    gap:7px;
+  }
+  body[data-page="game"] .result-panel .result-scores .individual-scores>span{
+    padding:8px 6px;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  body[data-page="game"] .playing-card.trix-card-doubled,
+  body[data-page="game"] .playing-card.trix-double-eligible,
+  body[data-page="game"] .playing-card.card-double-eligible{
+    animation:none!important;
+  }
+}
+
+
+/* Keep raised, publicly doubled cards and their outside badges inside the
+   scrollable hand even on pointer hover or keyboard focus. */
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:translateY(-7px)!important;
+}
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:translateY(-10px)!important;
+}
+
+
+/* 2026-12-07 Game05 owner UAT: thirteen cards stay in their normal row
+   throughout doubling. A quiet BLUE card outline is the sole pick indicator.
+   No rising/tilting, oversized ×٢ chip, spotlight or occluding hover effect. */
+body[data-page="game"] .hand.trix-doubling-hand,
+body[data-page="game"] .hand:has(>.playing-card.trix-card-doubled){
+  padding-top:11px!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled{
+  transform:none!important;
+  animation:none!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:not(:disabled):hover,
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible:focus-visible,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:not(:disabled):hover,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled:focus-visible{
+  transform:none!important;
+  animation:none!important;
+  border-color:#70cbff!important;
+  outline:2px solid #72d9ff!important;
+  outline-offset:-2px!important;
+  box-shadow:0 0 0 2px #53baff6b,0 0 7px #329efb7a!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card.trix-double-eligible.picked{
+  outline:2px solid #1a8ae6!important;
+  box-shadow:inset 0 0 0 2px #9feaff,0 0 0 2px #50bfff85,0 0 9px #1689ffad!important;
+}
+body[data-page="game"] .hand.trix-doubling-hand>.playing-card>.trix-double-pick-mark,
+body[data-page="game"] .hand>.playing-card.trix-card-doubled>.trix-double-mark,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card>.trix-double-pick-mark{
+  display:none!important;
+}
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible.picked,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:not(:disabled):hover,
+body[data-page="game"] .expanded-game .penalty-doubling-hand>.playing-card.card-double-eligible:focus-visible{
+  transform:none!important;
+  animation:none!important;
+  outline:2px solid #78d4ff!important;
+  outline-offset:-2px!important;
+  box-shadow:0 0 0 2px #5fc4ff77,0 0 8px #1689ff8f!important;
+}
+
+/* Four rotating Trix kingdoms: persistent results LEFT, public previous trick
+   RIGHT, neither over the player's thirteen cards. Also for normal Trix and
+   Kasra kingdoms; only 2-contract Complex displays individual contract chips. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+  position:relative;
+  padding-top:248px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.kingdom-results-panel{
+  box-sizing:border-box;
+  position:absolute;
+  top:10px;
+  left:clamp(9px,2.5vw,38px);
+  right:auto;
+  z-index:2;
+  width:min(238px,calc((100% - 36px)/2));
+  max-width:none;
+  padding:8px 9px 9px;
+  border:1px solid #cfbf9d;
+  border-radius:12px;
+  background:#faf7ef;
+  color:#25483c;
+  box-shadow:0 3px 11px #182e2319;
+  overflow:visible;
+  direction:rtl;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.last-trick-panel{
+  right:clamp(9px,2.5vw,38px);
+  left:auto;
+  width:min(183px,calc((100% - 36px)/2))!important;
+  max-width:none;
+}
+body[data-page="game"] .kingdom-results-panel>header{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  flex-wrap:wrap;
+  gap:3px;
+  padding-bottom:5px;
+  border-bottom:1px solid #e5dcc7;
+}
+body[data-page="game"] .kingdom-results-panel>header>strong{
+  font:800 11px/1.35 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-results-panel>header>small{
+  font:600 9px/1.3 Tahoma,"Segoe UI",sans-serif;
+  color:#5e7165;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-totals{
+  display:flex;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:4px 7px;
+  padding:6px 1px;
+  font:700 9px/1.25 Tahoma,"Segoe UI",sans-serif;
+  color:#335a49;
+}
+body[data-page="game"] .kingdom-totals>span{
+  display:inline-flex;
+  gap:4px;
+  align-items:center;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-totals b{
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+body[data-page="game"] .kingdom-result-list{
+  display:grid;
+  gap:4px;
+  margin:0;
+  padding:0;
+  list-style:none;
+}
+body[data-page="game"] .kingdom-result-row{
+  min-width:0;
+  display:grid;
+  gap:4px;
+  padding:5px 6px;
+  border:1px solid #e3e7df;
+  border-radius:7px;
+  background:#fffefa;
+}
+body[data-page="game"] .kingdom-result-row.is-current{
+  border-color:#78b79a;
+  background:#edf6ee;
+}
+body[data-page="game"] .kingdom-row-head{
+  min-width:0;
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  align-items:center;
+  gap:5px;
+  font:700 10px/1.2 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .kingdom-row-head>b{
+  color:#174d3b;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-owner{
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  color:#405a4e;
+}
+body[data-page="game"] .kingdom-round-score{
+  display:inline-block;
+  white-space:nowrap;
+  font:750 9px/1.2 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:#184c39;
+}
+body[data-page="game"] .kingdom-contracts{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:3px;
+  min-width:0;
+}
+body[data-page="game"] .kingdom-contract{
+  display:inline-flex;
+  align-items:center;
+  padding:2px 4px;
+  border-radius:5px;
+  border:1px solid #dfe6e0;
+  background:#f2f3ed;
+  color:#728276;
+  font:700 9px/1.2 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-contract.is-done{
+  border-color:#b6d9c4;
+  color:#1e714b;
+  background:#e9f6ee;
+}
+body[data-page="game"] .kingdom-contract.is-current{
+  border-color:#96bdda;
+  color:#146c9e;
+  background:#eaf4fb;
+}
+body[data-page="game"] .kingdom-contract-count{
+  font:700 9px/1.3 Tahoma,"Segoe UI",sans-serif;
+  color:#426659;
+  overflow-wrap:anywhere;
+}
+@media(max-width:650px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+    padding-top:275px!important;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.kingdom-results-panel{
+    top:8px;
+    left:7px;
+    width:calc((100% - 21px)/2);
+    padding:7px 6px;
+  }
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.last-trick-panel{
+    top:8px;
+    right:7px;
+    width:calc((100% - 21px)/2)!important;
+    padding-inline:5px;
+  }
+  body[data-page="game"] .kingdom-results-panel>header>strong{font-size:10px}
+  body[data-page="game"] .kingdom-results-panel>header>small{font-size:8px}
+  body[data-page="game"] .kingdom-totals{font-size:8px;gap:2px 4px}
+  body[data-page="game"] .kingdom-totals b{font-size:10px}
+  body[data-page="game"] .kingdom-result-list{gap:3px}
+  body[data-page="game"] .kingdom-result-row{padding:4px 4px;gap:3px}
+  body[data-page="game"] .kingdom-row-head{gap:3px;font-size:9px}
+  body[data-page="game"] .kingdom-round-score{font-size:8px}
+  body[data-page="game"] .kingdom-contract{font-size:8px;padding:2px 3px}
+  body[data-page="game"] .last-trick-cards>.last-trick-play{width:39px}
+}
+@media(max-width:360px){
+  body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+    padding-top:287px!important;
+  }
+  body[data-page="game"] .kingdom-row-head{grid-template-columns:auto minmax(0,1fr)}
+  body[data-page="game"] .kingdom-round-score{grid-column:1/-1;justify-self:start}
+}
+
+
+/* The four-kingdom result MUST remain readable during the brief round-end
+   panel and the final match dialog. Disabled actions are still non-interactive. */
+body[data-page="game"] .play-surface.trix>.finished-surface{
+  opacity:1!important;
+  pointer-events:none;
+}
+
+
+/* Owner refinement: the kingdom SCORECARD sits immediately BESIDE last trick.
+   No absolute overlay. The pair itself is a compact horizontal row; the felt
+   remains below both cards at desktop, tablet and narrow 320px devices. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+  position:relative;
+  display:block!important;
+  box-sizing:border-box;
+  padding:8px clamp(8px,2vw,22px) 16px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair{
+  width:min(100%,480px);
+  box-sizing:border-box;
+  display:grid;
+  grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);
+  gap:8px;
+  direction:ltr;
+  align-items:stretch;
+  margin:0 auto 12px;
+  padding:0;
+  position:relative;
+  z-index:1;
+}
+body[data-page="game"] .trix-summary-pair>.kingdom-results-panel,
+body[data-page="game"] .trix-summary-pair>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair>.trix-empty-last-trick{
+  position:relative!important;
+  box-sizing:border-box;
+  inset:auto!important;
+  margin:0!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0;
+  height:100%;
+  direction:rtl;
+  transform:none!important;
+}
+body[data-page="game"] .trix-summary-pair>.kingdom-results-panel{
+  min-height:218px;
+  display:flex;
+  flex-direction:column;
+  gap:0;
+  padding:9px 10px 10px;
+  border:1px solid #315f62;
+  border-radius:13px;
+  background:linear-gradient(160deg,#163c41 0%,#12313b 65%,#0d2b37 100%);
+  box-shadow:0 3px 10px #0a27302b;
+  color:#f3faf5;
+  overflow:hidden;
+}
+body[data-page="game"] .trix-summary-pair>.kingdom-results-panel::before{
+  content:"";
+  position:absolute;
+  right:0;
+  top:12px;
+  bottom:12px;
+  width:3px;
+  border-radius:2px 0 0 2px;
+  background:#d7b874;
+}
+body[data-page="game"] .trix-summary-pair>.kingdom-results-panel>header{
+  border:0;
+  border-bottom:1px solid #d5e8dc2c;
+  padding:0 0 7px;
+  margin:0 0 7px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:nowrap;
+  gap:3px;
+  min-width:0;
+}
+body[data-page="game"] .kingdom-headline{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  min-width:0;
+}
+body[data-page="game"] .kingdom-headline>strong{
+  font:800 12px/1.25 Tahoma,"Segoe UI",sans-serif;
+  color:#f6fcf7;
+  white-space:nowrap;
+}
+body[data-page="game"] .kingdom-headline-symbol{
+  display:inline-grid;
+  place-items:center;
+  width:20px;
+  height:20px;
+  flex:none;
+  border-radius:6px;
+  border:1px solid #d4bd7b70;
+  color:#eed591;
+  font-size:11px;
+}
+body[data-page="game"] .kingdom-current-number{
+  flex:none;
+  border-radius:10px;
+  padding:3px 5px;
+  background:#d4f4eb1d;
+  border:1px solid #d4f4eb38;
+  color:#d9f0e6;
+  font:700 9px/1.2 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-totals{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:5px;
+  padding:0 0 8px;
+  margin:0;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-totals>.kingdom-team{
+  box-sizing:border-box;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  min-width:0;
+  gap:1px;
+  padding:5px 4px;
+  border:1px solid #c6e8da31;
+  border-radius:7px;
+  background:#e4fff00f;
+  color:#ecf8f2;
+  text-align:center;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-totals>.kingdom-team-us{
+  background:#2c8a6860;
+  border-color:#5ddbaa64;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-team>small{
+  font:700 9px/1.15 Tahoma,"Segoe UI",sans-serif;
+  color:#cde6dc;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  max-width:100%;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-team>b{
+  font:850 17px/1.15 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  color:#fcfffd;
+  white-space:nowrap;
+  letter-spacing:-.3px;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-list{
+  margin:0;
+  padding:0;
+  display:grid;
+  grid-template-rows:repeat(4,minmax(0,1fr));
+  flex:1;
+  gap:3px;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-row{
+  position:relative;
+  box-sizing:border-box;
+  display:grid;
+  align-content:center;
+  gap:3px;
+  min-width:0;
+  padding:4px 6px;
+  border-radius:6px;
+  border:1px solid #b7e2d327;
+  background:#eefcf90a;
+  color:#e7f4ec;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-row.is-current{
+  background:linear-gradient(90deg,#3a8c7380,#3b94734b);
+  border-color:#74d2ac92;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-row-head{
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr) auto;
+  gap:5px;
+  align-items:center;
+  min-width:0;
+  font:750 10px/1.15 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-row-head>b{
+  box-sizing:border-box;
+  display:grid;
+  place-items:center;
+  width:19px;
+  height:19px;
+  border-radius:5px;
+  background:#f0d49524;
+  color:#f5d990;
+  font-weight:900;
+  font-size:10px;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-owner{
+  color:#f0f7ef;
+  font:700 10px/1.2 Tahoma,"Segoe UI",sans-serif;
+  overflow:hidden;
+  white-space:nowrap;
+  text-overflow:ellipsis;
+  min-width:0;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-score{
+  color:#e8e2bf;
+  font:750 9px/1.2 "Segoe UI",Tahoma,sans-serif;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contracts{
+  display:flex;
+  gap:3px;
+  flex-wrap:nowrap;
+  min-width:0;
+  overflow:hidden;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contract{
+  display:inline-block;
+  min-width:0;
+  border-radius:4px;
+  padding:2px 4px;
+  border:1px solid #afd3c02b;
+  background:#e3eae91a;
+  color:#a5b9af;
+  font:750 9px/1.1 Tahoma,"Segoe UI",sans-serif;
+  white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contract.is-done{
+  background:#3eaa7a40;
+  border-color:#6bdd9d6b;
+  color:#c9ffe2;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contract.is-current{
+  background:#58b7e02b;
+  border-color:#73cce8a5;
+  color:#d1f1fc;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contract-count{
+  font:750 9px/1.15 Tahoma,"Segoe UI",sans-serif;
+  color:#c5e9de;
+}
+body[data-page="game"] .trix-summary-pair>.last-trick-panel{
+  display:flex;
+  flex-direction:column;
+  min-height:218px;
+  padding:9px 6px;
+  border:1px solid #cabb94;
+  border-radius:13px;
+  background:linear-gradient(160deg,#fffefa,#f3efe5);
+  color:#244b3b;
+  box-shadow:0 3px 10px #0a273019;
+}
+body[data-page="game"] .trix-summary-pair>.last-trick-panel>.last-trick-title{
+  min-height:20px;
+  gap:3px;
+  padding:0 3px 7px;
+  border-bottom:1px solid #d5cdbb;
+  font-size:11px;
+}
+body[data-page="game"] .trix-summary-pair .last-trick-winner{
+  font-size:9px;
+  line-height:1.1;
+  white-space:normal;
+  text-align:left;
+}
+body[data-page="game"] .trix-summary-pair .last-trick-cards{
+  display:grid;
+  flex:1;
+  width:100%;
+  min-width:0;
+  height:auto;
+  min-height:160px;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(0,1fr));
+  gap:0 2px;
+  align-items:center;
+  justify-items:center;
+}
+body[data-page="game"] .trix-summary-pair .last-trick-play>.playing-card{
+  width:34px!important;
+  min-width:34px!important;
+  height:45px!important;
+  min-height:45px!important;
+  flex-basis:45px;
+}
+body[data-page="game"] .trix-summary-pair>.trix-empty-last-trick{
+  min-height:218px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:flex-start;
+  gap:34px;
+  padding:12px 8px;
+  border:1px dashed #c7b58d;
+  border-radius:13px;
+  background:linear-gradient(160deg,#faf9f4,#f4f0e7);
+  color:#547068;
+}
+body[data-page="game"] .trix-empty-last-trick>strong{
+  align-self:stretch;
+  text-align:right;
+  font:750 11px/1.3 Tahoma,"Segoe UI",sans-serif;
+}
+body[data-page="game"] .trix-empty-last-trick>span{
+  color:#a7b6a8;
+  font-size:30px;
+  line-height:1;
+}
+@media(max-width:650px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results{
+   padding:7px 8px 12px!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair{
+   width:100%;
+   gap:6px;
+   grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+   margin-bottom:9px;
+ }
+ body[data-page="game"] .trix-summary-pair>.kingdom-results-panel{
+   padding:7px 6px;
+   min-height:212px;
+ }
+ body[data-page="game"] .trix-summary-pair>.kingdom-results-panel>header{
+   margin-bottom:5px;
+   padding-bottom:5px;
+ }
+ body[data-page="game"] .kingdom-headline-symbol{
+   width:15px;height:15px;font-size:9px;
+ }
+ body[data-page="game"] .kingdom-headline{gap:3px}
+ body[data-page="game"] .kingdom-headline>strong{font-size:10px}
+ body[data-page="game"] .kingdom-current-number{font-size:8px;padding:2px 3px}
+ body[data-page="game"] .trix-summary-pair .kingdom-totals{
+   gap:3px;padding-bottom:5px;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-totals>.kingdom-team{
+   padding:3px 2px;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-team>b{font-size:14px}
+ body[data-page="game"] .trix-summary-pair .kingdom-team>small{font-size:8px}
+ body[data-page="game"] .trix-summary-pair .kingdom-result-row{padding:3px 3px;gap:2px}
+ body[data-page="game"] .trix-summary-pair .kingdom-row-head{gap:3px;font-size:9px}
+ body[data-page="game"] .trix-summary-pair .kingdom-row-head>b{
+   width:16px;height:16px;font-size:9px;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-owner{font-size:9px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-score{font-size:8px}
+ body[data-page="game"] .trix-summary-pair .kingdom-contract{
+   padding:1px 3px;font-size:8px;
+ }
+ body[data-page="game"] .trix-summary-pair>.last-trick-panel{
+   padding:7px 4px;min-height:212px;
+ }
+ body[data-page="game"] .trix-summary-pair>.trix-empty-last-trick{min-height:212px}
+ body[data-page="game"] .trix-summary-pair .last-trick-cards>.last-trick-play{
+   width:100%;min-width:0;
+ }
+ body[data-page="game"] .trix-summary-pair .last-trick-cards>.last-trick-play>.playing-card{
+   width:30px!important;min-width:30px!important;
+   height:42px!important;min-height:42px!important;flex-basis:42px;
+ }
+ body[data-page="game"] .trix-summary-pair .last-trick-title>strong{font-size:10px}
+}
+@media(max-width:355px){
+ body[data-page="game"] .trix-summary-pair .kingdom-headline>strong{font-size:9px}
+ body[data-page="game"] .trix-summary-pair .kingdom-current-number{font-size:7px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-score{font-size:7px}
+ body[data-page="game"] .trix-summary-pair .kingdom-row-head{gap:2px}
+ body[data-page="game"] .trix-summary-pair .kingdom-contract{font-size:7px;padding:1px 2px}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-page="game"] .trix-summary-pair *{animation:none!important}
+}
+
+
+/* 2026-12-07 V2: the previous 480px wide pair was barely visible on desktop.
+   Expand the actual scorecard to table width, arrange the four kingdoms as
+   TWO rows on wide screens, and preserve side-by-side pairing on mobiles. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:min(100%,860px)!important;
+  max-width:860px!important;
+  grid-template-columns:minmax(0,1fr) minmax(184px,242px)!important;
+  gap:12px!important;
+  margin:0 auto 13px!important;
+  align-items:stretch;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-panel{
+  border-radius:15px!important;
+  min-height:220px!important;
+  background:linear-gradient(135deg,#103f46 0%,#112e3a 58%,#122b34 100%)!important;
+  border:1px solid #326d68!important;
+  padding:12px 16px 13px!important;
+  box-shadow:0 7px 18px #0b26372e!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-headline>strong{
+  font-size:15px!important;
+  font-weight:900!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-current-number{
+  font-size:11px!important;
+  padding:5px 9px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:9px!important;
+  padding:1px 0 11px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals>.kingdom-team{
+  position:relative;
+  padding:8px 12px!important;
+  border-radius:9px!important;
+  display:flex!important;
+  flex-direction:row!important;
+  justify-content:space-between!important;
+  align-items:center!important;
+  background:#ffffff13!important;
+  border:1px solid #ecfff02f!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals>.kingdom-team-us{
+  background:#46aa7950!important;
+  border-color:#88e0b36b!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-team>small{
+  font-size:11px!important;
+  font-weight:800!important;
+  color:#dcf5e7!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-team>b{
+  font-size:24px!important;
+  font-weight:900!important;
+  color:#fff!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-list{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  grid-template-rows:repeat(2,minmax(0,1fr))!important;
+  gap:7px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-row{
+  padding:7px 9px!important;
+  gap:4px!important;
+  background:#ffffff0e!important;
+  border:1px solid #c9eee338!important;
+  border-radius:9px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-row.is-current{
+  background:#1b947477!important;
+  border-color:#74e3b5b0!important;
+  box-shadow:inset 3px 0 0 #ebd49b!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-owner{
+  font-size:12px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-row-head>b{
+  width:24px!important;
+  height:24px!important;
+  font-size:12px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-round-score{
+  font-size:11px!important;
+  color:#e8d69a!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-contract{
+  font-size:10px!important;
+  padding:3px 6px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:220px!important;
+  border-radius:15px!important;
+  box-shadow:0 7px 18px #0b26371e!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+   width:100%!important;
+   grid-template-columns:minmax(0,1.18fr) minmax(0,1fr)!important;
+   gap:7px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-panel{
+   min-height:228px!important;
+   padding:8px 7px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-headline>strong{
+   font-size:11px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-current-number{
+   font-size:8px!important;
+   padding:3px 4px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals{
+   gap:4px!important;
+   padding-bottom:7px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals>.kingdom-team{
+   flex-direction:column!important;
+   gap:2px!important;
+   padding:4px 2px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-team>small{
+   font-size:8px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-team>b{
+   font-size:15px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-list{
+   grid-template-columns:minmax(0,1fr)!important;
+   grid-template-rows:repeat(4,minmax(0,1fr))!important;
+   gap:3px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-row{
+   padding:3px 5px!important;
+   gap:2px!important;
+   border-radius:6px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-owner{
+   font-size:9px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-row-head>b{
+   width:17px!important;height:17px!important;font-size:9px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-round-score{
+   font-size:8px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-contract{
+   font-size:8px!important;
+   padding:1px 3px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+   min-height:228px!important;
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-totals{
+   gap:3px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-row{
+   padding-inline:3px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-headline>strong{
+   font-size:10px!important;
+ }
+}
+
+/* Kingdom-by-kingdom, round-by-round scorecard. Left panel remains beside the last trick. */
+body[data-page="game"] .trix-summary-pair .kingdom-round-table{
+ width:100%;border-collapse:collapse;table-layout:fixed;direction:rtl;
+ font:700 10px/1.4 Tahoma,"Segoe UI",sans-serif;color:#e9f5f0;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-round-table td{
+ padding:4px 3px;border-bottom:1px solid #d5e8dc23;
+ overflow:hidden;text-overflow:ellipsis;text-align:center;white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table th:first-child{
+ text-align:right;width:46%;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{
+ color:#e6c98f;font-size:9px;background:#ffffff0c;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table tbody tr.is-current{
+ color:#a8ffe0;background:#21654a75;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table tbody tr.is-upcoming{
+ color:#a1bcb7;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table td{
+ font-variant-numeric:tabular-nums;font-weight:800;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-row{
+ align-content:start!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-result-list{
+ max-height:min(390px,56vh);overflow-y:auto;scrollbar-width:thin;
+}
+@media(max-width:560px){
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table{font-size:8px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table td{padding:3px 1px}
+ body[data-page="game"] .trix-summary-pair .kingdom-round-table thead th{font-size:7px}
+}
+
+/* One and only one Trix score display: detailed round-by-round kingdom table.
+   Keep it at the upper LEFT of the play field, not in a separate upper score bar. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ margin:0 auto 12px!important;
+ align-items:start!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-panel{
+ height:auto!important;
+ min-height:228px!important;
+ overflow:visible!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .kingdom-result-list{
+ display:flex!important;
+ flex-direction:column!important;
+ grid-template-columns:none!important;
+ grid-template-rows:none!important;
+ max-height:min(380px,55vh)!important;
+ overflow-y:auto!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-contracts{
+ display:block!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-round-table{margin-top:3px}
+
+/* Owner-approved style #3: ONE four-kingdom grid at the top LEFT.
+   Previous-trick panel stays on the RIGHT and is deliberately untouched. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-style-3{
+ min-width:0!important;min-height:0!important;height:auto!important;
+ padding:10px 11px 12px!important;border:2px solid #bf9b4b!important;
+ border-radius:15px!important;background:linear-gradient(165deg,#07362c,#06271f)!important;
+ box-shadow:0 5px 17px #091f19a3!important;overflow:hidden!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3>header{
+ padding:0 0 7px!important;margin:0 0 7px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-legend{
+ display:flex;align-items:center;justify-content:flex-start;gap:12px;
+ font:700 10px Tahoma,"Segoe UI",sans-serif;color:#d8e9db;margin:0 0 6px;
+}
+body[data-page="game"] .kingdom-score-legend>span{
+ display:inline-flex;gap:5px;align-items:center;white-space:nowrap;
+}
+body[data-page="game"] .kingdom-score-legend i{
+ display:block;width:7px;height:7px;border-radius:50%;
+}
+body[data-page="game"] .kingdom-legend-us{background:#49e09a}
+body[data-page="game"] .kingdom-legend-them{background:#e1c18c}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-table-scroll{
+ display:block!important;max-height:none!important;overflow-x:auto!important;overflow-y:hidden!important;
+ scrollbar-width:thin!important;scrollbar-color:#678b72 #0d382e!important;
+ border:1px solid #3a745b;border-radius:9px;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table{
+ direction:rtl;border-collapse:separate;border-spacing:0;table-layout:fixed;
+ width:100%!important;min-width:335px!important;
+ font:700 11px/1.3 Tahoma,"Segoe UI",sans-serif;color:#edf7ee;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3[data-kingdom-contracts="4"] .kingdom-round-table,
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3[data-kingdom-contracts="5"] .kingdom-round-table{
+ min-width:530px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table thead{
+ background:#0d503d;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table td{
+ box-sizing:border-box;padding:7px 4px!important;margin:0!important;
+ border:0!important;border-inline-start:1px solid #ffffff1b!important;
+ border-bottom:1px solid #ffffff20!important;white-space:nowrap;
+ text-align:center;overflow:hidden;text-overflow:ellipsis;
+ vertical-align:middle;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table thead th{
+ background:#0b4b38;color:#f5d58c;font-size:10px!important;font-weight:800;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table thead th:first-child{
+ width:34%!important;text-align:right!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-result-row{
+ display:table-row!important;border:0!important;box-shadow:none!important;
+ padding:0!important;border-radius:0!important;background:#062e26!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-result-row:nth-child(even){
+ background:#0b4033!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-result-row.is-current{
+ background:#6b581c88!important;box-shadow:inset 0 0 0 1px #f2ca59!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-owner-cell{
+ text-align:right!important;color:#f6f1d4;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-owner{
+ display:inline-flex;flex-direction:column;gap:1px;vertical-align:middle;
+ color:#f4f2dc!important;font-weight:800!important;font-size:10px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-owner small{
+ font:700 9px/1.2 Tahoma,"Segoe UI",sans-serif;color:#b9d4c5;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-index{
+ display:inline-grid;place-items:center;margin-inline-end:4px;width:20px;height:20px;
+ border-radius:6px;background:#a4894633;color:#e9d29e;font-weight:900;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-current-arrow{
+ display:inline-block;margin-inline-start:4px;color:#e8bd4f;font-size:10px;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-score{
+ display:table-cell!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-pair{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+ font-variant-numeric:tabular-nums;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-us{
+ color:#58f4a6;font-size:13px;line-height:1.1;font-weight:900;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-us.negative{
+ color:#ff6e6c;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-them{
+ color:#d7c8a0;font-size:10px;line-height:1;font-weight:700;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-them.negative{
+ color:#eaa09a;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-pending{
+ color:#779688;font-weight:600;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-contract-cell.is-current{
+ background:#164d3c80!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-playing-dot{
+ display:inline-block;width:5px;height:5px;border-radius:50%;margin-inline-start:3px;
+ background:#a7f3bc;vertical-align:middle;
+}
+@media(max-width:650px){
+ body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table{
+  min-width:330px!important;font-size:9px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-round-table td{
+  padding:5px 2px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-style-3{
+  padding:7px 5px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-owner{font-size:9px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-style-3 .kingdom-score-us{font-size:11px!important}
+}
+
+/* Owner-approved totals-only kingdom board: distinctive Trix J↗A and Complex ♛ markers. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ min-height:0!important;height:auto!important;padding:10px 11px 12px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-table-scroll{
+ max-height:none!important;overflow:visible!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only[data-kingdom-contracts="4"] .kingdom-round-table,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only[data-kingdom-contracts="5"] .kingdom-round-table{
+ min-width:0!important;width:100%!important;table-layout:fixed!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:first-child{width:68%!important;text-align:right!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:last-child{width:32%!important;text-align:center!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{white-space:normal!important;overflow:visible!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{
+ display:flex;flex-wrap:wrap;gap:3px;margin-top:5px;align-items:center
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{
+ display:inline-flex;align-items:center;gap:3px;min-height:19px;padding:2px 5px;
+ border:1px solid #5d8e755c;border-radius:6px;background:#124b38;
+ color:#d5e6d9;font:700 9px/1.2 Tahoma,"Segoe UI",sans-serif;white-space:nowrap
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-icon{
+ color:#edd091;font:900 12px/1 Tahoma,"Segoe UI",sans-serif
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-status{color:#8aa99d;font-size:11px}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark.done{
+ border-color:#52c99183;background:#135541;color:#ecfff4
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark.done .kingdom-mark-status{color:#56e6a2}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark.active{
+ border-color:#eac778a6;background:#66572a99;color:#ffefd0
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark.active .kingdom-mark-status{color:#f3cb6e}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark.pending{opacity:.7}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-score{text-align:center!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:16px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:12px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total{
+ background:#184d3d!important;color:#f3d996;font-weight:900
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total th{text-align:right!important;color:#f3d996}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total td{background:#164f3d;color:#fcf3da}
+@media(max-width:650px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{padding:7px 5px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{gap:2px}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{padding:2px 3px;gap:2px;font-size:8px}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-icon{font-size:10px}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:12px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:10px!important}
+}
+
+/* Dec 2026 compact results-size UAT: compact only the results card; retain the prior layout/size of the right-side last-trick card. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ min-width:0!important;min-height:0!important;height:auto!important;padding:7px 8px 8px!important;border-radius:11px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only>header{
+ padding:0 0 4px!important;margin:0 0 3px!important;min-height:0!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-headline>strong{font-size:12px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-current-number{font-size:9px!important;padding:2px 4px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-legend{font-size:9px!important;gap:9px!important;margin:0 0 4px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-table-scroll{max-height:none!important;overflow:visible!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table{font-size:10px!important;line-height:1.15!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:4px 3px!important;line-height:1.15!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th{font-size:9px!important;padding:4px 5px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table tbody .kingdom-owner-cell{padding:4px 5px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-index{width:16px!important;height:16px!important;font-size:9px!important;margin-inline-end:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:11px!important;gap:0!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:9px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{gap:3px!important;margin-top:3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{gap:3px!important;min-height:15px!important;padding:1px 3px!important;border-radius:5px!important;font-size:9px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-icon{font-size:11px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-status{font-size:9px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-pair{gap:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:14px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:11px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total td{padding:5px 4px!important}
+@media(max-width:700px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{padding:5px 4px 6px!important;border-radius:10px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only>header{padding:0 0 3px!important;margin:0 0 3px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-headline>strong{font-size:10px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-current-number{font-size:8px!important;padding:1px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-legend{font-size:8px!important;gap:5px!important;margin:0 0 3px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th{font-size:8px!important;padding:3px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table tbody .kingdom-owner-cell{padding:3px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:3px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:9px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{gap:2px!important;margin-top:2px!important;flex-wrap:nowrap!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{padding:2px!important;gap:2px!important;min-height:15px!important;font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:11px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:9px!important}
+}
+@media(max-width:500px){
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark>small{display:none!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{min-width:25px!important;justify-content:center!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:first-child{width:63%!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th:last-child{width:37%!important}
+}
+
+/* Restore pre-resize LAST TRICK box dimensions only; leave compact results intact.
+   Original UAT measured widths are provided by the existing responsive grid. */
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ min-height:399px!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:392px!important;
+ }
+}
+@media(max-width:560px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:362px!important;
+ }
+}
+@media(max-width:400px){
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+  min-height:447px!important;
+ }
+}
+
+
+/* Owner UAT: BOTH summary panels compact, scores left and last-trick right. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ width:min(100%,610px)!important;max-width:610px!important;
+ grid-template-columns:minmax(0,1fr) 185px!important;gap:8px!important;align-items:start!important;margin:0 auto 10px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ min-height:0!important;height:auto!important;padding:6px 7px 7px!important;border-radius:10px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only>header{
+ padding:0 0 2px!important;margin:0 0 2px!important;min-height:0!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-headline>strong{font-size:11px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-current-number{font-size:8px!important;padding:1px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-legend{font-size:8px!important;gap:7px!important;margin:0 0 2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table{font-size:9px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:2px 3px!important;line-height:1.05!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table thead th{font-size:8px!important;padding:3px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table tbody .kingdom-owner-cell{padding:2px 3px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-index{width:15px!important;height:15px!important;font-size:8px!important;margin-inline-end:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:9px!important;gap:0!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:8px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-marks{gap:2px!important;margin-top:2px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{gap:2px!important;min-height:14px!important;padding:1px 2px!important;border-radius:4px!important;font-size:8px!important;line-height:1!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-icon{font-size:10px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-mark-status{font-size:9px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-pair{gap:1px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:12px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:10px!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total th,
+body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-match-total td{padding:3px 3px!important}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ min-height:0!important;height:205px!important;max-height:none!important;padding:8px 5px!important;border-radius:10px!important;
+}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{gap:14px!important}
+body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"] .last-trick-cards{
+ min-height:118px!important;height:118px!important;grid-template-rows:repeat(3,minmax(0,1fr))!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:min(100%,344px)!important;max-width:344px!important;grid-template-columns:minmax(0,1.16fr) minmax(0,.9fr)!important;gap:6px!important;
+ }
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{padding:5px 4px 5px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table th,
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-round-table td{padding:2px 2px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner{font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-owner small{font-size:7px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-us{font-size:10px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-score-them{font-size:8px!important}
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+ body[data-page="game"] .trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{height:188px!important;padding:7px 4px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)!important;gap:4px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-total-only .kingdom-contract-mark{padding:1px!important;min-width:0!important}
+}
+
+/* Approved alignment: scores at TOP LEFT, last trick at TOP RIGHT. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+ display:grid!important;width:100%!important;max-width:none!important;
+ margin:0 0 10px!important;direction:ltr!important;
+ justify-content:space-between!important;align-items:start!important;
+ grid-template-columns:minmax(0,417px) minmax(0,185px)!important;gap:8px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-total-only{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.last-trick-panel,
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.trix-empty-last-trick{
+ grid-column:2!important;grid-row:1!important;justify-self:end!important;
+}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;max-width:none!important;
+  grid-template-columns:minmax(0,1.16fr) minmax(0,.9fr)!important;gap:6px!important;
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]{
+  width:100%!important;max-width:none!important;
+  grid-template-columns:minmax(0,1.18fr) minmax(0,.82fr)!important;gap:4px!important;
+ }
+}
+
+/* Owner-approved 4 compact kingdom cards, 2x2 within ONE panel at TOP LEFT.
+   Last-trick remains at top right, completely unchanged. */
+body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-cards-2x2{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;
+ display:block!important;box-sizing:border-box!important;position:relative!important;
+ width:min(100%,327px)!important;max-width:327px!important;height:auto!important;min-height:0!important;
+ padding:7px!important;margin:0!important;overflow:visible!important;
+ border:2px solid #c5a25d!important;border-radius:14px!important;
+ background:linear-gradient(155deg,#043b2c,#03281e)!important;
+ box-shadow:0 6px 13px #031d1454!important;direction:rtl!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2::before,
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2::after{display:none!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-card-grid{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ grid-template-rows:repeat(2,minmax(0,1fr))!important;
+ gap:6px!important;margin:0!important;padding:0!important;
+ max-height:none!important;overflow:visible!important;flex:none!important;list-style:none!important;
+ direction:ltr!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-card{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:space-between!important;box-sizing:border-box!important;position:relative!important;
+ width:100%!important;min-width:0!important;min-height:84px!important;height:auto!important;
+ gap:4px!important;margin:0!important;padding:5px!important;border-radius:10px!important;
+ border:1px solid #b99a56!important;background:linear-gradient(160deg,#0b5038,#043525)!important;
+ box-shadow:0 2px 4px #031f1d4d!important;color:#effcf1!important;direction:rtl!important;
+ overflow:hidden!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-card.is-current{
+ border-color:#e4e978!important;background:linear-gradient(160deg,#176f46,#08442d)!important;
+ box-shadow:0 0 0 1px #e8dc74,0 0 12px #b5ee4e75!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-title{
+ display:flex;align-items:center;justify-content:center;
+ min-width:0!important;min-height:20px!important;
+ margin:-5px -5px 0!important;padding:2px 3px!important;
+ border-radius:8px 8px 0 0!important;background:#efd38a!important;
+ color:#123c2d!important;text-align:center!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-owner{
+ display:block;max-width:100%;font:800 11px/1.3 Tahoma,"Segoe UI",sans-serif!important;
+ color:#13392c!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-round-score{
+ display:block!important;grid-column:auto!important;justify-self:stretch!important;
+ align-self:center!important;box-sizing:border-box!important;width:88%!important;
+ margin:0 auto!important;padding:2px 5px!important;line-height:1!important;text-align:center!important;
+ border:1px solid #368a56!important;border-radius:50px!important;background:#003722!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-total{
+ font:900 17px/1.15 Tahoma,"Segoe UI",sans-serif!important;font-variant-numeric:tabular-nums;
+ color:#f3f8f0!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-total.positive{color:#8df28d!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-total.negative{color:#f46e6b!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-marks{
+ display:flex!important;justify-content:center!important;align-items:center!important;
+ flex-wrap:wrap!important;gap:4px!important;margin:0!important;min-height:18px!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-mark{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;padding:1px 2px!important;min-height:16px!important;
+ border:0!important;background:transparent!important;color:#e9e4c5!important;
+ font:700 10px/1.05 Tahoma,"Segoe UI",sans-serif!important;white-space:nowrap;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-icon{
+ color:#ead087!important;font-size:12px!important;font-weight:900!important;line-height:1!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-status{
+ color:#b0c5bc!important;font-size:12px!important;font-weight:900!important;
+}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-mark.done .kingdom-mark-status{color:#83f8a6!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-mark.active .kingdom-mark-status{color:#f6d77a!important}
+body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-mark.pending{opacity:.72!important}
+@media(max-width:700px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-kingdom-results>.trix-summary-pair[data-score-layout="wide-adjacent-v2"]>.kingdom-results-cards-2x2{
+  width:100%!important;max-width:none!important;padding:4px!important;border-radius:10px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-card-grid{gap:3px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-card{
+  min-height:76px!important;padding:3px 2px!important;gap:3px!important;border-radius:7px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-title{
+  min-height:18px!important;margin:-3px -2px 0!important;padding:2px!important;
+ }
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-owner{font-size:9px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mini-total{font-size:13px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-marks{gap:0!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-contract-mark{gap:1px!important;padding:0 1px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-icon{font-size:9px!important}
+ body[data-page="game"] .trix-summary-pair .kingdom-results-cards-2x2 .kingdom-mark-status{font-size:10px!important}
+}
+
+
+/* Game05 balanced player placements, with independent trick/round score chips.
+   The four kingdom cards and last-trick placement are intentionally unchanged. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player{
+ z-index:8!important;box-sizing:border-box!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;border-radius:18px!important;
+ padding:6px 7px!important;overflow:visible!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details{min-width:0!important;text-align:center!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:11px!important;line-height:1.3!important;white-space:nowrap!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .avatar{flex-shrink:0!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+ left:50%!important;right:auto!important;width:180px!important;min-width:0!important;max-width:180px!important;
+ transform:translateX(-50%)!important;flex-direction:row!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0{bottom:-28px!important;top:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{top:-28px!important;bottom:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{
+ width:78px!important;min-width:0!important;max-width:78px!important;
+ top:43%!important;bottom:auto!important;flex-direction:column!important;
+ transform:translateY(-38%)!important;padding:6px 4px!important;gap:4px!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1{right:-38px!important;left:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{left:-38px!important;right:auto!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1 .player-details,
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3 .player-details{width:100%!important;max-width:100%!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player>.player-counter{border-radius:9px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--2{top:34px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important;left:auto!important;top:29%!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important;right:auto!important;top:29%!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player{padding:5px 4px!important;gap:3px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player .player-details>b{font-size:10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{width:160px!important;max-width:160px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{
+ width:66px!important;max-width:66px!important;top:43%!important;transform:translateY(-38%)!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-1{right:-10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-3{left:-10px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--1{right:53px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .mobile-opponent-fan--3{left:53px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{width:140px!important;max-width:140px!important}
+}
+
+/* 20-second name ring replaces the waiting-turn text; no game-engine timeout is implied. */
+@property --trix-turn-angle{syntax:'<angle>';inherits:false;initial-value:360deg}
+body[data-page="game"] .player .player-name{position:relative;display:inline-flex;align-items:center;justify-content:center;padding:2px 6px;border-radius:999px;isolation:isolate}
+body[data-page="game"] .player .player-name.trix-turn-timer-name{padding:6px 10px}
+body[data-page="game"] .player .player-name.trix-turn-timer-name:before{
+ content:'';position:absolute;inset:-4px;border-radius:999px;padding:2px;
+ background:conic-gradient(#f3d57a var(--trix-turn-angle),#305346 0);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;animation:trixTurnCountdown 20s linear forwards;
+ box-shadow:0 0 8px #e8ce6d55;
+}
+body[data-page="game"] .player .player-name.trix-turn-timer-name:after{
+ content:attr(data-turn-seconds) 's';position:absolute;left:50%;bottom:-10px;
+ transform:translateX(-50%);font:700 7px/1 Tahoma,sans-serif;color:#eedc98;
+ letter-spacing:.2px;background:#173327;padding:1px 4px;border-radius:999px;border:1px solid #7a8d63
+}
+@keyframes trixTurnCountdown{from{--trix-turn-angle:360deg}to{--trix-turn-angle:0deg}}
+
+
+/* Real Game05 20-second turn deadline: only the active seat glows; the previous
+   waiting-player mock timer must never run or suggest multiple simultaneous clocks.
+   CSS animation is synced with the engine's remaining deadline per render. */
+@property --trix-turn-count{syntax:'<integer>';inherits:false;initial-value:20}
+@keyframes game05TurnCount{from{--trix-turn-count:var(--trix-turn-start,20)}to{--trix-turn-count:0}}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ position:relative!important;padding:7px 11px!important;border-radius:999px!important;
+ color:#fff9d7!important;background:#204634!important;
+ z-index:0!important;isolation:isolate!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::before{
+ content:''!important;position:absolute!important;inset:-5px!important;
+ border-radius:999px!important;padding:3px!important;z-index:-1!important;
+ background:conic-gradient(from -90deg,#fee38a var(--trix-turn-angle),#446454 0)!important;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0)!important;
+ -webkit-mask-composite:xor!important;mask-composite:exclude!important;
+ animation:trixTurnCountdown var(--trix-turn-duration,20000ms) linear forwards!important;
+ box-shadow:0 0 12px #e6ce6777!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::after{
+ counter-reset:game05seconds var(--trix-turn-count)!important;
+ content:counter(game05seconds)!important;
+ position:absolute!important;bottom:-12px!important;left:50%!important;
+ transform:translateX(-50%)!important;
+ min-width:19px!important;padding:2px 4px!important;
+ border:1px solid #d4b66d!important;border-radius:9px!important;
+ background:#17392d!important;color:#ffe6a2!important;
+ text-align:center!important;font:800 9px/1.1 Tahoma,sans-serif!important;
+ animation:game05TurnCount var(--trix-turn-duration,20000ms) steps(var(--trix-turn-start,20),end) forwards!important;
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-paused::before,
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-paused::after{
+ animation-play-state:paused!important;
+}
+
+
+/* Game05 approved layout — visual refinement, no rule or turn-clock changes.
+   Four separate seats/counters; kingdom scorecard left, last trick right. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar{border-radius:16px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar .table-tools button{
+ border-radius:11px!important;transition:background .18s ease,border-color .18s ease,box-shadow .18s ease!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar .table-tools button:focus-visible,
+body[data-page="game"][data-active-game="trix-complex-partner"] .playing-card:focus-visible{
+ outline:3px solid #eecb71!important;outline-offset:3px!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .session-status{border-radius:12px!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair{align-items:stretch!important}
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.kingdom-results-panel{
+ align-self:stretch!important;box-sizing:border-box!important;min-height:205px!important;
+ border-radius:14px!important;border:2px solid #ba9349!important;
+ background:linear-gradient(145deg,#143f30,#0e3026)!important;
+ box-shadow:0 7px 16px #001c1640,0 0 0 1px #f5d68845 inset!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-card-grid{
+ height:100%!important;grid-template-rows:repeat(2,minmax(0,1fr))!important;gap:5px!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-card{
+ min-width:0!important;border:1px solid #b79c5685!important;border-radius:9px!important;
+ background:linear-gradient(155deg,#15533e,#0b3a2b)!important;
+ box-shadow:0 1px 0 #f6df9c28 inset!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-card.is-current{
+ border-color:#eed27b!important;
+ box-shadow:0 0 0 1px #f5d88f88 inset,0 0 13px #efd57155!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-owner{
+ display:block!important;white-space:nowrap!important;overflow:hidden!important;
+ text-overflow:ellipsis!important;color:#f7e6b6!important;font-weight:800!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-round-score{
+ background:#063c2d!important;border-radius:7px!important;border:1px solid #3e9375!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-total{
+ font-weight:900!important;letter-spacing:.15px!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.trix-empty-last-trick,
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.last-trick-panel{
+ align-self:stretch!important;box-sizing:border-box!important;min-height:205px!important;
+ border-radius:14px!important;border:2px solid #b49c67!important;
+ background:radial-gradient(ellipse at 50% 20%,#235142,#0e3028 85%)!important;
+ color:#f1e5c1!important;
+ box-shadow:0 8px 17px #071a1640,0 1px 0 #e7d9a233 inset!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.trix-empty-last-trick strong,
+body[data-page="game"][data-active-game="trix-complex-partner"] .last-trick-title strong{
+ color:#f7d989!important;font-size:12px!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.trix-empty-last-trick>span{
+ color:#efdb9d!important;opacity:.64!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player{
+ border:1px solid #d8c68d78!important;
+ box-shadow:0 4px 12px #051e1855,0 1px 0 #d6d5a022 inset!important;
+ background:linear-gradient(165deg,#173e30,#102d26)!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player.current{
+ border-color:#f1d47f!important;
+ box-shadow:0 0 0 1px #eace7c70,0 0 17px #eed8804a,0 5px 12px #04140c88!important
+}
+/* Counters remain physically independent from seat identity cards. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player>.player-counter{
+ background:linear-gradient(150deg,#183e31,#0c2c25)!important;
+ border:1px solid #8da46c70!important;border-radius:10px!important;
+ box-shadow:0 5px 12px #06130f55!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-details>span{
+ display:none!important /* the separate card-count badge already states remaining cards */
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .avatar{
+ background:linear-gradient(155deg,#f5ebc8,#aaa987)!important;
+ color:#153527!important;border:1px solid #f8e6a6!important;
+ box-shadow:0 2px 5px #001b164d!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .table-status{
+ border:1px solid #dac4857a!important;border-radius:999px!important;
+ background:#102e26e8!important;color:#f7edcd!important;
+ box-shadow:0 4px 10px #05120d5a!important
+}
+body[data-page="game"][data-active-game="trix-complex-partner"] .hand{
+ border:1px solid #beaa7b40!important;border-radius:16px!important;
+ box-shadow:0 3px 12px #071e1633!important
+}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar{
+  display:grid!important;grid-template-columns:minmax(0,1fr) 44px!important;
+  grid-template-rows:42px 44px!important;
+  grid-template-areas:"title back" "tools tools"!important;
+  align-items:center!important;justify-items:stretch!important;
+  gap:5px 8px!important;height:auto!important;min-height:0!important;
+  padding:7px 10px!important;border-radius:0 0 14px 14px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.ghost{
+  grid-area:back!important;justify-self:end!important;width:42px!important;height:42px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.mobile-room-name{
+  grid-area:title!important;justify-self:start!important;align-self:center!important;
+  font-size:18px!important;line-height:1.3!important;margin:0!important;
+  text-align:start!important;white-space:nowrap!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.table-tools{
+  grid-area:tools!important;width:100%!important;height:44px!important;min-width:0!important;
+  justify-content:center!important;gap:8px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar .table-tools>button{
+  min-width:42px!important;height:42px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.kingdom-results-panel,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.trix-empty-last-trick,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .trix-summary-pair>.last-trick-panel{
+  min-height:188px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-card-grid{gap:3px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-card{padding:4px 3px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-owner{font-size:9px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-details>b{color:#ffefbb!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player-1,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player-3{padding:7px 4px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .hand-label{
+  min-height:0!important;height:auto!important;padding-top:12px!important;
+  padding-bottom:7px!important;margin-top:4px!important;margin-bottom:3px!important
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.mobile-room-name{font-size:16px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .game-toolbar>.table-tools{gap:4px!important}
+ body[data-page="game"][data-active-game="trix-complex-partner"] .kingdom-mini-owner{font-size:8px!important}
+}
+
+
+/* Game05 name-ring spacing refinement: avoid touching the public card-count
+   badge in compact north/south seats without shifting their accepted centers. */
+body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name{padding:7px 5px!important}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+  width:178px!important;max-width:178px!important
+ }
+ body[data-page="game"][data-active-game="trix-complex-partner"] .felt-table>.player .player-name.trix-turn-timer-name::before{inset:-3px!important}
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix-complex-partner"] .mobile-premium-table .felt-table>.player-2{
+  width:162px!important;max-width:162px!important
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -10545,7 +12430,65 @@ function pageFromHash(){
  return id==='game'?(data.active?'game':'home'):webPages.some(([name])=>name===id)?id:'home';
 }
 let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,chess=null,flagMode=false,paused=false;
+const GAME05_TURN_MS=20000;
+let game05TurnClock=null;
+function game05TimedPhase(s){
+ return s?.kind==='trix'&&s.variant==='trix-complex-partner'&&
+  ['contract','double','play','sequence'].includes(s.phase);
+}
+function game05TurnSignature(s){
+ return [active?.key,s.kingdom,s.round,s.phase,s.turn,s.contract,
+  s.doubledTurns,s.taken,s.trick?.length,s.finished?.length,
+  s.hands?.map(h=>h.length).join('.')].join('|');
+}
+function persistGame05Clock(){
+ if(!active)return;
+ if(game05TurnClock)active.game05TurnClock={...game05TurnClock};
+ else delete active.game05TurnClock;
+ save();
+}
+function pauseGame05Clock(){
+ if(game05TurnClock&&!game05TurnClock.paused){
+  game05TurnClock.remaining=Math.max(0,game05TurnClock.deadline-Date.now());
+  game05TurnClock.paused=true;
+  persistGame05Clock();
+ }
+}
+function game05ClockFor(s){
+ if(!game05TimedPhase(s)){
+  if(game05TurnClock||active?.game05TurnClock){
+   game05TurnClock=null;
+   persistGame05Clock();
+  }
+  return null;
+ }
+ const key=game05TurnSignature(s);
+ if(!game05TurnClock||game05TurnClock.key!==key){
+  // Preserve the original turn deadline across reloads and saved games. A
+  // saved clock is accepted ONLY for this exact game, deal, phase and seat.
+  const saved=active?.game05TurnClock;
+  game05TurnClock=saved?.key===key&&Number.isFinite(saved.deadline)&&
+    Number.isFinite(saved.remaining)&&saved.remaining>=0&&saved.remaining<=GAME05_TURN_MS&&
+    typeof saved.paused==='boolean'
+    ?{key,deadline:saved.deadline,remaining:saved.remaining,paused:saved.paused}
+    :{key,deadline:Date.now()+GAME05_TURN_MS,remaining:GAME05_TURN_MS,paused:false};
+  persistGame05Clock();
+ }
+ if(page!=='game'||paused||$('#dialog')?.open)pauseGame05Clock();
+ else if(game05TurnClock.paused){
+  game05TurnClock.deadline=Date.now()+game05TurnClock.remaining;
+  game05TurnClock.paused=false;
+  persistGame05Clock();
+ }
+ return game05TurnClock;
+}
+function game05RemainingMs(s){
+ const clock=game05ClockFor(s);
+ return clock?Math.max(0,clock.paused?clock.remaining:clock.deadline-Date.now()):0;
+}
+
 function openWebPage(id,{updateHistory=true}={}){
+ if(id!=='game')pauseGame05Clock();
  page=id;
  if(id==='game')paused=false;
  selection=null;
@@ -10566,13 +12509,14 @@ function save(){try{data.active=active;localStorage.setItem(KEY,JSON.stringify(d
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function sound(){if(!data.profile.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;sound.ctx??=new AC();const o=sound.ctx.createOscillator(),g=sound.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(500,sound.ctx.currentTime);g.gain.setValueAtTime(.025,sound.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.ctx.currentTime+.07);o.connect(g);g.connect(sound.ctx.destination);o.start();o.stop(sound.ctx.currentTime+.075);}catch{}}
 function dialog(title,body){
+ pauseGame05Clock();
  clearTimeout(timer);
  const d=$('#dialog');
  d.setAttribute?.('aria-labelledby','dialog-title');
  d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="icon-button" data-action="close-dialog" aria-label="إغلاق">×</button></div><div class="dialog-content">${body}</div>`;
  if(!d.open)d.showModal();
 }
-$('#dialog').addEventListener('close',()=>schedule());
+$('#dialog').addEventListener('close',()=>{if(page==='game'&&active?.state?.variant==='trix-complex-partner')render();else schedule();});
 function game(){return Catalog.find(g=>g.id===active?.id);}
 function name(p){return p===0?data.profile.name:['','عمر','ليان','سامي','نور','زيد'][p]||'الكمبيوتر';}
 function heading(){
@@ -10809,7 +12753,7 @@ function roadmap(){
   </div>`;
 }
 function start(id){const g=Catalog.find(g=>g.id===id);if(!g)return;if(!g.engine){dialog(g.name,`<p>${esc(g.rules)}</p><p class="muted">رقم ${g.index} من ٥٠ في خطة المشروع.</p><button class="primary" data-action="close-dialog">تمام</button>`);return;}if(active&&active.state.phase!=='over'&&active.id===id){resumeGame();return;}if(active&&active.state.phase!=='over'){dialog('تبدأ طاولة جديدة؟',`<p>عندك مباراة ${esc(game().name)} محفوظة. بدء مباراة أخرى يستبدل حفظها.</p><div class="dialog-actions"><button class="primary" data-new-game="${id}">ابدأ الجديدة</button><button class="ghost" data-action="resume">كمّل المحفوظة</button></div>`);return;}createGame(id);}
-function createGame(id,options={}){const g=Catalog.find(g=>g.id===id);if(!g?.engine)return;clearTimeout(timer);let state;if(g.engine==='chess'){chess=new Chess();state={kind:'chess',phase:'play',turn:0,moves:[],fen:chess.fen(),clock:{remaining:[600000,600000],lastAt:Date.now()},drawOffers:[0,0]};}else if(id==='mines'&&options.variant==='jawaker-duel-local')state=MinesDuel.create();else if(id==='solitaire'&&options.variant==='jawaker-duel-local')state=SolitaireRace.create();else state=ENGINES[g.engine].create({variant:id==='solitaire'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'solitaire'):id==='spider'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'spider'):id==='mines'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':options.variant==='jawaker-competitive'?'jawaker-competitive':'classic'):id==='snakes'?(options.variant==='jawaker-practice'?'jawaker-practice':'classic'):id,complex:id.includes('complex'),partner:id==='concan'?options.partner===true:id.includes('partner'),...(id==='concan'?{openingThreshold:options.openingThreshold??51,players:options.players??4}:{}),...(['hand','hand-saudi','banakil'].includes(id)?{players:options.players??4}:{}),...(['oono','oono-plus'].includes(id)?{players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='batak'?{roundLimit:[1,3,5,10].includes(options.roundLimit)?options.roundLimit:5}:{}),...(id==='snakes'?{players:[2,4].includes(options.players)?options.players:4,randomStarter:options.variant==='jawaker-practice'&&options.randomStarter!==false}:{}),...(id==='ludo'?{quick:options.quick===true,players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='tarneeb'?{target:[31,41,61].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:id==='egyptian'?{target:[31,41].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:['syrian','400'].includes(id)?{randomDealer:options.randomDealer!==false}:{})});active={id,key:Date.now()+'-'+Math.random().toString(36).slice(2),state,recorded:false};selection=null;hint=null;flagMode=false;paused=false;$('#dialog').close();save();openWebPage('game');}
+function createGame(id,options={}){const g=Catalog.find(g=>g.id===id);if(!g?.engine)return;clearTimeout(timer);game05TurnClock=null;let state;if(g.engine==='chess'){chess=new Chess();state={kind:'chess',phase:'play',turn:0,moves:[],fen:chess.fen(),clock:{remaining:[600000,600000],lastAt:Date.now()},drawOffers:[0,0]};}else if(id==='mines'&&options.variant==='jawaker-duel-local')state=MinesDuel.create();else if(id==='solitaire'&&options.variant==='jawaker-duel-local')state=SolitaireRace.create();else state=ENGINES[g.engine].create({variant:id==='solitaire'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'solitaire'):id==='spider'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'spider'):id==='mines'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':options.variant==='jawaker-competitive'?'jawaker-competitive':'classic'):id==='snakes'?(options.variant==='jawaker-practice'?'jawaker-practice':'classic'):id,complex:id.includes('complex'),partner:id==='concan'?options.partner===true:id.includes('partner'),...(id==='concan'?{openingThreshold:options.openingThreshold??51,players:options.players??4}:{}),...(['hand','hand-saudi','banakil'].includes(id)?{players:options.players??4}:{}),...(['oono','oono-plus'].includes(id)?{players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='batak'?{roundLimit:[1,3,5,10].includes(options.roundLimit)?options.roundLimit:5}:{}),...(id==='snakes'?{players:[2,4].includes(options.players)?options.players:4,randomStarter:options.variant==='jawaker-practice'&&options.randomStarter!==false}:{}),...(id==='ludo'?{quick:options.quick===true,players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='tarneeb'?{target:[31,41,61].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:id==='egyptian'?{target:[31,41].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:['syrian','400'].includes(id)?{randomDealer:options.randomDealer!==false}:{})});active={id,key:Date.now()+'-'+Math.random().toString(36).slice(2),state,recorded:false};selection=null;hint=null;flagMode=false;paused=false;$('#dialog').close();save();openWebPage('game');}
 function getChess(){chess=new Chess();for(const move of active.state.moves||[])chess.move(move);return chess;}
 function chessClockTick(s){if(s.kind!=='chess'||s.phase!=='play')return false;const now=Date.now();s.clock??={remaining:[600000,600000],lastAt:now};const elapsed=Math.max(0,now-(s.clock.lastAt??now));s.clock.remaining[s.turn]=Math.max(0,s.clock.remaining[s.turn]-elapsed);s.clock.lastAt=now;if(s.clock.remaining[s.turn]>0)return false;const winner=1-s.turn,c=new Chess(s.fen);const pieces=c.board().flat().filter(x=>x&&x.color===(winner===0?'w':'b')&&x.type!=='k');const unable=pieces.length===0||(pieces.length===1&&['b','n'].includes(pieces[0].type))||(pieces.length===2&&pieces.every(x=>x.type==='n'));s.phase='over';s.draw=unable;s.winners=unable?[]:[winner];s.timeoutLoser=s.turn;return true;}
 function chessClockText(milliseconds){const n=Math.max(0,Math.floor(milliseconds/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
@@ -10817,7 +12761,34 @@ function chessOfferDraw(s){if(s.kind!=='chess'||s.phase!=='play'||s.turn!==0)thr
 function chessResign(s){if(s.kind!=='chess'||s.phase!=='play')throw Error('لا يمكن الاستسلام بعد نهاية الشطرنج');if(chessClockTick(s))return;s.phase='over';s.draw=false;s.winners=[1];s.resignedBy=0;return s;}
 function after(){hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true,rulingStatus:'OWNER_RULING_PENDING'}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
 function dispatch(fn){try{fn();after();}catch(e){toast(e.message||'تعذر تنفيذ الحركة');}}
-function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#dialog').open||['over','roundEnd'].includes(active.state.phase))return;const s=active.state;if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),data.profile.speed);}}
+function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#dialog').open||active.state.phase==='over')return;const s=active.state;
+ // Trix kingdoms progress without a mandatory result-dialog click. The completed
+ // contract is already persisted in history and in the top-left results panel.
+ // Keep the last result briefly visible; stop if navigation, pause or a dialog occurs.
+ if(s.kind==='trix'&&s.phase==='roundEnd'){
+  const gameKey=active.key;
+  timer=setTimeout(()=>{
+   if(page!=='game'||paused||$('#dialog').open||active?.key!==gameKey||active.state!==s||s.phase!=='roundEnd')return;
+   dispatch(()=>Trix.next(s));
+  },1600);
+  return;
+ }
+ // A 20-second ACTUAL turn deadline applies only to Game05 against the computer.
+ // When it expires the engine chooses a LEGAL fallback, never skips a trick/card.
+ // A human turn gets the full countdown; bots still move promptly.
+ if(game05TimedPhase(s)){
+  const clock=game05ClockFor(s);
+  if(s.turn===0){
+   const key=clock.key,gameKey=active.key,remaining=game05RemainingMs(s);
+   timer=setTimeout(()=>{
+    if(page!=='game'||paused||$('#dialog').open||active?.key!==gameKey||
+       active.state!==s||!game05TimedPhase(s)||game05TurnSignature(s)!==key)return;
+    dispatch(()=>Trix.bot(s));
+   },Math.max(1,remaining));
+   return;
+  }
+ }
+ if(s.phase==='roundEnd')return;if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){const delay=game05TimedPhase(s)?Math.min(data.profile.speed,game05RemainingMs(s)):data.profile.speed;timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),Math.max(1,delay));}}
 function penaltyTeamScores(s){
  return [0,1].map((team)=>`<div class="score-team penalty-team"><small>${team===0?'فريقك':'الخصم'}</small><b>${s.scores[team]+s.scores[team+2]}</b><div class="individual-scores">${[team,team+2].map(p=>`<span>${esc(name(p))} <b>${s.scores[p]}</b></span>`).join('')}</div></div>`).join('');
 }
@@ -10891,9 +12862,16 @@ function player(s,p){
  const handBadge=trixSeatHandBadge(s,p);
  const doubleTurn=s.kind==='trix'&&s.phase==='double'?
   (s.turn===p?'يدبّل الآن':((p-s.king+4)%4)<(s.doubledTurns||0)?'أنهى دوره':'بانتظار دوره'):'';
- const doubleTurnChip=doubleTurn?
+ const waitingDouble=doubleTurn==='بانتظار دوره';
+ const timedTurn=game05TimedPhase(s)&&s.turn===p;
+ const remaining=timedTurn?game05RemainingMs(s):0;
+ const timeRingAttrs=timedTurn?'data-turn-seconds="'+Math.ceil(remaining/1000)+
+  '" data-game05-turn-ring="'+p+'" style="--trix-turn-duration:'+Math.max(1,Math.ceil(remaining))+
+  'ms;--trix-turn-start:'+Math.max(1,Math.ceil(remaining/1000))+
+  '" aria-label="'+esc(name(p))+': الدور الحالي، المتبقي '+Math.ceil(remaining/1000)+' ثانية"':'';
+ const doubleTurnChip=doubleTurn&&!waitingDouble?
   '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b class="player-name${timedTurn?' trix-turn-timer-name':''}${timedTurn&&game05TurnClock?.paused?' trix-turn-timer-paused':''}" ${timeRingAttrs}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
@@ -11021,7 +12999,7 @@ function trixSequenceBoard(s){
 }
 
 function sequenceBoard(s){return `<div class="sequence-board">${C.suits.map(su=>{const b=s.board[su];return `<div class="sequence-row"><span class="${su==='H'||su==='D'?'red':''}">${C.symbol[su]}</span><div>${Array.from({length:s.kind==='sevens'&&s.scores?8:13},(_,i)=>i+(s.kind==='sevens'&&s.scores?7:2)).map(r=>`<i class="sequence-cell ${b&&r>=b.lo&&r<=b.hi?'filled':''} ${['H','D'].includes(su)?'red':''}">${b&&r>=b.lo&&r<=b.hi?C.label({r}):'·'}</i>`).join('')}</div></div>`;}).join('')}</div>`;}
-function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل':esc(name(s.turn))+' يدبّل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?'دورك، خذ راحتك':esc(name(s.turn))+' يفكّر…';}
+function phaseMessage(s){if(paused)return 'المباراة متوقفة مؤقتًا';if(s.kind==='sevens'&&s.lastAnnouncement?.announced&&s.phase==='play')return esc(name(s.lastAnnouncement.player))+' أعلن: باقي ورقة';if(s.kind==='trix'&&s.phase==='double')return s.turn===0?'دورك في التدبيل':esc(name(s.turn))+' يدبّل';if(s.phase==='collect')return esc(name(s.turn))+' أخذ اللمة';if(s.phase==='over')return 'انتهت المباراة';if(s.phase==='roundEnd')return 'انتهت الجولة';return s.turn===0?(s.variant==='trix-complex-partner'?'دورك — العداد 20 ثانية':'دورك، خذ راحتك'):esc(name(s.turn))+' يفكّر…';}
 function trixSeatDoubles(s,p){
   if(s.kind!=='trix'||(s.closedDoubling&&s.phase==='double'))return '';
   // "doubles" is the publicly revealed card-id -> declaring player mapping.
@@ -11077,7 +13055,54 @@ function lastTrickPanel(s){
   '<div class="last-trick-cards last-trick-layout-'+cards.length+'" data-last-trick-layout="'+cards.length+'">'+displayed+'</div></aside>';
 }
 
-function tableCards(s){const last=lastTrickPanel(s);return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${last}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
+/* Persistent, truthful four-kingdom result for Trix variants. Uses only
+ * completed history and the engine's rotating kingdom owner; no hidden hand
+ * or private doubling declarations can enter this panel. */
+function trixKingdomResults(s){
+ if(s?.kind!=='trix'||!Number.isInteger(s.kingdom)||s.kingdom<1||s.kingdom>4)return '';
+ const contracts=s.variant?.startsWith('kasra')?['complex','tarneeb','lasttwo','sequence']:
+  ['complex-cc','cc-partner'].includes(s.variant)?['complex']:
+  s.complex?['complex','sequence']:['king','queens','diamonds','tricks','sequence'];
+ const history=Array.isArray(s.history)?s.history:[];
+ const fmt=n=>(n>0?'+':'')+n;
+ const badges={complex:['♛','كمبلكس'],sequence:['J↗A','تركس'],king:['♥','شيخ الكبة'],queens:['Q','بنات'],diamonds:['♦','ديناري'],tricks:['♣','لطوش'],tarneeb:['♠','طرنيب'],lasttwo:['Ⅱ','آخر لمتين']};
+ const cards=Array.from({length:4},(_,i)=>{
+  const number=i+1,owner=((s.king+number-s.kingdom)%4+4)%4;
+  const current=number===s.kingdom;
+  const completed=history.slice(i*contracts.length,(i+1)*contracts.length);
+  const markers=contracts.map(contract=>{
+   const rec=completed.find(item=>item.contract===contract);
+   const done=Array.isArray(rec?.delta)&&rec.delta.length===4;
+   const playing=current&&s.contract===contract&&!done;
+   const status=done?'done':playing?'active':'pending';
+   const [symbol,label]=badges[contract]||['◆',Trix.labels[contract]||contract];
+   return '<span class="kingdom-contract-mark '+status+'" data-kingdom-contract="'+contract+
+    '" data-contract-status="'+status+'" title="'+esc(label)+'" aria-label="'+esc(label)+(done?' مكتملة':playing?' جارية':' لم تلعب')+'">'+
+    '<b class="kingdom-mark-icon">'+esc(symbol)+'</b>'+
+    '<span class="kingdom-mark-status" aria-hidden="true">'+(done?'✓':playing?'●':'○')+'</span></span>';
+  }).join('');
+  const points=completed.reduce((acc,item)=>{
+   if(Array.isArray(item.delta)&&item.delta.length===4)for(let p=0;p<4;p++)acc[p]+=item.delta[p];
+   return acc;
+  },[0,0,0,0]);
+  const total=s.partner?points[0]+points[2]:points[0];
+  return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
+   '" data-kingdom-number="'+number+'" data-kingdom-owner="'+owner+'" data-kingdom-rounds="'+completed.length+'">'+
+   '<div class="kingdom-mini-title"><span class="kingdom-mini-owner" title="'+esc(name(owner))+'">م'+number+' '+esc(name(owner))+'</span></div>'+
+   '<output class="kingdom-round-score" dir="ltr" title="مجموع هذه المملكة"><b class="kingdom-mini-total '+(total<0?'negative':total>0?'positive':'neutral')+'">'+fmt(total)+'</b></output>'+
+   '<div class="kingdom-contract-marks" role="group" aria-label="حالة طلبات المملكة">'+markers+'</div></li>';
+ }).join('');
+ return '<aside class="kingdom-results-panel kingdom-results-cards-2x2" data-trix-kingdom-results data-kingdom-contracts="'+contracts.length+
+  '" data-score-style="cards-2x2" role="group" aria-label="نتائج الممالك الأربع أعلى يسار الطاولة">'+
+  '<ol class="kingdom-result-list kingdom-card-grid">'+cards+'</ol></aside>';
+}
+function tableCards(s){
+ const last=lastTrickPanel(s),kingdom=trixKingdomResults(s);
+ const summary=kingdom?
+  '<div class="trix-summary-pair" data-trix-summary-pair data-score-layout="wide-adjacent-v2">'+kingdom+
+   (last||'<div class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمّة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></div>')+
+   '</div>':last;
+ return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${kingdom?' has-kingdom-results':''}">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${summary}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
 const pip=n=>['○','⚀','⚁','⚂','⚃','⚄','⚅'][n];
@@ -11118,8 +13143,8 @@ function spiderView(s){const timed=s.variant==='jawaker-timed-practice';
  return `<div class="spider-toolbar"><div><h2>العنكبوت · نوع واحد</h2><p>رتّب من K إلى A. اضغط بداية السلسلة ثم عمود الوجهة.</p></div><button class="primary" data-action="spider-draw" ${s.stock.length<10||s.tableau.some(p=>!p.length)||s.phase!=='play'?'disabled':''}>وزّع صفًا · ${s.stock.length/10} متبقية</button></div><div class="spider-completed" aria-label="السلاسل المكتملة">${Array.from({length:8},(_,i)=>`<span class="${i<s.completed.length?'done':''}">${i<s.completed.length?'♠':'·'}</span>`).join('')}</div><p class="spider-scroll-hint" role="note">↔ مرّر الجدول أفقيًا لرؤية الأعمدة العشرة، أو اختر الجدول ثم استخدم الأسهم من لوحة المفاتيح.</p><div class="spider-scroll" role="region" aria-label="أعمدة سوليتير العنكبوت العشرة، قابلة للتمرير أفقيًا" tabindex="0"><div class="spider-columns" dir="ltr">${s.tableau.map((pile,i)=>`<div class="sol-pile ${selection?.spider&&Spider.canMove(s,selection.from,selection.index,i)?'spider-destination':''}" style="height:${Math.max(135,(pile.length-1)*28+120)}px"><button class="empty-pile" data-spider-column="${i}" aria-label="عمود ${i+1}">↧</button>${pile.map((c,j)=>c.up?card(c,{disabled:s.phase!=='play',selected:selection?.spider&&selection.from===i&&j>=selection.index,attr:`data-spider-column="${i}" data-spider-index="${j}"`,style:`top:${j*28}px;z-index:${j+1}`}):`<div class="card-back" style="top:${j*28}px;z-index:${j+1}">♠</div>`).join('')}</div>`).join('')}</div></div><div class="sol-controls">${timed?`<span class="sol-timer" role="timer" aria-label="الوقت المتبقي">⏱ ${String(Math.floor(s.timeRemaining/60)).padStart(2,"0")}:${String(s.timeRemaining%60).padStart(2,"0")}</span><span class="sol-mode-note">تدريب محلي مدته عشر دقائق، وليس منافسة مباشرة على جواكر.</span>${s.phase==="play"?`<button class="ghost" data-action="spider-finish">إنهاء التدريب</button>`:``}`:``}<button class="ghost" data-action="spider-mode">${timed?"↶ وضع بدون توقيت":"⏱ جرّب تحدي 10 دقائق"}</button><button class="ghost" data-action="spider-undo" ${!s.undos.length||timed&&s.phase!=="play"?"disabled":""}>↶ تراجع</button><p>${s.tableau.some(p=>!p.length)&&s.stock.length?'املأ كل الأعمدة قبل توزيع صف جديد.':selection?.spider?'الأعمدة المضيئة تقبل السلسلة المختارة.':'الأعمدة الفارغة تقبل أي رتبة.'}</p><button class="ghost" data-action="clear-selection">إلغاء الاختيار</button></div>`;
 }
 
-function resultView(s){if(!['over','roundEnd'].includes(s.phase))return '';const score400=s?.kind==='individual'&&s.variant==='400'&&Array.isArray(s.scores)&&s.scores.length===4;const dual400=score400&&s.phase==='over'&&[0,1].every(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));const teamA=score400?s.scores[0]+s.scores[2]:0,teamB=score400?s.scores[1]+s.scores[3]:0;const draw400=s.variant==='400'&&s.phase==='over'&&!!s.tieBreakAfter&&s.draw===true&&s.winners?.length===4;const extra400=s.variant==='400'&&s.phase==='roundEnd'&&Number.isInteger(s.tieBreakAfter)&&[s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history?.length);const second400=extra400&&s.history.length===s.tieBreakAfter+1;const totalWinner=(dual400||s.variant==='400'&&s.tieBreakAfter&&s.phase==='over')&&teamA!==teamB&&!s.draw;let title=extra400?(second400?'استمرار التعادل — فتّة فاصلة ثانية':'تعادل مجموع الفريقين — فتّة فاصلة أولى'):s.phase==='roundEnd'?'خلصت الجولة':s.draw?'تعادل، انتهت المباراة':s.winners?.includes(0)?'مبروك، الفوز إلك!':'خلصت المباراة، نعوّضها؟';return `<section class="result-panel" role="status"><span class="result-medal">${s.phase==='over'&&!s.draw&&s.winners?.includes(0)?'♜':'◇'}</span><h2>${title}</h2>${draw400?'<p class="game400-decision-note" role="note">انتهت الفتّتان الفاصلتان وبقي مجموع الفريقين متساويًا؛ انتهت المباراة بالتعادل وفق القرار المعتمد.</p>':''}${extra400?`<p class="game400-decision-note" role="note">${second400?'استمر تعادل مجموع الفريقين بعد الفتّة الأولى؛ العبوا الفتّة الفاصلة الثانية، وبعدها يفوز الأعلى مجموعًا.':'الفريقان حققا شرط الفوز وتساوى مجموع نقاطهما؛ العبوا الفتّة الفاصلة الأولى، وإن استمر التعادل تُلعب فتّة ثانية.'}</p>`:''}${totalWinner?`<p class="game400-decision-note" role="note">تأهل الفريقان معًا؛ تم حسم الفوز بمجموع النقاط حسب القرار المعتمد: فريقك <b dir="ltr">${teamA}</b> · الفريق الآخر <b dir="ltr">${teamB}</b>.</p>`:''}${(s.scores||s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))?`<div class="result-scores">${scores(s)}</div>`:''}${s.history?.length?`<p>آخر جولة: ${s.kind==='tarneeb'?esc(name(s.history.at(-1).bidder))+' طلب '+s.history.at(-1).bid+' لمات، جمع فريقه '+s.history.at(-1).tricks[s.history.at(-1).bidder%2]+' لمات · ':''}${s.variant==='400'?`<bdi class="game400-round-delta" dir="ltr">${(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</bdi>`:(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</p>`:''}<div class="dialog-actions">${s.phase==='roundEnd'?'<button class="primary" data-action="next-round">الجولة التالية ←</button>':`<button class="primary" data-new-game="${active.id}">العب مرة ثانية</button>`}<button class="ghost" data-page="library">مكتبة الألعاب</button></div></section>`;}
-function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong><div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div><div class="table-tools"><button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
+function resultView(s){if(!['over','roundEnd'].includes(s.phase))return '';const score400=s?.kind==='individual'&&s.variant==='400'&&Array.isArray(s.scores)&&s.scores.length===4;const dual400=score400&&s.phase==='over'&&[0,1].every(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));const teamA=score400?s.scores[0]+s.scores[2]:0,teamB=score400?s.scores[1]+s.scores[3]:0;const draw400=s.variant==='400'&&s.phase==='over'&&!!s.tieBreakAfter&&s.draw===true&&s.winners?.length===4;const extra400=s.variant==='400'&&s.phase==='roundEnd'&&Number.isInteger(s.tieBreakAfter)&&[s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history?.length);const second400=extra400&&s.history.length===s.tieBreakAfter+1;const totalWinner=(dual400||s.variant==='400'&&s.tieBreakAfter&&s.phase==='over')&&teamA!==teamB&&!s.draw;let title=extra400?(second400?'استمرار التعادل — فتّة فاصلة ثانية':'تعادل مجموع الفريقين — فتّة فاصلة أولى'):s.phase==='roundEnd'?'خلصت الجولة':s.draw?'تعادل، انتهت المباراة':s.winners?.includes(0)?'مبروك، الفوز إلك!':'خلصت المباراة، نعوّضها؟';const resultOutcome=s.phase==='roundEnd'?'round':s.draw?'draw':s.winners?.includes(0)?'win':'loss';const resultEyebrow=s.phase==='roundEnd'?'حصيلة الجولة':s.draw?'نتيجة المباراة':s.winners?.includes(0)?'فوز بالمباراة':'نتيجة المباراة';return `<section class="result-panel" role="status" data-result-outcome="${resultOutcome}"><small class="result-eyebrow">${resultEyebrow}</small><span class="result-medal">${s.phase==='over'&&!s.draw&&s.winners?.includes(0)?'♜':'◇'}</span><h2>${title}</h2>${draw400?'<p class="game400-decision-note" role="note">انتهت الفتّتان الفاصلتان وبقي مجموع الفريقين متساويًا؛ انتهت المباراة بالتعادل وفق القرار المعتمد.</p>':''}${extra400?`<p class="game400-decision-note" role="note">${second400?'استمر تعادل مجموع الفريقين بعد الفتّة الأولى؛ العبوا الفتّة الفاصلة الثانية، وبعدها يفوز الأعلى مجموعًا.':'الفريقان حققا شرط الفوز وتساوى مجموع نقاطهما؛ العبوا الفتّة الفاصلة الأولى، وإن استمر التعادل تُلعب فتّة ثانية.'}</p>`:''}${totalWinner?`<p class="game400-decision-note" role="note">تأهل الفريقان معًا؛ تم حسم الفوز بمجموع النقاط حسب القرار المعتمد: فريقك <b dir="ltr">${teamA}</b> · الفريق الآخر <b dir="ltr">${teamB}</b>.</p>`:''}${(s.scores||s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))?`<div class="result-scores">${scores(s)}</div>`:''}${s.history?.length?`<p class="result-round-detail">آخر جولة: ${s.kind==='tarneeb'?esc(name(s.history.at(-1).bidder))+' طلب '+s.history.at(-1).bid+' لمات، جمع فريقه '+s.history.at(-1).tricks[s.history.at(-1).bidder%2]+' لمات · ':''}${s.variant==='400'?`<bdi class="game400-round-delta" dir="ltr">${(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</bdi>`:(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</p>`:''}<div class="dialog-actions">${s.phase==='roundEnd'?'<button class="primary" data-action="next-round">الجولة التالية ←</button>':`<button class="primary" data-new-game="${active.id}">العب مرة ثانية</button>`}<button class="ghost" data-page="library">مكتبة الألعاب</button></div></section>`;}
+function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';const toolbarScore=s.kind==='trix'?'':`<div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div>`;return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong>${toolbarScore}<div class="table-tools"><button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
 let handScroll=0,handScrollSession=null;
 function render(){
  const session=active?.key??null;
