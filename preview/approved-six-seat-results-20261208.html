@@ -7009,6 +7009,80 @@ body[data-page="game"] .trix-summary-pair .kingdom-seat-grid .kingdom-contract-m
   min-width:11px!important;min-height:11px!important;font-size:7px!important
  }
 }
+
+/* Game 01–03 only: team/individual scores are placed at the left corner. */
+body[data-page="game"] .table-area .trix-summary-pair>.approved-six-score-panel{
+ flex:0 0 min(370px,56%)!important;
+ width:min(370px,56%)!important;min-width:0!important;
+ max-width:none!important;min-height:205px!important;height:auto!important;
+ box-sizing:border-box!important;
+ padding:8px!important;border:2px solid #bb994f!important;border-radius:14px!important;
+ background:linear-gradient(145deg,#143e30,#0b3024)!important;
+ color:#fff3d2!important;box-shadow:0 3px 10px #03251d3a!important;
+ direction:rtl!important;
+}
+body[data-page="game"] .approved-six-score-panel>header{
+ text-align:center;font:bold 12px/1.4 Tahoma,Arial,sans-serif;
+ color:#ffe3a2;border-bottom:1px solid #ccae667a;
+ margin:0 0 6px!important;padding:0 0 4px!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-teams{
+ display:grid!important;grid-template-rows:repeat(2,1fr)!important;gap:7px!important;
+ height:150px!important;max-width:240px!important;margin:auto!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-team{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:2px!important;
+ background:#0b553e!important;border:1px solid #c4a766!important;border-radius:9px!important;
+ padding:5px!important;color:#fff6da!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-team small{font-size:11px!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-team strong{font-size:21px!important;line-height:1.1!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-team span{font-size:9px!important;opacity:.9!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat-grid{
+ display:grid!important;direction:ltr!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(3,minmax(0,1fr))!important;
+ gap:3px!important;min-height:169px!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:center!important;gap:2px!important;
+ min-width:0!important;min-height:51px!important;padding:2px!important;
+ background:#0c533b!important;border:1px solid #bb9d59!important;border-radius:8px!important;
+ direction:rtl!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat>small{
+ color:#fff3c7!important;font-size:10px!important;
+ max-width:100%!important;white-space:nowrap!important;
+ overflow:hidden!important;text-overflow:ellipsis!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat>strong{
+ color:#fff8d5!important;font-size:19px!important;
+ line-height:1.1!important;unicode-bidi:isolate!important;
+}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat-0{grid-column:2!important;grid-row:3!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat-1{grid-column:3!important;grid-row:2!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat-2{grid-column:2!important;grid-row:1!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-seat-3{grid-column:1!important;grid-row:2!important}
+body[data-page="game"] .approved-six-score-panel .approved-score-team-footer{
+ display:flex!important;justify-content:space-around!important;flex-wrap:wrap!important;
+ gap:4px!important;margin-top:5px!important;
+ font:bold 10px/1.3 Tahoma,sans-serif!important;color:#fff1b6!important;
+}
+@media(max-width:650px){
+ body[data-page="game"] .table-area .trix-summary-pair>.approved-six-score-panel{
+  flex-basis:57%!important;width:57%!important;min-height:185px!important;padding:5px 3px!important;
+ }
+ body[data-page="game"] .approved-six-score-panel .approved-score-seat-grid{
+  min-height:144px!important;
+ }
+ body[data-page="game"] .approved-six-score-panel .approved-score-seat{min-height:44px!important}
+ body[data-page="game"] .approved-six-score-panel .approved-score-seat>small{font-size:8px!important}
+ body[data-page="game"] .approved-six-score-panel .approved-score-seat>strong{font-size:15px!important}
+ body[data-page="game"] .approved-six-score-panel .approved-score-team-footer{font-size:8px!important}
+ body[data-page="game"] .approved-six-score-panel>header{font-size:10px!important}
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
@@ -13207,12 +13281,37 @@ function trixKingdomResults(s){
   '" data-score-style="seats-cross-4" role="group" aria-label="نتائج الممالك الأربع بترتيب مقاعد اللاعبين أعلى يسار الطاولة">'+
   '<ol class="kingdom-result-list kingdom-card-grid kingdom-seat-grid">'+cards+'</ol></aside>';
 }
+/* Games 01–03 retain original score meanings, but show the result box at the
+ * top-left of the FELT, opposite Last Trick. Team scores are never mislabeled
+ * as individual totals; for 400 both individual and team totals are shown. */
+function approvedNonTrixResults(s){
+ if(s.kind!=='tarneeb'&&!(s.kind==='individual'&&['syrian','400'].includes(s.variant)))return '';
+ const fmt=n=>(Number(n)>0?'+':'')+Number(n||0);
+ if(s.kind==='tarneeb'){
+  const cards=[0,1].map(team=>
+   '<div class="approved-score-team" data-score-team="'+team+'">'+
+   '<small>'+(team===0?'فريقك':'الفريق الآخر')+'</small>'+
+   '<strong dir="ltr" data-score-team-total="'+team+'">'+fmt(s.scores[team])+'</strong>'+
+   '<span>الأكلات '+(s.tricks?.[team]??0)+'</span></div>').join('');
+  return '<aside class="approved-six-score-panel" data-approved-score-panel="tarneeb" role="group" aria-label="نتائج الفريقين فوق يسار الطاولة">'+
+   '<header>جدول النتائج</header><div class="approved-score-teams">'+cards+'</div></aside>';
+ }
+ const members=[0,1,2,3].map(p=>
+  '<div class="approved-score-seat approved-score-seat-'+p+'" data-score-seat="'+p+'">'+
+  '<small>'+esc(name(p))+'</small>'+
+  '<strong dir="ltr" data-score-total="'+p+'">'+fmt(s.scores?.[p])+'</strong></div>').join('');
+ const teamTotals=s.variant==='400'?
+  '<div class="approved-score-team-footer" role="group" aria-label="مجموع الفريقين">'+
+  '<span>فريقك <b dir="ltr" data-400-team-total="0">'+fmt(s.scores[0]+s.scores[2])+'</b></span>'+
+  '<span>الخصم <b dir="ltr" data-400-team-total="1">'+fmt(s.scores[1]+s.scores[3])+'</b></span></div>':'';
+ return '<aside class="approved-six-score-panel" data-approved-score-panel="'+s.variant+'" role="group" aria-label="نتائج اللاعبين فوق يسار الطاولة">'+
+  '<header>جدول النتائج</header><div class="approved-score-seat-grid">'+members+'</div>'+teamTotals+'</aside>';
+}
 function tableCards(s){
- const last=lastTrickPanel(s),kingdom=trixKingdomResults(s);
- const summary=kingdom?
-  '<div class="trix-summary-pair" data-trix-summary-pair data-score-layout="wide-adjacent-v2">'+kingdom+
-   (last||'<div class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمّة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></div>')+
-   '</div>':last;
+ const last=lastTrickPanel(s),kingdom=trixKingdomResults(s),baseResults=approvedNonTrixResults(s);
+ const companion=last||'<div class="trix-empty-last-trick" role="note" aria-label="لم تكتمل آخر لمّة بعد"><strong>آخر لمّة</strong><span aria-hidden="true">◇</span></div>';
+ const summary=kingdom||baseResults?
+  '<div class="trix-summary-pair" data-trix-summary-pair data-score-layout="opposite-corners">'+(kingdom||baseResults)+companion+'</div>':last;
  return `<div class="table-area mobile-premium-table${last?' has-last-trick':''}${kingdom?' has-kingdom-results':''}">${s.kind==='tarneeb'?tarneebRoundHud(s):s.kind==='individual'&&s.variant==='syrian'?syrian41RoundHud(s):''}${summary}<div class="felt-table ${s.kind==='trix'&&s.phase==='sequence'?'wide-center':''}">${mobileOpponentFans(s)}${[0,1,2,3].map(p=>player(s,p)).join('')}<div class="table-center">${s.kind==='sevens'?(s.phase==='auction'?sevensAuction(s):sequenceBoard(s)):s.kind==='oldmaid'?oldCenter(s):trickCenter(s)}</div><div class="table-status" role="status">${phaseMessage(s)}</div></div></div>${s.kind==='oldmaid'?`<div class="hand-label">أوراقك · اختر الأزواج ثم أكد أو مرر</div><div class="hand" ${tableHandAttrs()}>${s.hands[0].map(c=>card(c,{disabled:s.turn!==0||!['old-initial','old-discard'].includes(s.phase),hint:selection?.old?.includes(c.id),attr:`data-old-card="${c.id}"`})).join('')}</div>`:hand(s)}${s.kind==='sevens'&&s.scores&&s.phase==='play'&&s.turn===0&&s.hands[0].length===2?`<button class="primary pass-button" data-action="sevens-announce" ${s.pendingAnnouncement===0?'disabled':''}>${s.pendingAnnouncement===0?'تم الإعلان':'أعلن: باقي ورقة'}</button>`:''}${['sequence','play'].includes(s.phase)&&s.turn===0&&['sevens','trix'].includes(s.kind)&&ENGINES[s.kind].legal(s,0).length===0&&(!s.trick?.length||s.phase==='sequence')?'<button class="primary pass-button" data-action="pass">باس — ما عندي ورقة متاحة</button>':''}`;}
 function sevensAuction(s){return `<div class="center-panel"><h2>${s.turn===0?'المزايدة':esc(name(s.turn))+' يختار'}</h2><p>${s.multiplier===2?'الفريق الآخر طلب دبل':'هل تريد مضاعفة الجولة؟'}</p>${s.turn===0?`<div class="bid-options"><button data-sevens-bid="pass">بس</button><button data-sevens-bid="${s.multiplier===1?'double':'triple'}">${s.multiplier===1?'دبل':'ثري'}</button></div>`:''}</div>`;}
 function oldCenter(s){if(['old-initial','old-discard'].includes(s.phase))return `<div class="center-panel"><h2>${s.turn===0?'اختار الأزواج':esc(name(s.turn))+' يراجع أوراقه'}</h2><p>يمكنك رمي الأزواج المتشابهة أو تمرير الدور.</p>${s.turn===0?'<div class="bid-options"><button data-action="old-discard">ارمِ المختار</button><button data-action="old-skip">تمرير</button></div>':''}</div>`;return `<div class="center-panel"><h2>${s.turn===0?'اسحب من اللاعب السابق: '+esc(name(s.source)):esc(name(s.turn))+' يسحب من اللاعب السابق'}</h2><p>الموزّع: ${esc(name(s.dealer))} · بداية الجولة: ${esc(name(s.startTurn))} · الأزواج المطروحة: ${(s.discard?.length||0)/2} · اللي يبقى معه شيخ الكبة يخسر الجولة</p><div class="hidden-hand">${s.hands[s.source??1].map((_,i)=>`<button class="card-back" data-old-draw="${i}" ${s.turn!==0?'disabled':''} aria-label="اسحب الورقة ${i+1}">♠</button>`).join('')}</div></div>`;}
@@ -13255,7 +13354,7 @@ function spiderView(s){const timed=s.variant==='jawaker-timed-practice';
 }
 
 function resultView(s){if(!['over','roundEnd'].includes(s.phase))return '';const score400=s?.kind==='individual'&&s.variant==='400'&&Array.isArray(s.scores)&&s.scores.length===4;const dual400=score400&&s.phase==='over'&&[0,1].every(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));const teamA=score400?s.scores[0]+s.scores[2]:0,teamB=score400?s.scores[1]+s.scores[3]:0;const draw400=s.variant==='400'&&s.phase==='over'&&!!s.tieBreakAfter&&s.draw===true&&s.winners?.length===4;const extra400=s.variant==='400'&&s.phase==='roundEnd'&&Number.isInteger(s.tieBreakAfter)&&[s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history?.length);const second400=extra400&&s.history.length===s.tieBreakAfter+1;const totalWinner=(dual400||s.variant==='400'&&s.tieBreakAfter&&s.phase==='over')&&teamA!==teamB&&!s.draw;let title=extra400?(second400?'استمرار التعادل — فتّة فاصلة ثانية':'تعادل مجموع الفريقين — فتّة فاصلة أولى'):s.phase==='roundEnd'?'خلصت الجولة':s.draw?'تعادل، انتهت المباراة':s.winners?.includes(0)?'مبروك، الفوز إلك!':'خلصت المباراة، نعوّضها؟';const resultOutcome=s.phase==='roundEnd'?'round':s.draw?'draw':s.winners?.includes(0)?'win':'loss';const resultEyebrow=s.phase==='roundEnd'?'حصيلة الجولة':s.draw?'نتيجة المباراة':s.winners?.includes(0)?'فوز بالمباراة':'نتيجة المباراة';return `<section class="result-panel" role="status" data-result-outcome="${resultOutcome}"><small class="result-eyebrow">${resultEyebrow}</small><span class="result-medal">${s.phase==='over'&&!s.draw&&s.winners?.includes(0)?'♜':'◇'}</span><h2>${title}</h2>${draw400?'<p class="game400-decision-note" role="note">انتهت الفتّتان الفاصلتان وبقي مجموع الفريقين متساويًا؛ انتهت المباراة بالتعادل وفق القرار المعتمد.</p>':''}${extra400?`<p class="game400-decision-note" role="note">${second400?'استمر تعادل مجموع الفريقين بعد الفتّة الأولى؛ العبوا الفتّة الفاصلة الثانية، وبعدها يفوز الأعلى مجموعًا.':'الفريقان حققا شرط الفوز وتساوى مجموع نقاطهما؛ العبوا الفتّة الفاصلة الأولى، وإن استمر التعادل تُلعب فتّة ثانية.'}</p>`:''}${totalWinner?`<p class="game400-decision-note" role="note">تأهل الفريقان معًا؛ تم حسم الفوز بمجموع النقاط حسب القرار المعتمد: فريقك <b dir="ltr">${teamA}</b> · الفريق الآخر <b dir="ltr">${teamB}</b>.</p>`:''}${(s.scores||s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))?`<div class="result-scores">${scores(s)}</div>`:''}${s.history?.length?`<p class="result-round-detail">آخر جولة: ${s.kind==='tarneeb'?esc(name(s.history.at(-1).bidder))+' طلب '+s.history.at(-1).bid+' لمات، جمع فريقه '+s.history.at(-1).tricks[s.history.at(-1).bidder%2]+' لمات · ':''}${s.variant==='400'?`<bdi class="game400-round-delta" dir="ltr">${(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</bdi>`:(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</p>`:''}<div class="dialog-actions">${s.phase==='roundEnd'?'<button class="primary" data-action="next-round">الجولة التالية ←</button>':`<button class="primary" data-new-game="${active.id}">العب مرة ثانية</button>`}<button class="ghost" data-page="library">مكتبة الألعاب</button></div></section>`;}
-function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';const toolbarScore=s.kind==='trix'?'':`<div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div>`;return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong>${toolbarScore}<div class="table-tools"><button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
+function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';const toolbarScore=(s.kind==='trix'||['tarneeb','syrian','400'].includes(active.id))?'':`<div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div>`;return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong>${toolbarScore}<div class="table-tools"><button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · الموزّع '+esc(name(s.dealer))+' · '+(s.bidder!==null?'طلب '+s.bid+' لمات':'المزايدة')+' · اللمات '+s.tricks[0]+' : '+s.tricks[1]+(s.trump?' · '+C.symbol[s.trump]:''):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong><small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small></div><section class="play-surface ${s.kind}">${resultView(s)}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span><span>${esc(g.subtitle)}</span>${active.id==='tarneeb'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button><span>نقاط الفوز:</span>${[31,41,61].map(n=>`<button class="ghost" data-tarneeb-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
 let handScroll=0,handScrollSession=null;
 function render(){
  const session=active?.key??null;
