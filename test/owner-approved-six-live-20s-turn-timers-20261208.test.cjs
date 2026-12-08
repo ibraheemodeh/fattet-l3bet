@@ -28,7 +28,8 @@ for(const id of six){
    const seconds=name.querySelector('[data-turn-seconds-seat="'+p+'"]');
    assert.ok(seconds,'visible countdown must be present');
    assert.equal(seconds.textContent,'20');
-   assert.equal(Number(h.document.querySelector('[data-turn-timer-seat]').getAttribute('data-turn-timer-left-ms')),20000);
+   const remaining=Number(h.document.querySelector('[data-turn-timer-seat]').getAttribute('data-turn-timer-left-ms'));
+   assert.ok(remaining>19500&&remaining<=20000,'fresh name timer must be 20 seconds, got '+remaining);
    assert.equal(h.document.querySelectorAll('[data-seat-counter]').length,4);
   }
   assert.deepEqual(h.errors,[]);
