@@ -45,6 +45,26 @@
       "repairedSourceSha": null,
       "verifiedFixCiRun": null,
       "verifiedLessonId": null
+    },
+    {
+      "id": "INC-20261208-003",
+      "severity": "P0",
+      "status": "OWNER_REPORTED_REGRESSION_UNVERIFIED_FIX",
+      "signature": "approved-six-game-timer-only-game05-implemented-in-live-html",
+      "scope": "gh-pages-approved-six-games-ui",
+      "observation": "Owner explicitly expanded 20-second legal turn countdown to games 01–06. Static inspection of pinned gh-pages/index.html shows game05TimedPhase(s) returns true only for variant trix-complex-partner; it does not demonstrate timeout behavior for the other five. Real browser testing is still required.",
+      "provenance": "OWNER_REPORT_PLUS_BASELINE_RECORDED",
+      "evidence": {
+        "referenceBlobSha": "5e60472a26b28410d22d263553dd47c4be427b39",
+        "referenceBranch": "gh-pages",
+        "referencePath": "index.html"
+      },
+      "suspectedRootCause": "The actual timer logic remains Game05-specific after the owner expanded the requirement in SH-10.",
+      "prevention": "Implement only the necessary legally correct timeout transitions in every approved variant, independently test bidding/doubling/trick/sequence, timer persistence and pause/resume, and compare with approved UI on 320/390/768/1440.",
+      "forbiddenShortcut": "Do not relabel a static countdown as a working turn timer, clone Game05 transitions into unrelated games, or announce all-six timer acceptance without browser evidence.",
+      "repairedSourceSha": null,
+      "verifiedFixCiRun": null,
+      "verifiedLessonId": null
     }
   ]
 }
