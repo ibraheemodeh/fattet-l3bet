@@ -100,6 +100,41 @@ async function run(){
    console.log('PASS '+label+' '+JSON.stringify({viewport,rect,styles}));
    await context.close();
   }
+  /* Full-engine round-trip: every legal step from deal to match end. */
+  const matchPage=await browser.newPage();
+  await matchPage.goto(htmlUrl,{waitUntil:'load',timeout:45000});
+  for(const [variant,complex,roundCount] of [
+    ['trix-complex',true,8],
+    ['trix-complex-partner',true,8],
+    ['trix',false,20]
+  ]){
+    const summary=await matchPage.evaluate(({variant,complex})=>{
+      const engine=window.Trix;
+      if(!engine)throw Error('Trix game engine not exported');
+      const game=engine.create({variant,complex,partner:variant.includes('partner')});
+      let steps=0,kingdomLog=[],previous=game.kingdom;
+      while(game.phase!=='over'&&steps++<10000){
+        if(game.phase==='roundEnd')engine.next(game);
+        else engine.bot(game);
+        if(game.kingdom!==previous){kingdomLog.push(game.kingdom);previous=game.kingdom;}
+      }
+      return {
+        phase:game.phase,rounds:game.history.length,steps,kingdom:game.kingdom,
+        kingdomsVisited:kingdomLog,
+        historyMetadata:game.history.every(h=>Number.isInteger(h.kingdom)&&Number.isInteger(h.king)&&h.contract),
+        scoresCorrect:game.scores.every((n,i)=>n===game.history.at(-1).scores[i]),
+        finalScores:game.scores
+      };
+    },{variant,complex});
+    assert.equal(summary.phase,'over',variant+': must finish the match');
+    assert.equal(summary.rounds,roundCount,variant+': required completed rounds');
+    assert.equal(summary.kingdom,4,variant+': all four kingdoms');
+    assert.deepEqual(summary.kingdomsVisited,[2,3,4],variant+': visit each kingdom');
+    assert.equal(summary.historyMetadata,true,variant+': all rounds retain their owner');
+    assert.equal(summary.scoresCorrect,true,variant+': final scores agree with result history');
+    console.log('PASS full Trix game '+variant+' '+JSON.stringify(summary));
+  }
+  await matchPage.close();
   console.log('PASS Chromium visual/layout rounds across '+checked+' viewport sizes');
  }finally {await browser.close()}
 }
