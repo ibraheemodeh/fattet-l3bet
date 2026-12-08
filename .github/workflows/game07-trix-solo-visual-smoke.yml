@@ -1,0 +1,30 @@
+name: Game07 Trix Solo Visual Smoke
+on:
+  push:
+    branches:
+      - feature/game07-trix-solo-final-uat-20261208
+    paths:
+      - '.github/workflows/game07-trix-solo-visual-smoke.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - name: Game07 focused visual/engine gate
+        run: node --test test/game07-trix-solo-ui-uat-20261208.test.cjs test/trix-complex-closed-doubling-2025-regression.test.cjs
+      - name: Upload isolated bundle for independent real-browser smoke
+        uses: actions/upload-artifact@v4
+        with:
+          name: game07-solo-visual-smoke
+          path: dist/Fattet-L3bet.html
+          retention-days: 7
