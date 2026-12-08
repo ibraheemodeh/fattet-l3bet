@@ -1,4 +1,4 @@
-name: Approved six scoreboards, contract counters and Game05 clock QA
+name: Approved six scoreboards, contract counters and six 20s turn clocks QA
 on:
   push:
     branches:
@@ -10,6 +10,7 @@ on:
       - 'src/app.js'
       - 'src/styles.css'
       - 'test/approved-six-table-score-clock-20261208.test.cjs'
+      - 'test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs'
       - '.github/workflows/approved-six-table-score-clock-20261208.yml'
   workflow_dispatch:
 permissions:
@@ -34,6 +35,7 @@ jobs:
         run: >-
           node --test
           test/approved-six-table-score-clock-20261208.test.cjs
+          test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs
           test/all-tables-trick-counters.test.cjs
           test/player-seat-counter-accessibility.test.cjs
           test/last-public-trick-cards-20261207.test.cjs
