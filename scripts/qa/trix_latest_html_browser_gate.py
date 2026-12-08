@@ -191,6 +191,28 @@ def main():
                                 s.king=0;s.turn=0;
                                 localStorage.setItem(key,JSON.stringify(store));
                             }""", KEY)
+                            # Real browser pagehide saves the in-memory match.
+                            # Apply the test fixture once, AFTER pagehide has run,
+                            # but BEFORE the next document reads localStorage.
+                            # Do not reapply on later per-phase reloads.
+                            page.add_init_script("""(() => {
+                              const mark='qa-game04-owner-sequence-fixture';
+                              if(sessionStorage.getItem(mark))return;
+                              sessionStorage.setItem(mark,'1');
+                              const key='fattet-l3bet-v1',raw=localStorage.getItem(key);
+                              if(!raw)return;
+                              const data=JSON.parse(raw),s=data.active.state;
+                              const owner=s.hands.findIndex(h=>h.some(c=>c.id==='H7'));
+                              if(owner!==0){
+                                const from=s.hands[owner].findIndex(c=>c.id==='H7');
+                                const spare=s.hands[0][0];
+                                s.hands[0][0]=s.hands[owner][from];
+                                s.hands[owner][from]=spare;
+                              }
+                              s.king=0;s.turn=0;
+                              delete data.active.turnClock;
+                              localStorage.setItem(key,JSON.stringify(data));
+                            })()""")
                             page.reload(wait_until='domcontentloaded')
                             resume_after_reload(page)
                         start = state(page)
