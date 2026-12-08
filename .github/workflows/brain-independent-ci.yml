@@ -23,6 +23,10 @@ jobs:
           node-version: '22'
       - name: Check Brain memory against owner-approved source snapshot
         run: node brain/bin/brain.cjs check
+      - name: Verify owner approval source SHA and current human signoffs (read-only)
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/owner-reference-audit.cjs
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
       - name: Validate zero-budget task registry and linked lessons
