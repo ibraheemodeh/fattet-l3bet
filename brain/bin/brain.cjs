@@ -3,6 +3,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {loadMemory,validateMemory,nextGamePlan,appendVerifiedLesson}=require('../core/brain.cjs');
 const {loadPin,validatePin}=require('../core/owner-reference-audit.cjs');
+const {loadIncidents,validateIncidents}=require('../core/incident-register.cjs');
 const memoryDir=path.resolve(__dirname,'../memory');
 function main(args=process.argv.slice(2)){
  const m=loadMemory(memoryDir),cmd=args[0]||'status';
@@ -10,9 +11,11 @@ function main(args=process.argv.slice(2)){
  if(!gate.ok)throw Error('BRAIN MEMORY FAILED:\n'+gate.errors.join('\n'));
  const ownerPin=loadPin(),pinErrors=validatePin(ownerPin);
  if(pinErrors.length)throw Error('BRAIN OWNER PIN FAILED: '+pinErrors.join('; '));
+ const incidentGate=validateIncidents(loadIncidents(),m.lessons);
+ if(!incidentGate.ok)throw Error('BRAIN INCIDENTS FAILED: '+incidentGate.errors.join('; '));
  if(cmd==='check'){console.log('PASS: '+gate.metrics.lessons+' verified lessons; owner pin next Game'+String(ownerPin.expected.nextUnapprovedGame).padStart(2,'0')+' (live source not checked). Run owner-reference-audit.cjs to verify GitHub.');return;}
  if(cmd==='status'){
-  console.log(JSON.stringify({version:m.state.brainVersion,branch:m.state.brainBranch,ownerApprovedOfflineGames:ownerPin.expected.approvedOfflineGames,nextGame:ownerPin.expected.nextUnapprovedGame,game07Status:'PENDING_OWNER_APPROVAL',ownerReferenceBlobSha:ownerPin.sourceBlobSha,ownerReferenceVerifiedLive:false,legacySnapshot:{lastClosedGame:m.state.lastOfflineClosedGame,nextGame:m.state.nextOfflineGame},verifiedLessons:gate.metrics.lessons,aiWorker:m.state.runtime.llmWorkerInstalled,githubWriter:m.state.runtime.githubWriteExecutorInstalled,alwaysOn:m.state.runtime.alwaysOnServerInstalled},null,2));return;
+  console.log(JSON.stringify({version:m.state.brainVersion,branch:m.state.brainBranch,ownerApprovedOfflineGames:ownerPin.expected.approvedOfflineGames,nextGame:ownerPin.expected.nextUnapprovedGame,game07Status:'PENDING_OWNER_APPROVAL',ownerReferenceBlobSha:ownerPin.sourceBlobSha,ownerReferenceVerifiedLive:false,legacySnapshot:{lastClosedGame:m.state.lastOfflineClosedGame,nextGame:m.state.nextOfflineGame},verifiedLessons:gate.metrics.lessons,openIncidents:incidentGate.openCount,aiWorker:m.state.runtime.llmWorkerInstalled,githubWriter:m.state.runtime.githubWriteExecutorInstalled,alwaysOn:m.state.runtime.alwaysOnServerInstalled},null,2));return;
  }
  if(cmd==='next'){
   const historic=nextGamePlan(m);
