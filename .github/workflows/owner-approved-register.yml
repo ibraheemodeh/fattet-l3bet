@@ -1,0 +1,30 @@
+name: Owner 50-game approval register guard
+on:
+  push:
+    branches:
+      - owner/approved-game-reference-20261208
+    paths:
+      - 'docs/OWNER_APPROVAL_50_GAMES.md'
+      - 'docs/OWNER_APPROVAL_50_GAMES.json'
+      - 'docs/approval-locks/**'
+      - 'test/owner-approved-register.test.cjs'
+      - '.github/workflows/owner-approved-register.yml'
+  pull_request:
+    branches:
+      - owner/approved-game-reference-20261208
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify-owner-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Guard 50 catalog entries, owner approvals and append-only snapshots
+        run: node --test test/owner-approved-register.test.cjs
