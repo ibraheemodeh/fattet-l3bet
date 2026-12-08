@@ -782,7 +782,7 @@ function trixKingdomResults(s){
   const soloPoints=solo?'<div class="kingdom-solo-scores" role="group" aria-label="نقاط جميع اللاعبين في المملكة '+number+'">'+
    points.map((v,p)=>'<span class="kingdom-solo-seat '+(p===0?'is-human':'')+
     '" data-solo-kingdom-player="'+p+'" data-solo-kingdom-score="'+v+
-    '" aria-label="'+esc(name(p))+' '+fmt(v)+'"><small>'+esc(name(p))+
+    '" aria-label="'+esc(name(p))+' '+fmt(v)+'"><small title="'+esc(name(p))+'">'+esc(name(p).slice(0,1))+
     '</small><b dir="ltr">'+fmt(v)+'</b></span>').join('')+
    '</div>':'';
   return '<li class="kingdom-result-row kingdom-mini-card '+(current?'is-current':'')+
