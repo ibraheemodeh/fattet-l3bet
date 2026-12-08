@@ -424,8 +424,9 @@ function syncApprovedTurnClock(freeze=false){
    save();
   }
  }else if(!Number.isFinite(t.startedAt)){
+  // Runtime start does not itself rewrite the persisted save.
+  // Pagehide/pause store the exact remaining time instead.
   t.startedAt=Date.now();
-  save();
  }
 }
 function approvedClockRemaining(){
