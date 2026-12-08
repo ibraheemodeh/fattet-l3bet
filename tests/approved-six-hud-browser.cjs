@@ -31,7 +31,7 @@ async function run(){
    const body=page.locator('body[data-active-game="'+g.id+'"]');
    await body.waitFor({state:'attached'});
    const score=page.locator('.game-toolbar .scoreboard');
-   const allSeats=page.locator('.felt-table > .player');
+   const allSeats=page.locator('.felt-table .player');
    assert.equal(await allSeats.count(),4,g.id+' four player seats');
    const rings=page.locator('[data-game05-turn-ring]');
    if(g.timed){
