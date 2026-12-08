@@ -11,6 +11,7 @@ on:
       - 'src/styles.css'
       - 'test/approved-six-table-score-clock-20261208.test.cjs'
       - 'test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs'
+      - 'scripts/qa/approved_six_live_timer_browser_gate.py'
       - '.github/workflows/approved-six-table-score-clock-20261208.yml'
   workflow_dispatch:
 permissions:
@@ -51,6 +52,26 @@ jobs:
           assert.doesNotMatch(html,/<script[^>]+src=/);
           console.log('Approved six audit bundle is self-contained:',process.env.GITHUB_SHA);
           NODE
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real-browser test environment
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium acceptance of all six live timers, layouts, save and timeout
+        env:
+          QA_HTML_PATH: dist/Fattet-L3bet.html
+        run: python scripts/qa/approved_six_live_timer_browser_gate.py
+      - name: Upload six-game browser screenshot evidence
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-six-browser-screenshots
+          path: qa-evidence/approved-six-timer/*.png
+          if-no-files-found: ignore
+          retention-days: 14
 
       - name: Publish isolated owner UAT HTML without touching approved homepage
         if: github.event_name == 'push'
