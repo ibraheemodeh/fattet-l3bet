@@ -30,6 +30,17 @@ Jawaker closed doubling family update: https://blog.jawaker.com/en/closed-doubli
 - [Isolated Game06 GitHub Actions #47953961467](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47953961467): **success**, with the saved self-contained HTML artifact `game06-trix-partner-offline-preview`.
 - Actual Chromium headless execution at 1440×900, 390×844, 320×720: all show 4 independent player seats, 4 kingdom cards with 5 contract markers each (20 total), one real turn ring, and zero JavaScript errors or horizontal overflow.
 
+## Final pre-owner UAT follow-up — 8 December 2026
+
+- Current focused source: **Game06 `trix-partner` only**; 5/50 accepted (01–05), Game06 still unapproved.
+- Added `test/game06-trix-partner-full-ui-human-play-20261208.test.cjs`: **three full matches with 20 deals each from real DOM player buttons**, varied kingdom requests, manual card selection for doubles, automatic bot decisions, save/reload of an unfinished match, theme changes, and exactly one final saved result per match.
+- Added selective, rule-legal bot doubling **only to Game06**, when the bot's hand suggests a defensible King of Hearts or Queen. The choices are private until all four declare. Game05 and other Trix variants retain unchanged bot strategy. Source commit `6ce6719`; targeted regression commit `c432b0e`.
+- Extended Game06 CI workflow to execute targeted Game06/Game05 regressions, **full `npm test` of all available games**, validate self-contained HTML, and upload a final preview artifact only after successful tests.
+- Completed **one 20-deal real Chromium browser match from UI controls** on the earlier Game06 source: 1,369 steps, 284 human button actions, 1,066 AI/collection actions and 19 round transitions; final phase `over`, 20 history items, saved result flag true, zero JS exceptions. The test was instrumented locally to speed computer turns, but every human action used a real DOM button. Source output is not proof that offline file-origin storage works on every user's browser. Subsequent Game06 bot-doubling change is covered separately by the latest CI tests.
+- Chromium responsive screenshots at 1440×900, 390×844 and 320×720 showed no horizontal overflow or runtime error and four kingdom cards with 20 contract markers; actual hardware testing still belongs to owner's approval.
+
+**Latest authoritative complete CI:** [Game06 Final UAT workflow runs](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game06-trix-partner-uat.yml). Check newest successful run ID and source SHA rather than relying on old screenshots before approval.
+
 ## Remaining before owner acceptance
 1. Owner play-through and visual feedback for **Game06**.
 2. Additional Chrome/Edge, game-state persistence, all five contract orderings, and random seed scenario reviews.
