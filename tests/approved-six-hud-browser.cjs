@@ -2,7 +2,7 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const {pathToFileURL}=require('node:url'),{chromium}=require('playwright-core');
 const file=path.resolve(__dirname,'../preview/approved-six-seat-results-20261208.html');
-const url=pathToFileURL(file).href;
+const url=process.env.PREVIEW_URL||pathToFileURL(file).href;
 const chrome=['/usr/bin/google-chrome','/usr/bin/google-chrome-stable','/usr/bin/chromium'].find(fs.existsSync);
 assert.ok(chrome,'Chrome not found');
 const games=[
