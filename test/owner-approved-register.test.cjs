@@ -8,7 +8,7 @@ const root=path.resolve(__dirname,'../..');
 const read=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const md=fs.readFileSync(path.join(root,'docs/OWNER_APPROVAL_50_GAMES.md'),'utf8');
 const register=read('docs/OWNER_APPROVAL_50_GAMES.json');
-const locks=fs.readdirSync(path.join(root,'docs/approval-locks')).filter(n=>/^\\d{4}\\.json$/.test(n)).sort();
+const locks=fs.readdirSync(path.join(root,'docs/approval-locks')).filter(n=>/^\d{4}\.json$/.test(n)).sort();
 const snaps=locks.map(p=>read('docs/approval-locks/'+p));
 const current=snaps.at(-1);
 const latestApproved=register.games.filter(g=>g.ownerApproval.locked).map(g=>({
