@@ -118,7 +118,7 @@ function pageFromHash(){
  const id=globalThis.location?.hash.slice(1);
  return id==='game'?(data.active?'game':'home'):webPages.some(([name])=>name===id)?id:'home';
 }
-let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,chess=null,flagMode=false,paused=false;
+let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,turnTimer=null,chess=null,flagMode=false,paused=false;
 function openWebPage(id,{updateHistory=true}={}){
  page=id;
  if(id==='game')paused=false;
@@ -140,7 +140,7 @@ function save(){try{data.active=active;localStorage.setItem(KEY,JSON.stringify(d
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function sound(){if(!data.profile.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;sound.ctx??=new AC();const o=sound.ctx.createOscillator(),g=sound.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(500,sound.ctx.currentTime);g.gain.setValueAtTime(.025,sound.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.ctx.currentTime+.07);o.connect(g);g.connect(sound.ctx.destination);o.start();o.stop(sound.ctx.currentTime+.075);}catch{}}
 function dialog(title,body){
- clearTimeout(timer);
+ clearTimeout(timer);clearTimeout(turnTimer);syncApprovedTurnClock(true);
  const d=$('#dialog');
  d.setAttribute?.('aria-labelledby','dialog-title');
  d.innerHTML=`<div class="dialog-head"><h2 id="dialog-title">${esc(title)}</h2><button class="icon-button" data-action="close-dialog" aria-label="إغلاق">×</button></div><div class="dialog-content">${body}</div>`;
@@ -383,7 +383,7 @@ function roadmap(){
   </div>`;
 }
 function start(id){const g=Catalog.find(g=>g.id===id);if(!g)return;if(!g.engine){dialog(g.name,`<p>${esc(g.rules)}</p><p class="muted">رقم ${g.index} من ٥٠ في خطة المشروع.</p><button class="primary" data-action="close-dialog">تمام</button>`);return;}if(active&&active.state.phase!=='over'&&active.id===id){resumeGame();return;}if(active&&active.state.phase!=='over'){dialog('تبدأ طاولة جديدة؟',`<p>عندك مباراة ${esc(game().name)} محفوظة. بدء مباراة أخرى يستبدل حفظها.</p><div class="dialog-actions"><button class="primary" data-new-game="${id}">ابدأ الجديدة</button><button class="ghost" data-action="resume">كمّل المحفوظة</button></div>`);return;}createGame(id);}
-function createGame(id,options={}){const g=Catalog.find(g=>g.id===id);if(!g?.engine)return;clearTimeout(timer);let state;if(g.engine==='chess'){chess=new Chess();state={kind:'chess',phase:'play',turn:0,moves:[],fen:chess.fen(),clock:{remaining:[600000,600000],lastAt:Date.now()},drawOffers:[0,0]};}else if(id==='mines'&&options.variant==='jawaker-duel-local')state=MinesDuel.create();else if(id==='solitaire'&&options.variant==='jawaker-duel-local')state=SolitaireRace.create();else state=ENGINES[g.engine].create({variant:id==='solitaire'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'solitaire'):id==='spider'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'spider'):id==='mines'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':options.variant==='jawaker-competitive'?'jawaker-competitive':'classic'):id==='snakes'?(options.variant==='jawaker-practice'?'jawaker-practice':'classic'):id,complex:id.includes('complex'),partner:id==='concan'?options.partner===true:id.includes('partner'),...(id==='concan'?{openingThreshold:options.openingThreshold??51,players:options.players??4}:{}),...(['hand','hand-saudi','banakil'].includes(id)?{players:options.players??4}:{}),...(['oono','oono-plus'].includes(id)?{players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='batak'?{roundLimit:[1,3,5,10].includes(options.roundLimit)?options.roundLimit:5}:{}),...(id==='snakes'?{players:[2,4].includes(options.players)?options.players:4,randomStarter:options.variant==='jawaker-practice'&&options.randomStarter!==false}:{}),...(id==='ludo'?{quick:options.quick===true,players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='tarneeb'?{target:[31,41,61].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:id==='egyptian'?{target:[31,41].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:['syrian','400'].includes(id)?{randomDealer:options.randomDealer!==false}:{})});active={id,key:Date.now()+'-'+Math.random().toString(36).slice(2),state,recorded:false};selection=null;hint=null;flagMode=false;paused=false;$('#dialog').close();save();openWebPage('game');}
+function createGame(id,options={}){const g=Catalog.find(g=>g.id===id);if(!g?.engine)return;clearTimeout(timer);clearTimeout(turnTimer);let state;if(g.engine==='chess'){chess=new Chess();state={kind:'chess',phase:'play',turn:0,moves:[],fen:chess.fen(),clock:{remaining:[600000,600000],lastAt:Date.now()},drawOffers:[0,0]};}else if(id==='mines'&&options.variant==='jawaker-duel-local')state=MinesDuel.create();else if(id==='solitaire'&&options.variant==='jawaker-duel-local')state=SolitaireRace.create();else state=ENGINES[g.engine].create({variant:id==='solitaire'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'solitaire'):id==='spider'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':'spider'):id==='mines'?(options.variant==='jawaker-timed-practice'?'jawaker-timed-practice':options.variant==='jawaker-competitive'?'jawaker-competitive':'classic'):id==='snakes'?(options.variant==='jawaker-practice'?'jawaker-practice':'classic'):id,complex:id.includes('complex'),partner:id==='concan'?options.partner===true:id.includes('partner'),...(id==='concan'?{openingThreshold:options.openingThreshold??51,players:options.players??4}:{}),...(['hand','hand-saudi','banakil'].includes(id)?{players:options.players??4}:{}),...(['oono','oono-plus'].includes(id)?{players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='batak'?{roundLimit:[1,3,5,10].includes(options.roundLimit)?options.roundLimit:5}:{}),...(id==='snakes'?{players:[2,4].includes(options.players)?options.players:4,randomStarter:options.variant==='jawaker-practice'&&options.randomStarter!==false}:{}),...(id==='ludo'?{quick:options.quick===true,players:[2,3,4].includes(options.players)?options.players:4}:{}),...(id==='tarneeb'?{target:[31,41,61].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:id==='egyptian'?{target:[31,41].includes(options.target)?options.target:31,randomDealer:options.randomDealer!==false}:['syrian','400'].includes(id)?{randomDealer:options.randomDealer!==false}:{})});active={id,key:Date.now()+'-'+Math.random().toString(36).slice(2),state,recorded:false};selection=null;hint=null;flagMode=false;paused=false;$('#dialog').close();save();openWebPage('game');}
 function getChess(){chess=new Chess();for(const move of active.state.moves||[])chess.move(move);return chess;}
 function chessClockTick(s){if(s.kind!=='chess'||s.phase!=='play')return false;const now=Date.now();s.clock??={remaining:[600000,600000],lastAt:now};const elapsed=Math.max(0,now-(s.clock.lastAt??now));s.clock.remaining[s.turn]=Math.max(0,s.clock.remaining[s.turn]-elapsed);s.clock.lastAt=now;if(s.clock.remaining[s.turn]>0)return false;const winner=1-s.turn,c=new Chess(s.fen);const pieces=c.board().flat().filter(x=>x&&x.color===(winner===0?'w':'b')&&x.type!=='k');const unable=pieces.length===0||(pieces.length===1&&['b','n'].includes(pieces[0].type))||(pieces.length===2&&pieces.every(x=>x.type==='n'));s.phase='over';s.draw=unable;s.winners=unable?[]:[winner];s.timeoutLoser=s.turn;return true;}
 function chessClockText(milliseconds){const n=Math.max(0,Math.floor(milliseconds/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
@@ -391,7 +391,60 @@ function chessOfferDraw(s){if(s.kind!=='chess'||s.phase!=='play'||s.turn!==0)thr
 function chessResign(s){if(s.kind!=='chess'||s.phase!=='play')throw Error('لا يمكن الاستسلام بعد نهاية الشطرنج');if(chessClockTick(s))return;s.phase='over';s.draw=false;s.winners=[1];s.resignedBy=0;return s;}
 function after(){hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true,rulingStatus:'OWNER_RULING_PENDING'}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
 function dispatch(fn){try{fn();after();}catch(e){toast(e.message||'تعذر تنفيذ الحركة');}}
-function schedule(){clearTimeout(timer);if(page!=='game'||!active||paused||$('#dialog').open||['over','roundEnd'].includes(active.state.phase))return;const s=active.state;if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),data.profile.speed);}}
+
+/* Owner-approved turn clock applies only to Game05 Trix Complex Partner. */
+function approvedClockApplies(s=active?.state){
+ return active?.id==='trix-complex-partner'&&s?.kind==='trix'&&
+  !['collect','roundEnd','over'].includes(s.phase);
+}
+function approvedClockSignature(s){
+ return [s.kingdom,s.round,s.phase,s.turn,s.contract,s.taken,s.trick?.length,
+  s.finished?.length,s.doubledTurns,s.remaining?.length,s.hands?.map(h=>h.length).join(',')].join('|');
+}
+function syncApprovedTurnClock(freeze=false){
+ if(!approvedClockApplies())return;
+ const sig=approvedClockSignature(active.state);
+ if(!active.turnClock||active.turnClock.signature!==sig)
+  active.turnClock={signature:sig,remainingMs:20000,startedAt:null};
+ const t=active.turnClock;
+ if(freeze){
+  if(Number.isFinite(t.startedAt)){
+   t.remainingMs=Math.max(0,t.remainingMs-Math.max(0,Date.now()-t.startedAt));
+   t.startedAt=null;
+  }
+ }else if(!Number.isFinite(t.startedAt))t.startedAt=Date.now();
+}
+function approvedClockRemaining(){
+ const t=active?.turnClock;
+ return t?Math.max(0,t.remainingMs-
+  (Number.isFinite(t.startedAt)?Math.max(0,Date.now()-t.startedAt):0)):20000;
+}
+function approvedTurnRing(s,p){
+ if(!approvedClockApplies(s)||s.turn!==p)return '';
+ const left=approvedClockRemaining(),offset=100-100*left/20000;
+ return '<svg class="approved-turn-ring" viewBox="0 0 100 40" preserveAspectRatio="none" role="timer" aria-label="الوقت المتبقي للدور: '+
+  Math.ceil(left/1000)+' ثانية" data-turn-timer-seat="'+p+'" data-turn-timer-left-ms="'+Math.ceil(left)+'">'+
+  '<rect class="approved-turn-track" x="2" y="2" width="96" height="36" rx="18" pathLength="100"></rect>'+
+  '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18" pathLength="100" style="stroke-dashoffset:'+
+  offset.toFixed(2)+';animation-duration:'+Math.ceil(left)+'ms"></rect></svg>';
+}
+
+function schedule(){
+ clearTimeout(timer);clearTimeout(turnTimer);
+ if(!active)return;
+ const s=active.state;
+ if(page!=='game'||paused||$('#dialog').open){syncApprovedTurnClock(true);return;}
+ if(s.phase==='roundEnd'&&s.kind==='trix'&&['trix-complex','trix-complex-partner','trix-partner'].includes(active.id)){
+  timer=setTimeout(()=>{if(active?.state===s&&s.phase==='roundEnd')dispatch(()=>Trix.next(s));},1800);return;
+ }
+ if(['over','roundEnd'].includes(s.phase))return;
+ if(approvedClockApplies(s)){
+  syncApprovedTurnClock();
+  turnTimer=setTimeout(()=>{
+   if(active?.state!==s||page!=='game'||paused||$('#dialog').open||!approvedClockApplies(s))return;
+   if(approvedClockRemaining()<=0)dispatch(()=>Trix.bot(s));else render();
+  },Math.ceil(approvedClockRemaining()));
+ }if(s.kind==='spider'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Spider.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{SolitaireRace.tick(s);if(s.phase==='play')SolitaireRace.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='solitaire'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Solitaire.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-duel-local'){timer=setTimeout(()=>{MinesDuel.tick(s);if(s.phase==='play')MinesDuel.bot(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.kind==='mines'&&s.variant==='jawaker-timed-practice'){timer=setTimeout(()=>{Mines.tick(s);if(s.phase==='over'&&!active.recorded)after();else{save();render();}},1000);return;}if(s.phase==='collect'){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].collect(s)),Math.max(1000,data.profile.speed));return;}if(s.kind==='chess'){if(chessClockTick(s)){after();return;}if(s.turn===1){timer=setTimeout(()=>dispatch(chessBot),data.profile.speed);return;}timer=setTimeout(()=>{if(chessClockTick(s))after();else{save();render();}},1000);return;}if(s.turn!==0&&ENGINES[s.kind]?.bot){timer=setTimeout(()=>dispatch(()=>ENGINES[s.kind].bot(s)),data.profile.speed);}}
 function penaltyTeamScores(s){
  return [0,1].map((team)=>`<div class="score-team penalty-team"><small>${team===0?'فريقك':'الخصم'}</small><b>${s.scores[team]+s.scores[team+2]}</b><div class="individual-scores">${[team,team+2].map(p=>`<span>${esc(name(p))} <b>${s.scores[p]}</b></span>`).join('')}</div></div>`).join('');
 }
@@ -704,7 +757,8 @@ function render(){
   const oldHand=$('[data-table-hand]');
   if(Number.isFinite(oldHand?.scrollLeft))handScroll=oldHand.scrollLeft;
  }
- clearTimeout(timer);
+ clearTimeout(timer);clearTimeout(turnTimer);
+ syncApprovedTurnClock(page!=='game'||paused||!!$('#dialog')?.open);
  try{
   shell(page==='home'?home():page==='library'?library():page==='records'?records():page==='settings'?settings():page==='roadmap'?roadmap():gameView());
   const hand=$('[data-table-hand]');
