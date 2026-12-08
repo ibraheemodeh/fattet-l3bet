@@ -7,13 +7,14 @@
     {
       "id": "GAME-002",
       "area": "games",
-      "title": "Verify game 02 rules and documented Jawaker differences",
+      "title": "Audit Game07 solo Trix rules and owner-accepted interface before visual signoff",
       "priority": "P1",
       "status": "todo",
       "dependsOn": [],
       "lessonIds": [
-        "BL-001",
-        "BL-009"
+        "BL-021",
+        "BL-007",
+        "BL-006"
       ],
       "blocker": null,
       "evidence": null
@@ -21,7 +22,7 @@
     {
       "id": "GAME-003",
       "area": "games",
-      "title": "Test full game 02 matches against computer offline",
+      "title": "Run complete Game07 offline computer matches, persistence and legal turns",
       "priority": "P1",
       "status": "todo",
       "dependsOn": [
@@ -29,7 +30,8 @@
       ],
       "lessonIds": [
         "BL-003",
-        "BL-005"
+        "BL-005",
+        "BL-013"
       ],
       "blocker": null,
       "evidence": null
@@ -37,12 +39,13 @@
     {
       "id": "GAME-004",
       "area": "games",
-      "title": "Check both table themes on desktop and mobile breakpoints",
+      "title": "Check both themes for approved games 01-06 on 320 390 768 1440 layouts",
       "priority": "P1",
       "status": "todo",
       "dependsOn": [],
       "lessonIds": [
-        "BL-007"
+        "BL-007",
+        "BL-013"
       ],
       "blocker": null,
       "evidence": null
@@ -50,15 +53,15 @@
     {
       "id": "GAME-005",
       "area": "games",
-      "title": "Review game 03 rules after current game validation",
+      "title": "Prepare Game08 Hand rules after explicit owner approval of Game07",
       "priority": "P2",
       "status": "todo",
       "dependsOn": [
         "GAME-003"
       ],
       "lessonIds": [
-        "BL-002",
-        "BL-006"
+        "BL-021",
+        "BL-002"
       ],
       "blocker": null,
       "evidence": null
@@ -66,15 +69,14 @@
     {
       "id": "GAME-006",
       "area": "games",
-      "title": "Verify elegant player trick counters and bid indicators",
-      "priority": "P2",
+      "title": "Verify legal 20-second turn clocks for games 01-06 and approved result panels",
+      "priority": "P0",
       "status": "todo",
-      "dependsOn": [
-        "GAME-003",
-        "GAME-004"
-      ],
+      "dependsOn": [],
       "lessonIds": [
-        "BL-007"
+        "BL-007",
+        "BL-013",
+        "BL-021"
       ],
       "blocker": null,
       "evidence": null
@@ -82,12 +84,13 @@
     {
       "id": "BRIAN-008",
       "area": "brain",
-      "title": "Build the zero-cost evidence-backed task planning core",
+      "title": "Keep pinned owner approvals, open incidents and proven regression lessons current",
       "priority": "P1",
       "status": "in_progress",
       "dependsOn": [],
       "lessonIds": [
-        "BL-008"
+        "BL-008",
+        "BL-021"
       ],
       "blocker": null,
       "evidence": null
@@ -95,14 +98,15 @@
     {
       "id": "BRIAN-009",
       "area": "brain",
-      "title": "Produce owner summaries from validated task registry data",
+      "title": "Generate owner-ready reports with exact repaired source SHA and CI results",
       "priority": "P2",
       "status": "todo",
       "dependsOn": [
         "BRIAN-008"
       ],
       "lessonIds": [
-        "BL-006"
+        "BL-006",
+        "BL-021"
       ],
       "blocker": null,
       "evidence": null
@@ -110,15 +114,15 @@
     {
       "id": "BRIAN-010",
       "area": "brain",
-      "title": "Add search and recall across verified historical lessons",
+      "title": "Retrieve proven lessons before changes and prevent prior regression patterns",
       "priority": "P2",
       "status": "todo",
       "dependsOn": [
         "BRIAN-008"
       ],
       "lessonIds": [
-        "BL-008",
-        "BL-009"
+        "BL-007",
+        "BL-021"
       ],
       "blocker": null,
       "evidence": null
@@ -139,14 +143,15 @@
     {
       "id": "BRIAN-012",
       "area": "brain",
-      "title": "Create a read-only task dashboard for project oversight",
+      "title": "Show owner approvals, incidents and pinned CI evidence in read-only dashboard",
       "priority": "P3",
       "status": "todo",
       "dependsOn": [
         "BRIAN-009"
       ],
       "lessonIds": [
-        "BL-008"
+        "BL-008",
+        "BL-021"
       ],
       "blocker": null,
       "evidence": null
