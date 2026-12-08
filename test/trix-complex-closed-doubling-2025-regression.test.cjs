@@ -29,13 +29,32 @@ test('closed declarations persist through JSON reload without early reveal',()=>
  }
  assert.deepEqual(s.doubles,expected);
 });
-test('legacy ordinary Trix doubling still keeps existing immediate declaration semantics',()=>{
+test('Game07 ordinary Trix now defaults to official closed doubling until all four declare',()=>{
  const s=Trix.create({variant:'trix',rand:()=>0.5});
  Trix.choose(s,s.king,'queens');
- const p=s.turn,ids=Trix.eligible(s,p).map(c=>c.id);
- Trix.double(s,p,ids);
- for(const id of ids)assert.equal(s.doubles[id],p);
- assert.equal(s.closedDoubling,false);
+ assert.equal(s.closedDoubling,true);
+ const expected={};
+ for(let n=0;n<4;n++){
+  const p=s.turn,ids=Trix.eligible(s,p).map(c=>c.id);
+  for(const id of ids)expected[id]=p;
+  Trix.double(s,p,ids);
+  if(n<3){
+   assert.equal(s.phase,'double');
+   assert.deepEqual(s.doubles,{});
+  }
+ }
+ assert.equal(s.phase,'play');
+ assert.deepEqual(s.pendingDoubles,{});
+ assert.deepEqual(s.doubles,expected);
+});
+test('Game07 old saved explicitly open-doubling matches retain their recorded reveal rule',()=>{
+ const old=Trix.create({variant:'trix',closedDoubling:false,rand:()=>0.5});
+ Trix.choose(old,old.king,'queens');
+ assert.equal(old.closedDoubling,false);
+ const p=old.turn,ids=Trix.eligible(old,p).map(c=>c.id);
+ Trix.double(old,p,ids);
+ for(const id of ids)assert.equal(old.doubles[id],p);
+ assert.deepEqual(old.pendingDoubles,{});
 });
 
 test('closed doubling: invalid declaration cannot mutate sealed decisions',()=>{
