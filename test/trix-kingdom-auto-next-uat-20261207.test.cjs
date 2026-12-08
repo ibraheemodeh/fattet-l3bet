@@ -255,3 +255,58 @@ test('Game05: pausing freezes the deadline; resuming allows legal timeout; other
  assert.equal(other.document.querySelectorAll('[data-game05-turn-ring]').length,0,'timer is intentionally limited to Game05');
  assert.deepEqual(other.errors,[]);
 });
+
+
+test('Game05: a saved 20-second deadline survives browser reload instead of granting another 20 seconds',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ const before=h.eval('game05TurnClock.deadline');
+ const key=h.eval('game05TurnClock.key');
+ const stored=JSON.parse(h.storage.get('fattet-l3bet-v1')).active.game05TurnClock;
+ assert.equal(stored.deadline,before);
+ assert.equal(stored.key,key);
+ const restored=harness(h.storage);
+ restored.click('[data-action="resume"]');
+ assert.equal(restored.eval('game05TurnClock.deadline'),before,'resume keeps initial absolute deadline');
+ assert.equal(restored.eval('game05TurnClock.key'),key);
+ assert.equal(restored.document.querySelectorAll('[data-game05-turn-ring]').length,1);
+ assert.deepEqual(restored.errors,[]);
+});
+
+test('Game05: reopening a paused saved match resumes the remaining time, not an expired wall-clock deadline',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ h.click('[data-action="pause"]');
+ const frozen=JSON.parse(h.storage.get('fattet-l3bet-v1')).active.game05TurnClock;
+ assert.equal(frozen.paused,true);
+ const restored=harness(h.storage);
+ restored.click('[data-action="resume"]');
+ assert.equal(restored.eval('game05TurnClock.paused'),false);
+ assert.ok(restored.eval('game05TurnClock.deadline-Date.now()')<=frozen.remaining);
+ assert.ok(restored.eval('game05TurnClock.deadline-Date.now()')>=frozen.remaining-250);
+ assert.deepEqual(restored.errors,[]);
+});
+
+test('Game05: expiring during browser closure triggers one legal move at resume without renewing the clock',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ h.eval("game05TurnClock.deadline=Date.now()-1;persistGame05Clock()");
+ const restored=harness(h.storage);
+ restored.click('[data-action="resume"]');
+ assert.equal(restored.state().phase,'contract');
+ assert.ok(restored.tick(),'expired saved clock must schedule immediate turn fallback');
+ assert.equal(restored.state().phase,'double');
+ assert.equal(restored.state().contract,'complex');
+ assert.deepEqual(restored.errors,[]);
+});
+
+test('Game05: stale deadline from previous phase is never applied to a fresh turn',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ const key=h.eval('game05TurnClock.key');
+ h.eval("active.state.phase='double';active.state.contract='complex';active.state.turn=0;render()");
+ assert.notEqual(h.eval('game05TurnClock.key'),key);
+ assert.equal(h.eval('game05TurnClock.remaining'),20000);
+ assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).active.game05TurnClock.key,h.eval('game05TurnClock.key'));
+ assert.deepEqual(h.errors,[]);
+});
