@@ -402,7 +402,7 @@ function approvedClockApplies(s=active?.state){
  if(s.kind==='tarneeb')return ['bid','trump','play'].includes(s.phase);
  if(s.kind==='individual')return ['bid','play'].includes(s.phase)&&s.variant===active.id;
  if(s.kind==='trix')return ['contract','double','trump','play','sequence'].includes(s.phase)&&s.variant===active.id;
- if(['chess','solitaire','spider','mines'].includes(s.kind))return s.phase==='play';
+ if(['chess','solitaire','spider','mines','basra','snakes'].includes(s.kind))return s.phase==='play';
  return Number.isInteger(s.turn)&&typeof ENGINES[s.kind]?.bot==='function';
 }
 function approvedClockSignature(s){

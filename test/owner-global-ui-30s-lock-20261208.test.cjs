@@ -29,7 +29,7 @@ test('owner approval lock: 30 seconds in all real active phases, no 20s carry-ov
   assert.equal(h.eval('active.turnClock.durationMs'),30000,game);
   assert.ok(h.eval('approvedClockRemaining()')<=30000,game);
   assert.ok(h.eval('approvedClockRemaining()')>29000,game);
-  if(['chess','solitaire','spider','mines'].includes(h.state().kind))
+  if(['chess','solitaire','spider','mines','basra','snakes'].includes(h.state().kind))
    assert.ok(h.document.querySelector('[data-turn-seconds-seat="0"]'),game+' missing solo clock');
   else
    assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,1,game);
