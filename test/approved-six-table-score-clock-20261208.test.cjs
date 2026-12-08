@@ -35,8 +35,12 @@ for(const id of six){
    assert.match(h.document.querySelector('[data-seat-counter]').textContent,/أكلات/);
    if(id==='400')assert.equal(panel.querySelectorAll('[data-400-team-total]').length,2);
   }
-  assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,id==='trix-complex-partner'?1:0,
-   'the 20s timer is owner-approved for Game05 only');
+  assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,1,
+   'each of the six owner-approved games requires a 20-second timer around the active seat');
+  const liveRing=h.document.querySelector('[data-turn-timer-seat]');
+  assert.equal(Number(liveRing.getAttribute('data-turn-timer-seat')),h.state().turn);
+  assert.ok(liveRing.closest('.approved-timed-name'));
+  assert.match(liveRing.closest('.approved-timed-name').textContent,/20/);
   h.eval("active.state.lastTrick="+JSON.stringify(lastTrick)+";active.state.lastTrickWinner=2;render()");
   const box=h.document.querySelector('[data-last-trick-panel]');
   assert.ok(box,'previous trick box missing');
@@ -45,7 +49,7 @@ for(const id of six){
   assert.deepEqual(h.errors,[]);
  });
 }
-test('Game05 20-second ring is attached only to active player and persists during pause',()=>{
+test('Game05 20-second ring is attached to active player and persists during pause',()=>{
  const h=harness();
  h.eval("createGame('trix-complex-partner');active.state.turn=0;render()");
  const ring=h.document.querySelector('[data-turn-timer-seat]');
