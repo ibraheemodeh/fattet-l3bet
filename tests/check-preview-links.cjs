@@ -36,6 +36,27 @@ async function main(){
     console.log(JSON.stringify({candidate:label,url,error:String(error).slice(0,400)}));
    }finally{await page.close()}
   }
+  const restored='https://ibraheemodeh.github.io/fattet-l3bet/preview/trix-kingdom-score-crowns-20261208.html?restored=20261208';
+  const page=await browser.newPage({viewport:{width:1440,height:900},deviceScaleFactor:1});
+  await page.goto(restored,{waitUntil:'domcontentloaded',timeout:30000});
+  await page.locator('[data-page="library"]').first().click();
+  await page.locator('[data-launch="trix-complex-partner"]').first().click();
+  await page.locator('.kingdom-results-panel').first().waitFor({state:'visible',timeout:15000});
+  const info=await page.evaluate(()=>({
+    title:document.title,
+    tableCount:document.querySelectorAll('.kingdom-results-panel').length,
+    cards:document.querySelectorAll('.kingdom-result-row').length,
+    comparison:!!document.querySelector('.trix-summary-pair'),
+    tokens:document.querySelector('.kingdom-results-panel')?.innerText.slice(0,300)
+  }));
+  console.log('RESTORED_TABLE='+JSON.stringify(info));
+  const table=await page.locator('.kingdom-results-panel').first().screenshot({animations:'disabled'});
+  const summary=await page.locator('.trix-summary-pair').first().screenshot({animations:'disabled'});
+  const full=await page.screenshot({animations:'disabled'});
+  console.log('RESTORED_TABLE_IMAGE='+table.toString('base64'));
+  console.log('RESTORED_PAIR_IMAGE='+summary.toString('base64'));
+  console.log('RESTORED_SCREEN_IMAGE='+full.toString('base64'));
+  await page.close();
  }finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exit(1)});
