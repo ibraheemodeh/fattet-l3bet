@@ -83,3 +83,24 @@ test('Game06 pause/resume and browser reload preserve original turn deadline',()
  assert.equal(restored.document.querySelectorAll('[data-game05-turn-ring]').length,1);
  assert.deepEqual(h.errors,[]);assert.deepEqual(restored.errors,[]);
 });
+
+
+test('Game06 rules dialog freezes 20s clock and closing it restores both the ring and the legal timer',()=>{
+ const h=start();
+ h.eval("active.state.king=0;active.state.turn=0;active.state.phase='contract';render()");
+ const before=h.eval('game05TurnClock.key');
+ assert.equal(h.document.querySelectorAll('.trix-turn-timer-name').length,1);
+ h.click('[data-action="rules"]');
+ assert.equal(h.document.querySelector('#dialog').open,true);
+ assert.equal(h.eval('game05TurnClock.paused'),true);
+ assert.equal(h.tick(),false,'no live game turn may run behind the open modal');
+ h.click('[data-action="close-dialog"]');
+ assert.equal(h.document.querySelector('#dialog').open,false);
+ assert.equal(h.eval('game05TurnClock.paused'),false);
+ assert.equal(h.eval('game05TurnClock.key'),before);
+ assert.equal(h.document.querySelectorAll('.trix-turn-timer-name:not(.trix-turn-timer-paused)').length,1,
+  'the visible glowing ring must resume, not remain frozen after the dialog closes');
+ assert.ok(h.tick());
+ assert.equal(h.state().phase,'double');
+ assert.deepEqual(h.errors,[]);
+});
