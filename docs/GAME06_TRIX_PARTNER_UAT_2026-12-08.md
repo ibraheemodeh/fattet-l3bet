@@ -41,6 +41,21 @@ Jawaker closed doubling family update: https://blog.jawaker.com/en/closed-doubli
 
 **Latest authoritative complete CI:** [Game06 Final UAT workflow runs](https://github.com/ibraheemodeh/fattet-l3bet/actions/workflows/game06-trix-partner-uat.yml). Check newest successful run ID and source SHA rather than relying on old screenshots before approval.
 
+## Final Game06 owner-review candidate — 8 December 2026
+
+**Candidate is technically ready for the owner's gameplay acceptance, but is NOT yet owner-approved.** The fifth game remains approved; Game06 is next.
+
+- Exact tested source (excluding doc-only additions): `4c76fba81972fac17c0c0f3ff9f97778aee30edf`.
+- [Final GitHub Actions run #47988804356](https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/47988804356) **SUCCESS**:
+  - **39/39 focused Game06/Game05 rule+UI tests passed**, including 3 complete 20-contract DOM matches, secret doubles, saved state, timer, theme and modal resume;
+  - **1,680/1,680 whole-project tests passed**;
+  - **22/22 independent offline HTML checks passed**;
+  - the self-contained HTML artifact `game06-trix-partner-offline-preview` was uploaded after all checks.
+- Verified final CI HTML in headless Chromium at 1440×900, 390×844, 320×720: **4 players, 4 kingdom cards, 20 contract icons, 1 live active clock, zero page errors, zero horizontal overflow**. On mobile, the rules modal test confirmed the 20s ring resumes visually and logically after it closes.
+- The owner-review standalone HTML is built from the exact GitHub artifact with a **single packaging-only change to default-open `trix-partner`**. It is playable without network access via Chrome/Edge; packaged ZIP includes Arabic instructions.
+- The full 20-deal human-button match in an earlier Game06 browser build completed and recorded a result. The later two source refinements (Game06 bot private doubles and clock UI modal resume) are regression-tested and included in this final successful CI. This does not imply full actual Edge, Safari, or owner physical-device certification.
+- **Still pending:** owner plays Game06, confirms the rules/UI, and explicitly approves it; do not close #141 or mark 6/50 until then.
+
 ## Remaining before owner acceptance
 1. Owner play-through and visual feedback for **Game06**.
 2. Additional Chrome/Edge, game-state persistence, all five contract orderings, and random seed scenario reviews.
