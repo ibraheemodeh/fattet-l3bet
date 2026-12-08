@@ -404,15 +404,21 @@ function approvedClockSignature(s){
 function syncApprovedTurnClock(freeze=false){
  if(!approvedClockApplies())return;
  const sig=approvedClockSignature(active.state);
- if(!active.turnClock||active.turnClock.signature!==sig)
+ if(!active.turnClock||active.turnClock.signature!==sig){
   active.turnClock={signature:sig,remainingMs:20000,startedAt:null};
+  save();
+ }
  const t=active.turnClock;
  if(freeze){
   if(Number.isFinite(t.startedAt)){
    t.remainingMs=Math.max(0,t.remainingMs-Math.max(0,Date.now()-t.startedAt));
    t.startedAt=null;
+   save();
   }
- }else if(!Number.isFinite(t.startedAt))t.startedAt=Date.now();
+ }else if(!Number.isFinite(t.startedAt)){
+  t.startedAt=Date.now();
+  save();
+ }
 }
 function approvedClockRemaining(){
  const t=active?.turnClock;
