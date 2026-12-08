@@ -7426,3 +7426,36 @@ body[data-page="game"][data-active-game="trix"] .kingdom-contract-marks{margin-t
  body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small,
  body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{font-size:7px!important}
 }
+
+
+/* Game07 final responsive legibility: four separate solo scores are listed
+   as four compact rows inside EACH kingdom card on phones (still 2x2 kingdoms).
+   Also reserve physical space for the active 20-second ring at 320px. */
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat,
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small,
+body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{
+ font-size:10px!important
+}
+@media(max-width:700px){
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-scores{
+  grid-template-columns:1fr!important;
+  grid-template-rows:repeat(4,minmax(0,1fr))!important;
+  gap:1px!important;margin:1px 0!important
+ }
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat{
+  padding:0 3px!important;min-height:0!important
+ }
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat small,
+ body[data-page="game"][data-active-game="trix"] .kingdom-solo-seat b{
+  font-size:9px!important;line-height:1.05!important
+ }
+}
+@media(max-width:355px){
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-0,
+ body[data-page="game"][data-active-game="trix"] .mobile-premium-table .felt-table>.player-2{
+  width:188px!important;max-width:188px!important
+ }
+ body[data-page="game"][data-active-game="trix"] .felt-table>.player .player-name.trix-turn-timer-name{
+  padding:5px 3px!important
+ }
+}
