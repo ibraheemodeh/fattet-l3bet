@@ -68,7 +68,7 @@ def main():
                         # clock holds bot timers; on reload use an init script to
                         # rewrite only the fixture's active seat and clear its
                         # previous countdown after pagehide has saved the old state.
-                        page.add_init_script("""() => {
+                        page.add_init_script("""(() => {
                           const key='fattet-l3bet-v1',raw=localStorage.getItem(key);
                           if(!raw)return;
                           const data=JSON.parse(raw);
@@ -78,7 +78,7 @@ def main():
                            data.active.state.king=0;
                           delete data.active.turnClock;
                           localStorage.setItem(key,JSON.stringify(data));
-                        }""")
+                        })()""")
                         page.reload(wait_until='domcontentloaded')
                         page.locator('body[data-page="game"]').wait_for()
                         state_before = saved(page)['active']['state']
