@@ -5457,3 +5457,14 @@ body[data-page="game"] .approved-turn-seconds{
   font-size:9px;
  }
 }
+
+/* The actual upper-left scoreboard (not the hidden legacy DOM oracle) keeps
+   Syrian bid/taken captions readable in its compact two-column grid. */
+body[data-page="game"] .approved-standard-scores .individual-scores>span>small{
+ display:block;
+ min-width:0;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.35;
+}
