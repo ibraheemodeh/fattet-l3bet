@@ -98,3 +98,38 @@ test('Game07: owner-approved theme toggle leaves individual scores unchanged',()
  assert.equal(h.document.querySelectorAll('[data-solo-kingdom-player]').length,16);
  assert.deepEqual(h.errors,[]);
 });
+
+
+test('Game07: timed-out trick play drops exactly one legal card and passes turn in seating order',()=>{
+ const h=start();
+ h.eval("active.state.phase='play';active.state.contract='diamonds';active.state.king=0;active.state.turn=0;active.state.trick=[];render()");
+ const before=h.state().hands[0].length;
+ assert.ok(h.tick());
+ assert.equal(h.state().hands[0].length,before-1);
+ assert.equal(h.state().trick.length,1);
+ assert.equal(h.state().trick[0].p,0);
+ assert.equal(h.state().turn,1);
+ assert.deepEqual(h.errors,[]);
+});
+test('Game07: timed-out Trix sequence passes only when there is no legally playable card',()=>{
+ const h=start();
+ h.eval("(()=>{const s=active.state;s.contract='sequence';s.phase='sequence';s.turn=0;s.finished=[];s.board={S:{lo:2,hi:14},H:{lo:2,hi:14},D:{lo:2,hi:14},C:{lo:2,hi:14}};render()})()");
+ assert.equal(h.eval("Trix.legal(active.state,0).length"),0);
+ const n=h.state().hands[0].length;
+ assert.ok(h.tick());
+ assert.equal(h.state().turn,1);
+ assert.equal(h.state().hands[0].length,n);
+ assert.deepEqual(h.errors,[]);
+});
+test('Game07: expired deadline from a saved session never grants a new 20 seconds on reload',()=>{
+ const h=start();
+ h.eval("active.state.phase='contract';active.state.king=0;active.state.turn=0;render()");
+ h.eval("game05TurnClock.deadline=Date.now()-1;persistGame05Clock()");
+ const restored=harness(h.storage);
+ restored.click('[data-action="resume"]');
+ assert.equal(restored.state().phase,'contract');
+ assert.ok(restored.tick(),'expired saved turn should execute its legal action immediately');
+ assert.equal(restored.state().contract,'king');
+ assert.equal(restored.state().phase,'double');
+ assert.deepEqual(restored.errors,[]);
+});
