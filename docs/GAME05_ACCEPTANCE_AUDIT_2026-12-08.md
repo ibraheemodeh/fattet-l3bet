@@ -4,6 +4,7 @@
 - Game: `trix-complex-partner`, 4 players, opposite-seat partnerships.
 - **Owner-approved UI**: top-left four compact kingdom result cards in a 2x2 layout; kingdom owner, single team total and marked Complex/Trix completion state. Last trick remains top right.
 - **Owner-approved seats and timer**: four symmetric positions, separate trick/round counters, anonymous opponent backs, and a glowing 20-second circular clock around the **active** player's name. The owner subsequently requested that expiry make the next legal move and advance play.
+- **Owner-approved final visual polish (8 Dec 2026)**: user explicitly said «اعتمد» after trying the Game05 polished preview. Approved: two-row mobile toolbar, consistent green/gold 2×2 kingdom scores and last-trick panel, refined player badge/avatar spacing and active countdown-ring clearance at 320–390px, independent trick counters, with all previously accepted seat positions and gameplay unchanged. Source UI commits: `3808dac50573393b3777ae0f714d68a64f035895`, `47f99656c9ee45ddae9f104bff3e2f95360ab4c2`. This approval is specifically for the **visual arrangement**, not final acceptance of all Game05 gameplay or publishing to `main`.
 - Keep all changes off `main` pending explicit final approval. Network/multiplayer is deferred by the project-wide plan until later games.
 
 ## Official rules cross-check
