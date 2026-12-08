@@ -119,6 +119,10 @@ def main():
                 # and that visiting 400 never destroys an unfinished Game04.
                 review=browser.new_context(viewport={'width':390,'height':844},locale='ar')
                 review_page=review.new_page()
+                # Control the browser clock for the theme-only inspection: a legal
+                # 20s timeout or queued bot must not race the presentation test.
+                # The independent timed-play tests cover real turn progression.
+                review_page.clock.install()
                 review_errors=[]
                 review_page.on('pageerror',lambda err:review_errors.append(str(err)))
                 try:
