@@ -5558,7 +5558,7 @@ body[data-page="game"] .approved-six-score-panel.owner-score-style .game400-team
    horizontally or alter its controls. */
 body[data-page="game"] .play-surface.owner-extra-scoreboard{
  position:relative;
- padding-top:245px;
+ padding-top:132px;
 }
 body[data-page="game"] .play-surface.owner-extra-scoreboard>.approved-six-score-panel{
  position:absolute; z-index:3; top:10px; left:clamp(10px,2.4vw,28px);
@@ -5567,7 +5567,7 @@ body[data-page="game"] .play-surface.owner-extra-scoreboard>.approved-six-score-
 }
 @media(max-width:650px){
  body[data-page="game"] .play-surface.owner-extra-scoreboard{
-  padding-top:225px;
+  padding-top:112px;
  }
  body[data-page="game"] .play-surface.owner-extra-scoreboard>.approved-six-score-panel{
   left:7px; top:8px; width:min(275px,calc(100% - 14px)); max-width:none;
