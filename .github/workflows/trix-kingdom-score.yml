@@ -1,0 +1,27 @@
+name: Trix kingdom scoreboard
+on:
+  pull_request:
+    paths:
+      - 'Fattet-L3bet.html'
+      - 'tests/trix-kingdom-score.test.cjs'
+      - '.github/workflows/trix-kingdom-score.yml'
+  push:
+    branches:
+      - 'ui/trix-kingdom-score-crowns-20261208'
+    paths:
+      - 'Fattet-L3bet.html'
+      - 'tests/trix-kingdom-score.test.cjs'
+      - '.github/workflows/trix-kingdom-score.yml'
+permissions:
+  contents: read
+jobs:
+  score-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test kingdom scoreboard and inline JavaScript
+        run: node --test tests/trix-kingdom-score.test.cjs
