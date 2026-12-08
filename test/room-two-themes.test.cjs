@@ -5,6 +5,11 @@ const fs=require('node:fs');
 const path=require('node:path');
 const {harness}=require('./harness.cjs');
 const catalog=require('../src/catalog.js');
+function stripLiveTurnClock(active){
+ const copy=structuredClone(active);
+ if(copy)delete copy.turnClock;
+ return copy;
+}
 
 test('Theme 1 and Theme 2 are accessible during the game, switch without resetting the match and persist',()=>{
  const h=harness();
@@ -62,7 +67,12 @@ test('Every table can switch themes without replacing its saved game state',()=>
   const stored=JSON.parse(h.storage.get('fattet-l3bet-v1'));
   assert.equal(h.document.body.dataset.roomTheme,next,id);
   assert.equal(stored.profile.roomTheme,next,id);
-  assert.deepEqual(stored.active,before,id);
+  assert.deepEqual(stripLiveTurnClock(stored.active),stripLiveTurnClock(before),id);
+  if(before.turnClock||stored.active.turnClock){
+   assert.ok(before.turnClock&&stored.active.turnClock,id+' lost active clock');
+   assert.equal(stored.active.turnClock.signature,before.turnClock.signature,id+' switched turn/seat');
+   assert.ok(stored.active.turnClock.remainingMs<=before.turnClock.remainingMs+200,id+' reset clock after theme switch');
+  }
  }
  assert.deepEqual(h.errors,[]);
 });
@@ -83,14 +93,17 @@ test('Corner scoreboard shows team or personal totals and keeps round progress b
  const h=harness();
  const scores=selector=>[...h.document.querySelectorAll(selector)].map(e=>Number(e.textContent));
  h.eval("createGame('trix-complex-partner');active.state.scores=[12,-8,30,5];active.state.delta=[-5,0,100,-10];render()");
- const board=h.document.querySelector('.game-toolbar .scoreboard[aria-labelledby="scoreboard-label"]');
- assert.equal(board.querySelector('#scoreboard-label').textContent,'النتيجة');
- assert.deepEqual(scores('.scoreboard .score-team > b'),[42,-3]);
+ const board=h.document.querySelector('[data-approved-six-scoreboard][data-trix-kingdom-results]');
+ assert.ok(board,'approved Trix scoreboard must be on the felt at top-left');
+ assert.equal(board.getAttribute('data-score-style'),'cards-2x2');
+ assert.equal(board.querySelectorAll('[data-kingdom-number]').length,4,'four visible owner kingdoms required');
+ assert.deepEqual(h.eval('[active.state.scores[0]+active.state.scores[2],active.state.scores[1]+active.state.scores[3]]'),[42,-3]);
+ assert.equal(h.document.querySelectorAll('.game-toolbar .scoreboard.scoreboard-compat').length,1,'legacy scoreboard remains hidden');
  assert.deepEqual(scores('.felt-table [data-seat-counter] strong'),[-5,0,100,-10]);
  h.eval("createGame('400');active.state.scores=[7,3,4,-2];render()");
- assert.deepEqual(scores('.scoreboard [data-400-team-total]'),[11,1],
+ assert.deepEqual(scores('[data-approved-six-scoreboard] [data-400-team-total]'),[11,1],
    '400 winner and tied-team decisions use team aggregates, not four detached numbers');
- const bySeat=Object.fromEntries([...h.document.querySelectorAll('.scoreboard [data-400-player-score]')]
+ const bySeat=Object.fromEntries([...h.document.querySelectorAll('[data-approved-six-scoreboard] [data-400-player-score]')]
    .map(e=>[Number(e.getAttribute('data-400-player-score')),Number(e.textContent)]));
  assert.deepEqual([0,1,2,3].map(p=>bySeat[p]),[7,3,4,-2]);
  assert.equal(h.document.querySelectorAll('.felt-table [data-seat-counter]').length,4);

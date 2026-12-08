@@ -16,9 +16,14 @@ function boot(storage){
  };
  const document={body:{dataset:{}},querySelector:q=>elements[q],querySelectorAll:()=>[],addEventListener:(n,cb)=>{events[n]=cb}};
  const localStorage={getItem:k=>storage[k]??null,setItem:(k,v)=>{storage[k]=String(v)}};
- const timers=new Map();let id=0;
- const env={globalThis:{Cards,Trix},document,window:{},localStorage,
-  setTimeout:fn=>{timers.set(++id,fn);return id},clearTimeout:key=>timers.delete(key),
+ // Emulate real timer ordering (bot reply before 20s seat deadline).
+ // The old fake executed callbacks immediately in insertion order, so it
+ // could spin indefinitely on the new legal 20s turn clock.
+ const timers=new Map();let id=0,now=1000000;
+ class TestDate extends Date{static now(){return now;}}
+ const env={globalThis:{Cards,Trix},document,window:{},localStorage,Date:TestDate,
+  setTimeout:(fn,delay=0)=>{const ms=Number(delay)||0;timers.set(++id,{fn,due:now+Math.max(0,ms)});return id;},
+  clearTimeout:key=>timers.delete(key),
   Catalog,Trix,MoreViews:{supported:[]},Chess:class{},console:{error:e=>errors.push(String(e))}};
  for(const name of unused)env[name]={};
  new Function(...Object.keys(env),app)(...Object.values(env));
@@ -28,8 +33,8 @@ function boot(storage){
   state:()=>JSON.parse(storage['fattet-l3bet-v1']||'{}').active?.state,
   records:()=>JSON.parse(storage['fattet-l3bet-v1']||'{}').records,
   click:data=>events.click({target:{closest:()=>({dataset:data,disabled:false})},preventDefault(){}}),
-  tick:()=>{const first=timers.entries().next();if(first.done)return false;
-   const [key,cb]=first.value;timers.delete(key);cb();return true}
+  tick:()=>{const sorted=[...timers.entries()].sort((a,b)=>a[1].due-b[1].due||a[0]-b[0]);if(!sorted.length)return false;
+   const [key,task]=sorted[0];timers.delete(key);now=Math.max(now,task.due);task.fn();return true}
  };
 }
 test('original app.js: 50 full human-bot Trix Complex matches, 750+ app reloads, private hands',()=>{
