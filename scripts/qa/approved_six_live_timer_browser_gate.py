@@ -30,10 +30,12 @@ def saved(page):
 
 
 def remaining(page):
+    # The running deadline lives in RAM by design. Native localStorage stays
+    # unchanged until pause/pagehide; the live SVG data is the correct clock.
     return page.evaluate("""() => {
-      const t=JSON.parse(localStorage.getItem('fattet-l3bet-v1')).active.turnClock;
-      return Math.max(0,t.remainingMs-(Number.isFinite(t.startedAt)
-        ?Math.max(0,Date.now()-t.startedAt):0));
+      const ring=document.querySelector('[data-turn-timer-seat]');
+      if(!ring)throw new Error('active-seat clock is missing');
+      return Number(ring.getAttribute('data-turn-timer-left-ms'));
     }""")
 
 
