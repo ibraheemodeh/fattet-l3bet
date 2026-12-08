@@ -5171,7 +5171,7 @@ body[data-page="game"] .table-area.has-approved-score.has-last-trick>.last-trick
 }
 
 /* The 20-second arc surrounds ONLY the active Game05 player's name. */
-body[data-page="game"][data-active-game="trix-complex-partner"] .approved-timed-name{
+body[data-page="game"] .approved-timed-name{
  box-sizing:border-box;
  position:relative;
  display:inline-flex;
@@ -5428,17 +5428,6 @@ body[data-page="game"] .game-toolbar>.scoreboard.scoreboard-compat{
  box-shadow:none!important;
 }
 
-/* UAT LIVE 2026-12-08: shared six-game time ring compiled from source. */
-body[data-page="game"] .approved-timed-name{
- box-sizing:border-box;
- position:relative;
- display:inline-flex;
- justify-content:center;
- align-items:center;
- isolation:isolate;
- padding:6px 12px;
- white-space:nowrap;
-}
 
 /* Owner 8 Dec: identical 20s countdown on every approved table (1–6). */
 body[data-page="game"] .approved-timed-name{
