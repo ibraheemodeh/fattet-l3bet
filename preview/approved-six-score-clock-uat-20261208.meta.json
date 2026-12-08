@@ -1,1 +1,1 @@
-{"sourceSha":"f2ebfab1a64d06f4ba44e8398cc0e68c66f7e572","sha256":"1eca47e4ffcc5b3f09c2a9d4eea06bd7ee345545398bf1eb863063f2e5e86f55"}\n
+{"sourceSha":"3acdb1cb5b5f4ef9b06a0ec89664e78e9fcd7cf6","buildMethod":"latest source embedded in current owner UAT preview; complete CI awaited","sha256":null,"ownerApprovedRelease":false,"changed":"20-second timer all first six games, saved-turn freeze/reload stability, Syrian compact score captions","games":["tarneeb","syrian","400","trix-complex","trix-complex-partner","trix-partner"]}
