@@ -5057,6 +5057,19 @@ body[data-page="game"] .game-toolbar>.trix-scoreboard .scoreboard-values{width:1
  .trix-round-code{min-width:14px;height:15px;font-size:9px}
 }
 @media(prefers-reduced-motion:reduce){.trix-kingdom-player.is-king .trix-kingdom-crown{animation:none}}
+
+/* Kingdom scoreboard owns the entire mobile header row, never a 56% side slot. */
+@media(max-width:650px){
+ body[data-page="game"]:has(.game-toolbar) .game-toolbar:has(>.trix-scoreboard){
+  grid-template-columns:44px minmax(0,1fr)!important;
+  grid-template-areas:"back room" "tools tools" "scores scores"!important;
+ }
+ body[data-page="game"]:has(.game-toolbar) .game-toolbar>.trix-scoreboard{
+  grid-area:scores!important;grid-column:1/-1!important;
+  width:100%!important;max-width:100%!important;
+  justify-self:stretch!important;margin:0!important;
+ }
+}
 </style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
