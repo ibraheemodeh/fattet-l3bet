@@ -14,14 +14,14 @@ test('reports honest statuses and separate game/Brain next steps',()=>{
  assert.equal(report.status,'REVIEW_ONLY');
  assert.equal(report.summary.done,0);
  assert.equal(report.summary.blocked,1);
- assert.equal(report.next.games[0].id,'GAME-002');
+ assert.equal(report.next.games[0].id,'GAME-006');
  assert.equal(report.next.brain[0].id,'BRIAN-008');
- assert.ok(report.next.games[0].qualityChecks.some(x=>x.lessonId==='BL-009'));
+ assert.ok(report.next.games[0].qualityChecks.some(x=>x.lessonId==='BL-021'));
 });
 test('next subcommand selects only ready tasks in the requested area',()=>{
  assert.deepEqual(run(['next','brain'],{board,lessons}).tasks.map(t=>t.id),['BRIAN-008']);
  const games=run(['next','games'],{board,lessons}).tasks.map(t=>t.id);
- assert.deepEqual(games,['GAME-002','GAME-004']);
+ assert.deepEqual(games,['GAME-006','GAME-002','GAME-004']);
 });
 test('propose produces an owner-review-only copy and cannot write evidence or GitHub',()=>{
  const before=JSON.stringify(board);
