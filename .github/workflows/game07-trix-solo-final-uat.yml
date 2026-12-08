@@ -10,6 +10,7 @@ on:
       - 'test/game07-trix-solo-rules-uat-20261208.test.cjs'
       - 'test/game07-trix-solo-ui-uat-20261208.test.cjs'
       - 'test/game07-trix-solo-full-ui-human-play-20261208.test.cjs'
+      - 'test/trix-complex-closed-doubling-2025-regression.test.cjs'
       - '.github/workflows/game07-trix-solo-final-uat.yml'
   workflow_dispatch:
 permissions:
