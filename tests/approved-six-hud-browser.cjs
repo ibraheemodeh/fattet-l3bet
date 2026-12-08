@@ -74,7 +74,7 @@ async function run(){
     const first=await panel.locator('[data-kingdom-owner]').first().evaluate(el=>({contractCount:el.querySelectorAll('.kingdom-contract-mark').length}));
     assert.equal(first.contractCount,g.id==='trix-partner'?5:2,'contract count matches rules');
     if(vp.width===1440||vp.width===390)
-      await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
+      if(g.id==='trix-complex-partner')console.log('SEAT_RESULT_IMAGE_'+vp.width+'='+ (await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'})).toString('base64')); else await pair.screenshot({path:path.join(shotdir,g.id+'-'+vp.width+'.png'),animations:'disabled'});
    }else{
     assert.equal(await page.locator('.kingdom-results-panel').count(),0,'Tarneeb/400 must not show kingdom layout');
     await score.first().waitFor({state:'visible'});
