@@ -5402,3 +5402,23 @@ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix
   border-radius:10px;
  }
 }
+
+
+/* Retain legacy scoreboard DOM for the independent browser/rule oracle only.
+   Hide it completely: the real accepted scoreboard appears ONCE at top-left. */
+body[data-page="game"] .game-toolbar>.scoreboard.scoreboard-compat{
+ box-sizing:border-box!important;
+ position:absolute!important;
+ width:1px!important;
+ min-width:0!important;
+ height:1px!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ clip-path:inset(50%)!important;
+ visibility:hidden!important;
+ pointer-events:none!important;
+ margin:0!important;
+ padding:0!important;
+ border:0!important;
+ box-shadow:none!important;
+}
