@@ -130,22 +130,44 @@ function game05TurnSignature(s){
   s.doubledTurns,s.taken,s.trick?.length,s.finished?.length,
   s.hands?.map(h=>h.length).join('.')].join('|');
 }
+function persistGame05Clock(){
+ if(!active)return;
+ if(game05TurnClock)active.game05TurnClock={...game05TurnClock};
+ else delete active.game05TurnClock;
+ save();
+}
 function pauseGame05Clock(){
  if(game05TurnClock&&!game05TurnClock.paused){
   game05TurnClock.remaining=Math.max(0,game05TurnClock.deadline-Date.now());
   game05TurnClock.paused=true;
+  persistGame05Clock();
  }
 }
 function game05ClockFor(s){
- if(!game05TimedPhase(s)){game05TurnClock=null;return null;}
+ if(!game05TimedPhase(s)){
+  if(game05TurnClock||active?.game05TurnClock){
+   game05TurnClock=null;
+   persistGame05Clock();
+  }
+  return null;
+ }
  const key=game05TurnSignature(s);
  if(!game05TurnClock||game05TurnClock.key!==key){
-  game05TurnClock={key,deadline:Date.now()+GAME05_TURN_MS,remaining:GAME05_TURN_MS,paused:false};
+  // Preserve the original turn deadline across reloads and saved games. A
+  // saved clock is accepted ONLY for this exact game, deal, phase and seat.
+  const saved=active?.game05TurnClock;
+  game05TurnClock=saved?.key===key&&Number.isFinite(saved.deadline)&&
+    Number.isFinite(saved.remaining)&&saved.remaining>=0&&saved.remaining<=GAME05_TURN_MS&&
+    typeof saved.paused==='boolean'
+    ?{key,deadline:saved.deadline,remaining:saved.remaining,paused:saved.paused}
+    :{key,deadline:Date.now()+GAME05_TURN_MS,remaining:GAME05_TURN_MS,paused:false};
+  persistGame05Clock();
  }
  if(page!=='game'||paused||$('#dialog')?.open)pauseGame05Clock();
  else if(game05TurnClock.paused){
   game05TurnClock.deadline=Date.now()+game05TurnClock.remaining;
   game05TurnClock.paused=false;
+  persistGame05Clock();
  }
  return game05TurnClock;
 }
