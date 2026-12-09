@@ -176,3 +176,38 @@ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile
   left:5px!important;
  }
 }
+
+/* Owner 2026-12-09: align each anonymous opponent fan with the center of
+   its player's seat. Keep backs clear of names and actual bidding buttons.
+   Existing top fan is centered; fix horizontal side-fan drift by viewport. */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--1{
+  right:-17px!important;left:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--3{
+  left:-17px!important;right:auto!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--1{
+  right:-3px!important;left:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--3{
+  left:-3px!important;right:auto!important;
+ }
+}
+/* The short decorative join indicates which name owns the visible card backs. */
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--2::after,
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--1::after,
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--3::after{
+ content:"";position:absolute;pointer-events:none;
+ left:50%;top:100%;width:2px;height:20px;
+ border-radius:2px;
+ background:linear-gradient(to bottom,#f8d998cc,#f8d99840);
+ transform:translateX(-50%);
+ opacity:.8;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table :is(.mobile-opponent-fan--1,.mobile-opponent-fan--3)::after{height:24px}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table :is(.mobile-opponent-fan--1,.mobile-opponent-fan--3)::after{height:5px}
+}
