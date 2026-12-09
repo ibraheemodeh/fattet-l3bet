@@ -18,7 +18,7 @@ test('Owner-accepted game with uncovered P0 timer is not UAT ready',()=>{
  assert.equal(report.ownerApprovedOffline,true);
  assert.equal(report.readyForOwnerUat,false);
  assert.ok(report.unresolved.some(x=>x.priority==='P0'));
- assert.ok(report.regressionChecklist.some(x=>x.includes('20-second')));
+ assert.ok(report.regressionChecklist.some(x=>x.includes('30-second')));
 });
 test('stale owner snapshot and forged work records are rejected before planning',()=>{
  const args={gameNumber:7,ownerAudit:{...owner,ok:false},incidents,lessons,board};
