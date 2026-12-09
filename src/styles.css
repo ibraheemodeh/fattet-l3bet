@@ -5637,3 +5637,13 @@ body[data-page="game"][data-active-game="tarneeb"] .tarneeb-score-live b{display
 body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick .tarneeb-last-trick-pending{
  display:block;text-align:center;font-size:28px;color:#c4ae79;
 }
+
+/* Explicit owner request 2026-12-09: trump suit beside only the successful Tarneeb bidder. */
+body[data-page="game"][data-active-game="tarneeb"] .player-details>.tarneeb-bidder-trump{
+ display:inline-flex;align-items:center;justify-content:center;
+ width:30px;height:30px;min-width:30px;margin:3px 0;
+ border:1px solid #c3a15e;border-radius:9px;
+ background:#143f31;color:#f8e4ad;font-size:23px;line-height:1;
+}
+body[data-page="game"][data-active-game="tarneeb"] .player-details>.tarneeb-bidder-trump[aria-label*="كبة"],
+body[data-page="game"][data-active-game="tarneeb"] .player-details>.tarneeb-bidder-trump[aria-label*="ديناري"]{color:#f2a4a4}
