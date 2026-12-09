@@ -1,0 +1,71 @@
+"""Tarneeb-only real-browser geometry and color contrast regression."""
+import http.server, pathlib, socketserver, threading
+from playwright.sync_api import sync_playwright
+
+ROOT=pathlib.Path(__file__).resolve().parents[2]
+HTML=ROOT/'dist'/'Fattet-L3bet.html'
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*args): pass
+
+def main():
+    assert HTML.exists(), 'Built HTML missing'
+    class Server(socketserver.ThreadingTCPServer): allow_reuse_address=True
+    server=Server(('127.0.0.1',0),lambda *a,**kw: Quiet(*a,directory=str(HTML.parent),**kw))
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    url=f'http://127.0.0.1:{server.server_address[1]}/{HTML.name}?play=tarneeb'
+    try:
+        with sync_playwright() as p:
+            browser=p.chromium.launch(headless=True)
+            try:
+                for width,height in ((320,700),(390,844),(768,900),(1366,900)):
+                    context=browser.new_context(locale='ar',viewport={'width':width,'height':height})
+                    page=context.new_page()
+                    errors=[]
+                    page.on('pageerror',lambda e:errors.append(str(e)))
+                    page.clock.install()
+                    page.goto(url,wait_until='domcontentloaded',timeout=30000)
+                    page.locator('body[data-active-game="tarneeb"]').wait_for(timeout=10000)
+                    for seat in range(4):
+                        page.evaluate("""seat => {
+                          createGame('tarneeb');
+                          active.state.bidder=seat;active.state.bid=9;
+                          active.state.trump=seat%2===0?'S':'H';
+                          active.state.phase='play';active.state.turn=0;
+                          active.state.scores=[17,12];render();
+                        }""",seat)
+                        result=page.evaluate("""seat => {
+                          const root=document.querySelector('.player-'+seat);
+                          const name=root.querySelector('.player-details>b');
+                          const badge=root.querySelector('.player-details>.tarneeb-bidder-trump');
+                          const team=document.querySelectorAll('[data-approved-six-scoreboard] .score-team');
+                          if(!badge||!name||team.length!==2)throw Error('Missing controls for bidder '+seat);
+                          const a=name.getBoundingClientRect(),b=badge.getBoundingClientRect();
+                          const overlap=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*
+                             Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+                          const style=getComputedStyle(badge);
+                          const labels=[...team].map(el=>{
+                             const small=el.querySelector('small'), r=small.getBoundingClientRect();
+                             const parent=el.getBoundingClientRect();
+                             const st=getComputedStyle(small);
+                             return {text:small.textContent, color:st.color,fontSize:parseFloat(st.fontSize),
+                               clipped:r.left<parent.left-2||r.right>parent.right+2,
+                               labelShown:r.width>0&&r.height>0};
+                          });
+                          return {overlap,badgeFont:parseFloat(style.fontSize),badgeOpacity:style.opacity,
+                            background:style.backgroundColor,ink:style.color,
+                            labels,correctSeat:badge.getAttribute('data-tarneeb-bidder-trump')===String(seat)};
+                        }""",seat)
+                        assert result['correctSeat'],(width,seat,'incorrect badge owner',result)
+                        assert result['overlap']<1,(width,seat,'badge/name collision',result)
+                        assert result['badgeFont']>=26,(width,seat,'badge faded/tiny',result)
+                        assert result['badgeOpacity']=='1',(width,seat,'badge transparent',result)
+                        for label in result['labels']:
+                            assert label['labelShown'] and not label['clipped'],(width,seat,'team label invisible/clipped',label)
+                            assert label['fontSize']>=10,(width,seat,'team name too small',label)
+                    assert not errors,(width,errors)
+                    context.close()
+                    print('PASS Tarneeb name/trump and team labels',width)
+            finally: browser.close()
+    finally: server.shutdown();server.server_close()
+
+if __name__=='__main__':main()
