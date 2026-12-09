@@ -454,7 +454,8 @@ function approvedTurnRing(s,p){
   seconds+' ثانية" data-turn-timer-seat="'+p+'" data-turn-timer-left-ms="'+Math.ceil(left)+'">'+
   '<rect class="approved-turn-track" x="2" y="2" width="96" height="36" rx="18" pathLength="100"></rect>'+
   '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18" pathLength="100" style="stroke-dashoffset:'+
-  offset.toFixed(2)+';animation-duration:'+Math.ceil(left)+'ms"></rect></svg>'+
+  offset.toFixed(2)+';animation-duration:'+Math.ceil(left)+'ms'+
+  (s.kind==='tarneeb'?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms':'')+'"></rect></svg>'+
   '<span class="approved-turn-seconds" data-turn-seconds-seat="'+p+'" aria-hidden="true">'+seconds+'</span>';
 }
 function scheduleApprovedClockLabel(s,signature){
@@ -470,14 +471,8 @@ function scheduleApprovedClockLabel(s,signature){
   if(ring){
    ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
    ring.setAttribute('data-turn-timer-left-ms',String(Math.ceil(left)));
-   if(s.kind==='tarneeb'){
-    // Keep the bright perimeter synchronized with the SAME 30s deadline
-    // as the number, not with the legacy 20s CSS keyframe.
-    const arc=ring.querySelector('.approved-turn-arc');
-    if(arc)arc.style.strokeDashoffset=(100-100*left/APPROVED_TURN_MS).toFixed(2);
-   }
   }
-  if(seconds>0)turnTicker=setTimeout(tick,s.kind==='tarneeb'?100:1000);
+  if(seconds>0)turnTicker=setTimeout(tick,1000);
  };
  turnTicker=setTimeout(tick,1000);
 }
