@@ -75,3 +75,15 @@ test('dashboard contains real model and GitHub refresh controls',()=>{
  for(const text of ['/api/overview','/api/model','/api/github','refresh-runtime','check-github'])
   assert.ok(html.includes(text),text);
 });
+
+test('dashboard inline JavaScript is syntactically valid and rendered page contains no injected closing HTML in script',()=>{
+ const {Script}=require('node:vm'),fs=require('node:fs'),path=require('node:path');
+ const html=fs.readFileSync(path.join(__dirname,'../dashboard/index.html'),'utf8');
+ const opening='<script>',closing='</script>';
+ assert.equal(html.split(opening).length-1,1);
+ assert.equal(html.split(closing).length-1,1);
+ const start=html.indexOf(opening)+opening.length,end=html.lastIndexOf(closing);
+ const code=html.slice(start,end);
+ assert.doesNotMatch(code,/<\/body>|<\/html>/);
+ assert.doesNotThrow(()=>new Script(code,{filename:'brain/dashboard/index.html'}));
+});
