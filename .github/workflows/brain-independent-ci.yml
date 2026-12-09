@@ -41,10 +41,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/owner-revision3-gate.cjs
-      - name: Verify real owner UAT 30s browser and source evidence at identical game SHA
-        env:
-          GITHUB_TOKEN: ${{ github.token }}
-        run: node brain/bin/game-evidence-audit.cjs
       - name: Report actual learned regressions, incident debt and 90-10 effort evidence
         run: node brain/bin/learning-report.cjs
       - name: Validate zero-budget task registry and linked lessons
@@ -141,3 +137,22 @@ jobs:
             --issue "Verify an owner-review-only patch with pinned tests" \
             --target brain/adapters/github-evidence.cjs \
             --out "$RUNNER_TEMP/brian-cycle-$GITHUB_SHA.json"
+
+  brain-game-evidence:
+    needs: brain-offline-core
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify current isolated owner UAT and ten same-SHA browser CI workflows
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/game-evidence-audit.cjs
