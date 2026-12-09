@@ -33,6 +33,10 @@ with sync_playwright() as pw:
      page.locator('[data-action="room-themes"]').first.click()
      page.locator('[data-room-theme="2"]').first.click()
      page.locator('body[data-room-theme="2"]').wait_for()
+    # Theme selection re-renders the active table; restore the same visual-only fixture.
+    if page.locator('.last-trick-panel').count()==0:
+     page.evaluate("""html=>{const root=document.querySelector('.table-area.mobile-premium-table');
+      root.classList.add('has-last-trick');root.insertAdjacentHTML('afterbegin',html);}""",fixture)
     v=page.evaluate("""() => {
       const q=s=>document.querySelector(s);
       const rec=s=>q(s)?.getBoundingClientRect()?.toJSON();
