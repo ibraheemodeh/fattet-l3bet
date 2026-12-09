@@ -587,7 +587,11 @@ function player(s,p){
  const doubleTurnChip=doubleTurn?
   '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
  const ring=approvedTurnRing(s,p);
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ // Only the successful Tarneeb bidder displays the chosen trump suit at their seat.
+ // The badge is not shown during bidding or when the suit has not yet been chosen.
+ const bidderTrump=s.kind==='tarneeb'&&s.bidder===p&&C.suits.includes(s.trump)?
+  '<span class="tarneeb-bidder-trump" data-tarneeb-bidder-trump="'+p+'" aria-label="طرنيب '+esc(C.suitName[s.trump])+'">'+C.symbol[s.trump]+'</span>':'';
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${bidderTrump}${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
