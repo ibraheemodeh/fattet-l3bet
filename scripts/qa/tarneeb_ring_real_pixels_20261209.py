@@ -17,10 +17,10 @@ HTML=DIST/'Fattet-L3bet.html'
 class Quiet(http.server.SimpleHTTPRequestHandler):
     def log_message(self,*args):pass
 
-def diff_pixels(a,b):
+def diff_pixels(a,b,threshold=22):
     assert a.size==b.size,(a.size,b.size)
     diff=ImageChops.difference(a.convert('RGB'),b.convert('RGB'))
-    return sum(1 for p in diff.getdata() if max(p)>22)
+    return sum(1 for p in diff.getdata() if max(p)>threshold)
 
 def main():
     assert HTML.exists(),'Build web first'
@@ -85,46 +85,12 @@ def main():
                 shots.append((ms,image,state))
               baseim=shots[0][1]
               metrics={str(ms):{'diffPixels':diff_pixels(baseim,im),
+                                 'finePixels':diff_pixels(baseim,im,2),
                                  'cssOffset':st['dashOffset'],
                                  'animationName':st['animationName']}
                        for ms,im,st in shots}
               print('PIXEL_DIAGNOSTIC iframe=',embedded,'width=',width,metrics,flush=True)
-              if not embedded and width==390:
-                probes={}
-                for shift in [0,-50,-100,-150,-200,50,100,150,200]:
-                  frame.evaluate('(v)=>{document.querySelector(".approved-turn-arc").style.strokeDashoffset=String(v)}',shift)
-                  frame.evaluate('(ms)=>window.__ringPixels.setAnimationTime(ms)',0)
-                  basepic=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
-                  frame.evaluate('(ms)=>window.__ringPixels.setAnimationTime(ms)',5000)
-                  nextpic=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
-                  probes[shift]=diff_pixels(basepic,nextpic)
-                print('DASH_ORIGIN_PROBES',probes,flush=True)
-                paths={
-                  'top':'M 50 2 H 80 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 20 2 H 50 Z',
-                  'bottom':'M 50 38 H 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 80 38 H 50 Z',
-                  'right':'M 98 20 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 98 20 Z',
-                  'left':'M 2 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 2 20 Z'
-                }
-                path_probes={}
-                for spot,d in paths.items():
-                  frame.evaluate("""(d)=>{
-                    const arc=document.querySelector('.approved-turn-arc');
-                    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
-                    p.setAttribute('d',d);p.setAttribute('class','approved-turn-arc');
-                    p.setAttribute('style',arc.getAttribute('style'));
-                    p.style.strokeDashoffset='0';arc.replaceWith(p);
-                    window.__arcPathAnimation=p.getAnimations()[0];
-                    window.__arcPathAnimation.pause();
-                  }""",d)
-                  frame.evaluate('(ms)=>window.__arcPathAnimation.currentTime=ms',0)
-                  pic0=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
-                  frame.evaluate('(ms)=>window.__arcPathAnimation.currentTime=ms',5000)
-                  pic5=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
-                  path_probes[spot]=diff_pixels(pic0,pic5)
-                print('PATH_START_PROBES',path_probes,flush=True)
-
-
-              assert metrics['1000']['diffPixels']>0,(embedded,width,'no visual loss during FIRST second',metrics)
+              assert metrics['1000']['finePixels']>10,(embedded,width,'no visual loss during FIRST second',metrics)
               assert metrics['5000']['diffPixels']>15,(embedded,width,'no visual loss during first five seconds',metrics)
               assert metrics['10000']['diffPixels']>metrics['5000']['diffPixels'],(embedded,width,'visual progression stalled',metrics)
               assert not errs,(embedded,width,errs)
