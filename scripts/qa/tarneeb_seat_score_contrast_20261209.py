@@ -9,10 +9,23 @@ class Quiet(http.server.SimpleHTTPRequestHandler):
 
 def main():
     assert HTML.exists(), 'Built HTML missing'
+    # Instrument a TEMPORARY copy for QA. Never alter the published game or its source.
+    source=HTML.read_text(encoding='utf-8')
+    marker='<script type="module">'
+    assert marker in source,'Standalone game module not found'
+    shim="""window.__tarneebQA={setSeat:(seat)=>{
+      createGame('tarneeb');
+      active.state.bidder=seat;active.state.bid=9;
+      active.state.trump=seat%2===0?'S':'H';
+      active.state.phase='play';active.state.turn=0;
+      active.state.scores=[17,12];render();
+    }};"""
+    qa_html=HTML.with_name('_qa_tarneeb_readability_20261209.html')
+    qa_html.write_text(source.replace(marker,marker+shim,1),encoding='utf-8')
     class Server(socketserver.ThreadingTCPServer): allow_reuse_address=True
     server=Server(('127.0.0.1',0),lambda *a,**kw: Quiet(*a,directory=str(HTML.parent),**kw))
     threading.Thread(target=server.serve_forever,daemon=True).start()
-    url=f'http://127.0.0.1:{server.server_address[1]}/{HTML.name}?play=tarneeb'
+    url=f'http://127.0.0.1:{server.server_address[1]}/{qa_html.name}?play=tarneeb'
     try:
         with sync_playwright() as p:
             browser=p.chromium.launch(headless=True)
@@ -26,13 +39,7 @@ def main():
                     page.goto(url,wait_until='domcontentloaded',timeout=30000)
                     page.locator('body[data-active-game="tarneeb"]').wait_for(timeout=10000)
                     for seat in range(4):
-                        page.evaluate("""seat => {
-                          createGame('tarneeb');
-                          active.state.bidder=seat;active.state.bid=9;
-                          active.state.trump=seat%2===0?'S':'H';
-                          active.state.phase='play';active.state.turn=0;
-                          active.state.scores=[17,12];render();
-                        }""",seat)
+                        page.evaluate("seat => window.__tarneebQA.setSeat(seat)",seat)
                         result=page.evaluate("""seat => {
                           const root=document.querySelector('.player-'+seat);
                           const name=root.querySelector('.player-details>b');
