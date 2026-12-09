@@ -1,0 +1,42 @@
+name: QA isolate remaining slow group-5 test files individually
+on:
+  push:
+    branches: [qa/game01-shard2-slowest-nine-20261209]
+    paths: [.github/workflows/game01-shard2-group5-individual.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  single-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    strategy:
+      fail-fast: false
+      matrix:
+        index: [0,1,2,3,4,5,6,7,8]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - name: Verify exact index ${{ matrix.index }} of original shard2 slow part
+        env:
+          FILE_INDEX: ${{ matrix.index }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs'),{spawnSync}=require('node:child_process');
+          const all=fs.readdirSync('test').filter(s=>s.endsWith('.test.cjs')).sort();
+          const shard2=all.filter((_,i)=>i%4===2);
+          const group5=shard2.filter((_,i)=>i%8===5);
+          if(group5.length!==9)throw Error('Group5 file count changed: '+group5.length);
+          const f='test/'+group5[+process.env.FILE_INDEX];
+          console.log('Testing only',f,'group5 size',group5.length);
+          const begin=Date.now();
+          const result=spawnSync(process.execPath,['--test',f],{stdio:'inherit',timeout:18*60*1000});
+          console.log('RESULT',f, 'sec',Math.round((Date.now()-begin)/1000), 'status',result.status,'signal',result.signal,'err',String(result.error||'none'));
+          if(result.error||result.signal||result.status!==0)process.exit(1);
+          NODE
