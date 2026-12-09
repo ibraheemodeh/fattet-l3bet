@@ -144,8 +144,8 @@ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile
  pointer-events:none!important;
 }
 body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--2{
- /* Top fan below top-seat name, separated from it, not behind it. */
- top:74px!important;
+ /* Top fan ABOVE the top-seat name, clear of bidding controls at 390px. */
+ top:-118px!important;
  left:50%!important;
  transform:translateX(-50%)!important;
 }
