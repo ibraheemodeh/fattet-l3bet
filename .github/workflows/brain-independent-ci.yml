@@ -37,10 +37,10 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/approved-ui-audit.cjs
-      - name: Cross-check immutable owner revision 3 lock and current 30-second decisions
+      - name: Cross-check owner rev4 lock: score LEFT, genuine last trick RIGHT, clock 30s
         env:
           GITHUB_TOKEN: ${{ github.token }}
-        run: node brain/bin/owner-revision3-gate.cjs
+        run: node brain/bin/owner-revision4-gate.cjs
       - name: Report actual learned regressions, incident debt and 90-10 effort evidence
         run: node brain/bin/learning-report.cjs
       - name: Validate zero-budget task registry and linked lessons
