@@ -19,7 +19,8 @@ CATALOG=json.loads(subprocess.check_output(
  ['node','-e','console.log(JSON.stringify(require("./src/catalog.js").map(x=>({id:x.id,engine:x.engine}))))'],
  cwd=ROOT,text=True))
 TRICK=['tarneeb','syrian','400','trix-complex','trix-complex-partner',
- 'trix-partner','trix','kout4','kout6','baloot','leekha','bent',
+ 'trix-partner','trix','complex-cc','cc-partner','kasra','kasra-partner',
+ 'kout4','kout6','baloot','leekha','bent',
  'egyptian','estimation','batak','tito']
 NON_TRICK=['hand','hand-partner','oono','oldmaid','ronda','basra','chess']
 VIEWS=[(320,740),(390,844),(768,900),(1366,900)]
