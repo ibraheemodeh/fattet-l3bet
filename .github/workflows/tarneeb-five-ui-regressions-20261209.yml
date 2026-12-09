@@ -1,0 +1,48 @@
+name: Verify five Tarneeb UI fixes without changing approved gameplay
+on:
+  push:
+    branches:
+      - qa/tarneeb-five-ui-regressions-20261209
+    paths:
+      - '.github/workflows/tarneeb-five-ui-regressions-20261209.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  focused-and-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify precisely the five previously failing interface assertions
+        shell: bash
+        run: >-
+          node --test
+          --test-name-pattern="Tarneeb HTML bidding history|Tarneeb in-game bid/pass transcript|Tarneeb HTML bids show literal|Tarneeb HTML table layout|phase 3: match UI exposes"
+          test/tarneeb-auction-history-ui-web.test.cjs
+          test/tarneeb-jawaker-complete-html-playthrough.test.cjs
+          test/tarneeb-pure-html-render-contract.test.cjs
+          test/ui.test.cjs
+      - name: Build exactly the corrected offline HTML
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Real Chromium responsive Tarneeb UI test at 13 viewports, including bid and trump
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - name: Attach browser screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-5-fixes-real-chromium-screenshots
+          path: artifacts/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
