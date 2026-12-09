@@ -1,0 +1,46 @@
+name: QA diagnostic — isolate 77 shard-2 tests into 8 parallel groups
+on:
+  push:
+    branches: [qa/game01-shard2-eight-groups-20261209]
+    paths: [.github/workflows/game01-shard2-diagnostic.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  isolate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - name: Verify group ${{ matrix.part }} of ALL original shard-2 files
+        shell: bash
+        env:
+          PART: ${{ matrix.part }}
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs');
+          const {spawnSync}=require('node:child_process');
+          const all=fs.readdirSync('test').filter(s=>s.endsWith('.test.cjs')).sort().map(s=>'test/'+s);
+          const original=all.filter((_,i)=>i%4===2);
+          if(original.length<70)throw Error('Unexpected shard two '+original.length);
+          const part=+process.env.PART;
+          const chosen=original.filter((_,i)=>i%8===part);
+          console.log('Original shard-2 total:',original.length,'part:',part,'selected:',chosen.length);
+          for(const f of chosen) console.log('  '+f);
+          const started=Date.now();
+          const child=spawnSync(process.execPath,['--test','--test-concurrency=2',...chosen],
+            {stdio:'inherit',timeout:20*60*1000});
+          console.log('Elapsed seconds',Math.round((Date.now()-started)/1000),'exit code',child.status,'signal',child.signal,'error',String(child.error||'none'));
+          if(child.error||child.signal||child.status!==0)process.exit(1);
+          NODE
