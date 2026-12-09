@@ -17,7 +17,7 @@ test('Game02: five owner-requested changes remain scoped to Syrian 41',()=>{
  assert.match(app,/s\.kind==='individual'&&s\.variant==='syrian'\)\)&&!last/);
 });
 test('Game02: four seats, detached personal trick counts and no verbose HUD',()=>{
- const h=harness();h.click('[data-launch="syrian"]');
+ const h=harness();h.eval("createGame('syrian',{randomDealer:false})");
  assert.equal(h.state().variant,'syrian');
  for(let p=0;p<4;p++){
   assert.ok(h.document.querySelector('.syrian-seat-'+p+' .player'),'seat '+p);
@@ -30,7 +30,7 @@ test('Game02: four seats, detached personal trick counts and no verbose HUD',()=
  assert.deepEqual(h.errors,[]);
 });
 test('Game02: genuine 30-second name timer on active seat',()=>{
- const h=harness();h.click('[data-launch="syrian"]');
+ const h=harness();h.eval("createGame('syrian',{randomDealer:false})");
  const ring=h.document.querySelector('[data-turn-timer-seat]');
  assert.ok(ring,'current seat turn ring');
  assert.match(ring.getAttribute('aria-label'),/30 ثانية|29 ثانية/);
@@ -39,15 +39,16 @@ test('Game02: genuine 30-second name timer on active seat',()=>{
  assert.deepEqual(h.errors,[]);
 });
 test('Game02: show revealed trump at dealer, never invent an auction winner',()=>{
- const h=harness();h.click('[data-launch="syrian"]');
- const s=h.state(),badge=h.document.querySelector('[data-tarneeb-bidder-trump]');
+ const h=harness();h.eval("createGame('syrian',{randomDealer:false})");
+ const s=h.state(),badge=h.document.querySelector('[data-syrian-dealer-trump]');
+ assert.equal(h.document.querySelectorAll('[data-tarneeb-bidder-trump]').length,0,'Tarneeb bidder badge cannot leak into Syrian');
  assert.ok(badge,'dealer trump suit icon');
- assert.equal(badge.getAttribute('data-tarneeb-bidder-trump'),String(s.dealer));
+ assert.equal(badge.getAttribute('data-syrian-dealer-trump'),String(s.dealer));
  assert.ok(badge.textContent.trim().length>0);
  assert.ok(badge.getAttribute('aria-label').startsWith('طرنيب '));
 });
 test('Game02: most recent four-card trick is visibly right-hand panel',()=>{
- const h=harness();h.click('[data-launch="syrian"]');
+ const h=harness();h.eval("createGame('syrian',{randomDealer:false})");
  h.eval("active.state.lastTrick=Cards.deck().slice(0,4).map((card,p)=>({p,card}));active.state.lastTrickWinner=1;render();");
  const panel=h.document.querySelector('.last-trick-panel');
  assert.ok(panel,'completed trick visible');
