@@ -1,0 +1,55 @@
+name: Tarneeb visible bidder name and last-trick UAT
+on:
+  push:
+    branches: [fix/tarneeb-bidder-name-last-trick-20261209]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tarneeb-bidder-last-trick-preview-20261209
+  cancel-in-progress: true
+jobs:
+  tarneeb-uat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify Tarneeb-only scoped DOM layout and source syntax
+        run: |
+          node --check src/app.js
+          node --test test/tarneeb-bidder-trump-seat-20261209.test.cjs test/tarneeb-bidder-seat-score-contrast-20261209.test.cjs test/tarneeb-owner-ui-corrections-20261209.test.cjs
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check actual bidder name contrast, last-trick seats and no overlaps at 4 widths
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python scripts/qa/tarneeb_seat_score_contrast_20261209.py
+      - name: Publish isolated owner-review HTML after QA passes
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/tarneeb-style" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/tarneeb-style/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/tarneeb-style/preview/tarneeb-name-last-trick-20261209.html"
+          printf '{"sourceSha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/tarneeb-style/preview/tarneeb-name-last-trick-20261209.meta.json"
+          cd "$RUNNER_TEMP/tarneeb-style"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/tarneeb-clear-bidder-teams-20261209.html preview/tarneeb-clear-bidder-teams-20261209.meta.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish scoped Tarneeb readability UAT preview"
+          for n in 1 2 3 4; do
+            if git push origin HEAD:gh-pages; then exit 0; fi
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+          done
+          exit 1
