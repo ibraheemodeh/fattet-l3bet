@@ -36,7 +36,7 @@ function buildPreflight({gameNumber,ownerAudit,incidents,lessons,board}={}){
   'Use passing CI and browser evidence on the same full SHA; screenshots alone are insufficient'
  ];
  checks.push('Demonstrate 30-second countdown for game '+gameNumber+' with phase-specific legal timeouts or truthful solo timeout; preserve pause/resume and original game clocks');
- checks.push('Preserve Trix-style dark-green/gold score appearance with genuine values; 2x2 kingdoms only when real, genuine last-trick cards LEFT only for trick-based games');
+ checks.push('Preserve Trix-style dark-green/gold score appearance with genuine values; 2x2 kingdoms only when real, genuine last-trick cards RIGHT only for trick-based games');
  return {
   schemaVersion:1,gameNumber,approvalScope:'WEB_OFFLINE_WITH_BOTS_ONLY',
   ownerApprovedOffline:approved,awaitingOwnerApproval:!approved,
