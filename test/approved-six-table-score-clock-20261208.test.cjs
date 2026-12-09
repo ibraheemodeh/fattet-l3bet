@@ -92,10 +92,11 @@ test('Trix 04-06 advance to next round automatically after result display, 1-3 u
  h.eval("createGame('tarneeb',{randomDealer:false});active.state.phase='roundEnd';render()");
  assert.equal(h.tick(),false,'Tarneeb must retain its separately approved transition behavior');
 });
-test('position rules keep real previous trick on the left below the unchanged four-tile scoreboard',()=>{
+test('SH-16 placement keeps real previous trick on top-right opposite the unchanged four-tile scoreboard',()=>{
  const css=fs.readFileSync('src/styles.css','utf8');
  assert.match(css,/has-approved-score>\.approved-six-score-panel\s*\{[\s\S]*?position:absolute;[\s\S]*?left:/);
- assert.match(css,/\.has-approved-score>\.last-trick-panel\s*\{[^}]*left:/);
+ assert.match(css,/OWNER SH-16/);
+ assert.match(css,/\.has-approved-score>\.last-trick-panel[\s\S]*?right:clamp\(/);
  assert.match(css,/\.has-approved-score \.kingdom-results-cards-2x2 \.kingdom-card-grid\s*\{[\s\S]*?grid-template-columns:repeat\(2,minmax\(0,1fr\)\)/);
  for(let p=0;p<4;p++)assert.match(css,new RegExp('last-trick-layout-4>\\.last-trick-seat-'+p));
  assert.match(css,/approved-turn-arc/);
