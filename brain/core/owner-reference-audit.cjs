@@ -47,10 +47,10 @@ function validatePin(pin){
   errors.push('Current owner decision contract missing 30s / score left / genuine trick right');
  const candidate=x?.reviewCandidate;
  if(!['UAT_NOT_OWNER_APPROVED','HISTORICAL_UAT_NOT_OWNER_APPROVED'].includes(candidate?.status)||candidate?.branch!=='gh-pages'||
-  candidate?.path!=='preview/owner-global-30s-left-score-uat-20261208.html'||
+  candidate?.path!=='preview/owner-score-left-trick-right-20261209.html'||
   !SHA.test(candidate?.blobSha||'')||!SHA.test(candidate?.sourceSha||'')||
   !/^[a-f0-9]{64}$/.test(candidate?.sha256||'')||
-  candidate?.metadataPath!=='preview/owner-global-30s-left-score-uat-20261208.meta.json'||
+  candidate?.metadataPath!=='preview/owner-score-left-trick-right-20261209.meta.json'||
   !SHA.test(candidate?.metadataBlobSha||''))
   errors.push('Current game preview UAT source not pinned safely');
  if(pin.safeguards?.neverInferApprovalFromCi!==true||
