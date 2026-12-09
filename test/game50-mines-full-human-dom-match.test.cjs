@@ -242,7 +242,16 @@ test('Game50 switching from flagged or started match asks before destroying prog
  assert.deepEqual(h.state(),flagged);
  h.click('[data-action="close-dialog"]');
  assert.deepEqual(h.state(),flagged);
- assert.equal(storage.get(KEY),saved,'cancel must not rewrite stored board');
+ // A confirmation dialog pauses the owner's 30s clock and persists its remaining
+ // time. This is a legitimate clock-only write, not a rewritten Mines board.
+ const persistedBefore=JSON.parse(saved),persistedAfter=snapshot(storage);
+ assert.deepEqual(persistedAfter.active.state,persistedBefore.active.state,'cancel rewrote the stored board');
+ assert.equal(persistedAfter.active.key,persistedBefore.active.key,'cancel changed match identity');
+ assert.deepEqual(persistedAfter.records,persistedBefore.records,'cancel changed match records');
+ assert.deepEqual(persistedAfter.profile,persistedBefore.profile,'cancel changed saved preferences');
+ assert.equal(persistedAfter.active.turnClock?.durationMs,30000,'cancel damaged the approved 30s clock');
+ assert.ok(persistedAfter.active.turnClock.remainingMs<=persistedBefore.active.turnClock.remainingMs,'cancel reset the countdown');
+ assert.ok(persistedAfter.active.turnClock.remainingMs>=0,'cancel saved a negative countdown');
  assert.equal(h.eval('active.key'),initialKey);
  h.click('[data-action="flag-mode"]');
  h.click('[data-mine="1"]');
