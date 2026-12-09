@@ -660,3 +660,34 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
   padding-top:300px!important;
  }
 }
+
+/* CHG-20261209-GAME01-WIDER-WIDTH-AND-CENTERED-PLAY
+ * Owner request: +20% of CURRENT table width on non-phone screens only.
+ * 80% x 1.20 = 96%; 784px x 1.20 = 940.8px.
+ * Keep existing felt height (disable ratio-driven automatic height increase).
+ * Phone <=650px keeps its 80% table dimensions and all previous panel/seat geometry.
+ * Played cards: center the four-seat trick composition on actual felt center.
+ * Only an active trick is affected; bids, last trick, scores and timer unchanged.
+ */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:96%!important;
+  max-width:940.8px!important;
+  aspect-ratio:auto!important;
+ }
+}
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:96%!important;
+  max-width:96%!important;
+ }
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.table-center:has(>.trick-cards){
+ inset:0!important;
+ display:grid!important;
+ place-items:center!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards{
+ top:6px!important;
+ margin:0!important;
+}
