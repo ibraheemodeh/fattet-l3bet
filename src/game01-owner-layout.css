@@ -769,3 +769,47 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
  transform:translate(-50%,-50%)!important;
  margin:0!important;
 }
+
+/* CHG-20261209-GAME01-PLAYED-CARDS-UNOBSTRUCTED
+ * A placed card used to pass BEHIND an opponent's card backs/nameplate because
+ * global mobile-premium CSS gave .table-center z-index:2 and opponent seats 7.
+ * Raise only the ACTIVE TRICK (not bidding/other phases) into its own layer.
+ * Keep the exact 10%-taller felt, 96% width, 30s timer and all 4 seat positions.
+ * On phones, shrink just the active cross to clear the tight felt rim.
+ */
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.table-center:has(>.trick-cards){
+ z-index:10!important;
+ isolation:isolate!important;
+ pointer-events:none!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards{
+ z-index:1!important;
+ transform:translate(-50%,-50%) scale(.95)!important;
+ transform-origin:center center!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards>.trick-pos>.playing-card{
+ opacity:1!important;
+ visibility:visible!important;
+ filter:none!important;
+}
+/* The table's bottom status must never paint over a thrown card. */
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table:has(>.table-center>.trick-cards)>.table-status{
+ z-index:1!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards{
+  transform:translate(-50%,-50%) scale(.74)!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards{
+  transform:translate(-50%,-50%) scale(.66)!important;
+ }
+}
