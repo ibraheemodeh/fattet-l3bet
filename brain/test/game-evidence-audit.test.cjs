@@ -13,6 +13,7 @@ function fixture(){
   'data-approved-six-scoreboard data-last-trick-panel data-last-trick-card '+
   'data-kingdom-number .has-approved-score>.last-trick-panel{left:0;}';
  const c=pin.expected.reviewCandidate,cSha=gitBlobSha(html);
+ c.status='UAT_NOT_OWNER_APPROVED';
  c.blobSha=cSha;c.sha256=createHash('sha256').update(Buffer.from(html)).digest('hex');
  const meta=JSON.stringify({sourceSha:c.sourceSha,sha256:c.sha256});
  c.metadataBlobSha=gitBlobSha(meta);
