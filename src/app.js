@@ -449,13 +449,20 @@ function approvedClockRemaining(){
 }
 function approvedTurnRing(s,p){
  if(!approvedClockApplies(s)||s.turn!==p)return '';
- const left=approvedClockRemaining(),seconds=Math.ceil(left/1000),offset=100-100*left/APPROVED_TURN_MS;
+ const left=approvedClockRemaining(),seconds=Math.ceil(left/1000);
+ // Tarneeb only: the rounded SVG rectangle is a 233.097-unit perimeter.
+ // CSS stroke values are in real SVG user units; the old normalized 100-unit
+ // path caused the painted ring to appear unchanged for ~10 seconds.
+ const tarneebRing=s.kind==='tarneeb';
+ const svgPerimeter=120+36*Math.PI; // 2*(96-2*18) + 2*PI*18
+ const offset=(tarneebRing?svgPerimeter:100)*(1-left/APPROVED_TURN_MS);
  return '<svg class="approved-turn-ring" viewBox="0 0 100 40" preserveAspectRatio="none" role="timer" aria-label="الوقت المتبقي للدور: '+
   seconds+' ثانية" data-turn-timer-seat="'+p+'" data-turn-timer-left-ms="'+Math.ceil(left)+'">'+
   '<rect class="approved-turn-track" x="2" y="2" width="96" height="36" rx="18" pathLength="100"></rect>'+
-  '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18" pathLength="100" style="stroke-dashoffset:'+
-  offset.toFixed(2)+';animation-duration:'+Math.ceil(left)+'ms'+
-  (s.kind==='tarneeb'?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms':'')+'"></rect></svg>'+
+  '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18"'+
+  (tarneebRing?'':' pathLength="100"')+' style="stroke-dashoffset:'+
+  offset.toFixed(3)+';animation-duration:'+Math.ceil(left)+'ms'+
+  (tarneebRing?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms':'')+'"></rect></svg>'+
   '<span class="approved-turn-seconds" data-turn-seconds-seat="'+p+'" aria-hidden="true">'+seconds+'</span>';
 }
 function scheduleApprovedClockLabel(s,signature){
