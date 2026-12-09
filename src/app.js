@@ -463,7 +463,8 @@ function approvedTurnRing(s,p){
   (tarneebRing?'':' pathLength="100"')+' style="stroke-dashoffset:'+
   (tarneebRing?'0':offset.toFixed(3))+';animation-duration:'+Math.ceil(left)+'ms'+
   (tarneebRing?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms;--tarneeb-ring-fill:'+
-   (svgPerimeter*left/APPROVED_TURN_MS).toFixed(3):'')+'"></rect></svg>'+
+   (svgPerimeter*left/APPROVED_TURN_MS).toFixed(3)+';opacity:'+
+   (left/APPROVED_TURN_MS).toFixed(4):'')+'"></rect></svg>'+
   '<span class="approved-turn-seconds" data-turn-seconds-seat="'+p+'" aria-hidden="true">'+seconds+'</span>';
 }
 function scheduleApprovedClockLabel(s,signature){
