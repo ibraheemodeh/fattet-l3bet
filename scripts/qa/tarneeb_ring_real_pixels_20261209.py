@@ -70,7 +70,7 @@ def main():
               pg=ctx.new_page();errs=[]
               pg.on('pageerror',lambda e:errs.append(str(e)))
               pg.goto(base+('/'+wrapper.name if embedded else '/'+fixture.name),wait_until='domcontentloaded')
-              frame=pg.frame_locator('iframe') if embedded else pg
+              frame=pg.frames[1] if embedded else pg
               frame.locator('#app').wait_for()
               frame.evaluate('() => window.__ringPixels.start()')
               start=frame.evaluate('() => window.__ringPixels.state()')
