@@ -21,6 +21,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Test independent planner and security boundaries
+        run: node --test brain/test/*.test.cjs
       - name: Check Brain memory against owner-approved source snapshot
         run: node brain/bin/brain.cjs check
       - name: Verify owner approval source SHA and current human signoffs (read-only)
@@ -43,8 +45,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/game-evidence-audit.cjs
-      - name: Test independent planner and security boundaries
-        run: node --test brain/test/*.test.cjs
       - name: Report actual learned regressions, incident debt and 90-10 effort evidence
         run: node brain/bin/learning-report.cjs
       - name: Validate zero-budget task registry and linked lessons
