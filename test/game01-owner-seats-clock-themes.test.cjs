@@ -49,7 +49,7 @@ test('Game01 both real theme buttons work, preserve match, persist through reloa
  h.eval("createGame('tarneeb',{randomDealer:false})");
  const before=h.state();
  h.click('[data-action="room-themes"]');
- assert.equal(h.document.querySelectorAll('[data-room-theme]').length,2);
+ assert.equal(h.document.querySelectorAll('.room-theme-option').length,2);
  h.click('[data-room-theme="2"]');
  assert.equal(h.document.body.dataset.roomTheme,'2');
  assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.roomTheme,'2');
