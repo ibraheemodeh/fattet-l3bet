@@ -42,14 +42,15 @@
     },
     "reviewCandidate": {
       "branch": "gh-pages",
-      "path": "preview/owner-global-30s-left-score-uat-20261208.html",
-      "blobSha": "ff66b521dd0cd4092ffb4d6867c574ddf4477f1f",
-      "sourceSha": "d6ff0b191763debb42205dcbaa091967cff84037",
-      "sha256": "396624e41c5923aa88c1deb9bbe0a4f1a522eb485fce36fd629b300dfe5e776e",
-      "metadataPath": "preview/owner-global-30s-left-score-uat-20261208.meta.json",
-      "metadataBlobSha": "51b6f258a71a365f794e389ea091e3905e0840a2",
-      "status": "HISTORICAL_UAT_NOT_OWNER_APPROVED",
-      "lastReconciledReason": "Game 50 Mines regression-test-only source commit updated isolated preview metadata; published HTML blob and SHA256 unchanged; CI must be checked at this exact new source SHA."
+      "path": "preview/owner-score-left-trick-right-20261209.html",
+      "blobSha": "24d3e3305b2c8efd0731bc908da56234edfa5be7",
+      "sourceSha": "a28b1f94183420d97afe61cb22dbfef86f0fa750",
+      "sha256": "4ffa666c8efd5a558fc1021365d72c14bbb7f93e0438849cecc2473d43d661ec",
+      "metadataPath": "preview/owner-score-left-trick-right-20261209.meta.json",
+      "metadataBlobSha": "7e2bc2263d88ea2c9ead7b98ceb47a9d8c3b24cf",
+      "status": "UAT_NOT_OWNER_APPROVED",
+      "qaWorkflowRun": "https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/48238172069",
+      "qaResults": "50/50 game score layouts, 80 trick geometry checks at 4 sizes, 160 theme checks, zero browser issues"
     },
     "previousReviewCandidate": {
       "branch": "gh-pages",
@@ -69,5 +70,5 @@
     "neverEditMain": true,
     "changedSourcePolicy": "STOP_AND_REQUIRE_OWNER_REFERENCE_REVIEW"
   },
-  "limitations": "Owner revision 4 (2026-12-09): Trix-approved score at TOP LEFT all 50, genuine completed trick TOP RIGHT only in trick-taking card games, unchanged 30s countdown. Latest isolated revision4 source preview pending CI; previous rev3 candidate is historical. No automatic approval, main changes or timed Brian tasks."
+  "limitations": "Owner decision rev4 (2026-12-09): results TOP LEFT all 50, genuine completed last trick TOP RIGHT only for trick-taking card games; 30s clock unchanged. Latest read-only owner UI preview passed browser technical QA at source SHA a28b1f9 but is separate from approved home page. No owner game07 approval or auto-publish."
 }
