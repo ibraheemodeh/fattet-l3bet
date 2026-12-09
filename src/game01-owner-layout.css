@@ -813,3 +813,71 @@ body[data-page="game"][data-active-game="tarneeb"]
   transform:translate(-50%,-50%) scale(.66)!important;
  }
 }
+
+/* CHG-20261209-GAME01-SELF-NAMEPLATE-MATCH
+ * Owner-only request: reduce the human/player-0 name box to a compact peer
+ * card, keeping player-0 centered beneath the table and preserving ring,
+ * bidder trump, hand count, avatar, colors, themes, and game logic.
+ * Personal profile names vary: do NOT let a long one expand the whole box.
+ */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0{
+ box-sizing:border-box!important;
+ width:135px!important;
+ min-width:0!important;
+ max-width:min(135px,65%)!important;
+ min-height:0!important;
+ padding:6px 8px!important;
+ gap:6px!important;
+ border-radius:15px!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.avatar{
+ box-sizing:border-box!important;
+ flex:0 0 31px!important;
+ width:31px!important;
+ height:31px!important;
+ font-size:15px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.player-details{
+ box-sizing:border-box!important;
+ flex:1 1 0!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:100%!important;
+ text-align:center!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b{
+ box-sizing:border-box!important;
+ display:inline-flex!important;
+ justify-content:center!important;
+ align-items:center!important;
+ max-width:100%!important;
+ min-width:0!important;
+ font-size:11px!important;
+ overflow:visible!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ line-height:1.2!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>span:not(.tarneeb-bidder-trump){
+ font-size:8px!important;
+ line-height:1.2!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0{
+  width:112px!important;
+  max-width:64%!important;
+  padding:5px 6px!important;
+  gap:4px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.avatar{
+  flex-basis:27px!important;
+  width:27px!important;
+  height:27px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b{
+  font-size:10px!important;
+ }
+}
