@@ -1,0 +1,64 @@
+name: Owner rev4 - score upper-left and genuine last trick upper-right
+on:
+  push:
+    branches:
+      - feature/owner-score-left-trick-right-20261209
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: owner-rev4-score-last-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  owner-score-last-real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Static runtime and exact owner UI regression (no rules/timer changes)
+        run: |
+          node --check src/app.js
+          node --test test/owner-score-left-trick-right-20261209.test.cjs test/owner-global-ui-30s-lock-20261208.test.cjs test/approved-six-table-score-clock-20261208.test.cjs
+      - name: Build standalone owner-review HTML
+        run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Browser QA at 320, 390, 768, 1366 on both themes, all 50 scoreboards
+        run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+          python scripts/qa/owner_score_left_trick_right_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-rev4-browser-evidence
+          path: qa-evidence/owner-revision4-score-last/
+          if-no-files-found: ignore
+          retention-days: 14
+      - name: Publish ONLY isolated review page (never overwrite gh-pages/index.html)
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/owner-rev4-preview" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/owner-rev4-preview/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/owner-rev4-preview/preview/owner-score-left-trick-right-20261209.html"
+          printf '{"sourceSha":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/owner-rev4-preview/preview/owner-score-left-trick-right-20261209.meta.json"
+          cd "$RUNNER_TEMP/owner-rev4-preview"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/owner-score-left-trick-right-20261209.html preview/owner-score-left-trick-right-20261209.meta.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish owner rev4 isolated score-left trick-right review"
+          for n in 1 2 3 4; do
+            if git push origin HEAD:gh-pages; then exit 0; fi
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+          done
+          exit 1
