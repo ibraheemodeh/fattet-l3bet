@@ -29,7 +29,7 @@ with sync_playwright() as pw:
           const positions=[];
           for(const t of [0,1000,5000,10000,20000,30000]){
             a.currentTime=Math.min(t,a.effect.getTiming().duration);
-            positions.push(Number(getComputedStyle(ring).strokeDashoffset));
+            positions.push(parseFloat(getComputedStyle(ring).strokeDashoffset));
           }
           a.play();
           return {duration:a.effect.getTiming().duration,positions};
