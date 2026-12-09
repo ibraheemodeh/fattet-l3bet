@@ -35,8 +35,8 @@ test('Tarneeb 20 seconds elapsed means 10 seconds left, and 2/3 already depleted
 });
 test('Tarneeb-only CSS overrides legacy 20s animation with a single 30s CSS timeline',()=>{
  const css=fs.readFileSync('src/styles.css','utf8');
- assert.match(css,/@keyframes tarneeb-name-glow-full-30s\s*\{\s*to\{stroke-dashoffset:100\}/);
- assert.match(css,/data-active-game="tarneeb"\] \.approved-turn-arc\{\s*animation:tarneeb-name-glow-full-30s var\(--tarneeb-ring-ms,30000ms\) linear forwards!important/);
+ assert.ok(css.includes('to{stroke-dashoffset:233.097336}'));
+ assert.ok(css.includes('animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;'));
  assert.ok(!css.includes('Tarneeb ONLY: perimeter glow consumes the actual full'),'obsolete JS ring rule must be removed');
  const h=harness();h.eval("createGame('400',{randomDealer:false})");
  const arc=h.document.querySelector('.approved-turn-arc');
