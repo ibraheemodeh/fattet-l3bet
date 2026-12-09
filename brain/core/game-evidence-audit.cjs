@@ -35,7 +35,7 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
    previewHtml.includes('data-last-trick-card')===true,
   ownerRev4Marker:previewHtml?.includes('OWNER REVISION 4')===true,
   trueTrickOnlyPlaceholder:previewHtml?.includes('function lastTrickPlaceholder(s)')===true,
-  lastTrickRight:/\.has-approved-score>\.last-trick-panel\s*\{[^}]*right:clamp/.test(previewHtml||''),
+  lastTrickRight:/\.has-approved-score>\.last-trick-panel(?:\s*,\s*[^{}]+)?\s*\{[^}]*right:clamp/.test(previewHtml||''),
   realFourKingdoms:previewHtml?.includes('data-kingdom-number')===true
  };
  for(const [k,v] of Object.entries(staticChecks))if(!v)errors.push('Owner UI contract absent: '+k);
