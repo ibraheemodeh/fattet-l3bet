@@ -39,7 +39,7 @@
     {
       "id": "GAME-004",
       "area": "games",
-      "title": "Check both themes for approved games 01-06 on 320 390 768 1440 layouts",
+      "title": "Run two themes and owner 30-second left-trick UAT at 320 390 768 1440",
       "priority": "P1",
       "status": "todo",
       "dependsOn": [],
@@ -69,7 +69,7 @@
     {
       "id": "GAME-006",
       "area": "games",
-      "title": "Verify legal 20-second turn clocks for games 01-06 and approved result panels",
+      "title": "Verify legal 30-second global turn clock and owner results/last-trick placement against approved revision3",
       "priority": "P0",
       "status": "todo",
       "dependsOn": [],
