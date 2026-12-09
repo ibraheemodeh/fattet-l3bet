@@ -521,3 +521,56 @@ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-d
   left:calc(100% + 3px)!important;
  }
 }
+
+
+/* CHG-20261209-GAME01-TABLE-SIZE-POLISH
+ * GAME-01 Tarneeb only. Restore a readable, proportionate table silhouette
+ * on wide monitors and compact phones. This changes ONLY the felt table's
+ * size, rim shape and centering; keeps the four seats/fans and card positions
+ * attached to their original owner elements. Theme paints remain untouched.
+ * Other 49 games, the turn timer, bids, score and last trick are untouched. */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:980px!important;
+ min-width:0!important;
+ aspect-ratio:1.86/1!important;
+ min-height:clamp(390px,48svh,540px)!important;
+ margin-inline:auto!important;
+ border-width:8px!important;
+ border-radius:clamp(80px,10vw,132px)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table::before{
+ box-sizing:border-box!important;
+ inset:11px!important;
+ border-radius:inherit!important;
+}
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  max-width:100%!important;
+  min-height:clamp(385px,50svh,520px)!important;
+  border-radius:clamp(76px,12vw,115px)!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:100%!important;
+  max-width:none!important;
+  aspect-ratio:auto!important;
+  min-height:clamp(355px,48svh,460px)!important;
+  margin-top:53px!important;
+  margin-bottom:0!important;
+  border-width:6px!important;
+  border-radius:clamp(48px,15vw,68px)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table::before{
+  inset:9px!important;
+  border-radius:inherit!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  min-height:360px!important;
+  border-radius:48px!important;
+ }
+}
