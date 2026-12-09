@@ -55,8 +55,8 @@ def main():
                     page.evaluate("""async()=>{const arc=document.querySelector('.approved-turn-arc');
                      const a=arc.getAnimations()[0];await a.ready;a.pause();
                      window.__glowAnimation=a;}""")
-                    for millis,low,high in [(0,-0.5,1),(1000,2,5),(5000,15,19),
-                        (10000,31,36),(20000,64,70),(29000,94,99),(30000,99,101)]:
+                    for millis,low,high in [(0,-0.5,1),(1000,7,9),(5000,37,40),
+                        (10000,76,80),(20000,153,158),(29000,223,228),(30000,230,236)]:
                         page.evaluate('(ms)=>{window.__glowAnimation.currentTime=ms}',millis)
                         sampled=page.evaluate('() => window.__tarneebGlowUAT.inspect()')
                         value=float(sampled['offset'].replace('px',''))
