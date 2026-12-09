@@ -5974,13 +5974,15 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
    CSS owns the FULL ring animation; --tarneeb-ring-ms is initialized at
    render using the live remaining 30s (also correct after resume). */
 @keyframes tarneeb-name-glow-full-30s{
- to{stroke-dashoffset:233.097336}
+ to{stroke-dasharray:0 233.097336}
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
- /* Physical perimeter of x=2,y=2,w=96,h=36,rx=18.  Using a 100px dash
-    kept the painted perimeter unchanged for the first ~10s despite
-    computed stroke-dashoffset moving.  This now starts shrinking at 30s. */
- stroke-dasharray:233.097336 233.097336!important;
+ /* Tarneeb only: animate the ACTUAL bright dash length, not just its
+    offset. Pixel screenshots showed a static ring until 20s despite
+    computed offset advancing. This directly shrinks the lit portion
+    from the first second, preserving the exact 30s turn clock. */
+ stroke-dasharray:var(--tarneeb-ring-fill,233.097336) 233.097336;
+ stroke-dashoffset:0;
  animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;
  transition:none!important;
 }
