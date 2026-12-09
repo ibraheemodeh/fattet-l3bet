@@ -470,8 +470,14 @@ function scheduleApprovedClockLabel(s,signature){
   if(ring){
    ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
    ring.setAttribute('data-turn-timer-left-ms',String(Math.ceil(left)));
+   if(s.kind==='tarneeb'){
+    // Keep the bright perimeter synchronized with the SAME 30s deadline
+    // as the number, not with the legacy 20s CSS keyframe.
+    const arc=ring.querySelector('.approved-turn-arc');
+    if(arc)arc.style.strokeDashoffset=(100-100*left/APPROVED_TURN_MS).toFixed(2);
+   }
   }
-  if(seconds>0)turnTicker=setTimeout(tick,1000);
+  if(seconds>0)turnTicker=setTimeout(tick,s.kind==='tarneeb'?100:1000);
  };
  turnTicker=setTimeout(tick,1000);
 }
