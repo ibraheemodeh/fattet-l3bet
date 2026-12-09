@@ -592,9 +592,11 @@ function player(s,p){
  // The badge is not shown during bidding or when the suit has not yet been chosen.
  // In Syrian 41 the trump is revealed by the deal, not bid for or chosen by a bidder.
  // Display its suit at the dealer seat; do not change game rules.
- const bidderTrump=((s.kind==='tarneeb'&&s.bidder===p)||(syrian&&s.dealer===p))&&C.suits.includes(s.trump)?
+ const bidderTrump=s.kind==='tarneeb'&&s.bidder===p&&C.suits.includes(s.trump)?
   '<span class="tarneeb-bidder-trump" data-tarneeb-bidder-trump="'+p+'" aria-label="طرنيب '+esc(C.suitName[s.trump])+'">'+C.symbol[s.trump]+'</span>':'';
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${bidderTrump}${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const syrianTrump=syrian&&s.dealer===p&&C.suits.includes(s.trump)?
+  '<span class="syrian-dealer-trump" data-syrian-dealer-trump="'+p+'" aria-label="طرنيب '+esc(C.suitName[s.trump])+'">'+C.symbol[s.trump]+'</span>':'';
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${bidderTrump}${syrianTrump}${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
