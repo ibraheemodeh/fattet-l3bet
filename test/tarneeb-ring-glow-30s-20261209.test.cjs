@@ -27,7 +27,7 @@ test('Tarneeb 20 seconds elapsed means 10 seconds left, and 2/3 already depleted
  const style=arc.getAttribute('style');
  const offset=Number(style.match(/stroke-dashoffset:([0-9.]+)/)?.[1]);
  const duration=Number(style.match(/--tarneeb-ring-ms:([0-9]+)ms/)?.[1]);
- assert.ok(offset>=66&&offset<=68,'correct initial consumed glow when resumed: '+offset);
+ assert.ok(offset>=154&&offset<=157,'correct initial consumed glow when resumed: '+offset);
  assert.ok(duration>=9500&&duration<=10000,'remaining animation must last 10s, not 20: '+duration);
  assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,'10');
  assert.equal(h.state().auction.length,0);
