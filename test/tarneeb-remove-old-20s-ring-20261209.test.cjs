@@ -8,7 +8,7 @@ test('Tarneeb: old 20-second ring is completely removed, 30-second one is unique
  const css=fs.readFileSync('src/styles.css','utf8');
  assert.doesNotMatch(css,/animation\s*:[^;\n]*20s\b/i);
  assert.ok(css.includes('animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;'));
- assert.ok(css.includes('stroke-dasharray:233.097336 233.097336!important;'));
+ assert.ok(css.includes('stroke-dasharray:var(--tarneeb-ring-fill,233.097336) 233.097336;'));
  assert.ok(css.includes('animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;'));
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
