@@ -39,7 +39,7 @@ test('old last-trick LEFT shared decision cannot be silently accepted',()=>{
  const v=fixture();v.owner.sharedDecisions.find(x=>x.id==='SH-06').text='آخر لمّة على اليسار تحت النتائج';
  v.ownerText=JSON.stringify(v.owner);v.ownerReportedSha=gitBlobSha(v.ownerText);
  v.pin.sourceBlobSha=v.ownerReportedSha;
- assert.ok(auditRevision4(v).errors.some(x=>x.includes('SH-10')));
+ assert.ok(auditRevision4(v).errors.some(x=>x.includes('SH-06')));
 });
 test('unapproved game cannot be elevated to owner-locked in revision 4',()=>{
  const v=fixture();v.owner.games[6].ownerApproval.locked=true;
