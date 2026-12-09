@@ -23,6 +23,7 @@ def main():
        return {name:c?.animationName,duration:a?.effect?.getTiming()?.duration,
         offset:c?.strokeDashoffset,stroke:c?.stroke,
         label:document.querySelector('[data-turn-seconds-seat="0"]')?.textContent,
+        activeAnimationCount:arc?.getAnimations().length||0,
         inline:arc?.getAttribute('style'),turn:active?.state?.turn};
       },
       disableJsTicker:()=>{clearTimeout(turnTicker);turnTicker=null}
@@ -46,6 +47,7 @@ def main():
                     start=page.evaluate('() => window.__tarneebGlowUAT.inspect()')
                     assert start['label']=='30' and start['turn']==0,(width,'initial label/turn',start)
                     assert start['name']=='tarneeb-name-glow-full-30s',(width,'legacy animation wins',start)
+                    assert start['activeAnimationCount']==1,(width,'duplicate name ring animations',start)
                     assert 29500<=start['duration']<=30000,(width,'animation length',start)
                     # Stop JS updates to imitate throttled ChatGPT iframe; the
                     # CSS perimeter must animate on its own, from second 30.
