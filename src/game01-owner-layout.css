@@ -130,3 +130,49 @@ body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-
 body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table .mobile-fan-card{
  border-color:#ddaf7d;background:radial-gradient(circle at 40% 25%,#764656,#351f36)!important;
 }
+
+/* OWNER 2026-12-09 — GAME #01 ONLY: keep opponents' real remaining card BACKS visible.
+   The floating seat labels were covering the 13-card fans. Give every fan
+   a dedicated free strip, away from its own player's name and opponent seats.
+   No suit/rank information is exposed, and NO game logic or timer is changed. */
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan{
+ display:block!important;
+ position:absolute!important;
+ z-index:4!important;
+ opacity:1!important;
+ overflow:visible!important;
+ pointer-events:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--2{
+ /* Top fan below top-seat name, separated from it, not behind it. */
+ top:74px!important;
+ left:50%!important;
+ transform:translateX(-50%)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table :is(.mobile-opponent-fan--1,.mobile-opponent-fan--3){
+ /* Side fans above the side nameplates; one clear column per opponent. */
+ top:-25px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--1{
+ right:8px!important;left:auto!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--3{
+ left:8px!important;right:auto!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan .mobile-fan-card{
+ box-sizing:border-box;
+ border-width:2px!important;
+ opacity:1!important;
+ box-shadow:0 0 0 1px rgba(255,244,205,.27),0 2px 6px rgba(0,0,0,.40)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan .mobile-fan-card i{
+ opacity:.92!important;
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--1{
+  right:5px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table .mobile-opponent-fan--3{
+  left:5px!important;
+ }
+}
