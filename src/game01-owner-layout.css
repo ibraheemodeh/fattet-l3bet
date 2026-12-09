@@ -691,3 +691,37 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
  top:6px!important;
  margin:0!important;
 }
+
+/* CHG-20261209-GAME01-PANEL-SEATS-PLUS20
+ * Tarneeb review only, owner order: grow the most recent 96% desktop table
+ * by another 20% where canvas allows (940.8px -> 1128.96px), preserve mobile
+ * entirely, keep current round played-cards centered; only reposition seats
+ * 1/3 vertically and last-trick top-right. Preserve rules, 30s ring, scoreboard.
+ */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+   width:min(115.2%,100%)!important;
+   max-width:1128.96px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{
+   top:50%!important;
+   bottom:auto!important;
+   right:-42px!important;
+   left:auto!important;
+   transform:translateY(-50%)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
+   top:50%!important;
+   bottom:auto!important;
+   left:-42px!important;
+   right:auto!important;
+   transform:translateY(-50%)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+   top:10px!important;
+   right:12px!important;
+   left:auto!important;
+   margin:0!important;
+ }
+}
