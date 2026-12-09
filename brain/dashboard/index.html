@@ -122,9 +122,7 @@ async function updateRuntime(){
   const r=overview.value;
   q('#service-overview').textContent='سجل المهام: '+r.summary.total+
    ' | جاهزة للفحص: '+r.nextActions.map(t=>t.id).join('، ')+
-   ' | مصاريف API: '+r.summary.zeroPaidApiBudgetUsd+'
-</body></html>
-;
+   ' | مصاريف API: '+r.summary.zeroPaidApiBudgetUsd;
  }else q('#service-overview').textContent='سجل المهام غير متاح — لا يمكن تأكيد الحالة';
  if(model.status==='fulfilled'){
   const m=model.value;
