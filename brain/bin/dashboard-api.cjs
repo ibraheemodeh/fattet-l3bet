@@ -4,7 +4,7 @@ const {readMemory}=require('./operations.cjs');
 const {buildOverview}=require('../core/overview.cjs');
 const {inspect}=require('./free-ai-check.cjs');
 const {auditGithub}=require('../adapters/github-live.cjs');
-const {run:verifyOwnerRevision}=require('./owner-revision3-gate.cjs');
+const {run:verifyOwnerRevision}=require('./owner-revision4-gate.cjs');
 const {run:verifyGameEvidence}=require('./game-evidence-audit.cjs');
 const ROUTES=new Set(['/api/overview','/api/model','/api/github','/api/owner-uat']);
 function json(response,code,data){
@@ -60,8 +60,8 @@ async function apiResponse(request,response,{
    const verified=owner.ok&&game.ok;
    json(response,200,{
     status:verified?'OWNER_REVIEW_REQUIRED_TECHNICAL_GATES_PASS':'REVIEW_REQUIRED',
-    ownerReferenceVerified:owner.ok,revision:3,ownerTurnSeconds:30,
-    lastTrickPosition:'LEFT_FOR_TRUE_TRICK_GAMES',
+    ownerReferenceVerified:owner.ok,revision:4,ownerTurnSeconds:30,
+    lastTrickPosition:'RIGHT_FOR_TRUE_TRICK_GAMES',
     approvedOfflineGames:owner.ok?6:null,nextGameAwaitingOwner:7,
     candidateSourceSha:game.sourceSha,
     browserGateRuns:{passed:game.requiredPassed,total:game.requiredTotal},
