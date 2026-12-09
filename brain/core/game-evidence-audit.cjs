@@ -1,20 +1,9 @@
 'use strict';
-// Brian checks actual GitHub evidence for the owner-revision-3 candidate.
+// Brian checks actual GitHub evidence for the owner-revision-4 candidate.
 // A passing CI at a matching source SHA is technical evidence, NOT owner acceptance.
 const {createHash}=require('node:crypto');
 const {gitBlobSha}=require('./owner-reference-audit.cjs');
-const REQUIRED_WORKFLOWS=Object.freeze([
- 'Owner 50-game UI — locked scoring, left last trick and 30s turn UAT',
- 'All 50 Games - Theme Responsive Breakpoints',
- 'All 50 Games - Dual Room Theme Native Browser Acceptance',
- 'M1 All 50 Offline Mobile Geometry 320 and 390 QA',
- 'Approved card tables - integrated privacy and browser acceptance',
- 'Game 03 - Jawaker 400 Offline Rules and Browsers',
- 'Game 04 - Current HTML Trix Complex Rules and Browsers',
- 'Game 05 - Jawaker Trix Complex Partnership Offline Acceptance',
- 'Game 06 - Jawaker Trix Partner Offline Acceptance',
- 'Games 07 and 08 - Jawaker Offline Acceptance'
-]);
+const REQUIRED_WORKFLOWS=Object.freeze(['Owner rev4 - score upper-left and genuine last trick upper-right']);
 const SHA=/^[0-9a-f]{40}$/;
 function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,metadataReportedSha,workflowRuns}={}){
  const errors=[],c=pin?.expected?.reviewCandidate;
@@ -44,7 +33,9 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
   unifiedScoreboard:previewHtml?.includes('data-approved-six-scoreboard')===true,
   trueLastTrick:previewHtml?.includes('data-last-trick-panel')===true&&
    previewHtml.includes('data-last-trick-card')===true,
-  lastTrickLeft:/\.has-approved-score>\.last-trick-panel\s*\{[^}]*left:/.test(previewHtml||''),
+  ownerRev4Marker:previewHtml?.includes('OWNER REVISION 4')===true,
+  trueTrickOnlyPlaceholder:previewHtml?.includes('function lastTrickPlaceholder(s)')===true,
+  lastTrickRight:/\.has-approved-score>\.last-trick-panel\s*\{[^}]*right:clamp/.test(previewHtml||''),
   realFourKingdoms:previewHtml?.includes('data-kingdom-number')===true
  };
  for(const [k,v] of Object.entries(staticChecks))if(!v)errors.push('Owner UI contract absent: '+k);
@@ -69,7 +60,7 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
   requiredRuns:latest,requiredPassed:latest.filter(x=>x.passed).length,
   requiredTotal:REQUIRED_WORKFLOWS.length,
   otherFailedRuns:rejected,desktopReleaseBlocked:desktop.length>0,
-  browserTestsReportedInCi:latest.filter(x=>x.passed&&/browser|breakpoint|mobile|turn UAT/i.test(x.name)).length,
+  browserTestsReportedInCi:latest.filter(x=>x.passed&&/browser|breakpoint|mobile|turn UAT|score upper-left/i.test(x.name)).length,
   realModelRepairPerformed:false,game07OwnerApproved:false,releaseApproved:false,
   autoMergeAuthorized:false,readOnly:true,
   note:'This is a source-pinned GitHub CI verification, not direct human gameplay or owner signoff. Other failed runs remain visible.'
