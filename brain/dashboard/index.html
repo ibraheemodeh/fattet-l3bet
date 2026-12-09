@@ -150,7 +150,7 @@ async function updateOwnerUat(){
   const unpassed=(x.requiredCi||[]).filter(i=>!i.passed).map(i=>i.name);
   place.textContent='فحص المالك: '+x.status+
    ' | المؤقت المعتمد: '+x.ownerTurnSeconds+' ثانية لكل الألعاب'+
-   ' | آخر لمّة حقيقية: يسار'+
+   ' | آخر لمّة حقيقية: يمين'+
    ' | فحوص المصدر نفسه: '+x.browserGateRuns.passed+'/'+x.browserGateRuns.total+
    ' | اللعبة السابعة: بانتظار اعتمادك'+
    (x.desktopReleaseBlocked?' | بناء الكمبيوتر فيه فشل منفصل':'')+
