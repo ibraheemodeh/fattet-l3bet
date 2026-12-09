@@ -144,7 +144,7 @@ async function updateGithub(){
 }
 async function updateOwnerUat(){
  const place=q('#service-owner-uat');
- place.textContent='جارٍ تدقيق القفل الثالث ودليل اختبارات المتصفح على نفس SHA...';
+ place.textContent='جارٍ تدقيق القفل الرابع ودليل اختبارات المتصفح على نفس SHA...';
  try{
   const x=await fetchJson('/api/owner-uat');
   const unpassed=(x.requiredCi||[]).filter(i=>!i.passed).map(i=>i.name);
