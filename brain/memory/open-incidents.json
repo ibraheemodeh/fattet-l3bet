@@ -40,11 +40,13 @@
         "referencePath": "preview/trix-complex-partner-scoreboard-v2-20261207.html"
       },
       "suspectedRootCause": "A whole HTML file was replaced to undo one UI change, bypassing a before/after approved-feature comparison.",
-      "prevention": "Patch the smallest component; verify the approved 2x2 left board, previous trick right, 20-second live timer and legal timeout behavior using Chromium and CI on the exact published SHA.",
+      "prevention": "Patch only the requested component; compare current owner revision3 30s global score and genuine LEFT last trick against the isolated candidate SHA, then visually verify no regression on mobile and desktop. Never restore an entire legacy HTML file.",
       "forbiddenShortcut": "Do not claim that a screenshot proves the timer works, or reuse CI from a previous SHA.",
       "repairedSourceSha": null,
       "verifiedFixCiRun": null,
-      "verifiedLessonId": null
+      "verifiedLessonId": null,
+      "latestOwnerRevision": 3,
+      "latestOwnerDecisionNote": "Owner rev3 demands genuine last trick LEFT, universal dark-green/gold approved score styling with real game values, and 30s countdown. The original 20s/right baseline is historical evidence only."
     },
     {
       "id": "INC-20261208-003",
@@ -60,11 +62,13 @@
         "referencePath": "index.html"
       },
       "suspectedRootCause": "The actual timer logic remains Game05-specific after the owner expanded the requirement in SH-10.",
-      "prevention": "Implement only the necessary legally correct timeout transitions in every approved variant, independently test bidding/doubling/trick/sequence, timer persistence and pause/resume, and compare with approved UI on 320/390/768/1440.",
+      "prevention": "Require correct 30-second timer across all 50 by game mode, legal action on active-seat timeout, solo timer without fake opponent, original timers preserved, save/resume, real browser evidence on source SHA; do not replace approved home page absent owner instruction.",
       "forbiddenShortcut": "Do not relabel a static countdown as a working turn timer, clone Game05 transitions into unrelated games, or announce all-six timer acceptance without browser evidence.",
       "repairedSourceSha": null,
       "verifiedFixCiRun": null,
-      "verifiedLessonId": null
+      "verifiedLessonId": null,
+      "latestOwnerRevision": 3,
+      "latestOwnerDecisionNote": "Current authoritative SH-10 now requires 30 seconds in all 50 games, not 20 seconds in games 01-06. An isolated 30s candidate passed owner browser CI at source 6fd0bb4c08fd0923e487a3c85dd2476b344e2582, but public gh-pages/index.html remains an earlier reference and no owner deployment approval is inferred."
     }
   ]
 }
