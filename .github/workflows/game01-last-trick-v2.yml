@@ -1,0 +1,39 @@
+name: Game01 last trick 4-seat visual geometry v2
+on:
+  push:
+    branches:
+      - fix/game01-last-trick-true-layout-v2-20261209
+    paths:
+      - "src/game01-owner-layout.css"
+      - "test/e2e/game01-last-trick-v2.py"
+      - ".github/workflows/game01-last-trick-v2.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Capture and verify Tarneeb last trick geometry
+        run: python test/e2e/game01-last-trick-v2.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game01-last-trick-v2-eight-screenshots
+          path: artifacts/game01-last-trick-v2/*.png
+          if-no-files-found: warn
+          retention-days: 14
