@@ -1,0 +1,33 @@
+name: Final owner one-link Tarneeb + Syrian41 real-browser release gate
+on:
+  push:
+    branches:
+      - qa/tarneeb-five-ui-regressions-20261209
+    paths:
+      - '.github/workflows/final-owner-game01-game02-browser.yml'
+      - 'test/e2e/final_owner_combined_browser_check.py'
+      - 'preview/Game01-Game02-50-Games-Final-Review-20261209.html'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  combined-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Test exact final 50-game HTML, game01 and game02, phone and desktop
+        run: python test/e2e/final_owner_combined_browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: final-owner-game01-game02-browser-evidence
+          path: artifacts/owner-combined-review/*.png
+          if-no-files-found: warn
+          retention-days: 14
