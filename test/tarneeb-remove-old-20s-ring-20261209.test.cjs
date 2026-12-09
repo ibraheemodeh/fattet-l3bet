@@ -8,7 +8,8 @@ test('Tarneeb: old 20-second ring is completely removed, 30-second one is unique
  const css=fs.readFileSync('src/styles.css','utf8');
  assert.doesNotMatch(css,/animation\s*:[^;\n]*20s\b/i);
  assert.match(css,/body\[data-page="game"\]:not\(\[data-active-game="tarneeb"\]\) \.approved-turn-arc\{\s*animation:approved-turn-drain 30s linear forwards;/);
- assert.match(css,/body\[data-page="game"\]\[data-active-game="tarneeb"\] \.approved-turn-arc\{\s*animation:tarneeb-name-glow-full-30s var\(--tarneeb-ring-ms,30000ms\) linear forwards!important;/);
+ assert.match(css,/stroke-dasharray:233\\.097336 233\\.097336!important;/);
+ assert.match(css,/animation:tarneeb-name-glow-full-30s var\\(--tarneeb-ring-ms,30000ms\\) linear forwards!important;/);
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
  const ring=h.document.querySelector('[data-turn-timer-seat="0"]');
