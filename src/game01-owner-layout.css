@@ -211,3 +211,100 @@ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table :is(.mo
 @media(max-width:360px){
  body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table :is(.mobile-opponent-fan--1,.mobile-opponent-fan--3)::after{height:5px}
 }
+
+
+/* CHG-20261209-GAME01-LAST-TRICK-CARD-FACE
+   Owner reverted previous V1/V2 layout: preserve ORIGINAL 3x3
+   last-trick compass, title, score, names, seat arrangement, placeholder.
+   Adjust ONLY the playing-card face inside completed trick, tarneeb.
+   Original clean-deck center font was globally 39px on mobile, larger than
+   its 33x46px last-trick card. That visual overflow is now normalized. */
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card{
+ box-sizing:border-box!important;
+ width:40px!important;
+ min-width:40px!important;
+ max-width:40px!important;
+ height:53px!important;
+ min-height:53px!important;
+ max-height:53px!important;
+ flex:0 0 53px!important;
+ margin:0!important;
+ padding:0!important;
+ border:1px solid #c8b99e!important;
+ border-radius:5px!important;
+ background:#fffef9!important;
+ color:#19251e!important;
+ box-shadow:none!important;
+ transform:none!important;
+ filter:none!important;
+ opacity:1!important;
+ overflow:hidden!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card.red{
+ color:#b82739!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > .card-corner{
+ box-sizing:border-box!important;
+ position:absolute!important;
+ left:3px!important;
+ top:3px!important;
+ right:auto!important;
+ bottom:auto!important;
+ font:800 11px/1 Georgia,"Segoe UI",serif!important;
+ text-align:center!important;
+ color:inherit!important;
+ z-index:2;
+ transform:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > .card-corner i{
+ display:block!important;
+ margin:2px 0 0!important;
+ font:normal 9px/1 Georgia,"Segoe UI Symbol",serif!important;
+ color:inherit!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > b.clean-card-center{
+ box-sizing:border-box!important;
+ position:absolute!important;
+ display:grid!important;
+ place-items:center!important;
+ inset:24% 5% 5%!important;
+ margin:0!important;
+ padding:0!important;
+ font:700 22px/1 Georgia,"Segoe UI Symbol",serif!important;
+ text-align:center!important;
+ color:inherit!important;
+ text-shadow:none!important;
+ filter:none!important;
+ pointer-events:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play{
+ gap:1px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > small{
+ min-height:18px!important;
+ line-height:1.1!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card{
+  width:35px!important;
+  min-width:35px!important;
+  max-width:35px!important;
+  height:49px!important;
+  min-height:49px!important;
+  max-height:49px!important;
+  flex-basis:49px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > .card-corner{
+  font-size:10px!important;
+  left:3px!important;
+  top:2px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > .card-corner i{
+  font-size:8px!important;
+  margin-top:1px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4 > .last-trick-play > .playing-card.clean-deck-card > b.clean-card-center{
+  font-size:19px!important;
+  inset:23% 5% 5%!important;
+ }
+}
