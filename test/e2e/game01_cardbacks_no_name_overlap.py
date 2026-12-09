@@ -42,7 +42,16 @@ with sync_playwright() as pw:
       for(const t of [0,1000,10000,20000,30000]){animation.currentTime=Math.min(t,duration);offsets.push(parseFloat(getComputedStyle(ring).strokeDashoffset));}
       return {theme:document.body.dataset.roomTheme,fans,duration,offsets,table:rect(document.querySelector('.felt-table'))};
     }""")
-    print(json.dumps({"viewport":width,"theme":theme,**result},ensure_ascii=False))
+    controls=page.evaluate("""() => {
+      const rect=e=>e.getBoundingClientRect();
+      const area=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
+      const cards=[...document.querySelectorAll('[data-fan-seat] .mobile-fan-card')];
+      return [...document.querySelectorAll('.center-panel button')].flatMap(b=>{
+        const intersections=cards.filter(c=>area(rect(c),rect(b))>4);
+        return intersections.length?[{label:b.textContent.trim(),count:intersections.length,bbox:rect(b).toJSON()}]:[];
+      });
+    }""")
+    print(json.dumps({"viewport":width,"theme":theme,"controlOverlaps":controls,**result},ensure_ascii=False))
     assert all(x['actualCards']==13 and x['publicCount']==13 for x in result['fans']),"Opponent backs missing or wrong count"
     assert not any(x['overlaps'] for x in result['fans']),"Some player nameplates cover their cards"
     assert not any(x['hidden'] for x in result['fans']),"Some card backs invisible"
