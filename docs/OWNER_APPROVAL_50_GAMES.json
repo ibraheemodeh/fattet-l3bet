@@ -1,6 +1,6 @@
 {
   "schema": "fattet-l3bet.owner-game-approvals",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "asOf": "2026-12-09",
   "authority": "المالك وحده؛ لا يُترجم نجاح الاختبارات أو حالة هندسية تاريخية إلى موافقة بشرية",
   "canonicalRepo": "ibraheemodeh/fattet-l3bet",
@@ -18,6 +18,16 @@
       "branch": "gh-pages",
       "path": "preview/trix-complex-partner-scoreboard-v2-20261207.html",
       "blobSha": "5e60472a26b28410d22d263553dd47c4be427b39"
+    },
+    "approvedTarneeb20261209": {
+      "branch": "gh-pages",
+      "path": "play-tarneeb-APPROVED-20261209.html",
+      "blobSha": "2065a5baf5e8f7491b80d030c237a95aac88b592",
+      "sourceBranch": "feature/game01-trix-complex-table-name-style-20261209",
+      "sourceCommit": "00b51c6e8df9776e4fd1ff4dfd15ee871b512846",
+      "verifiedAt": "2026-12-09",
+      "preview": "https://ibraheemodeh.github.io/fattet-l3bet/play-tarneeb-APPROVED-20261209.html",
+      "ownerLocked": true
     }
   },
   "counts": {
@@ -106,8 +116,8 @@
       "summary": "شراكة • ٣١ / ٤١ / ٦١ نقطة",
       "ownerApproval": {
         "status": "APPROVED_OFFLINE_WEB",
-        "decisionDate": "2026-12-03",
-        "decisionEvidence": "تصريح المالك المباشر المثبت في تاريخ اعتماده، مع وثيقة GitHub",
+        "decisionDate": "2026-12-09",
+        "decisionEvidence": "تأكيد المالك الصريح «اعتمد بالكامل» بعد معاينة نسخة الطرنيب ذات تنسيق الطاولة والأسماء المأخوذ من تركس كمبلكس، بتاريخ 2026-12-09؛ نطاق الويب المحلي فقط.",
         "locked": true,
         "scope": "WEB_OFFLINE_WITH_BOTS_ONLY",
         "network": "DEFERRED_UNTIL_50_OFFLINE_GAMES"
@@ -148,6 +158,18 @@
           "scope": "ui",
           "statement": "عرض الطلب والأكلات المنجزة بالأخضر، وعداد الأكلات منفصلًا قرب اللاعب؛ الحفاظ على لوحة طرنيب المعتمدة ومقاس أزرار المزاد على الجوال.",
           "locked": true
+        },
+        {
+          "id": "G01-07",
+          "scope": "ui",
+          "statement": "اعتماد شكل الطاولة والمقاعد ومربعات الأسماء الأربعة في الطرنيب كما في تركس كمبلكس المعتمدة، بنفس ترتيب الذات أسفل، ليان أعلى، وخصمين بالجانبين؛ إزالة اختلال وامتداد مربع اسم اللاعب، دون تعديل قواعد أو نقاط طرنيب.",
+          "locked": true
+        },
+        {
+          "id": "G01-08",
+          "scope": "ui",
+          "statement": "النسخة البصرية النهائية المعتمدة بتاريخ 9 ديسمبر 2026 تحافظ على نتائج الفريق أعلى اليسار ومربع آخر لمّة الحقيقية أعلى اليمين، وورق اللمّة ظاهر في الوسط، أوراق الخصم مخفية الوجه، والثيمين ومؤقت 30 ثانية حول اسم صاحب الدور فقط؛ لا تغيير لأي جزء دون أمر صريح جديد.",
+          "locked": true
         }
       ],
       "inheritedSharedDecisions": [
@@ -171,7 +193,17 @@
           "docs/GAME01_TARNEEB_FINAL_OFFLINE_CLOSURE_20261203.md",
           "docs/GAME01_TARNEEB_GUI_CLOSURE_20261202.md",
           "docs/GAME01_TARNEEB_POST_ACCEPTANCE_CODE_AUDIT.md"
-        ]
+        ],
+        "approvedVisualBaseline20261209": {
+          "branch": "gh-pages",
+          "file": "play-tarneeb-APPROVED-20261209.html",
+          "blobSha": "2065a5baf5e8f7491b80d030c237a95aac88b592",
+          "sourceBranch": "feature/game01-trix-complex-table-name-style-20261209",
+          "sourceCommit": "00b51c6e8df9776e4fd1ff4dfd15ee871b512846",
+          "approvalPhrase": "اعتمد بالكامل",
+          "approvalDate": "2026-12-09",
+          "url": "https://ibraheemodeh.github.io/fattet-l3bet/play-tarneeb-APPROVED-20261209.html"
+        }
       }
     },
     {
@@ -2122,6 +2154,15 @@
     }
   ],
   "changeLog": [
+    {
+      "date": "2026-12-09",
+      "game": 1,
+      "kind": "OWNER_REAPPROVE_GAME01_TRIX_STYLE_20261209",
+      "summary": "المالك قال «اعتمد بالكامل» بعد اعتماد نقل تنسيق طاولة تركس كمبلكس ومربعات أسمائها إلى طرنيب. اعتماد بصري نهائي وقفل للعبة 01 محليًا؛ تثبيت HTML منشور مطابق للنسخة التي وافق عليها، وبقية القواعد والنتائج/المؤقت دون تغيير.",
+      "sourceBranch": "feature/game01-trix-complex-table-name-style-20261209",
+      "sourceCommit": "00b51c6e8df9776e4fd1ff4dfd15ee871b512846",
+      "approvedPreview": "https://ibraheemodeh.github.io/fattet-l3bet/play-tarneeb-APPROVED-20261209.html"
+    },
     {
       "date": "2026-12-03",
       "game": 1,
