@@ -1,4 +1,4 @@
-name: Tarneeb physical SVG 30s glow pixel UAT
+name: Tarneeb conic border visible from 30s UAT
 on:
   push:
     branches: [fix/tarneeb-svg-path-30s-visible-20261209]
@@ -33,8 +33,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Prove PIXELS disappear from the FIRST second
         run: |
-          python scripts/qa/tarneeb_ring_real_pixels_20261209.py
-          python scripts/qa/tarneeb_css_first_second_30s_20261209.py
+          python scripts/qa/tarneeb_conic_ring_pixels_20261209.py
           python scripts/qa/tarneeb_seat_score_contrast_20261209.py
       - name: Publish isolated TARNEEB preview only after pixel QA success
         shell: bash
@@ -43,12 +42,12 @@ jobs:
           git fetch origin gh-pages
           git worktree add --detach "$RUNNER_TEMP/tarneeb-pixel" origin/gh-pages
           mkdir -p "$RUNNER_TEMP/tarneeb-pixel/preview"
-          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-svg-30s-visible-from-first-second-20261209.html"
-          printf '{"sourceSha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-svg-30s-visible-from-first-second-20261209.meta.json"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-conic-30s-visible-from-first-second-20261209.html"
+          printf '{"sourceSha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-conic-30s-visible-from-first-second-20261209.meta.json"
           cd "$RUNNER_TEMP/tarneeb-pixel"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add preview/tarneeb-svg-30s-visible-from-first-second-20261209.html preview/tarneeb-svg-30s-visible-from-first-second-20261209.meta.json
+          git add preview/tarneeb-conic-30s-visible-from-first-second-20261209.html preview/tarneeb-conic-30s-visible-from-first-second-20261209.meta.json
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Tarneeb 30s ring now visually changes from first second in pixel screenshot tests"
           for n in 1 2 3 4; do
