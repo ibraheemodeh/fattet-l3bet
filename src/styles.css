@@ -5615,3 +5615,60 @@ body[data-page="game"] .owner-solo-turn-seconds{
  background:#123d2e; color:#f8e4a5; font:800 12px/1.2 Tahoma,sans-serif;
  font-variant-numeric:tabular-nums; direction:ltr;
 }
+
+
+/* OWNER REVISION 4 — 2026-12-09: results TOP LEFT on all 50 game UIs;
+   genuine last completed trick TOP RIGHT for trick-taking card games only.
+   Corrects positioning only; never changes scoring, cards, seat order or 30s timer.
+   Overrides historical revision-3 left/below-last-trick layout. */
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+ padding-top:285px!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel{
+ top:10px!important;
+ left:clamp(10px,2.4vw,28px)!important;
+ right:auto!important;
+}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+ position:absolute!important;
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ margin:0!important;
+ max-width:min(203px,calc(48% - 12px))!important;
+ box-sizing:border-box!important;
+}
+body[data-page="game"] .expanded-game>.last-trick-panel{
+ margin:0 0 12px auto!important;
+}
+@media(max-width:650px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:330px!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel{
+  top:8px!important;
+  left:7px!important;
+  right:auto!important;
+ }
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:calc(50% - 11px)!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:6px!important;
+ }
+ body[data-page="game"] .expanded-game>.last-trick-panel{
+  margin:0 0 11px auto!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:350px!important;
+ }
+}
+/* The approved score layout for non-trick game surfaces remains unchanged
+   at top-left; never manufacture an invented trick on puzzles or rummy. */
