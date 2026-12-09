@@ -99,6 +99,30 @@ def main():
                   nextpic=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
                   probes[shift]=diff_pixels(basepic,nextpic)
                 print('DASH_ORIGIN_PROBES',probes,flush=True)
+                paths={
+                  'top':'M 50 2 H 80 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 20 2 H 50 Z',
+                  'bottom':'M 50 38 H 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 80 38 H 50 Z',
+                  'right':'M 98 20 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 98 20 Z',
+                  'left':'M 2 20 A 18 18 0 0 1 20 2 H 80 A 18 18 0 0 1 80 38 H 20 A 18 18 0 0 1 2 20 Z'
+                }
+                path_probes={}
+                for spot,d in paths.items():
+                  frame.evaluate("""(d)=>{
+                    const arc=document.querySelector('.approved-turn-arc');
+                    const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+                    p.setAttribute('d',d);p.setAttribute('class','approved-turn-arc');
+                    p.setAttribute('style',arc.getAttribute('style'));
+                    p.style.strokeDashoffset='0';arc.replaceWith(p);
+                    window.__arcPathAnimation=p.getAnimations()[0];
+                    window.__arcPathAnimation.pause();
+                  }""",d)
+                  frame.evaluate('(ms)=>window.__arcPathAnimation.currentTime=ms',0)
+                  pic0=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
+                  frame.evaluate('(ms)=>window.__arcPathAnimation.currentTime=ms',5000)
+                  pic5=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
+                  path_probes[spot]=diff_pixels(pic0,pic5)
+                print('PATH_START_PROBES',path_probes,flush=True)
+
 
               assert metrics['1000']['diffPixels']>0,(embedded,width,'no visual loss during FIRST second',metrics)
               assert metrics['5000']['diffPixels']>15,(embedded,width,'no visual loss during first five seconds',metrics)
