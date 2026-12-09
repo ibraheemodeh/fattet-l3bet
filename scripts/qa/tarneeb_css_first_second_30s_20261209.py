@@ -21,7 +21,7 @@ def main():
       inspect:()=>{const arc=document.querySelector('.approved-turn-arc');
        const a=arc?.getAnimations()?.[0],c=arc?getComputedStyle(arc):null;
        return {name:c?.animationName,duration:a?.effect?.getTiming()?.duration,
-        offset:c?.strokeDashoffset,stroke:c?.stroke,
+        offset:c?.strokeDashoffset,dashArray:c?.strokeDasharray,stroke:c?.stroke,
         label:document.querySelector('[data-turn-seconds-seat="0"]')?.textContent,
         activeAnimationCount:arc?.getAnimations().length||0,
         inline:arc?.getAttribute('style'),turn:active?.state?.turn};
@@ -55,11 +55,11 @@ def main():
                     page.evaluate("""async()=>{const arc=document.querySelector('.approved-turn-arc');
                      const a=arc.getAnimations()[0];await a.ready;a.pause();
                      window.__glowAnimation=a;}""")
-                    for millis,low,high in [(0,-0.5,1),(1000,2,5),(5000,15,19),
-                        (10000,31,36),(20000,64,70),(29000,94,99),(30000,99,101)]:
+                    for millis,low,high in [(0,230,236),(1000,224,227),(5000,192,197),
+                        (10000,153,158),(20000,76,80),(29000,7,9),(30000,-0.5,1)]:
                         page.evaluate('(ms)=>{window.__glowAnimation.currentTime=ms}',millis)
                         sampled=page.evaluate('() => window.__tarneebGlowUAT.inspect()')
-                        value=float(sampled['offset'].replace('px',''))
+                        value=float(sampled['dashArray'].split(',')[0].strip().replace('px',''))
                         assert low<=value<=high,(width,millis,'VISUAL glow must deplete immediately over 30s',value,sampled)
                     assert not errors,(width,errors)
                     print('PASS full 30s CSS perimeter glow',width,'0ms/1s/5s/10s/20s/29s/30s')

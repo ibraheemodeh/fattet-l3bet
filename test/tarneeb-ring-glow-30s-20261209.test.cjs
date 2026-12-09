@@ -4,43 +4,43 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {harness}=require('./harness.cjs');
 
-test('Tarneeb starts a genuine full-30-second CSS ring immediately with the name',()=>{
+test('Tarneeb name owns the full 30s visible conic ring from the beginning',()=>{
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
- const ring=h.document.querySelector('[data-turn-timer-seat="0"]');
- assert.ok(ring);
- const arc=ring.querySelector('.approved-turn-arc');
- assert.ok(arc);
- assert.match(arc.getAttribute('style'),/--tarneeb-ring-ms:30[0-9]{3}ms|--tarneeb-ring-ms:29[0-9]{3}ms/);
- assert.match(arc.getAttribute('style'),/stroke-dashoffset:0/);
- assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,'30');
- const s=h.state();
- assert.equal(s.turn,0);
- assert.equal(s.auction.length,0,'visual timer may not change game rules');
+ const name=h.document.querySelector('b.approved-timed-name');
+ assert.ok(name,'name must contain one owner-timed border');
+ assert.ok(name.querySelector('[data-turn-timer-seat="0"]'));
+ const style=name.getAttribute('style');
+ const initial=Number(style.match(/--tarneeb-start-pct:([0-9.]+)%/)?.[1]);
+ const ms=Number(style.match(/--tarneeb-ring-ms:([0-9]+)ms/)?.[1]);
+ assert.ok(initial>=99&&initial<=100,'full ring at 30s: '+initial);
+ assert.ok(ms>=29500&&ms<=30000,'full 30s duration: '+ms);
+ assert.equal(name.querySelector('[data-turn-seconds-seat="0"]').textContent,'30');
+ assert.equal(h.state().auction.length,0,'visual only, rules untouched');
  assert.deepEqual(h.errors,[]);
 });
-test('Tarneeb 20 seconds elapsed means 10 seconds left, and 2/3 already depleted on render',()=>{
+test('Tarneeb resuming with 10s remaining starts the conic at 33%, not 100%',()=>{
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
- h.eval('active.turnClock.startedAt=Date.now()-20000;render()');
- const arc=h.document.querySelector('[data-turn-timer-seat="0"] .approved-turn-arc');
- const style=arc.getAttribute('style');
- const offset=Number(style.match(/stroke-dashoffset:([0-9.]+)/)?.[1]);
- const duration=Number(style.match(/--tarneeb-ring-ms:([0-9]+)ms/)?.[1]);
- assert.ok(offset>=66&&offset<=68,'correct initial consumed glow when resumed: '+offset);
- assert.ok(duration>=9500&&duration<=10000,'remaining animation must last 10s, not 20: '+duration);
- assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,'10');
- assert.equal(h.state().auction.length,0);
+ h.eval("active.turnClock.startedAt=Date.now()-20000;render()");
+ const name=h.document.querySelector('b.approved-timed-name');
+ const style=name.getAttribute('style');
+ const pct=Number(style.match(/--tarneeb-start-pct:([0-9.]+)%/)?.[1]);
+ const ms=Number(style.match(/--tarneeb-ring-ms:([0-9]+)ms/)?.[1]);
+ assert.ok(pct>=32&&pct<=34,'resume arc must start 1/3 full: '+pct);
+ assert.ok(ms>=9500&&ms<=10000,'remaining 10 seconds: '+ms);
+ assert.equal(name.querySelector('[data-turn-seconds-seat="0"]').textContent,'10');
  assert.deepEqual(h.errors,[]);
 });
-test('Tarneeb-only CSS overrides legacy 20s animation with a single 30s CSS timeline',()=>{
+test('Tarneeb old SVG lit ring disabled and the new conic ring is a single 30s CSS animation',()=>{
  const css=fs.readFileSync('src/styles.css','utf8');
- assert.match(css,/@keyframes tarneeb-name-glow-full-30s\s*\{\s*to\{stroke-dashoffset:100\}/);
- assert.match(css,/data-active-game="tarneeb"\] \.approved-turn-arc\{\s*animation:tarneeb-name-glow-full-30s var\(--tarneeb-ring-ms,30000ms\) linear forwards!important/);
- assert.ok(!css.includes('Tarneeb ONLY: perimeter glow consumes the actual full'),'obsolete JS ring rule must be removed');
+ assert.ok(css.includes('@property --tarneeb-arc-progress'));
+ assert.ok(css.includes('animation:tarneeb-name-conic-30s var(--tarneeb-ring-ms,30000ms) linear forwards;'));
+ assert.ok(css.includes('body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{\n display:none!important;'));
+ assert.doesNotMatch(css,/animation\s*:[^;\n]*20s\b/i);
  const h=harness();h.eval("createGame('400',{randomDealer:false})");
- const arc=h.document.querySelector('.approved-turn-arc');
- assert.ok(arc);
- assert.ok(!arc.getAttribute('style').includes('--tarneeb-ring-ms'));
+ const ring=h.document.querySelector('.approved-turn-arc');
+ assert.ok(ring);
+ assert.ok(!ring.getAttribute('style').includes('--tarneeb-start-pct'));
  assert.deepEqual(h.errors,[]);
 });

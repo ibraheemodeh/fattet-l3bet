@@ -1,0 +1,58 @@
+name: Tarneeb conic border visible from 30s UAT
+on:
+  push:
+    branches: [fix/tarneeb-svg-path-30s-visible-20261209]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: tarneeb-svg-pixels-30-20261209
+  cancel-in-progress: true
+jobs:
+  tarneeb-uat:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Verify scoped name ring with DOM and syntax
+        run: |
+          node --check src/app.js
+          node --test test/tarneeb-ring-glow-30s-20261209.test.cjs test/tarneeb-remove-old-20s-ring-20261209.test.cjs test/tarneeb-owner-ui-corrections-20261209.test.cjs test/tarneeb-bidder-seat-score-contrast-20261209.test.cjs
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install browser QA
+        run: |
+          python -m pip install playwright==1.57.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Prove PIXELS disappear from the FIRST second
+        run: |
+          python scripts/qa/tarneeb_conic_ring_pixels_20261209.py
+          python scripts/qa/tarneeb_seat_score_contrast_20261209.py
+      - name: Publish isolated TARNEEB preview only after pixel QA success
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/tarneeb-pixel" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/tarneeb-pixel/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-conic-30s-visible-from-first-second-20261209.html"
+          printf '{"sourceSha":"%s"}\n' "$GITHUB_SHA" > "$RUNNER_TEMP/tarneeb-pixel/preview/tarneeb-conic-30s-visible-from-first-second-20261209.meta.json"
+          cd "$RUNNER_TEMP/tarneeb-pixel"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/tarneeb-conic-30s-visible-from-first-second-20261209.html preview/tarneeb-conic-30s-visible-from-first-second-20261209.meta.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Tarneeb 30s ring now visually changes from first second in pixel screenshot tests"
+          for n in 1 2 3 4; do
+            if git push origin HEAD:gh-pages; then exit 0; fi
+            git fetch origin gh-pages
+            git rebase origin/gh-pages
+          done
+          exit 1

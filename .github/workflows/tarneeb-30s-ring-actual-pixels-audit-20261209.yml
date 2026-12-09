@@ -1,0 +1,27 @@
+name: Tarneeb 30s ring actual pixel audit
+on:
+  push:
+    branches: [audit/tarneeb-30s-ring-visible-pixels-20261209]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Read actual painted ring pixels, not just CSS values
+        run: python scripts/qa/tarneeb_ring_real_pixels_20261209.py

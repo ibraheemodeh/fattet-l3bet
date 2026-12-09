@@ -5968,18 +5968,38 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
 }
 
 
-/* Owner 2026-12-09 Tarneeb only: start the name perimeter glow immediately
-   at 30 seconds. The earlier JS 1s/100ms ticker could be throttled in an
-   embedded viewer, leaving a static ring until the timer reached ~20.
-   CSS owns the FULL ring animation; --tarneeb-ring-ms is initialized at
-   render using the live remaining 30s (also correct after resume). */
-@keyframes tarneeb-name-glow-full-30s{
- to{stroke-dashoffset:100}
+/* Tarneeb only: replace the failed SVG stroke animations with ONE real
+   painted conic border. A progressing angle shortens the illuminated
+   portion from the very first second of the 30-second name timer. */
+@property --tarneeb-arc-progress{
+ syntax:"<percentage>";
+ inherits:false;
+ initial-value:100%;
+}
+@keyframes tarneeb-name-conic-30s{
+ from{--tarneeb-arc-progress:var(--tarneeb-start-pct,100%);opacity:var(--tarneeb-start-opacity,1)}
+ to{--tarneeb-arc-progress:0%;opacity:0}
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
- animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;
- transition:none!important;
+ display:none!important;
+ animation:none!important;
 }
-body[data-page="game"][data-active-game="tarneeb"] .paused-surface .approved-turn-arc{
- animation-play-state:paused!important;
+body[data-page="game"][data-active-game="tarneeb"] .approved-timed-name::after{
+ content:"";
+ position:absolute;
+ inset:-3px;
+ z-index:2;
+ border-radius:18px;
+ padding:3.5px;
+ box-sizing:border-box;
+ background:conic-gradient(from -90deg,
+  #35d990 0% var(--tarneeb-arc-progress),
+  transparent var(--tarneeb-arc-progress) 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ -webkit-mask-composite:xor;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+ mask-composite:exclude;
+ filter:drop-shadow(0 0 3px #35d990);
+ pointer-events:none;
+ animation:tarneeb-name-conic-30s var(--tarneeb-ring-ms,30000ms) linear forwards;
 }

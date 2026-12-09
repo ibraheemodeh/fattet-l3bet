@@ -449,13 +449,22 @@ function approvedClockRemaining(){
 }
 function approvedTurnRing(s,p){
  if(!approvedClockApplies(s)||s.turn!==p)return '';
- const left=approvedClockRemaining(),seconds=Math.ceil(left/1000),offset=100-100*left/APPROVED_TURN_MS;
+ const left=approvedClockRemaining(),seconds=Math.ceil(left/1000);
+ // Tarneeb only: the rounded SVG rectangle is a 233.097-unit perimeter.
+ // CSS stroke values are in real SVG user units; the old normalized 100-unit
+ // path caused the painted ring to appear unchanged for ~10 seconds.
+ const tarneebRing=s.kind==='tarneeb';
+ const svgPerimeter=120+36*Math.PI; // 2*(96-2*18) + 2*PI*18
+ const offset=(tarneebRing?svgPerimeter:100)*(1-left/APPROVED_TURN_MS);
  return '<svg class="approved-turn-ring" viewBox="0 0 100 40" preserveAspectRatio="none" role="timer" aria-label="الوقت المتبقي للدور: '+
   seconds+' ثانية" data-turn-timer-seat="'+p+'" data-turn-timer-left-ms="'+Math.ceil(left)+'">'+
   '<rect class="approved-turn-track" x="2" y="2" width="96" height="36" rx="18" pathLength="100"></rect>'+
-  '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18" pathLength="100" style="stroke-dashoffset:'+
-  offset.toFixed(2)+';animation-duration:'+Math.ceil(left)+'ms'+
-  (s.kind==='tarneeb'?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms':'')+'"></rect></svg>'+
+  '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18"'+
+  (tarneebRing?'':' pathLength="100"')+' style="stroke-dashoffset:'+
+  (tarneebRing?'0':offset.toFixed(3))+';animation-duration:'+Math.ceil(left)+'ms'+
+  (tarneebRing?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms;--tarneeb-ring-fill:'+
+   (svgPerimeter*left/APPROVED_TURN_MS).toFixed(3)+';opacity:'+
+   (left/APPROVED_TURN_MS).toFixed(4):'')+'"></rect></svg>'+
   '<span class="approved-turn-seconds" data-turn-seconds-seat="'+p+'" aria-hidden="true">'+seconds+'</span>';
 }
 function scheduleApprovedClockLabel(s,signature){
@@ -588,11 +597,20 @@ function player(s,p){
  const doubleTurnChip=doubleTurn?
   '<span class="trix-double-turn-chip card-double-turn-chip '+(s.turn===p?'trix-double-active card-double-active':'')+'" data-trix-double-turn-seat="'+p+'">'+doubleTurn+'</span>':'';
  const ring=approvedTurnRing(s,p);
+ // Tarneeb only: make the bright border a real CSS conic segment that
+ // starts visually shrinking on the FIRST second of the actual 30s clock.
+ // Existing SVG stays for the neutral track and existing timer semantics.
+ const tarneebGlowStyle=ring&&s.kind==='tarneeb'?(()=>{
+  const left=approvedClockRemaining();
+  return ' style="--tarneeb-ring-ms:'+Math.ceil(left)+'ms;--tarneeb-start-pct:'+
+   (100*left/APPROVED_TURN_MS).toFixed(3)+'%;--tarneeb-start-opacity:'+
+   (left/APPROVED_TURN_MS).toFixed(4)+'"';
+ })():'';
  // Only the successful Tarneeb bidder displays the chosen trump suit at their seat.
  // The badge is not shown during bidding or when the suit has not yet been chosen.
  const bidderTrump=s.kind==='tarneeb'&&s.bidder===p&&C.suits.includes(s.trump)?
   '<span class="tarneeb-bidder-trump" data-tarneeb-bidder-trump="'+p+'" aria-label="طرنيب '+esc(C.suitName[s.trump])+'">'+C.symbol[s.trump]+'</span>':'';
- const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${bidderTrump}${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
+ const seat=`<div class="player player-${p} ${s.turn===p&&!['over','roundEnd'].includes(s.phase)?'current':''}"><span class="avatar">${esc(name(p).slice(0,1))}</span><div class="player-details"><b${ring?' class="approved-timed-name"':''}${tarneebGlowStyle}>${esc(name(p))}${p===2&&(s.partner||s.kind==='tarneeb')?'<small> شريكك</small>':''}${ring}</b>${bidderTrump}${seatInfo}</div>${handBadge}${doubleTurnChip}${counter}${playerDoubles}${s.turn===p?'<i class="turn-dot"></i>':''}</div>`;
  return syrian?`<div class="syrian-seat syrian-seat-${p}">${seat}${syrianTrickBadge(s,p)}</div>`:seat;
 }
 // Only publicly revealed doubling can glow. Pending closed declarations must
