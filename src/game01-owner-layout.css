@@ -890,3 +890,155 @@ body[data-page="game"][data-active-game="tarneeb"]
  text-align:center!important;
  line-height:1.3!important;
 }
+
+/* CHG-20261209-GAME01-SELF-NAME-ROW-STABILITY
+ * Tarneeb seat 0 only. The previous fixed 135px panel retained the 12px
+ * padding on the timed b + its 41px avatar, reducing available Arabic-name
+ * width and making the nameplate tall / collide with the hand.
+ * Match seat-2's compact footprint but reserve its content widths explicitly.
+ * Player 0 name stays fully present; the 30s ring surrounds the actual name.
+ */
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0{
+ display:flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ width:135px!important;
+ min-width:0!important;
+ max-width:min(135px,65%)!important;
+ min-height:53px!important;
+ height:53px!important;
+ max-height:53px!important;
+ padding:5px 6px!important;
+ gap:4px!important;
+ border-radius:35px!important;
+ bottom:-11px!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.avatar{
+ box-sizing:border-box!important;
+ flex:0 0 36px!important;
+ width:36px!important;
+ height:36px!important;
+ min-width:36px!important;
+ min-height:36px!important;
+ font-size:16px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details{
+ display:flex!important;
+ flex-direction:column!important;
+ flex:1 1 0%!important;
+ align-items:center!important;
+ justify-content:center!important;
+ box-sizing:border-box!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:100%!important;
+ overflow:visible!important;
+ row-gap:1px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:row!important;
+ flex:0 1 auto!important;
+ align-items:center!important;
+ justify-content:center!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ min-height:19px!important;
+ height:auto!important;
+ padding:2px 1px!important;
+ margin:0!important;
+ font-size:11px!important;
+ line-height:1.15!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b>.tarneeb-self-name-text{
+ flex:1 1 0%!important;
+ display:block!important;
+ box-sizing:border-box!important;
+ width:0!important;
+ min-width:0!important;
+ max-width:100%!important;
+ padding:0!important;
+ margin:0!important;
+ font-size:11px!important;
+ line-height:1.15!important;
+ color:inherit!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ text-align:center!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>span:not(.tarneeb-bidder-trump){
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+ font-size:8px!important;
+ line-height:1.15!important;
+ color:inherit!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+ margin:0!important;
+ text-align:center!important;
+}
+/* When self wins the bid, keep the approved trump symbol readable but
+ * prevent its third grid row expanding the bottom seat/covering the hand. */
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>.tarneeb-bidder-trump{
+ position:absolute!important;
+ right:calc(100% + 4px)!important;
+ top:50%!important;
+ transform:translateY(-50%)!important;
+ width:27px!important;
+ height:27px!important;
+ min-width:27px!important;
+ min-height:27px!important;
+ margin:0!important;
+ padding:0!important;
+ font-size:23px!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0{
+  width:107px!important;
+  max-width:64%!important;
+  min-height:48px!important;
+  height:48px!important;
+  max-height:48px!important;
+  bottom:-8px!important;
+  padding:4px!important;
+  gap:3px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.avatar{
+  flex-basis:29px!important;
+  width:29px!important;
+  min-width:29px!important;
+  height:29px!important;
+  min-height:29px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b{
+  font-size:10px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player-0>.player-details>b>.tarneeb-self-name-text{
+  font-size:10px!important;
+ }
+}
