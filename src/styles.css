@@ -5964,15 +5964,18 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
 }
 
 
-/* Owner 2026-12-09 — Tarneeb ONLY: perimeter glow consumes the actual full
-   30-second turn. Disable the older 20s CSS keyframe for this game only;
-   src/app.js advances stroke-dashoffset from the existing 30s deadline. */
-body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
- animation:none!important;
- transition:stroke-dashoffset 100ms linear;
+/* Owner 2026-12-09 Tarneeb only: start the name perimeter glow immediately
+   at 30 seconds. The earlier JS 1s/100ms ticker could be throttled in an
+   embedded viewer, leaving a static ring until the timer reached ~20.
+   CSS owns the FULL ring animation; --tarneeb-ring-ms is initialized at
+   render using the live remaining 30s (also correct after resume). */
+@keyframes tarneeb-name-glow-full-30s{
+ to{stroke-dashoffset:100}
 }
-@media(prefers-reduced-motion:reduce){
- body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
-  transition:none;
- }
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
+ animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;
+ transition:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .paused-surface .approved-turn-arc{
+ animation-play-state:paused!important;
 }
