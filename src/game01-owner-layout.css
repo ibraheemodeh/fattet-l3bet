@@ -574,3 +574,52 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
   border-radius:48px!important;
  }
 }
+
+
+/* CHG-20261209-GAME01-TABLE-20-PERCENT-SMALLER
+ * Owner order: reduce the Tarneeb felt table by exactly 20% on BOTH axes
+ * from the preceding table-size-polish preview. This scales the responsive
+ * width/height constraints to 80%, but does NOT scale the player/hand/card
+ * font sizes, the 30-second timer, theme colors or any game logic.
+ * Keep the table centered and allow seat cards to extend beyond the rim. */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+ width:80%!important;
+ max-width:784px!important; /* 980 x .8 */
+ min-height:clamp(312px,38.4svh,432px)!important;
+ border-width:6.4px!important;
+ border-radius:clamp(64px,8vw,105.6px)!important;
+ margin-inline:auto!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table::before{
+ inset:8.8px!important;
+}
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:80%!important;
+  max-width:80%!important;
+  min-height:clamp(308px,40svh,416px)!important;
+  border-radius:clamp(60.8px,9.6vw,92px)!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:80%!important;
+  max-width:none!important;
+  min-height:clamp(284px,38.4svh,368px)!important;
+  border-width:4.8px!important;
+  border-radius:clamp(38.4px,12vw,54.4px)!important;
+  margin-inline:auto!important;
+  overflow:visible!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table::before{
+  inset:7.2px!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+  width:80%!important;
+  min-height:288px!important;
+  border-radius:38.4px!important;
+ }
+}
