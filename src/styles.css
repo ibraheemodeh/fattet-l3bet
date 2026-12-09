@@ -5672,3 +5672,60 @@ body[data-page="game"] .expanded-game>.last-trick-panel{
 }
 /* The approved score layout for non-trick game surfaces remains unchanged
    at top-left; never manufacture an invented trick on puzzles or rummy. */
+
+
+/* Revision 4: auction/Baloot/penalty tables use a shared page-level top row,
+   not a card history panel inside the score or below the current play area. */
+body[data-page="game"] .play-surface.owner-extra-scoreboard.owner-trick-scoreboard{
+ position:relative;
+ padding-top:258px!important;
+}
+body[data-page="game"] .play-surface.owner-extra-scoreboard.owner-trick-scoreboard>.approved-six-score-panel{
+ top:10px!important;left:clamp(10px,2.4vw,28px)!important;right:auto!important;
+ width:min(327px,calc(52% - 24px))!important;
+}
+body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-panel,
+body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-placeholder{
+ box-sizing:border-box!important;
+ position:absolute!important;
+ z-index:3!important;
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ width:min(203px,calc(48% - 16px))!important;
+ max-width:203px!important;
+ margin:0!important;
+}
+body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-placeholder{
+ display:flex; flex-direction:column; align-items:center; justify-content:center;
+ gap:14px; min-height:200px; border-radius:14px;
+ border:2px solid #b49c67;
+ background:radial-gradient(ellipse at 50% 20%,#235142,#0e3028 85%);
+ color:#f1e5c1;
+}
+body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-placeholder strong{
+ font-size:12px;color:#f7d989;
+}
+body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-placeholder span{
+ font-size:24px;opacity:.64;
+}
+@media(max-width:700px){
+ body[data-page="game"] .play-surface.owner-extra-scoreboard.owner-trick-scoreboard{
+  padding-top:285px!important;
+ }
+ body[data-page="game"] .play-surface.owner-extra-scoreboard.owner-trick-scoreboard>.approved-six-score-panel{
+  top:8px!important;left:7px!important;right:auto!important;
+  width:calc(50% - 11px)!important;max-width:none!important;
+ }
+ body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-panel,
+ body[data-page="game"] .play-surface.owner-trick-scoreboard .expanded-game>.last-trick-placeholder{
+  top:8px!important;right:7px!important;left:auto!important;
+  width:calc(50% - 11px)!important;max-width:none!important;
+  margin:0!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"] .play-surface.owner-extra-scoreboard.owner-trick-scoreboard{
+  padding-top:305px!important;
+ }
+}
