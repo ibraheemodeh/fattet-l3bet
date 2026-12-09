@@ -1,0 +1,43 @@
+name: Game01 visual diagnosis — owner 30s ring/themes/seats
+on:
+  push:
+    branches:
+      - feature/game01-seats-cards-30s-themes-20261209
+    paths:
+      - ".github/workflows/game01-owner-visual-20261209.yml"
+      - "test/e2e/game01-owner-seats-clock-themes.py"
+      - "src/game01-owner-layout.css"
+      - "src/index.html"
+      - "src/app.js"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Diagnose or enforce 30s, themes and card layout on 4 sizes
+        env:
+          GAME01_STRICT: "1"
+        run: python test/e2e/game01-owner-seats-clock-themes.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game01-tarneeb-owner-four-sizes-two-themes
+          path: artifacts/game01-owner-visual/*.png
+          if-no-files-found: warn
+          retention-days: 14
