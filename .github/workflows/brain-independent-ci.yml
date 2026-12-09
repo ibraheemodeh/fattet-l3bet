@@ -35,6 +35,14 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node brain/bin/approved-ui-audit.cjs
+      - name: Cross-check immutable owner revision 3 lock and current 30-second decisions
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/owner-revision3-gate.cjs
+      - name: Verify real owner UAT 30s browser and source evidence at identical game SHA
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node brain/bin/game-evidence-audit.cjs
       - name: Test independent planner and security boundaries
         run: node --test brain/test/*.test.cjs
       - name: Report actual learned regressions, incident debt and 90-10 effort evidence
