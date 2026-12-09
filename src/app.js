@@ -463,6 +463,13 @@ function scheduleApprovedClockLabel(s,signature){
   if(page!=='game'||paused||$('#dialog').open||document.hidden||active?.state!==s||
     !approvedClockApplies(s)||active?.turnClock?.signature!==signature)return;
   const left=approvedClockRemaining(),seconds=Math.ceil(left/1000);
+  // Tarneeb only: the visible 1s ticker also enforces the 30s deadline
+  // if the hosting page delayed/cancelled the separate long timer.
+  // dispatch() clears stale timers and changes the turn signature.
+  if(s.kind==='tarneeb'&&left<=0){
+   dispatch(()=>Tarneeb.bot(s));
+   return;
+  }
   const seat=Number.isInteger(s.turn)?s.turn:0;
   const label=document.querySelector('[data-turn-seconds-seat="'+seat+'"]');
   const ring=document.querySelector('[data-turn-timer-seat="'+seat+'"]');
