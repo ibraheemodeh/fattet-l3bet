@@ -4,6 +4,7 @@ on:
     branches: [preview/game01-cardbacks-review-20261209]
     paths:
       - '.github/workflows/game01-cardbacks-public-https.yml'
+      - 'test/e2e/game01_cardbacks_public_https.py'
   workflow_dispatch:
 permissions:
   contents: read
