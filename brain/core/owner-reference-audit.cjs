@@ -35,18 +35,18 @@ function validatePin(pin){
   ['SH-06','SH-07','SH-08','SH-09','SH-10','SH-11'].some(id=>!x.mandatorySharedDecisionIds.includes(id)))
   errors.push('Missing required frozen UI decisions');
  const lock=x?.latestApprovalLock;
- if(lock?.revision!==3||lock?.branch!==BRANCH||
-  lock?.path!=='docs/approval-locks/0003.json'||!SHA.test(lock?.blobSha||''))
-  errors.push('Missing immutable owner revision 3 pin');
+ if(lock?.revision!==4||lock?.branch!==BRANCH||
+  lock?.path!=='docs/approval-locks/0004.json'||!SHA.test(lock?.blobSha||''))
+  errors.push('Missing immutable owner revision 4 pin');
  const texts=x?.ownerSharedDecisionTexts;
  if(!texts||typeof texts!=='object'||Object.keys(texts).sort().join('|')!=='SH-06|SH-07|SH-10'||
-  !texts['SH-06']?.includes('يسار الطاولة')||
-  !texts['SH-07']?.includes('جميع الألعاب الخمسين')||
+  !texts['SH-06']?.includes('أعلى يمين الطاولة')||
+  !texts['SH-07']?.includes('أعلى يسار الطاولة')||
   !texts['SH-10']?.includes('30 ثانية')||
   !texts['SH-10']?.includes('جميع الألعاب الخمسين'))
-  errors.push('Current owner decision contract missing 30s / left trick / real score style');
+  errors.push('Current owner decision contract missing 30s / score left / genuine trick right');
  const candidate=x?.reviewCandidate;
- if(candidate?.status!=='UAT_NOT_OWNER_APPROVED'||candidate?.branch!=='gh-pages'||
+ if(!['UAT_NOT_OWNER_APPROVED','HISTORICAL_UAT_NOT_OWNER_APPROVED'].includes(candidate?.status)||candidate?.branch!=='gh-pages'||
   candidate?.path!=='preview/owner-global-30s-left-score-uat-20261208.html'||
   !SHA.test(candidate?.blobSha||'')||!SHA.test(candidate?.sourceSha||'')||
   !/^[a-f0-9]{64}$/.test(candidate?.sha256||'')||
