@@ -1,0 +1,132 @@
+/* OWNER 2026-12-09 — GAME #01 TARNEEB ONLY.
+   Three authorized visual fixes: aligned four seats and cards, unmistakable
+   continuous 30s name-ring glow, distinct and functional Theme 1 vs Theme 2.
+   Scope prevents affecting Syrian 41, 400 and all 47 other games. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player{
+ box-sizing:border-box;z-index:7;
+ align-items:center;justify-content:center;
+ max-width:calc(100% - 12px);
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details{
+ min-width:0;max-width:100%;text-align:center;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details>b{
+ line-height:1.3;text-align:center;overflow-wrap:anywhere;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-0,
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-2{
+ box-sizing:border-box;
+ max-width:min(208px,66%);
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1,
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
+ box-sizing:border-box;
+ min-width:60px;max-width:112px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand{
+ box-sizing:border-box;max-width:100%;min-width:0;align-items:center;
+}
+body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand>.playing-card{
+ box-sizing:border-box;
+ border-color:#d7c6a1;
+}
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{right:-42px!important;top:43%}
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{left:-42px!important;top:43%}
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1{
+  right:-20px!important;top:43%;min-width:50px;max-width:76px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3{
+  left:-20px!important;top:43%;min-width:50px;max-width:76px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-0,
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-2{
+  max-width:64%;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand{
+  gap:5px; padding:12px 10px 17px;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  scroll-snap-type:x proximity;scroll-padding-inline:10px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand>.playing-card{
+  flex:0 0 62px;min-width:62px;width:62px;height:94px;
+  margin-left:0!important;scroll-snap-align:start;
+ }
+}
+/* The full perimeter MUST visibly drain 0->100 for the entire 30s.
+   The existing CSS-time based animation is correct (measured at 1,5,10,20,29s);
+   make the change visible from second one instead of relying on faint green. */
+@keyframes game01-owner-full-30s-perimeter{
+ to{stroke-dashoffset:100}
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-track{
+ stroke:rgba(5,23,20,.78)!important;
+ stroke-width:5.5!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
+ stroke:#d3ff71!important;
+ stroke-width:5.5!important;
+ stroke-linecap:round;
+ stroke-dasharray:100;
+ animation:game01-owner-full-30s-perimeter var(--tarneeb-ring-ms,30000ms) linear forwards!important;
+ transition:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-ring{
+ filter:drop-shadow(0 0 3px #c2ff7c) drop-shadow(0 0 2px #113a2a)!important;
+ opacity:1!important;visibility:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-seconds{
+ background:#092a22!important;border-color:#dcff86!important;
+ color:#f5ffcc!important;box-shadow:0 0 0 1px #092b20,0 0 6px #c2ff8066;
+}
+/* Explicit two skins, same geometry. Unlike earlier theme 2, make burgundy
+   genuinely distinct on large screens, not only on phones. */
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-premium-table .felt-table{
+ border-color:#586460!important;
+ background:
+  repeating-linear-gradient(36deg,#eef8ef05 0 1px,transparent 1px 9px),
+  radial-gradient(ellipse at 50% 35%,#287b5a 0%,#17503e 53%,#092b25 100%)!important;
+ box-shadow:inset 0 0 0 2px #d8e4dc,inset 0 0 0 7px #304941,inset 0 0 70px #071c168a,0 5px 0 #333e3a,0 14px 25px #0004!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table .felt-table{
+ border-color:#c59a60!important;
+ background:
+  radial-gradient(ellipse at 50% 44%,transparent 0 34%,#edc9911a 34.5% 35.2%,transparent 36%),
+  repeating-linear-gradient(41deg,#ffe3bc07 0 1px,transparent 1px 8px),
+  radial-gradient(ellipse at 50% 35%,#823c52 0%,#581b37 56%,#270e23 100%)!important;
+ box-shadow:inset 0 0 0 2px #f6ddaa,inset 0 0 0 7px #67412c,inset 0 0 75px #160711aa,0 5px 0 #785038,0 14px 25px #0006!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-premium-table .player{
+ background:linear-gradient(160deg,#1e4839,#0e2923)!important;
+ border-color:#b0cabb!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table .player{
+ background:linear-gradient(160deg,#533042,#251622)!important;
+ border-color:#e1bd80!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-premium-table .player .avatar{
+ border-color:#b7dbc6!important;
+ background:radial-gradient(circle at 30% 25%,#d4e8cd,#76968c 60%,#385f51)!important;
+ color:#12291f!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table .player .avatar{
+ border-color:#ebcc99!important;
+ background:radial-gradient(circle at 30% 25%,#ffe2ab,#bc8958 60%,#6e3d35)!important;
+ color:#382222!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-premium-table~.hand{
+ background:linear-gradient(180deg,#2a473a,#172f26)!important;
+ border-color:#99bca477!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table~.hand{
+ background:linear-gradient(180deg,#503242,#291c31)!important;
+ border-color:#e0b57b80!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .mobile-premium-table .mobile-fan-card{
+ border-color:#acccba;background:radial-gradient(circle at 40% 25%,#526d60,#233d36)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .mobile-premium-table .mobile-fan-card{
+ border-color:#ddaf7d;background:radial-gradient(circle at 40% 25%,#764656,#351f36)!important;
+}

@@ -1,0 +1,45 @@
+name: Game01 final 13-size browser regression — no engine changes
+on:
+  push:
+    branches:
+      - feature/game01-seats-cards-30s-themes-20261209
+    paths:
+      - '.github/workflows/game01-final-13-size-gate.yml'
+      - 'test/game01-owner-seats-clock-themes.test.cjs'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tarneeb-real-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: New Tarneeb ring/theme/hands checks plus existing safeguards
+        run: >-
+          node --test
+          test/game01-owner-seats-clock-themes.test.cjs
+          test/tarneeb-bidder-trump-seat-20261209.test.cjs
+          test/tarneeb-auction-history-ui-web.test.cjs
+          test/tarneeb-remove-old-20s-ring-20261209.test.cjs
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Actual card interactions and seats across 13 viewport sizes
+        run: python test/e2e/tarneeb_viewport_gate.py dist/Fattet-L3bet.html
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game01-owner-13-size-real-browser-proof
+          path: artifacts/tarneeb/**/*.png
+          if-no-files-found: warn
+          retention-days: 14
