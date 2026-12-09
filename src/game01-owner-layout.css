@@ -623,3 +623,40 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
   border-radius:38.4px!important;
  }
 }
+
+
+/* CHG-20261209-GAME01-TOP-PANELS-TO-FELT-SPACING
+ * OWNER SCOPE: Tarneeb-only, positional spacing between the existing score
+ * TOP LEFT, last trick/empty trick TOP RIGHT, and already-shrunk (80%) felt.
+ * Keep their internal design, size, text, cards, seat coordinates, themes and
+ * the 30-second clock literally unchanged. No JS or scoreboard content changes.
+ * At desktop/tablet bring both corners toward the centered narrower felt,
+ * while reserving space for the fixed panel widths; at phones the two panels
+ * already fill the top row, so retain their separated left/right edges and
+ * reduce ONLY the excessive row-to-felt vertical gap. */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score{
+  --game01-corner-inset:clamp(12px,calc((100% - 590px)/2),calc(10% + 12px));
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.kingdom-results-cards-2x2{
+  left:var(--game01-corner-inset)!important;
+  right:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  right:var(--game01-corner-inset)!important;
+  left:auto!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:278px!important;
+ }
+ /* Phone headers already occupy the full 2-column row. Keep their exact
+    7px corner offsets and approved widths: no lateral collision. */
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:300px!important;
+ }
+}
