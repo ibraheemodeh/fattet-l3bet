@@ -30,6 +30,20 @@ test('Game01 30s ring has exact source duration, no 20s CSS or timer',()=>{
  assert.ok(h.document.querySelector('.approved-turn-seconds'));
  assert.deepEqual(h.errors,[]);
 });
+test('Game01 resumed mid-turn ring starts at the real elapsed fraction (not a new 20s countdown)',()=>{
+ const h=harness();
+ h.eval("createGame('tarneeb',{randomDealer:false})");
+ h.eval("active.turnClock.remainingMs=30000;active.turnClock.startedAt=Date.now()-10000;render()");
+ const arc=h.document.querySelector('.approved-turn-arc');
+ const style=arc.getAttribute('style');
+ const offset=Number(/stroke-dashoffset:([\d.]+)/.exec(style)?.[1]);
+ const left=Number(/--tarneeb-ring-ms:(\d+)ms/.exec(style)?.[1]);
+ assert.ok(offset>31&&offset<36,'after 10s the name ring must already be one-third drained: '+style);
+ assert.ok(left>=19000&&left<=20100,'remaining animation must represent 20 seconds left: '+style);
+ assert.match(css,/@keyframes game01-owner-full-30s-perimeter\{\s*to\{stroke-dashoffset:100\}/,
+  'CSS must preserve the initial inline offset on resume, not restart from 0');
+ assert.deepEqual(h.errors,[]);
+});
 test('Game01 both real theme buttons work, preserve match, persist through reload',()=>{
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
