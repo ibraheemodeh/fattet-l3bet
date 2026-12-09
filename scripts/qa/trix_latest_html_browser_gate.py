@@ -21,6 +21,7 @@ import os
 import pathlib
 import socketserver
 import threading
+import datetime
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
@@ -119,6 +120,16 @@ def main():
                 # and that visiting 400 never destroys an unfinished Game04.
                 review=browser.new_context(viewport={'width':390,'height':844},locale='ar')
                 review_page=review.new_page()
+                # Control the browser clock for the theme-only inspection: a legal
+                # 20s timeout or queued bot must not race the presentation test.
+                # The independent timed-play tests cover real turn progression.
+                review_page.clock.install()
+                # install() only mocks timers; it does NOT freeze their flow.
+                # Freeze *before navigation* so an automated bot cannot take
+                # a legal turn while verifying that switching room themes
+                # preserves the initial four hands. Clock expiry is tested
+                # separately with time advancement in the six-game gate.
+                review_page.clock.pause_at(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(seconds=1))
                 review_errors=[]
                 review_page.on('pageerror',lambda err:review_errors.append(str(err)))
                 try:
@@ -187,6 +198,28 @@ def main():
                                 s.king=0;s.turn=0;
                                 localStorage.setItem(key,JSON.stringify(store));
                             }""", KEY)
+                            # Real browser pagehide saves the in-memory match.
+                            # Apply the test fixture once, AFTER pagehide has run,
+                            # but BEFORE the next document reads localStorage.
+                            # Do not reapply on later per-phase reloads.
+                            page.add_init_script("""(() => {
+                              const mark='qa-game04-owner-sequence-fixture';
+                              if(sessionStorage.getItem(mark))return;
+                              sessionStorage.setItem(mark,'1');
+                              const key='fattet-l3bet-v1',raw=localStorage.getItem(key);
+                              if(!raw)return;
+                              const data=JSON.parse(raw),s=data.active.state;
+                              const owner=s.hands.findIndex(h=>h.some(c=>c.id==='H7'));
+                              if(owner!==0){
+                                const from=s.hands[owner].findIndex(c=>c.id==='H7');
+                                const spare=s.hands[0][0];
+                                s.hands[0][0]=s.hands[owner][from];
+                                s.hands[owner][from]=spare;
+                              }
+                              s.king=0;s.turn=0;
+                              delete data.active.turnClock;
+                              localStorage.setItem(key,JSON.stringify(data));
+                            })()""")
                             page.reload(wait_until='domcontentloaded')
                             resume_after_reload(page)
                         start = state(page)

@@ -9,6 +9,20 @@ const assert=require('node:assert/strict');
 const catalog=require('../src/catalog');
 const {harness}=require('./harness.cjs');
 const KEY='fattet-l3bet-v1';
+function assertSameSavedMatch(actual,expected,message){
+ // An active 20s turn ring legitimately freezes its remainingMs/startAt
+ // when leaving the game and resumes at the same point on return.
+ const a=structuredClone(actual),b=structuredClone(expected);
+ const ac=a?.turnClock,bc=b?.turnClock;
+ if(a)delete a.turnClock;
+ if(b)delete b.turnClock;
+ assert.deepEqual(a,b,message);
+ if(ac||bc){
+  assert.ok(ac&&bc,message+': missing active timer');
+  assert.equal(ac.signature,bc.signature,message+': active seat/phase changed');
+  assert.ok(ac.remainingMs<=bc.remainingMs+1000,message+': timer was reset');
+ }
+}
 
 function snapshot(storage){
  const text=storage.get(KEY);
@@ -33,7 +47,7 @@ function verifyResume(id,options={}){
  assert.ok(second.document.querySelector('[data-action="resume"]'),
   'missing resume affordance for '+id);
  const preResume=snapshot(storage);
- assert.deepEqual(preResume.active,before.active,'fresh load mutated saved game');
+ assertSameSavedMatch(preResume.active,before.active,'fresh load mutated saved game');
  second.click('[data-action="resume"]');
  assert.deepEqual(second.errors,[],'resume produced a runtime error');
  assert.equal(second.document.body.dataset.page,'game','resume did not open game');
@@ -46,7 +60,7 @@ function verifyResume(id,options={}){
  assert.equal(after.active.id,id);
  // Chess clock is live and allowed to advance in RAM after resume.
  // Persisted state and selected variant must remain untouched at this checkpoint.
- assert.deepEqual(after.active,before.active,'resume mutated saved state before a user action');
+ assertSameSavedMatch(after.active,before.active,'resume mutated saved state before a user action');
  return before.active.state;
 }
 
@@ -142,7 +156,7 @@ for(const [id,options] of modes){
     'mid-match variant cannot be resumed '+id);
    loaded.click('[data-action="resume"]');
    assert.deepEqual(loaded.state(),progressed.state,'reload changed variant state '+id);
-   assert.deepEqual(snapshot(storage).active,progressed,
+   assertSameSavedMatch(snapshot(storage).active,progressed,
     'opening variant changed its persisted JSON just by being resumed '+id);
    assert.equal(loaded.document.body.dataset.activeGame,id);
    assert.ok(loaded.document.querySelector('.game-toolbar'),'no resumed game toolbar '+id);
@@ -239,7 +253,7 @@ for(const g of catalog.filter(g=>!['chess','mines','solitaire','spider'].include
    second.click('[data-action="resume"]');
    assert.deepEqual(second.state(),expected,
     'mid-match state changed while reloading '+g.id);
-   assert.deepEqual(snapshot(storage).active,before,'resume modified persisted progress');
+   assertSameSavedMatch(snapshot(storage).active,before,'resume modified persisted progress');
    assert.ok(second.document.querySelector('.game-toolbar'),
     'resumed mid-match table missing '+g.id);
   });
@@ -262,7 +276,7 @@ test('mid-match HTML reload for the four non-bot game engines', {timeout:90000},
   assert.ok(second.document.querySelector('[data-action="resume"]'),'resume missing '+id);
   second.click('[data-action="resume"]');
   assert.deepEqual(second.state(),progressed,'restored midgame state differs '+id);
-  assert.deepEqual(snapshot(storage).active,saved,'reopening changed saved JSON '+id);
+  assertSameSavedMatch(snapshot(storage).active,saved,'reopening changed saved JSON '+id);
   assert.ok(second.document.querySelector('.game-toolbar'),'table toolbar missing '+id);
   secondAction(second);
   assert.deepEqual(second.errors,[],'next action after resume crashed '+id);

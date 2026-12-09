@@ -74,8 +74,22 @@ def main():
                                 # Ensure no accidentally hidden or 0-size in-game theme button.
                                 btn=page.locator('.game-toolbar .room-theme-button')
                                 rect=btn.bounding_box()
+                                if not rect or rect['width']<28 or rect['height']<28:
+                                    # The approved six's 20s clock may repaint the
+                                    # entire toolbar just after a theme change.
+                                    # Require a real, connected, visible hit target;
+                                    # retry the measurement, never skip the check.
+                                    page.wait_for_function("""() => {
+                                      const b=document.querySelector('.game-toolbar .room-theme-button');
+                                      if(!b || !b.isConnected)return false;
+                                      const r=b.getBoundingClientRect();
+                                      const cs=getComputedStyle(b);
+                                      return r.width>=28 && r.height>=28
+                                        && cs.display!=='none' && cs.visibility!=='hidden';
+                                    }""", timeout=3500)
+                                    rect=btn.bounding_box()
                                 assert rect and rect['width']>=28 and rect['height']>=28, (
-                                    'Theme button click area collapsed',game['id'],width,theme)
+                                    'Theme button click area collapsed',game['id'],width,theme,rect)
                                 result['themeChecks']+=1
                                 if width in SCREENSHOT_WIDTHS:
                                     shot='%02d-%s-%s-%spx-theme%s.png'%(
