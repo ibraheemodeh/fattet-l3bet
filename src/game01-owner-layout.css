@@ -432,3 +432,92 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick
   min-height:17px!important;
  }
 }
+
+
+/* CHG-20261209-GAME01-OWNER-ANCHORED-BACKS.
+   Game01 (Tarneeb) only: the real-count face-DOWN fans now render as
+   CHILDREN of the corresponding player seat, rather than floating siblings
+   at unrelated coordinates. Bind all three fan origins to their nameplates
+   so cards remain directly in front of their owners across screen widths.
+   Player 0's own original hand is unchanged. No hidden card data exposed.
+   No changes to the original last trick, result board, or countdown. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player{
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player>.mobile-opponent-fan{
+ position:absolute!important;
+ display:block!important;
+ pointer-events:none!important;
+ z-index:4!important;
+ opacity:1!important;
+ visibility:visible!important;
+ overflow:visible!important;
+ user-select:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-2>.mobile-opponent-fan--2{
+ /* Top opponent: backs immediately below top-seat name plate, toward felt. */
+ top:calc(100% + 7px)!important;
+ bottom:auto!important;
+ left:50%!important;
+ right:auto!important;
+ width:196px!important;
+ max-width:none!important;
+ height:72px!important;
+ transform:translateX(-50%)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1>.mobile-opponent-fan--1{
+ /* Right opponent: backs directly LEFT (inside felt) of their right seat. */
+ top:50%!important;
+ bottom:auto!important;
+ right:calc(100% + 8px)!important;
+ left:auto!important;
+ width:40px!important;
+ height:150px!important;
+ transform:translateY(-50%)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3>.mobile-opponent-fan--3{
+ /* Left opponent: backs directly RIGHT (inside felt) of their left seat. */
+ top:50%!important;
+ bottom:auto!important;
+ left:calc(100% + 8px)!important;
+ right:auto!important;
+ width:40px!important;
+ height:150px!important;
+ transform:translateY(-50%)!important;
+}
+/* Previous decorative connector was designed for floating fans and no
+   longer has a job when each fan is directly attached to its own seat. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player>.mobile-opponent-fan::after{
+ display:none!important;
+}
+/* Player names stay centered, and seat backgrounds must never clip backs. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details{
+ min-width:0!important;
+ max-width:100%!important;
+ text-align:center!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-2>.mobile-opponent-fan--2{
+  top:calc(100% + 6px)!important;
+  width:184px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1>.mobile-opponent-fan--1{
+  right:calc(100% + 5px)!important;
+  width:36px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3>.mobile-opponent-fan--3{
+  left:calc(100% + 5px)!important;
+  width:36px!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-2>.mobile-opponent-fan--2{
+  width:178px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-1>.mobile-opponent-fan--1{
+  right:calc(100% + 3px)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player-3>.mobile-opponent-fan--3{
+  left:calc(100% + 3px)!important;
+ }
+}
