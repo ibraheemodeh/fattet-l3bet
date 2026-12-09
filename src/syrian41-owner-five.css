@@ -133,7 +133,7 @@ body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-tri
  body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play>small{
   font-size:9px!important;
  }
- body[data-page="game"][data-active-game="syrian"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b{
+ body[data-page="game"][data-active-game="syrian"] .felt-table>.player .player-details:has(>.syrian-dealer-trump)>b{
   font-size:11px!important;
  }
 }
@@ -141,10 +141,10 @@ body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-tri
 
 
 /* 4. Syrian trump derives from the revealed card: badge belongs at the dealer's seat. */
-body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.tarneeb-bidder-trump){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}
-body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump{display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;line-height:1;font-size:32px!important;font-weight:900;opacity:1!important;border:1px solid #e8c36d;border-radius:8px;background:#123e2b;color:#fff1ae!important;box-shadow:0 0 0 2px #1c6b48}
-body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump::after{content:"";display:none}
-body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.tarneeb-bidder-trump)>b{color:#fff8de!important}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.syrian-dealer-trump){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.syrian-dealer-trump{display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;line-height:1;font-size:32px!important;font-weight:900;opacity:1!important;border:1px solid #e8c36d;border-radius:8px;background:#123e2b;color:#fff1ae!important;box-shadow:0 0 0 2px #1c6b48}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.syrian-dealer-trump::after{content:"";display:none}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.syrian-dealer-trump)>b{color:#fff8de!important}
 /* 5. Remove only the five verbose HUD tiles; game toolbar scoreboard remains. */
 body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{display:none!important}
 /* Responsive geometry: keep both side seats inside table bounds. */
@@ -156,7 +156,11 @@ body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{display:no
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{bottom:-25px}
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{top:-25px}
  body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{min-width:47px;min-height:37px;padding:3px}
- body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump{width:29px;height:29px;font-size:26px!important}
+ body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.syrian-dealer-trump{width:29px;height:29px;font-size:26px!important}
  body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand{padding-inline:8px!important;gap:7px;overscroll-behavior-x:contain;overflow-x:auto}
  body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand>.playing-card{min-width:64px;width:64px;flex:0 0 64px}
 }
+
+/* The pre-first-trick placeholder belongs in the same top-right slot. */
+body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{position:absolute;z-index:4;top:10px;right:clamp(10px,2.4vw,28px);left:auto;width:min(220px,calc(50% - 15px));max-width:calc(50% - 15px);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px 8px;gap:5px}
+@media(max-width:650px){body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{top:8px;right:7px;left:auto;width:calc(50% - 11px);max-width:none}}
