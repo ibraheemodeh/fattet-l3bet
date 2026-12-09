@@ -26,9 +26,9 @@ test('pin is valid and keeps authority on owner reference branch',()=>{
  assert.equal(p.expected.nextUnapprovedGame,7);
  assert.deepEqual(p.expected.approvedOfflineGames,[1,2,3,4,5,6]);
  assert.equal(p.safeguards.neverEditMain,true);
- assert.equal(p.expected.latestApprovalLock.revision,3);
+ assert.equal(p.expected.latestApprovalLock.revision,4);
  assert.ok(p.expected.ownerSharedDecisionTexts['SH-10'].includes('30 ثانية'));
- assert.ok(p.expected.ownerSharedDecisionTexts['SH-06'].includes('يسار الطاولة'));
+ assert.ok(p.expected.ownerSharedDecisionTexts['SH-06'].includes('أعلى يمين الطاولة'));
 });
 test('only the matching Git blob and six explicit owner decisions pass',()=>{
  const {content,pin}=fixture();
