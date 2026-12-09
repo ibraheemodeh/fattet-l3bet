@@ -5977,8 +5977,8 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
  initial-value:100%;
 }
 @keyframes tarneeb-name-conic-30s{
- from{--tarneeb-arc-progress:var(--tarneeb-start-pct,100%)}
- to{--tarneeb-arc-progress:0%}
+ from{--tarneeb-arc-progress:var(--tarneeb-start-pct,100%);opacity:var(--tarneeb-start-opacity,1)}
+ to{--tarneeb-arc-progress:0%;opacity:0}
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  display:none!important;
