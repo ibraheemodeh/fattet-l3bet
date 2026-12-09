@@ -1,0 +1,162 @@
+/* Game #2 Syrian 41 only. Five owner-requested view changes; NO engine or other game selectors. */
+/* 1. Keep all four seats and personal trick badges in their own positions. */
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{box-sizing:border-box;gap:8px;max-width:calc(100% - 18px);align-items:center;z-index:8}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.player{min-width:0;max-width:185px;padding:5px 7px;box-sizing:border-box}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat .player-details{min-width:0;max-width:100%;overflow:visible}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat .player-details>b{color:#fff8de;white-space:normal;overflow-wrap:anywhere;line-height:1.25;text-align:center;position:relative}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{bottom:-27px;left:50%;transform:translateX(-50%)}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{top:-27px;left:50%;transform:translateX(-50%)}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{right:-37px;top:50%;transform:translateY(-50%);flex-direction:column}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{left:-37px;top:50%;transform:translateY(-50%);flex-direction:column}
+body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{flex-shrink:0;min-width:61px}
+body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand{box-sizing:border-box;max-width:100%;min-width:0;align-items:center}
+body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand>.playing-card{flex-shrink:0;min-width:0}
+/* 2. Full 30s perimeter glow, initialized at real remaining time even after resume. */
+body[data-page="game"][data-active-game="syrian"] .approved-turn-arc{animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;transition:none!important}
+body[data-page="game"][data-active-game="syrian"] .paused-surface .approved-turn-arc{animation-play-state:paused!important}
+/* 3. Four-player last completed trick panel at upper RIGHT, matching approved Tarneeb. */
+/* Tarneeb last completed trick only: real four cards in their physical seats
+   with readable seat names; keep the card panel fixed TOP RIGHT. */
+body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score{
+ padding-top:310px!important;
+}
+body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ box-sizing:border-box;
+ width:220px;
+ max-width:calc(50% - 15px);
+ padding:10px 8px 9px;
+ overflow:visible;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-panel .last-trick-title{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+ text-align:center;
+ width:100%;
+ min-height:34px;
+ line-height:1.25;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-panel .last-trick-title strong{
+ color:#143e30;
+ font-size:13px;
+ font-weight:900;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-panel .last-trick-winner{
+ color:#155336;
+ font-size:10px;
+ font-weight:800;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:repeat(3,74px);
+ height:auto;
+ min-height:222px;
+ gap:0;
+ direction:ltr;
+ align-items:center;
+ justify-items:center;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play{
+ width:100%;
+ max-width:63px;
+ min-width:0;
+ min-height:72px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play>.playing-card{
+ width:38px!important;
+ min-width:38px!important;
+ height:50px!important;
+ min-height:50px!important;
+ flex:0 0 50px;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play>small{
+ display:block!important;
+ position:static!important;
+ width:100%;
+ max-width:100%;
+ min-height:20px;
+ height:auto;
+ overflow:visible;
+ text-overflow:clip;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ text-align:center;
+ color:#173a2d!important;
+ font-size:10px!important;
+ font-weight:800!important;
+ line-height:1.1!important;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-winning-seat>small{
+ color:#087647!important;
+ text-decoration:underline;
+ text-underline-offset:2px;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:320px!important;
+ }
+ body[data-page="game"][data-active-game="syrian"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:calc(50% - 11px);
+  max-width:none;
+  padding:7px 3px 8px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,72px);
+  min-height:216px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play>.playing-card{
+  width:33px!important;
+  min-width:33px!important;
+  height:46px!important;
+  min-height:46px!important;
+  flex-basis:46px;
+ }
+ body[data-page="game"][data-active-game="syrian"] .last-trick-layout-4>.last-trick-play>small{
+  font-size:9px!important;
+ }
+ body[data-page="game"][data-active-game="syrian"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b{
+  font-size:11px!important;
+ }
+}
+
+
+
+/* 4. Syrian trump derives from the revealed card: badge belongs at the dealer's seat. */
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.tarneeb-bidder-trump){display:flex!important;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump{display:flex!important;align-items:center;justify-content:center;width:36px;height:36px;line-height:1;font-size:32px!important;font-weight:900;opacity:1!important;border:1px solid #e8c36d;border-radius:8px;background:#123e2b;color:#fff1ae!important;box-shadow:0 0 0 2px #1c6b48}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump::after{content:"";display:none}
+body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details:has(>.tarneeb-bidder-trump)>b{color:#fff8de!important}
+/* 5. Remove only the five verbose HUD tiles; game toolbar scoreboard remains. */
+body[data-page="game"][data-active-game="syrian"] .syrian41-round-hud{display:none!important}
+/* Responsive geometry: keep both side seats inside table bounds. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat{gap:4px;max-width:calc(100% - 10px)}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.player{max-width:118px;padding:3px 4px}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-1{right:-13px;top:51%}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-3{left:-13px;top:51%}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-0{bottom:-25px}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat-2{top:-25px}
+ body[data-page="game"][data-active-game="syrian"] .felt-table .syrian-seat>.syrian-trick-badge{min-width:47px;min-height:37px;padding:3px}
+ body[data-page="game"][data-active-game="syrian"] .syrian-seat .player-details>.tarneeb-bidder-trump{width:29px;height:29px;font-size:26px!important}
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand{padding-inline:8px!important;gap:7px;overscroll-behavior-x:contain;overflow-x:auto}
+ body[data-page="game"][data-active-game="syrian"] .mobile-premium-table~.hand>.playing-card{min-width:64px;width:64px;flex:0 0 64px}
+}
