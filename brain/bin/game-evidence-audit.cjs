@@ -5,8 +5,8 @@ const {auditGameEvidence}=require('../core/game-evidence-audit.cjs');
 const API='https://api.github.com/repos/ibraheemodeh/fattet-l3bet';
 function urls(pin){
  const c=pin.expected.reviewCandidate;
- if(c?.branch!=='gh-pages'||c?.path!=='preview/owner-global-30s-left-score-uat-20261208.html'||
-  c?.metadataPath!=='preview/owner-global-30s-left-score-uat-20261208.meta.json')
+ if(c?.branch!=='gh-pages'||c?.path!=='preview/owner-score-left-trick-right-20261209.html'||
+  c?.metadataPath!=='preview/owner-score-left-trick-right-20261209.meta.json')
   throw Error('Rejected untrusted UAT source location');
  return [API+'/contents/'+c.path+'?ref=gh-pages',
   API+'/contents/'+c.metadataPath+'?ref=gh-pages',
