@@ -725,3 +725,47 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
    margin:0!important;
  }
 }
+
+/* CHG-20261209-GAME01-HEIGHT10-CENTER-ONLY
+ * OWNER FIX: undo the additional +20% desktop width (restore the previously
+ * reviewed 96% / 940.8px felt), then change ONLY the desktop felt height +10%.
+ * Do not scale player nameplates, cards, scores, last-trick panel, or timer.
+ * Keep opposing seats at the vertical side midpoints and last trick top-right.
+ * Retain the earlier untested phone table geometry; only correct trick center.
+ */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+   width:96%!important;
+   max-width:940.8px!important;
+   aspect-ratio:auto!important;
+   min-height:clamp(343.2px,42.24svh,475.2px)!important;
+ }
+}
+@media(min-width:651px) and (max-width:950px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table{
+   min-height:clamp(338.8px,44svh,457.6px)!important;
+ }
+}
+/* Exact central anchor: active trick box centered independently of width/height.
+ * The four physical seat cards are asymmetrical inside the 260x244 layout:
+ * their visible bounds are x 7..255 and y 8..210. The 13px optical vertical
+ * correction centers these visible bounds without moving cards individually.
+ */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.table-center:has(>.trick-cards){
+ position:absolute!important;
+ inset:0!important;
+ display:block!important;
+ padding:0!important;
+ margin:0!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.felt-table>.table-center>.trick-cards{
+ position:absolute!important;
+ width:260px!important;
+ height:244px!important;
+ top:calc(50% + 13px)!important;
+ left:50%!important;
+ right:auto!important;
+ bottom:auto!important;
+ transform:translate(-50%,-50%)!important;
+ margin:0!important;
+}
