@@ -89,6 +89,17 @@ def main():
                                  'animationName':st['animationName']}
                        for ms,im,st in shots}
               print('PIXEL_DIAGNOSTIC iframe=',embedded,'width=',width,metrics,flush=True)
+              if not embedded and width==390:
+                probes={}
+                for shift in [0,-50,-100,-150,-200,50,100,150,200]:
+                  frame.evaluate('(v)=>{document.querySelector(".approved-turn-arc").style.strokeDashoffset=String(v)}',shift)
+                  frame.evaluate('(ms)=>window.__ringPixels.setAnimationTime(ms)',0)
+                  basepic=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
+                  frame.evaluate('(ms)=>window.__ringPixels.setAnimationTime(ms)',5000)
+                  nextpic=Image.open(io.BytesIO(frame.locator('[data-turn-timer-seat="0"]').screenshot())).convert('RGB')
+                  probes[shift]=diff_pixels(basepic,nextpic)
+                print('DASH_ORIGIN_PROBES',probes,flush=True)
+
               assert metrics['1000']['diffPixels']>0,(embedded,width,'no visual loss during FIRST second',metrics)
               assert metrics['5000']['diffPixels']>15,(embedded,width,'no visual loss during first five seconds',metrics)
               assert metrics['10000']['diffPixels']>metrics['5000']['diffPixels'],(embedded,width,'visual progression stalled',metrics)
