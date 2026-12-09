@@ -28,8 +28,8 @@
 <h2>حالة براين الحية على هذا الجهاز</h2>
 <p id="service-overview" class="muted" aria-live="polite">جارٍ فحص سجل المهام...</p>
 <p id="service-model" class="muted" aria-live="polite">جارٍ فحص النموذج المحلي...</p>
-<div class="tools"><button type="button" id="refresh-runtime">تحديث حالة النظام</button><button type="button" id="check-github">فحص GitHub الآن</button></div>
-<p id="service-github" class="muted" aria-live="polite">لم يُطلب فحص GitHub بعد. لا توجد مراقبة مستمرة بمجرد فتح اللوحة.</p>
+<div class="tools"><button type="button" id="refresh-runtime">تحديث حالة النظام</button><button type="button" id="check-github">فحص GitHub الآن</button><button type="button" id="check-owner-uat">فحص قرارات المالك ونسخة 30 ثانية</button></div>
+<p id="service-github" class="muted" aria-live="polite">لم يُطلب فحص GitHub بعد. لا توجد مراقبة مستمرة بمجرد فتح اللوحة.</p><p id="service-owner-uat" class="muted" aria-live="polite">اعتماد اللعبة السابعة والنشر غير مصرح بهما؛ فحص مرجع 30 ثانية يتم يدويًا فقط.</p>
 </section>
 <section class="section card"><h2>الميزانية وضمانات العمل</h2><p id="budget" class="muted">جارٍ قراءة الميزانية...</p><p class="evidence">لا يوجد اتصال بواجهات OpenAI أو Claude المدفوعة. اعتماد الألعاب والنشر والدمج يحتاج موافقة منفصلة.</p></section>
 <section class="section"><h2>قائمة المهام</h2><div class="tools"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="games" aria-pressed="false">الألعاب</button><button type="button" data-filter="brain" aria-pressed="false">براين</button><input id="query" aria-label="بحث المهام" placeholder="ابحث عن مهمة أو رقمها..." autocomplete="off"/></div><div id="tasks" class="items" aria-live="polite"></div></section>
@@ -142,8 +142,25 @@ async function updateGithub(){
    ' — نجاح CI لا يعني اعتماد الألعاب';
  }catch{place.textContent='تعذر التحقق من GitHub. لا نعتبر الاختبارات ناجحة من دون دليل.';}
 }
+async function updateOwnerUat(){
+ const place=q('#service-owner-uat');
+ place.textContent='جارٍ تدقيق القفل الثالث ودليل اختبارات المتصفح على نفس SHA...';
+ try{
+  const x=await fetchJson('/api/owner-uat');
+  const unpassed=(x.requiredCi||[]).filter(i=>!i.passed).map(i=>i.name);
+  place.textContent='فحص المالك: '+x.status+
+   ' | المؤقت المعتمد: '+x.ownerTurnSeconds+' ثانية لكل الألعاب'+
+   ' | آخر لمّة حقيقية: يسار'+
+   ' | فحوص المصدر نفسه: '+x.browserGateRuns.passed+'/'+x.browserGateRuns.total+
+   ' | اللعبة السابعة: بانتظار اعتمادك'+
+   (x.desktopReleaseBlocked?' | بناء الكمبيوتر فيه فشل منفصل':'')+
+   (unpassed.length?' | فحوص غير ناجحة: '+unpassed.join('، '):'')+
+   ' | لا دمج ولا نشر آلي';
+ }catch{place.textContent='تعذر التحقق من قرار 30 ثانية أو من دليل المصدر؛ لا نعتبر النسخة معتمدة.';}
+}
 q('#refresh-runtime').addEventListener('click',()=>{void updateRuntime();});
 q('#check-github').addEventListener('click',()=>{void updateGithub();});
+q('#check-owner-uat').addEventListener('click',()=>{void updateOwnerUat();});
 load();void updateRuntime();
 </script>
 </body></html>
