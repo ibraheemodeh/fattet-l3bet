@@ -1,0 +1,32 @@
+name: Game01 exact 13-card opponents' backs visible away from nameplates
+on:
+  push:
+    branches: [preview/game01-cardbacks-review-20261209]
+    paths:
+      - '.github/workflows/game01-cardbacks-owner-check.yml'
+      - 'preview/Tarneeb-Game01-Cardbacks-Clear-20261209.html'
+      - 'test/e2e/game01_cardbacks_no_name_overlap.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  four-sizes-two-themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Validate exact screenshot file in headless Chromium with zero backs/name overlap
+        run: python test/e2e/game01_cardbacks_no_name_overlap.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game01-cardbacks-clear-8-screenshots
+          path: artifacts/game01-cardbacks-owner/*.png
+          if-no-files-found: warn
+          retention-days: 14
