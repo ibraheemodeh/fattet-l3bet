@@ -129,7 +129,7 @@ test('phase 3: match UI exposes a readable turn status and stays local',()=>{
  const h=harness();h.click('[data-launch="tarneeb"]');
  const status=h.document.querySelector('.session-status');
  assert.ok(status);assert.match(status.textContent,/دورك|دور /);
- assert.match(status.textContent,/محليًا/);
+ assert.match(h.document.querySelector('.offline-pill').textContent,/لعب محلي/);
 });
 
 
