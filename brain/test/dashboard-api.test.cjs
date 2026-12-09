@@ -69,3 +69,38 @@ test('API rejects non-enumerated paths',async()=>{
  assert.equal(await apiResponse(a.req,a.res),false);
  assert.equal(a.out.code,0);
 });
+
+test('manual owner UAT endpoint verifies both sources, hides secrets, and cannot approve games',async()=>{
+ const a=make('/api/owner-uat');
+ let o=0,g=0;
+ await apiResponse(a.req,a.res,{
+  ownerGate:async()=>{o++;return {ok:true,readOnly:true,errors:[],secret:'DO_NOT_SHOW'}},
+  gameGate:async()=>{g++;return {ok:true,readOnly:true,sourceSha:'a'.repeat(40),
+   requiredPassed:1,requiredTotal:1,requiredRuns:[{name:'owner-browser',passed:true,runId:42}],
+   desktopReleaseBlocked:true,otherFailedRuns:[{name:'Test and build desktop',runId:43}],
+   errors:[],secret:'HIDDEN'}}
+ });
+ assert.equal(a.out.code,200);assert.equal(o,1);assert.equal(g,1);
+ assert.equal(a.out.body.status,'OWNER_REVIEW_REQUIRED_TECHNICAL_GATES_PASS');
+ assert.equal(a.out.body.ownerTurnSeconds,30);
+ assert.equal(a.out.body.ownerApproved,false);
+ assert.equal(a.out.body.releaseApproved,false);
+ assert.equal(a.out.body.desktopReleaseBlocked,true);
+ assert.equal(a.out.body.secret,undefined);
+ assert.doesNotMatch(JSON.stringify(a.out.body),/DO_NOT_SHOW|HIDDEN/);
+});
+test('owner UAT audit is opt-in, rejects POST and blocks untrusted evidence',async()=>{
+ let calls=0;
+ const deps={ownerGate:async()=>{calls++;return {ok:true,readOnly:true}},
+  gameGate:async()=>{calls++;return {ok:false,readOnly:false}}};
+ const a=make('/api/overview');
+ await apiResponse(a.req,a.res,deps);
+ assert.equal(calls,0);
+ const post=make('/api/owner-uat','POST');
+ await apiResponse(post.req,post.res,deps);
+ assert.equal(post.out.code,405);assert.equal(calls,0);
+ const bad=make('/api/owner-uat');
+ await apiResponse(bad.req,bad.res,deps);
+ assert.equal(bad.out.code,503);
+ assert.equal(bad.out.body.verified,false);
+});
