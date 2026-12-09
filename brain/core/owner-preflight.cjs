@@ -20,8 +20,8 @@ function buildPreflight({gameNumber,ownerAudit,incidents,lessons,board}={}){
  )).map(x=>({id:x.id,priority:x.severity,signature:x.signature,status:x.status,
   requiredAction:x.prevention,hasVerifiedFix:false}));
  const relevant=board.tasks.filter(t=>t.area==='games'&&
-  (gameNumber===7?/Game07|games 01-06|games 01–06|20-second/i.test(t.title):
-   gameNumber<=6?/01-06|20-second|themes|game0[1-6]/i.test(t.title):
+  (gameNumber===7?/Game07|games 01-06|games 01–06|30-second/i.test(t.title):
+   gameNumber<=6?/01-06|30-second|themes|game0[1-6]/i.test(t.title):
    new RegExp('Game0?'+gameNumber+'\\b','i').test(t.title)));
  const actions=relevant.map(t=>({
   taskId:t.id,title:t.title,priority:t.priority,status:t.status,
@@ -35,8 +35,8 @@ function buildPreflight({gameNumber,ownerAudit,incidents,lessons,board}={}){
   'Check legal turn transitions and preservation of game and score state after save/resume',
   'Use passing CI and browser evidence on the same full SHA; screenshots alone are insufficient'
  ];
- if(gameNumber<=6)checks.push('Demonstrate the actual 20-second active-seat countdown across all applicable phases and legal timeout actions');
- if([4,5,6,7].includes(gameNumber))checks.push('Preserve 2x2 kingdom results upper-left and previous trick upper-right only where game rules apply');
+ checks.push('Demonstrate 30-second countdown for game '+gameNumber+' with phase-specific legal timeouts or truthful solo timeout; preserve pause/resume and original game clocks');
+ checks.push('Preserve Trix-style dark-green/gold score appearance with genuine values; 2x2 kingdoms only when real, genuine last-trick cards LEFT only for trick-based games');
  return {
   schemaVersion:1,gameNumber,approvalScope:'WEB_OFFLINE_WITH_BOTS_ONLY',
   ownerApprovedOffline:approved,awaitingOwnerApproval:!approved,
