@@ -34,6 +34,25 @@ function validatePin(pin){
  if(!Array.isArray(x?.mandatorySharedDecisionIds)||
   ['SH-06','SH-07','SH-08','SH-09','SH-10','SH-11'].some(id=>!x.mandatorySharedDecisionIds.includes(id)))
   errors.push('Missing required frozen UI decisions');
+ const lock=x?.latestApprovalLock;
+ if(lock?.revision!==3||lock?.branch!==BRANCH||
+  lock?.path!=='docs/approval-locks/0003.json'||!SHA.test(lock?.blobSha||''))
+  errors.push('Missing immutable owner revision 3 pin');
+ const texts=x?.ownerSharedDecisionTexts;
+ if(!texts||typeof texts!=='object'||Object.keys(texts).sort().join('|')!=='SH-06|SH-07|SH-10'||
+  !texts['SH-06']?.includes('يسار الطاولة')||
+  !texts['SH-07']?.includes('جميع الألعاب الخمسين')||
+  !texts['SH-10']?.includes('30 ثانية')||
+  !texts['SH-10']?.includes('جميع الألعاب الخمسين'))
+  errors.push('Current owner decision contract missing 30s / left trick / real score style');
+ const candidate=x?.reviewCandidate;
+ if(candidate?.status!=='UAT_NOT_OWNER_APPROVED'||candidate?.branch!=='gh-pages'||
+  candidate?.path!=='preview/owner-global-30s-left-score-uat-20261208.html'||
+  !SHA.test(candidate?.blobSha||'')||!SHA.test(candidate?.sourceSha||'')||
+  !/^[a-f0-9]{64}$/.test(candidate?.sha256||'')||
+  candidate?.metadataPath!=='preview/owner-global-30s-left-score-uat-20261208.meta.json'||
+  !SHA.test(candidate?.metadataBlobSha||''))
+  errors.push('Current game preview UAT source not pinned safely');
  if(pin.safeguards?.neverInferApprovalFromCi!==true||
   pin.safeguards?.neverEditOwnerSourceFromBrain!==true||
   pin.safeguards?.neverEditMain!==true||
@@ -86,7 +105,9 @@ function auditOwnerReference({pin,content,reportedSha}={}){
   if(!Array.isArray(shared))errors.push('Missing shared owner decisions');
   else for(const id of pin?.expected?.mandatorySharedDecisionIds||[]){
    const found=shared.filter(x=>x?.id===id);
-   if(found.length!==1||typeof found[0].text!=='string'||found[0].text.length<24)
+   if(found.length!==1||typeof found[0].text!=='string'||found[0].text.length<24||
+    (Object.hasOwn(pin?.expected?.ownerSharedDecisionTexts||{},id)&&
+     found[0].text!==pin.expected.ownerSharedDecisionTexts[id]))
     errors.push('Missing or duplicate frozen decision '+id);
   }
  }
