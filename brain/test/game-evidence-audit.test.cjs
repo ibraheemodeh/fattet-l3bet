@@ -49,6 +49,13 @@ test('missing required run, failed run and wrong SHA each block evidence',()=>{
   assert.equal(auditGameEvidence(f).ok,false);
  }
 });
+test('GitHub browser workflows triggered by pull_request pass only at exact pinned head SHA',()=>{
+ const f=fixture();
+ f.workflowRuns.forEach((x,i)=>{if(i>0)x.event='pull_request';});
+ assert.equal(auditGameEvidence(f).ok,true);
+ f.workflowRuns[1].head_sha='f'.repeat(40);
+ assert.equal(auditGameEvidence(f).ok,false);
+});
 test('desktop failure is disclosed, not hidden by green browser evidence',()=>{
  const f=fixture();
  f.workflowRuns.push({name:'Test and build desktop',id:900,run_number:2,status:'completed',
