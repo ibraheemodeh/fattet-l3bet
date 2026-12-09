@@ -32,15 +32,18 @@ test('Game02 Syrian HUD escapes values and does not expose HTML injection',()=>{
  assert.match(html,/&lt;unsafe&gt;/);
  assert.doesNotMatch(html,/<unsafe>/);
 });
-test('Game02 HUD loads before app and appears through the actual offline game launcher',()=>{
+test('Game02 keeps optional HUD module but removes five verbose tiles from playable table',()=>{
  const html=fs.readFileSync(path.join(__dirname,'../src/index.html'),'utf8');
  assert.ok(html.indexOf('src="views/syrian41-hud.js"')>=0);
  assert.ok(html.indexOf('src="views/syrian41-hud.js"')<html.indexOf('src="app.js"'));
  const h=harness();
  h.eval("createGame('syrian',{randomDealer:false})");
- assert.equal(h.document.querySelectorAll('.syrian41-round-hud [data-syrian41-hud]').length,5);
- assert.equal(h.document.querySelector('[data-syrian41-hud="bids"]').textContent.includes('0 / ١١'),true);
+ assert.equal(h.document.querySelector('.syrian41-round-hud'),null,'owner requested removing five verbose boxes');
+ assert.ok(h.document.querySelector('.approved-six-score-panel'),'compact scoreboard stays visible');
+ assert.ok(h.document.querySelector('.trix-empty-last-trick'),'last trick placeholder stays');
  h.click('[data-individual-bid="5"]');
- assert.equal(h.document.querySelector('[data-syrian41-hud="bids"]').textContent.includes('5 / ١١'),true);
+ const board=h.document.querySelector('.game-toolbar .individual-scores');
+ assert.ok(board);
+ assert.match(board.children[0].textContent,/طلب 5/);
  assert.deepEqual(h.errors,[]);
 });
