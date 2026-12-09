@@ -461,8 +461,9 @@ function approvedTurnRing(s,p){
   '<rect class="approved-turn-track" x="2" y="2" width="96" height="36" rx="18" pathLength="100"></rect>'+
   '<rect class="approved-turn-arc" x="2" y="2" width="96" height="36" rx="18"'+
   (tarneebRing?'':' pathLength="100"')+' style="stroke-dashoffset:'+
-  offset.toFixed(3)+';animation-duration:'+Math.ceil(left)+'ms'+
-  (tarneebRing?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms':'')+'"></rect></svg>'+
+  (tarneebRing?'0':offset.toFixed(3))+';animation-duration:'+Math.ceil(left)+'ms'+
+  (tarneebRing?';--tarneeb-ring-ms:'+Math.ceil(left)+'ms;--tarneeb-ring-fill:'+
+   (svgPerimeter*left/APPROVED_TURN_MS).toFixed(3):'')+'"></rect></svg>'+
   '<span class="approved-turn-seconds" data-turn-seconds-seat="'+p+'" aria-hidden="true">'+seconds+'</span>';
 }
 function scheduleApprovedClockLabel(s,signature){
