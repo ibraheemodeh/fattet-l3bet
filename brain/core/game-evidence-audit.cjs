@@ -49,7 +49,8 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
  };
  for(const [k,v] of Object.entries(staticChecks))if(!v)errors.push('Owner UI contract absent: '+k);
  const runs=Array.isArray(workflowRuns)?workflowRuns:[];
- const applicable=runs.filter(r=>r?.head_sha===c?.sourceSha&&r.event==='push'&&r.status==='completed');
+ const applicable=runs.filter(r=>r?.head_sha===c?.sourceSha&&
+  ['push','pull_request','workflow_dispatch'].includes(r.event)&&r.status==='completed');
  const latest=REQUIRED_WORKFLOWS.map(name=>{
   const options=applicable.filter(r=>r.name===name).sort((a,b)=>
    Number(b.run_number||0)-Number(a.run_number||0)||Number(b.id||0)-Number(a.id||0));
