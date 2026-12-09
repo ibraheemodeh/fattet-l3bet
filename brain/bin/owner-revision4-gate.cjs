@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 'use strict';
 const {loadPin}=require('../core/owner-reference-audit.cjs');
-const {auditRevision4}=require('../core/owner-revision3-gate.cjs');
+const {auditRevision4}=require('../core/owner-revision4-gate.cjs');
 const ROOT='https://api.github.com/repos/ibraheemodeh/fattet-l3bet/contents/';
 const REF='?ref=owner%2Fapproved-game-reference-20261208';
 const URLS=[ROOT+'docs/OWNER_APPROVAL_50_GAMES.json'+REF,ROOT+'docs/approval-locks/0004.json'+REF];
@@ -18,7 +18,7 @@ async function run({fetchImpl=globalThis.fetch,token=process.env.GITHUB_TOKEN||'
   if(j.encoding!=='base64'||typeof j.content!=='string')throw Error('Missing GitHub source data');
   result.push({sha:j.sha,text:Buffer.from(j.content.replace(/\s/g,''),'base64').toString('utf8')});
  }
- return auditRevision3({pin:loadPin(),ownerText:result[0].text,ownerReportedSha:result[0].sha,
+ return auditRevision4({pin:loadPin(),ownerText:result[0].text,ownerReportedSha:result[0].sha,
   lockText:result[1].text,lockReportedSha:result[1].sha});
 }
 async function main(){const r=await run();process.stdout.write(JSON.stringify(r,null,2)+'\n');
