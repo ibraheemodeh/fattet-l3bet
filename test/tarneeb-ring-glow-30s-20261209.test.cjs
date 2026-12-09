@@ -11,7 +11,7 @@ test('Tarneeb only: ring follows the full 30s remaining time, not old 20s CSS an
  assert.ok(ring);
  const arc=ring.querySelector('.approved-turn-arc');
  assert.ok(arc);
- const initialDuration=Number(arc.getAttribute('style').match(/animation-duration:(\\d+)ms/)?.[1]);
+ const initialDuration=Number(arc.getAttribute('style').match(/animation-duration:([0-9]+)ms/)?.[1]);
  assert.ok(initialDuration>=29900&&initialDuration<=30000,'30s initial duration: '+initialDuration);
  assert.match(arc.getAttribute('style'),/stroke-dashoffset:0/);
  h.eval('active.turnClock.startedAt=Date.now()-20000');
