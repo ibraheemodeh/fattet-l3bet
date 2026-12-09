@@ -5165,7 +5165,7 @@ body[data-page="game"] .table-area.has-approved-score.has-last-trick>.last-trick
  right:clamp(10px,2.4vw,28px);
 }
 
-/* The 20-second arc surrounds ONLY the active Game05 player's name. */
+/* The seat-name ring surrounds only the active player. */
 body[data-page="game"] .approved-timed-name{
  box-sizing:border-box;
  position:relative;
@@ -5196,7 +5196,11 @@ body[data-page="game"] .approved-turn-arc{
  stroke:#35d990;
  stroke-linecap:round;
  stroke-dasharray:100;
- animation:approved-turn-drain 20s linear forwards;
+}
+/* Legacy name animation is excluded completely from Tarneeb.
+   All other games keep their previously effective 30-second duration. */
+body[data-page="game"]:not([data-active-game="tarneeb"]) .approved-turn-arc{
+ animation:approved-turn-drain 30s linear forwards;
 }
 @keyframes approved-turn-drain{to{stroke-dashoffset:100}}
 @media(max-width:650px){
@@ -5424,7 +5428,7 @@ body[data-page="game"] .game-toolbar>.scoreboard.scoreboard-compat{
 }
 
 
-/* Owner 8 Dec: identical 20s countdown on every approved table (1–6). */
+/* Name badge displaying remaining turn seconds. */
 body[data-page="game"] .approved-timed-name{
  min-width:48px;
  overflow:visible;
@@ -5613,7 +5617,7 @@ body[data-page="game"] .expanded-game>.last-trick-panel{
 /* The 30s ring remains attached exclusively to the active player's name.
    Chess/solo tables retain their own rule timers; this is the shared turn
    countdown, not a replacement of a game-specific clock. */
-body[data-page="game"] .approved-turn-arc{animation-duration:30s}
+
 body[data-page="game"] .owner-solo-turn-seconds{
  display:inline-grid; place-items:center; min-width:64px; min-height:36px;
  padding:4px 8px; border-radius:12px; border:1px solid #c1a269;
