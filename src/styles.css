@@ -5573,36 +5573,41 @@ body[data-page="game"] .play-surface.owner-extra-scoreboard>.approved-six-score-
   left:7px; top:8px; width:min(275px,calc(100% - 14px)); max-width:none;
  }
 }
-/* Last completed trick is LEFT of the table, below the accepted upper-left
-   results. Keep the same actual cards, owner seats, winner and dimensions. */
+/* OWNER SH-16 — 2026-12-09 supersedes SH-14 placement ONLY.
+   Keep the real completed last trick TOP RIGHT for every trick-taking table,
+   opposite the approved TOP LEFT scores. No change to cards, winners, scoring,
+   tricks, timers, seats, or other approved UI. */
 body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
- padding-top:475px!important;
+ padding-top:250px!important;
 }
-body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
- left:clamp(10px,2.4vw,28px)!important;
- right:auto!important; top:235px!important;
-}
+body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
 body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
- left:clamp(10px,2.4vw,28px)!important;
- right:auto!important; top:235px!important;
+ position:absolute!important;
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ margin:0!important;
 }
 body[data-page="game"] .expanded-game>.last-trick-panel{
- margin:0 auto 12px 0!important;
+ margin:0 0 12px auto!important;
 }
 @media(max-width:650px){
  body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
-  padding-top:495px!important;
+  padding-top:247px!important;
  }
  body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
  body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
-  top:245px!important; left:7px!important; right:auto!important;
-  width:calc(50% - 11px); max-width:none;
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:calc(50% - 11px);
+  max-width:none;
  }
  body[data-page="game"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
   min-height:202px;
  }
  body[data-page="game"] .expanded-game>.last-trick-panel{
-  margin:0 auto 11px 0!important;
+  margin:0 0 11px auto!important;
  }
 }
 /* The 30s ring remains attached exclusively to the active player's name.
