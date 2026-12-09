@@ -1,0 +1,30 @@
+name: Game01 published HTTPS player names vs opponent card backs
+on:
+  push:
+    branches: [preview/game01-cardbacks-review-20261209]
+    paths:
+      - '.github/workflows/game01-cardbacks-public-https.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  live-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Verify real published HTTPS 200 with 4 screen sizes and 2 themes
+        run: python test/e2e/game01_cardbacks_public_https.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game01-cardbacks-public-https-eight-screenshots
+          path: artifacts/game01-cardbacks-live-https/*.png
+          if-no-files-found: warn
+          retention-days: 14
