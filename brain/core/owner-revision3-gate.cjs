@@ -53,7 +53,7 @@ function auditRevision3({pin,ownerText,ownerReportedSha,lockText,lockReportedSha
  }
  return {ok:errors.length===0,status:errors.length?'BLOCKED_OWNER_DECISION_DRIFT':'VERIFIED_OWNER_REVISION_3',
   errors,ownerBlobSha:ownerReportedSha||null,lockBlobSha:lockReportedSha||null,
-  30SecondDecisionFromOwner:errors.length===0,ownerApprovedOfflineGames:errors.length===0?6:null,
+  thirtySecondDecisionFromOwner:errors.length===0,ownerApprovedOfflineGames:errors.length===0?6:null,
   all50GamesApproved:false,readOnly:true,
   note:'Only the latest explicit owner decision is authoritative; previous append-only locks remain historical.'};
 }
