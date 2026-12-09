@@ -15,3 +15,17 @@
 - **Visual/interactive test:** **NOT YET COMPLETED** by owner; do not claim actual browser screenshot tests or owner acceptance.
 - **Status:** `PENDING_OWNER_VISUAL_REVIEW`; original Tarneeb acceptance stays LOCKED and this proposed visual adjustment is not automatically approved.
 - **Merge to main:** prohibited unless directly approved by owner.
+
+
+## Follow-up owner feedback and correction
+
+- Direct owner feedback: `لسى ما تعدلت` — previous v1 design **not accepted**.
+- `PENDING_OWNER_VISUAL_REVIEW` for v1 is superseded by the distinct v2 redesign below; do not count v1 as successful user acceptance.
+- Owner change scope remains only last trick layout; all other original game approvals remain protected.
+- **Current preview V2:** https://ibraheemodeh.github.io/fattet-l3bet/preview/Tarneeb-Last-Trick-Actual-Fix-V2-20261209.html
+- **Current v2 source branch:** `fix/game01-last-trick-true-layout-v2-20261209`
+- **Source change commit:** `ff85fe55bc72c85ff86d37586ade4ad53980dfc6`
+- **V2 Pages new-file commit:** `d7c197652049b32b0191659e93df5a3eca86d459`
+- **What changed:** truly separate four pale seat tiles inside a dark mini-table, compass-mapped true last-trick cards, gold winner, 2 themes, compact 320px mobile, unchanged actual HTML card data.
+- **Status:** `V2_PENDING_OWNER_VISUAL_REVIEW`. Pages publication succeeded in GitHub Actions (run `48291586021`). Automated browser screenshot test has been added on the development branch, but do not claim it passed unless there is a successful run.
+- Neither V1 nor V2 changes may be merged to `main` or replace the approved Tarneeb baseline without owner acceptance.
