@@ -5785,3 +5785,180 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.own
   font-size:10px;
  }
 }
+
+
+/* Owner Tarneeb-only repair 2026-12-09:
+   bidder name had been made dark (#173b30) over dark seat background.
+   Keep owner-approved positions; stack name then vivid trump on that same seat. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump){
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:auto auto auto;
+ justify-items:center!important;
+ align-content:center;
+ row-gap:4px;
+ column-gap:0;
+ width:auto;
+ max-width:100%;
+ min-width:0;
+ overflow:visible;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b{
+ grid-column:1!important;
+ grid-row:1!important;
+ display:inline-flex!important;
+ align-items:center;
+ justify-content:center;
+ text-align:center;
+ width:auto;
+ max-width:100%;
+ min-width:0;
+ margin:0;
+ padding-inline:5px;
+ color:#fff8de!important;
+ font-size:12px!important;
+ font-weight:900!important;
+ line-height:1.4!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ text-shadow:0 1px 2px #00170f;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b>small{
+ color:#ffe0a1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details>.tarneeb-bidder-trump{
+ grid-column:1!important;
+ grid-row:2!important;
+ justify-self:center!important;
+ margin:2px 0 0!important;
+ font-size:31px!important;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>span:not(.tarneeb-bidder-trump){
+ grid-column:1!important;
+ grid-row:3!important;
+ color:#f1e8d4!important;
+ text-align:center;
+}
+/* Tarneeb last completed trick only: real four cards in their physical seats
+   with readable seat names; keep the card panel fixed TOP RIGHT. */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score{
+ padding-top:310px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ box-sizing:border-box;
+ width:220px;
+ max-width:calc(50% - 15px);
+ padding:10px 8px 9px;
+ overflow:visible;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-title{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+ text-align:center;
+ width:100%;
+ min-height:34px;
+ line-height:1.25;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-title strong{
+ color:#143e30;
+ font-size:13px;
+ font-weight:900;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-winner{
+ color:#155336;
+ font-size:10px;
+ font-weight:800;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:repeat(3,74px);
+ height:auto;
+ min-height:222px;
+ gap:0;
+ direction:ltr;
+ align-items:center;
+ justify-items:center;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-play{
+ width:100%;
+ max-width:63px;
+ min-width:0;
+ min-height:72px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-play>.playing-card{
+ width:38px!important;
+ min-width:38px!important;
+ height:50px!important;
+ min-height:50px!important;
+ flex:0 0 50px;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-play>small{
+ display:block!important;
+ position:static!important;
+ width:100%;
+ max-width:100%;
+ min-height:20px;
+ height:auto;
+ overflow:visible;
+ text-overflow:clip;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ text-align:center;
+ color:#173a2d!important;
+ font-size:10px!important;
+ font-weight:800!important;
+ line-height:1.1!important;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-winning-seat>small{
+ color:#087647!important;
+ text-decoration:underline;
+ text-underline-offset:2px;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score{
+  padding-top:320px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:calc(50% - 11px);
+  max-width:none;
+  padding:7px 3px 8px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,72px);
+  min-height:216px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-play>.playing-card{
+  width:33px!important;
+  min-width:33px!important;
+  height:46px!important;
+  min-height:46px!important;
+  flex-basis:46px;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-trick-play>small{
+  font-size:9px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b{
+  font-size:11px!important;
+ }
+}
