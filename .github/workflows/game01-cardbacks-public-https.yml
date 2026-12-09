@@ -1,4 +1,4 @@
-name: Game01 published HTTPS player names vs opponent card backs
+name: Game01 final published HTTPS names and bid controls clear of card backs
 on:
   push:
     branches: [preview/game01-cardbacks-review-20261209]
