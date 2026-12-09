@@ -36,11 +36,14 @@ test('owner approval lock: 30 seconds in all real active phases, no 20s carry-ov
  }
  assert.deepEqual(h.errors,[]);
 });
-test('owner approval lock: last trick is on left, real cards only and preserved score layout',()=>{
+test('latest owner revision4: last trick top right, genuine cards only, score top left',()=>{
  const css=fs.readFileSync(require('node:path').join(__dirname,'../src/styles.css'),'utf8');
- assert.match(css,/OWNER APPROVAL REVISION 2/);
- assert.match(css,/\.has-approved-score>\.last-trick-panel\s*\{[^}]*left:/);
- assert.match(css,/\.expanded-game>\.last-trick-panel\s*\{[^}]*margin:0 auto/);
+ assert.match(css,/OWNER REVISION 4/);
+ const current=css.slice(css.lastIndexOf('OWNER REVISION 4'));
+ assert.match(current,/\.has-approved-score>\.last-trick-panel/);
+ assert.match(current,/right:clamp\(10px,2\.4vw,28px\)!important/);
+ assert.match(current,/left:auto!important/);
+ assert.match(current,/\.expanded-game>\.last-trick-panel\s*\{[^}]*margin:0 0 12px auto/);
  assert.match(css,/\.approved-six-score-panel\.owner-score-style/);
  const h=harness();
  h.eval("createGame('trix-complex');active.state.lastTrick=[{p:0,card:{id:'S2',s:'S',r:2}},{p:1,card:{id:'S3',s:'S',r:3}},{p:2,card:{id:'S4',s:'S',r:4}},{p:3,card:{id:'S5',s:'S',r:5}}];render()");
