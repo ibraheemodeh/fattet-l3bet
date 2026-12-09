@@ -3,7 +3,7 @@
   "repository": "ibraheemodeh/fattet-l3bet",
   "sourceBranch": "owner/approved-game-reference-20261208",
   "sourcePath": "docs/OWNER_APPROVAL_50_GAMES.json",
-  "sourceBlobSha": "fa6f8e613f51b064b0ad5bdfe5fb50e5adc68097",
+  "sourceBlobSha": "bbc6963d7e37d2ece29e2a32ad592c944481a3f8",
   "observedAt": "2026-12-08",
   "scope": "owner-offline-web-approval-only",
   "expected": {
@@ -28,7 +28,28 @@
     ],
     "approvedWebBaselineBlobSha": "5e60472a26b28410d22d263553dd47c4be427b39",
     "approvedWebBaselineBranch": "gh-pages",
-    "approvedWebBaselinePath": "index.html"
+    "approvedWebBaselinePath": "index.html",
+    "latestApprovalLock": {
+      "branch": "owner/approved-game-reference-20261208",
+      "path": "docs/approval-locks/0003.json",
+      "blobSha": "d8f01490683631f6b19046bd939dbccaa99576e9",
+      "revision": 3
+    },
+    "ownerSharedDecisionTexts": {
+      "SH-06": "مربع آخر لمّة يعرض أوراق اللمة المكتملة الحقيقية وصاحب كل ورقة واسم من أخذها على يسار الطاولة تحت جدول النتائج، فقط في الألعاب التي تحتوي لمّات فعلية. لا يصنع لمّات لألعاب الشطرنج أو الألغاز أو الدومينو.",
+      "SH-07": "شكل جدول النتائج المعتمد في تركس كمبلكس (الأخضر الداكن والذهبي، وأربع بطاقات 2×2 عند وجود أربع قيم حقيقية) يُعمم على جميع الألعاب الخمسين. تبقى أربع الممالك الفعلية وأصحابها وطلباتها لنسخ تركس؛ أما طرنيب و400 وسائر الألعاب فتُعرض نقاط اللاعب/الفريق الحقيقية ضمن الشكل الموحد بلا اختراع ممالك أو استبدال مجموعات النقاط، ولا تتكرر لوحة النتائج.",
+      "SH-10": "المؤقت المتناقص مدة 30 ثانية على جميع الألعاب الخمسين. في الطاولات متعددة اللاعبين يحيط المؤقت باسم صاحب الدور فقط، ويتحرك الدور بعد الانتهاء بحركة قانونية من المحرك إن كانت متاحة. في الألعاب الفردية التي لا تتبادل الأدوار يُعرض عداد 30 ثانية دون تخيل خصم أو تمرير دور غير موجود. حفظ الوقت والإيقاف والاسترجاع لا يعيد تعيينه بلا حدث جديد؛ مؤقتات قواعد اللعبة الأصلية تبقى كما هي."
+    },
+    "reviewCandidate": {
+      "branch": "gh-pages",
+      "path": "preview/owner-global-30s-left-score-uat-20261208.html",
+      "blobSha": "ff66b521dd0cd4092ffb4d6867c574ddf4477f1f",
+      "sourceSha": "6fd0bb4c08fd0923e487a3c85dd2476b344e2582",
+      "sha256": "396624e41c5923aa88c1deb9bbe0a4f1a522eb485fce36fd629b300dfe5e776e",
+      "metadataPath": "preview/owner-global-30s-left-score-uat-20261208.meta.json",
+      "metadataBlobSha": "643c8fef411d4ebe84e941be0479eb5cba62a6cd",
+      "status": "UAT_NOT_OWNER_APPROVED"
+    }
   },
   "safeguards": {
     "neverInferApprovalFromCi": true,
@@ -36,5 +57,5 @@
     "neverEditMain": true,
     "changedSourcePolicy": "STOP_AND_REQUIRE_OWNER_REFERENCE_REVIEW"
   },
-  "limitations": "Pinned snapshot only. Verify the owner-reference source at the exact Git blob SHA before planning; this does not prove a running game UI, CI success, an approved release, or model self-training."
+  "limitations": "Owner revision 3: 30s countdown all 50 games, last genuine trick LEFT, Trix-approved score STYLE adapted to every game's real scoring. Exact UAT preview is not release approval. Verify live source SHA and lock 0003 plus browser evidence at same source commit. Brain never changes main, game approvals or release; no paid API."
 }
