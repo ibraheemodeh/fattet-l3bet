@@ -1,0 +1,33 @@
+name: Verify FINAL published owner preview over public HTTPS
+on:
+  push:
+    branches:
+      - qa/tarneeb-five-ui-regressions-20261209
+    paths:
+      - '.github/workflows/final-owner-public-https-20261209.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-public-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps --only-shell chromium
+      - name: Verify real GitHub Pages HTTP 200 and both games on phone and desktop
+        env:
+          PUBLIC_REVIEW_URL: https://ibraheemodeh.github.io/fattet-l3bet/preview/Game01-Game02-50-Games-Final-Review-20261209.html
+        run: python test/e2e/final_owner_combined_browser_check.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-final-public-https-verified-screenshots
+          path: artifacts/owner-combined-review/*.png
+          if-no-files-found: warn
+          retention-days: 14
