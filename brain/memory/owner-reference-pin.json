@@ -44,11 +44,12 @@
       "branch": "gh-pages",
       "path": "preview/owner-global-30s-left-score-uat-20261208.html",
       "blobSha": "ff66b521dd0cd4092ffb4d6867c574ddf4477f1f",
-      "sourceSha": "6fd0bb4c08fd0923e487a3c85dd2476b344e2582",
+      "sourceSha": "d6ff0b191763debb42205dcbaa091967cff84037",
       "sha256": "396624e41c5923aa88c1deb9bbe0a4f1a522eb485fce36fd629b300dfe5e776e",
       "metadataPath": "preview/owner-global-30s-left-score-uat-20261208.meta.json",
-      "metadataBlobSha": "643c8fef411d4ebe84e941be0479eb5cba62a6cd",
-      "status": "UAT_NOT_OWNER_APPROVED"
+      "metadataBlobSha": "51b6f258a71a365f794e389ea091e3905e0840a2",
+      "status": "UAT_NOT_OWNER_APPROVED",
+      "lastReconciledReason": "Game 50 Mines regression-test-only source commit updated isolated preview metadata; published HTML blob and SHA256 unchanged; CI must be checked at this exact new source SHA."
     }
   },
   "safeguards": {
