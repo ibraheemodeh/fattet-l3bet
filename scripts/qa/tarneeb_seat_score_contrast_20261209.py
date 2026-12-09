@@ -18,7 +18,14 @@ def main():
       active.state.bidder=seat;active.state.bid=9;
       active.state.trump=seat%2===0?'S':'H';
       active.state.phase='play';active.state.turn=0;
-      active.state.scores=[17,12];render();
+      active.state.scores=[17,12];
+      active.state.lastTrick=[
+        {p:0,card:{id:'S2',s:'S',r:2}},
+        {p:1,card:{id:'S3',s:'S',r:3}},
+        {p:2,card:{id:'S4',s:'S',r:4}},
+        {p:3,card:{id:'S5',s:'S',r:5}}
+      ];
+      active.state.lastTrickWinner=seat;render();
     }};"""
     qa_html=HTML.with_name('_qa_tarneeb_readability_20261209.html')
     qa_html.write_text(source.replace(marker,marker+shim,1),encoding='utf-8')
@@ -50,6 +57,29 @@ def main():
                           const overlap=Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*
                              Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
                           const style=getComputedStyle(badge);
+                          const ns=getComputedStyle(name);
+                          const rootRect=root.getBoundingClientRect();
+                          const nameVisible=a.width>5&&a.height>10&&
+                            a.left>=rootRect.left-3&&a.right<=rootRect.right+3&&
+                            a.top>=rootRect.top-3&&a.bottom<=rootRect.bottom+3;
+                          const nameRGB=(ns.color.match(/[0-9]+/g)||[]).slice(0,3).map(Number);
+                          const nameBright=nameRGB.length===3&&
+                            nameRGB.every(v=>v>=200);
+                          const last=document.querySelector('[data-last-trick-panel]');
+                          if(!last)throw Error('Missing real completed previous trick');
+                          const lb=last.getBoundingClientRect();
+                          const lastTitle=last.querySelector('.last-trick-title').getBoundingClientRect();
+                          const lastCards=[...last.querySelectorAll('[data-last-trick-card]')].map(card=>{
+                            const item=card.closest('.last-trick-play');
+                            const label=item.querySelector('small');
+                            const cr=card.getBoundingClientRect(),nr=label.getBoundingClientRect();
+                            return {seat:item.getAttribute('data-last-trick-seat'),visible:cr.width>=30&&cr.height>=45&&nr.width>0&&nr.height>=10,
+                              contained:cr.left>=lb.left-3&&cr.right<=lb.right+3&&
+                                nr.left>=lb.left-3&&nr.right<=lb.right+3,
+                              label:label.textContent,color:getComputedStyle(label).color};
+                          });
+                          const lastPosition=getComputedStyle(last);
+                          const scoreboard=document.querySelector('[data-approved-six-scoreboard]').getBoundingClientRect();
                           const labels=[...team].map(el=>{
                              const small=el.querySelector('small'), r=small.getBoundingClientRect();
                              const parent=el.getBoundingClientRect();
@@ -60,9 +90,17 @@ def main():
                           });
                           return {overlap,badgeFont:parseFloat(style.fontSize),badgeOpacity:style.opacity,
                             background:style.backgroundColor,ink:style.color,
-                            labels,correctSeat:badge.getAttribute('data-tarneeb-bidder-trump')===String(seat)};
+                            labels,name:name.textContent,nameColor:ns.color,nameVisible,nameBright,
+                            lastCards,lastTitleVisible:lastTitle.width>0&&lastTitle.height>=15,
+                            lastAtRight:lb.right>scoreboard.right&&lb.left>=scoreboard.right-3,
+                            lastOnScreen:lb.right<=innerWidth+10,
+                            correctSeat:badge.getAttribute('data-tarneeb-bidder-trump')===String(seat)};
                         }""",seat)
                         assert result['correctSeat'],(width,seat,'incorrect badge owner',result)
+                        assert result['nameVisible'] and result['nameBright'],(width,seat,'bidder name invisible/dark/clipped',result)
+                        assert result['lastTitleVisible'] and result['lastAtRight'] and result['lastOnScreen'],(width,seat,'last trick placement incorrect',result)
+                        assert len(result['lastCards'])==4,(width,seat,'missing last trick cards',result)
+                        assert all(item['visible'] and item['contained'] for item in result['lastCards']),(width,seat,'last trick cards or seat names clipped',result)
                         assert result['overlap']<1,(width,seat,'badge/name collision',result)
                         assert result['badgeFont']>=26,(width,seat,'badge faded/tiny',result)
                         assert result['badgeOpacity']=='1',(width,seat,'badge transparent',result)
