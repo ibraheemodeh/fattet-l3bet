@@ -1,0 +1,136 @@
+/* Owner's explicit 2026-12-09 request: game #2 and #7-#50. No game #1 or #3-#6 selectors.
+ * Purely presentational port of the existing approved Tarneeb UI; no engine/rules changes. */
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="hand"],[data-active-game="hand-partner"],[data-active-game="hand-saudi"],[data-active-game="hand-saudi-partner"],[data-active-game="banakil"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="basra"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="jackaroo"],[data-active-game="jackaroo-complex"],[data-active-game="dama"],[data-active-game="tonj"],[data-active-game="concan"],[data-active-game="domino"],[data-active-game="domino-partner"],[data-active-game="ronda"],[data-active-game="saudi-deal"],[data-active-game="monopo-deal"],[data-active-game="oono"],[data-active-game="chess"],[data-active-game="ludo"],[data-active-game="bank"],[data-active-game="mahbooseh"],[data-active-game="tawla31"],[data-active-game="oldmaid"],[data-active-game="shesh"],[data-active-game="sevens"],[data-active-game="batak"],[data-active-game="tito"],[data-active-game="solitaire"],[data-active-game="oono-plus"],[data-active-game="spider"],[data-active-game="snakes"],[data-active-game="mines"]) .approved-turn-arc{
+ animation-name:tarneeb-name-glow-full-30s!important;
+ animation-timing-function:linear!important;
+ animation-fill-mode:forwards!important;
+ transition:none!important;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="hand"],[data-active-game="hand-partner"],[data-active-game="hand-saudi"],[data-active-game="hand-saudi-partner"],[data-active-game="banakil"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="basra"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="jackaroo"],[data-active-game="jackaroo-complex"],[data-active-game="dama"],[data-active-game="tonj"],[data-active-game="concan"],[data-active-game="domino"],[data-active-game="domino-partner"],[data-active-game="ronda"],[data-active-game="saudi-deal"],[data-active-game="monopo-deal"],[data-active-game="oono"],[data-active-game="chess"],[data-active-game="ludo"],[data-active-game="bank"],[data-active-game="mahbooseh"],[data-active-game="tawla31"],[data-active-game="oldmaid"],[data-active-game="shesh"],[data-active-game="sevens"],[data-active-game="batak"],[data-active-game="tito"],[data-active-game="solitaire"],[data-active-game="oono-plus"],[data-active-game="spider"],[data-active-game="snakes"],[data-active-game="mines"]) .paused-surface .approved-turn-arc{animation-play-state:paused!important}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="hand"],[data-active-game="hand-partner"],[data-active-game="hand-saudi"],[data-active-game="hand-saudi-partner"],[data-active-game="banakil"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="basra"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="jackaroo"],[data-active-game="jackaroo-complex"],[data-active-game="dama"],[data-active-game="tonj"],[data-active-game="concan"],[data-active-game="domino"],[data-active-game="domino-partner"],[data-active-game="ronda"],[data-active-game="saudi-deal"],[data-active-game="monopo-deal"],[data-active-game="oono"],[data-active-game="chess"],[data-active-game="ludo"],[data-active-game="bank"],[data-active-game="mahbooseh"],[data-active-game="tawla31"],[data-active-game="oldmaid"],[data-active-game="shesh"],[data-active-game="sevens"],[data-active-game="batak"],[data-active-game="tito"],[data-active-game="solitaire"],[data-active-game="oono-plus"],[data-active-game="spider"],[data-active-game="snakes"],[data-active-game="mines"]) .approved-six-score-panel.owner-score-style .approved-score-heading{color:#fff3cc!important;font-weight:900!important;text-align:center}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="hand"],[data-active-game="hand-partner"],[data-active-game="hand-saudi"],[data-active-game="hand-saudi-partner"],[data-active-game="banakil"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="basra"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="jackaroo"],[data-active-game="jackaroo-complex"],[data-active-game="dama"],[data-active-game="tonj"],[data-active-game="concan"],[data-active-game="domino"],[data-active-game="domino-partner"],[data-active-game="ronda"],[data-active-game="saudi-deal"],[data-active-game="monopo-deal"],[data-active-game="oono"],[data-active-game="chess"],[data-active-game="ludo"],[data-active-game="bank"],[data-active-game="mahbooseh"],[data-active-game="tawla31"],[data-active-game="oldmaid"],[data-active-game="shesh"],[data-active-game="sevens"],[data-active-game="batak"],[data-active-game="tito"],[data-active-game="solitaire"],[data-active-game="oono-plus"],[data-active-game="spider"],[data-active-game="snakes"],[data-active-game="mines"]) .approved-six-score-panel.owner-score-style .scoreboard-values{min-width:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+/* Tarneeb last completed trick only: real four cards in their physical seats
+   with readable seat names; keep the card panel fixed TOP RIGHT. */
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .table-area.mobile-premium-table.has-approved-score{
+ padding-top:310px!important;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+ top:10px!important;
+ right:clamp(10px,2.4vw,28px)!important;
+ left:auto!important;
+ box-sizing:border-box;
+ width:220px;
+ max-width:calc(50% - 15px);
+ padding:10px 8px 9px;
+ overflow:visible;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-panel .last-trick-title{
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+ text-align:center;
+ width:100%;
+ min-height:34px;
+ line-height:1.25;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-panel .last-trick-title strong{
+ color:#143e30;
+ font-size:13px;
+ font-weight:900;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-panel .last-trick-winner{
+ color:#155336;
+ font-size:10px;
+ font-weight:800;
+ max-width:100%;
+ white-space:normal;
+ overflow-wrap:anywhere;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-panel .last-trick-cards.last-trick-layout-4{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr));
+ grid-template-rows:repeat(3,74px);
+ height:auto;
+ min-height:222px;
+ gap:0;
+ direction:ltr;
+ align-items:center;
+ justify-items:center;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-play{
+ width:100%;
+ max-width:63px;
+ min-width:0;
+ min-height:72px;
+ display:flex;
+ flex-direction:column;
+ align-items:center;
+ justify-content:center;
+ gap:2px;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-play>.playing-card{
+ width:38px!important;
+ min-width:38px!important;
+ height:50px!important;
+ min-height:50px!important;
+ flex:0 0 50px;
+ opacity:1!important;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-play>small{
+ display:block!important;
+ position:static!important;
+ width:100%;
+ max-width:100%;
+ min-height:20px;
+ height:auto;
+ overflow:visible;
+ text-overflow:clip;
+ white-space:normal!important;
+ overflow-wrap:anywhere;
+ text-align:center;
+ color:#173a2d!important;
+ font-size:10px!important;
+ font-weight:800!important;
+ line-height:1.1!important;
+ opacity:1!important;
+}
+body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-winning-seat>small{
+ color:#087647!important;
+ text-decoration:underline;
+ text-underline-offset:2px;
+}
+@media(max-width:650px){
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .table-area.mobile-premium-table.has-approved-score{
+  padding-top:320px!important;
+ }
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .table-area.mobile-premium-table.has-approved-score>.last-trick-panel{
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:calc(50% - 11px);
+  max-width:none;
+  padding:7px 3px 8px;
+ }
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,72px);
+  min-height:216px;
+ }
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-play>.playing-card{
+  width:33px!important;
+  min-width:33px!important;
+  height:46px!important;
+  min-height:46px!important;
+  flex-basis:46px;
+ }
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .last-trick-layout-4>.last-trick-play>small{
+  font-size:9px!important;
+ }
+ body[data-page="game"]:is([data-active-game="syrian"],[data-active-game="trix"],[data-active-game="complex-cc"],[data-active-game="cc-partner"],[data-active-game="kasra"],[data-active-game="kasra-partner"],[data-active-game="kout4"],[data-active-game="kout6"],[data-active-game="baloot"],[data-active-game="leekha"],[data-active-game="bent"],[data-active-game="egyptian"],[data-active-game="estimation"],[data-active-game="batak"],[data-active-game="tito"]) .felt-table>.player .player-details:has(>.tarneeb-bidder-trump)>b{
+  font-size:11px!important;
+ }
+}
+
+
+
