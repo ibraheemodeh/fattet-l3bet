@@ -54,6 +54,7 @@ with sync_playwright() as pw:
     print(json.dumps({"viewport":width,"theme":theme,"controlOverlaps":controls,**result},ensure_ascii=False))
     assert all(x['actualCards']==13 and x['publicCount']==13 for x in result['fans']),"Opponent backs missing or wrong count"
     assert not any(x['overlaps'] for x in result['fans']),"Some player nameplates cover their cards"
+    assert not controls,'Opponent card backs overlap bidding buttons: '+repr(controls)
     assert not any(x['hidden'] for x in result['fans']),"Some card backs invisible"
     assert 29000<=result["duration"]<=30000
     assert all(result["offsets"][i]<result["offsets"][i+1] for i in range(4))
