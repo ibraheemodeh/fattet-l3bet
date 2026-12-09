@@ -5974,7 +5974,7 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
    CSS owns the FULL ring animation; --tarneeb-ring-ms is initialized at
    render using the live remaining 30s (also correct after resume). */
 @keyframes tarneeb-name-glow-full-30s{
- to{stroke-dasharray:0 233.097336}
+ to{stroke-dasharray:0 233.097336;opacity:0}
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  /* Tarneeb only: animate the ACTUAL bright dash length, not just its
