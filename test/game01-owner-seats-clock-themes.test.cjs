@@ -55,7 +55,7 @@ test('Game01 both real theme buttons work, preserve match, persist through reloa
  assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.roomTheme,'2');
  assert.deepEqual(h.state(),before);
  h.click('[data-action="room-themes"]');
- assert.equal(h.document.querySelector('[data-room-theme="2"]').getAttribute('aria-pressed'),'true');
+ assert.equal(h.document.querySelector('.room-theme-option[data-room-theme="2"]').getAttribute('aria-pressed'),'true');
  h.click('[data-room-theme="1"]');
  assert.equal(h.document.body.dataset.roomTheme,'1');
  assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.roomTheme,'1');
