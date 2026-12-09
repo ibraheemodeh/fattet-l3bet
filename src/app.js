@@ -603,7 +603,8 @@ function player(s,p){
  const tarneebGlowStyle=ring&&s.kind==='tarneeb'?(()=>{
   const left=approvedClockRemaining();
   return ' style="--tarneeb-ring-ms:'+Math.ceil(left)+'ms;--tarneeb-start-pct:'+
-   (100*left/APPROVED_TURN_MS).toFixed(3)+'%"';
+   (100*left/APPROVED_TURN_MS).toFixed(3)+'%;--tarneeb-start-opacity:'+
+   (left/APPROVED_TURN_MS).toFixed(4)+'"';
  })():'';
  // Only the successful Tarneeb bidder displays the chosen trump suit at their seat.
  // The badge is not shown during bidding or when the suit has not yet been chosen.
