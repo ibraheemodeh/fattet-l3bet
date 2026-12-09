@@ -59,7 +59,6 @@ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand>.
    The existing CSS-time based animation is correct (measured at 1,5,10,20,29s);
    make the change visible from second one instead of relying on faint green. */
 @keyframes game01-owner-full-30s-perimeter{
- from{stroke-dashoffset:0}
  to{stroke-dashoffset:100}
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-track{
