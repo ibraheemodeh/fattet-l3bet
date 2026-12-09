@@ -11,7 +11,8 @@ function fixture(){
   'APPROVED_SIX_CLOCK_IDS=new Set(Catalog.map'+
   'function approvedClockRemaining(){} data-turn-timer-seat data-turn-seconds-seat '+
   'data-approved-six-scoreboard data-last-trick-panel data-last-trick-card '+
-  'data-kingdom-number .has-approved-score>.last-trick-panel{left:0;}';
+  'data-kingdom-number function lastTrickPlaceholder(s) OWNER REVISION 4 '+
+  '.has-approved-score>.last-trick-panel{right:clamp(10px,2.4vw,28px)!important;left:auto!important;}';
  const c=pin.expected.reviewCandidate,cSha=gitBlobSha(html);
  c.status='UAT_NOT_OWNER_APPROVED';
  c.blobSha=cSha;c.sha256=createHash('sha256').update(Buffer.from(html)).digest('hex');
@@ -27,9 +28,9 @@ test('real source-pinned browser CI evidence can pass without granting Game07 or
  assert.equal(r.ok,true);assert.equal(r.requiredPassed,REQUIRED_WORKFLOWS.length);
  assert.equal(r.releaseApproved,false);assert.equal(r.game07OwnerApproved,false);
 });
-test('30 seconds and left genuine trick cannot regress to 20s or right side',()=>{
+test('30 seconds and right genuine trick cannot regress to 20s or left side',()=>{
  for(const [from,to] of [['APPROVED_TURN_MS=30000','APPROVED_TURN_MS=20000'],
-  ['.has-approved-score>.last-trick-panel{left:0;}','.has-approved-score>.last-trick-panel{right:0;}']]){
+  ['.has-approved-score>.last-trick-panel{right:clamp(10px,2.4vw,28px)!important;left:auto!important;}','.has-approved-score>.last-trick-panel{left:clamp(10px,2.4vw,28px)!important;right:auto!important;}']]){
   const f=fixture();f.previewHtml=f.previewHtml.replace(from,to);
   const c=f.pin.expected.reviewCandidate;
   f.previewReportedSha=gitBlobSha(f.previewHtml);c.blobSha=f.previewReportedSha;
@@ -52,9 +53,9 @@ test('missing required run, failed run and wrong SHA each block evidence',()=>{
 });
 test('GitHub browser workflows triggered by pull_request pass only at exact pinned head SHA',()=>{
  const f=fixture();
- f.workflowRuns.forEach((x,i)=>{if(i>0)x.event='pull_request';});
+ f.workflowRuns.forEach(x=>{x.event='pull_request';});
  assert.equal(auditGameEvidence(f).ok,true);
- f.workflowRuns[1].head_sha='f'.repeat(40);
+ f.workflowRuns[0].head_sha='f'.repeat(40);
  assert.equal(auditGameEvidence(f).ok,false);
 });
 test('desktop failure is disclosed, not hidden by green browser evidence',()=>{
