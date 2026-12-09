@@ -23,8 +23,10 @@ test('Tarneeb HTML bids show literal 7-16 with matching engine trick counts',()=
  h.click('[data-trump="H"]');
  assert.equal(h.state().trump,'H');assert.equal(h.state().phase,'play');
  const toolbar=h.document.querySelector('.round-label').textContent;
- assert.match(toolbar,/طلب 13 لمات/);
- assert.match(toolbar,/اللمات 0 : 0/);
+ assert.match(toolbar,/الجولة\s*1/);
+ assert.match(toolbar,/الطرنيب/);
+ assert.match(h.document.querySelector('[data-tarneeb-hud="bid"]').textContent,/طلب 13 لمات/);
+ assert.match(h.document.querySelector('[data-tarneeb-hud="tricks"]').textContent,/0\s*:\s*0/);
  assert.deepEqual(h.errors,[]);
 });
 
@@ -101,7 +103,7 @@ test('Tarneeb HTML table layout: four seats, hand, active player, score and cent
  assert.equal(h.document.querySelectorAll('.tarneeb-bid-options [data-bid]').length,7);
  assert.ok(h.document.querySelector('.player-0.current'));
  h.click('[data-bid="13"]');h.click('[data-trump="S"]');
- assert.match(h.document.querySelector('.round-label').textContent,/اللمات 0 : 0/);
+ assert.match(h.document.querySelector('[data-tarneeb-hud="tricks"]').textContent,/0\s*:\s*0/);
  const card=h.document.querySelector('[data-card]:not([disabled])');
  assert.ok(card);
  h.click('[data-card="'+card.getAttribute('data-card')+'"]');
