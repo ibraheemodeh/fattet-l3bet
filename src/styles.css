@@ -5615,3 +5615,20 @@ body[data-page="game"] .owner-solo-turn-seconds{
  background:#123d2e; color:#f8e4a5; font:800 12px/1.2 Tahoma,sans-serif;
  font-variant-numeric:tabular-nums; direction:ltr;
 }
+
+
+/* Owner-requested Tarneeb-only correction, 2026-12-09.
+   Leave all other accepted tables, their rules, cards and styles untouched. */
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-round-hud{display:none!important}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-score-live{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;
+ margin-top:6px;font-size:11px;color:#f6e7bf;text-align:center;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-score-live>span{
+ border:1px solid #bda15c70;border-radius:8px;padding:4px 2px;
+ background:#ffffff0b;
+}
+body[data-page="game"][data-active-game="tarneeb"] .tarneeb-score-live b{display:block;font-size:15px;color:#f3d787}
+body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick .tarneeb-last-trick-pending{
+ display:block;text-align:center;font-size:28px;color:#c4ae79;
+}
