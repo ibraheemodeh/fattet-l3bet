@@ -460,6 +460,10 @@ function approvedTurnRing(s,p){
 }
 function scheduleApprovedClockLabel(s,signature){
  if(!approvedClockApplies(s)||!active?.turnClock||active.turnClock.signature!==signature)return;
+ // Tarneeb only: one wall-clock source for the number AND the ring.  CSS
+ // animations used to drift from the 30s timer, especially after repaint.
+ // The other 49 games retain their existing once-a-second clock behavior.
+ const smoothTarneeb=s.kind==='tarneeb';
  const tick=()=>{
   if(page!=='game'||paused||$('#dialog').open||document.hidden||active?.state!==s||
     !approvedClockApplies(s)||active?.turnClock?.signature!==signature)return;
@@ -467,16 +471,20 @@ function scheduleApprovedClockLabel(s,signature){
   const seat=Number.isInteger(s.turn)?s.turn:0;
   const label=document.querySelector('[data-turn-seconds-seat="'+seat+'"]');
   const ring=document.querySelector('[data-turn-timer-seat="'+seat+'"]');
-  if(label)label.textContent=String(seconds);
+  if(label&&label.textContent!==String(seconds))label.textContent=String(seconds);
   if(ring){
    ring.setAttribute('aria-label','الوقت المتبقي للدور: '+seconds+' ثانية');
    ring.setAttribute('data-turn-timer-left-ms',String(Math.ceil(left)));
+   if(smoothTarneeb){
+    const arc=ring.querySelector('.approved-turn-arc');
+    if(arc)arc.style.strokeDashoffset=(100*(1-left/APPROVED_TURN_MS)).toFixed(3);
+   }
   }
-  if(seconds>0)turnTicker=setTimeout(tick,1000);
+  if(left>0)turnTicker=setTimeout(tick,smoothTarneeb?50:1000);
  };
- turnTicker=setTimeout(tick,1000);
+ // Apply the first 30/30 frame immediately; no delayed visual onset.
+ if(smoothTarneeb)tick();else turnTicker=setTimeout(tick,1000);
 }
-
 function schedule(){
  clearTimeout(timer);clearTimeout(turnTimer);clearTimeout(turnTicker);
  if(!active)return;
