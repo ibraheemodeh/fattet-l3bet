@@ -40,10 +40,14 @@ const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left
    const score=document.querySelector('.approved-six-score-panel');
    const arc=document.querySelector('.approved-turn-arc');
    const fan=table.querySelector('.player-1 .mobile-opponent-fan--1');
+   const topSeat=table.querySelector('.player-2');
+   const topFan=topSeat?.querySelector('.mobile-opponent-fan--2');
+   const topName=topSeat?.querySelector('.player-details>b');
+   const bids=document.querySelector('.tarneeb-bid-options');
    return {tableBg:getComputedStyle(table).backgroundImage,playerBg:getComputedStyle(player).backgroundImage,
       currentBorder:getComputedStyle(table.querySelector('.player.current')).borderColor,
       fontSize:parseFloat(getComputedStyle(name).fontSize),cardCount:grid.querySelectorAll('.last-trick-play>.playing-card').length,
-      grid:rect(grid),panel:rect(panel),player:rect(player),fan:fan?rect(fan):null,score:score?rect(score):null,
+      grid:rect(grid),panel:rect(panel),player:rect(player),fan:fan?rect(fan):null,score:score?rect(score):null,topSeat:topSeat?rect(topSeat):null,topFan:topFan?rect(topFan):null,topName:topName?rect(topName):null,bids:bids?rect(bids):null,
       screen:innerWidth,scrollWidth:document.documentElement.scrollWidth,
       arcOffset:arc?parseFloat(arc.style.strokeDashoffset):null,
       stateScores:active.state.scores.slice(),phase:active.state.phase};
@@ -55,6 +59,10 @@ const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left
   }
   assert.equal(m.cardCount,4,'must render four real last trick cards');
   if(vp.w<=360)assert.ok(Math.abs(m.grid.height-129)<1.5,'320px last trick grid must be 129px');
+  if(vp.w<=360){
+    assert.ok(m.topName&&m.topName.height<36,'320px partner name must not wrap vertically');
+    assert.ok(m.topFan&&m.bids&&overlap(m.topFan,m.bids)<1,'320px top card backs must not overlap bid buttons');
+  }
   if(vp.w<=650)assert.ok(m.fontSize>=9.9,'phone side name should be at least 10px');
   assert.deepEqual(m.stateScores,[0,0],'theme must not change team totals');
   assert.equal(errors.length,0,'No JavaScript page errors');
