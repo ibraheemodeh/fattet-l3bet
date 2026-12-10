@@ -1,0 +1,31 @@
+name: Tarneeb exact 30s rendered ring audit
+on:
+  push:
+    branches: [feature/game01-turn-ring-exact-30s-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  real-browser:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Preserve Tarneeb rules and validate JS syntax
+        run: |
+          node --check src/app.js
+          node --test test/tarneeb-bidder-trump-seat-20261209.test.cjs test/tarneeb-save-turn-integrity.test.cjs
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0 Pillow==11.3.0
+          python -m playwright install --with-deps chromium
+      - name: Check 0,1,5,10,20,29,30 sec rendered ring and live first second
+        run: python scripts/qa/tarneeb_ring_js_30s_20261210.py
