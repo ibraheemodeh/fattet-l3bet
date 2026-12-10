@@ -2154,3 +2154,17 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[dat
   flex:0 0 45px!important;
  }
 }
+
+/* Photo reference alignment: Arabic team name at LEFT, real score at RIGHT.
+   This controls only the two score rows, not page or player direction. */
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team{
+ direction:ltr!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>small{
+ direction:rtl!important;
+ text-align:left!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>b{
+ direction:ltr!important;
+ text-align:right!important;
+}
