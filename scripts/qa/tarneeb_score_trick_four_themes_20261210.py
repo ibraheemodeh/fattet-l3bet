@@ -38,10 +38,10 @@ def main():
     trickCounts:qa('[data-tarneeb-score-tricks]').map(e=>e.textContent),
     scoreRect:rect(q('.approved-six-score-panel')),
     scoreBg:score?getComputedStyle(score).backgroundColor:null,
-    scorePanelBg:getComputedStyle(q('.approved-six-score-panel')).backgroundColor,
+    scorePanelBg:getComputedStyle(q('.approved-six-score-panel')).backgroundImage,
     scoreBorder:getComputedStyle(q('.approved-six-score-panel')).borderTopColor,
     lastRect:rect(last||empty),
-    lastBg:getComputedStyle(last||empty).backgroundColor,
+    lastBg:getComputedStyle(last||empty).backgroundImage,
     lastBorder:getComputedStyle(last||empty).borderTopColor,
     lastCards:qa('.last-trick-panel [data-last-trick-card]').length,
     lastNames:qa('.last-trick-panel .last-trick-play small').map(e=>e.textContent),
@@ -88,7 +88,7 @@ def main():
       assert after['lastCards']==4 and len(after['lastNames'])==4,after
       assert after['winner']==1,after
       assert after['scoreRows']==before['scoreRows'],after
-      assert after['scorePanelBg']!= 'rgba(0, 0, 0, 0)',after
+      assert 'gradient' in after['scorePanelBg'] and 'gradient' in after['lastBg'],after
       assert after['lastRect'] and after['lastRect'][2]>=120,after
       assert all(c and c[2]>20 and c[3]>40 for c in after['lastCardsCoords']),after
       assert after['duration']==30000,after
