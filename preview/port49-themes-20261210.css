@@ -1,5 +1,5 @@
 /* Fattet L3bet · 49 non-Tarneeb games · four approved palettes.
-   Theme 3: green felt/wood by default, independent per game.
+   Theme 3: green felt/wood by default; theme selection is global across 50 games.
    Strictly not Game01. Do not recolor UNO cards, chess cells, Ludo pawns,
    board/tiles, mine markers, active card suits or engine score semantics. */
 body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]){
