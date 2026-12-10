@@ -8173,6 +8173,26 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.own
 }
 
 </style>
+
+<style id="game01-theme34-own-name-clearance-20261210">
+/* FIX-20261210-GAME01-THEME34-OWN-NAME-CARD-CLEARANCE
+   Only prevent the local player's cards from overlapping their name.
+   Preserve themes 1/2, every other player, score, 30s clock and game rules. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .felt-table>.player-0{
+ bottom:clamp(90px,9vw,130px)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+ bottom:-20px!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .felt-table>.player-0{
+  bottom:80px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  bottom:-30px!important;
+ }
+}
+</style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
 <script>
