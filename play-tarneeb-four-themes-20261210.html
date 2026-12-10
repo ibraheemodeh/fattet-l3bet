@@ -7992,6 +7992,187 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[dat
 }
 
 </style>
+<style id="tarneeb-us-them-last-trick-four-themes">
+/* CHG-20261210-GAME01-US-THEM-LASTTRICK-ALL-THEMES
+   Owner requested 'نحن / هم' scoreboard and a visually matching last-trick
+   card in ALL FOUR Tarneeb themes. This keeps score/trick data, saved game,
+   compass-style four-card trick, seats, table geometry and 30s timer intact.
+   No global/card-game styling, no engine logic, no other theme overwritten.
+*/
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.approved-six-score-panel.owner-score-style{
+ box-sizing:border-box!important;
+ border:2px solid #e8bd73!important;
+ background:linear-gradient(165deg,rgba(8,10,8,.98),rgba(26,18,14,.95))!important;
+ color:#fff5de!important;
+ border-radius:16px!important;
+ padding:6px!important;
+ box-shadow:inset 0 0 0 1px #8c673777,0 3px 12px #06040388!important;
+ overflow:hidden!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.approved-score-heading{
+ position:absolute!important;
+ width:1px!important;height:1px!important;overflow:hidden!important;
+ padding:0!important;margin:-1px!important;
+ clip-path:inset(50%)!important;white-space:nowrap!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores{
+ display:flex!important;flex-direction:column!important;
+ flex-wrap:nowrap!important;gap:0!important;
+ padding:0!important;margin:0!important;
+ width:100%!important;min-width:0!important;
+ border:1px solid #9c7a4a!important;
+ border-radius:10px!important;
+ background:rgba(0,0,0,.45)!important;
+ overflow:hidden!important;
+ box-shadow:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team{
+ display:flex!important;flex-direction:row!important;align-items:center!important;
+ justify-content:space-between!important;gap:8px!important;
+ box-sizing:border-box!important;
+ width:100%!important;min-width:0!important;
+ min-height:37px!important;
+ padding:5px 10px!important;margin:0!important;
+ border:0!important;border-radius:0!important;
+ background:transparent!important;
+ box-shadow:none!important;
+ text-align:right!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team+.score-team{
+ border-top:1px solid #bda17599!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>small{
+ display:inline!important;flex:1 1 auto!important;
+ color:#fffaf0!important;
+ text-align:right!important;line-height:1.2!important;
+ font:800 15px/1.2 Tahoma,"Segoe UI",sans-serif!important;
+ white-space:nowrap!important;margin:0!important;padding:0!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>b{
+ display:inline!important;flex:0 0 35px!important;
+ color:#ffdfa2!important;
+ text-align:left!important;font:900 22px/1.1 Georgia,Tahoma,serif!important;
+ margin:0!important;padding:0!important;opacity:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.tarneeb-score-live{
+ display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;
+ margin:5px 0 0!important;padding:0!important;
+ color:#e8d5b0!important;font-size:10px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.tarneeb-score-live>span{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-width:0!important;gap:2px!important;
+ padding:3px 1px!important;
+ border:1px solid #a8864d66!important;border-radius:7px!important;
+ background:rgba(6,11,8,.55)!important;
+ color:#f3e4c7!important;text-align:center!important;
+ font:700 9px/1.25 Tahoma,"Segoe UI",sans-serif!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.tarneeb-score-live>span>b{
+ color:#efcc84!important;font:900 15px/1 Georgia,serif!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.trix-empty-last-trick,
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table>.last-trick-panel{
+ box-sizing:border-box!important;
+ border:2px solid #e8bd73!important;
+ background:linear-gradient(160deg,rgba(9,11,9,.98),rgba(31,21,15,.96))!important;
+ color:#ffedc6!important;
+ border-radius:16px!important;
+ padding:7px 6px!important;
+ box-shadow:inset 0 0 0 1px #8d693877,0 3px 12px #0604038f!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick>strong,
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-title>strong{
+ color:#ffe2a5!important;
+ font:900 14px/1.25 Tahoma,"Segoe UI",sans-serif!important;
+ text-shadow:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick>.tarneeb-last-trick-pending{
+ color:#e0c38e!important;font-size:23px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-title>.last-trick-winner{
+ color:#d3f7b9!important;line-height:1.2!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-layout-4>.last-trick-play>small{
+ color:#ffedc5!important;
+ font-weight:800!important;
+ text-decoration:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-layout-4>.last-trick-play.last-trick-winning-seat>small{
+ color:#a6fba1!important;
+ text-decoration:underline!important;text-underline-offset:2px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-layout-4>.last-trick-play>.playing-card{
+ border-color:#e8dcc6!important;
+ background:linear-gradient(155deg,#fff,#f9f6ef)!important;
+ box-shadow:0 2px 5px #0008!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel{
+ max-height:none!important;height:auto!important;
+}
+/* The actual last trick contains 4 real cards in the owner's approved
+   compass positions, not 4 invented face-up cards. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.last-trick-panel{
+ max-height:none!important;min-height:228px!important;
+ padding:5px 4px 8px!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team{
+  min-height:32px!important;padding:4px 8px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>small{
+  font-size:13px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>b{
+  font-size:20px!important;flex-basis:28px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table{
+  margin-top:235px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.approved-six-score-panel{
+  top:-217px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.last-trick-panel,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.trix-empty-last-trick{
+  top:-217px!important;
+  right:0!important;left:auto!important;
+  min-height:65px!important;
+  max-height:none!important;height:auto!important;
+  width:150px!important;max-width:44%!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.last-trick-panel{
+  min-height:205px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,55px)!important;
+  min-height:165px!important;height:165px!important;
+  overflow:visible!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .last-trick-panel .last-trick-layout-4>.last-trick-play{
+  min-height:50px!important;height:54px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .last-trick-panel .last-trick-layout-4>.last-trick-play>.playing-card{
+  width:34px!important;min-width:34px!important;height:45px!important;min-height:45px!important;
+  flex:0 0 45px!important;
+ }
+}
+
+/* Photo reference alignment: Arabic team name at LEFT, real score at RIGHT.
+   This controls only the two score rows, not page or player direction. */
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team{
+ direction:ltr!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>small{
+ direction:rtl!important;
+ text-align:left!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-score-style>.scoreboard-values.tarneeb-versus-scores>.score-team>b{
+ direction:ltr!important;
+ text-align:right!important;
+}
+
+</style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
 <script>
@@ -14317,7 +14498,8 @@ function approvedSixScorePanel(s){
  if(!APPROVED_SIX_CLOCK_IDS.has(active?.id))return '';
  if(s.kind==='trix')return trixKingdomResults(s);
  return '<aside class="approved-six-score-panel approved-standard-scores owner-score-style" role="group" data-score-style="cards-2x2" data-approved-six-scoreboard aria-label="جدول النتائج">'+
-  '<strong class="approved-score-heading">جدول النتائج</strong><div class="scoreboard-values">'+scores(s)+'</div>'+
+  '<strong class="approved-score-heading">جدول النتائج</strong>'+
+  (s.kind==='tarneeb'?'<div class="scoreboard-values tarneeb-versus-scores" role="group" aria-label="نقاط نحن وهم"><div class="score-team" data-tarneeb-team-score="0"><small>نحن</small><b dir="ltr">'+s.scores[0]+'</b></div><div class="score-team" data-tarneeb-team-score="1"><small>هم</small><b dir="ltr">'+s.scores[1]+'</b></div></div>':'<div class="scoreboard-values">'+scores(s)+'</div>')+
   (s.kind==='tarneeb'?'<div class="tarneeb-score-live" role="status" aria-label="الأكلات الحالية"><span>أكلات فريقك <b data-tarneeb-score-tricks="0">'+s.tricks[0]+'</b></span><span>أكلات الخصم <b data-tarneeb-score-tricks="1">'+s.tricks[1]+'</b></span></div>':'')+'</aside>';
 }
 
