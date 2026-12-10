@@ -14058,6 +14058,12 @@ function pageFromHash(){
  return id==='game'?(data.active?'game':'home'):webPages.some(([name])=>name===id)?id:'home';
 }
 let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,turnTimer=null,turnTicker=null,turnVisualFrame=null,chess=null,flagMode=false,paused=false;
+/* Game01: never interpret a timestamp saved by a previous browser lifetime
+   as elapsed time in this page. Resume from saved remainingMs exactly. */
+if(active?.id==='tarneeb' && active.turnClock &&
+   Number.isFinite(active.turnClock.startedAt)){
+ active.turnClock.startedAt=null;
+}
 function stopTurnVisualFrame(){
  if(turnVisualFrame!==null){globalThis.cancelAnimationFrame?.(turnVisualFrame);turnVisualFrame=null;}
 }
@@ -14366,6 +14372,20 @@ function approvedClockSignature(s){
   s.remaining?.length,s.hands?.map(h=>h.length).join(','),
   s.bids?.join(','),s.auction?.length].join('|');
 }
+/* Only Tarneeb uses a monotonic runtime stopwatch; stored durations and
+   wall timestamps remain compatible with older saved matches. */
+let tarneebClockAnchor=null;
+function tarneebClockElapsed(t){
+ const wallElapsed=Math.max(0,Date.now()-t.startedAt);
+ const mono=globalThis.performance?.now?.();
+ if(!Number.isFinite(mono))return wallElapsed;
+ if(!tarneebClockAnchor||tarneebClockAnchor.clock!==t||
+    tarneebClockAnchor.startedAt!==t.startedAt){
+  tarneebClockAnchor={clock:t,startedAt:t.startedAt,elapsed:wallElapsed,mono};
+ }
+ return Math.max(0,tarneebClockAnchor.elapsed+
+  Math.max(0,mono-tarneebClockAnchor.mono));
+}
 function syncApprovedTurnClock(freeze=false){
  if(!approvedClockApplies())return;
  if(freeze){
@@ -14385,22 +14405,36 @@ function syncApprovedTurnClock(freeze=false){
   save();
  }
  const t=active.turnClock;
+ if(active?.id==='tarneeb' &&
+    (!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>APPROVED_TURN_MS)){
+  t.remainingMs=APPROVED_TURN_MS;
+  t.startedAt=null;
+  tarneebClockAnchor=null;
+  save();
+ }
  if(freeze){
   if(Number.isFinite(t.startedAt)){
-   t.remainingMs=Math.max(0,t.remainingMs-Math.max(0,Date.now()-t.startedAt));
+   const elapsed=active?.id==='tarneeb'
+    ?tarneebClockElapsed(t):Math.max(0,Date.now()-t.startedAt);
+   t.remainingMs=Math.max(0,t.remainingMs-elapsed);
    t.startedAt=null;
+   if(active?.id==='tarneeb')tarneebClockAnchor=null;
    save();
   }
  }else if(!Number.isFinite(t.startedAt)){
-  // Runtime start does not itself rewrite the persisted save.
-  // Pagehide/pause store the exact remaining time instead.
+  // The next actual turn always starts with 30s; resume preserves leftovers.
   t.startedAt=Date.now();
+  if(active?.id==='tarneeb')tarneebClockAnchor=null;
  }
 }
 function approvedClockRemaining(){
  const t=active?.turnClock;
- return t?Math.max(0,t.remainingMs-
-  (Number.isFinite(t.startedAt)?Math.max(0,Date.now()-t.startedAt):0)):APPROVED_TURN_MS;
+ if(!t)return APPROVED_TURN_MS;
+ const elapsed=Number.isFinite(t.startedAt)
+  ?(active?.id==='tarneeb'?tarneebClockElapsed(t):Math.max(0,Date.now()-t.startedAt))
+  :0;
+ const remaining=Math.max(0,t.remainingMs-elapsed);
+ return active?.id==='tarneeb'?Math.min(APPROVED_TURN_MS,remaining):remaining;
 }
 function approvedTurnRing(s,p){
  if(!approvedClockApplies(s)||s.turn!==p)return '';
