@@ -8173,6 +8173,29 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.own
 }
 
 </style>
+
+<style id="game01-theme34-own-name-clearance-20261210">
+/* FIX-20261210-GAME01-THEME34-OWN-NAME-CARD-CLEARANCE
+   Keep only the human seat name above the playable hand in theme 3/4.
+   High specificity is required to supersede the original owner seat rule.
+   No game logic, other seats, themes 1/2, clock, score or card designs change. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-0{
+ top:auto!important;
+ bottom:calc(clamp(88px,11vw,150px) + 10px)!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+ bottom:-20px!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-0{
+  top:auto!important;
+  bottom:80px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  bottom:-30px!important;
+ }
+}
+</style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
 <script>
