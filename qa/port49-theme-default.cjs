@@ -46,7 +46,16 @@ async function state(page){return page.evaluate(()=>{
     await page.setViewport({...vp,deviceScaleFactor:1});
     const pageErrors=[];
     page.on('pageerror',e=>pageErrors.push(String(e.message||e)));
-    await page.evaluateOnNewDocument(()=>{try{localStorage.clear()}catch{}});
+    await page.evaluateOnNewDocument(()=>{
+      try{
+       // A registered new-document hook runs again on reload: clear only once.
+       // Otherwise the persistence test itself destroys the saved match.
+       if(!sessionStorage.getItem('__port49_qa_initialized')){
+        localStorage.clear();
+        sessionStorage.setItem('__port49_qa_initialized','yes');
+       }
+      }catch{}
+    });
     try{
      await page.goto('http://127.0.0.1:8765/preview/49-games-four-themes-theme3-main-20261210.html',{waitUntil:'domcontentloaded',timeout:45000});
      await page.waitForSelector('[data-page="library"]');
