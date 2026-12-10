@@ -8457,6 +8457,60 @@ body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick .tarne
 
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
+
+<style id="tarneeb-theme12-qa-fix-20261210">
+/* Targeted review of Game 01 themes 1 and 2 only, 2026-12-10.
+ * Preserve all game rules, approved seat geometry, turn timing and all other themes.
+ * Theme 2's original burgundy palette loses in the cascade to later common Trix
+ * selectors of equal/higher specificity. Reapply exactly the previously chosen paint.
+ */
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table{
+  border-color:#c59a60!important;
+  background:
+    radial-gradient(ellipse at 50% 44%,transparent 0 34%,#edc9911a 34.5% 35.2%,transparent 36%),
+    repeating-linear-gradient(41deg,#ffe3bc07 0 1px,transparent 1px 8px),
+    radial-gradient(ellipse at 50% 35%,#823c52 0%,#581b37 56%,#270e23 100%)!important;
+  box-shadow:inset 0 0 0 2px #f6ddaa,inset 0 0 0 7px #67412c,inset 0 0 75px #160711aa,0 5px 0 #785038,0 14px 25px #0006!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table>.player{
+  background:linear-gradient(160deg,#533042,#251622)!important;
+  border-color:#e1bd80!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table>.player>.avatar{
+  background:radial-gradient(circle at 30% 25%,#ffe2ab,#bc8958 60%,#6e3d35)!important;
+  border-color:#ebcc99!important;
+  color:#382222!important;
+}
+/* The current player's perimeter remains distinct in either approved palette. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player.current{
+  border-color:#ffe29b!important;
+  box-shadow:0 0 0 2px #ffe29b9e,0 0 19px #eac17472,inset 0 1px #fff4,0 6px 18px #0005!important;
+}
+@media(max-width:650px){
+  /* Small phone nameplates need a readable 10px floor; no geometry movement. */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player>.player-details>b{
+    font-size:10px!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media(max-width:360px){
+  /* Each three-row last-trick grid has a 43px row. 3 x 43 = 129, not 117.
+   * Keep actual four cards (26x32px) and their original positions unchanged.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .last-trick-panel .last-trick-cards.last-trick-layout-4{
+    grid-template-rows:repeat(3,43px)!important;
+    height:129px!important;
+    min-height:129px!important;
+    max-height:129px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>small{
+    height:10px!important;
+    font-size:9px!important;
+    line-height:10px!important;
+  }
+}
+</style>
+
 <script>
 /* SOURCE src/engines/cards.js */
 (function(root) {
