@@ -114,3 +114,24 @@ body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([d
     max-width:100%;min-width:0;overflow-x:auto;
   }
 }
+
+
+/* Real Chrome screenshot QA: the wooden 3/4 canvas cannot retain dark
+   text from the old light-page layout. Apply readable ivory to informational
+   copy only, never to card suits, color-encoded pieces or grid cells. */
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([data-room-theme="3"],[data-room-theme="4"]) :is(
+ .puzzle-heading h2,.puzzle-heading p,.puzzle-tip,
+ .chess-info h2,.chess-info h3,.chess-info p,
+ .rummy-top h2,.rummy-top p,.rummy-top .stock-summary>span,
+ .expanded-game .meld-grid>.muted,.expanded-game .pending-melds>h3
+){
+ color:var(--port-ink)!important;text-shadow:0 1px 2px #0006!important;
+}
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([data-room-theme="3"],[data-room-theme="4"]) .puzzle-heading .mine-actions button.ghost{
+ background:linear-gradient(155deg,var(--port-shell),var(--port-felt-dark))!important;
+ border-color:var(--port-border)!important;
+ color:var(--port-ink)!important;
+}
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([data-room-theme="3"],[data-room-theme="4"]) .rummy-top{
+ border-color:var(--port-border)!important;
+}
