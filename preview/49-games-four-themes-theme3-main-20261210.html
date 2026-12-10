@@ -14078,7 +14078,7 @@ class Chess {
 ;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=globalThis.Cards, ENGINES={tarneeb:Tarneeb,trix:Trix,domino:Domino,sevens:Sevens,oldmaid:Oldmaid,mines:Mines,snakes:Snakes,solitaire:Solitaire,individual:Individual,basra:Basra,spider:Spider,penalties:Penalties,auction:Auction,baloot:Baloot,rummy:Rummy,concan:Concan,oono:Oono,tonj:Tonj,deal:PropertyDeal,dama:Dama,backgammon:Backgammon,race:Race,ronda:Ronda};
-const KEY='fattet-l3bet-v1', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'1',roomThemes:{},cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
+const KEY='fattet-l3bet-v1', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'3',roomThemes:{},cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
 let data=defaultData(),storageOK=true;
 function restoreData(raw){
  if(raw?.version!==1||typeof raw!=='object'||Array.isArray(raw))throw Error('ملف النسخة الاحتياطية غير متوافق');
@@ -14086,7 +14086,7 @@ function restoreData(raw){
  p.name=typeof p.name==='string'&&p.name.trim()?p.name.trim().slice(0,24):fallback.profile.name;
  p.speed=[350,850,1400].includes(Number(p.speed))?Number(p.speed):850;
  p.theme=['emerald','midnight','royal'].includes(p.theme)?p.theme:'emerald';
- p.roomTheme=['1','2','3','4'].includes(p.roomTheme)?p.roomTheme:'1';
+ p.roomTheme=['1','2','3','4'].includes(p.roomTheme)?p.roomTheme:'3';
  p.roomThemes=Object.fromEntries(Object.entries(
    p.roomThemes&&typeof p.roomThemes==='object'&&!Array.isArray(p.roomThemes)?p.roomThemes:{}
  ).filter(([id,t])=>id!=='tarneeb'&&Catalog.some(g=>g.id===id)&&['1','2','3','4'].includes(t)));
@@ -14252,12 +14252,13 @@ function name(p){return p===0?data.profile.name:['','عمر','ليان','سام�
 function heading(){
  return {home:'أهلًا، '+data.profile.name,library:'مكتبة الألعاب',records:'سجلّ النتائج',settings:'الإعدادات',roadmap:'خريطة الألعاب'}[page]||game()?.name||'فتّة لعبت';
 }
-/* Owner 2026-12-10: Theme 3 default per Game02–50. Game01's locked
- * roomTheme remains stored separately and is NEVER rewritten here. */
-function port49ThemeFor(id){
- if(!id||id==='tarneeb')return data.profile.roomTheme||'1';
- const stored=data.profile.roomThemes?.[id];
- return ['1','2','3','4'].includes(stored)?stored:'3';
+/* Owner 2026-12-10: One chosen room theme for the whole 50-game preview.
+ * Game01's approved standalone HTML, engine, and visual assets are untouched.
+ * Historical roomThemes values remain readable in backups but never override
+ * the single shared preference. No game rule is changed here. */
+function port49ThemeFor(_id){
+ const chosen=data.profile.roomTheme;
+ return ['1','2','3','4'].includes(chosen)?chosen:'3';
 }
 function shell(content){
  const initials=esc(data.profile.name.slice(0,1));
@@ -14279,8 +14280,7 @@ function shell(content){
   </main>`;
  const body=document.body.dataset;
  body.theme=data.profile.theme;
- body.roomTheme=page==='game'&&active?.id&&active.id!=='tarneeb'
-  ?port49ThemeFor(active.id):data.profile.roomTheme||'1';
+ body.roomTheme=port49ThemeFor(active?.id);
  body.cardStyle='clean';
  body.largeCards=data.profile.largeCards?'yes':'no';
  body.page=page;
@@ -14468,12 +14468,10 @@ function settings(){
  </div>`;
 }
 function roomThemePicker(){
- const current=page==='game'&&active?.id&&active.id!=='tarneeb'
-  ?port49ThemeFor(active.id)
-  :(['1','2','3','4'].includes(data.profile.roomTheme)?data.profile.roomTheme:'1');
+ const current=port49ThemeFor(active?.id);
  return `<div class="room-theme-options" role="group" aria-label="اختر ثيم الطاولة">
   ${[['1','ثيم 1','الكلاسيكي · طاولة خضراء وإطار حديدي'],['2','ثيم 2','المطوّر · زخارف ذهبية وطاولة عنابية على الجوال'],['3','ثيم 3','أخضر خشبي · لباد أخضر وورق أزرق بدون خلفية'],['4','ثيم 4','أزرق خشبي · لباد أزرق وإطار خشبي ولمسات ذهبية']].map(([id,label,description])=>`<button class="room-theme-option ${id===current?'is-selected':''}" data-room-theme="${id}" aria-pressed="${id===current}" aria-label="${label}: ${description}"><span class="room-theme-swatch room-theme-swatch-${id}" aria-hidden="true"></span><span><strong>${label}</strong><small>${description}</small></span><span class="room-theme-check" aria-hidden="true">${id===current?'✓':''}</span></button>`).join('')}
- </div><p class="muted">تبديل الثيم يغيّر شكل الطاولة فقط، ولا يغيّر توزيع اللاعبين أو أوراقك أو النقاط.</p>`;
+ </div><p class="muted">الثيم المختار ينطبق على الألعاب الخمسين عند التنقل بينها، دون تغيير الأوراق أو النتائج أو القواعد.</p>`;
 }
 function roadmap(){
  const ready=Catalog.filter(g=>g.engine).length;
@@ -15133,10 +15131,7 @@ document.addEventListener('click',event=>{
  }
  if(d.roomTheme){
   if(!['1','2','3','4'].includes(d.roomTheme))return;
-  if(page==='game'&&active?.id&&active.id!=='tarneeb'){
-    data.profile.roomThemes??={};
-    data.profile.roomThemes[active.id]=d.roomTheme;
-  }else data.profile.roomTheme=d.roomTheme;
+  data.profile.roomTheme=d.roomTheme;
   if($('#dialog').open)$('#dialog').close();
   save();render();
   toast('تم اختيار ثيم '+d.roomTheme);
@@ -15172,12 +15167,12 @@ if(d.promotion){$('#dialog').close();dispatch(()=>{getChess();chess.move({from:d
 if(d.snakePower){dispatch(()=>Snakes.activate(s,0,d.snakePower,d.snakeSteps?+d.snakeSteps:1));return;}
 if(d.mine!==undefined){dispatch(()=>s.variant==='jawaker-duel-local'?(flagMode?MinesDuel.flag(s,0,+d.mine):MinesDuel.open(s,0,+d.mine)):(flagMode?Mines.flag(s,+d.mine):Mines.open(s,+d.mine)));return;}
 if(d.solType){if(s?.kind!=='solitaire'||s.phase!=='play')return;const loc={type:d.solType,index:+d.solIndex,cardIndex:d.solCard!==undefined?+d.solCard:undefined},isRace=s.variant==='jawaker-duel-local',board=isRace?s.boards[0].board:s;if(isRace&&s.boards[0].done)return;if(selection&&Solitaire.canMove(board,selection,loc)){dispatch(()=>isRace?SolitaireRace.move(s,0,selection,loc):Solitaire.move(s,selection,loc));return;}const pile=loc.type==='waste'?board.waste:loc.type==='foundation'?board.foundations[loc.index]:board.tableau[loc.index];if(pile.length){selection=loc;render();}else toast('اختار ورقة قابلة للنقل أولًا');return;}
-switch(d.action){case 'room-themes':if(active?.id==='tarneeb'&&page==='game'){const options=['1','2','3','4'];const next=options[(options.indexOf(String(data.profile.roomTheme))+1)%options.length];data.profile.roomTheme=next;document.body.dataset.roomTheme=next;el.textContent='ثيم '+next;el.setAttribute('aria-label','تغيير ثيم الطاولة، الحالي ثيم '+next);save();break;}if(active?.id&&page==='game'){
+switch(d.action){case 'room-themes':if(active?.id&&page==='game'){
  const choices=['1','2','3','4'];
  const current=port49ThemeFor(active.id);
  const next=choices[(choices.indexOf(current)+1)%choices.length];
- data.profile.roomThemes??={};
- data.profile.roomThemes[active.id]=next;
+ // All 50 games share this selection; never overwrite round state or scores.
+ data.profile.roomTheme=next;
  document.body.dataset.roomTheme=next;
  el.textContent='ثيم '+next;
  el.setAttribute('aria-label','تغيير ثيم الطاولة، الحالي ثيم '+next);
@@ -15199,7 +15194,7 @@ document.addEventListener('input',event=>{
  if(event.target.id==='search'){query=event.target.value;updateLibraryResults();}
 });
 document.addEventListener('change',event=>{if(event.target.id==='backup-input'){const file=event.target.files?.[0];if(file)void readBackup(file);event.target.value='';}});
-document.addEventListener('submit',event=>{if(event.target.id==='settings-form'){event.preventDefault();const f=new FormData(event.target);data.profile={name:String(f.get('name')).trim().slice(0,24)||'لاعب',speed:+f.get('speed'),theme:f.get('theme'),roomTheme:['1','2','3','4'].includes(f.get('roomTheme'))?f.get('roomTheme'):'1',roomThemes:{...(data.profile.roomThemes||{})},cardStyle:'clean',largeCards:f.get('largeCards')==='on',handOrder:(f.get('handOrder')||data.profile.handOrder)==='rank'?'rank':'suit',sound:f.get('sound')==='on'};save();render();$('#settings-form button[type=submit]')?.focus({preventScroll:true});toast(storageOK?'تم حفظ إعداداتك':'تعذر حفظ الإعدادات على هذا الجهاز');}});
+document.addEventListener('submit',event=>{if(event.target.id==='settings-form'){event.preventDefault();const f=new FormData(event.target);data.profile={name:String(f.get('name')).trim().slice(0,24)||'لاعب',speed:+f.get('speed'),theme:f.get('theme'),roomTheme:['1','2','3','4'].includes(f.get('roomTheme'))?f.get('roomTheme'):'3',roomThemes:{...(data.profile.roomThemes||{})},cardStyle:'clean',largeCards:f.get('largeCards')==='on',handOrder:(f.get('handOrder')||data.profile.handOrder)==='rank'?'rank':'suit',sound:f.get('sound')==='on'};save();render();$('#settings-form button[type=submit]')?.focus({preventScroll:true});toast(storageOK?'تم حفظ إعداداتك':'تعذر حفظ الإعدادات على هذا الجهاز');}});
 // Direct Game03 approval link. Respect any other unfinished saved game:
 // start() will request confirmation before replacing it.
 render();

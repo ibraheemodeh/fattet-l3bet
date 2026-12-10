@@ -1,8 +1,9 @@
-name: Port49 four themes — Theme3 default real Chrome QA
+name: Port50 global room theme — 49-game and Tarneeb preview Chrome QA
 on:
   push:
     branches:
       - feature/port49-four-themes-theme3-default-20261210
+      - feature/port50-global-theme-sync-20261210
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,7 +20,7 @@ jobs:
         run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
       - name: Serve isolated preview
         run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/port49-http.log 2>&1 &
-      - name: Audit all 49 games across four themes and four screens
+      - name: Audit 49 games / 784 screen cases plus cross-game global Theme3 / Tarneeb preview sync
         run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-theme-default.cjs
       - uses: actions/upload-artifact@v4
         if: always()

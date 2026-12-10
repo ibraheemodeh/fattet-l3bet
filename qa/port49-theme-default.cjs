@@ -26,8 +26,8 @@ function safeName(id){return id.replace(/[^a-z0-9_-]/gi,'-')}
 async function state(page){return page.evaluate(()=>{
  const g=active?.id,s=active?.state;return {id:g,key:active?.key,
   theme:document.body.dataset.roomTheme,themeButton:document.querySelector('.room-theme-button')?.textContent?.trim(),
-  savedTheme:g?data.profile.roomThemes?.[g]||null:null,
-  defaultTarneebTheme:data.profile.roomTheme,
+  savedTheme:data.profile.roomTheme,
+  legacyGameTheme:g?data.profile.roomThemes?.[g]||null:null,
   cssPortColor:getComputedStyle(document.body).getPropertyValue('--port-felt').trim(),
   screenshotWidth:document.documentElement.scrollWidth,screenWidth:innerWidth,
   phase:s?.phase,hasPlaySurface:!!document.querySelector('.play-surface'),
@@ -81,8 +81,8 @@ async function state(page){return page.evaluate(()=>{
       });
       const m=await state(page);
       const expected=paletteColors[Number(t)];
-      if(m.theme!==t||m.savedTheme!==t||m.themeButton!=='ثيم '+t||m.cssPortColor!==expected||m.id!==id||m.key!==initial.key)
-       fail('Theme selector must be per-game, visually apply and preserve round',{id,vp:vp.name,theme:t,found:m,expected});
+      if(m.theme!==t||m.savedTheme!==t||m.legacyGameTheme!==null||m.themeButton!=='ثيم '+t||m.cssPortColor!==expected||m.id!==id||m.key!==initial.key)
+       fail('Theme selector must be global, visually apply and preserve round',{id,vp:vp.name,theme:t,found:m,expected});
       if(m.scores!==initialScores)
        fail('Theme change unexpectedly altered scores',{id,vp:vp.name,theme:t,initialScores,after:m.scores});
       report.results.push({id,viewport:vp.name,theme:t,computed:m.cssPortColor,docWidth:m.screenshotWidth,screenWidth:vp.width,phase:m.phase,errors:[...pageErrors]});
@@ -106,7 +106,7 @@ async function state(page){return page.evaluate(()=>{
       await page.waitForSelector('.room-theme-button');
       const restored=await state(page);
       if(restored.id!==id||restored.theme!=='3'||restored.key!==initial.key)
-       fail('Save/resume loses independent theme/game state',{restored,initial});
+       fail('Save/resume loses global theme/game state',{restored,initial});
       await page.evaluate(()=>{
        openWebPage('settings');
        const form=document.querySelector('#settings-form');
@@ -116,28 +116,67 @@ async function state(page){return page.evaluate(()=>{
       });
       const afterSettings=await state(page);
       if(afterSettings.id!==id||afterSettings.theme!=='3'||afterSettings.savedTheme!=='3'||afterSettings.key!==initial.key)
-       fail('Saving profile settings erased game-specific theme or game state',{afterSettings,initial});
+       fail('Saving profile settings erased global theme or game state',{afterSettings,initial});
      }
     }catch(e){fail('Exception',{id,vp:vp.name,error:String(e.stack||e)});try{await page.screenshot({path:path.join(output,'FAIL-'+safeName(id)+'-'+vp.name+'.png'),fullPage:false})}catch{}}
     finally{await page.close();}
    }
    console.log('GAME QA '+String(gameIndex+2).padStart(2,'0')+'/50 '+id);
   }
-  // Game01 is physically untouched and its original 'roomTheme' setting
-  // remains independent from Game02–Game50. No Game01 rule/style modifications.
+  // All 50 games must share one persisted preference. Keep the approved
+  // standalone Tarneeb snapshot and engine files unedited; only the preview
+  // shell's choice is global. Check transitions across unrelated engines.
   const p=await browser.newPage();
+  await p.setViewport({width:390,height:844,deviceScaleFactor:1});
   await p.goto('http://127.0.0.1:8765/preview/49-games-four-themes-theme3-main-20261210.html',{waitUntil:'domcontentloaded'});
-  await p.evaluate(()=>createGame('tarneeb',{target:41,randomDealer:false}));
+  await p.evaluate(()=>{localStorage.clear();data=defaultData();active=null;createGame('syrian');});
   await p.waitForSelector('.room-theme-button');
-  const g1=await state(p);report.tarneebProtected=g1;
-  if(g1.id!=='tarneeb'||g1.theme!=='1'||g1.savedTheme!==null||g1.themeButton!=='ثيم 1')
-   fail('Game01 default was changed by the 49-game feature',{g1});
+  const first=await state(p);
+  if(first.theme!=='3'||first.savedTheme!=='3')fail('Global default Theme3 missing',{first});
+  await p.evaluate(()=>document.querySelector('.room-theme-button').click());
+  const changed=await state(p);
+  if(changed.theme!=='4'||changed.savedTheme!=='4'||changed.id!=='syrian'||changed.key!==first.key||changed.scores!==first.scores)
+    fail('Global theme change altered round/score or failed to save',{first,changed});
+  for(const nextGame of ['trix-complex','chess','tarneeb','oono','mines']){
+   await p.evaluate(id=>createGame(id,id==='tarneeb'?{target:41,randomDealer:false}:{}),nextGame);
+   await p.waitForSelector('.room-theme-button');
+   const current=await state(p);
+   if(current.id!==nextGame||current.theme!=='4'||current.savedTheme!=='4'||current.themeButton!=='ثيم 4')
+     fail('Switching between games lost global Theme4',{nextGame,current});
+   if(nextGame==='tarneeb')report.tarneebProtected=current;
+  }
+  await p.evaluate(()=>createGame('tarneeb',{target:41,randomDealer:false}));
+  const tarneebBefore=await state(p);
+  await p.evaluate(()=>document.querySelector('.room-theme-button').click()); // 4 => 1
+  const tarneebAfter=await state(p);
+  if(tarneebAfter.theme!=='1'||tarneebAfter.savedTheme!=='1'||tarneebAfter.key!==tarneebBefore.key||tarneebAfter.scores!==tarneebBefore.scores)
+   fail('Changing theme from Game01 preview failed or touched match data',{tarneebBefore,tarneebAfter});
+  await p.evaluate(()=>createGame('syrian'));
+  const syrianAgain=await state(p);
+  if(syrianAgain.theme!=='1'||syrianAgain.savedTheme!=='1')fail('Theme selected in Game01 not shared with Game02',{syrianAgain});
+  await p.reload({waitUntil:'domcontentloaded'});
+  await p.evaluate(()=>{resumeGame()});
+  await p.waitForSelector('.room-theme-button');
+  const afterReload=await state(p);
+  if(afterReload.theme!=='1'||afterReload.savedTheme!=='1'||afterReload.id!=='syrian')
+    fail('Global selected theme not persistent across refresh',{afterReload});
+  await p.evaluate(()=>{
+    openWebPage('settings');
+    const themeSelect=document.querySelector('#settings-form select[name="roomTheme"]');
+    if(!themeSelect)throw Error('Missing global theme setting');
+    themeSelect.value='2';
+    document.querySelector('#settings-form').requestSubmit();
+    createGame('trix-complex');
+  });
+  const afterSettings=await state(p);
+  if(afterSettings.theme!=='2'||afterSettings.savedTheme!=='2'||afterSettings.id!=='trix-complex')
+    fail('Settings theme is not global for subsequent games',{afterSettings});
   await p.close();
   fs.writeFileSync(path.join(output,'results.json'),JSON.stringify(report,null,2));
   const summary={games:games.length,cases:report.results.length,viewports:viewports.length,screenshots:report.screenshots.length,
-   failures:report.failures.length,firstFailures:report.failures.slice(0,30),tarneeb:g1.theme};
+   failures:report.failures.length,firstFailures:report.failures.slice(0,30),tarneeb:report.tarneebProtected?.theme||null};
   fs.writeFileSync(path.join(output,'summary.json'),JSON.stringify(summary,null,2));
-  console.log('THEME49_QA_SUMMARY '+JSON.stringify(summary));
+  console.log('THEME50_GLOBAL_QA_SUMMARY '+JSON.stringify(summary));
   if(report.failures.length)process.exitCode=1;
  }finally{await browser.close();}
 })().catch(e=>{console.error(e.stack||e);process.exitCode=1;});
