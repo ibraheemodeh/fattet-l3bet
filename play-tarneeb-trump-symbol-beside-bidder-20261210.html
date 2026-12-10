@@ -7341,15 +7341,19 @@ body[data-page="game"][data-active-game="tarneeb"]
 }
 
 /* CHG-20261210-GAME01-EXACT-SYNCED-30S-NAME-RING
- * The 30-second clock's JS remainingMs now drives the ring's actual
- * SVG stroke-dashoffset every 50ms, including the first frame.
- * Disable previous competing CSS keyframes ONLY in Tarneeb.
- * Other games' clocks, turn behavior, game rules, seats and score stay as-is.
+ * The 30-second clock's JS remainingMs drives the ring from 30 to 0.
+ * Tarneeb only: vector-effect:non-scaling-stroke was breaking the SVG
+ * pathLength=100 calibration for the 100-unit dash/offset: it showed
+ * only a partial perimeter instead of shrinking evenly over 30 seconds.
+ * The SVG arc now uses its normalized path length. Its visual stroke is
+ * sized to match the original ring as closely as possible.
  */
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  animation:none!important;
  transition:none!important;
  stroke-dasharray:100!important;
+ vector-effect:none!important;
+ stroke-width:3.5!important;
 }
 </style>
 <style id="game01-photo-themes-3-4-20261210">
