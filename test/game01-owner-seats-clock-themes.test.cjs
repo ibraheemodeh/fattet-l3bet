@@ -44,19 +44,16 @@ test('Game01 resumed mid-turn ring starts at the real elapsed fraction (not a ne
   'CSS must preserve the initial inline offset on resume, not restart from 0');
  assert.deepEqual(h.errors,[]);
 });
-test('Game01 both real theme buttons work, preserve match, persist through reload',()=>{
+test('Game01 owner-approved theme button toggles instantly without modifying match or clock',()=>{
  const h=harness();
  h.eval("createGame('tarneeb',{randomDealer:false})");
  const before=h.state();
  h.click('[data-action="room-themes"]');
- assert.equal(h.document.querySelectorAll('.room-theme-option').length,2);
- h.click('[data-room-theme="2"]');
  assert.equal(h.document.body.dataset.roomTheme,'2');
  assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.roomTheme,'2');
  assert.deepEqual(h.state(),before);
+ assert.equal(h.eval('active.turnClock.durationMs'),30000);
  h.click('[data-action="room-themes"]');
- assert.equal(h.document.querySelector('.room-theme-option[data-room-theme="2"]').getAttribute('aria-pressed'),'true');
- h.click('[data-room-theme="1"]');
  assert.equal(h.document.body.dataset.roomTheme,'1');
  assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.roomTheme,'1');
  assert.deepEqual(h.state(),before);
