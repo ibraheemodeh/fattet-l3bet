@@ -9,7 +9,7 @@ function restoreData(raw){
  p.name=typeof p.name==='string'&&p.name.trim()?p.name.trim().slice(0,24):fallback.profile.name;
  p.speed=[350,850,1400].includes(Number(p.speed))?Number(p.speed):850;
  p.theme=['emerald','midnight','royal'].includes(p.theme)?p.theme:'emerald';
- p.roomTheme=['1','2'].includes(p.roomTheme)?p.roomTheme:'1';
+ p.roomTheme=['1','2','3','4'].includes(p.roomTheme)?p.roomTheme:'1';
  p.cardStyle='clean'; // Migrate stored/backed-up obsolete card designs to the approved single design.
  p.handOrder=['suit','rank'].includes(p.handOrder)?p.handOrder:'suit';
  p.sound=typeof p.sound==='boolean'?p.sound:true;
