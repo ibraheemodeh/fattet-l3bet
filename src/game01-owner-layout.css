@@ -1897,3 +1897,72 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[dat
   padding:4px 9px!important;white-space:normal!important;
  }
 }
+
+
+/* CHG-20261210-GAME01-PHOTO-FIDELITY-V3
+ * Real Chromium photo review: remove viewport bleed, keep player labels in
+ * frame, and separate mobile last-trick box from the partner's back fan. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]){
+ margin:0!important;
+ overflow-x:hidden!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"]{
+ --photo-core:#086749;--photo-mid:#044a34;--photo-edge:#002a1d;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"]{
+ --photo-core:#0b3979;--photo-mid:#062557;--photo-edge:#00132d;
+}
+/* Felt grain should look like cloth, not a large checkerboard. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table{
+ background:
+  radial-gradient(ellipse at 50% 45%,transparent 27%,#00000017 75%,#00000070 100%),
+  repeating-linear-gradient(41deg,#ffffff03 0 1px,transparent 1px 5px),
+  radial-gradient(ellipse at 50% 31%,var(--photo-core),var(--photo-mid) 58%,var(--photo-edge))!important;
+}
+/* Keep side labels and their real card fans inside the visible tabletop. */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-1{
+  right:20px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-3{
+  left:20px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface::before{
+  content:"♠  الطرنيب"!important;
+  position:absolute!important;top:-52px!important;left:18px!important;
+  padding:9px 24px!important;border:1.5px solid #edc576!important;
+  border-radius:30px!important;
+  background:linear-gradient(180deg,#130e0ae8,#080707f0)!important;
+  color:#f6e0a3!important;
+  font:bold 20px/1.2 Tahoma,serif!important;
+  box-shadow:0 3px 10px #0005!important;
+  z-index:33!important;pointer-events:none!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-1{
+  right:13px!important;left:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table>.player-3{
+  left:13px!important;right:auto!important;top:50%!important;transform:translateY(-50%)!important;
+ }
+ /* Higher specificity than the legacy mobile panel placement. */
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.trix-empty-last-trick,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.last-trick-panel{
+  position:absolute!important;top:-135px!important;
+  right:0!important;left:auto!important;bottom:auto!important;
+  width:150px!important;max-width:44%!important;
+  min-height:76px!important;max-height:123px!important;
+  transform:none!important;
+  z-index:50!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table{
+  margin-top:151px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table>.felt-table{
+  border-radius:35% / 24%!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand-label{
+  bottom:-75px!important;
+ }
+}
