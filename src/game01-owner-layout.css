@@ -1349,3 +1349,153 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  transition:none!important;
  stroke-dasharray:100!important;
 }
+
+
+/* CHG-20261210-GAME01-PHOTO-THEMES-3-4
+ * Optional reference-inspired visual themes only. Theme 1 & 2 CSS, layout,
+ * rules, 30s clock, scoreboard, last-trick and opponent count stay untouched.
+ * Theme 3 = green felt/wood; Theme 4 = blue felt/wood, both blue-back deck.
+ */
+body[data-page="game"][data-room-theme="3"]{
+ --photo-core:#087a51;--photo-mid:#06613e;--photo-edge:#003522;
+ --photo-rim:#61341c;--photo-wood:#2e170e;
+ --photo-gold:#f2ce83;--photo-trim:#a16a34;
+ --photo-watermark:#a3ce89;--photo-light:#f0edcb;
+ --photo-glow:#ae893c;
+}
+body[data-page="game"][data-room-theme="4"]{
+ --photo-core:#0d5cad;--photo-mid:#0b3d81;--photo-edge:#051830;
+ --photo-rim:#60351d;--photo-wood:#31180f;
+ --photo-gold:#ecc580;--photo-trim:#a16a34;
+ --photo-watermark:#95c7f5;--photo-light:#cde9ff;
+ --photo-glow:#5daeff;
+}
+body[data-page="game"][data-room-theme="3"]:has(.mobile-premium-table),
+body[data-page="game"][data-room-theme="4"]:has(.mobile-premium-table){
+ color:#f6e9cb!important;
+ background:
+  repeating-linear-gradient(2deg,#ffca8b06 0 2px,#00000009 2px 8px,transparent 8px 16px),
+  radial-gradient(ellipse at 50% 30%,#6f3e22,#321b11 64%,#180b08 100%)!important;
+}
+body[data-page="game"][data-room-theme="3"] .game-toolbar,
+body[data-page="game"][data-room-theme="4"] .game-toolbar{
+ background:linear-gradient(155deg,#1a110d,#312119)!important;
+ border:1px solid var(--photo-gold)!important;
+ color:#f4e6c3!important;
+ box-shadow:0 6px 15px #0b050584!important;
+}
+body[data-page="game"][data-room-theme="3"] .game-toolbar .room-theme-button,
+body[data-page="game"][data-room-theme="4"] .game-toolbar .room-theme-button{
+ background:#19110e!important;color:#f9d998!important;
+ border-color:var(--photo-gold)!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table .felt-table,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table .felt-table,
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"] .table-area.mobile-premium-table>.felt-table,
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"] .table-area.mobile-premium-table>.felt-table{
+ border-color:var(--photo-rim)!important;
+ background:
+  radial-gradient(ellipse at 50% 45%,transparent 26%,#00000013 74%,#0000005d 100%),
+  repeating-linear-gradient(34deg,#ffffff07 0 1px,transparent 1px 6px),
+  radial-gradient(ellipse at 50% 32%,var(--photo-core),var(--photo-mid) 59%,var(--photo-edge))!important;
+ box-shadow:
+  inset 0 0 0 2px var(--photo-glow),
+  inset 0 0 0 6px var(--photo-wood),
+  inset 0 0 0 9px var(--photo-gold),
+  inset 0 0 73px #0000004d,
+  0 0 0 2px var(--photo-trim),
+  0 0 0 9px var(--photo-wood),
+  0 0 0 12px #764628,
+  0 14px 25px #0b0606b6!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"] .table-area.mobile-premium-table>.felt-table::before,
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"] .table-area.mobile-premium-table>.felt-table::before{
+ border:1px solid #efcf8696!important;
+ box-shadow:inset 0 0 8px #00000030!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"] .table-area.mobile-premium-table>.felt-table::after,
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"] .table-area.mobile-premium-table>.felt-table::after{
+ content:"❧  ♠  ❧\A الطرنيب"!important;
+ white-space:pre!important;
+ position:absolute!important;inset:0!important;
+ display:grid!important;place-content:center!important;
+ text-align:center!important;
+ font:bold clamp(24px,3.7vw,48px)/1.25 Georgia,Tahoma,serif!important;
+ color:var(--photo-watermark)!important;
+ opacity:.16!important;
+ pointer-events:none!important;
+ text-shadow:0 0 22px var(--photo-watermark)!important;
+ z-index:0!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table .player,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table .player{
+ border-color:var(--photo-gold)!important;
+ background:linear-gradient(155deg,#191511fa,#0e0d0bef)!important;
+ color:#fff7df!important;
+ box-shadow:0 4px 12px #08060388!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table .player .avatar,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table .player .avatar{
+ border-color:var(--photo-gold)!important;
+ background:linear-gradient(145deg,#ffe7aa,#ab793d)!important;
+ color:#2b1c0c!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table .player.current,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table .player.current{
+ box-shadow:0 0 0 1px #b8ff69,0 0 13px #54f15687!important;
+}
+/* Keep actual count and approved fan coordinates; paint the existing card
+   backs like the photo with dark blue ink and fine silver-white filigree. */
+body[data-page="game"][data-room-theme="3"] .mobile-opponent-fan .mobile-fan-card,
+body[data-page="game"][data-room-theme="4"] .mobile-opponent-fan .mobile-fan-card,
+body[data-page="game"][data-room-theme="3"] .card-back-mini,
+body[data-page="game"][data-room-theme="4"] .card-back-mini{
+ border:2px solid #f4f6ff!important;
+ color:#edf4ff!important;
+ background:
+  repeating-linear-gradient(45deg,transparent 0 6px,#eef5ff37 6px 7px,transparent 7px 12px),
+  repeating-linear-gradient(-45deg,transparent 0 7px,#eef5ff2a 7px 8px,transparent 8px 14px),
+  radial-gradient(ellipse at 50% 40%,#4978c9,#183b88 59%,#0a2258)!important;
+ box-shadow:inset 0 0 0 2px #ffffff8f,0 2px 6px #00102a84!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-opponent-fan .mobile-fan-card i,
+body[data-page="game"][data-room-theme="4"] .mobile-opponent-fan .mobile-fan-card i{
+ color:#f3f5ff!important;text-shadow:0 1px 2px #04133a!important;
+}
+/* No extra panel behind the cards. Neither card dimensions nor hit targets move. */
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table~.hand,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table~.hand,
+body[data-page="game"][data-room-theme="3"] .mobile-opponent-fan,
+body[data-page="game"][data-room-theme="4"] .mobile-opponent-fan{
+ background:transparent!important;
+ border-color:transparent!important;
+ box-shadow:none!important;
+}
+body[data-page="game"][data-room-theme="3"] .mobile-premium-table~.hand>.playing-card,
+body[data-page="game"][data-room-theme="4"] .mobile-premium-table~.hand>.playing-card{
+ background:linear-gradient(150deg,#fff,#f6f6f2)!important;
+ border-color:#f0f0ec!important;
+ box-shadow:0 2px 4px #060d1561!important;
+}
+body[data-page="game"][data-room-theme="3"] .approved-six-score-panel,
+body[data-page="game"][data-room-theme="4"] .approved-six-score-panel,
+body[data-page="game"][data-room-theme="3"] .last-trick-panel,
+body[data-page="game"][data-room-theme="4"] .last-trick-panel{
+ border-color:var(--photo-gold)!important;
+}
+.room-theme-swatch-3{
+ border-color:#60351e;
+ background:radial-gradient(ellipse at 50% 40%,#0d8452,#003522);
+ box-shadow:inset 0 0 0 2px #edc37c,0 3px 7px #151e1b42;
+}
+.room-theme-swatch-4{
+ border-color:#60351e;
+ background:radial-gradient(ellipse at 50% 40%,#146cbd,#061e44);
+ box-shadow:inset 0 0 0 2px #7bc1fc,0 3px 7px #151e1b42;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"] .felt-table::after,
+ body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"] .felt-table::after{
+  font-size:clamp(18px,5vw,30px)!important;
+ }
+}
