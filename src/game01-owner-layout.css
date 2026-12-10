@@ -1343,3 +1343,15 @@ body[data-page="game"][data-active-game="tarneeb"]
   border-radius:6px!important;
  }
 }
+
+/* CHG-20261210-GAME01-EXACT-SYNCED-30S-NAME-RING
+ * The 30-second clock's JS remainingMs now drives the ring's actual
+ * SVG stroke-dashoffset every 50ms, including the first frame.
+ * Disable previous competing CSS keyframes ONLY in Tarneeb.
+ * Other games' clocks, turn behavior, game rules, seats and score stay as-is.
+ */
+body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
+ animation:none!important;
+ transition:none!important;
+ stroke-dasharray:100!important;
+}
