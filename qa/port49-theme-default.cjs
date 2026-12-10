@@ -62,16 +62,14 @@ async function state(page){return page.evaluate(()=>{
      if(id==='oldmaid'&&vp.width<=390&&initial.screenshotWidth>vp.width+8)
        fail('Old Maid narrow viewport horizontally overflows',{id,vp:vp.name,scrollWidth:initial.screenshotWidth,screen:vp.width});
      const initialScores=initial.scores;
-     const sequence=['1','2','4','3'];
+     const sequence=['4','1','2','3'];
      for(const t of sequence){
-      await page.evaluate(t=>{
+      await page.evaluate(()=>{
         const button=document.querySelector('.room-theme-button');
         if(!button)throw Error('Missing active theme control');
         button.click();
-        const choice=document.querySelector('#dialog[open] [data-room-theme="'+t+'"]');
-        if(!choice)throw Error('Missing picker option '+t);
-        choice.click();
-      },t);
+        if(document.querySelector('#dialog[open]'))throw Error('Theme switch unexpectedly opened a modal');
+      });
       const m=await state(page);
       const expected=paletteColors[Number(t)];
       if(m.theme!==t||m.savedTheme!==t||m.themeButton!=='ثيم '+t||m.cssPortColor!==expected||m.id!==id||m.key!==initial.key)
