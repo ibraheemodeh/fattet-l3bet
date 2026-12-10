@@ -1,0 +1,31 @@
+name: 49 games four themes — screenshot baseline (read only)
+on:
+  push:
+    branches:
+      - audit/theme-port-49-baseline-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser driver
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Build current main app (no changes)
+        run: node scripts/bundle.cjs
+      - name: Serve unchanged app locally
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/49-preview-http.log 2>&1 &
+      - name: Audit 49 launchers and preview four palettes per game
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/49-theme-baseline.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: 49-game-four-theme-preview-evidence
+          path: test-output/theme49-baseline
+          retention-days: 10
