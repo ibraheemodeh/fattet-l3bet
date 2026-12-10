@@ -8,7 +8,7 @@ const app=fs.readFileSync(path.join(root,'src/app.js'),'utf8');
 test('Tarneeb-only visual repairs never change Syrian/400/other game selectors',()=>{
  assert.match(css,/data-active-game="tarneeb"/);
  assert.doesNotMatch(css,/data-active-game="(?:syrian|400|trix|sevens)"/);
- assert.match(css,/game01-owner-full-30s-perimeter/);
+ assert.doesNotMatch(css,/@keyframes game01-owner-full-30s-perimeter/);
  assert.match(css,/data-room-theme="1"/);
  assert.match(css,/data-room-theme="2"/);
  assert.match(css,/\.felt-table>\.player-1/);
@@ -23,9 +23,9 @@ test('Game01 30s ring has exact source duration, no 20s CSS or timer',()=>{
  assert.ok(ring,'no active seat ring');
  assert.ok(arc,'no active ring arc');
  assert.match(ring.getAttribute('aria-label'),/30 ثانية|29 ثانية/);
- assert.match(arc.getAttribute('style'),/--tarneeb-ring-ms:29\d{3}ms|--tarneeb-ring-ms:30000ms/);
+ assert.match(arc.getAttribute('style'),/stroke-dashoffset:0/);
  assert.match(app,/const APPROVED_TURN_MS=30000/);
- assert.match(css,/animation:game01-owner-full-30s-perimeter var\(--tarneeb-ring-ms,30000ms\)/);
+ assert.match(css,/animation:none!important/);
  assert.doesNotMatch(css,/20s|20000ms|animation-delay/);
  assert.ok(h.document.querySelector('.approved-turn-seconds'));
  assert.deepEqual(h.errors,[]);
@@ -37,10 +37,10 @@ test('Game01 resumed mid-turn ring starts at the real elapsed fraction (not a ne
  const arc=h.document.querySelector('.approved-turn-arc');
  const style=arc.getAttribute('style');
  const offset=Number(/stroke-dashoffset:([\d.]+)/.exec(style)?.[1]);
- const left=Number(/--tarneeb-ring-ms:(\d+)ms/.exec(style)?.[1]);
+ const left=h.eval('approvedClockRemaining()');
  assert.ok(offset>31&&offset<36,'after 10s the name ring must already be one-third drained: '+style);
  assert.ok(left>=19000&&left<=20100,'remaining animation must represent 20 seconds left: '+style);
- assert.match(css,/@keyframes game01-owner-full-30s-perimeter\{\s*to\{stroke-dashoffset:100\}/,
+ assert.match(css,/CHG-20261210-GAME01-EXACT-SYNCED-30S-NAME-RING/,
   'CSS must preserve the initial inline offset on resume, not restart from 0');
  assert.deepEqual(h.errors,[]);
 });

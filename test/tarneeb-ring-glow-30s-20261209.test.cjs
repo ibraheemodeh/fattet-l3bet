@@ -3,44 +3,35 @@ const {test}=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const {harness}=require('./harness.cjs');
-
-test('Tarneeb starts a genuine full-30-second CSS ring immediately with the name',()=>{
- const h=harness();
- h.eval("createGame('tarneeb',{randomDealer:false})");
- const ring=h.document.querySelector('[data-turn-timer-seat="0"]');
- assert.ok(ring);
- const arc=ring.querySelector('.approved-turn-arc');
- assert.ok(arc);
- assert.match(arc.getAttribute('style'),/--tarneeb-ring-ms:30[0-9]{3}ms|--tarneeb-ring-ms:29[0-9]{3}ms/);
- assert.match(arc.getAttribute('style'),/stroke-dashoffset:0/);
- assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,'30');
- const s=h.state();
- assert.equal(s.turn,0);
- assert.equal(s.auction.length,0,'visual timer may not change game rules');
- assert.deepEqual(h.errors,[]);
-});
-test('Tarneeb 20 seconds elapsed means 10 seconds left, and 2/3 already depleted on render',()=>{
- const h=harness();
- h.eval("createGame('tarneeb',{randomDealer:false})");
- h.eval('active.turnClock.startedAt=Date.now()-20000;render()');
- const arc=h.document.querySelector('[data-turn-timer-seat="0"] .approved-turn-arc');
- const style=arc.getAttribute('style');
- const offset=Number(style.match(/stroke-dashoffset:([0-9.]+)/)?.[1]);
- const duration=Number(style.match(/--tarneeb-ring-ms:([0-9]+)ms/)?.[1]);
- assert.ok(offset>=66&&offset<=68,'correct initial consumed glow when resumed: '+offset);
- assert.ok(duration>=9500&&duration<=10000,'remaining animation must last 10s, not 20: '+duration);
- assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,'10');
- assert.equal(h.state().auction.length,0);
- assert.deepEqual(h.errors,[]);
-});
-test('Tarneeb-only CSS overrides legacy 20s animation with a single 30s CSS timeline',()=>{
- const css=fs.readFileSync('src/styles.css','utf8');
- assert.match(css,/@keyframes tarneeb-name-glow-full-30s\s*\{\s*to\{stroke-dashoffset:100\}/);
- assert.match(css,/data-active-game="tarneeb"\] \.approved-turn-arc\{\s*animation:tarneeb-name-glow-full-30s var\(--tarneeb-ring-ms,30000ms\) linear forwards!important/);
- assert.ok(!css.includes('Tarneeb ONLY: perimeter glow consumes the actual full'),'obsolete JS ring rule must be removed');
- const h=harness();h.eval("createGame('400',{randomDealer:false})");
- const arc=h.document.querySelector('.approved-turn-arc');
- assert.ok(arc);
- assert.ok(!arc.getAttribute('style').includes('--tarneeb-ring-ms'));
- assert.deepEqual(h.errors,[]);
+for(const id of ['tarneeb','syrian','400','trix-complex','trix-complex-partner','trix-partner','trix','sevens']){
+ test(id+': one visible 30s turn ring with the same elapsed-time source as its number',()=>{
+  const h=harness();
+  h.eval('createGame('+JSON.stringify(id)+',{randomDealer:false});active.state.turn=0;render()');
+  assert.equal(h.eval('active.turnClock.durationMs'),30000);
+  const sample=(elapsed,seconds,fraction)=>{
+   h.eval('active.turnClock.remainingMs=30000;active.turnClock.startedAt=Date.now()-'+elapsed+';render()');
+   const arcs=h.document.querySelectorAll('[data-turn-timer-seat] .approved-turn-arc');
+   assert.equal(arcs.length,1,'exactly one ring on active seat');
+   const offset=Number(arcs[0].getAttribute('style')?.match(/stroke-dashoffset:([0-9.]+)/)?.[1]);
+   assert.ok(Math.abs(offset-fraction*100)<1.1,id+' wrong glow at '+elapsed+'ms: '+offset);
+   assert.equal(h.document.querySelector('[data-turn-seconds-seat="0"]').textContent,String(seconds));
+   assert.equal(h.document.querySelectorAll('[data-turn-timer-seat]').length,1);
+  };
+  sample(0,30,0);
+  sample(10000,20,1/3);
+  sample(20000,10,2/3);
+  sample(29000,1,29/30);
+  assert.deepEqual(h.errors,[]);
+ });
+}
+test('source contains exactly one 30s turn duration, no independent ring timeline',()=>{
+ const app=fs.readFileSync('src/app.js','utf8');
+ const styles=fs.readFileSync('src/styles.css','utf8');
+ const owner=fs.readFileSync('src/game01-owner-layout.css','utf8');
+ assert.equal((app.match(/const APPROVED_TURN_MS=30000/g)||[]).length,1);
+ assert.match(app,/100\*\(1-left\/APPROVED_TURN_MS\)/);
+ assert.match(app,/requestAnimationFrame\(tick\)/);
+ assert.match(styles,/body\[data-page="game"\] \.approved-turn-arc\{\s*animation:none!important/);
+ assert.doesNotMatch(styles+owner,/@keyframes (?:approved-turn-drain|tarneeb-name-glow-full-30s|game01-owner-full-30s-perimeter)/);
+ assert.doesNotMatch(styles+owner, /animation:[^;\n]*20s\b|animation:[^;\n]*20000ms\b/);
 });
