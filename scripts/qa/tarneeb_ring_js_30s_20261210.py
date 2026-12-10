@@ -24,7 +24,7 @@ def main():
     source = HTML.read_text(encoding="utf-8")
     probe = r"""
 window.__tarneebClockProbe = {
-  start: () => createGame('tarneeb', {randomDealer:false}),
+  start: (game='tarneeb') => createGame(game, {randomDealer:false}),
   sample: () => {
     const ring = document.querySelector('[data-turn-timer-seat="0"]');
     const arc = ring?.querySelector('.approved-turn-arc');
@@ -99,6 +99,15 @@ window.__tarneebClockProbe = {
                         live = frame.evaluate("() => window.__tarneebClockProbe.sample()")
                         assert live["badge"] in ["28","29"], ("real ticker did not advance",live)
                         assert 2.5 < float(live["offset"].replace("px","")) < 6.0, ("first-second visual indicator stalled",live)
+                        # The same single-source 30s ring also drives another approved card game.
+                        frame.evaluate("() => {window.__tarneebClockProbe.start('400');active.state.turn=0;render();}")
+                        for elapsed in [0, 10000, 20000, 30000]:
+                            frame.evaluate("(ms) => window.__tarneebClockProbe.jump(ms)", elapsed)
+                            other = frame.evaluate("() => window.__tarneebClockProbe.sample()")
+                            assert other["kind"] == "individual" and other["turn"] == 0 and other["duration"] == 30000, other
+                            assert other["animation"] == "none", other
+                            assert abs(float(other["offset"].replace("px","")) - elapsed/300) < 1.0, other
+                            assert other["badge"] == str(30-elapsed//1000), other
                         assert not errors, ("browser exceptions",errors)
                         print("PASS actual 30s arc: framed=",framed,"width=",width,"steps=",states,flush=True)
                         ctx.close()

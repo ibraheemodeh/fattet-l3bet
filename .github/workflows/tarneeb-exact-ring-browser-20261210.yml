@@ -19,7 +19,7 @@ jobs:
       - name: Preserve Tarneeb rules and validate JS syntax
         run: |
           node --check src/app.js
-          node --test test/tarneeb-save-turn-integrity.test.cjs
+          node --test test/tarneeb-save-turn-integrity.test.cjs test/approved-six-table-score-clock-20261208.test.cjs test/owner-approved-six-live-20s-turn-timers-20261208.test.cjs test/tarneeb-ring-glow-30s-20261209.test.cjs test/tarneeb-remove-old-20s-ring-20261209.test.cjs test/game01-owner-seats-clock-themes.test.cjs
       - run: npm run build:web
       - uses: actions/setup-python@v5
         with:
