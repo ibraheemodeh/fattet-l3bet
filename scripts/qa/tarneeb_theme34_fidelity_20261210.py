@@ -16,6 +16,7 @@ def main():
  probe=r"""
 window.__photoDetailed={
  start:()=>createGame('tarneeb',{randomDealer:false}),
+ setTheme:(theme)=>{data.profile.roomTheme=theme;render();},
  sample:()=>{
   const rect=(s)=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height].map(x=>Math.round(x*10)/10)};
   return {
@@ -58,7 +59,7 @@ window.__photoDetailed={
      page.evaluate('() => window.__photoDetailed.start()')
      collected={}
      for theme in ['1','2','3','4']:
-      page.evaluate('(t)=>{data.profile.roomTheme=t;render()}',theme)
+      page.evaluate('(t)=>window.__photoDetailed.setTheme(t)',theme)
       s=page.evaluate('() => window.__photoDetailed.sample()')
       assert s['theme']==theme,s
       assert s['clock']==30000 and s['remaining']>27000,s

@@ -24,6 +24,7 @@ jobs:
       - name: Check green and blue themes in actual Chromium
         run: python scripts/qa/tarneeb_theme34_fidelity_20261210.py
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: tarneeb-reference-review-kit
           path: |
