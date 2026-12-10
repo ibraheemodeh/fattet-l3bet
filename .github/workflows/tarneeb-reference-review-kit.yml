@@ -14,6 +14,8 @@ jobs:
         with:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Regression score versus last trick on all four themes
+        run: node --test test/tarneeb-us-them-last-trick-20261210.test.cjs test/tarneeb-photo-theme3-4-20261210.test.cjs test/tarneeb-save-turn-integrity.test.cjs
       - run: npm run build:web
       - uses: actions/setup-python@v5
         with:
@@ -23,6 +25,8 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Check green and blue themes in actual Chromium
         run: python scripts/qa/tarneeb_theme34_fidelity_20261210.py
+      - name: Audit score and last trick for all four themes in Chromium
+        run: python scripts/qa/tarneeb_score_trick_four_themes_20261210.py
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -35,4 +39,5 @@ jobs:
             src/index.html
             test/harness.cjs
             dist/_fidelity_theme*.png
+            dist/_score_last_theme*.png
           retention-days: 1
