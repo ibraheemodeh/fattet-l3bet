@@ -1270,3 +1270,76 @@ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-ta
  }
 }
 /* Ensure winning trump marker never increases nameplate height. */
+
+/* CHG-20261210-GAME01-TRUMP-BESIDE-BIDDER-NAME
+ * Explicit owner request, Tarneeb only, post-2026-12-09 approval:
+ * use the already verified chosen-suit mark on s.bidder's name line.
+ * Moving the mark inside <b> deactivates old >.tarneeb-bidder-trump
+ * grid/absolute rules that previously expanded the bidder's nameplate.
+ * Keep every seat's approved Trix Complex layout, ring timing, labels,
+ * scoreboard, last trick and all game rules exactly as before.
+ */
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b:has(>.tarneeb-bidder-trump){
+ display:inline-flex!important;
+ flex-direction:row!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+ column-gap:4px!important;
+ white-space:nowrap!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b>.tarneeb-bidder-trump{
+ box-sizing:border-box!important;
+ position:relative!important;
+ display:inline-flex!important;
+ flex:0 0 23px!important;
+ align-items:center!important;
+ justify-content:center!important;
+ vertical-align:middle!important;
+ width:23px!important;
+ min-width:23px!important;
+ max-width:23px!important;
+ height:23px!important;
+ min-height:23px!important;
+ max-height:23px!important;
+ margin:0!important;
+ padding:0!important;
+ border:1px solid #d6b46f!important;
+ border-radius:7px!important;
+ background:linear-gradient(160deg,#fffbe8,#f2dfab)!important;
+ color:#203b32!important;
+ font:900 19px/1 Georgia,"Segoe UI Symbol",serif!important;
+ opacity:1!important;
+ visibility:visible!important;
+ white-space:nowrap!important;
+ text-shadow:none!important;
+ box-shadow:0 0 0 1px #301d0740,0 2px 4px #0004!important;
+ transform:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b>.tarneeb-bidder-trump[aria-label*="كبة"],
+body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b>.tarneeb-bidder-trump[aria-label*="ديناري"]{
+ color:#b51e31!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b:has(>.tarneeb-bidder-trump){
+  column-gap:3px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]
+ .table-area.mobile-premium-table>.felt-table>.player .player-details>b>.tarneeb-bidder-trump{
+  flex-basis:20px!important;
+  width:20px!important;
+  min-width:20px!important;
+  max-width:20px!important;
+  height:20px!important;
+  min-height:20px!important;
+  max-height:20px!important;
+  font-size:17px!important;
+  border-radius:6px!important;
+ }
+}
