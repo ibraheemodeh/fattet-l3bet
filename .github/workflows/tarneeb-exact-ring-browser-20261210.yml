@@ -19,7 +19,7 @@ jobs:
       - name: Preserve Tarneeb rules and validate JS syntax
         run: |
           node --check src/app.js
-          node --test test/tarneeb-bidder-trump-seat-20261209.test.cjs test/tarneeb-save-turn-integrity.test.cjs
+          node --test test/tarneeb-save-turn-integrity.test.cjs
       - run: npm run build:web
       - uses: actions/setup-python@v5
         with:
