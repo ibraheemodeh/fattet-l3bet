@@ -35,6 +35,9 @@ await page.evaluate((id)=>{
   launch.click();
 },game.id);
 await page.waitForSelector('.play-surface',{timeout:16000});
+if(['mines','oldmaid'].includes(game.id)&&['mobile320','mobile390'].includes(size.name)){
+ await page.screenshot({path:path.join(output,'BASELINE-'+game.id+'-'+size.name+'.png'),fullPage:true,animations:'disabled'});
+}
 await page.addStyleTag({content:themePreviewCss});
 for(const theme of ['1','2','3','4']){
 await page.evaluate(t=>document.body.dataset.portTheme=t,theme);
@@ -44,11 +47,14 @@ const row=await page.evaluate(({id,index,kind,theme,size})=>{
  const visible=!!table&&table.getBoundingClientRect().height>0;
  const geom=table?table.getBoundingClientRect():null;
  const room=document.querySelector('.felt-table,.more-felt,.expanded-game,.chess-layout,.domino-table,.bg-board');
+ const rect=geom?{left:Math.round(geom.left),right:Math.round(geom.right),width:Math.round(geom.width)}:null;
  return {id,index,kind,theme,viewport:size.name,rendered:visible,screenWidth:innerWidth,
   documentWidth:document.documentElement.scrollWidth,
   horizontalOverflow:document.documentElement.scrollWidth>innerWidth+8,
   gameAreaWidth:geom?Math.round(geom.width):null,
   gameAreaHeight:geom?Math.round(geom.height):null,
+  gameAreaLeft:rect?.left??null,gameAreaRight:rect?.right??null,
+  gamePanelClipped:!!rect&&(rect.left < -3 || rect.right > innerWidth+3),
   previewBg:getComputedStyle(table).backgroundImage||getComputedStyle(table).backgroundColor,
   roomBg:room?getComputedStyle(room).backgroundImage:null,
   hasScoreboard:!!document.querySelector('.scoreboard'),
@@ -75,8 +81,8 @@ try{await page.screenshot({path:path.join(output,name),fullPage:true})}catch(err
 console.log('AUDIT PROGRESS '+game.index+'/50 '+game.id);
 }
 fs.writeFileSync(path.join(output,'49-game-four-theme-review.json'),JSON.stringify(report,null,2));
-const failed=report.rows.filter(r=>!r.rendered||r.jsErrors.length||r.horizontalOverflow||r.interactiveTargets===0);
-const brief={games:games.length,viewportCases:games.length*sizes.length,themes:4,checked:report.rows.length,errors:report.errors.length,flagged:failed.length,samples:report.samples.length,flags:failed.slice(0,40).map(r=>({id:r.id,viewport:r.viewport,theme:r.theme,overflow:r.horizontalOverflow,errors:r.jsErrors}))};
+const failed=report.rows.filter(r=>!r.rendered||r.jsErrors.length||r.horizontalOverflow||r.gamePanelClipped||r.interactiveTargets===0);
+const brief={games:games.length,viewportCases:games.length*sizes.length,themes:4,checked:report.rows.length,errors:report.errors.length,flagged:failed.length,samples:report.samples.length,flags:failed.slice(0,40).map(r=>({id:r.id,viewport:r.viewport,theme:r.theme,overflow:r.horizontalOverflow,clipped:r.gamePanelClipped,left:r.gameAreaLeft,right:r.gameAreaRight,errors:r.jsErrors}))};
 fs.writeFileSync(path.join(output,'summary.json'),JSON.stringify(brief,null,2));
 console.log('AUDIT REPORT '+JSON.stringify(brief));
 }finally{await browser.close()}
