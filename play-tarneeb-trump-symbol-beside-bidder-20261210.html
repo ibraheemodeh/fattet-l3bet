@@ -14260,15 +14260,16 @@ function trixSeatHandBadge(s,p){
  if(!hand)return '';
  const remaining=hand.length;
  const trix=s.kind==='trix'&&s.variant==='trix-complex';
+ const handUnit=s.kind==='tarneeb'?'ورقات':'ورقة';
  return '<output class="trix-seat-hand-count card-seat-hand-count" data-card-hand-count-seat="'+p+
    '" data-card-hand-count="'+remaining+'" '+
    (trix?'data-trix-hand-count-seat="'+p+'" data-trix-hand-count="'+remaining+'" ':'')+
-   'aria-label="'+esc(name(p))+': '+remaining+' ورقة متبقية">'+remaining+' <span>ورقة</span></output>';
+   'aria-label="'+esc(name(p))+': '+remaining+' '+handUnit+' متبقية">'+remaining+' <span>'+handUnit+'</span></output>';
 }
 function player(s,p){
  const syrian=s.kind==='individual'&&s.variant==='syrian';
  const counter=syrian?'':playerCounter(s,p);
- const seatInfo=`<span>${p===0?'أنت':'كمبيوتر'}${s.hands?' · '+s.hands[p]?.length+' ورقة':''}</span>`;
+ const seatInfo=`<span>${p===0?'أنت':'كمبيوتر'}${s.hands&&s.kind!=='tarneeb'?' · '+s.hands[p]?.length+' ورقة':''}</span>`;
  // Doubled cards belong beside the *declaring player's seat*, never in the
  // human player's shared area. Keep the existing score chip detached.
  const playerDoubles=trixSeatDoubles(s,p);
