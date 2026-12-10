@@ -14494,6 +14494,21 @@ function schedule(){
  if(!active)return;
  const s=active.state;
  if(page!=='game'||paused||$('#dialog').open||document.hidden){syncApprovedTurnClock(true);return;}
+ /* Owner: Game01 Tarneeb moves to the next deal automatically only when
+    this is a completed round, NOT a match won at 31/41/61. Give the scored
+    round a brief on-screen hold; never touch other games or scoring. */
+ if(active.id==='tarneeb'&&s.kind==='tarneeb'&&s.phase==='roundEnd'){
+  const matchKey=active.key;
+  if(!s.scores.some(score=>score>=s.target)){
+   timer=setTimeout(()=>{
+    if(active?.key!==matchKey||active?.id!=='tarneeb'||active.state!==s||
+       s.phase!=='roundEnd'||s.scores.some(score=>score>=s.target)||
+       page!=='game'||paused||$('#dialog').open||document.hidden)return;
+    dispatch(()=>Tarneeb.next(s));
+   },2500);
+  }
+  return;
+ }
  if(s.phase==='roundEnd'&&s.kind==='trix'&&['trix-complex','trix-complex-partner','trix-partner'].includes(active.id)){
   timer=setTimeout(()=>{if(active?.state===s&&s.phase==='roundEnd')dispatch(()=>Trix.next(s));},1800);return;
  }
@@ -15012,7 +15027,8 @@ switch(d.action){case 'room-themes':if(active?.id==='tarneeb'&&page==='game'){co
    exact remaining time and restart its CSS ring when the page is visible. */
 document.addEventListener('visibilitychange',()=>{
  if(document.hidden){clearTimeout(timer);clearTimeout(turnTimer);clearTimeout(turnTicker);stopTurnVisualFrame();syncApprovedTurnClock(true);}
- else if(page==='game'&&active&&approvedClockApplies())render();
+ else if(page==='game'&&active&&(approvedClockApplies()||
+   (active.id==='tarneeb'&&active.state?.phase==='roundEnd')))render();
 });
 globalThis.addEventListener?.('pagehide',()=>syncApprovedTurnClock(true));
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#dialog').open){$('#dialog').close();return;}if(event.key==='Escape'&&page==='game'&&!$('#dialog').open){paused=false;openWebPage('library');return;}if((event.key===' '||event.key==='Spacebar')&&page==='game'&&!$('#dialog').open&&event.target===document.body){event.preventDefault();if(active?.state.kind==='chess'){toast('الشطرنج مؤقت ولا يمكن إيقاف الوقت مؤقتًا');return;}paused=!paused;render();}});
