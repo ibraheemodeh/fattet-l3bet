@@ -59,6 +59,8 @@ async function state(page){return page.evaluate(()=>{
        fail('Theme3 visual token missing',{id,vp:vp.name,found:initial.cssPortColor});
      if(!initial.hasPlaySurface||!initial.hasScoreboard)
        fail('Game UI element missing',{id,vp:vp.name,initial});
+     if(id==='oldmaid'&&vp.width<=390&&initial.screenshotWidth>vp.width+8)
+       fail('Old Maid narrow viewport horizontally overflows',{id,vp:vp.name,scrollWidth:initial.screenshotWidth,screen:vp.width});
      const initialScores=initial.scores;
      const sequence=['1','2','4','3'];
      for(const t of sequence){
@@ -86,6 +88,16 @@ async function state(page){return page.evaluate(()=>{
       const restored=await state(page);
       if(restored.id!==id||restored.theme!=='3'||restored.key!==initial.key)
        fail('Save/resume loses independent theme/game state',{restored,initial});
+      await page.evaluate(()=>{
+       openWebPage('settings');
+       const form=document.querySelector('#settings-form');
+       if(!form)throw Error('Missing settings form');
+       form.requestSubmit();
+       openWebPage('game');
+      });
+      const afterSettings=await state(page);
+      if(afterSettings.id!==id||afterSettings.theme!=='3'||afterSettings.savedTheme!=='3'||afterSettings.key!==initial.key)
+       fail('Saving profile settings erased game-specific theme or game state',{afterSettings,initial});
      }
     }catch(e){fail('Exception',{id,vp:vp.name,error:String(e.stack||e)});try{await page.screenshot({path:path.join(output,'FAIL-'+safeName(id)+'-'+vp.name+'.png'),fullPage:false})}catch{}}
     finally{await page.close();}
