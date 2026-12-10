@@ -1,0 +1,29 @@
+name: Tarneeb theme 1 and 2 isolated visual audit
+on:
+  push:
+    branches:
+      - fix/tarneeb-themes-1-2-qa-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  screenshot-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chrome driver library
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Start local web server
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/tarneeb-http.log 2>&1 &
+      - name: Run responsive theme and timer tests
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/tarneeb-theme12-visual.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tarneeb-theme12-screenshots
+          path: test-output/tarneeb-theme12
+          retention-days: 7
