@@ -36,6 +36,7 @@ def main():
    return {
     theme:document.body.dataset.roomTheme,
     scoreRows:qa('.tarneeb-versus-scores .score-team').map(e=>[e.querySelector('small')?.textContent,e.querySelector('b')?.textContent]),
+    scoreRowRects:qa('.tarneeb-versus-scores .score-team').map(e=>[rect(e.querySelector('small')),rect(e.querySelector('b'))]),
     trickCounts:qa('[data-tarneeb-score-tricks]').map(e=>e.textContent),
     scoreRect:rect(q('.approved-six-score-panel')),
     scoreBg:score?getComputedStyle(score).backgroundColor:null,
@@ -80,6 +81,7 @@ def main():
       before=page.evaluate('() => window.__scoreTrickQA.sample()')
       assert before['theme']==theme,before
       assert before['scoreRows']==[['نحن','24'],['هم','15']],before
+      assert all(row[0][0]<row[1][0] for row in before['scoreRowRects']),('team names must be left of scores',before)
       assert before['trickCounts']==['4','2'],before
       assert before['values']==[24,15] and before['played']==[4,2],before
       assert before['ring']==1 and before['duration']==30000,before
