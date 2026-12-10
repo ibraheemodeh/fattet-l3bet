@@ -15,6 +15,14 @@ jobs:
           node-version: '22'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Check green and blue themes in actual Chromium
+        run: python scripts/qa/tarneeb_theme34_fidelity_20261210.py
       - uses: actions/upload-artifact@v4
         with:
           name: tarneeb-reference-review-kit
@@ -25,4 +33,5 @@ jobs:
             src/game01-owner-layout.css
             src/index.html
             test/harness.cjs
+            dist/_fidelity_theme*.png
           retention-days: 1
