@@ -8509,6 +8509,85 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[dat
     line-height:10px!important;
   }
 }
+
+@media(max-width:360px){
+  /* At 320px the top seat's hand-count badge squeezed the partner's name
+   * into a vertical stack, which pushed the 13 back cards into the bidding UI.
+   * Move only the hand-count badge beside its own seat. Do not alter seat or
+   * real-card coordinates at other widths.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2{
+    min-width:125px!important;
+    padding:5px 7px!important;
+    gap:4px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.card-seat-hand-count{
+    position:absolute!important;
+    top:7px!important;
+    right:calc(100% + 5px)!important;
+    bottom:auto!important;
+    left:auto!important;
+    margin:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details{
+    min-width:56px!important;
+    flex-shrink:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details>b{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+}
+
+@media(max-width:650px){
+  /* Keep the actual bidding buttons and pass control at their approved
+   * positions.  The auction heading/log were visually buried beneath the
+   * top player's real card-back fan.  Place only those non-interactive status
+   * lines in the empty strip above the table, clear of all four seat labels.
+   * The padding replaces their original in-flow height.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow){
+    padding-top:48px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>.eyebrow{
+    position:absolute!important;
+    top:-140px!important;
+    left:0!important;
+    right:0!important;
+    margin:0!important;
+    z-index:5!important;
+    text-align:center!important;
+    font-size:11px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>h2{
+    position:absolute!important;
+    top:-118px!important;
+    left:0!important;
+    right:0!important;
+    z-index:5!important;
+    margin:0!important;
+    color:#f7e8c9!important;
+    font-size:14px!important;
+    text-align:center!important;
+    line-height:1.5!important;
+    text-shadow:0 1px 2px #000b!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>.tarneeb-auction-log{
+    position:absolute!important;
+    top:-88px!important;
+    left:6px!important;
+    right:6px!important;
+    width:auto!important;
+    max-height:34px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+    z-index:5!important;
+    border:1px solid #b6a37466!important;
+    border-radius:7px!important;
+    background:#182a26e8!important;
+    color:#f9eed7!important;
+  }
+}
 </style>
 
 <script>
