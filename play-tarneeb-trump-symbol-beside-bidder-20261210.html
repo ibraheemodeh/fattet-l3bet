@@ -8175,16 +8175,36 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.own
 </style>
 
 
+
 <style id="game01-theme34-own-name-clearance-20261210">
-/* FIX-20261210-GAME01-THEME34-HAND-RAISED-ONLY
-   Restore the original player name position by not overriding .player-0.
-   Raise only the hand in themes 3/4 with clearance from the nameplate. */
+/* CHG-20261210-GAME01-THEME34-OWNER-APPROVED-HAND-NAME
+   Owner-approved visual preview: leave the existing local nameplate
+   untouched in its original position; put every real hand card just above it.
+   Keep palette, other player seats, timers, scores, gameplay and themes 1/2.
+   Spacing measured by isolated runtime layout helper below. */
 body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
- bottom:85px!important;
+ justify-content:center!important;
+ gap:0!important;
+ overflow:visible!important;
 }
 @media(max-width:650px){
  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
-  bottom:150px!important;
+  justify-content:center!important;
+  overflow:visible!important;
+  gap:0!important;
+  padding:0!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand>.playing-card{
+  flex:0 0 clamp(36px,12.5vw,56px)!important;
+  width:clamp(36px,12.5vw,56px)!important;
+  min-width:clamp(36px,12.5vw,56px)!important;
+  height:clamp(76px,24vw,90px)!important;
+  margin:0!important;
+  margin-inline-start:calc(-1*clamp(18px,6.2vw,28px))!important;
+  padding:0!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand>.playing-card:first-child{
+  margin-inline-start:0!important;
  }
 }
 </style>
@@ -14681,5 +14701,42 @@ if(approvalGame&&Catalog.some(g=>g.id===approvalGame&&g.engine&&
 ;
 if(!approvalGame){start('tarneeb');}
 
+</script>
+
+<script id="game01-theme34-name-hand-align-20261210">
+/* GAME-01 ONLY, ROOM THEMES 3/4: keep the bottom hand near, above and
+   clear of the unchanged human nameplate. No game-state changes. */
+(function () {
+ 'use strict';
+ let pending = 0;
+ function align() {
+  pending = 0;
+  const hand = document.querySelector('.play-surface>div>.hand');
+  if (!hand) return;
+  const body = document.body;
+  const eligible = body.dataset.page === 'game'
+   && body.dataset.activeGame === 'tarneeb'
+   && /^(3|4)$/.test(body.dataset.roomTheme || '');
+  hand.style.removeProperty('bottom');
+  if (!eligible) return;
+  const name = document.querySelector('.table-area.mobile-premium-table>.felt-table>.player-0');
+  if (!name) return;
+  const cards = Array.from(hand.querySelectorAll(':scope>.playing-card'));
+  if (!cards.length || !name.getBoundingClientRect().width) return;
+  const lowestCardEdge = Math.max(...cards.map(card => card.getBoundingClientRect().bottom));
+  const targetCardEdge = name.getBoundingClientRect().top - 15;
+  const baseBottom = parseFloat(getComputedStyle(hand).bottom);
+  if (!Number.isFinite(baseBottom)) return;
+  hand.style.setProperty('bottom', Math.round(baseBottom + lowestCardEdge - targetCardEdge) + 'px', 'important');
+ }
+ function schedule() { if (!pending) pending = requestAnimationFrame(align); }
+ const app = document.getElementById('app');
+ if (app) new MutationObserver(schedule).observe(app, {childList:true, subtree:true});
+ new MutationObserver(schedule).observe(document.body, {
+  attributes:true, attributeFilter:['data-page','data-active-game','data-room-theme']
+ });
+ window.addEventListener('resize', schedule, {passive:true});
+ schedule();
+})();
 </script>
 </body></html>
