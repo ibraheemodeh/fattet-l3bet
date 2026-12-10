@@ -68,7 +68,8 @@ window.__tarneebClockProbe = {
                         errors = []
                         pg.on("pageerror", lambda e: errors.append(str(e)))
                         pg.goto(base + "/" + (wrapper.name if framed else fixture.name), wait_until="domcontentloaded")
-                        frame = pg.frame(url=re.compile(r"_qa_game01_ring_20261210\\.html$")) if framed else pg\n                        assert frame is not None, "Embedded game frame missing"
+                        frame = pg.frame(url=lambda url: url.endswith("_qa_game01_ring_20261210.html")) if framed else pg
+                        assert frame is not None, "Embedded game frame missing"
                         frame.locator("#app").wait_for()
                         frame.evaluate("() => window.__tarneebClockProbe.start()")
                         states = []
