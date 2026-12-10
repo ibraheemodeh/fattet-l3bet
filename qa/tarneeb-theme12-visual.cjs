@@ -44,10 +44,12 @@ const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left
    const topFan=topSeat?.querySelector('.mobile-opponent-fan--2');
    const topName=topSeat?.querySelector('.player-details>b');
    const bids=document.querySelector('.tarneeb-bid-options');
+   const auctionHeading=document.querySelector('.table-center .center-panel>h2');
+   const auctionEyebrow=document.querySelector('.table-center .center-panel>.eyebrow');
    return {tableBg:getComputedStyle(table).backgroundImage,playerBg:getComputedStyle(player).backgroundImage,
       currentBorder:getComputedStyle(table.querySelector('.player.current')).borderColor,
       fontSize:parseFloat(getComputedStyle(name).fontSize),cardCount:grid.querySelectorAll('.last-trick-play>.playing-card').length,
-      grid:rect(grid),panel:rect(panel),player:rect(player),fan:fan?rect(fan):null,score:score?rect(score):null,topSeat:topSeat?rect(topSeat):null,topFan:topFan?rect(topFan):null,topName:topName?rect(topName):null,bids:bids?rect(bids):null,
+      grid:rect(grid),panel:rect(panel),player:rect(player),fan:fan?rect(fan):null,score:score?rect(score):null,topSeat:topSeat?rect(topSeat):null,topFan:topFan?rect(topFan):null,topName:topName?rect(topName):null,bids:bids?rect(bids):null,heading:auctionHeading?rect(auctionHeading):null,eyebrow:auctionEyebrow?rect(auctionEyebrow):null,
       screen:innerWidth,scrollWidth:document.documentElement.scrollWidth,
       arcOffset:arc?parseFloat(arc.style.strokeDashoffset):null,
       stateScores:active.state.scores.slice(),phase:active.state.phase};
@@ -62,11 +64,26 @@ const overlap=(a,b)=>Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left
   if(vp.w<=360){
     assert.ok(m.topName&&m.topName.height<36,'320px partner name must not wrap vertically');
     assert.ok(m.topFan&&m.bids&&overlap(m.topFan,m.bids)<1,'320px top card backs must not overlap bid buttons');
+    assert.ok(m.heading&&m.topFan&&overlap(m.topFan,m.heading)<1,'320px auction heading must not collide with partner card backs');
+    assert.ok(m.heading&&m.topSeat&&overlap(m.topSeat,m.heading)<1,'320px auction heading must not collide with partner name');
   }
   if(vp.w<=650)assert.ok(m.fontSize>=9.9,'phone side name should be at least 10px');
   assert.deepEqual(m.stateScores,[0,0],'theme must not change team totals');
   assert.equal(errors.length,0,'No JavaScript page errors');
   await page.screenshot({path:path.join(out,theme+'-'+vp.name+'.png'),fullPage:true});
+  if(vp.w<=390){
+    const logRect=await page.evaluate(t=>{
+      const s=active.state;s.auction=[{p:2,bid:8},{p:1,bid:null}];s.bidder=2;s.bid=8;
+      render();document.body.dataset.roomTheme=t;
+      const el=document.querySelector('.tarneeb-auction-log');
+      if(!el)return null;
+      const r=el.getBoundingClientRect();return {left:r.left,right:r.right,top:r.top,bottom:r.bottom,width:r.width,height:r.height};
+    },theme);
+    assert.ok(logRect,'Auction history should appear when bidding is underway');
+    assert.ok(overlap(logRect,m.topSeat)<1,'Auction history must not cover partner name');
+    assert.ok(overlap(logRect,m.topFan)<1,'Auction history must not cover partner card backs');
+    await page.screenshot({path:path.join(out,theme+'-'+vp.name+'-auction-log.png'),fullPage:true});
+  }
   const ringBefore=await page.$eval('.approved-turn-arc',e=>parseFloat(e.style.strokeDashoffset));
   await new Promise(resolve=>setTimeout(resolve,1200));
   const ringAfter=await page.$eval('.approved-turn-arc',e=>parseFloat(e.style.strokeDashoffset));
