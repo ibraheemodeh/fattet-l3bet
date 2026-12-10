@@ -14084,7 +14084,18 @@ globalThis.addEventListener?.('hashchange',()=>{
  const current=pageFromHash();
  if(page!==current)openWebPage(current,{updateHistory:false});
 });
-function save(){try{data.active=active;localStorage.setItem(KEY,JSON.stringify(data));storageOK=true;}catch{storageOK=false;}}
+function save(){try{
+ data.active=active;
+ // Game01 only: serialize the actual remaining turn time, not a running
+ // startedAt from another page lifetime. Keep in-memory clock running.
+ const storedActive=active?.id==='tarneeb'&&active.turnClock&&
+  Number.isFinite(active.turnClock.startedAt)
+  ?{...active,turnClock:{...active.turnClock,
+     remainingMs:approvedClockRemaining(),startedAt:null}}
+  :active;
+ localStorage.setItem(KEY,JSON.stringify({...data,active:storedActive}));
+ storageOK=true;
+}catch{storageOK=false;}}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function sound(){if(!data.profile.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;sound.ctx??=new AC();const o=sound.ctx.createOscillator(),g=sound.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(500,sound.ctx.currentTime);g.gain.setValueAtTime(.025,sound.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.ctx.currentTime+.07);o.connect(g);g.connect(sound.ctx.destination);o.start();o.stop(sound.ctx.currentTime+.075);}catch{}}
 function dialog(title,body){
