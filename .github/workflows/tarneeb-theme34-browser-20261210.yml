@@ -1,0 +1,38 @@
+name: Tarneeb Themes 3 and 4 — Browser and Approved Theme Regression
+on:
+  push:
+    branches: [feature/game01-photo-theme3-theme4-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theme-audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Keep old themes and 30-second game clock intact
+        run: |
+          node --check src/app.js
+          node --test test/game01-owner-seats-clock-themes.test.cjs test/tarneeb-photo-theme3-4-20261210.test.cjs test/tarneeb-ring-glow-30s-20261209.test.cjs test/tarneeb-save-turn-integrity.test.cjs
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install playwright==1.57.0
+          python -m playwright install --with-deps chromium
+      - name: Screenshot and verify theme 3/4 at 390 and 1366 pixels
+        run: python scripts/qa/tarneeb_theme34_browser_20261210.py
+      - name: Preserve visual proof of both new themes
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-theme-3-4-screenshots
+          path: dist/_tarneeb_theme*.png
+          if-no-files-found: ignore
