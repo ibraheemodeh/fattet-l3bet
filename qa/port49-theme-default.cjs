@@ -174,7 +174,7 @@ async function state(page){return page.evaluate(()=>{
   await p.close();
   fs.writeFileSync(path.join(output,'results.json'),JSON.stringify(report,null,2));
   const summary={games:games.length,cases:report.results.length,viewports:viewports.length,screenshots:report.screenshots.length,
-   failures:report.failures.length,firstFailures:report.failures.slice(0,30),tarneeb:g1.theme};
+   failures:report.failures.length,firstFailures:report.failures.slice(0,30),tarneeb:report.tarneebProtected?.theme||null};
   fs.writeFileSync(path.join(output,'summary.json'),JSON.stringify(summary,null,2));
   console.log('THEME50_GLOBAL_QA_SUMMARY '+JSON.stringify(summary));
   if(report.failures.length)process.exitCode=1;
