@@ -5976,20 +5976,6 @@ body[data-page="game"] .approved-turn-arc{
  stroke-dasharray:100;
 }
 
-/* Tarneeb only: approved seat counter position, separate own tricks from bid. */
-body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bidder-count{
- display:inline-flex;
- direction:rtl;
- align-items:center;
- justify-content:center;
- gap:8px;
-}
-body[data-page="game"][data-active-game="tarneeb"] .tarneeb-bidder-count>.tarneeb-count-part{
- display:inline-grid;
- justify-items:center;
- gap:2px;
- min-inline-size:25px;
-}
 </style>
 <style data-game01-owner-20261209>
 /* OWNER 2026-12-09 — GAME #01 TARNEEB ONLY.
@@ -14226,12 +14212,14 @@ function seatCounter(p,label,value,met=false,extra=null){
 }
 function playerCounter(s,p){
  if(s.kind==='tarneeb'){
-  // Personal won tricks only; never substitute the team total.
+  // Keep the approved single counter at the original seat position.
   const own=Number.isInteger(s.personalTricks?.[p])&&s.personalTricks[p]>=0?s.personalTricks[p]:'—';
   if(s.bidder!==p)return seatCounter(p,'أكلاتي',own);
   const bid=Number.isInteger(s.bid)?s.bid:'—';
   const met=Number.isInteger(s.bid)&&s.tricks[s.bidder%2]>=s.bid;
-  return `<output class="table-progress player-counter tarneeb-bidder-count" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: أكلاتي ${own}، طلب ${bid}${met?'، تحقق الطلب':''}"><span class="tarneeb-count-part"><small>أكلاتي</small><strong dir="ltr">${own}</strong></span><span class="tarneeb-count-part"><small>طلب</small><strong dir="ltr">${bid}</strong></span></output>`;
+  // The label is RTL and the number is LTR; put the bid first in the number
+  // string so each visual column lines up with its own Arabic caption.
+  return seatCounter(p,'أكلاتي / طلب',`${bid} / ${own}`,met);
  }
  if(s.kind==='individual'){
   const bid=s.bids[p],taken=s.tricks[p];
