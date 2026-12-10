@@ -68,7 +68,7 @@ window.__tarneebClockProbe = {
                         errors = []
                         pg.on("pageerror", lambda e: errors.append(str(e)))
                         pg.goto(base + "/" + (wrapper.name if framed else fixture.name), wait_until="domcontentloaded")
-                        frame = pg.frame_locator("iframe") if framed else pg
+                        frame = pg.frame(url=re.compile(r"_qa_game01_ring_20261210\\.html$")) if framed else pg\n                        assert frame is not None, "Embedded game frame missing"
                         frame.locator("#app").wait_for()
                         frame.evaluate("() => window.__tarneebClockProbe.start()")
                         states = []
@@ -92,7 +92,7 @@ window.__tarneebClockProbe = {
                             states.append({"elapsed":elapsed,"offset":state["offset"],"badge":state["badge"]})
                         # Reset the clock for the same game; real ticking must start at 30 and drain within the first second.
                         frame.evaluate("() => window.__tarneebClockProbe.start()")
-                        frame.wait_for_timeout(1150)
+                        pg.wait_for_timeout(1150)
                         live = frame.evaluate("() => window.__tarneebClockProbe.sample()")
                         assert live["badge"] in ["28","29"], ("real ticker did not advance",live)
                         assert 2.5 < float(live["offset"].replace("px","")) < 6.0, ("first-second visual indicator stalled",live)
