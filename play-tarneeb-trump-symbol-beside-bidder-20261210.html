@@ -8509,6 +8509,35 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[dat
     line-height:10px!important;
   }
 }
+
+@media(max-width:360px){
+  /* At 320px the top seat's hand-count badge squeezed the partner's name
+   * into a vertical stack, which pushed the 13 back cards into the bidding UI.
+   * Move only the hand-count badge beside its own seat. Do not alter seat or
+   * real-card coordinates at other widths.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2{
+    min-width:125px!important;
+    padding:5px 7px!important;
+    gap:4px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.card-seat-hand-count{
+    position:absolute!important;
+    top:7px!important;
+    right:calc(100% + 5px)!important;
+    bottom:auto!important;
+    left:auto!important;
+    margin:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details{
+    min-width:56px!important;
+    flex-shrink:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details>b{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+}
 </style>
 
 <script>
