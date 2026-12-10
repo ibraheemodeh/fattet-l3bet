@@ -1,0 +1,28 @@
+name: Tarneeb reference visual review kit
+on:
+  push:
+    branches: [feature/game01-reference-fidelity-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  visual:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarneeb-reference-review-kit
+          path: |
+            dist/Fattet-L3bet.html
+            src/app.js
+            src/styles.css
+            src/game01-owner-layout.css
+            src/index.html
+            test/harness.cjs
+          retention-days: 1
