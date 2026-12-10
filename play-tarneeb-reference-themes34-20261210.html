@@ -14707,16 +14707,17 @@ if(!approvalGame){start('tarneeb');}
    clear of the unchanged human nameplate. No game-state changes. */
 (function () {
  'use strict';
- let pending = 0;
+ let pending = 0, managedHand = null;
  function align() {
   pending = 0;
   const hand = document.querySelector('.play-surface>div>.hand');
-  if (!hand) return;
+  if (!hand) { managedHand = null; return; }
   const body = document.body;
   const eligible = body.dataset.page === 'game'
    && body.dataset.activeGame === 'tarneeb'
    && /^(3|4)$/.test(body.dataset.roomTheme || '');
-  hand.style.removeProperty('bottom');
+  // Never touch inline styles on other games or themes.
+  if (managedHand === hand) { hand.style.removeProperty('bottom'); managedHand = null; }
   if (!eligible) return;
   const name = document.querySelector('.table-area.mobile-premium-table>.felt-table>.player-0');
   if (!name) return;
@@ -14727,6 +14728,7 @@ if(!approvalGame){start('tarneeb');}
   const baseBottom = parseFloat(getComputedStyle(hand).bottom);
   if (!Number.isFinite(baseBottom)) return;
   hand.style.setProperty('bottom', Math.round(baseBottom + lowestCardEdge - targetCardEdge) + 'px', 'important');
+  managedHand = hand;
  }
  function schedule() { if (!pending) pending = requestAnimationFrame(align); }
  const app = document.getElementById('app');
