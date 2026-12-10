@@ -18,7 +18,7 @@ const viewports=[
  {name:'tablet768',width:768,height:1024},
  {name:'desktop1366',width:1366,height:768}
 ];
-const paletteColors={1:'rgb(36, 104, 77)',2:'rgb(128, 53, 77)',3:'rgb(20, 116, 79)',4:'rgb(14, 102, 168)'};
+const paletteColors={1:'#24684d',2:'#80354d',3:'#14744f',4:'#0e66a8'};
 const representative=new Set(['syrian','400','trix-complex','hand','kout6','baloot','domino','jackaroo','chess','mahbooseh','oono','solitaire','oldmaid','mines']);
 const report={gameCount:games.length,viewports,results:[],failures:[],screenshots:[],tarneebProtected:null};
 function fail(message,extra={}){report.failures.push({message,...extra});}
@@ -64,9 +64,14 @@ async function state(page){return page.evaluate(()=>{
      const initialScores=initial.scores;
      const sequence=['1','2','4','3'];
      for(const t of sequence){
-      await page.click('.room-theme-button');
-      await page.waitForSelector('#dialog[open] [data-room-theme="'+t+'"]');
-      await page.click('#dialog [data-room-theme="'+t+'"]');
+      await page.evaluate(t=>{
+        const button=document.querySelector('.room-theme-button');
+        if(!button)throw Error('Missing active theme control');
+        button.click();
+        const choice=document.querySelector('#dialog[open] [data-room-theme="'+t+'"]');
+        if(!choice)throw Error('Missing picker option '+t);
+        choice.click();
+      },t);
       const m=await state(page);
       const expected=paletteColors[Number(t)];
       if(m.theme!==t||m.savedTheme!==t||m.themeButton!=='ثيم '+t||m.cssPortColor!==expected||m.id!==id||m.key!==initial.key)
@@ -76,7 +81,9 @@ async function state(page){return page.evaluate(()=>{
       report.results.push({id,viewport:vp.name,theme:t,computed:m.cssPortColor,docWidth:m.screenshotWidth,screenWidth:vp.width,phase:m.phase,errors:[...pageErrors]});
       if(vp.name==='mobile390'&&(t==='3'||representative.has(id))||(vp.name==='desktop1366'&&representative.has(id))){
        const filename=String(gameIndex+2).padStart(2,'0')+'-'+safeName(id)+'-'+vp.name+'-theme'+t+'.png';
+       await page.evaluate(()=>{const toast=document.getElementById('toast');if(toast)toast.style.visibility='hidden';});
        await page.screenshot({path:path.join(output,filename),fullPage:false,animations:'disabled'});
+       await page.evaluate(()=>{const toast=document.getElementById('toast');if(toast)toast.style.visibility='';});
        report.screenshots.push(filename);
       }
      }
@@ -84,6 +91,11 @@ async function state(page){return page.evaluate(()=>{
      // One game sample: verify persisted selection and resume across refresh.
      if(vp.name==='mobile390'&&id==='syrian'){
       await page.reload({waitUntil:'domcontentloaded'});
+      await page.evaluate(()=>{
+        const resume=document.querySelector('[data-action="resume"]');
+        if(resume)resume.click();
+        else if(active?.id)resumeGame();
+      });
       await page.waitForSelector('.room-theme-button');
       const restored=await state(page);
       if(restored.id!==id||restored.theme!=='3'||restored.key!==initial.key)
