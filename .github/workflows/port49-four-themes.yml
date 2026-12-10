@@ -1,0 +1,29 @@
+name: Port49 four themes — Theme3 default real Chrome QA
+on:
+  push:
+    branches:
+      - feature/port49-four-themes-theme3-default-20261210
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  theme-port-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 27
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chrome automation library
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Serve isolated preview
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/port49-http.log 2>&1 &
+      - name: Audit all 49 games across four themes and four screens
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-theme-default.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: port49-four-themes-qa
+          path: test-output/port49
+          retention-days: 14
