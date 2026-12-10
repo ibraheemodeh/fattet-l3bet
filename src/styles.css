@@ -5197,12 +5197,7 @@ body[data-page="game"] .approved-turn-arc{
  stroke-linecap:round;
  stroke-dasharray:100;
 }
-/* Legacy name animation is excluded completely from Tarneeb.
-   All other games keep their previously effective 30-second duration. */
-body[data-page="game"]:not([data-active-game="tarneeb"]) .approved-turn-arc{
- animation:approved-turn-drain 30s linear forwards;
-}
-@keyframes approved-turn-drain{to{stroke-dashoffset:100}}
+/* Every turn-ring uses one 30s game clock; CSS has no independent countdown. */
 @media(max-width:650px){
  body[data-page="game"] .table-area.mobile-premium-table.has-approved-score{
   padding-top:315px!important;
@@ -5968,18 +5963,9 @@ body[data-page="game"][data-active-game="tarneeb"] .last-trick-layout-4>.last-tr
 }
 
 
-/* Owner 2026-12-09 Tarneeb only: start the name perimeter glow immediately
-   at 30 seconds. The earlier JS 1s/100ms ticker could be throttled in an
-   embedded viewer, leaving a static ring until the timer reached ~20.
-   CSS owns the FULL ring animation; --tarneeb-ring-ms is initialized at
-   render using the live remaining 30s (also correct after resume). */
-@keyframes tarneeb-name-glow-full-30s{
- to{stroke-dashoffset:100}
-}
-body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
- animation:tarneeb-name-glow-full-30s var(--tarneeb-ring-ms,30000ms) linear forwards!important;
+/* Owner 2026-12-10: one authoritative 30-second turn clock for every game. */
+body[data-page="game"] .approved-turn-arc{
+ animation:none!important;
  transition:none!important;
-}
-body[data-page="game"][data-active-game="tarneeb"] .paused-surface .approved-turn-arc{
- animation-play-state:paused!important;
+ stroke-dasharray:100;
 }

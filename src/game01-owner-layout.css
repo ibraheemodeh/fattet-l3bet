@@ -55,12 +55,7 @@ body[data-page="game"][data-active-game="tarneeb"] .mobile-premium-table~.hand>.
   margin-left:0!important;scroll-snap-align:start;
  }
 }
-/* The full perimeter MUST visibly drain 0->100 for the entire 30s.
-   The existing CSS-time based animation is correct (measured at 1,5,10,20,29s);
-   make the change visible from second one instead of relying on faint green. */
-@keyframes game01-owner-full-30s-perimeter{
- to{stroke-dashoffset:100}
-}
+/* Tarneeb's perimeter stays vivid; elapsed time is painted only by the shared clock. */
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-track{
  stroke:rgba(5,23,20,.78)!important;
  stroke-width:5.5!important;
@@ -70,7 +65,6 @@ body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  stroke-width:5.5!important;
  stroke-linecap:round;
  stroke-dasharray:100;
- animation:game01-owner-full-30s-perimeter var(--tarneeb-ring-ms,30000ms) linear forwards!important;
  transition:none!important;
 }
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-ring{
