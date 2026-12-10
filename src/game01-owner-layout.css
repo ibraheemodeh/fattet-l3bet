@@ -1966,3 +1966,25 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[dat
   bottom:-75px!important;
  }
 }
+
+
+/* CHG-20261210-GAME01-PHOTO-FIDELITY-V4: final visual review fixes.
+ * The title badge stays ABOVE (not on) the approved results panel.
+ * On narrow screens, the turn notice is redundant with the table-center
+ * phase status and may not obscure the previous-trick panel. */
+@media(min-width:651px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface::before{
+  position:fixed!important;
+  top:11px!important;left:9px!important;right:auto!important;
+  padding:8px 12px!important;
+  font-size:17px!important;
+  z-index:90!important;
+  box-sizing:border-box!important;
+  max-width:134px!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .session-status{
+  display:none!important;
+ }
+}
