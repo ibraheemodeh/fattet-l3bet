@@ -19,6 +19,7 @@ def main():
    render();
   },
   setTheme:(t)=>{data.profile.roomTheme=t;render()},
+  hide:()=>{delete active.state.lastTrick;delete active.state.lastTrickWinner;render()},
   reveal:()=>{
    active.state.lastTrick=[
     {p:0,card:{id:'S14',s:'S',r:14}},
@@ -75,7 +76,7 @@ def main():
      page.goto(base+'/'+fixture.name,wait_until='domcontentloaded')
      page.evaluate('() => window.__scoreTrickQA.start()')
      for theme in ['1','2','3','4']:
-      page.evaluate('(t) => window.__scoreTrickQA.setTheme(t)',theme)
+      page.evaluate('(t) => {window.__scoreTrickQA.hide();window.__scoreTrickQA.setTheme(t)}',theme)
       before=page.evaluate('() => window.__scoreTrickQA.sample()')
       assert before['theme']==theme,before
       assert before['scoreRows']==[['نحن','24'],['هم','15']],before
