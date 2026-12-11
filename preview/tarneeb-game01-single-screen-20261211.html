@@ -15594,5 +15594,16 @@ if(!approvalGame){start('tarneeb');}
    content:"⇅";display:inline-block;font-size:22px;font-family:Tahoma,Arial,sans-serif;
  }
 }
+
+/* All four themes: the top player's decorative 13-card fan used to cover
+   the trump heading and white suit buttons. Put the whole chooser below the
+   fan, above the lower hand; preserve four visible full-size controls. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .felt-table .table-center:has(.suit-options)>.center-panel{
+   position:relative!important;
+   transform:translateY(67px)!important;
+   top:0!important;
+ }
+}
 </style>
 </body></html>
