@@ -53,6 +53,10 @@ const measurement=await pg.evaluate(()=>{
  const blockedBidButtons=bidButtons.filter(btn=>{
    const r=btn.getBoundingClientRect();
    if(!r.width||!r.height)return false;
+   const centerY=r.y+r.height/2;
+   // A button below the current fold is reachable by normal page scrolling;
+   // it is not blocked by an overlay.
+   if(centerY<0||centerY>=innerHeight)return false;
    const at=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
    return !at||!btn.contains(at);
  }).map(btn=>({text:btn.textContent?.trim(),rect:rect(btn)}));
@@ -148,6 +152,24 @@ playerRects:measurement.playerRects,nameRects:measurement.nameRects,
  warnings,missing,errors};
 all.push(result);
 await pg.screenshot({path:path.join(out,vp.name+'-theme'+theme+'.png'),fullPage:true,animations:'disabled'});
+if(vp.name==='390x844'&&(theme==='1'||theme==='3')){
+ const before=await pg.$eval('.approved-turn-arc',e=>parseFloat(e.style.strokeDashoffset));
+ await new Promise(done=>setTimeout(done,1200));
+ const after=await pg.$eval('.approved-turn-arc',e=>parseFloat(e.style.strokeDashoffset));
+ result.ringProgress={before,after,progress:after-before};
+ if(!(after>before&&after-before<10))
+  result.failures.push('30-second clock ring not decreasing visibly from start');
+}
+if(vp.name==='320x740'&&(theme==='1'||theme==='3')){
+ const wanted=theme==='1'?13:8;
+ try {
+  await pg.click('[data-bid="'+wanted+'"]',{timeout:6000});
+  const bidResult=await pg.evaluate(()=>({bid:active.state.bid,phase:active.state.phase,scores:[...active.state.scores]}));
+  result.bidClick={wanted,...bidResult};
+  if(bidResult.bid!==wanted||bidResult.scores.join(',')!=='12,7')
+   result.failures.push('physical click on bid '+wanted+' did not update state without mutating score');
+ }catch(e){result.failures.push('physical bid click failed: '+String(e).slice(0,140));}
+}
 console.log('MOBILE_CASE '+JSON.stringify(result));
 if((vp.name==='390x844'&&(theme==='3'||theme==='1'))||(vp.name==='320x740'&&theme==='3')){
  const sample=await pg.screenshot({type:'jpeg',quality:48,fullPage:false});
