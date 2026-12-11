@@ -7341,15 +7341,19 @@ body[data-page="game"][data-active-game="tarneeb"]
 }
 
 /* CHG-20261210-GAME01-EXACT-SYNCED-30S-NAME-RING
- * The 30-second clock's JS remainingMs now drives the ring's actual
- * SVG stroke-dashoffset every 50ms, including the first frame.
- * Disable previous competing CSS keyframes ONLY in Tarneeb.
- * Other games' clocks, turn behavior, game rules, seats and score stay as-is.
+ * The 30-second clock's JS remainingMs drives the ring from 30 to 0.
+ * Tarneeb only: vector-effect:non-scaling-stroke was breaking the SVG
+ * pathLength=100 calibration for the 100-unit dash/offset: it showed
+ * only a partial perimeter instead of shrinking evenly over 30 seconds.
+ * The SVG arc now uses its normalized path length. Its visual stroke is
+ * sized to match the original ring as closely as possible.
  */
 body[data-page="game"][data-active-game="tarneeb"] .approved-turn-arc{
  animation:none!important;
  transition:none!important;
  stroke-dasharray:100!important;
+ vector-effect:none!important;
+ stroke-width:3.5!important;
 }
 </style>
 <style id="game01-photo-themes-3-4-20261210">
@@ -8202,8 +8206,534 @@ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[dat
 #dialog .tarneeb-start .saved-match-warning{border:1px solid #e1c68e;background:#fff4dc;border-radius:10px;color:#684f23;font-size:12px;line-height:1.8;padding:9px 12px;margin:0 0 14px}
 @media(max-width:430px){#dialog .tarneeb-target-choices{gap:6px}#dialog .tarneeb-target-choice{font-size:16px;min-height:56px}#dialog .tarneeb-start .dialog-actions{flex-direction:column}#dialog .tarneeb-start .dialog-actions>button{width:100%}}
 </style>
+<style id="tarneeb-trick-outcome-20261210">
+/* Game 01 only: color the existing trick badges, never move or resize them. */
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter[data-tarneeb-trick-color="green"]{
+ background:#12633f!important;
+ border-color:#79e5a4!important;
+ color:#fff!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter[data-tarneeb-trick-color="red"]{
+ background:#9b2531!important;
+ border-color:#ff9aa0!important;
+ color:#fff!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .felt-table > .player > .player-counter[data-tarneeb-trick-color] :is(small,strong){
+ color:inherit!important;
+}
+</style>
+
+<style id="owner-approved-tarneeb-compact-last-trick-four-themes-20261210">
+/* Owner approval, 10 Dec 2026 — compact authentic four-seat last-trick tile.
+   Tarneeb only; 4 themes; desktop and mobile. CSS-only, no game/seat/
+   clock/score/trick-data changes. Preserve four true cards and seat identity. */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.last-trick-panel,
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+ position:absolute!important;
+ box-sizing:border-box!important;
+ top:10px!important;
+ right:clamp(9px,2.4vw,26px)!important;
+ left:auto!important;
+ bottom:auto!important;
+ margin:0!important;
+ width:174px!important;
+ max-width:calc(50% - 15px)!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ padding:6px!important;
+ border:1.5px solid #d8b879!important;
+ border-radius:13px!important;
+ background:linear-gradient(155deg,#14382e,#0b251f)!important;
+ color:#f6e8c6!important;
+ box-shadow:inset 0 0 0 1px #f2d9a026,0 3px 9px #08090665!important;
+ overflow:visible!important;
+ transform:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="1"] .table-area.mobile-premium-table>:is(.last-trick-panel,.trix-empty-last-trick){
+ background:linear-gradient(155deg,#1b4a3a,#0c2924)!important;
+ border-color:#bfc7a6!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>:is(.last-trick-panel,.trix-empty-last-trick){
+ background:linear-gradient(155deg,#562d44,#271525)!important;
+ border-color:#ddb87e!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="3"] .table-area.mobile-premium-table>:is(.last-trick-panel,.trix-empty-last-trick){
+ background:linear-gradient(155deg,#124a36,#092c24)!important;
+ border-color:#efc881!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="4"] .table-area.mobile-premium-table>:is(.last-trick-panel,.trix-empty-last-trick){
+ background:linear-gradient(155deg,#144879,#081f42)!important;
+ border-color:#e9c17b!important;
+}
+/* The approved small tile has no heading; winner is indicated by the real
+   winning card glow. Retain all player labels and semantic DOM content. */
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-title{
+ display:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ grid-template-rows:repeat(3,54px)!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ height:162px!important;
+ min-height:162px!important;
+ max-height:162px!important;
+ gap:0!important;
+ margin:0!important;
+ padding:0!important;
+ direction:ltr!important;
+ align-items:center!important;
+ justify-items:center!important;
+ overflow:visible!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play{
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ max-width:53px!important;
+ min-width:0!important;
+ height:54px!important;
+ min-height:54px!important;
+ max-height:54px!important;
+ padding:0!important;
+ margin:0!important;
+ gap:1px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card{
+ box-sizing:border-box!important;
+ display:block!important;
+ position:relative!important;
+ width:34px!important;
+ min-width:34px!important;
+ max-width:34px!important;
+ height:42px!important;
+ min-height:42px!important;
+ max-height:42px!important;
+ flex:0 0 42px!important;
+ margin:0!important;
+ padding:0!important;
+ border-radius:4px!important;
+ transform:none!important;
+ overflow:hidden!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>.card-corner{
+ top:2px!important;
+ left:2px!important;
+ font-size:10px!important;
+ line-height:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>.card-corner i{
+ font-size:8px!important;
+ margin-top:1px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>b.clean-card-center{
+ font-size:19px!important;
+ inset:25% 3% 3%!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>small{
+ display:block!important;
+ box-sizing:border-box!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-height:0!important;
+ height:10px!important;
+ padding:0!important;
+ margin:0!important;
+ font:700 8px/10px Tahoma,"Segoe UI",sans-serif!important;
+ text-align:center!important;
+ white-space:nowrap!important;
+ overflow:hidden!important;
+ text-overflow:ellipsis!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play.last-trick-winning-seat>.playing-card.clean-deck-card{
+ border:1.5px solid #ffe6a1!important;
+ box-shadow:0 0 0 1px #b78837,0 0 6px #f3d48f91!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:174px!important;
+ min-height:165px!important;
+ gap:4px!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick>strong{
+ display:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .trix-empty-last-trick .tarneeb-last-trick-pending{
+ font-size:25px!important;
+ line-height:1!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>:is(.last-trick-panel,.trix-empty-last-trick){
+  top:8px!important;
+  right:7px!important;
+  left:auto!important;
+  width:152px!important;
+  max-width:calc(50% - 9px)!important;
+  padding:5px 4px!important;
+  border-radius:11px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,47px)!important;
+  height:141px!important;
+  min-height:141px!important;
+  max-height:141px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play{
+  width:100%!important;
+  min-height:47px!important;
+  max-height:47px!important;
+  height:47px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card{
+  width:30px!important;
+  min-width:30px!important;
+  max-width:30px!important;
+  height:36px!important;
+  min-height:36px!important;
+  max-height:36px!important;
+  flex:0 0 36px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>.card-corner{font-size:9px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>.card-corner i{font-size:7px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>b.clean-card-center{font-size:17px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>small{
+  height:9px!important;font-size:8px!important;line-height:9px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  width:152px!important;
+  max-width:calc(50% - 9px)!important;
+  min-height:153px!important;
+ }
+ /* Photo themes anchor the panel in the existing top strip, above all seats. */
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table.has-approved-score>:is(.last-trick-panel,.trix-empty-last-trick){
+  top:-217px!important;
+  right:0!important;
+  left:auto!important;
+  width:152px!important;
+  max-width:44%!important;
+  min-height:0!important;
+  max-height:none!important;
+  height:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  min-height:153px!important;
+ }
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>:is(.last-trick-panel,.trix-empty-last-trick){
+  width:134px!important;
+  max-width:calc(50% - 7px)!important;
+  padding:4px 3px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4{
+  grid-template-rows:repeat(3,43px)!important;
+  height:117px!important;min-height:117px!important;max-height:117px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play{
+  height:43px!important;min-height:43px!important;max-height:43px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card{
+  width:26px!important;min-width:26px!important;max-width:26px!important;
+  height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>.playing-card.clean-deck-card>b.clean-card-center{
+  font-size:14px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.trix-empty-last-trick{
+  width:134px!important;min-height:138px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table.has-approved-score>:is(.last-trick-panel,.trix-empty-last-trick){
+  width:134px!important;
+ }
+}
+</style>
+
+
+<style id="owner-approved-game01-crossless-four-seats-preview-20261211">
+
+/* GAME01 OWNER REVIEW — new scoreboard layout only, not part of original lock.
+   All selectors are restricted to Game01 + the new unique panel class.
+   No cross-shaped border, connectors, circles, divider lines, or badges. */
+body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.owner-game01-seat-score-layout{
+ position:absolute!important;
+ top:10px!important;
+ left:clamp(10px,2.4vw,28px)!important;
+ right:auto!important;
+ bottom:auto!important;
+ box-sizing:border-box!important;
+ width:214px!important;
+ min-width:0!important;
+ max-width:calc(50% - 15px)!important;
+ height:auto!important;
+ min-height:0!important;
+ max-height:none!important;
+ margin:0!important;
+ padding:8px 9px!important;
+ border:1.5px solid #d9b675!important;
+ border-radius:12px!important;
+ color:#fff9ed!important;
+ background:linear-gradient(160deg,rgba(7,35,24,.97),rgba(5,25,20,.97))!important;
+ box-shadow:0 3px 10px rgba(0,0,0,.25)!important;
+ overflow:hidden!important;
+ direction:ltr!important;
+ z-index:12!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-game01-seat-score-layout>.owner-game01-seat-score-grid{
+ box-sizing:border-box!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(42px,.78fr) minmax(0,1fr)!important;
+ grid-template-rows:repeat(3,39px)!important;
+ gap:1px!important;
+ align-items:center!important;
+ justify-items:center!important;
+ width:100%!important;
+ height:auto!important;
+ min-height:0!important;
+ margin:0!important;
+ padding:0!important;
+ direction:ltr!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-score{
+ display:flex!important;
+ box-sizing:border-box!important;
+ flex-direction:column!important;
+ justify-content:center!important;
+ align-items:center!important;
+ align-self:stretch!important;
+ min-width:0!important;
+ width:100%!important;
+ padding:0!important;
+ margin:0!important;
+ gap:1px!important;
+ background:transparent!important;
+ border:0!important;
+ outline:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ text-align:center!important;
+ direction:rtl!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-top{grid-column:2!important;grid-row:1!important}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-left{grid-column:1!important;grid-row:2!important}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-right{grid-column:3!important;grid-row:2!important}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-bottom{grid-column:2!important;grid-row:3!important}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-name{
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ color:#d8ded4!important;
+ font:700 10px/1.05 Tahoma,"Segoe UI",sans-serif!important;
+ white-space:nowrap!important;
+ text-align:center!important;
+ text-overflow:ellipsis!important;
+ overflow:hidden!important;
+ direction:rtl!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-total{
+ display:block!important;
+ min-width:0!important;
+ color:#ffffff!important;
+ font:900 19px/1.0 Tahoma,"Segoe UI",sans-serif!important;
+ font-variant-numeric:tabular-nums!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-winning-target{
+ grid-column:2!important;grid-row:2!important;
+ place-self:center!important;
+ display:block!important;
+ padding:0!important;
+ margin:0!important;
+ border:0!important;
+ outline:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:#f8cc7a!important;
+ box-shadow:none!important;
+ font:900 27px/1 Tahoma,"Segoe UI",sans-serif!important;
+ font-variant-numeric:tabular-nums!important;
+ text-align:center!important;
+ text-shadow:none!important;
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.owner-game01-seat-score-layout{
+  top:8px!important;left:7px!important;right:auto!important;
+  width:calc(50% - 11px)!important;max-width:none!important;
+  padding:5px 5px!important;
+  border-radius:10px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-game01-seat-score-layout>.owner-game01-seat-score-grid{
+  grid-template-columns:minmax(0,1fr) minmax(30px,.78fr) minmax(0,1fr)!important;
+  grid-template-rows:repeat(3,33px)!important;
+  gap:0!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-name{font-size:8px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-total{font-size:15px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-winning-target{font-size:22px!important}
+}
+@media(max-width:360px){
+ body[data-page="game"][data-active-game="tarneeb"] .approved-six-score-panel.owner-game01-seat-score-layout>.owner-game01-seat-score-grid{grid-template-rows:repeat(3,30px)!important}
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-name{font-size:7px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-seat-total{font-size:14px!important}
+ body[data-page="game"][data-active-game="tarneeb"] .owner-game01-seat-score-layout .owner-game01-winning-target{font-size:19px!important}
+}
+</style>
+
+<style id="game01-mobile-gameplay-clearance-qa-20261211">
+/* Isolated MOBILE review patch. Theme 3/4 use a raised last-trick panel;
+   align scoreboard to that top row so it cannot obscure bidding controls.
+   Leave Theme1/2, last trick, SVG clock, cards, 50 games and all rules intact. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .table-area.mobile-premium-table.has-approved-score>.approved-six-score-panel.owner-game01-seat-score-layout{
+  top:-217px!important;
+ }
+}
+</style>
 </head>
 <body><div id="app"></div><div id="toast" role="status" aria-live="polite"></div><dialog id="dialog"></dialog>
+
+<style id="tarneeb-theme12-qa-fix-20261210">
+/* Targeted review of Game 01 themes 1 and 2 only, 2026-12-10.
+ * Preserve all game rules, approved seat geometry, turn timing and all other themes.
+ * Theme 2's original burgundy palette loses in the cascade to later common Trix
+ * selectors of equal/higher specificity. Reapply exactly the previously chosen paint.
+ */
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table{
+  border-color:#c59a60!important;
+  background:
+    radial-gradient(ellipse at 50% 44%,transparent 0 34%,#edc9911a 34.5% 35.2%,transparent 36%),
+    repeating-linear-gradient(41deg,#ffe3bc07 0 1px,transparent 1px 8px),
+    radial-gradient(ellipse at 50% 35%,#823c52 0%,#581b37 56%,#270e23 100%)!important;
+  box-shadow:inset 0 0 0 2px #f6ddaa,inset 0 0 0 7px #67412c,inset 0 0 75px #160711aa,0 5px 0 #785038,0 14px 25px #0006!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table>.player{
+  background:linear-gradient(160deg,#533042,#251622)!important;
+  border-color:#e1bd80!important;
+}
+body[data-page="game"][data-active-game="tarneeb"][data-room-theme="2"] .table-area.mobile-premium-table>.felt-table>.player>.avatar{
+  background:radial-gradient(circle at 30% 25%,#ffe2ab,#bc8958 60%,#6e3d35)!important;
+  border-color:#ebcc99!important;
+  color:#382222!important;
+}
+/* The current player's perimeter remains distinct in either approved palette. */
+body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player.current{
+  border-color:#ffe29b!important;
+  box-shadow:0 0 0 2px #ffe29b9e,0 0 19px #eac17472,inset 0 1px #fff4,0 6px 18px #0005!important;
+}
+@media(max-width:650px){
+  /* Small phone nameplates need a readable 10px floor; no geometry movement. */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player>.player-details>b{
+    font-size:10px!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media(max-width:360px){
+  /* Each three-row last-trick grid has a 43px row. 3 x 43 = 129, not 117.
+   * Keep actual four cards (26x32px) and their original positions unchanged.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .last-trick-panel .last-trick-cards.last-trick-layout-4{
+    grid-template-rows:repeat(3,43px)!important;
+    height:129px!important;
+    min-height:129px!important;
+    max-height:129px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .last-trick-panel .last-trick-cards.last-trick-layout-4>.last-trick-play>small{
+    height:10px!important;
+    font-size:9px!important;
+    line-height:10px!important;
+  }
+}
+
+@media(max-width:360px){
+  /* At 320px the top seat's hand-count badge squeezed the partner's name
+   * into a vertical stack, which pushed the 13 back cards into the bidding UI.
+   * Move only the hand-count badge beside its own seat. Do not alter seat or
+   * real-card coordinates at other widths.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2{
+    min-width:125px!important;
+    padding:5px 7px!important;
+    gap:4px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.card-seat-hand-count{
+    position:absolute!important;
+    top:7px!important;
+    right:calc(100% + 5px)!important;
+    bottom:auto!important;
+    left:auto!important;
+    margin:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details{
+    min-width:56px!important;
+    flex-shrink:0!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-area.mobile-premium-table>.felt-table>.player-2>.player-details>b{
+    white-space:nowrap!important;
+    overflow-wrap:normal!important;
+  }
+}
+
+@media(max-width:650px){
+  /* Keep the actual bidding buttons and pass control at their approved
+   * positions.  The auction heading/log were visually buried beneath the
+   * top player's real card-back fan.  Place only those non-interactive status
+   * lines in the empty strip above the table, clear of all four seat labels.
+   * The padding replaces their original in-flow height.
+   */
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow){
+    padding-top:48px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>.eyebrow{
+    position:absolute!important;
+    top:-140px!important;
+    left:0!important;
+    right:0!important;
+    margin:0!important;
+    z-index:5!important;
+    text-align:center!important;
+    font-size:11px!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>h2{
+    position:absolute!important;
+    top:-118px!important;
+    left:0!important;
+    right:0!important;
+    z-index:5!important;
+    margin:0!important;
+    color:#f7e8c9!important;
+    font-size:14px!important;
+    text-align:center!important;
+    line-height:1.5!important;
+    text-shadow:0 1px 2px #000b!important;
+  }
+  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) .table-center>.center-panel:has(>.eyebrow)>.tarneeb-auction-log{
+    position:absolute!important;
+    top:-88px!important;
+    left:6px!important;
+    right:6px!important;
+    width:auto!important;
+    max-height:34px!important;
+    margin:0!important;
+    overflow-y:auto!important;
+    z-index:5!important;
+    border:1px solid #b6a37466!important;
+    border-radius:7px!important;
+    background:#182a26e8!important;
+    color:#f9eed7!important;
+  }
+}
+</style>
+
 <script>
 /* SOURCE src/engines/cards.js */
 (function(root) {
@@ -10306,7 +10836,7 @@ const readyRules={
  '400':'الكبة طرنيب دائمًا. كل لاعب يطلب من ٢ إلى ١٣. الحد الأدنى الشخصي ٣ عند رصيد ٣٠، و٤ عند ٤٠، و٥ عند ٥٠؛ والحد الأدنى لمجموع الطلبات ١١ ثم ١٢ أو ١٣ أو ١٤ بحسب أعلى رصيد. دون الحد تعاد القسمة. قيمة طلب ٢–٤ كما هي؛ ٥–٨ مضاعفة؛ ٩ تساوي ٢٧؛ و١٠–١٣ تساوي ٤٠. عند رصيد ٣٠ فأكثر تصبح قيمة ٥ و٦ كما هي. تحقق طلبك لتكسب قيمته وإلا تخصم. الفوز: ٤١ لأحد الشريكين والآخر فوق الصفر؛ تحقق الفريقين معًا تعادل.',
  basra:'أنت والكمبيوتر، أربع أوراق لكل لاعب. طابق الرتبة أو مجموع الأرقام؛ الآس ١، والبنت والملك يؤخذان بمثلهما فقط. الولد و٧ الديناري يجمعان الطاولة. تؤخذ تلقائيًا أكبر مجموعة قانونية، وتظهر قبل التأكيد. إفراغ الطاولة باصرة +١٠ باستثناء الولد؛ ٧ الديناري يحتسب باصرة إن كان مجموع الأرقام ١٠ أو أقل. آخر آخذ يأخذ الباقي دون باصرة. الأغلبية ٣٠، وكل آس وولد ١، و٢ السنك ٢، و١٠ الديناري ٣. تعادل ٢٦–٢٦ يؤجل مكافأة الأغلبية فقط. أول رصيد منفرد عند ١٢١ يفوز.',
  spider:'العنكبوت بنوع واحد: ١٠ أعمدة و١٠٤ أوراق. انقل ورقة مكشوفة أو سلسلة متتابعة هابطة إلى ورقة أعلى بواحد، أو إلى عمود فارغ. الآس أدنى رتبة. السلسلة الكاملة من K إلى A تزال تلقائيًا؛ أكمل ثماني سلاسل للفوز. لديك خمسة توزيعات، ورقة لكل عمود؛ لا توزيع مع عمود فارغ. التراجع متاح دون حد ثابت لعدد الحركات، مع مراعاة مساحة الحفظ المحلية. يوجد تحدي تدريب محلي اختياري مدته عشر دقائق مع عداد وختام مبكر، ولا يمثل منافسة جواكر الرسمية أو احتساب نقاطها. التوزيعات عشوائية ولا نضمن قابلية كل توزيع للحل.',
- tarneeb:'فريقك أنت وليان. اختر عدد اللمات مباشرة من ٧ إلى ١٣، والطلب ١٣ هو الكبّوت. إذا مررت (باس)، تخرج من مزايدة هذه الجولة. صاحب أعلى طلب يختار الطرنيب ويبدأ. يمكنك الضغط على «قرعة الموزّع» لاختيار الموزّع الأول عشوائيًا قبل البدء، وإذا قال الجميع باس تُعاد التوزيعة تلقائيًا. اتبع نوع الورقة إن توفر. أعلى طرنيب يفوز وإلا أعلى ورقة من النوع المطلوب. النجاح يمنح عدد اللمات، والفشل يخصم الطلب ويمنح الخصم لماته. إذا جمع لاعب واحد اللمّات الـ١٣ بنفسه يحصل فريقه على ٢٦ نقطة، وإذا تقاسم الشريكان اللمّات الـ١٣ يحصل فريقهما على ١٦ نقطة، سواء كان الطلب ١٣ أو أقل. فشل طلب ١٣ يخصم ١٣ نقطة من فريق صاحب الطلب. الفوز عند ٣١ أو ٤١ أو ٦١ نقطة حسب إعداد المباراة.',
+ tarneeb:'فريقك أنت وليان. اختر عدد اللمات مباشرة من ٧ إلى ١٣، والطلب ١٣ هو الكبّوت. إذا مررت (باس)، تخرج من مزايدة هذه الجولة. صاحب أعلى طلب يختار الطرنيب ويبدأ. يتم اختيار الموزّع الأول عشوائيًا عند بدء المباراة، وإذا قال الجميع باس تُعاد التوزيعة تلقائيًا. اتبع نوع الورقة إن توفر. أعلى طرنيب يفوز وإلا أعلى ورقة من النوع المطلوب. النجاح يمنح عدد اللمات، والفشل يخصم الطلب ويمنح الخصم لماته. إذا جمع لاعب واحد اللمّات الـ١٣ بنفسه يحصل فريقه على ٢٦ نقطة، وإذا تقاسم الشريكان اللمّات الـ١٣ يحصل فريقهما على ١٦ نقطة، سواء كان الطلب ١٣ أو أقل. فشل طلب ١٣ يخصم ١٣ نقطة من فريق صاحب الطلب. الفوز عند ٣١ أو ٤١ أو ٦١ نقطة حسب إعداد المباراة.',
  trix:'أربع ممالك، وخمس طلبات لكل مملكة؛ في الكمبلكس طلبتان فقط. صاحب المملكة يختار الترتيب. شيخ الكبة −٧٥، كل بنت −٢٥، كل ديناري −١٠، كل لطش −١٥. الكمبلكس يجمع الأربع. يمكنك تدبيل الملك والبنات قبل اللعب. طلبة التركس تركيب من J حتى 2 وA؛ ترتيب النهاية يمنح ٢٠٠، ١٥٠، ١٠٠، ٥٠. أعلى مجموع يفوز. في الشراكة تجمع نقاطك ونقاط ليان.',
  domino:'سبعة أحجار لكل لاعب. يبدأ صاحب أعلى دبل به في أول جولة، ثم الفائز بالجولة السابقة. طابق أحد طرفي السلسلة. في اللعب الثنائي اسحب حتى تملك حجرًا صالحًا؛ في الشراكة مرر إن لم تستطع. نهاية اليد تكسبك نقاط أحجار الخصوم. عند الانغلاق يحسم أقل رصيد أحجار الجولة؛ التعادل بلا نقاط. الفوز عند ١٠٠. الشراكة هنا بقاعدة جمع أحجار الفريق المنافس.',
  sevens:'سبعة الديمن: أربعة لاعبين بشراكة المتقابلين و٣٢ ورقة من ٧ إلى الآس، ثماني ورقات لكل لاعب. تبدأ الجولة بمزايدة دبل/ثري، ثم يلعب حامل ٧ الديناري أولًا. رتّب تصاعديًا حتى الآس، واللعب إلزامي إن توفر؛ وإلا أعلن «جلى». أعلن «باقي ورقة» عند لعب الورقة قبل الأخيرة. يحتسب لفريق الفائز ما بيد الخصمين فقط: الآس ٢٠، الولد والبنت والشايب ١٠، والبقية صفر. إنهاء الجولة بورقة ٧ يمنح ٢٠٠ إضافية، ثم تطبّق المضاعفة. أول فريق يبلغ ٥٠٠ نقطة يفوز.',
@@ -13691,7 +14221,7 @@ class Chess {
 ;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=globalThis.Cards, ENGINES={tarneeb:Tarneeb,trix:Trix,domino:Domino,sevens:Sevens,oldmaid:Oldmaid,mines:Mines,snakes:Snakes,solitaire:Solitaire,individual:Individual,basra:Basra,spider:Spider,penalties:Penalties,auction:Auction,baloot:Baloot,rummy:Rummy,concan:Concan,oono:Oono,tonj:Tonj,deal:PropertyDeal,dama:Dama,backgammon:Backgammon,race:Race,ronda:Ronda};
-const KEY='fattet-l3bet-v1', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'1',cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
+const KEY='fattet-l3bet-v1', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'3',cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
 let data=defaultData(),storageOK=true;
 function restoreData(raw){
  if(raw?.version!==1||typeof raw!=='object'||Array.isArray(raw))throw Error('ملف النسخة الاحتياطية غير متوافق');
@@ -13699,7 +14229,7 @@ function restoreData(raw){
  p.name=typeof p.name==='string'&&p.name.trim()?p.name.trim().slice(0,24):fallback.profile.name;
  p.speed=[350,850,1400].includes(Number(p.speed))?Number(p.speed):850;
  p.theme=['emerald','midnight','royal'].includes(p.theme)?p.theme:'emerald';
- p.roomTheme=['1','2','3','4'].includes(p.roomTheme)?p.roomTheme:'1';
+ p.roomTheme=['1','2','3','4'].includes(p.roomTheme)?p.roomTheme:'3';
  p.cardStyle='clean'; // Migrate stored/backed-up obsolete card designs to the approved single design.
  p.handOrder=['suit','rank'].includes(p.handOrder)?p.handOrder:'suit';
  p.sound=typeof p.sound==='boolean'?p.sound:true;
@@ -13809,6 +14339,12 @@ function pageFromHash(){
  return id==='game'?(data.active?'game':'home'):webPages.some(([name])=>name===id)?id:'home';
 }
 let page=pageFromHash(),filter='ready',query='',recordFilter='all',active=data.active,selection=null,hint=null,timer=null,turnTimer=null,turnTicker=null,turnVisualFrame=null,chess=null,flagMode=false,paused=false;
+/* Game01: never interpret a timestamp saved by a previous browser lifetime
+   as elapsed time in this page. Resume from saved remainingMs exactly. */
+if(active?.id==='tarneeb' && active.turnClock &&
+   Number.isFinite(active.turnClock.startedAt)){
+ active.turnClock.startedAt=null;
+}
 function stopTurnVisualFrame(){
  if(turnVisualFrame!==null){globalThis.cancelAnimationFrame?.(turnVisualFrame);turnVisualFrame=null;}
 }
@@ -13829,7 +14365,18 @@ globalThis.addEventListener?.('hashchange',()=>{
  const current=pageFromHash();
  if(page!==current)openWebPage(current,{updateHistory:false});
 });
-function save(){try{data.active=active;localStorage.setItem(KEY,JSON.stringify(data));storageOK=true;}catch{storageOK=false;}}
+function save(){try{
+ data.active=active;
+ // Game01 only: serialize the actual remaining turn time, not a running
+ // startedAt from another page lifetime. Keep in-memory clock running.
+ const storedActive=active?.id==='tarneeb'&&active.turnClock&&
+  Number.isFinite(active.turnClock.startedAt)
+  ?{...active,turnClock:{...active.turnClock,
+     remainingMs:approvedClockRemaining(),startedAt:null}}
+  :active;
+ localStorage.setItem(KEY,JSON.stringify({...data,active:storedActive}));
+ storageOK=true;
+}catch{storageOK=false;}}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function sound(){if(!data.profile.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;sound.ctx??=new AC();const o=sound.ctx.createOscillator(),g=sound.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(500,sound.ctx.currentTime);g.gain.setValueAtTime(.025,sound.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.ctx.currentTime+.07);o.connect(g);g.connect(sound.ctx.destination);o.start();o.stop(sound.ctx.currentTime+.075);}catch{}}
 function dialog(title,body){
@@ -14095,7 +14642,18 @@ function chessClockTick(s){if(s.kind!=='chess'||s.phase!=='play')return false;co
 function chessClockText(milliseconds){const n=Math.max(0,Math.floor(milliseconds/1000));return String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');}
 function chessOfferDraw(s){if(s.kind!=='chess'||s.phase!=='play'||s.turn!==0)throw Error('طلب التعادل متاح في دورك فقط');if(chessClockTick(s))return;s.drawOffers??=[0,0];if(s.drawOffers[0]>=3)throw Error('وصلت للحد الأقصى: ثلاثة طلبات تعادل');s.drawOffers[0]++;const c=getChess();const value={p:1,n:3,b:3,r:5,q:9,k:0};const worth=color=>c.board().flat().filter(x=>x?.color===color).reduce((n,x)=>n+value[x.type],0);const black=worth('b'),white=worth('w');const accepted=black<=white-5&&black+white<=16;if(accepted){s.phase='over';s.draw=true;s.winners=[];s.agreedDraw=true;}else s.lastRejectedDrawOffer=s.drawOffers[0];return s;}
 function chessResign(s){if(s.kind!=='chess'||s.phase!=='play')throw Error('لا يمكن الاستسلام بعد نهاية الشطرنج');if(chessClockTick(s))return;s.phase='over';s.draw=false;s.winners=[1];s.resignedBy=0;return s;}
-function after(){hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true,rulingStatus:'OWNER_RULING_PENDING'}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
+/* Owner 2026-12-10: Tarneeb only, skip the intermediate score screen.
+   Final 31/41/61 victory remains terminal; the visible نحن/هم scoreboard
+   already shows accumulated points. Do not touch scoring, dealing or UI. */
+function advanceTarneebAfterRound(){
+ const s=active?.state;
+ if(active?.id!=='tarneeb'||s?.kind!=='tarneeb'||s.phase!=='roundEnd'||
+    ![31,41,61].includes(s.target)||!Array.isArray(s.scores)||
+    s.scores.some(points=>points>=s.target))return false;
+ Tarneeb.next(s);
+ return true;
+}
+function after(){advanceTarneebAfterRound();hint=null;selection=null;sound();if(active.state.phase==='over'&&!active.recorded){let s=active.state,w=s.winners||[];data.records.push({id:active.id,key:active.key,at:new Date().toISOString(),won:!s.draw&&w.includes(0)&&w.length!==(s.kind==='rummy'?s.hands.length:4),draw:!!s.draw||w.length===(s.kind==='rummy'?s.hands.length:4),...(provisional400(s)?{provisional:true,rulingStatus:'OWNER_RULING_PENDING'}:{}),summary:s.scores?s.scores.join(' / '):''});active.recorded=true;}save();render();}
 function dispatch(fn){try{fn();if(active)active.turnClockStep=(active.turnClockStep||0)+1;after();}catch(e){toast(e.message||'تعذر تنفيذ الحركة');}}
 
 /* Owner approval 2026-12-08 revision 2: 30 s on every game.
@@ -14117,6 +14675,20 @@ function approvedClockSignature(s){
   s.remaining?.length,s.hands?.map(h=>h.length).join(','),
   s.bids?.join(','),s.auction?.length].join('|');
 }
+/* Only Tarneeb uses a monotonic runtime stopwatch; stored durations and
+   wall timestamps remain compatible with older saved matches. */
+let tarneebClockAnchor=null;
+function tarneebClockElapsed(t){
+ const wallElapsed=Math.max(0,Date.now()-t.startedAt);
+ const mono=globalThis.performance?.now?.();
+ if(!Number.isFinite(mono))return wallElapsed;
+ if(!tarneebClockAnchor||tarneebClockAnchor.clock!==t||
+    tarneebClockAnchor.startedAt!==t.startedAt){
+  tarneebClockAnchor={clock:t,startedAt:t.startedAt,elapsed:wallElapsed,mono};
+ }
+ return Math.max(0,tarneebClockAnchor.elapsed+
+  Math.max(0,mono-tarneebClockAnchor.mono));
+}
 function syncApprovedTurnClock(freeze=false){
  if(!approvedClockApplies())return;
  if(freeze){
@@ -14136,22 +14708,36 @@ function syncApprovedTurnClock(freeze=false){
   save();
  }
  const t=active.turnClock;
+ if(active?.id==='tarneeb' &&
+    (!Number.isFinite(t.remainingMs)||t.remainingMs<0||t.remainingMs>APPROVED_TURN_MS)){
+  t.remainingMs=APPROVED_TURN_MS;
+  t.startedAt=null;
+  tarneebClockAnchor=null;
+  save();
+ }
  if(freeze){
   if(Number.isFinite(t.startedAt)){
-   t.remainingMs=Math.max(0,t.remainingMs-Math.max(0,Date.now()-t.startedAt));
+   const elapsed=active?.id==='tarneeb'
+    ?tarneebClockElapsed(t):Math.max(0,Date.now()-t.startedAt);
+   t.remainingMs=Math.max(0,t.remainingMs-elapsed);
    t.startedAt=null;
+   if(active?.id==='tarneeb')tarneebClockAnchor=null;
    save();
   }
  }else if(!Number.isFinite(t.startedAt)){
-  // Runtime start does not itself rewrite the persisted save.
-  // Pagehide/pause store the exact remaining time instead.
+  // The next actual turn always starts with 30s; resume preserves leftovers.
   t.startedAt=Date.now();
+  if(active?.id==='tarneeb')tarneebClockAnchor=null;
  }
 }
 function approvedClockRemaining(){
  const t=active?.turnClock;
- return t?Math.max(0,t.remainingMs-
-  (Number.isFinite(t.startedAt)?Math.max(0,Date.now()-t.startedAt):0)):APPROVED_TURN_MS;
+ if(!t)return APPROVED_TURN_MS;
+ const elapsed=Number.isFinite(t.startedAt)
+  ?(active?.id==='tarneeb'?tarneebClockElapsed(t):Math.max(0,Date.now()-t.startedAt))
+  :0;
+ const remaining=Math.max(0,t.remainingMs-elapsed);
+ return active?.id==='tarneeb'?Math.min(APPROVED_TURN_MS,remaining):remaining;
 }
 function approvedTurnRing(s,p){
  if(!approvedClockApplies(s)||s.turn!==p)return '';
@@ -14231,20 +14817,39 @@ function penaltyTeamScores(s){
 }
 function scores(s){if(s.kind==='penalties'&&s.partner)return penaltyTeamScores(s);if(s.kind==='rummy'&&s.partner&&s.scores.length===4)return `<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`;if(s.kind==='oldmaid'&&s.scores)return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;if(MoreViews.supported.includes(s.kind)&&s.scores)return `<div class="individual-scores">${s.scores.map((n,p)=>`<span>${s.partner&&s.scores.length===2?(p===0?'فريقك':'الفريق الآخر'):esc(name(p))}<b>${n}</b></span>`).join('')}</div>`;if(s.kind==='individual'&&s.variant==='400')return `<div class="game400-team-totals" role="group" aria-label="مجموع نقاط الفريقين">${[0,1].map(team=>`<div class="game400-team-score" data-400-team="${team}" aria-label="${team===0?'فريقك':'الفريق الآخر'}، المجموع ${s.scores[team]+s.scores[team+2]} نقطة"><small>${team===0?'فريقك':'الفريق الآخر'}</small><strong dir="ltr" data-400-team-total="${team}">${s.scores[team]+s.scores[team+2]}</strong><div class="game400-team-members">${[team,team+2].map(p=>`<span>${esc(name(p))}<b dir="ltr" data-400-player-score="${p}">${s.scores[p]}</b></span>`).join('')}</div></div>`).join('')}</div>`;if(s.kind==='individual')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}${p===2?' · شريكك':''}<b>${v}</b>${s.variant==='syrian'?`<small>طلب ${s.bids[p]??'—'} · أخذ ${s.tricks[p]}</small>`:''}</span>`).join('')}</div>`;if(s.kind==='basra')return `<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b><small>${s.captured[p].length} ورقة · ${s.basras[p]} باصرة</small></span>`).join('')}</div>`;if(s.kind==='mines'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${esc(s.scores[0])}</b></span><span>الكمبيوتر<b>${esc(s.scores[1])}</b></span></div>`;if(s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))return `<div class="score-team"><small>نقاطك${s.phase==='over'&&s.variant==='jawaker-timed-practice'?' النهائية':''}</small><b>${s.phase==='over'&&s.variant==='jawaker-timed-practice'?s.totalScore:s.score}</b></div>`;if(s.kind==='solitaire'&&s.variant==='jawaker-duel-local')return `<div class="individual-scores"><span>أنت<b>${s.scores[0]}</b></span><span>الكمبيوتر<b>${s.scores[1]}</b></span></div>`;if(s.kind==='spider')return `<span class="game-mode">${s.completed.length} / 8 سلاسل · ${s.moves} حركة</span>`;if(s.kind==='tarneeb'||s.kind==='domino'||(s.kind==='sevens'&&s.scores))return `<div class="score-team"><small>فريقك${s.kind==='domino'&&!s.partner?' — أنت':''}</small><b>${s.scores[0]}</b></div><span class="score-divider">:</span><div class="score-team"><small>الخصم</small><b>${s.scores[1]}</b></div>`;if(s.kind==='trix')return s.partner?`<div class="score-team"><small>أنت وليان</small><b>${s.scores[0]+s.scores[2]}</b></div><span class="score-divider">:</span><div class="score-team"><small>عمر وسامي</small><b>${s.scores[1]+s.scores[3]}</b></div>`:`<div class="individual-scores">${s.scores.map((v,p)=>`<span>${esc(name(p))}<b>${v}</b></span>`).join('')}</div>`;return `<span class="game-mode">${s.kind==='chess'?'أنت بالأبيض':s.kind==='solitaire'?s.moves+' حركة':s.kind==='mines'?(s.bombs+' ألغام'):'ضد الكمبيوتر'}</span>`;}
 function syrianTrickBadge(s,p){if(s.kind!=='individual'||s.variant!=='syrian')return '';const bid=s.bids?.[p]??null,taken=s.tricks?.[p]??0,met=bid!==null&&taken>=bid;return `<output class="syrian-trick-badge ${met?'is-met':'is-pending'}" data-syrian-tricks="${p}" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: الأكلات ${taken}، الطلب ${bid===null?'لم يحدد بعد':bid}"><small>أكلات / طلب</small><strong dir="ltr">${taken} / ${bid===null?'—':bid}</strong></output>`;}
-function seatCounter(p,label,value,met=false,extra=null){
+function seatCounter(p,label,value,met=false,extra=null,tone=''){
  const detail=extra?`<span class="seat-counter-extra" ${extra.label==='أكلات'?`data-trix-tricks="${p}"`:''} aria-label="${esc(extra.label)} ${esc(extra.value)}">${esc(extra.label)} <b dir="ltr">${esc(extra.value)}</b></span>`:'';
- return `<output class="table-progress player-counter" data-seat-counter="${p}" data-met="${met}" aria-label="${esc(name(p))}: ${esc(label)} ${esc(value)}${extra?'، '+esc(extra.label)+' '+esc(extra.value):''}${met?'، تحقق الطلب':''}"><small>${esc(label)}</small><strong dir="ltr">${esc(value)}</strong>${detail}</output>`;
+ return `<output class="table-progress player-counter" data-seat-counter="${p}" data-met="${met}" ${tone?'data-tarneeb-trick-color="'+tone+'" ':''}aria-label="${esc(name(p))}: ${esc(label)} ${esc(value)}${extra?'، '+esc(extra.label)+' '+esc(extra.value):''}${met?'، تحقق الطلب':''}"><small>${esc(label)}</small><strong dir="ltr">${esc(value)}</strong>${detail}</output>`;
+}
+// Game01 only: both partners get the same signal once the bid's outcome
+// is mathematically fixed.  An incomplete trick counts as one still available
+// trick, while a completed trick has already incremented s.tricks in the engine.
+// Do not color seats during bidding or while fulfillment remains possible.
+function tarneebTrickColor(s,p){
+ if(s.kind!=='tarneeb'||s.phase==='bid'||
+    !Number.isInteger(s.bidder)||s.bidder<0||s.bidder>3||
+    !Number.isInteger(s.bid)||s.bid<7||s.bid>13||
+    !Array.isArray(s.tricks)||s.tricks.length!==2)return '';
+ const bidderTeam=s.bidder%2;
+ const taken=s.tricks[bidderTeam],opponentTaken=s.tricks[1-bidderTeam];
+ if(!Number.isInteger(taken)||taken<0||!Number.isInteger(opponentTaken)||
+    opponentTaken<0||taken+opponentTaken>13)return '';
+ const remaining=13-taken-opponentTaken;
+ const result=taken>=s.bid?'made':taken+remaining<s.bid?'failed':'pending';
+ if(result==='pending')return '';
+ const winningTeam=result==='made'?bidderTeam:1-bidderTeam;
+ return p%2===winningTeam?'green':'red';
 }
 function playerCounter(s,p){
  if(s.kind==='tarneeb'){
   // Keep the approved single counter at the original seat position.
   const own=Number.isInteger(s.personalTricks?.[p])&&s.personalTricks[p]>=0?s.personalTricks[p]:'—';
-  if(s.bidder!==p)return seatCounter(p,'أكلاتي',own);
+  const tone=tarneebTrickColor(s,p);
+  if(s.bidder!==p)return seatCounter(p,'أكلاتي',own,false,null,tone);
   const bid=Number.isInteger(s.bid)?s.bid:'—';
   const met=Number.isInteger(s.bid)&&s.tricks[s.bidder%2]>=s.bid;
-  // The label is RTL and the number is LTR; put the bid first in the number
-  // string so each visual column lines up with its own Arabic caption.
-  return seatCounter(p,'طلب • أكلاتي',`${own} · ${bid}`,met);
+  // This preserves the owner's approved counter caption and number order.
+  return seatCounter(p,'طلب • أكلاتي',`${own} · ${bid}`,met,null,tone);
  }
  if(s.kind==='individual'){
   const bid=s.bids[p],taken=s.tricks[p];
@@ -14539,6 +15144,22 @@ function trixKingdomResults(s){
   '<ol class="kingdom-result-list kingdom-card-grid">'+cards+'</ol></aside>';
 }
 function approvedSixScorePanel(s){
+ /* Game01 owner-approved SCOREBOARD LAYOUT ONLY — review version, 2026-12-11.
+    Four directional seat labels display TRUE TEAM totals; no change to scoreRound.
+    Player 0 (bottom) & 2 (top) show team 0. Player 1 (right) & 3 (left) show team 1. */
+ if(s.kind==='tarneeb'&&active?.id==='tarneeb'){
+  const seatScore=(p,place)=>'<div class="owner-game01-seat-score owner-game01-seat-'+place+
+    '" data-seat-score="'+p+'" aria-label="'+esc(name(p))+': '+s.scores[p%2]+' نقطة">'+
+    '<span class="owner-game01-seat-name">'+esc(name(p))+'</span>'+
+    '<strong class="owner-game01-seat-total" dir="ltr">'+s.scores[p%2]+'</strong></div>';
+  return '<aside class="approved-six-score-panel owner-game01-seat-score-layout" data-approved-six-scoreboard '+
+    'data-score-style="four-seats-target" role="group" aria-label="جدول نتائج اللاعبين، رصيد الفريق نفسه يظهر عند الشريكين">'+
+    '<div class="owner-game01-seat-score-grid">'+
+      seatScore(2,'top')+seatScore(3,'left')+
+      '<strong class="owner-game01-winning-target" dir="ltr" aria-label="نقاط الفوز '+s.target+'">'+s.target+'</strong>'+
+      seatScore(1,'right')+seatScore(0,'bottom')+
+    '</div></aside>';
+ }
  if(!APPROVED_SIX_CLOCK_IDS.has(active?.id))return '';
  if(s.kind==='trix')return trixKingdomResults(s);
  return '<aside class="approved-six-score-panel approved-standard-scores owner-score-style" role="group" data-score-style="cards-2x2" data-approved-six-scoreboard aria-label="جدول النتائج">'+
@@ -14589,9 +15210,15 @@ function spiderView(s){const timed=s.variant==='jawaker-timed-practice';
 }
 
 function resultView(s){if(!['over','roundEnd'].includes(s.phase))return '';const score400=s?.kind==='individual'&&s.variant==='400'&&Array.isArray(s.scores)&&s.scores.length===4;const dual400=score400&&s.phase==='over'&&[0,1].every(t=>[t,t+2].some(p=>s.scores[p]>=41&&s.scores[(p+2)%4]>0));const teamA=score400?s.scores[0]+s.scores[2]:0,teamB=score400?s.scores[1]+s.scores[3]:0;const draw400=s.variant==='400'&&s.phase==='over'&&!!s.tieBreakAfter&&s.draw===true&&s.winners?.length===4;const extra400=s.variant==='400'&&s.phase==='roundEnd'&&Number.isInteger(s.tieBreakAfter)&&[s.tieBreakAfter,s.tieBreakAfter+1].includes(s.history?.length);const second400=extra400&&s.history.length===s.tieBreakAfter+1;const totalWinner=(dual400||s.variant==='400'&&s.tieBreakAfter&&s.phase==='over')&&teamA!==teamB&&!s.draw;let title=extra400?(second400?'استمرار التعادل — فتّة فاصلة ثانية':'تعادل مجموع الفريقين — فتّة فاصلة أولى'):s.phase==='roundEnd'?'خلصت الجولة':s.draw?'تعادل، انتهت المباراة':s.winners?.includes(0)?'مبروك، الفوز إلك!':'خلصت المباراة، نعوّضها؟';return `<section class="result-panel" role="status"><span class="result-medal">${s.phase==='over'&&!s.draw&&s.winners?.includes(0)?'♜':'◇'}</span><h2>${title}</h2>${draw400?'<p class="game400-decision-note" role="note">انتهت الفتّتان الفاصلتان وبقي مجموع الفريقين متساويًا؛ انتهت المباراة بالتعادل وفق القرار المعتمد.</p>':''}${extra400?`<p class="game400-decision-note" role="note">${second400?'استمر تعادل مجموع الفريقين بعد الفتّة الأولى؛ العبوا الفتّة الفاصلة الثانية، وبعدها يفوز الأعلى مجموعًا.':'الفريقان حققا شرط الفوز وتساوى مجموع نقاطهما؛ العبوا الفتّة الفاصلة الأولى، وإن استمر التعادل تُلعب فتّة ثانية.'}</p>`:''}${totalWinner?`<p class="game400-decision-note" role="note">تأهل الفريقان معًا؛ تم حسم الفوز بمجموع النقاط حسب القرار المعتمد: فريقك <b dir="ltr">${teamA}</b> · الفريق الآخر <b dir="ltr">${teamB}</b>.</p>`:''}${(s.scores||s.kind==='mines'&&(s.variant==='jawaker-competitive'||s.variant==='jawaker-timed-practice'))?`<div class="result-scores">${scores(s)}</div>`:''}${s.history?.length?`<p>آخر جولة: ${s.kind==='tarneeb'?esc(name(s.history.at(-1).bidder))+' طلب '+s.history.at(-1).bid+' لمات، جمع فريقه '+s.history.at(-1).tricks[s.history.at(-1).bidder%2]+' لمات · ':''}${s.variant==='400'?`<bdi class="game400-round-delta" dir="ltr">${(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</bdi>`:(s.history.at(-1).delta||[]).map(n=>(n>0?'+':'')+n).join(' / ')}</p>`:''}<div class="dialog-actions">${s.phase==='roundEnd'?'<button class="primary" data-action="next-round">الجولة التالية ←</button>':`<button class="primary" data-new-game="${active.id}">العب مرة ثانية</button>`}<button class="ghost" data-page="library">مكتبة الألعاب</button></div></section>`;}
-function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel,approvedTurnRing}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong>${APPROVED_SIX_CLOCK_IDS.has(active.id)?`<div class="scoreboard scoreboard-compat" aria-hidden="true"><div class="scoreboard-values">${scores(s)}</div></div>`:`<div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div>`}<div class="table-tools">${approvedClockApplies(s)&&['chess','solitaire','spider','mines','basra','snakes'].includes(s.kind)?'<output class="owner-solo-turn-seconds" role="timer" aria-label="30 ثانية لكل حركة">⏱ <span data-turn-seconds-seat="0">'+Math.ceil(approvedClockRemaining()/1000)+'</span></output>':''}<button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · '+(s.trump?'الطرنيب '+C.symbol[s.trump]:'المزايدة'):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong>${s.kind==='tarneeb'?'':'<small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small>'}</div><section class="play-surface ${s.kind}${!['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?' owner-extra-scoreboard':''}">${resultView(s)}${!['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?approvedSixScorePanel(s):''}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span>${active.id==='tarneeb'?'':'<span>'+esc(g.subtitle)+'</span>'}${active.id==='tarneeb'?'<div class="concan-modes" role="group" aria-label="قرعة الموزّع"><button class="ghost" data-tarneeb-dealer="random" title="اختيار أول موزّع عشوائي كما في قواعد جواكر">🎲 قرعة الموزّع</button></div>':''}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
+function gameView(){if(!active)return home();const s=active.state,g=game();let body=MoreViews.supported.includes(s.kind)?MoreViews.render(s,{esc,name,card,E:ENGINES[s.kind],selection,phaseMessage,tableHandAttrs,seatCounter,cardBackFan,trixSeatHandBadge,lastTrickPanel,approvedTurnRing}):['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?tableCards(s):s.kind==='basra'?basraView(s):s.kind==='spider'?spiderView(s):s.kind==='domino'?dominoView(s):s.kind==='chess'?chessView(s):s.kind==='mines'?minesView(s):s.kind==='snakes'?snakeView(s):solitaireView(s);const roundInfo=s.kind==='trix'?`المملكة ${s.kingdom} · ${Trix.labels[s.contract]||'اختيار الطلبة'}`:s.round?`الجولة ${s.round}${s.variant==='batak'?' / '+(s.roundLimit??5):''}`:'';return `<section class="game-toolbar" aria-label="أدوات المباراة"><button class="ghost" data-page="home" aria-label="الرجوع إلى المجلس">→ المجلس</button><strong class="mobile-room-name" aria-label="${esc(g.name)}">${esc(active.id==='trix-complex-partner'?'كمبلكس شراكة':g.name)}</strong>${APPROVED_SIX_CLOCK_IDS.has(active.id)?`<div class="scoreboard scoreboard-compat" aria-hidden="true"><div class="scoreboard-values">${scores(s)}</div></div>`:`<div class="scoreboard" role="group" aria-labelledby="scoreboard-label"><span class="scoreboard-label" id="scoreboard-label">${s.scores||s.kind==='mines'&&s.variant!=='classic'?'النتيجة':'حالة اللعب'}</span><div class="scoreboard-values">${scores(s)}</div></div>`}<div class="table-tools">${approvedClockApplies(s)&&['chess','solitaire','spider','mines','basra','snakes'].includes(s.kind)?'<output class="owner-solo-turn-seconds" role="timer" aria-label="30 ثانية لكل حركة">⏱ <span data-turn-seconds-seat="0">'+Math.ceil(approvedClockRemaining()/1000)+'</span></output>':''}<button class="icon-button room-theme-button" data-action="room-themes" title="تغيير ثيم الطاولة" aria-label="تغيير ثيم الطاولة، الحالي ثيم ${data.profile.roomTheme}">ثيم ${data.profile.roomTheme}</button><span class="round-label">${roundInfo}${s.kind==='tarneeb'?' · '+(s.trump?'الطرنيب '+C.symbol[s.trump]:'المزايدة'):s.trump?' · '+C.symbol[s.trump]+(s.bid?' · الطلب '+s.bid:''):''}</span>${['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)&&s.turn===0&&s.phase==='play'?'<button class="icon-button" data-action="hint" title="تلميح لورقة قانونية" aria-label="تلميح لورقة قانونية">✦</button>':''}<button class="icon-button" data-action="pause" aria-label="${paused?'استئناف':'إيقاف مؤقت'}">${paused?'▶':'Ⅱ'}</button><button class="icon-button" data-action="rules" aria-label="قواعد اللعبة" title="قواعد اللعبة">?</button><button class="icon-button" data-action="restart" aria-label="مباراة جديدة" title="مباراة جديدة">↻</button></div></section><div class="session-status" role="status" aria-live="polite"><span class="session-status-dot"></span><strong>${paused?"المباراة متوقفة مؤقتًا":s.phase==="over"?"انتهت المباراة":s.phase==="roundEnd"?"انتهت الجولة":s.turn===0?"دورك الآن":"دور "+esc(name(s.turn))}</strong>${s.kind==='tarneeb'?'':'<small>اللعب محليًا ضد الكمبيوتر · بدون تسجيل دخول</small>'}</div><section class="play-surface ${s.kind}${!['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?' owner-extra-scoreboard':''}">${resultView(s)}${!['tarneeb','individual','trix','sevens','oldmaid'].includes(s.kind)?approvedSixScorePanel(s):''}<div ${paused?'inert':''} class="${['over','roundEnd'].includes(s.phase)?'finished-surface':''} ${paused?'paused-surface':''}">${body}</div>${paused?'<button class="pause-overlay" data-action="pause">▶<span>اضغط لتكمل الجلسة</span></button>':''}</section><div class="game-footnote"><span><i class="live-dot"></i> ${storageOK?'يتم الحفظ تلقائيًا':'الحفظ غير متاح'}</span>${active.id==='tarneeb'?'':'<span>'+esc(g.subtitle)+'</span>'}${['hand','hand-saudi'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي الهاند الفردي"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-hand-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${['oono','oono-plus'].includes(active.id)?`<div class="concan-modes" role="group" aria-label="عدد لاعبي ${esc(g.name)}"><span>اللاعبون:</span>${[2,3,4].map(n=>`<button class="ghost" data-oono-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='batak'?`<div class="concan-modes" role="group" aria-label="عدد جولات باتاك"><span>الجولات:</span>${[1,3,5,10].map(n=>`<button class="ghost" data-batak-rounds="${n}" aria-pressed="${(s.roundLimit??5)===n}" ${(s.roundLimit??5)===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='egyptian'?`<div class="concan-modes" role="group" aria-label="هدف نقاط الطرنيب المصراوي"><span>نقاط الفوز في الطرنيب المصراوي:</span>${[31,41].map(n=>`<button class="ghost" data-egyptian-target="${n}" aria-pressed="${s.target===n}" ${s.target===n?'disabled':''}>${n}</button>`).join('')}</div>`:''}${active.id==='banakil'?`<div class="concan-modes" role="group" aria-label="اختيار نمط بناكل"><span>نمط بناكل:</span>${[2,4].map(n=>`<button class="ghost" data-banakil-players="${n}" aria-pressed="${s.hands.length===n}" ${s.hands.length===n?'disabled':''}>${n===2?'فردي 1 ضد 1 · 150 نقطة':'شراكة 4 لاعبين · 222 نقطة'}</button>`).join('')}</div>`:''}${active.id==='concan'?`<div class="concan-modes" role="group" aria-label="حد افتتاح كونكان"><span>حد افتتاح كونكان:</span>${[51,71].map(n=>`<button class="ghost" data-concan-mode="${n}" aria-pressed="${s.threshold===n}" ${s.threshold===n?'disabled':''}>${n} نقطة</button>`).join('')}</div><div class="concan-modes" role="group" aria-label="عدد لاعبي كونكان"><span>اللاعبون:</span>${[2,3,4,5].map(n=>`<button class="ghost" data-concan-players="${n}" aria-pressed="${s.hands.length===n}" ${s.partner||s.hands.length===n?'disabled':''}>${n}</button>`) .join('')}</div><div class="concan-modes" role="group" aria-label="نمط كونكان"><span>النمط:</span><button class="ghost" data-concan-partner="solo" aria-pressed="${!s.partner}" ${!s.partner?'disabled':''}>فردي</button><button class="ghost" data-concan-partner="team" aria-pressed="${s.partner}" ${s.partner?'disabled':''}>شراكة</button></div>`:''}<button class="text-button" data-action="rules">كيف نلعب؟</button></div>`;}
 let handScroll=0,handScrollSession=null;
 function render(){
+ // Resume legacy saved Tarneeb rounds directly into the next deal,
+ // without ever building the obsolete intermediate result panel.
+ if(advanceTarneebAfterRound()){
+  active.turnClockStep=(active.turnClockStep||0)+1;
+  save();
+ }
  const session=active?.key??null;
  if(handScrollSession!==session){
   handScrollSession=session;
@@ -14668,7 +15295,7 @@ document.addEventListener('click',event=>{
  }
  if(d.tarneebBack){const n=Number(d.tarneebBack);showTarneebSetup(n);return;}
  if(d.tarneebConfirm){const n=Number(d.tarneebConfirm);if([31,41,61].includes(n))createGame('tarneeb',{target:n,randomDealer:active?.id==='tarneeb'?active.state?.randomDealer!==false:true});return;}
- if(d.banakilPlayers){const n=Number(d.banakilPlayers);if(active?.id!=='banakil'||![2,4].includes(n)||active.state.hands.length===n)return;dialog('تغيير نمط بناكل؟',`<p>ستبدأ مباراة بناكل جديدة ${n===2?'فردية حتى 150 نقطة':'بشراكة أربعة لاعبين حتى 222 نقطة'}، وسيستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-banakil-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newBanakilPlayers){const n=Number(d.newBanakilPlayers);if(active?.id==='banakil'&&[2,4].includes(n))createGame('banakil',{players:n});return;}if(d.handPlayers){const n=Number(d.handPlayers);if(!['hand','hand-saudi'].includes(active?.id)||![2,3,4,5].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد لاعبي الهاند؟',`<p>ستبدأ مباراة ${esc(game().name)} فردية جديدة بعدد ${n} لاعبين، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-hand-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newHandPlayers){const n=Number(d.newHandPlayers);if(['hand','hand-saudi'].includes(active?.id)&&[2,3,4,5].includes(n))createGame(active.id,{players:n});return;}if(d.batakRounds){const n=Number(d.batakRounds);if(active?.id!=='batak'||![1,3,5,10].includes(n)||(active.state.roundLimit??5)===n)return;dialog('تغيير عدد جولات باتاك؟',`<p>ستبدأ مباراة باتاك محلية جديدة من ${n} جولات، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-batak-rounds="${n}">تأكيد مباراة ${n} جولات</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newBatakRounds){const n=Number(d.newBatakRounds);if(active?.id==='batak'&&[1,3,5,10].includes(n))createGame('batak',{roundLimit:n});return;}if(d.oonoPlayers){const n=Number(d.oonoPlayers);if(!['oono','oono-plus'].includes(active?.id)||![2,3,4].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد لاعبي '+game().name+'؟',`<p>ستبدأ مباراة ${esc(game().name)} محلية جديدة بين ${n} لاعبين (أنت و${n-1} كمبيوتر)، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-oono-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newOonoPlayers){const n=Number(d.newOonoPlayers);if(['oono','oono-plus'].includes(active?.id)&&[2,3,4].includes(n))createGame(active.id,{players:n});return;}if(d.egyptianTarget){const n=Number(d.egyptianTarget);if(active?.id!=='egyptian'||![31,41].includes(n)||active.state.target===n)return;dialog('تغيير نقاط الفوز في طرنيب مصراوي؟',`<p>ستبدأ مباراة جديدة بهدف ${n} نقطة، وستُستبدل المباراة المحفوظة.</p><div class="dialog-actions"><button class="primary" data-new-egyptian-target="${n}">تأكيد مباراة ${n} نقطة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newEgyptianTarget){const n=Number(d.newEgyptianTarget);if(active?.id==='egyptian'&&[31,41].includes(n))createGame('egyptian',{target:n,randomDealer:active.state.randomDealer===true});return;}if(d.tarneebDealer){if(active?.id!=='tarneeb')return;dialog('قرعة الموزّع الأول؟','<p>سيتم اختيار الموزّع الأول عشوائيًا، وستبدأ مباراة طرنيب جديدة بدل المحفوظة.</p><div class="dialog-actions"><button class="primary" data-new-tarneeb-dealer="random">تأكيد القرعة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>');return;}if(d.newTarneebDealer){if(active?.id==='tarneeb'&&d.newTarneebDealer==='random')createGame('tarneeb',{target:active.state.target,randomDealer:true});return;}if(d.tarneebTarget){const n=Number(d.tarneebTarget);if(active?.id!=='tarneeb'||![31,41,61].includes(n)||active.state.target===n)return;dialog('تغيير نقاط الفوز في الطرنيب؟',`<p>ستبدأ مباراة جديدة بهدف ${n} نقطة، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-tarneeb-target="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newTarneebTarget){const n=Number(d.newTarneebTarget);if(active?.id==='tarneeb'&&[31,41,61].includes(n))createGame('tarneeb',{target:n,randomDealer:active.state.randomDealer===true});return;}if(d.concanMode){if(active?.id!=='concan'||![51,71].includes(Number(d.concanMode)))return;if(active.state.threshold===Number(d.concanMode))return;dialog('تغيير قواعد كونكان؟',`<p>ستبدأ مباراة كونكان جديدة بحد افتتاح ${Number(d.concanMode)} نقطة. سيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-mode="${Number(d.concanMode)}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanMode){if(active?.id==='concan'&&[51,71].includes(Number(d.newConcanMode)))createGame('concan',{openingThreshold:Number(d.newConcanMode),players:active.state.hands.length,partner:active.state.partner});return;}if(d.concanPlayers){const n=Number(d.concanPlayers);if(active?.id!=='concan'||active.state.partner||![2,3,4,5].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد اللاعبين؟',`<p>ستبدأ مباراة كونكان جديدة فيها ${n} لاعبين، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanPlayers){const n=Number(d.newConcanPlayers);if(active?.id==='concan'&&!active.state.partner&&[2,3,4,5].includes(n))createGame('concan',{openingThreshold:active.state.threshold,players:n});return;}if(d.concanPartner){const partner=d.concanPartner==='team';if(active?.id!=='concan'||!['team','solo'].includes(d.concanPartner)||active.state.partner===partner)return;dialog('تغيير نمط كونكان؟',`<p>ستبدأ مباراة كونكان جديدة ${partner?'بالشراكة مع اللاعب المقابل (أربعة لاعبين)':'بنمط فردي'}. سيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-partner="${partner?'team':'solo'}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanPartner){const partner=d.newConcanPartner==='team';if(active?.id==='concan'&&['team','solo'].includes(d.newConcanPartner))createGame('concan',{openingThreshold:active.state.threshold,players:partner?4:active.state.hands.length,partner});return;}if(d.newSpiderMode){if(active?.id==='spider'&&['normal','timed'].includes(d.newSpiderMode))createGame('spider',{variant:d.newSpiderMode==='timed'?'jawaker-timed-practice':'spider'});return;}if(d.newSolMode){if(active?.id==='solitaire'&&['solo','timed','duel'].includes(d.newSolMode))createGame('solitaire',{variant:d.newSolMode==='duel'?'jawaker-duel-local':d.newSolMode==='timed'?'jawaker-timed-practice':'solitaire'});return;}if(d.newMinesMode){if(active?.id==='mines'&&['practice','timed'].includes(d.newMinesMode))createGame('mines',{variant:d.newMinesMode==='timed'?'jawaker-timed-practice':'jawaker-competitive'});return;}if(d.ludoPlayers){const n=Number(d.ludoPlayers);if(active?.id!=='ludo'||![2,3,4].includes(n)||n===(active.state.players||4))return;dialog('تغيير عدد لاعبي لودو؟',`<p>ستبدأ مباراة لودو جديدة بعدد ${n} لاعبين مع الحفاظ على نمط اللعب الحالي. سيتم استبدال حفظ المباراة السابقة.</p><div class="dialog-actions"><button class="primary" data-new-ludo-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newLudoPlayers){const n=Number(d.newLudoPlayers);if(active?.id==='ludo'&&[2,3,4].includes(n))createGame('ludo',{quick:active.state.quick===true,players:n});return;}if(d.ludoMode){if(active?.id!=='ludo'||!['quick','normal'].includes(d.ludoMode)||!!active.state.quick===(d.ludoMode==='quick'))return;dialog('تغيير نمط لودو؟',`<p>ستبدأ مباراة لودو ${d.ludoMode==='quick'?'سريعة':'عادية'} جديدة ويُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-ludo-mode="${d.ludoMode}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newLudoMode){if(active?.id==='ludo'&&['quick','normal'].includes(d.newLudoMode))createGame('ludo',{quick:d.newLudoMode==='quick',players:active.state.players||4});return;}if(d.newGame){if(d.newGame==='tarneeb'){showTarneebSetup(active?.id==='tarneeb'?active.state?.target:41);return;}createGame(d.newGame,d.newGame==='batak'&&active?.id==='batak'?{roundLimit:active.state.roundLimit??5}:['oono','oono-plus'].includes(d.newGame)&&active?.id===d.newGame?{players:active.state.hands.length}:['hand','hand-saudi','banakil'].includes(d.newGame)&&active?.id===d.newGame?{players:active.state.hands.length}:d.newGame==='tarneeb'&&active?.id==='tarneeb'?{target:active.state.target,randomDealer:active.state.randomDealer===true}:d.newGame==='egyptian'&&active?.id==='egyptian'?{target:active.state.target,randomDealer:active.state.randomDealer===true}:d.newGame==='concan'&&active?.id==='concan'?{openingThreshold:active.state.threshold,players:active.state.hands.length,partner:active.state.partner}:d.newGame==='solitaire'&&active?.id==='solitaire'?{variant:active.state.variant}:d.newGame==='spider'&&active?.id==='spider'?{variant:active.state.variant}:d.newGame==='mines'&&active?.id==='mines'?{variant:active.state.variant}:d.newGame==='snakes'&&active?.id==='snakes'?{variant:active.state.variant,players:active.state.positions.length,randomStarter:active.state.variant==='jawaker-practice'}:d.newGame==='ludo'&&active?.id==='ludo'?{quick:active.state.quick===true,players:active.state.players||4}:{});return;}const s=active?.state;if(s&&MoreViews.supported.includes(s.kind)&&MoreViews.click(d,s,{E:ENGINES[s.kind],selection,dispatch,toast,select:value=>{selection=value;render();}}))return;
+ if(d.banakilPlayers){const n=Number(d.banakilPlayers);if(active?.id!=='banakil'||![2,4].includes(n)||active.state.hands.length===n)return;dialog('تغيير نمط بناكل؟',`<p>ستبدأ مباراة بناكل جديدة ${n===2?'فردية حتى 150 نقطة':'بشراكة أربعة لاعبين حتى 222 نقطة'}، وسيستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-banakil-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newBanakilPlayers){const n=Number(d.newBanakilPlayers);if(active?.id==='banakil'&&[2,4].includes(n))createGame('banakil',{players:n});return;}if(d.handPlayers){const n=Number(d.handPlayers);if(!['hand','hand-saudi'].includes(active?.id)||![2,3,4,5].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد لاعبي الهاند؟',`<p>ستبدأ مباراة ${esc(game().name)} فردية جديدة بعدد ${n} لاعبين، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-hand-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newHandPlayers){const n=Number(d.newHandPlayers);if(['hand','hand-saudi'].includes(active?.id)&&[2,3,4,5].includes(n))createGame(active.id,{players:n});return;}if(d.batakRounds){const n=Number(d.batakRounds);if(active?.id!=='batak'||![1,3,5,10].includes(n)||(active.state.roundLimit??5)===n)return;dialog('تغيير عدد جولات باتاك؟',`<p>ستبدأ مباراة باتاك محلية جديدة من ${n} جولات، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-batak-rounds="${n}">تأكيد مباراة ${n} جولات</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newBatakRounds){const n=Number(d.newBatakRounds);if(active?.id==='batak'&&[1,3,5,10].includes(n))createGame('batak',{roundLimit:n});return;}if(d.oonoPlayers){const n=Number(d.oonoPlayers);if(!['oono','oono-plus'].includes(active?.id)||![2,3,4].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد لاعبي '+game().name+'؟',`<p>ستبدأ مباراة ${esc(game().name)} محلية جديدة بين ${n} لاعبين (أنت و${n-1} كمبيوتر)، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-oono-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newOonoPlayers){const n=Number(d.newOonoPlayers);if(['oono','oono-plus'].includes(active?.id)&&[2,3,4].includes(n))createGame(active.id,{players:n});return;}if(d.egyptianTarget){const n=Number(d.egyptianTarget);if(active?.id!=='egyptian'||![31,41].includes(n)||active.state.target===n)return;dialog('تغيير نقاط الفوز في طرنيب مصراوي؟',`<p>ستبدأ مباراة جديدة بهدف ${n} نقطة، وستُستبدل المباراة المحفوظة.</p><div class="dialog-actions"><button class="primary" data-new-egyptian-target="${n}">تأكيد مباراة ${n} نقطة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newEgyptianTarget){const n=Number(d.newEgyptianTarget);if(active?.id==='egyptian'&&[31,41].includes(n))createGame('egyptian',{target:n,randomDealer:active.state.randomDealer===true});return;}if(d.tarneebTarget){const n=Number(d.tarneebTarget);if(active?.id!=='tarneeb'||![31,41,61].includes(n)||active.state.target===n)return;dialog('تغيير نقاط الفوز في الطرنيب؟',`<p>ستبدأ مباراة جديدة بهدف ${n} نقطة، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-tarneeb-target="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newTarneebTarget){const n=Number(d.newTarneebTarget);if(active?.id==='tarneeb'&&[31,41,61].includes(n))createGame('tarneeb',{target:n,randomDealer:active.state.randomDealer===true});return;}if(d.concanMode){if(active?.id!=='concan'||![51,71].includes(Number(d.concanMode)))return;if(active.state.threshold===Number(d.concanMode))return;dialog('تغيير قواعد كونكان؟',`<p>ستبدأ مباراة كونكان جديدة بحد افتتاح ${Number(d.concanMode)} نقطة. سيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-mode="${Number(d.concanMode)}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanMode){if(active?.id==='concan'&&[51,71].includes(Number(d.newConcanMode)))createGame('concan',{openingThreshold:Number(d.newConcanMode),players:active.state.hands.length,partner:active.state.partner});return;}if(d.concanPlayers){const n=Number(d.concanPlayers);if(active?.id!=='concan'||active.state.partner||![2,3,4,5].includes(n)||active.state.hands.length===n)return;dialog('تغيير عدد اللاعبين؟',`<p>ستبدأ مباراة كونكان جديدة فيها ${n} لاعبين، وسيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanPlayers){const n=Number(d.newConcanPlayers);if(active?.id==='concan'&&!active.state.partner&&[2,3,4,5].includes(n))createGame('concan',{openingThreshold:active.state.threshold,players:n});return;}if(d.concanPartner){const partner=d.concanPartner==='team';if(active?.id!=='concan'||!['team','solo'].includes(d.concanPartner)||active.state.partner===partner)return;dialog('تغيير نمط كونكان؟',`<p>ستبدأ مباراة كونكان جديدة ${partner?'بالشراكة مع اللاعب المقابل (أربعة لاعبين)':'بنمط فردي'}. سيُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-concan-partner="${partner?'team':'solo'}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newConcanPartner){const partner=d.newConcanPartner==='team';if(active?.id==='concan'&&['team','solo'].includes(d.newConcanPartner))createGame('concan',{openingThreshold:active.state.threshold,players:partner?4:active.state.hands.length,partner});return;}if(d.newSpiderMode){if(active?.id==='spider'&&['normal','timed'].includes(d.newSpiderMode))createGame('spider',{variant:d.newSpiderMode==='timed'?'jawaker-timed-practice':'spider'});return;}if(d.newSolMode){if(active?.id==='solitaire'&&['solo','timed','duel'].includes(d.newSolMode))createGame('solitaire',{variant:d.newSolMode==='duel'?'jawaker-duel-local':d.newSolMode==='timed'?'jawaker-timed-practice':'solitaire'});return;}if(d.newMinesMode){if(active?.id==='mines'&&['practice','timed'].includes(d.newMinesMode))createGame('mines',{variant:d.newMinesMode==='timed'?'jawaker-timed-practice':'jawaker-competitive'});return;}if(d.ludoPlayers){const n=Number(d.ludoPlayers);if(active?.id!=='ludo'||![2,3,4].includes(n)||n===(active.state.players||4))return;dialog('تغيير عدد لاعبي لودو؟',`<p>ستبدأ مباراة لودو جديدة بعدد ${n} لاعبين مع الحفاظ على نمط اللعب الحالي. سيتم استبدال حفظ المباراة السابقة.</p><div class="dialog-actions"><button class="primary" data-new-ludo-players="${n}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newLudoPlayers){const n=Number(d.newLudoPlayers);if(active?.id==='ludo'&&[2,3,4].includes(n))createGame('ludo',{quick:active.state.quick===true,players:n});return;}if(d.ludoMode){if(active?.id!=='ludo'||!['quick','normal'].includes(d.ludoMode)||!!active.state.quick===(d.ludoMode==='quick'))return;dialog('تغيير نمط لودو؟',`<p>ستبدأ مباراة لودو ${d.ludoMode==='quick'?'سريعة':'عادية'} جديدة ويُستبدل حفظ المباراة الحالية.</p><div class="dialog-actions"><button class="primary" data-new-ludo-mode="${d.ludoMode}">تأكيد وبدء مباراة جديدة</button><button class="ghost" data-action="close-dialog">إلغاء</button></div>`);return;}if(d.newLudoMode){if(active?.id==='ludo'&&['quick','normal'].includes(d.newLudoMode))createGame('ludo',{quick:d.newLudoMode==='quick',players:active.state.players||4});return;}if(d.newGame){if(d.newGame==='tarneeb'){showTarneebSetup(active?.id==='tarneeb'?active.state?.target:41);return;}createGame(d.newGame,d.newGame==='batak'&&active?.id==='batak'?{roundLimit:active.state.roundLimit??5}:['oono','oono-plus'].includes(d.newGame)&&active?.id===d.newGame?{players:active.state.hands.length}:['hand','hand-saudi','banakil'].includes(d.newGame)&&active?.id===d.newGame?{players:active.state.hands.length}:d.newGame==='tarneeb'&&active?.id==='tarneeb'?{target:active.state.target,randomDealer:active.state.randomDealer===true}:d.newGame==='egyptian'&&active?.id==='egyptian'?{target:active.state.target,randomDealer:active.state.randomDealer===true}:d.newGame==='concan'&&active?.id==='concan'?{openingThreshold:active.state.threshold,players:active.state.hands.length,partner:active.state.partner}:d.newGame==='solitaire'&&active?.id==='solitaire'?{variant:active.state.variant}:d.newGame==='spider'&&active?.id==='spider'?{variant:active.state.variant}:d.newGame==='mines'&&active?.id==='mines'?{variant:active.state.variant}:d.newGame==='snakes'&&active?.id==='snakes'?{variant:active.state.variant,players:active.state.positions.length,randomStarter:active.state.variant==='jawaker-practice'}:d.newGame==='ludo'&&active?.id==='ludo'?{quick:active.state.quick===true,players:active.state.players||4}:{});return;}const s=active?.state;if(s&&MoreViews.supported.includes(s.kind)&&MoreViews.click(d,s,{E:ENGINES[s.kind],selection,dispatch,toast,select:value=>{selection=value;render();}}))return;
 if(d.sevensBid){dispatch(()=>Sevens.bid(s,0,d.sevensBid));return;}
 if(d.oldCard){let ids=selection?.old||[];selection={old:ids.includes(d.oldCard)?ids.filter(id=>id!==d.oldCard):[...ids,d.oldCard]};render();return;}
 if(d.individualBid){dispatch(()=>Individual.bid(s,0,+d.individualBid));return;}
@@ -14720,4 +15347,263 @@ if(approvalGame&&Catalog.some(g=>g.id===approvalGame&&g.engine&&
 if(!approvalGame){start('tarneeb');}
 
 </script>
+
+<style id="game01-mobile-hand-safe-insets-qa-20261211">
+/* Mobile themes 3/4: compensate for angled first/last card fan.
+   Additional scroll padding prevents the edge cards being cut by the viewport.
+   No card scale, order, transform, rules or placement changed. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  padding-left:18px!important;
+  padding-right:17px!important;
+ }
+}
+</style>
+
+<style id="game01-mobile-bidding-hand-clearance-qa-20261211">
+/* Game01 mobile <=380px in photo themes: 7..13 bid buttons wrap over
+   three rows. Lower the hand to stop cards hiding bid buttons or the PASS
+   control, without moving the player names, altering card sizes or rules. */
+@media(max-width:380px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface:has(.tarneeb-bid-options)>div>.hand{
+  bottom:48px!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  padding-bottom:14px!important;
+ }
+}
+</style>
+
+<style id="game01-mobile-side-player-clearance-qa-20261211">
+/* Theme 3/4 hand must remain below side seats and bidding controls AND
+   above own name at all phone widths. Responsive vertical offset only.
+   Keep card shape, widths, tilt, score panel, clock and engine unchanged. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface:has(.tarneeb-bid-options)>div>.hand{
+  bottom:clamp(48px,calc(100vw - 315px),100px)!important;
+ }
+}
+</style>
+
+<style id="game01-mobile-one-screen-all-13-cards-20261211">
+/* Game01 review-only: one phone viewport, full 13-card fan without page/hand scroll.
+   Preserves game engine, score computation, all four colors and desktop arrangement. */
+@media(max-width:650px){
+ html:has(body[data-page="game"][data-active-game="tarneeb"]),
+ body[data-page="game"][data-active-game="tarneeb"]{
+   height:100dvh!important;min-height:0!important;overflow:hidden!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]{
+   --one-board-top:clamp(210px,26dvh,260px);
+   --one-board-height:min(560px,calc(100dvh - var(--one-board-top) - 50px));
+   --one-card-w:clamp(40px,12vw,55px);
+   --one-card-step:calc((100vw - 24px - var(--one-card-w)) / 12);
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .sidebar,
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .topbar,
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .game-footnote,
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .session-status{display:none!important}
+ body[data-page="game"][data-active-game="tarneeb"] #main-content{
+   box-sizing:border-box!important;position:relative!important;
+   width:100vw!important;max-width:100vw!important;
+   height:100dvh!important;min-height:0!important;margin:0!important;
+   padding:0!important;overflow:hidden!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .game-toolbar{
+   box-sizing:border-box!important;position:absolute!important;
+   top:max(3px,env(safe-area-inset-top))!important;left:5px!important;right:5px!important;
+   width:calc(100% - 10px)!important;height:67px!important;min-height:0!important;
+   margin:0!important;padding:3px 5px!important;
+   display:flex!important;flex-wrap:wrap!important;gap:2px 4px!important;
+   align-items:center!important;justify-content:center!important;
+   z-index:70!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .game-toolbar :is(.ghost,.icon-button,.room-theme-button){
+   min-width:27px!important;min-height:26px!important;
+   height:27px!important;padding:2px 5px!important;font-size:10px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .game-toolbar .table-tools{
+   display:flex!important;justify-content:center!important;
+   width:auto!important;flex-wrap:nowrap!important;gap:3px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface{
+   position:absolute!important;inset:0!important;
+   box-sizing:border-box!important;width:100%!important;height:100%!important;
+   min-height:0!important;margin:0!important;padding:0!important;
+   overflow:hidden!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div{
+   position:absolute!important;inset:0!important;
+   box-sizing:border-box!important;width:100%!important;height:100%!important;
+   min-height:0!important;padding:0!important;margin:0!important;
+   overflow:hidden!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-area.mobile-premium-table{
+   box-sizing:border-box!important;position:absolute!important;
+   top:var(--one-board-top)!important;left:clamp(9px,3vw,20px)!important;
+   right:clamp(9px,3vw,20px)!important;
+   width:calc(100vw - 2 * clamp(9px,3vw,20px))!important;
+   height:var(--one-board-height)!important;min-height:0!important;
+   margin:0!important;padding:0!important;
+   transform:none!important;overflow:visible!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-area.mobile-premium-table>.felt-table{
+   box-sizing:border-box!important;position:relative!important;
+   height:100%!important;min-height:0!important;max-height:none!important;
+   width:100%!important;margin:0!important;
+   border-radius:32% / 23%!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-area.mobile-premium-table>.approved-six-score-panel.owner-game01-seat-score-layout{
+   top:calc(77px - var(--one-board-top))!important;
+   left:3px!important;right:auto!important;
+   transform:none!important;transform-origin:top left!important;
+   max-width:calc(50% - 5px)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-area.mobile-premium-table>.last-trick-panel{
+   top:calc(77px - var(--one-board-top))!important;
+   right:0!important;left:auto!important;
+   transform:scale(.66)!important;transform-origin:top right!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label{
+   display:none!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand{
+   box-sizing:border-box!important;position:absolute!important;
+   top:calc(var(--one-board-top) + var(--one-board-height) - 151px)!important;
+   bottom:auto!important;left:10px!important;right:10px!important;
+   width:calc(100vw - 20px)!important;height:96px!important;min-height:0!important;
+   margin:0!important;padding:2px!important;
+   display:flex!important;justify-content:flex-start!important;
+   align-items:flex-start!important;gap:0!important;
+   direction:ltr!important;flex-wrap:nowrap!important;
+   overflow:visible!important;scroll-snap-type:none!important;
+   transform:none!important;touch-action:manipulation!important;
+   z-index:21!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card{
+   box-sizing:border-box!important;position:relative!important;
+   width:var(--one-card-w)!important;min-width:var(--one-card-w)!important;
+   flex:0 0 var(--one-card-w)!important;
+   height:clamp(66px,11dvh,88px)!important;min-height:0!important;
+   margin:0 0 0 calc(var(--one-card-step) - var(--one-card-w))!important;
+   padding:3px!important;
+   transform:none!important;rotate:0deg!important;
+   border-radius:5px!important;
+   touch-action:manipulation!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card:first-child{margin-left:0!important}
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card .card-corner{font-size:12px!important;left:3px!important;top:3px!important}
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card .card-corner i{font-size:10px!important}
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card .card-corner.bottom{
+   top:auto!important;left:auto!important;right:3px!important;bottom:3px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card>b{font-size:26px!important}
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card:not(:disabled):hover,
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand>.playing-card:not(:disabled):focus-visible{
+   transform:translateY(-6px)!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .tarneeb-bid-options{
+   box-sizing:border-box!important;display:grid!important;
+   grid-template-columns:repeat(4,minmax(0,1fr))!important;
+   gap:4px!important;width:min(168px,100%)!important;
+   justify-content:center!important;margin-left:auto!important;margin-right:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .tarneeb-bid-options button{
+   min-width:0!important;width:100%!important;height:36px!important;
+   min-height:36px!important;margin:0!important;padding:0!important;
+   font-size:12px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-center .center-panel{
+   max-width:100%!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .player-0{
+   bottom:-17px!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .player-2{
+   top:-17px!important;
+ }
+}
+@media(max-width:650px) and (max-height:650px){
+ body[data-page="game"][data-active-game="tarneeb"]{
+   --one-board-top:190px;--one-board-height:calc(100dvh - 242px);
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .table-area.mobile-premium-table>.last-trick-panel{
+   transform:scale(.58)!important;
+ }
+}
+
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-area.mobile-premium-table>.approved-six-score-panel.owner-game01-seat-score-layout{
+   box-sizing:border-box!important;
+   width:clamp(118px,39vw,156px)!important;
+   max-width:clamp(118px,39vw,156px)!important;
+ }
+}
+
+/* Put classic-theme bid title back inside the felt's central bid panel.
+   Legacy CSS paints the heading up in the scoreboard top row on small phones. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>.eyebrow,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>h2{
+   display:block!important;position:static!important;inset:auto!important;
+   margin:0 0 3px!important;padding:0!important;
+   transform:none!important;translate:none!important;
+   white-space:normal!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>.eyebrow{font-size:9px!important}
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>h2{font-size:13px!important;line-height:1.15!important}
+}
+
+/* 2026-12-11 Game01 mobile four-theme polish. Classic sides previously hung
+   36px beyond the felt edge and were cropped by single-screen layout.
+   Fix only themes 1/2; leave owner-approved photo themes 3/4 untouched. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-area.mobile-premium-table>.felt-table>.player-1{
+   right:-5px!important;left:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-area.mobile-premium-table>.felt-table>.player-3{
+   left:-5px!important;right:auto!important;
+ }
+ /* Retain the existing accessible hand-sort action. Earlier 1-screen CSS
+    hid its entire hand-label parent, making sorting impossible on phones. */
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label{
+   box-sizing:border-box!important;display:flex!important;
+   position:absolute!important;top:auto!important;
+   bottom:max(5px,env(safe-area-inset-bottom))!important;
+   left:5px!important;right:auto!important;width:36px!important;height:33px!important;
+   margin:0!important;padding:0!important;
+   align-items:center!important;justify-content:center!important;
+   background:transparent!important;z-index:65!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>span{
+   display:none!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>.hand-sort{
+   display:inline-flex!important;align-items:center!important;justify-content:center!important;
+   box-sizing:border-box!important;width:34px!important;height:32px!important;
+   min-width:34px!important;min-height:32px!important;
+   margin:0!important;padding:0!important;border-radius:9px!important;
+   border:1px solid #d4b478!important;background:#163a2fdc!important;
+   color:#fff8db!important;font-size:0!important;line-height:1!important;
+   z-index:66!important;white-space:nowrap!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>.hand-sort:before{
+   content:"⇅";display:inline-block;font-size:22px;font-family:Tahoma,Arial,sans-serif;
+ }
+}
+
+/* All four themes: the top player's decorative 13-card fan used to cover
+   the trump heading and white suit buttons. Put the whole chooser below the
+   fan, above the lower hand; preserve four visible full-size controls. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .felt-table .table-center:has(.suit-options)>.center-panel{
+   position:relative!important;
+   transform:translateY(67px)!important;
+   top:0!important;
+ }
+}
+</style>
 </body></html>
