@@ -50,6 +50,21 @@ const measurement=await pg.evaluate(()=>{
  const cardEls=[...document.querySelectorAll('.last-trick-panel .last-trick-layout-4>.last-trick-play>.playing-card')];
  const bidButtons=[...document.querySelectorAll('.tarneeb-bid-options button')];
  const handCards=[...document.querySelectorAll('.hand>.playing-card')];
+ const hand=el('.hand');
+ let handSweep=null;
+ if(hand){
+   const original=hand.scrollLeft,max=hand.scrollWidth-hand.clientWidth;
+   const sweep=[];
+   for(const p of [0, .25, .5, .75, 1, -1, -.75, -.5, -.25]){
+     hand.scrollLeft=max*p;
+     const hr=hand.getBoundingClientRect();
+     sweep.push({p,scrollLeft:hand.scrollLeft,first:rect(handCards[0]),last:rect(handCards.at(-1)),
+       visibleCardCount:handCards.filter(c=>{const r=c.getBoundingClientRect();return r.right>hr.left+3&&r.left<hr.right-3}).length});
+   }
+   hand.scrollLeft=original;
+   handSweep={overflowX:getComputedStyle(hand).overflowX,overflowY:getComputedStyle(hand).overflowY,
+    width:hand.clientWidth,scrollWidth:hand.scrollWidth,maxScroll:max,start:original,sweep};
+ }
  const arc=el('.approved-turn-arc'),target=el('.owner-game01-winning-target');
  const elements=[...document.querySelectorAll('.owner-game01-seat-score, .owner-game01-winning-target')];
  return {
@@ -67,7 +82,7 @@ const measurement=await pg.evaluate(()=>{
   bidHeadingRect:rect(el('.table-center .center-panel>h2')),
   bidEyebrowRect:rect(el('.table-center .center-panel>.eyebrow')),
   centerRect:rect(el('.table-center .center-panel')),
-  handRect:rect(el('.hand')),handCards:handCards.map(rect),
+  handRect:rect(el('.hand')),handCards:handCards.map(rect),handSweep,
   handClipped:handCards.filter(card=>{const r=card.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).map(c=>{const r=c.getBoundingClientRect();return {left:r.left,right:r.right};}),
   menuRect:rect(el('.game-toolbar')),
   ringExists:!!arc,ringOffset:arc?parseFloat(arc.style.strokeDashoffset):null,
@@ -96,7 +111,16 @@ if(overlap(score,measurement.bidHeadingRect)>5)failures.push('score obscures bid
 if(overlap(score,measurement.bidEyebrowRect)>5)failures.push('score obscures bid eyebrow');
 if(overlap(score,measurement.nameRects?.[2])>5)failures.push('score obscures top player name');
 if(overlap(score,measurement.menuRect)>5)failures.push('score overlaps top toolbar');
-if(measurement.handClipped?.length)failures.push('hand has clipped playing cards');
+if(measurement.handClipped?.length){
+ const sweep=measurement.handSweep;
+ if(!sweep||!['auto','scroll'].includes(sweep.overflowX)||sweep.maxScroll<20)
+  failures.push('hand clipped with no horizontal scrolling');
+ else {
+  const first=sweep.sweep.some(p=>p.first&&p.first.left>=measurement.handRect.left-5&&p.first.right<=measurement.handRect.right+5);
+  const last=sweep.sweep.some(p=>p.last&&p.last.left>=measurement.handRect.left-5&&p.last.right<=measurement.handRect.right+5);
+  if(!first||!last)failures.push('hand first or last card cannot be reached by horizontal swipe');
+ }
+}
 if(measurement.cardClipped)failures.push('zero-sized trick card');
 if(measurement.hiddenNames)failures.push('hidden scoreboard labels');
 if(errors.length)failures.push('js errors '+errors.join(' | '));
@@ -107,7 +131,7 @@ docOverflow:measurement.scrollWidth-measurement.innerWidth,
 ringExists:measurement.ringExists,trickCards:measurement.trickCards,
 playerRects:measurement.playerRects,nameRects:measurement.nameRects,
  bids:measurement.bidsRect,bidButtons:measurement.bidButtons,center:measurement.centerRect,hand:measurement.handRect,
- handClipped:measurement.handClipped, handCards:measurement.handCards,
+ handClipped:measurement.handClipped, handCards:measurement.handCards,handSweep:measurement.handSweep,
  warnings,missing,errors};
 all.push(result);
 await pg.screenshot({path:path.join(out,vp.name+'-theme'+theme+'.png'),fullPage:true,animations:'disabled'});
