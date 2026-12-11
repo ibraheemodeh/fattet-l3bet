@@ -15359,4 +15359,20 @@ if(!approvalGame){start('tarneeb');}
  }
 }
 </style>
+
+<style id="game01-mobile-bidding-hand-clearance-qa-20261211">
+/* Game01 mobile <=380px in photo themes: 7..13 bid buttons wrap over
+   three rows. Lower the hand to stop cards hiding bid buttons or the PASS
+   control, without moving the player names, altering card sizes or rules. */
+@media(max-width:380px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface:has(.tarneeb-bid-options)>div>.hand{
+  bottom:48px!important;
+ }
+}
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  padding-bottom:14px!important;
+ }
+}
+</style>
 </body></html>
