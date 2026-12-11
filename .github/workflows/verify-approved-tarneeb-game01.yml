@@ -1,0 +1,46 @@
+name: Verify locked approved Tarneeb Game01 snapshot
+
+on:
+  push:
+    branches: [gh-pages]
+  pull_request:
+    branches: [gh-pages]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify-approved-snapshot:
+    name: verify-approved-snapshot
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout exact candidate revision
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Reject any modification or deletion of owner-approved Game01
+        shell: bash
+        run: |
+          set -euo pipefail
+          readonly path="tarneeb-approved-20261210.html"
+          readonly expected="238adcc617a8b3d0519f7d146e87a2281921d968"
+          if [[ ! -f "$path" ]]; then
+            echo "::error file=$path::Approved Game01 missing. Do not publish. Restore exact approved snapshot, then get owner authorization for any change."
+            exit 1
+          fi
+          actual="$(git hash-object -- "$path")"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error file=$path::Owner-approved Game01 changed. Expected Git blob $expected but found $actual. Reject release and ask owner. Do not self-repair."
+            exit 1
+          fi
+          echo "PASS: Approved Game01 snapshot untouched (Git blob SHA: $actual)."
+          echo "Game02–Game50 can be developed independently. This check does not validate their rules or UI."
+
+      - name: Explain protection boundary
+        if: always()
+        shell: bash
+        run: |
+          echo "This workflow detects a mismatch. To prevent publication of a bad push, protect gh-pages, require pull requests and require verify-approved-snapshot before merge."
