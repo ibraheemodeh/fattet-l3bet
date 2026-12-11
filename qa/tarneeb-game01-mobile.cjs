@@ -5,7 +5,8 @@ const out='test-output/game01-mobile';
 fs.mkdirSync(out,{recursive:true});
 const viewports=[
  {name:'320x740',w:320,h:740},{name:'360x800',w:360,h:800},
- {name:'375x812',w:375,h:812},{name:'390x844',w:390,h:844},{name:'430x932',w:430,h:932}
+ {name:'375x812',w:375,h:812},{name:'390x844',w:390,h:844},{name:'430x932',w:430,h:932},
+ {name:'480x900',w:480,h:900},{name:'600x1024',w:600,h:1024}
 ];
 const themes=['1','2','3','4'];
 const target=process.env.QA_TARGET||'preview/tarneeb-game01-mobile-tested-20261211.html';
@@ -120,6 +121,8 @@ if(overlap(score,measurement.bidsRect)>5)failures.push('score obscures bid optio
 if(overlap(measurement.handRect,measurement.bidsRect)>3)failures.push('hand overlaps bid options');
 if(measurement.blockedBidButtons?.length)failures.push('bid buttons obstructed from touch: '+measurement.blockedBidButtons.map(x=>x.text).join(','));
 if(overlap(measurement.handRect,measurement.nameRects?.[0])>3)failures.push('hand obscures own player name');
+if(overlap(measurement.handRect,measurement.playerRects?.[1])>3)failures.push('hand obscures right player seat');
+if(overlap(measurement.handRect,measurement.playerRects?.[3])>3)failures.push('hand obscures left player seat');
 if(overlap(score,measurement.bidHeadingRect)>5)failures.push('score obscures bid heading');
 if(overlap(score,measurement.bidEyebrowRect)>5)failures.push('score obscures bid eyebrow');
 if(overlap(score,measurement.nameRects?.[2])>5)failures.push('score obscures top player name');
