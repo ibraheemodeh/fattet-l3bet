@@ -31,6 +31,10 @@ jobs:
         run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
       - name: All 49 theme and four-viewport cases
         run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-theme-default.cjs
+      - name: All 49 panel geometry and visible 30s clocks on four viewports
+        run: CHROME_BIN=/usr/bin/google-chrome STRICT_LAYOUT=1 node qa/port49-panel-geometry.cjs
+      - name: All 49 settings, theme, pause, restart and restore controls
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-controls-persistence.cjs
       - name: Last-trick / scoreboard geometry
         run: CHROME_BIN=/usr/bin/google-chrome STRICT_TRICK=1 node qa/lasttrick-occlusion-49.cjs
       - uses: actions/upload-artifact@v4
@@ -45,5 +49,7 @@ jobs:
             test-output/deep49-extended
             test-output/real-moves49
             test-output/port49
+            test-output/layout49
+            test-output/port49-controls
             test-output/lasttrick49
           retention-days: 14
