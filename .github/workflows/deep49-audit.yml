@@ -23,6 +23,8 @@ jobs:
         run: CHROME_BIN=/usr/bin/google-chrome DEEP_STEPS=200 node qa/deep-gameplay-49.cjs
       - name: Real human game moves through Chrome UI on phone and desktop
         run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
+      - name: Check genuine trick panels for scoreboard/seat collisions
+        run: CHROME_BIN=/usr/bin/google-chrome STRICT_TRICK=0 node qa/lasttrick-occlusion-49.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,4 +32,5 @@ jobs:
           path: |
             test-output/deep49
             test-output/real-moves49
+            test-output/lasttrick49
           retention-days: 14
