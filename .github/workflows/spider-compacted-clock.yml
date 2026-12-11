@@ -1,0 +1,27 @@
+name: Spider compacted-clock regression
+on:
+  push:
+    branches:
+      - fix/spider-compacted-save-clock-freeze-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  clock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spider-clock-server.log 2>&1 &
+      - name: Test 30s freeze on 500KB quota-compacted Spider state
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/spider-compacted-clock-freeze.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spider-clock-qa
+          path: test-output/spider-clock-compacted
+          retention-days: 14
