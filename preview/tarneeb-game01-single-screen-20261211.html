@@ -15542,5 +15542,19 @@ if(!approvalGame){start('tarneeb');}
    max-width:clamp(118px,39vw,156px)!important;
  }
 }
+
+/* Put classic-theme bid title back inside the felt's central bid panel.
+   Legacy CSS paints the heading up in the scoreboard top row on small phones. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>.eyebrow,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>h2{
+   display:block!important;position:static!important;inset:auto!important;
+   margin:0 0 3px!important;padding:0!important;
+   transform:none!important;translate:none!important;
+   white-space:normal!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>.eyebrow{font-size:9px!important}
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>h2{font-size:13px!important;line-height:1.15!important}
+}
 </style>
 </body></html>
