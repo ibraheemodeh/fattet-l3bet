@@ -8,7 +8,7 @@
  */
 const puppeteer=require('puppeteer-core');
 const fs=require('node:fs');
-const out='test-output/deep49';
+const out=process.env.DEEP_LABEL==='extended'?'test-output/deep49-extended':'test-output/deep49';
 fs.mkdirSync(out,{recursive:true});
 const games=['syrian','400','trix-complex','trix-complex-partner','trix-partner','trix','hand','hand-partner','hand-saudi','hand-saudi-partner','banakil','complex-cc','cc-partner','kasra','kasra-partner','kout4','kout6','baloot','leekha','bent','basra','egyptian','estimation','jackaroo','jackaroo-complex','dama','tonj','concan','domino','domino-partner','ronda','saudi-deal','monopo-deal','oono','chess','ludo','bank','mahbooseh','tawla31','oldmaid','shesh','sevens','batak','tito','solitaire','oono-plus','spider','snakes','mines'];
 const seeds=process.env.DEEP_SEEDS==='ONE'?[101]:[101,197,313];
