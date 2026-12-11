@@ -1,0 +1,28 @@
+name: Tarneeb Game01 four themes all phases mobile audit
+on:
+  push:
+    branches: [qa/tarneeb-mobile-four-themes-full-review-20261211]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  four-themes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser automation
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Serve static candidate locally
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/game01-phases-http.log 2>&1 &
+      - name: Verify all phases and four themes
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/tarneeb-game01-mobile-phases.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tarneeb-mobile-four-themes-phases
+          path: test-output/game01-all-phases
+          retention-days: 7
