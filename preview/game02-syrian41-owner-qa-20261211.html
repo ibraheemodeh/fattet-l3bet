@@ -13699,7 +13699,7 @@ class Chess {
 ;
 const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const C=globalThis.Cards, ENGINES={tarneeb:Tarneeb,trix:Trix,domino:Domino,sevens:Sevens,oldmaid:Oldmaid,mines:Mines,snakes:Snakes,solitaire:Solitaire,individual:Individual,basra:Basra,spider:Spider,penalties:Penalties,auction:Auction,baloot:Baloot,rummy:Rummy,concan:Concan,oono:Oono,tonj:Tonj,deal:PropertyDeal,dama:Dama,backgammon:Backgammon,race:Race,ronda:Ronda};
-const KEY='fattet-l3bet-game02-fidelity-preview-20261211', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'1',cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
+const KEY='fattet-l3bet-game02-fidelity-preview-20261211', defaultData=()=>({version:1,profile:{name:'إبراهيم',speed:850,sound:true,theme:'emerald',roomTheme:'3',cardStyle:'clean',largeCards:false,handOrder:'suit'},records:[],favorites:[],active:null});
 let data=defaultData(),storageOK=true;
 function restoreData(raw){
  if(raw?.version!==1||typeof raw!=='object'||Array.isArray(raw))throw Error('ملف النسخة الاحتياطية غير متوافق');
