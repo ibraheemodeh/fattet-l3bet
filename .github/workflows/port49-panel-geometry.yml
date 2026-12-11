@@ -1,0 +1,36 @@
+name: Port49 scoreboard visual geometry QA
+on:
+  push:
+    branches:
+      - feature/port49-complete-score-layout-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  layout-49:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chrome Puppeteer
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Serve independent 50-game preview
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/layout49-http.log 2>&1 &
+      - name: Test 49 score panels and board geometry at four viewport sizes
+        run: CHROME_BIN=/usr/bin/google-chrome STRICT_LAYOUT=1 node qa/port49-panel-geometry.cjs
+      - name: Verify 49 real UI toolbar and global theme/save/reload flows
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-controls-persistence.cjs
+      - name: Repeat all 784 four-theme Chrome cases after scoreboard layout fix
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-theme-default.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: port49-layout-qa
+          path: |
+            test-output/layout49/
+            test-output/port49-controls/
+            test-output/port49/
+          retention-days: 14

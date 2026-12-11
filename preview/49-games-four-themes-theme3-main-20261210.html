@@ -15014,8 +15014,14 @@ function trixKingdomResults(s){
 function approvedSixScorePanel(s){
  if(!APPROVED_SIX_CLOCK_IDS.has(active?.id))return '';
  if(s.kind==='trix')return trixKingdomResults(s);
- return '<aside class="approved-six-score-panel approved-standard-scores owner-score-style" role="group" data-score-style="cards-2x2" data-approved-six-scoreboard aria-label="جدول النتائج">'+
-  '<strong class="approved-score-heading">جدول النتائج</strong>'+
+ // Do not call status-only chess/solo puzzle panels a scoreboard. Reuse
+ // actual points only when the engine supplies them; Tarneeb remains unchanged.
+ const hasPoints=Array.isArray(s.scores)&&s.scores.length>0;
+ const title=s.kind==='tarneeb'||hasPoints?'جدول النتائج':
+   s.kind==='mines'&&s.variant!=='classic'?'النتيجة':
+   s.kind==='spider'?'تقدّم اللعبة':'حالة اللعب';
+ return '<aside class="approved-six-score-panel approved-standard-scores owner-score-style" role="group" data-score-style="cards-2x2" data-approved-six-scoreboard aria-label="'+title+'">'+
+  '<strong class="approved-score-heading">'+title+'</strong>'+
   (s.kind==='tarneeb'?'<div class="scoreboard-values tarneeb-versus-scores" role="group" aria-label="نقاط نحن وهم"><div class="score-team" data-tarneeb-team-score="0"><small>نحن</small><b dir="ltr">'+s.scores[0]+'</b></div><div class="score-team" data-tarneeb-team-score="1"><small>هم</small><b dir="ltr">'+s.scores[1]+'</b></div></div>':'<div class="scoreboard-values">'+scores(s)+'</div>')+
   (s.kind==='tarneeb'?'<div class="tarneeb-score-live" role="status" aria-label="الأكلات الحالية"><span>أكلات فريقك <b data-tarneeb-score-tricks="0">'+s.tricks[0]+'</b></span><span>أكلات الخصم <b data-tarneeb-score-tricks="1">'+s.tricks[1]+'</b></span></div>':'')+'</aside>';
 }
