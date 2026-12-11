@@ -93,6 +93,7 @@ for(const size of sizes)for(const theme of themes)for(const phase of phases){
   if(phase==='trump'&&m.buttons.length!==4)fail.push('trump choices not four');
   if(phase==='bid'&&m.buttons.length!==7)fail.push('bid choices not seven');
   if(!m.menu)fail.push('theme menu missing');
+  if(!m.sortBtn||m.sortBtn.width<20||m.sortBtn.height<20||m.sortBtn.left<-1||m.sortBtn.right>size.w+1||m.sortBtn.top<0||m.sortBtn.bottom>size.h+1)fail.push('sort hand control invisible or clipped');
   if(errors.length)fail.push('js errors '+errors.slice(0,2).join(' | '));
   const row={size:size.name,theme,phase,fail,metrics:{score:m.score,last:m.last,center:m.center,table:m.table,hand:m.hand,bid:m.bidOptions,suits:m.suitOptions,trick:m.trickCards,buttons:m.buttons,sort:m.sortBtn,result:m.result,activeCount:m.activeCount}};
   results.push(row);
@@ -102,6 +103,26 @@ for(const size of sizes)for(const theme of themes)for(const phase of phases){
       const sample=await pg.screenshot({type:'jpeg',quality:50,fullPage:false});
       console.log('PHONE_CAPTURE_'+theme+'_'+phase+'_START:'+sample.toString('base64')+':PHONE_CAPTURE_END');
     }
+  }
+  if(size.name==='390x844'&&theme==='3'&&phase==='bid'){
+    try{
+      const before=await pg.evaluate(()=>({cards:[...document.querySelectorAll('.hand>[data-card]')].map(x=>x.dataset.card).join(','),scores:[...active.state.scores].join(','),hand:data.profile.handOrder}));
+      await pg.click('[data-action="sort-hand"]',{timeout:6000});
+      const after=await pg.evaluate(()=>({cards:[...document.querySelectorAll('.hand>[data-card]')].map(x=>x.dataset.card).join(','),scores:[...active.state.scores].join(','),hand:data.profile.handOrder}));
+      if(before.hand===after.hand||before.scores!==after.scores||before.cards===after.cards)row.fail.push('sort-hand not usable or resets match');
+    }catch(e){row.fail.push('sort-hand physical click failed '+String(e).slice(0,140));}
+  }
+  if(size.name==='390x844'&&theme==='3'&&phase==='play'){
+    try{
+      const before=await pg.evaluate(()=>({state:[...active.state.scores].join(',')+':'+active.state.phase,hand:active.state.hands[0].map(x=>x.id).join(','),key:active.key}));
+      const seen=[];
+      for(let i=0;i<4;i++){
+        await pg.click('[data-action="room-themes"]',{timeout:6000});
+        seen.push(await pg.evaluate(()=>document.body.dataset.roomTheme));
+      }
+      const after=await pg.evaluate(()=>({state:[...active.state.scores].join(',')+':'+active.state.phase,hand:active.state.hands[0].map(x=>x.id).join(','),key:active.key}));
+      if(seen.join(',')!=='4,1,2,3'||JSON.stringify(before)!==JSON.stringify(after))row.fail.push('cycle themes loses match or changes wrong '+seen.join(','));
+    }catch(e){row.fail.push('theme switching failed '+String(e).slice(0,140));}
   }
   if(size.name==='390x844'&&theme==='1'){
     if(phase==='trump'){
