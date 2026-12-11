@@ -24,13 +24,18 @@ const simpleRect=(e)=>{if(!e)return null;const b=e.getBoundingClientRect();retur
     result=await page.evaluate((id)=>{
      if(typeof createGame!=='function')throw Error('missing createGame');
      createGame(id);
-     const surface=document.querySelector('.play-surface.owner-extra-scoreboard');
-     const panel=surface?.querySelector(':scope > .approved-six-score-panel')||null;
-     const next=panel?.nextElementSibling;
      const area=document.querySelector('.play-surface');
+     // Expanded games mount the panel directly inside play-surface; card
+     // tables mount the accepted panel inside .table-area. Both are valid.
+     const expanded=area?.classList.contains('owner-extra-scoreboard');
+     const table=area?.querySelector('.table-area.mobile-premium-table');
+     const panel=expanded
+       ?area.querySelector(':scope > .approved-six-score-panel')
+       :table?.querySelector(':scope > .approved-six-score-panel');
+     const next=expanded ? panel?.nextElementSibling : table?.querySelector(':scope > .felt-table');
      const rect=e=>{if(!e)return null;const b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};};
      return {id,kind:active?.state?.kind,engine:active?.id,theme:document.body.dataset.roomTheme,
-      surface:rect(surface||area),panel:rect(panel),board:rect(next),hasPanel:!!panel,
+      surface:rect(expanded?area:(table||area)),panel:rect(panel),board:rect(next),hasPanel:!!panel,layout:expanded?'expanded':'table',
       hasTrick:!!document.querySelector('[data-last-trick-panel]'),
       oldmaidCardCount:document.querySelectorAll('.hidden-hand>.card-back').length,
       viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
