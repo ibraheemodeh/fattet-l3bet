@@ -24,6 +24,7 @@ jobs:
       - name: Real human game moves through Chrome UI on phone and desktop
         run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
       - name: Check genuine trick panels for scoreboard/seat collisions
+        if: always()
         run: CHROME_BIN=/usr/bin/google-chrome STRICT_TRICK=0 node qa/lasttrick-occlusion-49.cjs
       - uses: actions/upload-artifact@v4
         if: always()
