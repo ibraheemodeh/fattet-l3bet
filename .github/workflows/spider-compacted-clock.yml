@@ -35,6 +35,8 @@ jobs:
         run: CHROME_BIN=/usr/bin/google-chrome STRICT_LAYOUT=1 node qa/port49-panel-geometry.cjs
       - name: All 49 settings, theme, pause, restart and restore controls
         run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-controls-persistence.cjs
+      - name: 49-game 30s turn clock start/drain and theme preservation
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/all49-clock-theme-noreset.cjs
       - name: Last-trick / scoreboard geometry
         run: CHROME_BIN=/usr/bin/google-chrome STRICT_TRICK=1 node qa/lasttrick-occlusion-49.cjs
       - uses: actions/upload-artifact@v4
@@ -52,4 +54,5 @@ jobs:
             test-output/layout49
             test-output/port49-controls
             test-output/lasttrick49
+            test-output/clock-theme49
           retention-days: 14
