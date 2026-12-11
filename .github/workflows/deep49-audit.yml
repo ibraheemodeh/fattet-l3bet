@@ -21,9 +21,13 @@ jobs:
         run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/deep49-http.log 2>&1 &
       - name: Seeded Game02-50 engine traversal, conservation and persisted sessions
         run: CHROME_BIN=/usr/bin/google-chrome DEEP_STEPS=200 node qa/deep-gameplay-49.cjs
+      - name: Real human game moves through Chrome UI on phone and desktop
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: deep49-engine-audit
-          path: test-output/deep49
+          path: |
+            test-output/deep49
+            test-output/real-moves49
           retention-days: 14
