@@ -135,3 +135,46 @@ body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([d
 body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]):is([data-room-theme="3"],[data-room-theme="4"]) .rummy-top{
  border-color:var(--port-border)!important;
 }
+
+
+/* 2026-12-11: Real 49-game geometry audit proved fixed 112/132px
+   reservation overlapped taller result cards in 48 cases. Preserve the
+   approved Tarneeb/Trix physical-table geometry. Expanded/puzzle/board
+   games instead let the top-left real scoreboard claim its natural height,
+   so it can never visually cover the subsequent interactive board. */
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]) .play-surface.owner-extra-scoreboard{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:10px!important;
+  padding-top:10px!important;
+  min-width:0;
+}
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]) .play-surface.owner-extra-scoreboard>.approved-six-score-panel{
+  position:relative!important;
+  z-index:1!important;
+  top:auto!important;
+  left:auto!important;
+  right:auto!important;
+  margin:0!important;
+  align-self:flex-end!important; /* physical left on our RTL column */
+  width:min(327px,100%)!important;
+  max-width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  box-sizing:border-box!important;
+}
+body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]) .play-surface.owner-extra-scoreboard>.approved-six-score-panel + div{
+  min-width:0!important;
+  position:relative;
+}
+@media(max-width:650px){
+  body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]) .play-surface.owner-extra-scoreboard{
+    gap:8px!important;
+    padding-top:8px!important;
+  }
+  body[data-page="game"][data-active-game]:not([data-active-game="tarneeb"]) .play-surface.owner-extra-scoreboard>.approved-six-score-panel{
+    width:min(275px,100%)!important;
+    max-width:100%!important;
+  }
+}
