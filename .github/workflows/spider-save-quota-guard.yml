@@ -19,6 +19,8 @@ jobs:
       - run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spider-fixed-server.log 2>&1 &
       - name: Reproduce and repair 5MB quota with 1800 Spider actions
         run: CHROME_BIN=/usr/bin/google-chrome node qa/spider-quota-regression.cjs
+      - name: Force small 500KB quota and verify 64-step fallback
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/spider-low-quota-regression.cjs
       - name: Repeat extended 49-game near-full-match simulation
         run: CHROME_BIN=/usr/bin/google-chrome DEEP_SEEDS=ONE DEEP_STEPS=1800 DEEP_ROUNDS=25 DEEP_LABEL=extended node qa/deep-gameplay-49.cjs
       - name: Repeat all 49 actual human moves on phone and desktop
@@ -31,6 +33,7 @@ jobs:
           name: spider-fix-qa
           path: |
             test-output/spider-quota-fixed/
+            test-output/spider-low-quota/
             test-output/deep49-extended/
             test-output/real-moves49/
             test-output/lasttrick49/
