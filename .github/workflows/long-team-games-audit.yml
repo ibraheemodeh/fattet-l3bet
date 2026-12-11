@@ -1,0 +1,27 @@
+name: Long-game outcome probe for Syrian 41 400 Kout6
+on:
+  push:
+    branches:
+      - audit/long-individual-kout6-endgame-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  slow-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/long-team-server.log 2>&1 &
+      - name: Run 3x3 bounded 150-round legal game simulations
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/long-team-games.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: long-team-games
+          path: test-output/long-team-games
+          retention-days: 14
