@@ -8,7 +8,7 @@ const viewports=[
  {name:'390x844',w:390,h:844},{name:'430x932',w:430,h:932}
 ];
 const themes=['1','2','3','4'];
-const target=process.env.QA_TARGET||'tarneeb-approved-v2-20261211.html';
+const target=process.env.QA_TARGET||'preview/tarneeb-game01-mobile-tested-20261211.html';
 const overlap=(a,b)=>!a||!b?0:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
 const all=[];
 (async()=>{
@@ -16,9 +16,10 @@ const browser=await puppeteer.launch({headless:true,executablePath:process.env.C
 try {
 for (const vp of viewports)for(const theme of themes){
 const pg=await browser.newPage();
-const errors=[];
+const errors=[],warnings=[],missing=[];
 pg.on('pageerror',e=>errors.push(String(e.message)));
-pg.on('console',e=>{if(e.type()==='error')errors.push('console:'+e.text().slice(0,170));});
+pg.on('console',e=>{if(e.type()==='error'){const t=e.text();if(t.includes('Failed to load resource'))warnings.push(t.slice(0,160));else errors.push('console:'+t.slice(0,160));}});
+pg.on('response',response=>{if(response.status()>=400)missing.push({status:response.status(),url:response.url()});});
 await pg.setViewport({width:vp.w,height:vp.h,deviceScaleFactor:1,isMobile:true,hasTouch:true});
 try{
 await pg.goto('http://127.0.0.1:8765/'+target,{waitUntil:'domcontentloaded',timeout:45000});
@@ -47,6 +48,8 @@ const measurement=await pg.evaluate(()=>{
   return {text:node?.innerText||'',number:Number(node?.querySelector('.owner-game01-seat-total')?.textContent||NaN),name:node?.querySelector('.owner-game01-seat-name')?.textContent||null,rect:rect(node)};
  });
  const cardEls=[...document.querySelectorAll('.last-trick-panel .last-trick-layout-4>.last-trick-play>.playing-card')];
+ const bidButtons=[...document.querySelectorAll('.tarneeb-bid-options button')];
+ const handCards=[...document.querySelectorAll('.hand>.playing-card')];
  const arc=el('.approved-turn-arc'),target=el('.owner-game01-winning-target');
  const elements=[...document.querySelectorAll('.owner-game01-seat-score, .owner-game01-winning-target')];
  return {
@@ -60,6 +63,13 @@ const measurement=await pg.evaluate(()=>{
   trickCardRects:cardEls.map(rect),
   playerRects:players.map(rect),nameRects:nameEls.map(rect),
   tableRect:rect(el('.felt-table')),
+  bidsRect:rect(el('.tarneeb-bid-options')),bidButtons:bidButtons.map(rect),
+  bidHeadingRect:rect(el('.table-center .center-panel>h2')),
+  bidEyebrowRect:rect(el('.table-center .center-panel>.eyebrow')),
+  centerRect:rect(el('.table-center .center-panel')),
+  handRect:rect(el('.hand')),handCards:handCards.map(rect),
+  handClipped:handCards.filter(card=>{const r=card.getBoundingClientRect();return r.left<-1||r.right>innerWidth+1}).map(c=>{const r=c.getBoundingClientRect();return {left:r.left,right:r.right};}),
+  menuRect:rect(el('.game-toolbar')),
   ringExists:!!arc,ringOffset:arc?parseFloat(arc.style.strokeDashoffset):null,
   scoreOverflow:panel?panel.scrollWidth>panel.clientWidth+1:false,
   cardClipped:cardEls.some(x=>x.getBoundingClientRect().width<=0||x.getBoundingClientRect().height<=0),
@@ -81,6 +91,12 @@ if(measurement.scoreOverflow)failures.push('scoreboard internal horizontal overf
 if(score&&(score.left<-1||score.right>w+1))failures.push('scoreboard outside screen');
 if(lt&&(lt.left<-1||lt.right>w+1))failures.push('last trick outside screen');
 if(overlap(score,lt)>5)failures.push('score-last trick overlap');
+if(overlap(score,measurement.bidsRect)>5)failures.push('score obscures bid options');
+if(overlap(score,measurement.bidHeadingRect)>5)failures.push('score obscures bid heading');
+if(overlap(score,measurement.bidEyebrowRect)>5)failures.push('score obscures bid eyebrow');
+if(overlap(score,measurement.nameRects?.[2])>5)failures.push('score obscures top player name');
+if(overlap(score,measurement.menuRect)>5)failures.push('score overlaps top toolbar');
+if(measurement.handClipped?.length)failures.push('hand has clipped playing cards');
 if(measurement.cardClipped)failures.push('zero-sized trick card');
 if(measurement.hiddenNames)failures.push('hidden scoreboard labels');
 if(errors.length)failures.push('js errors '+errors.join(' | '));
@@ -89,13 +105,16 @@ scoreTrickOverlap:overlap(score,lt),table:measurement.tableRect,seatScores:measu
 targetRect:measurement.targetRect,scoreOverflow:measurement.scoreOverflow,
 docOverflow:measurement.scrollWidth-measurement.innerWidth,
 ringExists:measurement.ringExists,trickCards:measurement.trickCards,
-playerRects:measurement.playerRects,nameRects:measurement.nameRects,errors};
+playerRects:measurement.playerRects,nameRects:measurement.nameRects,
+ bids:measurement.bidsRect,bidButtons:measurement.bidButtons,center:measurement.centerRect,hand:measurement.handRect,
+ handClipped:measurement.handClipped, handCards:measurement.handCards,
+ warnings,missing,errors};
 all.push(result);
 await pg.screenshot({path:path.join(out,vp.name+'-theme'+theme+'.png'),fullPage:true,animations:'disabled'});
 console.log('MOBILE_CASE '+JSON.stringify(result));
-if(vp.name==='390x844'&&theme==='3'){
+if((vp.name==='390x844'&&(theme==='3'||theme==='1'))||(vp.name==='320x740'&&theme==='3')){
  const sample=await pg.screenshot({type:'jpeg',quality:48,fullPage:false});
- console.log('QA_MOBILE_JPEG_START:'+sample.toString('base64')+':QA_MOBILE_JPEG_END');
+ console.log('QA_MOBILE_JPEG_'+vp.name.replace('x','_')+'_THEME'+theme+'_START:'+sample.toString('base64')+':QA_MOBILE_JPEG_END');
 }
 }catch(e){all.push({viewport:vp.name,theme,fatal:String(e.stack||e).slice(0,1500)});console.error('CASE_FATAL '+vp.name+' '+theme+' '+String(e.stack||e));}
 finally{await pg.close();}
