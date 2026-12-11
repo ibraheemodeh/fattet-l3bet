@@ -15556,5 +15556,43 @@ if(!approvalGame){start('tarneeb');}
  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>.eyebrow{font-size:9px!important}
  body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-center .center-panel>h2{font-size:13px!important;line-height:1.15!important}
 }
+
+/* 2026-12-11 Game01 mobile four-theme polish. Classic sides previously hung
+   36px beyond the felt edge and were cropped by single-screen layout.
+   Fix only themes 1/2; leave owner-approved photo themes 3/4 untouched. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-area.mobile-premium-table>.felt-table>.player-1{
+   right:-5px!important;left:auto!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="1"],[data-room-theme="2"]) #main-content .table-area.mobile-premium-table>.felt-table>.player-3{
+   left:-5px!important;right:auto!important;
+ }
+ /* Retain the existing accessible hand-sort action. Earlier 1-screen CSS
+    hid its entire hand-label parent, making sorting impossible on phones. */
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label{
+   box-sizing:border-box!important;display:flex!important;
+   position:absolute!important;top:auto!important;
+   bottom:max(5px,env(safe-area-inset-bottom))!important;
+   left:5px!important;right:auto!important;width:36px!important;height:33px!important;
+   margin:0!important;padding:0!important;
+   align-items:center!important;justify-content:center!important;
+   background:transparent!important;z-index:65!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>span{
+   display:none!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>.hand-sort{
+   display:inline-flex!important;align-items:center!important;justify-content:center!important;
+   box-sizing:border-box!important;width:34px!important;height:32px!important;
+   min-width:34px!important;min-height:32px!important;
+   margin:0!important;padding:0!important;border-radius:9px!important;
+   border:1px solid #d4b478!important;background:#163a2fdc!important;
+   color:#fff8db!important;font-size:0!important;line-height:1!important;
+   z-index:66!important;white-space:nowrap!important;
+ }
+ body[data-page="game"][data-active-game="tarneeb"] #main-content .play-surface>div>.hand-label>.hand-sort:before{
+   content:"⇅";display:inline-block;font-size:22px;font-family:Tahoma,Arial,sans-serif;
+ }
+}
 </style>
 </body></html>
