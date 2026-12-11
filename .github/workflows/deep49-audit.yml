@@ -21,6 +21,8 @@ jobs:
         run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/deep49-http.log 2>&1 &
       - name: Seeded Game02-50 engine traversal, conservation and persisted sessions
         run: CHROME_BIN=/usr/bin/google-chrome DEEP_STEPS=200 node qa/deep-gameplay-49.cjs
+      - name: Extended engine completion probe — one seed, up to 25 rounds / 1800 transitions
+        run: CHROME_BIN=/usr/bin/google-chrome DEEP_SEEDS=ONE DEEP_STEPS=1800 DEEP_ROUNDS=25 DEEP_LABEL=extended node qa/deep-gameplay-49.cjs
       - name: Real human game moves through Chrome UI on phone and desktop
         run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
       - name: Check genuine trick panels for scoreboard/seat collisions
@@ -32,6 +34,7 @@ jobs:
           name: deep49-engine-audit
           path: |
             test-output/deep49
+            test-output/deep49-extended
             test-output/real-moves49
             test-output/lasttrick49
           retention-days: 14
