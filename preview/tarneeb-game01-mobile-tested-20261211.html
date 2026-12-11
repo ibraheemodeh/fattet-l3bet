@@ -15375,4 +15375,16 @@ if(!approvalGame){start('tarneeb');}
  }
 }
 </style>
+
+<style id="game01-mobile-side-player-clearance-qa-20261211">
+/* Theme 3/4 hand must remain below side seats and bidding controls AND
+   above own name at all phone widths. Responsive vertical offset only.
+   Keep card shape, widths, tilt, score panel, clock and engine unchanged. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand,
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface:has(.tarneeb-bid-options)>div>.hand{
+  bottom:clamp(48px,calc(100vw - 315px),100px)!important;
+ }
+}
+</style>
 </body></html>
