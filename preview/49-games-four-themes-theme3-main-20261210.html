@@ -14235,6 +14235,7 @@ globalThis.addEventListener?.('hashchange',()=>{
  * Older undo entries that no longer fit cannot survive a page reload; this
  * trade-off is documented and audited, not misrepresented as lossless. */
 let spiderSaveCompacted=false;
+let spiderStoredUndoLimit=null;
 function save(){
  data.active=active;
  // Game01 only: serialize remaining turn time, never runtime startedAt.
@@ -14247,14 +14248,14 @@ function save(){
   ?storedActive.state.undos:null;
  const serialize=(undoLimit)=>{
   const stored=spiderUndo&&undoLimit!==null?
-   {...storedActive,state:{...storedActive.state,undos:spiderUndo.slice(-undoLimit||spiderUndo.length)}}:
+   {...storedActive,state:{...storedActive.state,undos:spiderUndo.slice(undoLimit===0?spiderUndo.length:-undoLimit)}}:
    storedActive;
   return JSON.stringify({...data,active:stored});
  };
  try{
   // A prior quota failure is known to recur at the next Spider move.
   // Preserve the newest checkpoints without retaining the huge old prefix.
-  const serialized=serialize(spiderUndo&&spiderSaveCompacted?256:null);
+  const serialized=serialize(spiderUndo&&spiderSaveCompacted?spiderStoredUndoLimit:null);
   localStorage.setItem(KEY,serialized);
   storageOK=true;
   return;
@@ -14268,6 +14269,7 @@ function save(){
      const recovery={...storedActive,state:{...storedActive.state,undos:kept}};
      localStorage.setItem(KEY,JSON.stringify({...data,active:recovery}));
      spiderSaveCompacted=true;
+     spiderStoredUndoLimit=keep;
      storageOK=true;
      return;
     }catch{}
