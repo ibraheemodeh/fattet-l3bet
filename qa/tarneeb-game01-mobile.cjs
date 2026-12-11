@@ -9,7 +9,7 @@ const viewports=[
  {name:'480x900',w:480,h:900},{name:'600x1024',w:600,h:1024}
 ];
 const themes=['1','2','3','4'];
-const target=process.env.QA_TARGET||'preview/tarneeb-game01-mobile-tested-20261211.html';
+const target=process.env.QA_TARGET||'preview/tarneeb-game01-single-screen-20261211.html';
 const overlap=(a,b)=>!a||!b?0:Math.max(0,Math.min(a.right,b.right)-Math.max(a.left,b.left))*Math.max(0,Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top));
 const all=[];
 (async()=>{
@@ -79,7 +79,7 @@ const measurement=await pg.evaluate(()=>{
  const arc=el('.approved-turn-arc'),target=el('.owner-game01-winning-target');
  const elements=[...document.querySelectorAll('.owner-game01-seat-score, .owner-game01-winning-target')];
  return {
-  innerWidth,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,
+  innerWidth,innerHeight,scrollWidth:document.documentElement.scrollWidth,scrollHeight:document.documentElement.scrollHeight,scrollY:window.scrollY,
   theme:document.body.dataset.roomTheme,
   bodyGame:document.body.dataset.activeGame,
   scoresState:[...active.state.scores],targetState:active.state.target,
@@ -127,7 +127,14 @@ if(overlap(score,measurement.bidHeadingRect)>5)failures.push('score obscures bid
 if(overlap(score,measurement.bidEyebrowRect)>5)failures.push('score obscures bid eyebrow');
 if(overlap(score,measurement.nameRects?.[2])>5)failures.push('score obscures top player name');
 if(overlap(score,measurement.menuRect)>5)failures.push('score overlaps top toolbar');
-if(measurement.handClipped?.length){
+if(measurement.scrollHeight>vp.h+2)failures.push('vertical page overflow '+(measurement.scrollHeight-vp.h));
+if(measurement.handCards.length!==13)failures.push('not all 13 hand cards rendered: '+measurement.handCards.length);
+if(measurement.handClipped.length)failures.push('13-card hand not fully visible without swipe: '+measurement.handClipped.length);
+if(measurement.handSweep?.maxScroll>3)failures.push('hand still has horizontal scrolling '+measurement.handSweep.maxScroll);
+for(const [name,rect] of [['score',score],['last trick',lt],['hand',measurement.handRect],['table',measurement.tableRect],['toolbar',measurement.menuRect],...measurement.nameRects.map((r,i)=>['seat name '+i,r])]){
+ if(rect&&(rect.top<0||rect.bottom>vp.h+1))failures.push(name+' outside one phone screen: '+Math.round(rect.top)+'..'+Math.round(rect.bottom));
+}
+if(measurement.handClipped?.length&&process.env.ALLOW_OLD_SCROLL_BEHAVIOR==='1'){
  const sweep=measurement.handSweep;
  if(!sweep||!['auto','scroll'].includes(sweep.overflowX)||sweep.maxScroll<20)
   failures.push('hand clipped with no horizontal scrolling');
