@@ -1,0 +1,28 @@
+name: Tarneeb Game01 mobile real-browser geometry QA
+on:
+  push:
+    branches: [qa/tarneeb-mobile-deep-audit-20261211]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  mobile-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install Chrome automation
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Run local game preview server
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/game01-mobile-http.log 2>&1 &
+      - name: Inspect four phone widths across four themes
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/tarneeb-game01-mobile.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: tarneeb-game01-mobile-screenshots
+          path: test-output/game01-mobile
+          retention-days: 7
