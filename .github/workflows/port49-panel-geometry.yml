@@ -23,6 +23,8 @@ jobs:
         run: CHROME_BIN=/usr/bin/google-chrome STRICT_LAYOUT=1 node qa/port49-panel-geometry.cjs
       - name: Verify 49 real UI toolbar and global theme/save/reload flows
         run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-controls-persistence.cjs
+      - name: Repeat all 784 four-theme Chrome cases after scoreboard layout fix
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/port49-theme-default.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -30,4 +32,5 @@ jobs:
           path: |
             test-output/layout49/
             test-output/port49-controls/
+            test-output/port49/
           retention-days: 14
