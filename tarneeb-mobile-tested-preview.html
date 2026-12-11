@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معاينة الجوال - النسخة المصححة قيد الفحص</title>
+<style>
+:root{color-scheme:dark;font-family:Tahoma,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:#111a22;color:#f2eadc}
+header{padding:15px 14px 10px;text-align:center}
+h1{font-size:20px;margin:0 0 8px}
+p{font-size:13px;line-height:1.6;color:#cdd0cd;margin:0 0 12px}
+.controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:center;max-width:800px;margin:0 auto 14px;padding:0 9px}
+button,a.action{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:9px 13px;border-radius:9px;border:1px solid #8d784c;background:#243a34;color:#ffecd1;text-decoration:none;font:700 13px Tahoma,"Segoe UI",Arial,sans-serif}
+button[aria-pressed=true]{background:#bd9856;color:#172d29;border-color:#f5d89a}
+a.action{background:#38514d}
+#shell{width:100%;display:flex;justify-content:center;align-items:flex-start;padding:0 12px 30px;overflow:visible}
+#slot{position:relative;flex:0 0 auto}
+#device{position:absolute;top:0;left:0;transform-origin:top left;border:8px solid #2d3541;border-radius:32px;box-shadow:0 10px 35px #0009;background:#182c25;overflow:hidden}
+#device:before{content:"";position:absolute;z-index:4;top:3px;left:calc(50% - 32px);width:64px;height:6px;border-radius:5px;background:#626a70;pointer-events:none}
+iframe{display:block;border:0;width:100%;height:100%;background:#f7f3ec;border-radius:23px}
+footer{text-align:center;padding:0 12px 18px;font-size:12px;color:#a6b5b0}
+</style>
+</head>
+<body>
+<header>
+<h1>طرنيب V2 — معاينة شاشة الجوال</h1>
+<p>نفس اللعبة قيد الاختبار، داخل إطار بحجم شاشة هاتف. لا توجد أي تغييرات على كود اللعبة أو نسختها المحفوظة.</p>
+</header>
+<div class="controls" aria-label="مقاس شاشة الهاتف">
+<button type="button" data-size="320" data-height="740" aria-pressed="false">320 × 740</button>
+<button type="button" data-size="360" data-height="800" aria-pressed="false">360 × 800</button>
+<button type="button" data-size="375" data-height="812" aria-pressed="false">375 × 812</button>
+<button type="button" data-size="390" data-height="844" aria-pressed="true">390 × 844</button>
+<button type="button" data-size="430" data-height="932" aria-pressed="false">430 × 932</button>
+<button type="button" data-size="480" data-height="900" aria-pressed="false">480 × 900</button>
+<button type="button" data-size="600" data-height="1024" aria-pressed="false">600 × 1024</button>
+<button type="button" id="reload">تحديث المعاينة</button>
+<a class="action" href="./tarneeb-mobile-tested.html#game" target="_blank" rel="noopener">فتح اللعبة مباشرة على الجوال</a>
+</div>
+<div id="shell">
+  <div id="slot"><div id="device">
+  <iframe id="game" title="معاينة نسخة الطرنيب V2 على الجوال" src="./tarneeb-mobile-tested.html#game" loading="eager" allow="fullscreen"></iframe>
+  </div></div>
+</div>
+<footer>المقاس يحاكي عرض شاشة الهاتف في المتصفح. الفحص على الهاتف الحقيقي يبقى مطلوبًا قبل الاعتماد النهائي.</footer>
+<script>
+(()=>{'use strict';
+ const slot=document.getElementById('slot'),device=document.getElementById('device');
+ const game=document.getElementById('game');
+ let width=390,height=844;
+ function fit(){
+  const maxWidth=Math.max(250,window.innerWidth-24);
+  const scale=Math.min(1,maxWidth/(width+16));
+  slot.style.width=((width+16)*scale)+'px';
+  slot.style.height=((height+16)*scale)+'px';
+  device.style.width=(width+16)+'px';device.style.height=(height+16)+'px';
+  device.style.transform='scale('+scale+')';
+ }
+ document.querySelectorAll('button[data-size]').forEach(btn=>btn.addEventListener('click',()=>{
+  width=Number(btn.dataset.size);height=Number(btn.dataset.height);
+  document.querySelectorAll('button[data-size]').forEach(b=>b.setAttribute('aria-pressed',b===btn?'true':'false'));
+  fit();
+ }));
+ document.getElementById('reload').addEventListener('click',()=>{game.src='./tarneeb-mobile-tested.html#game';});
+ window.addEventListener('resize',fit,{passive:true});
+ fit();
+})();
+</script>
+</body></html>
