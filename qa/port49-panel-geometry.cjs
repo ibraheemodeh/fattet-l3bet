@@ -33,6 +33,10 @@ const simpleRect=(e)=>{if(!e)return null;const b=e.getBoundingClientRect();retur
        ?area.querySelector(':scope > .approved-six-score-panel')
        :table?.querySelector(':scope > .approved-six-score-panel');
      const next=expanded ? panel?.nextElementSibling : table?.querySelector(':scope > .felt-table');
+     const ring=document.querySelector('[data-turn-timer-seat]');
+     const soloCountdown=document.querySelector('.owner-solo-turn-seconds');
+     const clockExpected=approvedClockApplies(active?.state);
+     const visible=e=>!!(e&&e.getBoundingClientRect().width>0&&e.getBoundingClientRect().height>0&&getComputedStyle(e).visibility!=='hidden');
      const rect=e=>{if(!e)return null;const b=e.getBoundingClientRect();return {left:b.left,right:b.right,top:b.top,bottom:b.bottom,width:b.width,height:b.height,scrollHeight:e.scrollHeight,clientHeight:e.clientHeight};};
      return {id,kind:active?.state?.kind,engine:active?.id,theme:document.body.dataset.roomTheme,
       surface:rect(expanded?area:(table||area)),panel:rect(panel),board:rect(next),hasPanel:!!panel,layout:expanded?'expanded':'table',
@@ -40,6 +44,9 @@ const simpleRect=(e)=>{if(!e)return null;const b=e.getBoundingClientRect();retur
       oldmaidCardCount:document.querySelectorAll('.hidden-hand>.card-back').length,
       viewport:innerWidth,documentWidth:document.documentElement.scrollWidth,
       panelText:panel?.textContent?.trim().slice(0,95),errorCount:0,
+      clockExpected,clockRendered:visible(ring)||visible(soloCountdown),
+      clockRemainingMs:ring?Number(ring.dataset.turnTimerLeftMs):null,
+      clockNodes:(ring?1:0)+(soloCountdown?1:0),
       scrollbarOnPanel:panel?panel.scrollHeight>panel.clientHeight+4:false};
     },id);
     const issues=[];
@@ -49,6 +56,8 @@ const simpleRect=(e)=>{if(!e)return null;const b=e.getBoundingClientRect();retur
     if(result.panel&&result.panel.left<result.surface.left-3)issues.push('panel-escapes-left');
     if(result.panel&&result.panel.right>result.surface.right+3)issues.push('panel-escapes-right');
     if(result.scrollbarOnPanel)issues.push('panel-content-clipped');
+    if(result.clockExpected&&!result.clockRendered)issues.push('missing-visible-30s-clock');
+    if(result.clockRemainingMs!==null&&(result.clockRemainingMs<0||result.clockRemainingMs>30000))issues.push('clock-out-of-range');
     if(result.documentWidth>vp.width+8)issues.push('document-horizontal-overflow');
     for(const issue of issues)failures.push({id,viewport:vp.name,issue,details:result});
     result.issues=issues;results.push({...result,viewportName:vp.name});
