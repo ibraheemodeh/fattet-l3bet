@@ -55,6 +55,7 @@ for(const size of sizes)for(const theme of themes)for(const phase of phases){
     }).map(b=>b.getAttribute('aria-label')||b.textContent?.trim());
     const visibleCards=cards.filter(c=>{const r=c.getBoundingClientRect();return r.left>=-1&&r.right<=innerWidth+1&&r.top>=-1&&r.bottom<=innerHeight+1;});
     const bidTitle=rect(one('.table-center .center-panel>h2'));
+    const topFanCards=many('.felt-table>.player-2 .mobile-opponent-fan--2 .mobile-fan-card').map(rect);
     const trickCards=many('.trick-cards .playing-card');
     const activeCount=cards.filter(x=>!x.disabled).length;
     const menu=one('[data-action="room-themes"]');
@@ -65,7 +66,7 @@ for(const size of sizes)for(const theme of themes)for(const phase of phases){
       players:players.map(rect),playerNames:players.map(p=>rect(p?.querySelector('.player-details>b'))),
       hand:handR,handWidth:hand?.clientWidth,handScroll:hand?hand.scrollWidth-hand.clientWidth:null,
       handCount:cards.length,visibleCount:visibleCards.length,
-      bidTitle,bidOptions:rect(one('.tarneeb-bid-options')),suitOptions:rect(one('.suit-options')),
+      bidTitle,topFanCards,bidOptions:rect(one('.tarneeb-bid-options')),suitOptions:rect(one('.suit-options')),
       buttons:buttons.map(rect),blocked,activeCount,
       center:rect(one('.table-center .center-panel')),
       trickCards:trickCards.map(rect),lastTrickCards:many('.last-trick-panel .playing-card').length,
@@ -91,6 +92,12 @@ for(const size of sizes)for(const theme of themes)for(const phase of phases){
   if(phase==='trick'&&m.trickCards.length!==3)fail.push('in-progress trick cards missing');
   if(phase==='trick'&&m.trickCards.some(c=>overlap(c,m.hand)>2))fail.push('center trick touches hand');
   if(phase==='trump'&&m.buttons.length!==4)fail.push('trump choices not four');
+  if(phase==='trump'){
+    const area=m.topFanCards.flatMap(f=>m.buttons.map(b=>overlap(f,b))).reduce((a,b)=>Math.max(a,b),0);
+    const headingArea=m.topFanCards.map(f=>overlap(f,m.bidTitle)).reduce((a,b)=>Math.max(a,b),0);
+    if(area>40||headingArea>30)fail.push('top decorative card fan obstructs trump phase ('+Math.round(area)+' card, '+Math.round(headingArea)+' title)');
+    if(size.name==='390x844')console.log('TRUMP_GEOMETRY '+JSON.stringify({theme,topFan:m.topFanCards.slice(0,2),heading:m.bidTitle,suits:m.buttons,overlap:area,titleOverlap:headingArea}));
+  }
   if(phase==='bid'&&m.buttons.length!==7)fail.push('bid choices not seven');
   if(!m.menu)fail.push('theme menu missing');
   if(!m.sortBtn||m.sortBtn.width<20||m.sortBtn.height<20||m.sortBtn.left<-1||m.sortBtn.right>size.w+1||m.sortBtn.top<0||m.sortBtn.bottom>size.h+1)fail.push('sort hand control invisible or clipped');
