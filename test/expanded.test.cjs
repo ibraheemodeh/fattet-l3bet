@@ -59,18 +59,19 @@ test('60 complete Basra matches conserve all 52 unique cards and reach target',(
   assert.equal(s.phase,'over');assert.ok(s.scores[s.winners[0]]>=121);
  }
 });
-test('Basra ties carry only majority bonus; remaining cards get no sweep',()=>{
- const s=B.create();s.captured=[C.deck().slice(0,26),C.deck().slice(26)];s.table=[];s.basras=[1,0];B.scoreRound(s);assert.equal(s.carry,30);assert.ok(s.history[0].delta[0]>=10);
- s.phase='play';s.captured=[C.deck().slice(0,27),C.deck().slice(27)];s.basras=[0,0];B.scoreRound(s);assert.equal(s.carry,0);assert.ok(s.history.at(-1).delta[0]>=60);
+test('Basra ties score nothing and carry 30 points per tied round',()=>{
+ const s=B.create();s.scores=[20,30];s.table=[];
+ for(let i=1;i<=2;i++){s.captured=[C.deck().slice(0,26),C.deck().slice(26)];s.basras=[1,2];B.scoreRound(s);assert.equal(s.carry,30*i);assert.deepEqual(s.history.at(-1).delta,[0,0]);assert.deepEqual(s.scores,[20,30]);}
+ s.captured=[C.deck().slice(0,27),C.deck().slice(27)];s.basras=[0,0];B.scoreRound(s);assert.equal(s.carry,0);assert.ok(s.history.at(-1).delta[0]>=90);
 });
 test('Spider deals 104 unique cards, enforces empty-column rule and restores exact state',()=>{
  const s=S.create();assert.equal(s.stock.length,50);assert.equal(s.tableau.flat().length,54);assert.equal(s.tableau.flat().filter(c=>c.up).length,10);assert.equal(new Set([...s.stock,...s.tableau.flat()].map(c=>c.id)).size,104);
  const before=JSON.stringify(s);S.draw(s);assert.equal(s.stock.length,40);S.undo(s);assert.equal(JSON.stringify(s),before);
  s.tableau[0]=[];assert.throws(()=>S.draw(s));
 });
-test('Spider enforces order and suit, reveals, removes full sequences and allows win undo',()=>{
+test('Spider enforces order and suit, reveals, removes full sequences and locks terminal win',()=>{
  const s=S.create();s.tableau=Array.from({length:10},()=>[]);s.tableau[0]=[card(8),card(7),card(6)];s.tableau[1]=[card(9,'H')];
  assert.equal(S.canMove(s,0,0,1),true);s.tableau[0][1].up=false;assert.equal(S.canMove(s,0,0,1),false);s.tableau[0][1].up=true;s.tableau[0][1].s='H';assert.equal(S.canMove(s,0,0,1),false);
  s.tableau[0]=[{...card(4,'D'),up:false},...Array.from({length:12},(_,i)=>card(13-i))];s.tableau[1]=[card(14)];s.completed=Array.from({length:7},()=>[]);
- assert.equal(S.canMove(s,1,0,0),true);S.move(s,1,0,0);assert.equal(s.phase,'over');assert.equal(s.completed.length,8);assert.equal(s.tableau[0][0].up,true);S.undo(s);assert.equal(s.phase,'play');assert.equal(s.tableau[0][0].up,false);
+ assert.equal(S.canMove(s,1,0,0),true);S.move(s,1,0,0);assert.equal(s.phase,'over');assert.equal(s.completed.length,8);assert.equal(s.tableau[0][0].up,true);const won=JSON.stringify(s);S.undo(s);assert.equal(JSON.stringify(s),won,'a finished and recorded Spider win must not be undone');
 });

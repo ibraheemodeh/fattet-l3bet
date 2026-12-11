@@ -1,0 +1,66 @@
+name: M1 Web Pages and Arabic Library QA
+on:
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths: &library-paths
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/index.html'
+      - 'src/styles.css'
+      - 'src/assets/library-felt.webp'
+      - 'src/assets/home-table.webp'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/m1_library_320_compact_browser_gate.py'
+      - 'scripts/qa/web-pages-browser-gate.py'
+      - '.github/workflows/m1-library-320-readable-qa.yml'
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths: *library-paths
+permissions:
+  contents: read
+concurrency:
+  group: m1-library-320-${{ github.event.pull_request.number || github.ref }}-${{ github.sha }}
+  cancel-in-progress: true
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [chromium, edge]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          if [ "${{ matrix.browser }}" = chromium ]; then
+            python -m playwright install chromium
+          else
+            command -v microsoft-edge || command -v microsoft-edge-stable
+          fi
+      - name: Verify Arabic library layout and navigation from 320px to desktop
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/m1_library_320_compact_browser_gate.py
+      - name: Verify Web pages, records, backups and shared game controls
+        env:
+          QA_BROWSER: ${{ matrix.browser }}
+        run: python scripts/qa/web-pages-browser-gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: m1-library-320-${{ matrix.browser }}
+          path: |
+            qa-evidence/library-320-compact/*.png
+            qa-evidence/web-pages/*.png
+          if-no-files-found: warn
+          retention-days: 14

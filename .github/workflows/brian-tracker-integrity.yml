@@ -1,0 +1,27 @@
+name: Brian - Project Tracker Integrity
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'docs/BRIAN_*.md'
+      - 'docs/BRIAN_*.json'
+      - 'docs/33_TASK_EXECUTION_BOARD_20261201.md'
+      - 'docs/jawaker-50-acceptance-machine-register.json'
+      - 'src/catalog.js'
+      - 'test/brian-tracker-integrity.test.cjs'
+      - 'scripts/brian-flowchart.cjs'
+      - '.github/workflows/brian-tracker-integrity.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-project-control-plane:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify 50 games, 33 tasks, acceptance links, and handoff files
+        run: node --test test/brian-tracker-integrity.test.cjs

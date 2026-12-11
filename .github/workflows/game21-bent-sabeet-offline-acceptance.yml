@@ -1,0 +1,84 @@
+name: Game 21 - Bent Sabeet Jawaker Full Offline Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/penalties.js'
+      - 'scripts/qa/game21_bent_sabeet_offline_browser_gate.py'
+      - 'test/game21-*.test.cjs'
+      - '.github/workflows/game21-bent-sabeet-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game21-bent-focused-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 full Bent Sabeet games with independent doubles and Minus oracle
+        run: node --test test/game21-bent-sabeet-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      # The Web preview and PR gates run full npm test on the same source SHA.
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium Bent Sabeet 151-point matches, 13 screens and native reload
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game21_bent_sabeet_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game21-bent-chromium
+          path: qa-evidence/bent-sabeet-21/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real Edge Bent Sabeet 151-point matches, 13 screens and native reload
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game21_bent_sabeet_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game21-bent-edge
+          path: qa-evidence/bent-sabeet-21/*.png
+          if-no-files-found: warn

@@ -1,0 +1,45 @@
+# Production deployment candidate (requires external host, DNS and public 80/443).
+# Copy this file as-is, set SITE_DOMAIN in the host environment.
+# No gameplay server port is exposed publicly; traffic passes via TLS.
+services:
+  network:
+    build:
+      context: .
+      dockerfile: Dockerfile.network
+    restart: unless-stopped
+    expose:
+      - "8787"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8787"
+      ROOMS_FILE: "/data/rooms.json"
+    volumes:
+      - game_rooms:/data
+    read_only: true
+    tmpfs:
+      - /tmp:size=16m,noexec,nosuid
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+  gateway:
+    image: caddy:2.10-alpine
+    restart: unless-stopped
+    depends_on:
+      - network
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: "${SITE_DOMAIN:?Set SITE_DOMAIN to an owned public domain}"
+    volumes:
+      - ./deploy/Caddyfile.network:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  game_rooms: {}
+  caddy_data: {}
+  caddy_config: {}

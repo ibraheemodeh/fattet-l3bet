@@ -1,0 +1,13 @@
+# HTTPS-only public network room reverse proxy.
+# On real hosting: set SITE_DOMAIN to your public DNS domain,
+# open ports 80 and 443 and point A/AAAA DNS records at the server.
+{$SITE_DOMAIN} {
+  encode zstd gzip
+  reverse_proxy network:8787
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options nosniff
+    Referrer-Policy no-referrer
+    X-Frame-Options DENY
+  }
+}

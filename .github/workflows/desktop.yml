@@ -6,8 +6,13 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+# Keep only the newest CI run for a pull request to avoid redundant Windows builds.
+# Pushes on main are never cancelled by this policy.
+concurrency:
+  group: desktop-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
-  test:
+  audit:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,14 +21,90 @@ jobs:
           node-version: '24'
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Audit production and development dependencies (high severity or above)
+        shell: bash
+        run: |
+          mkdir -p test-output/security
+          all_status=0
+          prod_status=0
+          npm audit --audit-level=high --json > test-output/security/npm-audit-all.json || all_status=$?
+          npm audit --omit=dev --audit-level=high --json > test-output/security/npm-audit-production.json || prod_status=$?
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const sources=[
+            ['all dependencies','test-output/security/npm-audit-all.json'],
+            ['production only','test-output/security/npm-audit-production.json']
+          ];
+          for(const [label,path] of sources){
+            const audit=JSON.parse(fs.readFileSync(path,'utf8'));
+            const entries=Object.entries(audit.vulnerabilities||{}).filter(([,v])=>['critical','high'].includes(v.severity));
+            const counts=audit.metadata?.vulnerabilities||{};
+            const header='### npm security: '+label;
+            const result=[
+              header,
+              '',
+              'Critical: '+(counts.critical||0)+' | High: '+(counts.high||0)+' | Moderate: '+(counts.moderate||0),
+              '',
+              '| Package | Severity | Direct dependency |',
+              '|---|---|---|',
+              ...entries.map(([name,v])=>'| '+name+' | '+v.severity+' | '+(v.isDirect?'yes':'no')+' |'),
+              ''
+            ].join('\n');
+            console.log(result);
+            fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,result+'\n');
+          }
+          NODE
+          if [ "$all_status" -ne 0 ] || [ "$prod_status" -ne 0 ]; then exit 1; fi
+  test:
+    # One giant 264-file process obscures the test that stalls. Keep the entire
+    # suite, but run four deterministic, independent shards in parallel.
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
       - run: npm run build:web
-      - run: npm test
-      - uses: actions/upload-artifact@v4
+      - name: Run all Node test files (shard ${{ matrix.shard }} / 4)
+        timeout-minutes: 50
+        env:
+          SHARD_INDEX: ${{ matrix.shard }}
+        shell: bash
+        run: |
+          node <<'NODE'
+          'use strict';
+          const fs=require('node:fs');
+          const path=require('node:path');
+          const {spawnSync}=require('node:child_process');
+          const shard=Number(process.env.SHARD_INDEX);
+          const count=4;
+          if(!Number.isInteger(shard)||shard<0||shard>=count)throw Error('Invalid test shard '+shard);
+          const all=fs.readdirSync('test').filter(f=>f.endsWith('.test.cjs')).sort().map(f=>path.join('test',f));
+          const chosen=all.filter((_,i)=>i%count===shard);
+          if(!chosen.length)throw Error('No test files found for shard '+shard);
+          console.log('Node test shard '+(shard+1)+'/'+count+': '+chosen.length+' of '+all.length+' files');
+          for(const f of chosen)console.log('  '+f);
+          const r=spawnSync(process.execPath,['--test','--test-concurrency=2',...chosen],{stdio:'inherit'});
+          if(r.error)throw r.error;
+          process.exit(r.status===null?1:r.status);
+          NODE
+      - if: github.event_name != 'pull_request' && matrix.shard == 0
+        uses: actions/upload-artifact@v4
         with:
           name: Fattet-L3bet-browser-trial
           path: dist/Fattet-L3bet.html
           retention-days: 30
   windows:
+    # Web-only QA phase: do not build or test Windows on development pull requests.
+    # Keep Windows packaging reserved for main after explicit web sign-off.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: test
     runs-on: windows-latest
     steps:
@@ -47,13 +128,14 @@ jobs:
         shell: powershell
         run: ./scripts/windows-smoke.ps1 -AppDirectory (Resolve-Path release/lite).Path -Expanded -AllGames
       - name: Save native test evidence
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: Windows-native-test-evidence
           path: test-output/windows
           retention-days: 30
-      - uses: actions/upload-artifact@v4
+      - if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
         with:
           name: Fattet-L3bet-Windows-Lite
           path: release/Fattet-L3bet-Windows-Lite-*.zip

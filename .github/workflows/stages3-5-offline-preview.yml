@@ -1,0 +1,46 @@
+name: Stages 3-5 Offline QA Preview
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  validate-offline-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build standalone HTML
+        run: npm run build:web
+      - name: Execute all rule, UI and offline tests
+        run: npm test
+      - name: Assert no external dependencies in packaged HTML
+        shell: bash
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          if (!html.includes('فتة لعبت') || !html.includes('card-royal')) throw Error('Missing brand/royal UI');
+          if (/<script[^>]+src=/i.test(html) || /<link[^>]+href=/i.test(html)) throw Error('External asset dependency');
+          if (!html.includes('sort-hand') || !html.includes('favorite-toggle')) throw Error('Missing updated controls');
+          console.log('Offline standalone verified',Buffer.byteLength(html),'bytes');
+          NODE
+      - name: Export tested browser file as repository branch
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/offline"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/offline/Fattet-L3bet.html"
+          printf '%s\n' '# فتة لعبت - نسخة المراجعة المحلية' 'افتح Fattet-L3bet.html في Chrome/Edge بدون خادم أو إنترنت.' 'هذا إصدار اختبار ولا يمثل ادعاء تطابق كامل مع قواعد جواكر.' > "$RUNNER_TEMP/offline/README.md"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin stage5-preview:refs/remotes/origin/stage5-preview || true
+          git switch --orphan stage5-preview
+          git rm -rf . || true
+          cp "$RUNNER_TEMP/offline/"* .
+          git add Fattet-L3bet.html README.md
+          git commit -m "Tested offline QA preview (stages 3-5)"
+          git push --force-with-lease origin HEAD:refs/heads/stage5-preview

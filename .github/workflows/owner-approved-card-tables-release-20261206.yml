@@ -1,0 +1,81 @@
+name: Owner-approved all-card tables - exact tested Web preview
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - '.github/workflows/owner-approved-card-tables-release-20261206.yml'
+      - 'src/app.js'
+      - 'src/views/expanded.js'
+      - 'src/styles.css'
+      - 'scripts/bundle.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: owner-approved-card-table-publish-20261206
+  cancel-in-progress: false
+jobs:
+  verify-and-publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Rebuild real standalone offline game and Trix stage gallery
+        run: |
+          node --check src/app.js
+          node --check src/views/expanded.js
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - name: Assert approved one-deck, all seated hands, no secret doubles and all-50 resume
+        run: >-
+          node --test --test-concurrency=2
+          test/card-room-visual-upgrade.test.cjs
+          test/all-card-game-seats-public-backs-20261206.test.cjs
+          test/trix-seat-hands-counts-doubles-20261206.test.cjs
+          test/trix-doubling-public-dom-visibility.test.cjs
+          test/trix-complex-sequence-oracle.test.cjs
+          test/all-50-dom-save-resume.test.cjs
+      - name: Validate self-contained downloadable HTML
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs'),assert=require('node:assert/strict');
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          assert.match(html,/function publicHand\(s,p\)/);
+          assert.match(html,/card-seat-hand-count/);
+          assert.doesNotMatch(html,/<script[^>]+src=/);
+          assert.doesNotMatch(html,/<link[^>]+href=/);
+          console.log('Ready to publish approved standalone game from source',process.env.GITHUB_SHA);
+          NODE
+          sha256sum dist/Fattet-L3bet.html
+      - name: Publish isolated owner preview (never change homepage or main)
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/all-card-tables-approved-20261206.html"
+          cp dist/trix-layout-showcase.html "$RUNNER_TEMP/site/preview/trix-approved-layout-gallery-20261206.html"
+          printf '{"sourceSha":"%s","sha256":"%s"}\n' "$GITHUB_SHA" "$(sha256sum dist/Fattet-L3bet.html | awk '{print $1}')" > "$RUNNER_TEMP/site/preview/all-card-tables-approved-20261206.meta.json"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/all-card-tables-approved-20261206.html preview/trix-approved-layout-gallery-20261206.html preview/all-card-tables-approved-20261206.meta.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish tested owner-approved shared card table Web preview"
+            git push origin HEAD:gh-pages
+          else
+            echo "Exact preview already present"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: approved-all-card-tables-preview-html
+          path: |
+            dist/Fattet-L3bet.html
+            dist/trix-layout-showcase.html
+          if-no-files-found: warn
+          retention-days: 30

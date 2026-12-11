@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>فتّة لعبت | الطاولات الشبكية التجريبية</title>
+<style>
+:root{font-family:Tahoma,'Segoe UI',Arial,sans-serif;color:#ecf5ef;background:#101f1b;font-synthesis:none}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#276c51,#142b23 50%,#101f1b)}
+button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.48;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f1c76a;outline-offset:3px}
+header{max-width:1180px;margin:auto;padding:22px 20px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{font-size:23px;font-weight:900}.logo small{display:block;font-size:12px;color:#a4bbad;font-weight:500;margin-top:5px}
+.bubble{border:1px solid #567b68;border-radius:40px;padding:8px 14px;font-size:12px;color:#d3dece}
+main{max-width:1180px;margin:0 auto;padding:15px 20px 50px}
+.layout{display:grid;grid-template-columns:minmax(275px,370px) minmax(0,1fr);gap:20px;align-items:start}
+.panel{background:#f8faf4;color:#203d32;border-radius:20px;padding:23px;box-shadow:0 18px 45px #09170e55}
+.panel h2{font-size:20px;margin:0 0 10px}.panel p{color:#62776c;line-height:1.75;font-size:14px}
+label{display:block;font-size:13px;font-weight:750;margin:12px 0 7px}
+input,select{background:white;border:1px solid #bdcdc4;border-radius:10px;padding:11px;width:100%;color:#21372b}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.btn{background:#216b50;color:white;border:1px solid #216b50;border-radius:11px;padding:10px 14px;font-weight:700;min-height:42px}
+.btn.secondary{background:#fff;color:#285a46;border-color:#bad2c0}
+.btn.gold{background:#d7af5d;color:#1b3326;border-color:#c69b48}
+small.dim{color:#65776b}
+#note{border-radius:12px;padding:10px 12px;background:#e9f0e9;color:#2e6044;font-size:13px;margin-top:14px;line-height:1.6;min-height:40px;word-break:break-word}
+#note.error{background:#ffede8;color:#a02e20}
+#room{min-height:510px;background:linear-gradient(145deg,#184e39,#103824);border:1px solid #386d50;border-radius:22px;padding:20px;box-shadow:0 20px 55px #0004}
+#room h2{margin:0 0 10px}.room-tag{display:inline-block;background:#e5c77c;color:#183727;border-radius:7px;padding:7px 10px;font-weight:900;letter-spacing:.11em}
+.seats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:16px 0}
+.seat{background:#ffffff12;border:1px solid #ffffff22;padding:12px;border-radius:10px;font-size:13px;min-height:55px}
+.seat strong{display:block;font-size:12px;color:#a9cbb7;margin-bottom:5px}
+.seat.turn{border-color:#e7ca7b;background:#bb9c3c26}
+.seat.you{box-shadow:inset 0 0 0 1px #a9d7bf}
+.stats{display:flex;gap:12px;flex-wrap:wrap;color:#fff4cb;font-size:13px;margin:10px 0}
+.trick{min-height:95px;border:1px solid #7dac7d66;border-radius:12px;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px;margin:18px auto;padding:10px}
+.card{width:57px;min-height:76px;background:#fffef9;color:#232d2b;border-radius:8px;border:1px solid #d4d6ce;display:inline-flex;flex-direction:column;justify-content:center;align-items:center;font-weight:800;box-shadow:0 2px 5px #0017;font-size:20px}
+.card.red{color:#bb3545}.card small{font-size:10px;display:block;opacity:.7}
+.card.selectable{cursor:pointer}.card.selectable:hover{transform:translateY(-5px)}
+.hand{display:flex;flex-wrap:nowrap;gap:6px;overflow-x:auto;padding:14px 1px 20px;scrollbar-width:thin}
+.hand .card{flex:0 0 57px}
+.hand .card.disabled{opacity:.55;cursor:default}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.controls .btn{font-size:13px;min-width:45px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+#details{color:#d3e5d6;white-space:pre-wrap;font-size:13px;line-height:1.7}
+.hidden{display:none!important}
+.notice{font-size:12px;color:#b9d1c0;line-height:1.7}
+@media(max-width:800px){.layout{grid-template-columns:1fr}header{padding:18px}.panel{padding:18px}#room{padding:14px}.seats{gap:6px}.card{width:51px;min-height:70px}.hand .card{flex-basis:51px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♠ فتّة لعبت<small>غرف شبكية تجريبية · 4 ألعاب · سيرفر يتحقق من كل حركة</small></div><span class="bubble" id="network">غير متصل بطاولة</span></header>
+<main class="layout">
+<section class="panel">
+<h2>ادخل الطاولة</h2><p>أنشئ غرفة وشارك رمزها مع أصدقائك، أو انضم لغرفة موجودة. من لا يجد أربعة لاعبين يمكنه إكمال المقاعد بالكمبيوتر.</p>
+<label for="name">اسمك</label><input id="name" maxlength="28" placeholder="اسم اللاعب" value="لاعب">
+<label for="game">اللعبة</label>
+<select id="game"><option value="tarneeb">01 — طرنيب</option><option value="syrian">02 — طرنيب سوري 41</option><option value="400">03 — 400</option><option value="trix-complex">04 — تركس كمبلكس</option></select>
+<label for="roomCode">رمز غرفة صديقك</label><input id="roomCode" maxlength="6" placeholder="مثال: A4B8D2" style="direction:ltr;text-align:center">
+<div class="actions"><button class="btn" id="create">أنشئ غرفة</button><button class="btn secondary" id="join">انضم</button></div>
+<div id="note" role="status" aria-live="polite">ابدأ بإنشاء غرفة أو الانضمام لغرفة.</div>
+<hr style="border:0;border-top:1px solid #dee8e1;margin:20px 0">
+<p><strong>مهم:</strong> هذه تجربة ويب فعلية عبر الشبكة وليست نسخة جواكر أو خدمة إنتاج جاهزة. الغرف مؤقتة وتُمسح عند إعادة تشغيل السيرفر. لا تستخدم بيانات حساسة.</p>
+</section>
+<section id="room">
+<div class="row"><h2>طاولة اللعب</h2><span class="room-tag" id="roomTag">— — — — — —</span></div>
+<div class="actions" id="roomActions"></div>
+<div class="seats" id="seats"><div class="seat">أنشئ غرفة لعرض اللاعبين.</div></div>
+<div class="stats" id="stats"></div>
+<div class="trick" id="trick"><span class="notice">الورق يظهر عند بدء المباراة</span></div>
+<div id="details"></div>
+<div class="controls" id="controls"></div>
+<div class="hand" id="hand"></div>
+<p class="notice">لكل لاعب 13 ورقة خاصة به. لا يرسل السيرفر أوراق الخصوم إلى المتصفح. إعادة فتح نفس الغرفة من نفس الجهاز تستعيد المقعد تلقائيًا.</p>
+</section>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const suits={S:'♠',H:'♥',D:'♦',C:'♣'};
+const ranks={11:'J',12:'Q',13:'K',14:'A'};
+let code=null,session=null,snapshot=null,busy=false;
+function note(t,bad=false){$('note').textContent=t;$('note').classList.toggle('error',bad)}
+async function api(url,payload){
+ const resp=await fetch(url,{method:'POST',headers:{'content-type':'application/json'},
+  body:JSON.stringify(payload),cache:'no-store',credentials:'same-origin'});
+ const obj=await resp.json();
+ if(!resp.ok)throw Error(obj.error||'HTTP '+resp.status);
+ return obj;
+}
+function cardHTML(c,enabled=false){
+ const value=esc(ranks[c.r]||c.r),red=c.s==='H'||c.s==='D';
+ const text=value+' '+suits[c.s];
+ return '<button class="card '+(red?'red ':'')+(enabled?'selectable':'disabled')+
+  '" data-card="'+esc(c.id)+'" '+(enabled?'':'disabled')+' aria-label="'+esc(text)+'"><span>'+value+
+  '</span><span>'+suits[c.s]+'</span></button>';
+}
+function optionsFor(s){
+ if(!s||snapshot.status!=='playing')return '';
+ if(s.phase==='roundEnd')return snapshot.host?'<button class="btn gold" data-next="1">الجولة التالية</button>':'<span class="notice">بانتظار صاحب الغرفة لبدء الجولة التالية</span>';
+ if(s.turn!==snapshot.seat)return '<span class="notice">بانتظار حركة '+esc(snapshot.seats[s.turn]?.name||'اللاعب')+'</span>';
+ if(s.phase==='bid'){
+  const min=snapshot.game==='tarneeb'?Math.max(7,(s.bid||6)+1):snapshot.game==='400'?s.scores[snapshot.seat]>=50?5:s.scores[snapshot.seat]>=40?4:s.scores[snapshot.seat]>=30?3:2:2;
+  const max=13,out=[];
+  if(snapshot.game==='tarneeb')out.push('<button class="btn secondary" data-bid="pass">باس</button>');
+  for(let n=min;n<=max;n++)out.push('<button class="btn" data-bid="'+n+'">'+n+'</button>');
+  return out.join('');
+ }
+ if(s.phase==='trump')return Object.keys(suits).map(v=>'<button class="btn" data-trump="'+v+'">'+suits[v]+'</button>').join('');
+ if(s.phase==='contract')return s.remaining.map(v=>'<button class="btn" data-contract="'+esc(v)+'">'+(v==='complex'?'كمبلكس':'تركس')+'</button>').join('');
+ if(s.phase==='double')return '<label style="color:white">اختار أوراق التدبيل:</label>'+snapshot.eligible.map(v=>'<label style="color:white;display:inline-block;margin:8px"><input type="checkbox" class="double-opt" value="'+esc(v)+'" style="width:auto"> '+esc(v)+'</label>').join('')+'<button class="btn gold" data-double="1">ثبّت التدبيل</button>';
+ if(s.phase==='sequence'&&!snapshot.legal.length)return '<button class="btn gold" data-pass="1">باس</button>';
+ return '';
+}
+function render(){
+ if(!snapshot)return;
+ const x=snapshot,s=x.state;
+ $('network').textContent=x.status==='waiting'?'غرفة بانتظار اللاعبين':x.status==='finished'?'المباراة انتهت':'متصل بالطاولة';
+ $('roomTag').textContent=x.code;$('roomCode').value=x.code;
+ $('seats').innerHTML=x.seats.map((v,i)=>'<div class="seat '+(i===x.seat?'you ':'')+(s?.turn===i?'turn':'')+'"><strong>المقعد '+(i+1)+(i===x.seat?' · أنت':'')+'</strong>'+esc(v?.name||'شاغر')+(v?.bot?' 🤖':'')+(s?' · '+s.handCounts[i]+' ورقة':'')+'</div>').join('');
+ if(x.status==='waiting'){
+  $('roomActions').innerHTML='<button class="btn secondary" data-copy="1">نسخ رابط الدعوة</button>'+
+   (x.host?'<button class="btn gold" data-start="bots">ابدأ وأكمل بالبـوتات</button><button class="btn" data-start="humans">ابدأ بأربعة بشر</button>':'');
+  $('stats').textContent='بانتظار '+x.seats.filter(a=>!a).length+' مقاعد';
+  $('controls').innerHTML='';$('hand').innerHTML='';
+  $('details').textContent='شارك الرابط مع 1 إلى 3 لاعبين حقيقيين أو ابدأ ضد الكمبيوتر.';
+  $('trick').textContent='لم يبدأ التوزيع بعد';return;
+ }
+ $('roomActions').innerHTML='<button class="btn secondary" data-copy="1">نسخ رابط الدعوة</button>';
+ $('stats').innerHTML='<span>اللعبة: '+esc(x.label)+'</span><span>الجولة: '+s.round+
+  '</span><span>المرحلة: '+esc(s.phase)+'</span><span>الدور: '+esc(x.seats[s.turn]?.name||'—')+'</span>';
+ $('trick').innerHTML=s.trick?.length?s.trick.map(v=>'<div style="text-align:center">'+cardHTML(v.card)+
+  '<small style="display:block">'+esc(x.seats[v.p]?.name)+'</small></div>').join(''):'<span class="notice">الطاولة خالية</span>';
+ let score='النقاط: '+(s.scores||[]).join(' · ');
+ if(x.game==='tarneeb')score+=' | الطلب: '+(s.bid||'—')+' | الطرنيب: '+(s.trump?suits[s.trump]:'—');
+ if(x.game==='syrian'||x.game==='400')score+=' | الطلبات: '+s.bids.map(v=>v??'—').join(' · ');
+ if(x.game==='trix-complex')score+=' | المملكة '+s.kingdom+' | '+(s.contract||'اختيار العقد');
+ $('details').textContent=score+(x.status==='finished'?' | انتهت المباراة':'');
+ $('controls').innerHTML=optionsFor(s);
+ $('hand').innerHTML=(s.hands[x.seat]||[]).map(c=>cardHTML(c,x.status==='playing'&&snapshot.legal.includes(c.id))).join('');
+}
+async function connect(v){
+ code=v.code;session=v.session||session;snapshot=v;
+ localStorage.setItem('fattet-room-'+code,session);
+ const u=new URL(location.href);u.searchParams.set('room',code);history.replaceState(null,'',u);
+ note('دخلت الغرفة '+code+' بنجاح');render();
+}
+async function create(){await guard(async()=>{const v=await api('/api/rooms',{name:$('name').value,game:$('game').value});await connect(v)})}
+async function join(){
+ await guard(async()=>{const c=$('roomCode').value.trim().toUpperCase();
+  if(!/^[A-F0-9]{6}$/.test(c))throw Error('رمز الغرفة يجب أن يكون 6 خانات');
+  const saved=localStorage.getItem('fattet-room-'+c);
+  const v=saved?await api('/api/rooms/'+c+'/view',{session:saved}).catch(()=>null):null;
+  if(v){await connect({...v,session:saved});return;}
+  await connect(await api('/api/rooms/'+c+'/join',{name:$('name').value}));
+ });
+}
+async function guard(fn){if(busy)return;busy=true;try{await fn()}catch(e){note(e.message,true)}finally{busy=false}}
+async function submit(move){
+ if(!code||!session||!snapshot)return;
+ await guard(async()=>{const v=await api('/api/rooms/'+code+'/action',{session,revision:snapshot.revision,...move});snapshot=v;render()});
+}
+async function start(bots){await guard(async()=>{const v=await api('/api/rooms/'+code+'/start',{session,bots});snapshot=v;render()})}
+async function refresh(){
+ if(!code||!session||busy)return;
+ try{const v=await api('/api/rooms/'+code+'/view',{session});if(v.revision!==snapshot?.revision){snapshot=v;render();}}catch(e){note('انقطع الاتصال: '+e.message,true)}
+}
+$('create').addEventListener('click',create);$('join').addEventListener('click',join);
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||b.disabled||!snapshot)return;
+ const d=b.dataset;
+ if(d.card)submit({type:'card',value:d.card});
+ else if(d.contract)submit({type:'contract',value:d.contract});
+ else if(d.trump)submit({type:'trump',value:d.trump});
+ else if(d.bid)submit({type:'bid',value:d.bid==='pass'?null:Number(d.bid)});
+ else if(d.double)submit({type:'double',cards:[...document.querySelectorAll('.double-opt:checked')].map(x=>x.value)});
+ else if(d.pass)submit({type:'pass'});
+ else if(d.next)submit({type:'next'});
+ else if(d.start)start(d.start==='bots');
+ else if(d.copy){navigator.clipboard?.writeText(location.href).then(()=>note('تم نسخ الرابط')).catch(()=>note('الرابط: '+location.href));}
+});
+const requested=new URL(location.href).searchParams.get('room');
+if(requested&&/^[A-F0-9]{6}$/.test(requested.toUpperCase())){$('roomCode').value=requested.toUpperCase();const s=localStorage.getItem('fattet-room-'+requested.toUpperCase());if(s){code=requested.toUpperCase();session=s;refresh();}}
+setInterval(refresh,950);
+</script>
+</body>
+</html>

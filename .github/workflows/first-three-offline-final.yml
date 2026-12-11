@@ -1,0 +1,70 @@
+name: Games 01-03 - Actual Offline Final Browser Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  exact-source:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify the exact standalone production source snapshot
+        run: node scripts/qa/check_trix_latest_html.cjs
+      - name: Run independent Tarneeb Syrian 41 and 400 scoring/rules regressions
+        run: |
+          node --test \
+            test/jawaker-tarneeb-exhaustive.test.cjs \
+            test/jawaker-tarneeb-official-scoring-oracle-web.test.cjs \
+            test/jawaker-400-scoring-matrix.test.cjs \
+            test/syrian41-random-dealer-50-full-matches.test.cjs \
+            test/game400-50-seeded-score-and-dealer.test.cjs
+  chromium-offline-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Chromium and Playwright
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Full game and native reload for games 01 02 03
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/first_three_offline_final_browser.py
+      - name: Upload actual original offline HTML screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-01-03-offline-chromium
+          path: qa-evidence/first-three-offline/chromium/*.png
+          if-no-files-found: warn
+  edge-offline-final:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install real Microsoft Edge browser
+        run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Full game and native reload for games 01 02 03
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/first_three_offline_final_browser.py
+      - name: Upload actual original offline HTML screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: games-01-03-offline-edge
+          path: qa-evidence/first-three-offline/edge/*.png
+          if-no-files-found: warn

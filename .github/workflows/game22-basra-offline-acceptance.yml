@@ -1,0 +1,75 @@
+name: Game 22 - Basra Jawaker Full Offline Acceptance
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 full Basra games, scoring and capture golden oracle
+        run: node --test test/game22-basra-500-seeded-independent-oracle.test.cjs
+      - run: npm run build:web
+      - name: Full regression for previously accepted games
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real Chromium complete Basra 121-point match DOM UI, 13 viewports
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game22_basra_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game22-basra-chromium
+          path: qa-evidence/basra-22/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real Edge complete Basra 121-point match DOM UI, 13 viewports
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game22_basra_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game22-basra-edge
+          path: qa-evidence/basra-22/*.png
+          if-no-files-found: warn

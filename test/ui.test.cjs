@@ -4,8 +4,8 @@ test('all 50 ready games enter a usable UI without runtime errors',()=>{for(cons
 test('tarneeb UI plays a complete match through actual bid, trump, card and next-round controls',()=>{const h=harness();h.click('[data-launch="tarneeb"]');let guard=0;while(h.state().phase!=='over'&&guard++<12000){let s=h.state();if(s.phase==='roundEnd')h.click('[data-action="next-round"]');else if(s.phase==='collect'||s.turn!==0)assert.ok(h.tick());else if(s.phase==='bid')h.click('[data-action="bid-pass"]');else if(s.phase==='trump')h.click('[data-trump="S"]');else if(s.phase==='play')h.click('[data-card]:not([disabled])');}assert.equal(h.state().phase,'over');assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).records.length,1);assert.ok(h.document.querySelector('.result-panel'));});
 test('Trix variants handle all kingdom transitions and human contracts without dead ends',()=>{for(const id of ['trix','trix-partner','trix-complex','trix-complex-partner']){const h=harness();h.click('[data-page="library"]');h.click(`[data-launch="${id}"]`);let guard=0;while(h.state().phase!=='over'&&guard++<12000){const s=h.state();if(s.phase==='roundEnd')h.click('[data-action="next-round"]');else if(s.phase==='collect'||s.turn!==0)assert.ok(h.tick());else if(s.phase==='contract')h.click('[data-contract]');else if(s.phase==='double')h.click('[data-action="double"]');else if(h.document.querySelector('[data-card]:not([disabled])'))h.click('[data-card]:not([disabled])');else h.click('[data-action="pass"]');}assert.equal(h.state().phase,'over',id);}});
 test('save/reload resumes exact human-turn game and replacing a game requires explicit in-app choice',()=>{const h=harness();h.click('[data-launch="tarneeb"]');const saved=h.state();const resumed=harness(h.storage);resumed.click('[data-action="resume"]');assert.deepEqual(resumed.state(),saved);resumed.click('[data-page="library"]');resumed.click('[data-launch="mines"]');assert.match(resumed.document.querySelector('dialog').textContent,/يستبدل/);assert.equal(resumed.state().kind,'tarneeb');resumed.click('[data-new-game="mines"]');assert.equal(resumed.state().kind,'mines');resumed.click('[data-mine="40"]');assert.equal(resumed.state().started,true);});
-test('chess UI supports a human move, bot reply, legal highlights and undo',()=>{const h=harness();h.click('[data-page="library"]');h.click('[data-launch="chess"]');h.click('[data-square="e2"]');assert.ok(h.document.querySelector('[data-square="e4"]').classList.contains('legal-square'));h.click('[data-square="e4"]');assert.equal(h.state().moves[0],'e4');h.tick();assert.equal(h.state().moves.length,2);h.click('[data-action="chess-undo"]');assert.equal(h.state().moves.length,0);});
-test('solitaire draw and undo and modal pause are wired to the model',()=>{const h=harness();h.click('[data-page="library"]');h.click('[data-launch="solitaire"]');h.click('[data-action="sol-draw"]');assert.equal(h.state().waste.length,1);h.click('[data-action="sol-undo"]');assert.equal(h.state().waste.length,0);h.click('[data-action="rules"]');assert.equal(h.document.querySelector('dialog').open,true);h.click('[data-action="close-dialog"]');assert.equal(h.document.querySelector('dialog').open,false);});
+test('chess UI supports a human move, bot reply, legal highlights and timed no-undo',()=>{const h=harness();h.eval('Date = class extends Date { static now() { return 1700000000000; } }');h.click('[data-page="library"]');h.click('[data-launch="chess"]');assert.deepEqual(h.state().clock.remaining,[600000,600000]);h.click('[data-square="e2"]');assert.ok(h.document.querySelector('[data-square="e4"]').classList.contains('legal-square'));h.click('[data-square="e4"]');assert.equal(h.state().moves[0],'e4');h.tick();assert.equal(h.state().moves.length,2);assert.equal(h.document.querySelector('[data-action="chess-undo"]'),null,'official timed chess must not allow undo of a bot reply');assert.ok(h.document.querySelector('[data-action="chess-offer-draw"]'));assert.ok(h.document.querySelector('[data-action="chess-resign"]'));});
+test('solitaire draw and undo and modal pause are wired to the model',()=>{const h=harness();h.click('[data-page="library"]');h.click('[data-launch="solitaire"]');h.click('[data-action="sol-draw"]');assert.equal(h.state().waste.length,3);h.click('[data-action="sol-undo"]');assert.equal(h.state().waste.length,0);h.click('[data-action="rules"]');assert.equal(h.document.querySelector('dialog').open,true);h.click('[data-action="close-dialog"]');assert.equal(h.document.querySelector('dialog').open,false);});
 test('standalone HTML contains executable bundled modules with no remote dependencies',()=>{const html=fs.readFileSync(path.join(__dirname,'../dist/Fattet-L3bet.html'),'utf8');assert.ok(!/\b(?:src|href)="https?:/.test(html));assert.ok(!/<script[^>]+src=/.test(html));const scripts=[...html.matchAll(/<script(?: type="module")?>([\s\S]*?)<\/script>/g)];assert.ok(scripts.length>=7);for(const [,code] of scripts)new vm.Script(code);});
 test('Syrian and 400 complete a match using individual bid and card controls',()=>{
  for(const id of ['syrian','400']){const h=harness();h.click('[data-page="library"]');h.click(`[data-launch="${id}"]`);let n=0;
@@ -25,3 +25,135 @@ test('Spider selection, destination, draw, undo and restart recovery use actual 
  const restored=harness(h.storage);restored.click('[data-action="resume"]');assert.deepEqual(restored.state(),before);
 });
 
+
+test('library search accepts Arabic spelling variants and surrounding spaces',()=>{
+  const h=harness();
+  h.click('[data-page="library"]');
+  h.eval("query='  اُونو  ';render()");
+  assert.deepEqual([...h.document.querySelectorAll('.game-card')].map(card=>card.dataset.launch),['oono','oono-plus']);
+});
+
+test('navigating and closing a stale tab preserves moves saved by another tab',()=>{
+  const first=harness();
+  first.click('[data-launch="tarneeb"]');
+  first.eval("createGame('tarneeb',{randomDealer:false})");
+  const stale=harness(first.storage);
+  first.click('[data-bid="7"]');
+  const saved=first.storage.get('fattet-l3bet-v1');
+  stale.click('[data-page="library"]');
+  stale.document.defaultView.dispatchEvent(new stale.document.defaultView.Event('beforeunload'));
+  assert.equal(first.storage.get('fattet-l3bet-v1'),saved);
+});
+
+
+test('approved single card style persists; old saved card styles migrate safely',()=>{
+ const h=harness();h.click('[data-page="settings"]');
+ const form=h.document.querySelector('#settings-form');
+ assert.equal(form.querySelector('[name="cardStyle"]'),null,'obsolete deck selector is removed');
+ assert.ok(form.querySelector('[name="largeCards"]'));
+ assert.ok(form.querySelector('[name="theme"] option[value="royal"]'));
+ // Simulate a legacy saved luxury choice. UI must always render the approved
+ // clean cards, while unrelated theme/size settings remain user-controlled.
+ h.eval("data.profile={...data.profile,cardStyle:'luxury',largeCards:true,theme:'royal'};save();render()");
+ assert.equal(h.document.body.dataset.cardStyle,'clean');
+ assert.equal(h.document.body.dataset.largeCards,'yes');
+ assert.equal(h.document.body.dataset.theme,'royal');
+ const restored=harness(h.storage);
+ assert.equal(restored.document.body.dataset.cardStyle,'clean');
+ assert.equal(restored.document.body.dataset.largeCards,'yes');
+ assert.equal(restored.document.body.dataset.theme,'royal');
+ restored.click('[data-launch="tarneeb"]');
+ assert.ok(restored.document.querySelector('.felt-table'));
+ assert.ok(restored.document.querySelector('.playing-card.clean-deck-card'));
+});
+
+test('playing cards have accessible names, readable labels and tooltip',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const card=h.document.querySelector('.hand .playing-card');
+ assert.ok(card);
+ assert.ok(card.getAttribute('aria-label'));
+ assert.equal(card.getAttribute('title'),card.getAttribute('aria-label'));
+});
+
+
+test('favorites can be toggled and are persisted without affecting the 50-game catalog',()=>{
+ const h=harness();h.click('[data-page="library"]');
+ assert.equal(h.document.querySelectorAll('.game-card').length,50);
+ h.click('[data-favorite="baloot"]');
+ assert.deepEqual(JSON.parse(h.storage.get('fattet-l3bet-v1')).favorites,['baloot']);
+ h.click('[data-filter="favorites"]');
+ assert.deepEqual([...h.document.querySelectorAll('.game-card')].map(c=>c.dataset.launch),['baloot']);
+ const restored=harness(h.storage);restored.click('[data-page="library"]');restored.click('[data-filter="favorites"]');
+ assert.equal(restored.document.querySelectorAll('.game-card').length,1);
+ restored.click('[data-favorite="baloot"]');
+ assert.equal(restored.document.querySelectorAll('.game-card').length,0);
+});
+
+test('legal-card hint never changes the game state',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ let n=0;while(h.state().phase!=='play'&&n++<120){const s=h.state();if(s.turn!==0)h.tick();else if(s.phase==='bid')h.click('[data-action="bid-pass"]');else if(s.phase==='trump')h.click('[data-trump="S"]');else if(s.phase==='collect')h.tick();else break;}
+ if(h.state().turn===0&&h.state().phase==='play'){
+  const before=h.state();h.click('[data-action="hint"]');
+  assert.deepEqual(h.state(),before);
+  assert.ok(h.document.querySelector('.playing-card.hinted'));
+ }
+});
+
+
+test('approved card ranks J/Q/K/A use only large suit symbols with accessible labels',()=>{
+ const h=harness();
+ for(const rank of [11,12,13,14]){
+  const html=h.eval('card({id:"S'+rank+'",r:'+rank+',s:"S"})');
+  assert.match(html,/clean-deck-card/);
+  assert.match(html,/clean-card-center/);
+  assert.match(html,/aria-label=/);
+  assert.doesNotMatch(html,/card-royal|royal-face|royal-portrait|card-pips|pip-art|<img/);
+ }
+ const ordinary=h.eval('card({id:"S10",r:10,s:"S"})');
+ assert.match(ordinary,/clean-card-center/);
+ assert.doesNotMatch(ordinary,/royal-face|card-pips/);
+});
+
+test('phase 3: hand sorting only changes visual order and persists choice, never underlying cards',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const before=h.state();assert.ok(h.document.querySelector('[data-action="sort-hand"]'));
+ h.click('[data-action="sort-hand"]');
+ assert.equal(JSON.parse(h.storage.get('fattet-l3bet-v1')).profile.handOrder,'rank');
+ assert.deepEqual(h.state(),before);
+ assert.equal(h.document.querySelectorAll('.hand [data-card]').length,before.hands[0].length);
+ const restored=harness(h.storage);restored.click('[data-action="resume"]');
+ assert.match(restored.document.querySelector('[data-action="sort-hand"]').textContent,/حسب الرقم/);
+});
+
+test('phase 3: match UI exposes a readable turn status and stays local',()=>{
+ const h=harness();h.click('[data-launch="tarneeb"]');
+ const status=h.document.querySelector('.session-status');
+ assert.ok(status);assert.match(status.textContent,/دورك|دور /);
+ assert.match(status.textContent,/محليًا/);
+});
+
+
+test('minesweeper optional Jawaker rules practice is accessible without changing classic default',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="mines"]');
+ assert.equal(h.state().variant,'classic');assert.equal(h.document.querySelectorAll('[data-mine]').length,81);
+ h.click('[data-action="mines-mode"]');assert.equal(h.state().variant,'jawaker-competitive');
+ assert.equal(h.state().bombs,40);assert.equal(h.state().lives,3);
+ assert.equal(h.document.querySelectorAll('[data-mine]').length,250);
+ assert.match(h.document.querySelector('.mine-practice-note').textContent,/تدريب فردي/);
+ h.click('[data-action="mines-mode"]');assert.equal(h.state().variant,'classic');
+ assert.equal(h.document.querySelectorAll('[data-mine]').length,81);
+ assert.deepEqual(h.errors,[]);
+});
+
+
+test('Snakes optional action practice opens safely and restores classic board',()=>{
+ const h=harness();h.click('[data-page="library"]');h.click('[data-launch="snakes"]');
+ assert.equal(h.state().variant,'classic');
+ h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'jawaker-practice');
+ assert.ok(h.document.querySelector('.snake-practice-disclaimer'));
+ assert.equal(h.document.querySelectorAll('.snake-cell').length,100);
+ h.click('[data-action="snakes-players"]');assert.equal(h.state().positions.length,2);
+ h.click('[data-action="snakes-players"]');assert.equal(h.state().positions.length,4);
+ h.click('[data-action="snakes-mode"]');assert.equal(h.state().variant,'classic');
+ assert.equal(h.document.querySelectorAll('.snake-cell').length,100);assert.deepEqual(h.errors,[]);
+});

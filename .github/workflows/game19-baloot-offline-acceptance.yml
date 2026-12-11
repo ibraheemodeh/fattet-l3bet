@@ -1,0 +1,88 @@
+name: Game 19 - Baloot Jawaker Full Offline Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - test/game19-baloot-500-seeded-independent-oracle.test.cjs
+      - test/jawaker-baloot-coffee-sweep-winner.test.cjs
+      - src/engines/baloot.js
+      - .github/workflows/game19-baloot-offline-acceptance.yml
+  workflow_dispatch:
+# Cancel stale Baloot jobs when a newer source revision supersedes them.
+# Unrelated game workflows keep their own concurrency groups.
+concurrency:
+  group: game19-baloot-offline-acceptance-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  rules-and-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Baloot 500 full games, independent Abnat/legality/project/score oracle
+        run: node --test test/game19-baloot-500-seeded-independent-oracle.test.cjs test/jawaker-baloot-coffee-sweep-winner.test.cjs
+      - run: npm run build:web
+      # Full npm test is a required gate in both the Web preview publisher
+      # and the PR workflow for the same source SHA. Do not run 50-game
+      # stress cases a third time in this focused Baloot/DOM browser gate.
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Complete Baloot 152-point original Chromium DOM games, native storage and mobile QA
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game19_baloot_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game19-baloot-chromium
+          path: qa-evidence/baloot-19/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Complete Baloot 152-point original Edge DOM games, native storage and mobile QA
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game19_baloot_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game19-baloot-edge
+          path: qa-evidence/baloot-19/*.png
+          if-no-files-found: warn

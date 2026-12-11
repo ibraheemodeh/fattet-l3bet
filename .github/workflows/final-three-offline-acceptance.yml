@@ -1,0 +1,102 @@
+name: Games 48-50 Final Combined Offline HTML Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/spider.js'
+      - 'src/engines/puzzles.js'
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'test/game48-spider-*.test.cjs'
+      - 'test/game49-snakes-*.test.cjs'
+      - 'test/game50-mines-*.test.cjs'
+      - 'scripts/qa/game48_spider_offline_browser_gate.py'
+      - 'scripts/qa/game49_snakes_offline_browser_gate.py'
+      - 'scripts/qa/game50_mines_offline_browser_gate.py'
+      - '.github/workflows/final-three-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: games48-50-aggregate-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-logic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: All-50 startup and completion matrix plus 48-50 focused independent audits
+        run: node --test test/all-50-independent-startup-gates.test.cjs test/all-50-match-completion-matrix.test.cjs test/game48-spider-500-seeded-independent-oracle.test.cjs test/game48-spider-win-completion.test.cjs test/game49-snakes-500-seeded-independent-oracle.test.cjs test/game49-snakes-starting-player-dice.test.cjs test/game50-mines-500-seeded-independent-score.test.cjs
+      - run: npm run build:web
+  chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Real local HTML 48+49+50 on Chromium
+        env:
+          QA_BROWSER: chromium
+        run: |
+          python scripts/qa/game48_spider_offline_browser_gate.py
+          python scripts/qa/game49_snakes_offline_browser_gate.py
+          python scripts/qa/game50_mines_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: games48-50-chromium
+          path: |
+            qa-evidence/spider-48/*.png
+            qa-evidence/snakes-49/*.png
+            qa-evidence/mines-50/*.png
+          if-no-files-found: warn
+  edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Real local HTML 48+49+50 on Edge
+        env:
+          QA_BROWSER: edge
+        run: |
+          python scripts/qa/game48_spider_offline_browser_gate.py
+          python scripts/qa/game49_snakes_offline_browser_gate.py
+          python scripts/qa/game50_mines_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: games48-50-edge
+          path: |
+            qa-evidence/spider-48/*.png
+            qa-evidence/snakes-49/*.png
+            qa-evidence/mines-50/*.png
+          if-no-files-found: warn

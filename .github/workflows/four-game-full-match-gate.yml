@@ -1,0 +1,18 @@
+name: Games 01-04 - Full Four-Human Network Match to Winner
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  four-human-full-matches:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Complete authentic four-seat HTTP matches for all four games
+        run: node --test test/network-four-full-matches.integration.cjs
+      - name: Finish twelve full matches with one, two and three human players
+        run: node --test test/network-mixed-full-matches.integration.cjs

@@ -1,0 +1,86 @@
+name: Game 27 - Jawaker Dama Independent Offline Acceptance
+on:
+  push:
+    branches:
+      - feature/rules-audit-50-20261126
+    paths:
+      - 'src/engines/dama.js'
+      - 'test/game27-dama-500-seeded-independent-oracle.test.cjs'
+      - 'test/game27-dama-forward-only-moves.test.cjs'
+      - 'test/game27-dama-two-kings-win.test.cjs'
+      - 'test/fifty.test.cjs'
+      - 'scripts/qa/game27_dama_offline_browser_gate.py'
+      - '.github/workflows/game27-dama-offline-acceptance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  independent-rules-and-regressions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: 500 complete Dama games with independent mandatory-max-capture and king oracle
+        run: node --test test/game27-dama-500-seeded-independent-oracle.test.cjs test/game27-dama-forward-only-moves.test.cjs test/game27-dama-two-kings-win.test.cjs
+      - run: npm run build:web
+      - name: Full prior-game regression suite
+        run: npm test
+  chromium-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Two full Chromium 64-square original Dama GUI games, 13 widths, native save
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game27_dama_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game27-dama-chromium
+          path: qa-evidence/dama-27/*.png
+          if-no-files-found: warn
+  edge-full-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Two full Edge 64-square original Dama GUI games, 13 widths, native save
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game27_dama_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game27-dama-edge
+          path: qa-evidence/dama-27/*.png
+          if-no-files-found: warn

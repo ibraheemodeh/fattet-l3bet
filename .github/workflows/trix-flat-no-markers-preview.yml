@@ -1,0 +1,68 @@
+name: Game04 flat no-shadow Trix — owner preview
+on:
+  push:
+    branches:
+      - feature/trix-flat-no-guides-jack-rule-20261206
+    paths:
+      - '.github/workflows/trix-flat-no-markers-preview.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-jawaker-sequence-display-20261206.test.cjs'
+      - 'scripts/qa/build_trix_sequence_gallery.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: trix-flat-no-markers-owner-preview-20261206
+  cancel-in-progress: false
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 24
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build actual offline game and no-text card gallery
+        run: |
+          node --check src/app.js
+          node --check scripts/qa/build_trix_sequence_gallery.cjs
+          npm run build:web
+          node scripts/qa/build_trix_sequence_gallery.cjs
+      - name: Verify no visible instructions or artificial vacant paper cards
+        run: |
+          node - <<'NODE'
+          const fs=require('fs'),assert=require('node:assert/strict');
+          const gallery=fs.readFileSync('dist/trix-layout-showcase.html','utf8');
+          assert.equal((gallery.match(/class="visual-stage"/g)||[]).length,3);
+          assert.equal((gallery.match(/data-trix-seq-suit="/g)||[]).length,12);
+          assert.doesNotMatch(gallery,/<h1\b|<h2\b|<p\b|class="visual-header"/);
+          assert.doesNotMatch(gallery,/trix-seq-next-mark|trix-seq-lane-head|trix-sequence-heading/);
+          const html=fs.readFileSync('dist/Fattet-L3bet.html','utf8');
+          assert.doesNotMatch(html,/trix-seq-empty/);
+          assert.match(html,/trix-seq-card/);
+          assert.doesNotMatch(html,/<script[^>]+src=/);
+          NODE
+      - name: Test all Trix visual/sequence/privacy and UI changes
+        run: |
+          node --test test/trix-jawaker-sequence-display-20261206.test.cjs test/trix-complex-sequence-oracle.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/card-room-visual-upgrade.test.cjs test/ui.test.cjs
+      - name: Check 50-game save, reload and old-card style migration
+        run: node --test test/all-50-dom-save-resume.test.cjs
+      - name: Publish separate preview and plain paper gallery
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-flat-no-markers-20261206.html"
+          cp dist/trix-layout-showcase.html "$RUNNER_TEMP/site/preview/trix-flat-no-markers-gallery-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/trix-flat-no-markers-20261206.html preview/trix-flat-no-markers-gallery-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish no-shadow Trix stacks without floor guides"
+            git push origin HEAD:gh-pages
+          fi

@@ -1,0 +1,28 @@
+name: 50-Game Acceptance Registry Evidence Contract
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'docs/jawaker-50-acceptance-machine-register.json'
+      - 'src/catalog.js'
+      - 'test/acceptance-register-contract.test.cjs'
+      - '.github/workflows/acceptance-register-contract.yml'
+  workflow_dispatch:
+concurrency:
+  group: acceptance-50-evidence-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  registry-consistency:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Check 50 official references, stable catalog IDs, evidence SHA and full-parity gate
+        run: node --test test/acceptance-register-contract.test.cjs

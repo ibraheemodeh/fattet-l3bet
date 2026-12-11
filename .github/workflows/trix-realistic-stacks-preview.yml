@@ -1,0 +1,54 @@
+name: Game04 realistic Trix cards — owner preview
+on:
+  push:
+    branches:
+      - feature/trix-realistic-card-stacks-20261206
+    paths:
+      - '.github/workflows/trix-realistic-stacks-preview.yml'
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'test/trix-jawaker-sequence-display-20261206.test.cjs'
+permissions:
+  contents: write
+concurrency:
+  group: trix-realistic-stacks-owner-preview
+  cancel-in-progress: false
+jobs:
+  verify-and-preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install pinned dependencies
+        run: npm ci --ignore-scripts
+      - name: Verify scripts and compile portable game
+        run: |
+          node --check src/app.js
+          node --check src/engines/trix.js
+          npm run build:web
+      - name: Test real Trix stacks, sequence laws and privacy
+        run: |
+          node --test test/trix-jawaker-sequence-display-20261206.test.cjs test/trix-complex-sequence-oracle.test.cjs test/trix-complex-owner-review-ui-20261205.test.cjs test/trix-doubling-public-dom-visibility.test.cjs test/card-room-visual-upgrade.test.cjs test/ui.test.cjs
+      - name: Test saved games and clean approved card setting
+        run: node --test test/all-50-dom-save-resume.test.cjs
+      - name: Publish dedicated HTML preview, keeping live game untouched
+        shell: bash
+        run: |
+          git fetch origin gh-pages
+          git worktree add --detach "$RUNNER_TEMP/site" origin/gh-pages
+          mkdir -p "$RUNNER_TEMP/site/preview"
+          cp dist/Fattet-L3bet.html "$RUNNER_TEMP/site/preview/trix-realistic-stacks-20261206.html"
+          cd "$RUNNER_TEMP/site"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preview/trix-realistic-stacks-20261206.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Game04 realistic suit stacks for owner review"
+            git push origin HEAD:gh-pages
+          else
+            echo "Exact owner preview already present"
+          fi

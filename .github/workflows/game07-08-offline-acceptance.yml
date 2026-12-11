@@ -1,0 +1,110 @@
+name: Games 07 and 08 - Jawaker Offline Acceptance
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/styles.css'
+      - 'src/catalog.js'
+      - 'src/engines/cards.js'
+      - 'src/engines/trix.js'
+      - 'scripts/bundle.cjs'
+      - 'scripts/qa/game07_trix_solo_*.py'
+      - 'scripts/qa/resume_flow.py'
+      - 'test/game07-trix-solo-*.test.cjs'
+      - 'test/trix-doubling-public-dom-visibility.test.cjs'
+      - '.github/workflows/game07-08-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'scripts/qa/resume_flow.py'
+      - '.github/workflows/game07-08-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game07-08-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  game07-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 500 full solo Trix matches 20 contracts with independent rule oracles
+        run: node --test test/game07-trix-solo-500-seeded-independent-oracle.test.cjs
+      - name: Verify player-facing Trix public and closed double announcements
+        run: node --test test/trix-doubling-public-dom-visibility.test.cjs
+      - name: Build HTML current source
+        run: npm run build:web
+  game07-chromium:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Four complete solo matches with 13 responsive widths and true reload
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game07_trix_solo_offline_browser_gate.py
+      - name: Validate live K and Q doubles with independent 13-trick score
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game07_trix_solo_open_doubling_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game07-solo-chromium-ui
+          path: qa-evidence/trix-07/*.png
+          if-no-files-found: warn
+  game07-edge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Four full solo matches and screen widths, native reload
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game07_trix_solo_offline_browser_gate.py
+      - name: Real Edge K and Q open doubles
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game07_trix_solo_open_doubling_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game07-solo-edge-ui
+          path: qa-evidence/trix-07/*.png
+          if-no-files-found: warn
+  game08-oracle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Test official Hand rules, 106-card integrity, 51 opening and five-round outcomes
+        run: node --test test/game08-hand-jawaker-independent-qa.test.cjs

@@ -1,0 +1,98 @@
+name: Game 40 - Jawaker Tawla31 Offline Rules and Browsers
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'src/app.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game40-tawla31-*.test.cjs'
+      - 'scripts/qa/game40_tawla31_offline_browser_gate.py'
+      - '.github/workflows/game40-tawla31-offline-acceptance.yml'
+  pull_request:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/engines/backgammon.js'
+      - 'src/app.js'
+      - 'test/backgammon-dice-rng-validity-atomicity.test.cjs'
+      - 'src/views/expanded.js'
+      - 'src/catalog.js'
+      - 'test/game40-tawla31-*.test.cjs'
+      - 'scripts/qa/game40_tawla31_offline_browser_gate.py'
+      - '.github/workflows/game40-tawla31-offline-acceptance.yml'
+  workflow_dispatch:
+concurrency:
+  group: game40-tawla31-offline-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  independent-rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - name: Official Tawla31 opening, head release and 500 full seeded legal matches
+        run: node --test test/game40-tawla31-500-seeded-independent-oracle.test.cjs test/game40-tawla31-independent-legal-move-oracle.test.cjs test/game40-tawla31-saved-state-integrity.test.cjs test/backgammon-dice-rng-validity-atomicity.test.cjs
+      - run: npm run build:web
+  chromium-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps chromium
+      - name: Two actual 31 HTML games, 13 viewports and localStorage on Chromium
+        env:
+          QA_BROWSER: chromium
+        run: python scripts/qa/game40_tawla31_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game40-tawla31-chromium
+          path: qa-evidence/tawla31-40/*.png
+          if-no-files-found: warn
+  edge-browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build:web
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m pip install --disable-pip-version-check playwright
+          python -m playwright install --with-deps msedge
+      - name: Two actual 31 HTML games, 13 viewports and localStorage on Edge
+        env:
+          QA_BROWSER: edge
+        run: python scripts/qa/game40_tawla31_offline_browser_gate.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: game40-tawla31-edge
+          path: qa-evidence/tawla31-40/*.png
+          if-no-files-found: warn

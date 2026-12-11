@@ -1,0 +1,32 @@
+name: All 50 Games - HTML Save and Resume DOM Gate
+on:
+  push:
+    branches: [feature/rules-audit-50-20261126]
+    paths:
+      - 'src/app.js'
+      - 'src/catalog.js'
+      - 'src/engines/**'
+      - 'src/views/**'
+      - 'test/harness.cjs'
+      - 'test/all-50-dom-save-resume.test.cjs'
+      - '.github/workflows/all-50-dom-save-resume.yml'
+  workflow_dispatch:
+concurrency:
+  group: all-50-dom-save-resume-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  fifty-dom-persistence:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Open and reload all 50 tables plus configurable offline modes
+        run: node --test test/all-50-dom-save-resume.test.cjs
+      - run: npm run build:web
