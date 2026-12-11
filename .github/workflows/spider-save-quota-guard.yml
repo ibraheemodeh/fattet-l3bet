@@ -1,0 +1,40 @@
+name: Spider storage quota regression + 49-game long audit
+on:
+  push:
+    branches:
+      - feature/spider-save-quota-guard-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  spider-save-regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/spider-fixed-server.log 2>&1 &
+      - name: Reproduce and repair 5MB quota with 1800 Spider actions
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/spider-quota-regression.cjs
+      - name: Force small 500KB quota and verify 64-step fallback
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/spider-low-quota-regression.cjs
+      - name: Repeat extended 49-game near-full-match simulation
+        run: CHROME_BIN=/usr/bin/google-chrome DEEP_SEEDS=ONE DEEP_STEPS=1800 DEEP_ROUNDS=25 DEEP_LABEL=extended node qa/deep-gameplay-49.cjs
+      - name: Repeat all 49 actual human moves on phone and desktop
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/real-human-move-49.cjs
+      - name: Repeat last-trick/name/scoreboard collision checks
+        run: CHROME_BIN=/usr/bin/google-chrome STRICT_TRICK=1 node qa/lasttrick-occlusion-49.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spider-fix-qa
+          path: |
+            test-output/spider-quota-fixed/
+            test-output/spider-low-quota/
+            test-output/deep49-extended/
+            test-output/real-moves49/
+            test-output/lasttrick49/
+          retention-days: 14

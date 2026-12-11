@@ -14225,18 +14225,59 @@ globalThis.addEventListener?.('hashchange',()=>{
  const current=pageFromHash();
  if(page!==current)openWebPage(current,{updateHistory:false});
 });
-function save(){try{
+/* Spider-only recovery for localStorage quota exhaustion.
+ * A 1000+ step Spider game can accumulate >5 MB of complete undo snapshots.
+ * Never sacrifice the current board, score or match when browser storage fills.
+ * First try full history (original behavior). On quota error, persist a
+ * suffix of undo checkpoints; the live, in-memory undo history stays intact.
+ * Once compacted, avoid repeated failed multi-megabyte writes this session.
+ * Never alter the saved state of approved Game01 Tarneeb or other engines.
+ * Older undo entries that no longer fit cannot survive a page reload; this
+ * trade-off is documented and audited, not misrepresented as lossless. */
+let spiderSaveCompacted=false;
+let spiderStoredUndoLimit=null;
+function save(){
  data.active=active;
- // Game01 only: serialize the actual remaining turn time, not a running
- // startedAt from another page lifetime. Keep in-memory clock running.
+ // Game01 only: serialize remaining turn time, never runtime startedAt.
  const storedActive=active?.id==='tarneeb'&&active.turnClock&&
   Number.isFinite(active.turnClock.startedAt)
   ?{...active,turnClock:{...active.turnClock,
      remainingMs:approvedClockRemaining(),startedAt:null}}
   :active;
- localStorage.setItem(KEY,JSON.stringify({...data,active:storedActive}));
- storageOK=true;
-}catch{storageOK=false;}}
+ const spiderUndo=storedActive?.id==='spider'&&Array.isArray(storedActive.state?.undos)
+  ?storedActive.state.undos:null;
+ const serialize=(undoLimit)=>{
+  const stored=spiderUndo&&undoLimit!==null?
+   {...storedActive,state:{...storedActive.state,undos:spiderUndo.slice(undoLimit===0?spiderUndo.length:-undoLimit)}}:
+   storedActive;
+  return JSON.stringify({...data,active:stored});
+ };
+ try{
+  // A prior quota failure is known to recur at the next Spider move.
+  // Preserve the newest checkpoints without retaining the huge old prefix.
+  const serialized=serialize(spiderUndo&&spiderSaveCompacted?spiderStoredUndoLimit:null);
+  localStorage.setItem(KEY,serialized);
+  storageOK=true;
+  return;
+ }catch{
+  if(spiderUndo){
+   // Even on restricted/private browsers with small quotas, make several
+   // safe attempts before reporting that the current game cannot be saved.
+   for(const keep of [256,64,0]){
+    try{
+     const kept=keep===0?[]:spiderUndo.slice(-keep);
+     const recovery={...storedActive,state:{...storedActive.state,undos:kept}};
+     localStorage.setItem(KEY,JSON.stringify({...data,active:recovery}));
+     spiderSaveCompacted=true;
+     spiderStoredUndoLimit=keep;
+     storageOK=true;
+     return;
+    }catch{}
+   }
+  }
+  storageOK=false;
+ }
+}
 function toast(message){$('#toast').textContent=message;$('#toast').classList.add('show');clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('#toast').classList.remove('show'),3200);}
 function sound(){if(!data.profile.sound)return;try{const AC=window.AudioContext||window.webkitAudioContext;sound.ctx??=new AC();const o=sound.ctx.createOscillator(),g=sound.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(500,sound.ctx.currentTime);g.gain.setValueAtTime(.025,sound.ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.ctx.currentTime+.07);o.connect(g);g.connect(sound.ctx.destination);o.start();o.stop(sound.ctx.currentTime+.075);}catch{}}
 function dialog(title,body){

@@ -129,7 +129,19 @@ function recordFailure(game,seed,what,details){failures.push({game,seed,what,det
         const raw=JSON.parse(localStorage.getItem(KEY));
         const restored=restoreData(raw);
         if(restored.active?.id!==game||restored.active?.key!==gameKey)problems('restore-wrong-game',{id:restored.active?.id,key:restored.active?.key});
-        if(JSON.stringify(restored.active?.state)!==JSON.stringify(s))problems('restore-lost-engine-state',{kind:s.kind,phase:s.phase});
+        const persisted=restored.active?.state;
+        if(s.kind==='spider'&&persisted){
+         // The quota guard may retain only a suffix of undo checkpoints.
+         // Do NOT excuse any changes to the board, stock, moves or scores.
+         const liveGame=JSON.stringify({...s,undos:[]});
+         const savedGame=JSON.stringify({...persisted,undos:[]});
+         if(liveGame!==savedGame)problems('spider-restore-lost-gameplay-state',{step:steps,phase:s.phase});
+         const savedUndo=persisted.undos||[], liveUndo=s.undos||[];
+         if(savedUndo.length>liveUndo.length||
+             JSON.stringify(savedUndo)!==JSON.stringify(liveUndo.slice(-savedUndo.length)))
+          problems('spider-restore-corrupt-undo-suffix',{step:steps,stored:savedUndo.length,live:liveUndo.length});
+        }else if(JSON.stringify(persisted)!==JSON.stringify(s))
+         problems('restore-lost-engine-state',{kind:s.kind,phase:s.phase});
         if(restored.profile.roomTheme!==data.profile.roomTheme)problems('restore-lost-global-theme',{theme:restored.profile.roomTheme});
        }
        if(s.phase==='over')terminal=true;
