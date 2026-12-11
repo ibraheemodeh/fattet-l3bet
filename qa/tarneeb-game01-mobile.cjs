@@ -5,7 +5,7 @@ const out='test-output/game01-mobile';
 fs.mkdirSync(out,{recursive:true});
 const viewports=[
  {name:'320x740',w:320,h:740},{name:'360x800',w:360,h:800},
- {name:'390x844',w:390,h:844},{name:'430x932',w:430,h:932}
+ {name:'375x812',w:375,h:812},{name:'390x844',w:390,h:844},{name:'430x932',w:430,h:932}
 ];
 const themes=['1','2','3','4'];
 const target=process.env.QA_TARGET||'preview/tarneeb-game01-mobile-tested-20261211.html';
@@ -50,6 +50,12 @@ const measurement=await pg.evaluate(()=>{
  const cardEls=[...document.querySelectorAll('.last-trick-panel .last-trick-layout-4>.last-trick-play>.playing-card')];
  const bidButtons=[...document.querySelectorAll('.tarneeb-bid-options button')];
  const handCards=[...document.querySelectorAll('.hand>.playing-card')];
+ const blockedBidButtons=bidButtons.filter(btn=>{
+   const r=btn.getBoundingClientRect();
+   if(!r.width||!r.height)return false;
+   const at=document.elementFromPoint(r.x+r.width/2,r.y+r.height/2);
+   return !at||!btn.contains(at);
+ }).map(btn=>({text:btn.textContent?.trim(),rect:rect(btn)}));
  const hand=el('.hand');
  let handSweep=null;
  if(hand){
@@ -78,7 +84,7 @@ const measurement=await pg.evaluate(()=>{
   trickCardRects:cardEls.map(rect),
   playerRects:players.map(rect),nameRects:nameEls.map(rect),
   tableRect:rect(el('.felt-table')),
-  bidsRect:rect(el('.tarneeb-bid-options')),bidButtons:bidButtons.map(rect),
+  bidsRect:rect(el('.tarneeb-bid-options')),bidButtons:bidButtons.map(rect),blockedBidButtons,
   bidHeadingRect:rect(el('.table-center .center-panel>h2')),
   bidEyebrowRect:rect(el('.table-center .center-panel>.eyebrow')),
   centerRect:rect(el('.table-center .center-panel')),
@@ -107,6 +113,9 @@ if(score&&(score.left<-1||score.right>w+1))failures.push('scoreboard outside scr
 if(lt&&(lt.left<-1||lt.right>w+1))failures.push('last trick outside screen');
 if(overlap(score,lt)>5)failures.push('score-last trick overlap');
 if(overlap(score,measurement.bidsRect)>5)failures.push('score obscures bid options');
+if(overlap(measurement.handRect,measurement.bidsRect)>3)failures.push('hand overlaps bid options');
+if(measurement.blockedBidButtons?.length)failures.push('bid buttons obstructed from touch: '+measurement.blockedBidButtons.map(x=>x.text).join(','));
+if(overlap(measurement.handRect,measurement.nameRects?.[0])>3)failures.push('hand obscures own player name');
 if(overlap(score,measurement.bidHeadingRect)>5)failures.push('score obscures bid heading');
 if(overlap(score,measurement.bidEyebrowRect)>5)failures.push('score obscures bid eyebrow');
 if(overlap(score,measurement.nameRects?.[2])>5)failures.push('score obscures top player name');
@@ -119,6 +128,10 @@ if(measurement.handClipped?.length){
   const first=sweep.sweep.some(p=>p.first&&p.first.left>=measurement.handRect.left-5&&p.first.right<=measurement.handRect.right+5);
   const last=sweep.sweep.some(p=>p.last&&p.last.left>=measurement.handRect.left-5&&p.last.right<=measurement.handRect.right+5);
   if(!first||!last)failures.push('hand first or last card cannot be reached by horizontal swipe');
+ for(const [name,card] of [['first',sweep.sweep[0].first],['last',sweep.sweep.find(z=>z.p===1)?.last]]){
+   if(card&&(card.top<measurement.handRect.top-3||card.bottom>measurement.handRect.bottom+3))
+     failures.push(name+' fan card vertically cut at hand edge');
+ }
  }
 }
 if(measurement.cardClipped)failures.push('zero-sized trick card');
@@ -130,7 +143,7 @@ targetRect:measurement.targetRect,scoreOverflow:measurement.scoreOverflow,
 docOverflow:measurement.scrollWidth-measurement.innerWidth,
 ringExists:measurement.ringExists,trickCards:measurement.trickCards,
 playerRects:measurement.playerRects,nameRects:measurement.nameRects,
- bids:measurement.bidsRect,bidButtons:measurement.bidButtons,center:measurement.centerRect,hand:measurement.handRect,
+ bids:measurement.bidsRect,bidButtons:measurement.bidButtons,blockedBidButtons:measurement.blockedBidButtons,center:measurement.centerRect,hand:measurement.handRect,
  handClipped:measurement.handClipped, handCards:measurement.handCards,handSweep:measurement.handSweep,
  warnings,missing,errors};
 all.push(result);
