@@ -21,13 +21,18 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Reject modification or deletion of either owner-approved Game01 version
+      - name: Reject modification of all archived and final locked Game01 versions
         shell: bash
         run: |
           set -euo pipefail
           versions=(
             "tarneeb-approved-20261210.html:238adcc617a8b3d0519f7d146e87a2281921d968"
             "tarneeb-approved-v2-20261211.html:efabebf451aee0a183099a4e7268ff1ed64bf2dc"
+            "tarneeb-mobile-four-themes-fixed-20261211.html:28bca9fac6fbfb448da6ea9c93adf9a5fb8b4f2a"
+            "tarneeb-final-approved-20261211.html:28bca9fac6fbfb448da6ea9c93adf9a5fb8b4f2a"
+            "index.html:28bca9fac6fbfb448da6ea9c93adf9a5fb8b4f2a"
+            "tarneeb.html:3aabdb34f142d7c6c4b9f72a71f865725309dc06"
+            "tarneeb-laptop.html:1bc2db91252137ed8d534eee44f7211a8d5e1c02"
           )
           for pair in "${versions[@]}"; do
             path="${pair%%:*}"
@@ -81,6 +86,19 @@ jobs:
           scoreRound(match);
           assert.deepEqual(Array.from(match.scores),[41,15]);
           assert.equal(match.phase,'over','Winning threshold reached when actual 10 awarded');
+          // Lock not only the visual entrypoint but the actual scoring module
+          // and Tarneeb engine to the independently approved V2 modules.
+          const final=fs.readFileSync('tarneeb-final-approved-20261211.html','utf8');
+          const next='/* SOURCE src/engines/tarneeb.js */';
+          const end='/* SOURCE src/engines/';
+          const finalStart=final.indexOf('/* SOURCE src/engines/tarneeb-scoring.js */');
+          const finalNext=final.indexOf(next,finalStart);
+          const oldEnd=html.indexOf(end,to+next.length);
+          const newEnd=final.indexOf(end,finalNext+next.length);
+          assert.ok(finalStart>=0&&finalNext>finalStart&&oldEnd>to&&newEnd>finalNext,'Tarneeb engine anchors present');
+          assert.equal(final.slice(finalStart,finalNext),html.slice(from,to),'Final Tarneeb scoring unchanged from V2');
+          assert.equal(final.slice(finalNext,newEnd),html.slice(to,oldEnd),'Final Tarneeb engine unchanged from V2');
+          console.log('PASS: final approved scoring and engine byte-identical to V2.');
           console.log('PASS: 11 approved scoring cases. 8 bid / 10 tricks scores +10.');
           NODE
 
