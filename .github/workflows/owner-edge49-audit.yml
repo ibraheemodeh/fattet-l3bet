@@ -1,0 +1,27 @@
+name: Owner rules and near-win 49 game audit (isolated)
+on:
+  push:
+    branches:
+      - audit/remaining-endgame-edge-cases-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  edge-cases:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/owner-edges-server.log 2>&1 &
+      - name: Check approved 400 tie/scores and real Spider/Solitaire win transitions
+        run: CHROME_BIN=/usr/bin/google-chrome node qa/endgame-owner-cases-49.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: owner-edge49
+          path: test-output/endgame-edge49
+          retention-days: 14

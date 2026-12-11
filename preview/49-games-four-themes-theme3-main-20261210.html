@@ -14607,8 +14607,22 @@ function syncApprovedTurnClock(freeze=false){
   // engines: legacy games used to have no pagehide clock writer at all.
   try{
    const saved=JSON.parse(localStorage.getItem(KEY)||'null');
-   if(saved?.active?.key===active?.key&&
-      JSON.stringify(saved.active.state)!==JSON.stringify(active.state))return;
+   if(saved?.active?.key===active?.key){
+    const savedState=saved.active.state,liveState=active.state;
+    const same=JSON.stringify(savedState)===JSON.stringify(liveState);
+    // Spider's quota guard deliberately discards an OLD undo prefix only.
+    // A successful compacted save must still allow the 30s clock to freeze,
+    // but never overwrite a genuinely newer game from another app session.
+    const savedUndo=savedState?.undos,liveUndo=liveState?.undos;
+    const compactedSpiderSame=!same&&active.id==='spider'&&
+      saved.active.id==='spider'&&Array.isArray(savedUndo)&&
+      Array.isArray(liveUndo)&&savedUndo.length<=liveUndo.length&&
+      JSON.stringify(savedUndo)===JSON.stringify(
+        savedUndo.length?liveUndo.slice(-savedUndo.length):[])&&
+      JSON.stringify({...savedState,undos:[]})===
+      JSON.stringify({...liveState,undos:[]});
+    if(!same&&!compactedSpiderSame)return;
+   }
   }catch{}
  }
  const sig=approvedClockSignature(active.state);
