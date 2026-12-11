@@ -6411,6 +6411,18 @@ body[data-page="game"][data-active-game="syrian"] .felt-table>.player-1{right:-3
 body[data-page="game"][data-active-game="syrian"] .felt-table>.player-3{left:-34px}
 body[data-page="game"][data-active-game="syrian"] .felt-table>.player>.player-counter{width:68px;min-width:68px;max-width:68px;min-height:42px}
 }
+/* Phone layout: keep four separate Syrian player scores readable
+   inside the narrow TOP LEFT results panel; last trick remains TOP RIGHT. */
+@media(max-width:650px){
+body[data-page="game"][data-active-game="syrian"] .syrian-approved-score .syrian-team-pairs{grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+body[data-page="game"][data-active-game="syrian"] .syrian-approved-score .syrian-team-score{padding:4px!important}
+body[data-page="game"][data-active-game="syrian"] .syrian-approved-score .syrian-team-members{gap:2px}
+body[data-page="game"][data-active-game="syrian"] .syrian-team-member{padding:2px 3px}
+body[data-page="game"][data-active-game="syrian"] .syrian-team-member>span{font-size:9px}
+body[data-page="game"][data-active-game="syrian"] .syrian-team-member>b{font-size:12px}
+body[data-page="game"][data-active-game="syrian"] .syrian-team-member>small{font-size:8px}
+body[data-page="game"][data-active-game="syrian"] .syrian-win-condition{font-size:8px;line-height:1.25}
+}
 @media(max-width:360px){body[data-page="game"][data-active-game="syrian"] .felt-table>:is(.player-0,.player-2)>.player-counter{left:calc(100% + 2px)}}
 @media(max-width:340px){body[data-page="game"][data-active-game="syrian"] .felt-table>.player-2{left:calc(50% - 8px)}}
 
