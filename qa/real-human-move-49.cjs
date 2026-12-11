@@ -70,6 +70,31 @@ const buttons=[
        await page.click('[data-square="'+move.from+'"]');
        await page.click('[data-square="'+move.to+'"]');
        result.chosen='chess:'+move.from+'-'+move.to;
+     }else if(setup.kind==='rummy'&&setup.phase==='discardFirst'){
+       // Rummy first discard is a two-click flow: select ONE real card,
+       // then confirm the discard. Its card is not data-card or game-choice.
+       const card=await page.$('[data-more-card]:not([disabled])');
+       if(!card)throw Error('No selectable initial discard for rummy');
+       await card.click();
+       await page.click('[data-more-action="rummy-discard"]:not([disabled])');
+       result.chosen='rummy select + confirmed first discard';
+     }else if(setup.kind==='penalties'&&setup.phase==='exchange'){
+       // Leekha/Bent open with a THREE-card handoff. Never treat a
+       // selection click alone as a move.
+       const ids=await page.evaluate(()=>active.state.hands[0].slice(0,3).map(c=>c.id));
+       if(ids.length!==3)throw Error('Missing 3 exchange cards');
+       for(const cid of ids)await page.click('[data-more-card="'+cid+'"]:not([disabled])');
+       await page.click('[data-more-action="exchange"]:not([disabled])');
+       result.chosen='penalties select three + confirmed exchange';
+     }else if(setup.kind==='dama'){
+       const move=await page.evaluate(()=>Dama.choices(active.state,0)[0]);
+       if(!move)throw Error('No legal dama opening');
+       await page.click('[data-dama-square="'+move.from+'"]');
+       const finish=move.path.at(-1);
+       const matches=await page.evaluate(to=>Dama.choices(active.state,0).filter(m=>m.path.at(-1)===to).length,finish);
+       if(matches>1)await page.click('[data-game-choice="'+move.id+'"]');
+       else await page.click('[data-dama-square="'+finish+'"]');
+       result.chosen='dama '+move.from+' to '+finish;
      }else if(setup.kind==='basra'){
        const sel=await page.$('[data-basra-card]:not([disabled])');
        if(!sel)throw Error('no selectable Basra hand card');
@@ -110,8 +135,17 @@ const buttons=[
      if(!result.problems.length){
       await page.reload({waitUntil:'domcontentloaded'});
       const restored=await page.evaluate(()=>{resumeGame();return {key:active?.key,state:JSON.stringify(active?.state),theme:data.profile.roomTheme};});
-      if(restored.key!==after.key||restored.state!==after.state||restored.theme!==after.theme)
-       result.problems.push({reason:'real-move-not-restored',afterPhase:JSON.parse(after.state).phase,restoredPhase:JSON.parse(restored.state)?.phase});
+      // Chess's REAL official clocks advance during navigation/reload.
+      // Compare moves, FEN and phase, not exact elapsed clock milliseconds.
+      const afterGame=JSON.parse(after.state),restoredGame=JSON.parse(restored.state);
+      const sameGame=afterGame.kind==='chess'
+       ?afterGame.fen===restoredGame.fen&&
+        JSON.stringify(afterGame.moves)===JSON.stringify(restoredGame.moves)&&
+        afterGame.phase===restoredGame.phase&&
+        restoredGame.clock?.remaining?.every((n,i)=>n>=0&&n<=afterGame.clock.remaining[i])
+       :restored.state===after.state;
+      if(restored.key!==after.key||!sameGame||restored.theme!==after.theme)
+       result.problems.push({reason:'real-move-not-restored',afterPhase:afterGame.phase,restoredPhase:restoredGame.phase});
      }
      result.success=result.problems.length===0;
      if(result.success)coverage[result.kind]=(coverage[result.kind]||0)+1;
