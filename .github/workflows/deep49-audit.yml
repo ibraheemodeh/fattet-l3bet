@@ -1,0 +1,29 @@
+name: Deep 49 game engine QA (isolated)
+on:
+  push:
+    branches:
+      - audit/deep-gameplay-49-rounds-20261211
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  simulation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install headless Chrome automation
+        run: npm install --no-save --ignore-scripts puppeteer-core@24.15.0
+      - name: Serve isolated 49-game preview
+        run: python3 -m http.server 8765 --bind 127.0.0.1 >/tmp/deep49-http.log 2>&1 &
+      - name: Seeded Game02-50 engine traversal, conservation and persisted sessions
+        run: CHROME_BIN=/usr/bin/google-chrome DEEP_STEPS=200 node qa/deep-gameplay-49.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: deep49-engine-audit
+          path: test-output/deep49
+          retention-days: 14
