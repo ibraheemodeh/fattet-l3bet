@@ -27,3 +27,19 @@ Neither V1 nor V2 was modified.
 - Desktop phone simulator: https://ibraheemodeh.github.io/fattet-l3bet/tarneeb-mobile-tested-preview.html
 
 **Test limitations:** Real device touch behavior and complete matches were not tested; winning rules and every bot turn were not exhaustively revalidated in this mobile-only change. Further owner inspection required. Do not claim full final acceptance from this QA pass.
+
+
+---
+
+## Latest follow-up: all 13 cards, one phone screen (2026-12-11)
+
+**This section supersedes the earlier horizontally scrollable mobile candidate for the new owner request.**
+
+- Request scope: Game01 Tarneeb on phone only, no page scrolling, all 13 dealt hand cards visible simultaneously, while retaining the table, four player badges, approved four-seat scorecard, win target, last trick, bidding controls and 30-second ring.
+- Isolated tested file: `preview/tarneeb-game01-single-screen-20261211.html` on `qa/tarneeb-mobile-deep-audit-20261211`.
+- Published review-only snapshot (do not replace V1/V2): `gh-pages/tarneeb-mobile-one-screen-20261211.html`, publication commit `ba794fcdcfd0e39e953be217dff1bd2846144cdc`.
+- Phone URL: https://ibraheemodeh.github.io/fattet-l3bet/tarneeb-mobile-one-screen-20261211.html#game
+- Geometry QA: **28/28 PASSED**, 7 simulated phone sizes (320×740, 360×800, 375×812, 390×844, 430×932, 480×900, 600×1024) × themes 1–4. GitHub Actions run https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/48780280824, conclusion success.
+- New hard fail assertions: entire document fits phone height; no horizontal page overflow; exactly 13 hand card elements rendered; none off the phone viewport; hand has no sideways scroll; table, score, last-trick, toolbar and all four seat names within screen; score doesn't overlap bidding header or last trick; hand doesn't cover bidding touch targets/opponents; bid 8/13 click smoke checks; no JavaScript page errors in tested states.
+- Preserved: unchanged V1 and V2 approved file contents; game engine and scoring logic unmodified; no changes to other 49 games. No merge into main.
+- Remaining acceptance boundary: browser automation is not a real physical phone or exhaustive full-match playthrough, so this build **remains a candidate pending the owner's hands-on check and explicit approval**. Do not delete historic approved versions.
