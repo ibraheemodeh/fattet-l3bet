@@ -1,0 +1,59 @@
+name: Verify locked Tarneeb Game01 final source on main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  game01-final-lock:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check immutable owner-approved Game01 final bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          source='releases/tarneeb-final-approved-20261211.html'
+          expected='28bca9fac6fbfb448da6ea9c93adf9a5fb8b4f2a'
+          test -f "$source"
+          actual="$(git hash-object -- "$source")"
+          if [[ "$actual" != "$expected" ]]; then
+            echo "::error file=$source::Tarneeb Game01 has been modified or corrupted. Owner authorization required."
+            exit 1
+          fi
+          echo "PASS: owner-final Game01 bundle unchanged ($actual)"
+      - name: Verify bundled real-trick scoring and immutable approved phases
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const vm=require('node:vm');
+          const assert=require('node:assert/strict');
+          const html=fs.readFileSync('releases/tarneeb-final-approved-20261211.html','utf8');
+          const a=html.indexOf('/* SOURCE src/engines/tarneeb-scoring.js */');
+          const b=html.indexOf('/* SOURCE src/engines/tarneeb.js */',a);
+          assert.ok(a>=0&&b>a,'Approved scoring module must remain present');
+          const context={};context.globalThis=context;
+          vm.runInNewContext(html.slice(a,b),context,{timeout:2000});
+          const scoreRound=context.TarneebScoring?.scoreRound;
+          assert.equal(typeof scoreRound,'function');
+          const cases=[
+            {bid:8,tricks:[10,3],bidder:0,personal:[4,2,6,1],want:[10,0]},
+            {bid:8,tricks:[3,10],bidder:1,personal:[1,4,2,6],want:[0,10]},
+            {bid:8,tricks:[7,6],bidder:0,personal:[4,3,3,3],want:[-8,6]},
+            {bid:13,tricks:[11,2],bidder:0,personal:[6,1,5,1],want:[-16,2]},
+            {bid:13,tricks:[13,0],bidder:0,personal:[7,0,6,0],want:[16,0]},
+            {bid:13,tricks:[13,0],bidder:0,personal:[13,0,0,0],want:[26,0]}
+          ];
+          for(const c of cases){
+            const state={bid:c.bid,tricks:c.tricks,bidder:c.bidder,personalTricks:c.personal,scores:[0,0],target:41,round:1,trump:'S',auction:[],history:[],phase:'play'};
+            scoreRound(state);
+            assert.deepEqual(Array.from(state.scores),c.want);
+          }
+          console.log('PASS: locked Game01 scoring '+cases.length+' checked cases');
+          NODE
