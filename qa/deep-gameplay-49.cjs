@@ -11,9 +11,10 @@ const fs=require('node:fs');
 const out='test-output/deep49';
 fs.mkdirSync(out,{recursive:true});
 const games=['syrian','400','trix-complex','trix-complex-partner','trix-partner','trix','hand','hand-partner','hand-saudi','hand-saudi-partner','banakil','complex-cc','cc-partner','kasra','kasra-partner','kout4','kout6','baloot','leekha','bent','basra','egyptian','estimation','jackaroo','jackaroo-complex','dama','tonj','concan','domino','domino-partner','ronda','saudi-deal','monopo-deal','oono','chess','ludo','bank','mahbooseh','tawla31','oldmaid','shesh','sevens','batak','tito','solitaire','oono-plus','spider','snakes','mines'];
-const seeds=[101,197,313];
+const seeds=process.env.DEEP_SEEDS==='ONE'?[101]:[101,197,313];
 const results=[],failures=[],notCompleted=[];
 const limit=Number(process.env.DEEP_STEPS||200);
+const roundLimit=Number(process.env.DEEP_ROUNDS||2);
 const browserArgs=['--no-sandbox','--disable-dev-shm-usage'];
 function recordFailure(game,seed,what,details){failures.push({game,seed,what,details});}
 (async()=>{
@@ -26,7 +27,7 @@ function recordFailure(game,seed,what,details){failures.push({game,seed,what,det
    const jsErrors=[];page.on('pageerror',e=>jsErrors.push(String(e.stack||e)));
    try{
     await page.goto('http://127.0.0.1:8765/preview/49-games-four-themes-theme3-main-20261210.html',{waitUntil:'domcontentloaded',timeout:30000});
-    const result=await page.evaluate(({game,seed,limit})=>{
+    const result=await page.evaluate(({game,seed,limit,roundLimit})=>{
       let x=seed>>>0;
       const rng=()=>{x=(Math.imul(x,1664525)+1013904223)>>>0;return x/4294967296;};
       const original=Math.random;Math.random=rng;
@@ -73,7 +74,7 @@ function recordFailure(game,seed,what,details){failures.push({game,seed,what,det
         if(s.phase==='over'){terminal=true;break;}
         if(s.phase==='roundEnd'){
          rounds++;
-         if(rounds>=2||typeof E?.next!=='function')break;
+         if(rounds>=roundLimit||typeof E?.next!=='function')break;
          const prevRound=s.round;
          E.next(s,rng);
          if(s.phase==='roundEnd'&&s.round===prevRound){problems('round-stalled',{step:n});break;}
@@ -140,7 +141,7 @@ function recordFailure(game,seed,what,details){failures.push({game,seed,what,det
        return {game,seed,initial,final:{kind:s.kind,phase:s.phase,turn:s.turn,round:s.round,scores:s.scores,hands:s.hands?.map(h=>h.length)},terminal,rounds,steps,stepsByPhase,issues:issues.slice(0,8),traces:traces.slice(0,10),saved:true};
       }catch(e){problems('audit-exception',String(e.stack||e).slice(0,2500));return {game,seed,initial,final:null,terminal,rounds,steps,stepsByPhase,issues};}
       finally{Math.random=original;}
-    },{game,seed,limit});
+    },{game,seed,limit,roundLimit});
     results.push(result);
     for(const q of result.issues)recordFailure(game,seed,q.code,q.detail);
     if(!result.terminal)notCompleted.push({game,seed,phase:result.final?.phase,steps:result.steps,rounds:result.rounds});
@@ -152,7 +153,7 @@ function recordFailure(game,seed,what,details){failures.push({game,seed,what,det
  }
  const types={};for(const f of failures)types[f.what]=(types[f.what]||0)+1;
  const byEngine={};for(const x of results){const k=x.initial?.kind||'unknown';(byEngine[k]??={attempts:0,terminal:0,rounds:0,issues:0}).attempts++;byEngine[k].terminal+=Number(x.terminal);byEngine[k].rounds+=x.rounds||0;byEngine[k].issues+=x.issues.length;}
- const summary={games:games.length,seeds,expectedCases:games.length*seeds.length,cases:results.length,limit,failures:failures.length,types,terminalSimulations:results.filter(x=>x.terminal).length,nonterminalSimulations:notCompleted.length,byEngine,firstFailures:failures.slice(0,32),firstIncomplete:notCompleted.slice(0,24)};
+ const summary={games:games.length,seeds,expectedCases:games.length*seeds.length,cases:results.length,limit,roundLimit,failures:failures.length,types,terminalSimulations:results.filter(x=>x.terminal).length,nonterminalSimulations:notCompleted.length,byEngine,firstFailures:failures.slice(0,32),firstIncomplete:notCompleted.slice(0,24)};
  fs.writeFileSync(out+'/summary.json',JSON.stringify(summary,null,2));
  fs.writeFileSync(out+'/results.json',JSON.stringify(results,null,2));
  fs.writeFileSync(out+'/failures.json',JSON.stringify(failures,null,2));
