@@ -15347,4 +15347,16 @@ if(approvalGame&&Catalog.some(g=>g.id===approvalGame&&g.engine&&
 if(!approvalGame){start('tarneeb');}
 
 </script>
+
+<style id="game01-mobile-hand-safe-insets-qa-20261211">
+/* Mobile themes 3/4: compensate for angled first/last card fan.
+   Additional scroll padding prevents the edge cards being cut by the viewport.
+   No card scale, order, transform, rules or placement changed. */
+@media(max-width:650px){
+ body[data-page="game"][data-active-game="tarneeb"]:is([data-room-theme="3"],[data-room-theme="4"]) .play-surface>div>.hand{
+  padding-left:18px!important;
+  padding-right:17px!important;
+ }
+}
+</style>
 </body></html>
