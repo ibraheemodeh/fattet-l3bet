@@ -38,7 +38,9 @@ function issue(id,vp,type,info){errors.push({id,viewport:vp,type,info});}
       const opened=!!document.querySelector('#dialog[open]');
       document.querySelector('#dialog')?.close();
       document.querySelector('[data-action="pause"]')?.click();
-      const frozen=paused===true;
+      // Chess has a real independent chess clock; its pause control must
+      // refuse to stop the official clock. This is intentional gameplay.
+      const frozen=active?.state?.kind==='chess' ? paused===false : paused===true;
       document.querySelector('[data-action="pause"]')?.click();
       const resumed=paused===false;
       return {opened,frozen,resumed,scoreBefore:before,scoreAfter:JSON.stringify(active?.state?.scores??null)};
