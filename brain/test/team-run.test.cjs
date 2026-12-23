@@ -1,0 +1,15 @@
+'use strict';
+const test=require('node:test');
+const assert=require('node:assert/strict');
+const {validateRun}=require('../team/verify-run.cjs');
+const pilot=require('../team/runs/2026-12-23-pilot.json');
+const clone=()=>structuredClone(pilot);
+test('recorded pilot passes the structural gate',()=>assert.deepEqual(validateRun(clone()),{ok:true,errors:[]}));
+test('wrong repository or branch is rejected',()=>{for(const key of ['repository','branch']) {const r=clone();r[key]='main';assert.equal(validateRun(r).ok,false);}});
+test('missing, invalid or drifted SHA is rejected',()=>{for(const value of [null,'bad','0'.repeat(40),'f'.repeat(40)]){const r=clone();r.sourceSha=value;assert.equal(validateRun(r).ok,false);}});
+test('duplicates and missing independent reviewer are rejected',()=>{const r=clone();r.reports[1].role=r.reports[0].role;assert.equal(validateRun(r).ok,false);const s=clone();s.reports=s.reports.slice(0,2);s.reports[1].role='developer';assert.equal(validateRun(s).ok,false);});
+test('no paid API, automated writes, scheduling or release claims',()=>{for(const key of ['gameWrites','merge','deploy','release','purchase','scheduledExecution','autonomousCodeWrites','ownerApproved']){const r=clone();r[key]=true;assert.equal(validateRun(r).ok,false);}const r=clone();r.separatePaidApiCalls=1;assert.equal(validateRun(r).ok,false);});
+test('missing evidence, report or unresolved issues prevent readiness',()=>{const a=clone();a.reports[0].evidence=[];assert.equal(validateRun(a).ok,false);const b=clone();b.reports=[];assert.equal(validateRun(b).ok,false);const c=clone();c.unresolved=['Conflict'];assert.equal(validateRun(c).ok,false);});
+test('a blocked report cannot be marked ready',()=>{const r=clone();r.reports[0].status='BLOCKED';assert.equal(validateRun(r).ok,false);r.status='BLOCKED';assert.equal(validateRun(r).ok,true);});
+test('agent count, task count, correction limits enforced',()=>{for(const [key,value] of [['tasks',2],['correctionRounds',3],['mode','autonomous'],['peakConcurrentSpecialists',4]]){const r=clone();r[key]=value;assert.equal(validateRun(r).ok,false);}const r=clone();r.reports.push({...r.reports[0],role:'designer'});assert.equal(validateRun(r).ok,true);r.reports.push({...r.reports[0],role:'designer'});assert.equal(validateRun(r).ok,false);});
+test('malformed report is rejected without throwing',()=>{assert.equal(validateRun(null).ok,false);const r=clone();r.reports=[null,null];assert.equal(validateRun(r).ok,false);});

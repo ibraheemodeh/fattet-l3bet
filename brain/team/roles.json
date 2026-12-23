@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "leader": "Brian",
+  "execution": "manual-hosted-session",
+  "maxConcurrentSpecialists": 3,
+  "maxTasksPerRun": 1,
+  "maxCorrectionRounds": 2,
+  "separatePaidApiBudgetUsd": 0,
+  "scheduleEnabled": false,
+  "autonomousCodeWrites": false,
+  "roles": [
+    {
+      "id": "architect",
+      "name": "Architect",
+      "responsibility": "Map scope, requirements, dependencies, risks and alternatives."
+    },
+    {
+      "id": "developer",
+      "name": "Developer",
+      "responsibility": "Prepare a minimal implementation proposal; write only in an explicitly authorized isolated work area."
+    },
+    {
+      "id": "designer",
+      "name": "Designer",
+      "responsibility": "Evaluate original interface and UX against owner-approved baseline; propose changes only."
+    },
+    {
+      "id": "qa",
+      "name": "QA",
+      "responsibility": "Independently verify acceptance criteria, reproduction and regression evidence."
+    },
+    {
+      "id": "auditor",
+      "name": "Auditor",
+      "responsibility": "Challenge claims, detect scope creep and check policy, lock and cost boundaries."
+    },
+    {
+      "id": "documentation",
+      "name": "Documentation",
+      "responsibility": "Record decisions, evidence and remaining uncertainties; never self-approve."
+    }
+  ],
+  "maxSpecialistsPerRun": 6
+}
