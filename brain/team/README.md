@@ -41,3 +41,7 @@ The archived assessment intentionally returns BLOCKED (exit 1) even with matchin
 Each evidence entry identifies a regular file and its Git blob at the caller-provided commit. SOURCE_MATCH_ONLY establishes file identity at that revision. An independent check of CI, actor identity, permissions, scope and findings remains necessary. No report grants execution or release permission. Legacy reports cannot supply v2 evidence.
 
 For measured sessions supply telemetry as one row per specialist with role, startMs and endMs (UTC epoch milliseconds), totalTokens (integer or null). Use a common clock and measured counters only. Unknown timing uses null telemetry and null peak. Metrics compute the span from first start to last end, sum of specialist durations, intervals overlapping at peak, and total specialist tokens only when all counts exist. Brian's own usage is excluded. Reported data is not authenticated host telemetry. The dashboard exposes only the two fixed archives. No background collection or model execution is enabled.
+
+## V3 local execution
+
+For the separate on-demand SQLite queue, Ollama provider, interruption recovery and dashboard, see [Brian V3](../v3/README.md). The hosted instructions above still apply to hosted sessions.

@@ -35,6 +35,9 @@
 <p id="service-github" class="muted" aria-live="polite">لم يُطلب فحص GitHub بعد. لا توجد مراقبة مستمرة بمجرد فتح اللوحة.</p><p id="service-owner-uat" class="muted" aria-live="polite">اعتماد اللعبة السابعة والنشر غير مصرح بهما؛ فحص مرجع 30 ثانية يتم يدويًا فقط.</p>
 </section>
 <section class="section card" id="team">
+<h2>آخر مهمة محلية</h2>
+<div class="tools"><button type="button" id="worker-refresh">تحديث حالة المهمة</button></div>
+<p aria-live="polite" id="worker-state" class="muted"></p>
 <h2>سجل فريق براين</h2>
 <div class="tools"><button id="assessment" type="button">تقييم الفريق</button><button id="pilot" type="button">التجربة الأولى</button></div>
 <div id="team-details" aria-live="polite"></div>
@@ -170,6 +173,20 @@ async function updateOwnerUat(){
 q('#refresh-runtime').addEventListener('click',()=>{void updateRuntime();});
 q('#check-github').addEventListener('click',()=>{void updateGithub();});
 q('#check-owner-uat').addEventListener('click',()=>{void updateOwnerUat();});
+async function readWorker(){
+ const out=q('#worker-state');
+ try{
+  const {latest:x}=await fetchJson('/api/worker');
+  if(!x){out.textContent='لا توجد مهام محلية مسجلة بعد.';return;}
+  const states={QUEUED:'في الانتظار',RUNNING:'قيد التنفيذ عند آخر حفظ',PAUSED:'تحتاج استئنافًا',BLOCKED:'متوقفة للمراجعة',PROPOSAL:'مقترح للمراجعة'};
+  out.textContent=[x.fixture?'محاكاة تجريبية':'نموذج محلي',states[x.status]||'غير متحقق',
+   'تقارير الجولة '+x.roles.length+' / '+(x.mode==='solo'?1:7),'المحاولات '+x.attempts,
+   'مجموع زمن المحاولات المكتملة '+x.recordedMs+' مللي ثانية','الرموز '+(x.tokens??'غير معروفة'),
+   new Date(x.updated).toLocaleString('ar')].join(' • ');
+ }catch{out.textContent='تعذرت قراءة سجل التشغيل المحلي.';}
+}
+q('#worker-refresh').addEventListener('click',readWorker);
+void readWorker();
 const roleNames={architect:'المعماري',developer:'المبرمج',designer:'المصمم',qa:'مختبر الجودة',auditor:'المدقق',documentation:'الموثق'};
 let selection=0;
 async function showTeam(id){
