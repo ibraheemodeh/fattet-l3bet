@@ -1,0 +1,112 @@
+{
+  "schemaVersion": 2,
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "branch": "brain/independent-lab",
+  "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+  "task": "Review readiness of the Brian team reporting system",
+  "tasks": 1,
+  "mode": "manual-hosted-session",
+  "separatePaidApiCalls": 0,
+  "gameWrites": false,
+  "merge": false,
+  "deploy": false,
+  "release": false,
+  "purchase": false,
+  "scheduledExecution": false,
+  "autonomousCodeWrites": false,
+  "ownerApproved": false,
+  "correctionRounds": 0,
+  "reports": [
+    {
+      "role": "architect",
+      "finding": "Six specialist roles configured. Dispatch requires the host.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "REVIEWED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/team/roles.json",
+          "blobSha": "1b323d7237666f4f3c96a9787eeeda0fa3391988"
+        }
+      ]
+    },
+    {
+      "role": "auditor",
+      "finding": "Prior validator accepted unknown fields and consistent invented references.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "REVIEWED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/team/verify-run.cjs",
+          "blobSha": "34a70f8073a15e868dc284aae5381bccd7fb2bda"
+        }
+      ]
+    },
+    {
+      "role": "qa",
+      "finding": "218 unit tests passed. The owner reference changed and four dependent jobs were skipped.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "BLOCKED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/memory/owner-reference-pin.json",
+          "blobSha": "fcd0c65b872b57d45d615127e298da9a9ca7f3e9"
+        }
+      ]
+    },
+    {
+      "role": "developer",
+      "finding": "Add strict field validation and independent pin checks.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "REVIEWED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/test/team-run.test.cjs",
+          "blobSha": "06bd04538181816d149961da3180f8a290046c24"
+        }
+      ]
+    },
+    {
+      "role": "designer",
+      "finding": "Show historical participants separately from live status.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "REVIEWED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/dashboard/index.html",
+          "blobSha": "c4d82127ac3bcd150d91a0ca5db9ed52d2101414"
+        }
+      ]
+    },
+    {
+      "role": "documentation",
+      "finding": "Keep observations and unmeasured timing distinct.",
+      "sourceSha": "5f12b02bdbe201bc4830d4db95158debe91582f5",
+      "status": "REVIEWED",
+      "limitations": "Retrospective summary. No independently authenticated agent events.",
+      "evidence": [
+        {
+          "path": "brain/team/README.md",
+          "blobSha": "01e754cb99e875a617896108036c99b124d4cda5"
+        }
+      ]
+    }
+  ],
+  "reconciliation": "Six specialists provided findings in two waves. Owner reference remains unresolved. GitHub run 51204462031 failed.",
+  "limitations": "Historical baseline only. Host timestamps, tokens and exact overlap were not measured. No release approval.",
+  "unresolved": [
+    "Owner reference differs from the pin.",
+    "Independent execution evidence unavailable."
+  ],
+  "status": "BLOCKED",
+  "peakConcurrentSpecialists": null,
+  "githubWrites": false,
+  "prCreated": false,
+  "networkLaunch": false,
+  "externalAiExecution": false,
+  "telemetry": null
+}

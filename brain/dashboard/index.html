@@ -11,6 +11,9 @@
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.card{background:var(--panel);border:1px solid var(--border);border-radius:17px;padding:19px;box-shadow:0 14px 30px #0002}.metric{font-size:32px;font-weight:750;margin:4px 0}.metric.mint{color:var(--mint)}.metric.amber{color:var(--amber)}.metric.red{color:var(--red)}.section{margin-top:24px}button,input{font:inherit}button{border:1px solid var(--border);border-radius:11px;background:var(--panel2);color:var(--text);padding:10px 14px;cursor:pointer}button[aria-pressed=true]{background:#1d5b5d;border-color:#39be9e}button:focus-visible,input:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
 .tools{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:12px 0 18px}input{min-width:180px;flex:1;background:var(--panel);border:1px solid var(--border);border-radius:11px;padding:11px 13px;color:var(--text)}.items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.task{background:var(--panel);border:1px solid var(--border);border-radius:15px;padding:19px;min-width:0}.task-top{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.tag{font-size:12px;padding:4px 9px;border-radius:20px;background:#254355;color:#d8eafa}.tag.p1{background:#603d32;color:#ffe1d2}.tag.p2{background:#594c2b;color:#fff1c8}.tag.p3{background:#30435c;color:#d0e4ff}.task h3{font-size:16px;line-height:1.6;margin:12px 0 8px}.task p{color:var(--muted);font-size:13px;line-height:1.7;margin:8px 0}.meta{border-top:1px solid var(--border);padding-top:12px;margin-top:14px}.blocked{color:var(--red)!important}.evidence{font-size:12px;color:var(--amber)}.list{margin:0;padding:0 24px;color:var(--muted);line-height:1.85}.empty{background:var(--panel);border:1px dashed var(--border);padding:20px;border-radius:14px;color:var(--muted)}.notice{border:1px solid #58613d;background:#262f2d;color:#f4e8bd;padding:14px;border-radius:14px;line-height:1.75}.footer{font-size:12px;margin-top:28px;line-height:1.8;color:var(--muted)}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}.items{grid-template-columns:1fr}.card{padding:15px}.metric{font-size:27px}}@media(max-width:390px){.stats{grid-template-columns:1fr 1fr;gap:8px}.wrap{padding:17px 10px}.card{padding:11px}.mark{width:40px;height:40px}}
+#team-details{overflow-wrap:anywhere}#team-details ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(156px,1fr));gap:8px;list-style:none;padding:0}
+#team-details li{background:var(--panel2);border-radius:10px;padding:12px}
+#team button[aria-pressed=true]{outline:2px solid var(--mint)}
 </style>
 </head>
 <body>
@@ -30,6 +33,12 @@
 <p id="service-model" class="muted" aria-live="polite">جارٍ فحص النموذج المحلي...</p>
 <div class="tools"><button type="button" id="refresh-runtime">تحديث حالة النظام</button><button type="button" id="check-github">فحص GitHub الآن</button><button type="button" id="check-owner-uat">فحص قرارات المالك ونسخة 30 ثانية</button></div>
 <p id="service-github" class="muted" aria-live="polite">لم يُطلب فحص GitHub بعد. لا توجد مراقبة مستمرة بمجرد فتح اللوحة.</p><p id="service-owner-uat" class="muted" aria-live="polite">اعتماد اللعبة السابعة والنشر غير مصرح بهما؛ فحص مرجع 30 ثانية يتم يدويًا فقط.</p>
+</section>
+<section class="section card" id="team">
+<h2>سجل فريق براين</h2>
+<div class="tools"><button id="assessment" type="button">تقييم الفريق</button><button id="pilot" type="button">التجربة الأولى</button></div>
+<div id="team-details" aria-live="polite"></div>
+<p class="muted">هذه سجلات سابقة. لا تتوفر بيانات مباشرة عن الوكلاء النشطين الآن.</p>
 </section>
 <section class="section card"><h2>الميزانية وضمانات العمل</h2><p id="budget" class="muted">جارٍ قراءة الميزانية...</p><p class="evidence">لا يوجد اتصال بواجهات OpenAI أو Claude المدفوعة. اعتماد الألعاب والنشر والدمج يحتاج موافقة منفصلة.</p></section>
 <section class="section"><h2>قائمة المهام</h2><div class="tools"><button type="button" data-filter="all" aria-pressed="true">الكل</button><button type="button" data-filter="games" aria-pressed="false">الألعاب</button><button type="button" data-filter="brain" aria-pressed="false">براين</button><input id="query" aria-label="بحث المهام" placeholder="ابحث عن مهمة أو رقمها..." autocomplete="off"/></div><div id="tasks" class="items" aria-live="polite"></div></section>
@@ -161,6 +170,26 @@ async function updateOwnerUat(){
 q('#refresh-runtime').addEventListener('click',()=>{void updateRuntime();});
 q('#check-github').addEventListener('click',()=>{void updateGithub();});
 q('#check-owner-uat').addEventListener('click',()=>{void updateOwnerUat();});
+const roleNames={architect:'المعماري',developer:'المبرمج',designer:'المصمم',qa:'مختبر الجودة',auditor:'المدقق',documentation:'الموثق'};
+let selection=0;
+async function showTeam(id){
+ const sequence=++selection,box=q('#team-details');
+ for(const key of ['assessment','pilot'])q('#'+key).setAttribute('aria-pressed',String(id===key));
+ box.textContent='جارٍ قراءة السجل…';
+ try{
+  const r=(await fetchJson('/api/team'))[id];
+  if(sequence!==selection)return;
+  box.replaceChildren(node('p',r.configured+' أدوار تشمل براين قائد الفريق • '+r.participants.length+' تقارير متخصصة • ذروة التزامن المسجلة للمتخصصين '+(r.reportedPeak??'غير معروفة')));
+  const list=node('ul','');
+  for(const [role,name] of Object.entries(roleNames))list.append(node('li',name+' — '+(r.participants.includes(role)?'ورد تقرير':'لا تقرير')));
+  box.append(list,node('p','نسخة المراجعة '+r.sourceSha.slice(0,12)+' • '+(r.sourceFilesMatched?'تطابقت ملفات المصدر فقط':'لم يُتحقق من الملفات محليًا'),'muted'));
+  const alert=node('p',id==='assessment'?'توقف الفحص عند اختلاف مرجع الاعتمادات في هذه النسخة، رغم نجاح 218 اختبارًا.':'جلسة تاريخية للمراجعة فقط.');
+  alert.style.color='var(--amber)';
+  box.append(alert,node('p',r.reportedMetrics?'المدة المسجلة بالمللي ثانية '+r.reportedMetrics.elapsedMs+' • استهلاك الرموز '+(r.reportedMetrics.totalTokens??'غير معروف'):'المدة واستهلاك الرموز غير مسجّلين.','muted'));
+ }catch{if(sequence===selection)box.textContent='تعذر التحقق من سجل الفريق.';}
+}
+for(const id of ['assessment','pilot'])q('#'+id).addEventListener('click',()=>showTeam(id));
+void showTeam('assessment');
 load();void updateRuntime();
 </script>
 </body></html>

@@ -6,7 +6,8 @@ const {inspect}=require('./free-ai-check.cjs');
 const {auditGithub}=require('../adapters/github-live.cjs');
 const {run:verifyOwnerRevision}=require('./owner-revision4-gate.cjs');
 const {run:verifyGameEvidence}=require('./game-evidence-audit.cjs');
-const ROUTES=new Set(['/api/overview','/api/model','/api/github','/api/owner-uat']);
+const {summary}=require('../team/summary.cjs');
+const ROUTES=new Set(['/api/team','/api/overview','/api/model','/api/github','/api/owner-uat']);
 function json(response,code,data){
  response.setHeader('Cache-Control','no-store');
  response.setHeader('X-Content-Type-Options','nosniff');
@@ -40,7 +41,9 @@ async function apiResponse(request,response,{
   json(response,403,{status:'LOCAL_ONLY'});return true;
  }
  try{
-  if(pathname==='/api/overview'){
+  if(pathname==='/api/team'){
+   json(response,200,{pilot:summary('pilot'),assessment:summary('assessment')});
+  }else if(pathname==='/api/overview'){
    const report=buildOverview(memory());
    json(response,200,report);
   }else if(pathname==='/api/model'){

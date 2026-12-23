@@ -26,3 +26,18 @@ The pilot report is in [runs/2026-12-23-pilot.json](runs/2026-12-23-pilot.json);
 `node brain/team/verify-run.cjs brain/team/runs/2026-12-23-pilot.json` validates the pilot report structure and conservative status. It does not prove agent identity, real tool execution, access permissions, test authenticity or owner approval. Evidence must be checked separately.
 
 `node --test brain/test/team-run.test.cjs` tests the report validator.
+
+## v2 • تقييم الفريق والتحقق من الأدلة
+
+شغّل `node brain/bin/serve-dashboard.cjs` وافتح http://127.0.0.1:8765/ لمقارنة التجربة الأولى بتقييم المتخصصين الستة. السجلان تاريخيان. زر GitHub يفحص حالة الفرع عند الطلب. الفحص المحلي للملفات يحتاج إلى تاريخ Git متاح.
+
+The v1 pilot is format-checked and historical only. For new assessments use runs/assessment-v2.json as the schema example. Obtain the expected commit independently from the checkout under review. Run from the repository root:
+
+    node brain/team/verify-run.cjs brain/team/runs/assessment-v2.json 5f12b02bdbe201bc4830d4db95158debe91582f5
+    node --test brain/test/*.test.cjs
+
+The archived assessment intentionally returns BLOCKED (exit 1) even with matching files. GitHub run 51204462031 for that revision failed the owner-reference audit. The later source file added a December 9 Tarneeb UI decision. It does not establish the subsequent mobile acceptance. Do not overwrite the owner pin from this report.
+
+Each evidence entry identifies a regular file and its Git blob at the caller-provided commit. SOURCE_MATCH_ONLY establishes file identity at that revision. An independent check of CI, actor identity, permissions, scope and findings remains necessary. No report grants execution or release permission. Legacy reports cannot supply v2 evidence.
+
+For measured sessions supply telemetry as one row per specialist with role, startMs and endMs (UTC epoch milliseconds), totalTokens (integer or null). Use a common clock and measured counters only. Unknown timing uses null telemetry and null peak. Metrics compute the span from first start to last end, sum of specialist durations, intervals overlapping at peak, and total specialist tokens only when all counts exist. Brian's own usage is excluded. Reported data is not authenticated host telemetry. The dashboard exposes only the two fixed archives. No background collection or model execution is enabled.
