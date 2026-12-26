@@ -72,3 +72,8 @@ test('modified owner review files and unrelated URLs are refused',()=>{
  const u=urls(loadPin());assert.equal(u.length,3);
  assert.ok(u.every(x=>x.startsWith('https://api.github.com/repos/ibraheemodeh/fattet-l3bet/')));
 });
+test('historical evidence cannot hide a newer pending rerun behind an older pass',()=>{
+ const f=fixture();
+ f.workflowRuns.push({...f.workflowRuns[0],run_attempt:2,status:'in_progress',conclusion:null});
+ const r=auditGameEvidence(f);assert.equal(r.ok,false);assert.equal(r.requiredRuns[0].status,'PENDING');
+});

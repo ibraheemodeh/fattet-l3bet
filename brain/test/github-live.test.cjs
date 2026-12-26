@@ -17,7 +17,8 @@ function fakeFetch({shaByBranch={},runsByBranch={},code=200}={}){
    data={name:branch,commit:{sha:shaByBranch[branch]}};
   }else if(u.pathname.endsWith('/actions/runs')){
    const name=u.searchParams.get('branch');
-   data={workflow_runs:runsByBranch[name]||[]};
+   const runs=runsByBranch[name]||[];data={workflow_runs:runs,total_count:runs.length};
+   assert.equal(u.searchParams.get('head_sha'),shaByBranch[name]);
   }else throw Error('Unexpected URL: '+url);
   return {ok:true,status:200,json:async()=>data};
  };
@@ -25,7 +26,7 @@ function fakeFetch({shaByBranch={},runsByBranch={},code=200}={}){
 }
 function run(id,branch,sha,status='completed',conclusion='success'){
  const name=WATCHED.find(w=>w.branch===branch).workflows[0];
- return {id,run_attempt:1,name,head_sha:sha,status,conclusion};
+ return {id,run_attempt:1,name,head_branch:branch,event:'push',head_sha:sha,status,conclusion};
 }
 test('reads only two fixed branches with GET, exact pinned SHA and no writes',async()=>{
  const [a,b]=WATCHED;
@@ -37,7 +38,7 @@ test('reads only two fixed branches with GET, exact pinned SHA and no writes',as
  assert.equal(out.readOnly,true);
  assert.equal(out.branches.length,2);
  assert.ok(out.branches.every(b=>b.accepted===true));
- assert.equal(mock.calls.length,4);
+ assert.equal(mock.calls.length,6);
  assert.ok(mock.calls.every(c=>c.opts.headers.Authorization==='Bearer secret-test-token'));
  assert.equal(JSON.stringify(out).includes('secret-test-token'),false,'token must never enter the report');
 });

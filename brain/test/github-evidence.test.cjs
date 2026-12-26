@@ -36,7 +36,8 @@ test('missing workflows and malformed SHAs cannot pass',()=>{
 test('new lesson is blocked if required workflows are missing or source is inconsistent',()=>{
  const lesson={fixSha:other,verified:{sourceSha:other}};
  assert.equal(assessLearningCandidate(lesson,sha,[success],[name]).accepted,false);
- assert.equal(assessLearningCandidate({...lesson,verified:{sourceSha:sha}},sha,[success],[name]).accepted,true);
+ assert.equal(assessLearningCandidate({...lesson,verified:{sourceSha:sha}},sha,[success],[name]).accepted,false);
+ assert.equal(assessLearningCandidate({fixSha:sha,verified:{sourceSha:sha}},sha,[success],[name]).accepted,true);
  assert.equal(assessLearningCandidate({...lesson,verified:{sourceSha:sha}},sha,[],[name]).accepted,false);
 });
 
@@ -64,7 +65,8 @@ test('published HTML gate rejects an older Pages commit even after matching CI p
 test('published HTML gate requires the exact SHA in both Actions and public Pages',()=>{
  const gate={...success,name:'Tested Rules-Audit Web Preview'};
  const msg='publish(pages): tested web preview from '+sha;
- assert.equal(assessPublishedPreview([gate],sha,msg).published,true);
+ assert.equal(assessPublishedPreview([gate],sha,msg).markerMatches,true);
+ assert.equal(assessPublishedPreview([gate],sha,msg).published,false);
  assert.equal(assessPublishedPreview([{...gate,status:'in_progress',conclusion:null}],sha,msg).published,false);
  assert.equal(assessPublishedPreview([gate],sha,'Tested 50-game rules-audit offline preview').published,false);
  assert.equal(assessPublishedPreview([{...gate,head_sha:other}],sha,msg).published,false);

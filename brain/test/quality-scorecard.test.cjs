@@ -5,7 +5,7 @@ const source=require('../memory/attempts.json');
 const SHA='a'.repeat(40);
 function make(id,result='FAIL'){
  return {id,taskId:'BRIAN-008',branch:'brain/independent-lab',sourceSha:SHA,
-  ciRun:'https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/123',
+  ciRun:'https://github.com/ibraheemodeh/fattet-l3bet/actions/runs/'+(100+Number(id.slice(-4))),
   result,recordedAt:'2026-12-04T09:00:00Z',note:'Recorded isolated regression with matching test suite'};
 }
 test('history starts with no fabricated successes',()=>{

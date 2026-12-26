@@ -6,7 +6,7 @@ const {reader,API}=require('../bin/owner-github-reader.cjs');
 function entry(text){return {text,sha:gitBlobSha(text)};}
 function fixture(){
  const pin=loadPin(),f=pin.expected.finalTarneeb;
- const html=entry('<html>approved final fixture</html>');f.blobSha=html.sha;
+ const html=entry('<html>approved final fixture</html>');f.blobSha=html.sha;pin.expected.approvedWebBaselineBlobSha=html.sha;
  const historical={blobSha:'a'.repeat(40),sourceCommit:'b'.repeat(40),ownerLocked:true};
  const games=Array.from({length:6},(_,i)=>({number:i+1,id:'g'+(i+1),ownerApproval:{locked:true},frozenDecisions:[],inheritedSharedDecisions:[]}));
  const shared=[{id:'SH-10',text:'30s'}];

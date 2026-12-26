@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-26",
+  "readOnlyHistoricalAudit": true,
+  "repository": "ibraheemodeh/fattet-l3bet",
+  "sourceBrainSha": "223c74758f203644c06d404cf3b042a6457d30e4",
+  "ciRunsMatched": 14,
+  "recordedLessonsMatched": 21,
+  "regressionFilesFoundAtTestedSha": 21,
+  "exactOrAncestorCount": 11,
+  "sameTreeCount": 5,
+  "differentTreeCount": 5,
+  "differentTreeLocalTestsPassed": 20,
+  "records": [
+    {
+      "lessonId": "BL-001",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "dafa33f147ff6ddd7c46cb0d08101f0bd76dd818",
+      "testPath": "test/tarneeb-kaboot-failure-penalty.test.cjs",
+      "testedTestBlobSha": "8302f124732ef3e16824ffefeee58901938121e4",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-002",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "224f5a4c66ff3213626e9bc81e629e5ad26b0d0d",
+      "testPath": "test/jawaker-tarneeb-exhaustive.test.cjs",
+      "testedTestBlobSha": "8f003e817b9a024fef4ca0d39d5785901c0de60d",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-003",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "8880bbdf812b911682667ea1acf2d0f43509c535",
+      "testPath": "test/tarneeb-saved-trick-leader.test.cjs",
+      "testedTestBlobSha": "57cb31f4bd68b7af19073ebb3822093abfe8cbe4",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-004",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "a617c986dcab47836ae0bee1c8e4e729b5c70f67",
+      "testPath": "test/tarneeb-saved-round-chronology.test.cjs",
+      "testedTestBlobSha": "193030a48855a06d38bf4fa76ed580742b8fd2ab",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-005",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "534d82292d510dc5f6cb3db94ca063059af67ac3",
+      "testPath": "test/tarneeb-shuffle-atomicity.test.cjs",
+      "testedTestBlobSha": "9f773ca43b7eefbc292922a636e35fbb27b10163",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-006",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "5d95acd69938f137298dc24300fff94e903c4ba9",
+      "testPath": "test/tarneeb-source-sha-workflow.test.cjs",
+      "testedTestBlobSha": "2b4486d091b8045cb49fc3a0f05a9d43b705acd4",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-007",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "testPath": "test/tarneeb-scoring-module.test.cjs",
+      "testedTestBlobSha": "0dc3e0c61033474389fde9ed163be6103fd2c95b",
+      "ciConclusion": "success",
+      "comparison": "identical"
+    },
+    {
+      "lessonId": "BL-008",
+      "sourceRunId": 47053329300,
+      "testedSha": "c15d33e6a9748bb7f0f3c34359ce88a27825788c",
+      "fixSha": "5469edfb563f71f6cd082c2ed022fb5dbd84c5c3",
+      "testPath": "test/brian-tracker-integrity.test.cjs",
+      "testedTestBlobSha": "c09a67d1a91a34fcf71655ff5ef562d28f6c4e44",
+      "ciConclusion": "success",
+      "comparison": "ahead"
+    },
+    {
+      "lessonId": "BL-009",
+      "sourceRunId": 47102812503,
+      "testedSha": "9f80c33a104f049fac030a1083a17e2ade8347f0",
+      "fixSha": "9f80c33a104f049fac030a1083a17e2ade8347f0",
+      "testPath": "test/game02-syrian41-collected-trick-save-regression.test.cjs",
+      "testedTestBlobSha": "c8ea702cb30c0951a842559a13448f0f7deff051",
+      "ciConclusion": "success",
+      "comparison": "identical"
+    },
+    {
+      "lessonId": "BL-010",
+      "sourceRunId": 47438146165,
+      "testedSha": "189fdf834e17b737e8c5b7927b1ac7b5e1f6912e",
+      "fixSha": "189fdf834e17b737e8c5b7927b1ac7b5e1f6912e",
+      "testPath": "test/game400-invalid-actions-atomicity.test.cjs",
+      "testedTestBlobSha": "816b3a95605a2d10dd0a0d243fdb1d06cd3433a0",
+      "ciConclusion": "success",
+      "comparison": "identical"
+    },
+    {
+      "lessonId": "BL-011",
+      "sourceRunId": 47450928234,
+      "testedSha": "4b3e7f574ab613d13823e9d4ac2fe201db90d845",
+      "fixSha": "5059b2abfbc5492174fbeac2544ecc29690d92ff",
+      "testPath": "test/game400-higher-team-total-owner-decision.test.cjs",
+      "testedTestBlobSha": "60a5e282898e63f05a4463d71bdbf32228781a9a",
+      "ciConclusion": "success",
+      "comparison": "identical-tree",
+      "fixTree": "70a5620cb5bf5393619dbd81353574bad086d44b",
+      "testedTree": "70a5620cb5bf5393619dbd81353574bad086d44b",
+      "sameTestBlob": true
+    },
+    {
+      "lessonId": "BL-012",
+      "sourceRunId": 47501337567,
+      "testedSha": "f6d692b99ff3070d103fc0884a56b83c745aef1f",
+      "fixSha": "991454fd519d3d9024940ad2421f7126ae79776f",
+      "testPath": "test/game400-terminal-flags-save-contract.test.cjs",
+      "testedTestBlobSha": "46d4becc486974ef7ee764ca6f5a5aa1209a55f4",
+      "ciConclusion": "success",
+      "comparison": "identical-tree",
+      "fixTree": "67a85e70fd5747ae6922bfe172f84fa4ee272283",
+      "testedTree": "67a85e70fd5747ae6922bfe172f84fa4ee272283",
+      "sameTestBlob": true
+    },
+    {
+      "lessonId": "BL-013",
+      "sourceRunId": 47503466294,
+      "testedSha": "b6b5ce7c7cfb7d88f04c20e219b7569ae907de43",
+      "fixSha": "38edf66a1ee35963d28acea517f7d98842512337",
+      "testPath": "test/room-two-themes.test.cjs",
+      "testedTestBlobSha": "ae4e18001beea03a1ea21c8e0899c080155e7302",
+      "ciConclusion": "success",
+      "comparison": "identical-tree",
+      "fixTree": "95c2184d6f0115c3cb29af419af03a605695c271",
+      "testedTree": "95c2184d6f0115c3cb29af419af03a605695c271",
+      "sameTestBlob": true
+    },
+    {
+      "lessonId": "BL-014",
+      "sourceRunId": 47506721237,
+      "testedSha": "6b6e875c4f86841acd62cdfd53a40ce3f9085468",
+      "fixSha": "92c67bd5fba8d676590ed3a05069dca9034f692d",
+      "testPath": "test/game400-legacy-terminal-record-migration.test.cjs",
+      "testedTestBlobSha": "0d36fc7db5365c8a0c51f8549ee83156cb17cf62",
+      "ciConclusion": "success",
+      "comparison": "identical-tree",
+      "fixTree": "076361e4650b8f5f81b5ce2f6c9b11aa30b07362",
+      "testedTree": "076361e4650b8f5f81b5ce2f6c9b11aa30b07362",
+      "sameTestBlob": true
+    },
+    {
+      "lessonId": "BL-015",
+      "sourceRunId": 47507590626,
+      "testedSha": "030cbed5654c4a3caef89f27e2f889ed228cd710",
+      "fixSha": "703a9cdfe75a7a34bb937784e56ca14b1f8db9f0",
+      "testPath": "test/game400-corrupt-legacy-history-preserves-data.test.cjs",
+      "testedTestBlobSha": "aa1080bf2760bfb5016420f0153a70014813ac4c",
+      "ciConclusion": "success",
+      "comparison": "identical-tree",
+      "fixTree": "742e72e23c7f64dcf465a8b05705fcdfe47ce4dd",
+      "testedTree": "742e72e23c7f64dcf465a8b05705fcdfe47ce4dd",
+      "sameTestBlob": true
+    },
+    {
+      "lessonId": "BL-016",
+      "sourceRunId": 47507943274,
+      "testedSha": "dcb3e994e86d61e8d8be414dbb3d2ebc114d0c0d",
+      "fixSha": "c51e9e1df2693fc9c2aca87c62ffa7f81a590d5f",
+      "testPath": "test/game400-provisional-decision-clarity.test.cjs",
+      "testedTestBlobSha": "915663ce592b3883f189a65bf2323fc7fb071c5c",
+      "ciConclusion": "success",
+      "comparison": "different-tree-local-regression-pass",
+      "fixTree": "d7c7d476eb1f1ddfeb710a01c14710b46db70e3a",
+      "testedTree": "7c6cdc6ed0c183cf712943558a96714858a3509a",
+      "sameTestBlob": true,
+      "differentPaths": [
+        ".github/workflows/game03-400-offline-acceptance.yml",
+        "src/app.js",
+        "test/game400-corrupt-legacy-history-preserves-data.test.cjs"
+      ],
+      "localRegression": {
+        "sourceSha": "c51e9e1df2693fc9c2aca87c62ffa7f81a590d5f",
+        "tests": 6,
+        "passed": 6,
+        "failed": 0,
+        "skipped": 0,
+        "dependencySetup": "npm ci --ignore-scripts --no-audit --no-fund using exact historical package-lock"
+      }
+    },
+    {
+      "lessonId": "BL-017",
+      "sourceRunId": 47508596878,
+      "testedSha": "55b8c8d66d87c6e4abdda1c3aa0740e3a0420d51",
+      "fixSha": "6296f15c2d731dc600cb25d812db9e4faac2dd95",
+      "testPath": "test/backgammon-dice-rng-validity-atomicity.test.cjs",
+      "testedTestBlobSha": "4583a755b6999426f63026fcc607eeb2f4654e44",
+      "ciConclusion": "success",
+      "comparison": "different-tree-local-regression-pass",
+      "fixTree": "b40c348a9143bf810702786555d12a8dddae3f5b",
+      "testedTree": "171e538eda4a3e4bb98711b7055def144550b3b2",
+      "sameTestBlob": true,
+      "differentPaths": [
+        ".github/workflows/game03-400-offline-acceptance.yml",
+        "scripts/qa/web-pages-browser-gate.py",
+        "src/app.js",
+        "src/styles.css",
+        "test/e2e/game400_browser_gate.py",
+        "test/game400-corrupt-legacy-history-preserves-data.test.cjs",
+        "test/game400-provisional-decision-clarity.test.cjs"
+      ],
+      "localRegression": {
+        "sourceSha": "6296f15c2d731dc600cb25d812db9e4faac2dd95",
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "lessonId": "BL-018",
+      "sourceRunId": 47509005896,
+      "testedSha": "36701c4dfe88936238d041a1b1685f65d7cb0215",
+      "fixSha": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+      "testPath": "test/game37-game49-random-dice-integrity.test.cjs",
+      "testedTestBlobSha": "c1b9d9e994a759cf2aafbc8d5a87fc91d58659f3",
+      "ciConclusion": "success",
+      "comparison": "different-tree-local-regression-pass",
+      "fixTree": "1bf0fd0050307079eca5afa579b262933a2b24dc",
+      "testedTree": "29f3a47898cd291dacdf5862f4f82c3b04fa77e8",
+      "sameTestBlob": true,
+      "differentPaths": [
+        ".github/workflows/game39-mahbooseh-offline-acceptance.yml",
+        ".github/workflows/game40-tawla31-offline-acceptance.yml",
+        ".github/workflows/game42-shesh-offline-acceptance.yml",
+        "src/engines/backgammon.js",
+        "test/backgammon-dice-rng-validity-atomicity.test.cjs"
+      ],
+      "localRegression": {
+        "sourceSha": "6ed450e3172f552902e9a5f44159d2dd989a4720",
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "lessonId": "BL-019",
+      "sourceRunId": 47509613687,
+      "testedSha": "11fc8210e7503ef2c18b38f6f299b211f6bd41a6",
+      "fixSha": "4001857e47a85167f769788b2268840577ddc492",
+      "testPath": "test/shared-card-shuffle-rng-integrity.test.cjs",
+      "testedTestBlobSha": "6fbfa25dcf50c254d7cd9205cfe806434a1618c5",
+      "ciConclusion": "success",
+      "comparison": "different-tree-local-regression-pass",
+      "fixTree": "092fc4536371ccd8cd10e7c65451ab6b0f90e364",
+      "testedTree": "b04b45f4bf60f50a33a1927fa68de070eeeaef46",
+      "sameTestBlob": true,
+      "differentPaths": [
+        ".github/workflows/game37-ludo-offline-acceptance.yml",
+        ".github/workflows/game39-mahbooseh-offline-acceptance.yml",
+        ".github/workflows/game40-tawla31-offline-acceptance.yml",
+        ".github/workflows/game42-shesh-offline-acceptance.yml",
+        ".github/workflows/game49-snakes-offline-acceptance.yml",
+        "src/engines/backgammon.js",
+        "src/engines/puzzles.js",
+        "src/engines/race.js",
+        "test/backgammon-dice-rng-validity-atomicity.test.cjs",
+        "test/game37-game49-random-dice-integrity.test.cjs"
+      ],
+      "localRegression": {
+        "sourceSha": "4001857e47a85167f769788b2268840577ddc492",
+        "tests": 3,
+        "passed": 3,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "lessonId": "BL-020",
+      "sourceRunId": 47509924463,
+      "testedSha": "2177baa11949e5645848058b5aca11ab7674de8a",
+      "fixSha": "114a833a8fb375bae2fd67d8a16f050726ee4cb5",
+      "testPath": "test/game49-swap-power-atomic-rng.test.cjs",
+      "testedTestBlobSha": "f3f882789cd18fffde79607c27e9733849d0bf34",
+      "ciConclusion": "success",
+      "comparison": "different-tree-local-regression-pass",
+      "fixTree": "32fb371c5239b99cb9bf8cb7af72ecb12a332ca7",
+      "testedTree": "54e19cf9c738f9423bbe62c1eb585e5e7ce0b90e",
+      "sameTestBlob": true,
+      "differentPaths": [
+        "src/engines/cards.js",
+        "test/shared-card-shuffle-rng-integrity.test.cjs"
+      ],
+      "localRegression": {
+        "sourceSha": "114a833a8fb375bae2fd67d8a16f050726ee4cb5",
+        "tests": 4,
+        "passed": 4,
+        "failed": 0,
+        "skipped": 0
+      }
+    },
+    {
+      "lessonId": "BL-021",
+      "sourceRunId": 48062514725,
+      "testedSha": "f03b22f915b419b7b843dcee8e4e93f7437078b7",
+      "fixSha": "f03b22f915b419b7b843dcee8e4e93f7437078b7",
+      "testPath": "test/owner-approved-register.test.cjs",
+      "testedTestBlobSha": "98640f32a2a1984c08ae4d81af6e4003b7d375a5",
+      "ciConclusion": "success",
+      "comparison": "identical"
+    }
+  ],
+  "limitations": "Recorded CI run identity, success and test-file existence verified; ancestry or full-tree identity checked. For five changed merged trees only the named regression was rerun locally on its exact fix SHA (20/20); no full acceptance suite or new owner approval, no changes to games or lessons. Prior failure-before-fix provenance not re-executed for every lesson."
+}

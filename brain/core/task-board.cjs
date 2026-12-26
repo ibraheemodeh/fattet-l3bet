@@ -2,7 +2,7 @@
 // Brian v0.8: evidence-aware task planning, no network, GitHub writer or AI costs.
 // A proposal changes only an in-memory copy: it never updates a repository file.
 const ID=/^(?:GAME|BRIAN)-\d{3}$/;
-const SHA=/^[a-f0-9]{40}$/;
+const {validSha}=require('../adapters/github-evidence.cjs');
 const RUN=/^https:\/\/github\.com\/ibraheemodeh\/fattet-l3bet\/actions\/runs\/[1-9]\d*$/;
 const FIELDS=['id','area','title','priority','status','dependsOn','lessonIds','blocker','evidence'];
 const ROOT_FIELDS=['schemaVersion','repository','branch','zeroPaidApiBudgetUsd','tasks'];
@@ -14,7 +14,7 @@ const properText=(value,min,max)=>typeof value==='string'&&value.trim()===value&
 function validEvidence(e,area){
  return !!e&&typeof e==='object'&&!Array.isArray(e)&&
   hasKeys(e,['sha','branch','ciRun','result'])&&
-  Object.keys(e).length===4&&SHA.test(e.sha||'')&&e.branch===BRANCHES[area]&&
+  Object.keys(e).length===4&&validSha(e.sha)&&e.branch===BRANCHES[area]&&
   RUN.test(e.ciRun||'')&&e.result==='SUCCESS';
 }
 function validateBoard(board,lessons){
@@ -29,14 +29,16 @@ function validateBoard(board,lessons){
  add(board.zeroPaidApiBudgetUsd===0,'paid AI budget must remain exactly zero');
  if(!Array.isArray(board.tasks)||board.tasks.length===0||board.tasks.length>100)
   return {ok:false,errors:errors.concat('tasks must contain 1..100 items')};
- const lessonSet=new Set(Array.isArray(lessons?.lessons)?lessons.lessons.map(x=>x.id):[]);
+ const items=lessons?.lessons;
+ if(lessons!==undefined&&(!Array.isArray(items)||items.some(l=>!l||typeof l!=='object'||!/^BL-\d{3}$/.test(l.id||''))))errors.push('Invalid lesson index');
+ const lessonSet=new Set(Array.isArray(items)?items.filter(x=>x&&typeof x==='object').map(x=>x.id):[]);
  const ids=new Set(),validTasks=[];
  for(const task of board.tasks){
   if(!task||typeof task!=='object'||Array.isArray(task)){
    errors.push('task must be an object');continue;
   }
   add(hasKeys(task,FIELDS),'unexpected task field: '+String(task.id));
-  add(ID.test(task.id||''),'invalid task ID');
+  add(typeof task.id==='string'&&ID.test(task.id),'invalid task ID');
   add(!ids.has(task.id),'duplicate task ID: '+String(task.id));ids.add(task.id);
   add(task.area==='games'||task.area==='brain','invalid task area: '+String(task.id));
   add((task.area==='games'&&String(task.id).startsWith('GAME-'))||
@@ -48,7 +50,7 @@ function validateBoard(board,lessons){
    errors.push('invalid dependencies: '+String(task.id));
   else{
    add(new Set(task.dependsOn).size===task.dependsOn.length,'duplicate dependencies: '+String(task.id));
-   for(const d of task.dependsOn)add(ID.test(d||'')&&d!==task.id,'invalid dependency: '+String(task.id));
+   for(const d of task.dependsOn)add(typeof d==='string'&&ID.test(d)&&d!==task.id,'invalid dependency: '+String(task.id));
   }
   if(!Array.isArray(task.lessonIds)||task.lessonIds.length>20)
    errors.push('invalid lesson IDs: '+String(task.id));

@@ -9,7 +9,7 @@ const copy=x=>JSON.parse(JSON.stringify(x));
 function args(){return {memory:loadMemory(),incidents,board,effort};}
 test('learning outcome is traceable and never claims model retraining',()=>{
  const r=learningMetrics(args());
- assert.ok(r.provenRegressionLessons>=21);
+ assert.ok(r.recordedRegressionLessons>=21);
  assert.equal(r.documentedIncidentResolutions,1);
  assert.equal(r.unresolvedIncidents,2);
  assert.equal(r.unresolvedP0,1);

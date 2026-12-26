@@ -11,7 +11,7 @@ function snapshot(states=['PASS','PASS']){
   branches:WATCHED.map((w,i)=>({
    branch:w.branch,headSha:i===0?A:B,accepted:states[i]==='PASS',
    evidence:[{
-    name:w.workflows[0],state:states[i],headSha:states[i]==='MISSING'?null:(i===0?A:B),
+    name:w.workflows[0],state:states[i],runId:states[i]==='MISSING'?null:100+i,headSha:states[i]==='MISSING'?null:(i===0?A:B),
     conclusion:states[i]==='PASS'?'success':states[i]==='FAILED'?'failure':null
    }]
   }))

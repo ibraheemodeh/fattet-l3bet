@@ -1,7 +1,7 @@
 'use strict';
 const {test}=require('node:test');
 const assert=require('node:assert/strict');
-const {loadMemory,validateMemory,nextGamePlan,authorize,appendVerifiedLesson}=require('../core/brain.cjs');
+const {loadMemory,validateMemory,nextGamePlan,authorize,appendVerifiedLesson,proposeLesson}=require('../core/brain.cjs');
 const {main}=require('../bin/brain.cjs');
 const deep=o=>JSON.parse(JSON.stringify(o));
 const m=loadMemory();
@@ -48,13 +48,14 @@ test('Brian fails closed on duplicate, unverifiable and damaged learning memory'
  const c=deep(m);c.state.ownerApprovals.mergeToMain=true;
  assert.equal(validateMemory(c).ok,false);
 });
-test('Brian rejects learning records without a unique ID and successful evidence',()=>{
+test('Brian validates lesson proposals without inventing authenticated evidence or changing memory',()=>{
  const invalid={...deep(m.lessons.lessons[0]),id:'BL-999',signature:'new-incident',verified:{sourceSha:'0'.repeat(40),ciRun:'bad',result:'UNKNOWN'}};
- assert.throws(()=>appendVerifiedLesson(m,invalid),/unverified lesson/);
+ assert.throws(()=>proposeLesson(m,invalid),/malformed lesson/);
  const valid={...invalid,verified:deep(m.lessons.lessons[0].verified)};
- const out=appendVerifiedLesson(m,valid);
- assert.equal(out.lessons.lessons.length,m.lessons.lessons.length+1);
- assert.ok(m.lessons.lessons.every(lesson=>lesson.id!=='BL-999'),'original memory must remain immutable');
+ const out=proposeLesson(m,valid);
+ assert.equal(out.status,'REVIEW_REQUIRED');assert.equal(out.recorded,false);assert.equal(out.externalEvidenceVerified,false);
+ assert.throws(()=>appendVerifiedLesson(m,valid),/unverified lesson/);
+ assert.ok(m.lessons.lessons.every(lesson=>lesson.id!=='BL-999'));
 });
 test('Brain CLI exports callable entrypoint; tests never write memory',()=>{
  assert.equal(typeof main,'function');

@@ -10,6 +10,9 @@ function make(url,method='GET',host='127.0.0.1:8765'){
  },out};
 }
 const repo='ibraheemodeh/fattet-l3bet';
+const {WATCHED}=require('../core/audit-snapshot.cjs');
+const {loadPin}=require('../core/owner-reference-audit.cjs');
+const {REQUIRED_WORKFLOWS}=require('../core/game-evidence-audit.cjs');
 test('serves verified local overview from registry without calls to paid providers',async()=>{
  const a=make('/api/overview');
  const result=await apiResponse(a.req,a.res);
@@ -34,8 +37,7 @@ test('scoped GitHub view redacts all raw data and cannot claim owner acceptance'
  await apiResponse(a.req,a.res,{audit:async({token})=>{
   count++;assert.equal(token,'');
   return {repository:repo,readOnly:true,accepted:true,checkedAt:'2026-12-04T00:00:00Z',
-   branches:[{branch:'brain/independent-lab',headSha:'a'.repeat(40),
-    evidence:[{name:'CI',state:'PASS',headSha:'a'.repeat(40)}]}],
+   branches:WATCHED.map((w,i)=>({branch:w.branch,headSha:'a'.repeat(40),evidence:[{name:w.workflows[0],state:'PASS',headSha:'a'.repeat(40),runId:i+1,conclusion:'success'}]})),
    secret:'SHOULD_NOT_LEAK'};
  }});
  assert.equal(count,1);assert.equal(a.out.code,200);
@@ -74,9 +76,9 @@ test('manual owner UAT endpoint verifies both sources, hides secrets, and cannot
  const a=make('/api/owner-uat');
  let o=0,g=0;
  await apiResponse(a.req,a.res,{
-  ownerGate:async()=>{o++;return {ok:true,readOnly:true,revision:5,finalTarneebVerified:true,errors:[],secret:'DO_NOT_SHOW'}},
-  gameGate:async()=>{g++;return {ok:true,readOnly:true,historical:true,sourceSha:'a'.repeat(40),
-   requiredPassed:1,requiredTotal:1,requiredRuns:[{name:'owner-browser',passed:true,runId:42}],
+  ownerGate:async()=>{o++;return {ok:true,readOnly:true,revision:5,finalTarneebVerified:true,verifiedFinalCopies:3,observedBlobSha:loadPin().sourceBlobSha,finalTarneebBlobSha:loadPin().expected.finalTarneeb.blobSha,errors:[],secret:'DO_NOT_SHOW'}},
+  gameGate:async()=>{g++;return {ok:true,readOnly:true,historical:true,sourceSha:loadPin().expected.reviewCandidate.sourceSha,
+   requiredPassed:1,requiredTotal:1,requiredRuns:[{name:REQUIRED_WORKFLOWS[0],passed:true,runId:42,headSha:loadPin().expected.reviewCandidate.sourceSha}],
    desktopReleaseBlocked:true,otherFailedRuns:[{name:'Test and build desktop',runId:43}],
    errors:[],secret:'HIDDEN'}}
  });

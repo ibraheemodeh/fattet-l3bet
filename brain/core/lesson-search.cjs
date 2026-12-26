@@ -1,5 +1,7 @@
 'use strict';
 // Deterministic retrieval across verified process lessons; NOT LLM training.
+const {validSha}=require('../adapters/github-evidence.cjs');
+const CI=/^https:\/\/github\.com\/ibraheemodeh\/fattet-l3bet\/actions\/runs\/[1-9][0-9]*$/;
 const STOP=new Set(['and','the','for','with','from','this','that','الى','على','في','من','عن','مع','الى','تم','او','ما','هل','كل','عند','بعد','قبل','بين','التي','الذي','كانت','يكون']);
 function tokens(value){
  if(typeof value!=='string')return [];
@@ -10,8 +12,18 @@ function tokens(value){
  return [...new Set((clean.match(/[a-z0-9\u0621-\u064a]+/g)||[])
   .filter(x=>x.length>1&&!STOP.has(x)))];
 }
+function verifyIndex(memory){
+ if(!memory||memory.schemaVersion!==1||!Array.isArray(memory.lessons)||memory.lessons.length>1000)throw Error('Invalid recorded lessons memory');
+ const ids=new Set();
+ for(const l of memory.lessons){
+  if(!l||typeof l!=='object'||!/^BL-\d{3}$/.test(l.id||'')||ids.has(l.id)||typeof l.signature!=='string'||!l.signature.trim()||
+    !validSha(l.fixSha)||!validSha(l.verified?.sourceSha)||!CI.test(l.verified?.ciRun||'')||l.verified?.result!=='SUCCESS'||
+    typeof l.reuseCheck!=='string'||!l.reuseCheck.trim()||typeof l.testPath!=='string')throw Error('Invalid recorded lesson evidence');
+  ids.add(l.id);
+ }
+}
 function searchLessons(memory,query,limit=5){
- if(!memory||memory.schemaVersion!==1||!Array.isArray(memory.lessons))throw Error('Invalid verified lessons memory');
+ verifyIndex(memory);
  if(typeof query!=='string'||query.length>500)throw Error('Invalid lesson query');
  if(!Number.isInteger(limit)||limit<1||limit>20)throw Error('Invalid lesson search limit');
  const terms=tokens(query);
@@ -39,6 +51,7 @@ function searchLessons(memory,query,limit=5){
 function adviceForTask(task,memory,limit=5){
  if(!task||typeof task!=='object'||!Array.isArray(task.lessonIds))
   throw Error('Invalid task for lesson lookup');
+ verifyIndex(memory);
  const linked=new Set(task.lessonIds);
  const direct=memory.lessons.filter(l=>linked.has(l.id)).map(l=>({
   lessonId:l.id,reason:'explicit-task-link',reuseCheck:l.reuseCheck,

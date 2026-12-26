@@ -93,14 +93,19 @@ function authorize(m,action){
  return {allowed:true,reason:'permitted in isolated Brain scope only'};
 }
 
-function appendVerifiedLesson(m,newLesson){
+function proposeLesson(m,newLesson){
  const v=validateMemory(m);
  if(!v.ok)throw Error('Invalid existing memory');
- const out=JSON.parse(JSON.stringify(m));
- out.lessons.lessons.push(newLesson);
- const result=validateMemory(out);
- if(!result.ok)throw Error('Rejected unverified lesson: '+result.errors.join('; '));
- return out;
+ const copy=JSON.parse(JSON.stringify(m));
+ copy.lessons.lessons.push(newLesson);
+ const result=validateMemory(copy);
+ if(!result.ok)throw Error('Rejected malformed lesson proposal: '+result.errors.join('; '));
+ return {status:'REVIEW_REQUIRED',lesson:JSON.parse(JSON.stringify(newLesson)),recorded:false,
+  ownerApproved:false,externalEvidenceVerified:false,historyChanged:false,
+  notice:'Recorded fields and CI-shaped URLs are not proof. Verify exact CI, failure before fix and source change independently before any reviewed memory update.'};
+}
+function appendVerifiedLesson(){
+ throw Error('Rejected unverified lesson append: use proposeLesson; only independently reviewed evidence may update the authoritative memory.');
 }
 
-module.exports={loadMemory,validateMemory,nextGamePlan,authorize,appendVerifiedLesson};
+module.exports={loadMemory,validateMemory,nextGamePlan,authorize,appendVerifiedLesson,proposeLesson};

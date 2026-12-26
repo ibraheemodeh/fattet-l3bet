@@ -1,9 +1,9 @@
 'use strict';
 // Produce owner-reviewable next steps from pinned CI; no code execution or AI inference.
-const {WATCHED}=require('../adapters/github-live.cjs');
+const {WATCHED,normalizeAudit}=require('./audit-snapshot.cjs');
 const {validateDirectives,decideAction}=require('./owner-gate.cjs');
 const SHA=/^[a-f0-9]{40}$/;
-const STATES=new Set(['PASS','FAILED','CANCELLED','PENDING','MISSING']);
+const STATES=new Set(['PASS','FAILED','CANCELLED','PENDING','MISSING','INVALID']);
 function planFromAudit(report,directives){
  const policy=validateDirectives(directives);
  if(!policy.ok)throw Error('Invalid owner directives: '+policy.errors.join('; '));
@@ -11,9 +11,10 @@ function planFromAudit(report,directives){
   throw Error('Expected read-only GitHub audit for the pinned repository');
  if(!Array.isArray(report.branches)||report.branches.length!==WATCHED.length)
   throw Error('Expected exactly the watched branches');
+ const checked=normalizeAudit(report);
  const proposals=[];
  for(const target of WATCHED){
-  const matches=report.branches.filter(b=>b&&b.branch===target.branch);
+  const matches=checked.branches.filter(b=>b&&b.branch===target.branch);
   if(matches.length!==1)throw Error('Missing, unexpected or duplicate watched branch');
   const b=matches[0];
   if(!SHA.test(b.headSha||''))throw Error('Invalid branch HEAD SHA');
@@ -41,7 +42,7 @@ function planFromAudit(report,directives){
     priority:pending?'P2':'P1',
     nextOperation,
     instruction:pending?'Check the same-SHA workflow again after it finishes':
-     e.state==='MISSING'?'Locate or trigger the missing test workflow on exact branch HEAD':
+     e.state==='MISSING'?'Locate the missing test workflow on exact branch HEAD':e.state==='INVALID'?'Investigate inconsistent workflow evidence before any proposal':
      'Inspect latest run logs, reproduce the failure and propose the smallest tested repair',
     autonomousActionAllowed:true,codeChangeAllowed:false,
     ownerApprovalRequiredForCodeChange:patch.requiresOwnerApproval

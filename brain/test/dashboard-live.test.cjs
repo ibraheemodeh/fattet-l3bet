@@ -1,6 +1,7 @@
 'use strict';
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {createHandler}=require('../bin/serve-dashboard.cjs');
+const {WATCHED}=require('../core/audit-snapshot.cjs');
 function fake(url,method='GET',host='127.0.0.1:8765'){
  const result={status:null,headers:{},payload:null};
  const req={url,method,headers:{host}};
@@ -39,8 +40,7 @@ test('GitHub CI is verified only when manually requested and exposes no secrets'
   audits++;
   return {readOnly:true,repository:'ibraheemodeh/fattet-l3bet',
    accepted:false,checkedAt:'2026-12-04T00:00:00.000Z',
-   branches:[{branch:'brain/independent-lab',headSha:'a'.repeat(40),
-    evidence:[{name:'Brian Independent Core CI',state:'PENDING',headSha:'a'.repeat(40)}]}],
+   branches:WATCHED.map((w,i)=>({branch:w.branch,headSha:'a'.repeat(40),evidence:[{name:w.workflows[0],state:'PENDING',headSha:'a'.repeat(40),runId:i+1,conclusion:null}]})),
    token:'SHOULD_NOT_LEAK'};
  }});
  const start=fake('/');

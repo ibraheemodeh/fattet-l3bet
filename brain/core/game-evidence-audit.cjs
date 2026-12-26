@@ -3,6 +3,7 @@
 // A passing CI at a matching source SHA is technical evidence, NOT owner acceptance.
 const {createHash}=require('node:crypto');
 const {gitBlobSha}=require('./owner-reference-audit.cjs');
+const {evaluateRuns,validSha}=require('../adapters/github-evidence.cjs');
 const REQUIRED_WORKFLOWS=Object.freeze(['Owner rev4 - score upper-left and genuine last trick upper-right']);
 const SHA=/^[0-9a-f]{40}$/;
 function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,metadataReportedSha,workflowRuns}={}){
@@ -40,15 +41,13 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
  };
  for(const [k,v] of Object.entries(staticChecks))if(!v)errors.push('Owner UI contract absent: '+k);
  const runs=Array.isArray(workflowRuns)?workflowRuns:[];
- const applicable=runs.filter(r=>r?.head_sha===c?.sourceSha&&
-  ['push','pull_request','workflow_dispatch'].includes(r.event)&&r.status==='completed');
- const latest=REQUIRED_WORKFLOWS.map(name=>{
-  const options=applicable.filter(r=>r.name===name).sort((a,b)=>
-   Number(b.run_number||0)-Number(a.run_number||0)||Number(b.id||0)-Number(a.id||0));
-  const match=options[0]||null;
-  return {name,runId:match?.id||null,headSha:match?.head_sha||null,
-   status:match?.conclusion||'MISSING',passed:match?.conclusion==='success'};
- });
+ const applicable=runs.filter(r=>r?.head_sha===c?.sourceSha&&['push','pull_request','workflow_dispatch'].includes(r.event));
+ let latest=[];
+ if(validSha(c?.sourceSha)){
+  try{latest=evaluateRuns(applicable,REQUIRED_WORKFLOWS,c.sourceSha).evidence.map(e=>({name:e.name,runId:e.runId,headSha:e.headSha,status:e.conclusion??e.state,passed:e.state==='PASS'}));}
+  catch{errors.push('Malformed workflow run list');}
+ }else errors.push('Invalid workflow source SHA');
+ if(latest.length!==REQUIRED_WORKFLOWS.length)errors.push('Required workflow evidence missing');
  for(const item of latest)if(!item.passed)errors.push('Required exact-source CI incomplete: '+item.name);
  const rejected=runs.filter(r=>r?.head_sha===c?.sourceSha&&r.status==='completed'&&r.conclusion==='failure')
   .map(r=>({name:r.name,runId:r.id,headSha:r.head_sha}));

@@ -1,14 +1,15 @@
 'use strict';
 // Read-only, exact-SHA owner decision gate. CI on Brain cannot rewrite owner locks.
 const {gitBlobSha}=require('./owner-reference-audit.cjs');
-const SHA=/^[a-f0-9]{40}$/;
+const {validSha}=require('../adapters/github-evidence.cjs');
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);
 const IDS=['SH-06','SH-07','SH-10'];
 const compare=x=>JSON.stringify(x);
 function auditRevision3({pin,ownerText,ownerReportedSha,lockText,lockReportedSha}={}){
  const errors=[];
  const expected=pin?.expected?.latestApprovalLock;
  const digest=(content,sha,known,label)=>{
-  if(typeof content!=='string'||!SHA.test(sha||'')||!SHA.test(known||'')||
+  if(typeof content!=='string'||!validSha(sha)||!validSha(known)||
     sha!==known||gitBlobSha(content)!==sha)errors.push('Untrusted '+label+' Git blob');
  };
  digest(ownerText,ownerReportedSha,pin?.sourceBlobSha,'canonical owner reference');
@@ -19,7 +20,8 @@ function auditRevision3({pin,ownerText,ownerReportedSha,lockText,lockReportedSha
  if(expected?.revision!==3||expected?.path!=='docs/approval-locks/0003.json'||
   expected?.branch!=='owner/approved-game-reference-20261208')
   errors.push('Unexpected revision 3 authority');
- if(lock){
+ if(!object(doc)||!object(lock))errors.push('Owner reference and immutable lock must be objects');
+ if(object(lock)){
   if(lock.schema!=='fattet-l3bet.owner-approval-lock'||lock.revision!==3||lock.count!==6||
    lock.authority?.type!=='explicit-owner-decision-append-only'||
    lock.authority?.ownerDecisionDate!=='2026-12-08'||
@@ -31,18 +33,18 @@ function auditRevision3({pin,ownerText,ownerReportedSha,lockText,lockReportedSha
    !IDS.every(id=>lock.authority.changedFields.includes('sharedDecisions:'+id)))
    errors.push('Owner decision and exact approved change scope not recorded');
  }
- if(lock&&doc){
+ if(object(lock)&&object(doc)){
   for(const id of IDS){
-   const a=lock.sharedDecisions?.filter(x=>x.id===id)||[];
-   const b=doc.sharedDecisions?.filter(x=>x.id===id)||[];
+   const a=Array.isArray(lock.sharedDecisions)?lock.sharedDecisions.filter(x=>x?.id===id):[];
+   const b=Array.isArray(doc.sharedDecisions)?doc.sharedDecisions.filter(x=>x?.id===id):[];
    if(a.length!==1||b.length!==1||
     a[0].text!==pin?.expected?.ownerSharedDecisionTexts?.[id]||
     b[0].text!==a[0].text)errors.push('Owner shared decision drift: '+id);
   }
   if(compare(lock.sharedDecisions)!==compare(doc.sharedDecisions))
    errors.push('Shared decisions differ from the latest immutable lock');
-  const approved=doc.games?.filter(g=>g.ownerApproval?.locked)||[];
-  const locked=lock.approvedGames||[];
+  const approved=Array.isArray(doc.games)?doc.games.filter(g=>g?.ownerApproval?.locked):[];
+  const locked=Array.isArray(lock.approvedGames)?lock.approvedGames:[];
   if(approved.length!==6||locked.length!==6||doc.counts?.networkApproved!==0)
    errors.push('Approval count drift from six offline games');
   else for(let i=0;i<6;i++){

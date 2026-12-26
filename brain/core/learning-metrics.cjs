@@ -18,7 +18,8 @@ function learningMetrics({memory,incidents,board,effort}={}){
  return {
   schemaVersion:1,asOf:memory.state.currentOwnerApproval?.asOf||null,
   nextOwnerPendingGame:memory.state.currentOwnerApproval?.nextPendingGame,
-  provenRegressionLessons:check.metrics.lessons,
+  recordedRegressionLessons:check.metrics.lessons,
+  lessonEvidenceVerifiedLive:false,
   documentedIncidentResolutions:verified.length,
   unresolvedIncidents:open.length,
   unresolvedP0:open.filter(x=>x.severity==='P0').length,
@@ -26,7 +27,7 @@ function learningMetrics({memory,incidents,board,effort}={}){
   lessonsLinkedIntoTaskPlanning:[...linked].filter(x=>memory.lessons.lessons.some(l=>l.id===x)).length,
   evidenceSource:'GitHub SHA and CI links recorded in checked-in lessons (no external CI recheck by this calculator)',
   modelWeightsRetrained:false,unattendedGithubWriterEnabled:false,
-  localModelConnected:memory.state.runtime.localModelConnected,
+  localModelConnected:memory.state.runtime.localModelConnected,localModelStatusVerifiedLive:false,
   estimatedEffort:summary(effort),
   verdict:open.some(x=>x.severity==='P0')?'CRITICAL_ISSUES_UNRESOLVED':'REVIEW_REQUIRED',
   caution:'Verified process lessons improve checklists, not model weights; measured prevention needs future tests and real game releases.'

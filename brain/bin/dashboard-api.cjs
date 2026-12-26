@@ -4,6 +4,10 @@ const {readMemory}=require('./operations.cjs');
 const {buildOverview}=require('../core/overview.cjs');
 const {inspect}=require('./free-ai-check.cjs');
 const {auditGithub}=require('../adapters/github-live.cjs');
+const {normalizeAudit}=require('../core/audit-snapshot.cjs');
+const {loadPin}=require('../core/owner-reference-audit.cjs');
+const {REQUIRED_WORKFLOWS}=require('../core/game-evidence-audit.cjs');
+const {positive}=require('../adapters/github-evidence.cjs');
 const {run:verifyOwnerRevision}=require('./owner-reference-audit.cjs');
 const {run:verifyGameEvidence}=require('./game-evidence-audit.cjs');
 const {summary}=require('../team/summary.cjs');
@@ -17,11 +21,10 @@ function json(response,code,data){
  response.end(JSON.stringify(data));
 }
 function safeGithub(snapshot){
- if(!snapshot||snapshot.readOnly!==true||snapshot.repository!=='ibraheemodeh/fattet-l3bet'||!Array.isArray(snapshot.branches))
-  throw Error('Untrusted GitHub audit');
- return {status:snapshot.accepted===true?'REQUIRED_CI_PASS':'REVIEW_REQUIRED',
+ const checked=normalizeAudit(snapshot);
+ return {status:checked.accepted===true?'REQUIRED_CI_PASS':'REVIEW_REQUIRED',
   checkedAt:snapshot.checkedAt||null,readOnly:true,
-  branches:snapshot.branches.map(b=>({
+  branches:checked.branches.map(b=>({
    branch:b.branch,headSha:b.headSha,
    evidence:(b.evidence||[]).map(e=>({name:e.name,state:e.state,headSha:e.headSha}))
   })),
@@ -52,9 +55,12 @@ async function apiResponse(request,response,{
   }else if(pathname==='/api/model'){
    const status=await probe();
    // No remote target is configurable through this endpoint.
-   if(!status||typeof status.modelConnected!=='boolean'||status.paidApiCalls!==0)
+   if(!status||typeof status.modelConnected!=='boolean'||status.paidApiCalls!==0||
+    !['READY','OFFLINE','NO_MODELS','UNAVAILABLE'].includes(status.status)||
+    (status.modelConnected!==(status.status==='READY'))||
+    (status.modelConnected&&(!Array.isArray(status.models)||!status.models.length||!status.models.every(require('../adapters/local-registry.cjs').localName))))
     throw Error('Invalid local model probe');
-   json(response,200,{...status,paidApiCalls:0});
+   json(response,200,{status:status.status,modelConnected:status.modelConnected,paidApiCalls:0,models:Array.isArray(status.models)?status.models.filter(n=>require('../adapters/local-registry.cjs').localName(n)):[]});
   }else if(pathname==='/api/github'){
    const report=await audit({token});
    json(response,200,safeGithub(report));
@@ -63,12 +69,18 @@ async function apiResponse(request,response,{
    if(owner?.readOnly!==true||game?.readOnly!==true||typeof owner.ok!=='boolean'||
     typeof game.ok!=='boolean'||typeof game.sourceSha!=='string'||
     !Array.isArray(game.requiredRuns))throw Error('Untrusted owner UAT evidence');
-   const verified=owner.ok&&owner.finalTarneebVerified===true&&game.ok&&game.historical===true;
+   const pin=loadPin(),x=pin.expected;
+   const referenceVerified=owner.ok&&owner.finalTarneebVerified===true&&owner.verifiedFinalCopies===3&&
+     owner.observedBlobSha===pin.sourceBlobSha&&owner.finalTarneebBlobSha===x.finalTarneeb.blobSha&&owner.revision===5;
+   const historicalVerified=game.ok&&game.historical===true&&game.sourceSha===x.reviewCandidate.sourceSha&&
+     game.requiredPassed===REQUIRED_WORKFLOWS.length&&game.requiredTotal===REQUIRED_WORKFLOWS.length&&
+     game.requiredRuns.length===REQUIRED_WORKFLOWS.length&&REQUIRED_WORKFLOWS.every(name=>game.requiredRuns.filter(r=>r?.name===name&&r.passed===true&&r.headSha===game.sourceSha&&positive(r.runId)).length===1);
+   const verified=referenceVerified&&historicalVerified;
    json(response,200,{
     status:verified?'REFERENCE_VERIFIED_HISTORICAL_EVIDENCE_PASS':'REVIEW_REQUIRED',
-    ownerReferenceVerified:owner.ok,revision:owner.revision??null,finalTarneebVerified:owner.finalTarneebVerified===true,ownerTurnSeconds:30,
+    ownerReferenceVerified:referenceVerified,revision:referenceVerified?owner.revision:null,finalTarneebVerified:referenceVerified,ownerTurnSeconds:30,
     lastTrickPosition:'RIGHT_FOR_TRUE_TRICK_GAMES',
-    approvedOfflineGames:owner.ok?6:null,nextGameAwaitingOwner:7,
+    approvedOfflineGames:referenceVerified?6:null,nextGameAwaitingOwner:7,
     candidateSourceSha:game.sourceSha,candidateHistorical:game.historical===true,
     browserGateRuns:{passed:game.requiredPassed,total:game.requiredTotal},
     requiredCi:game.requiredRuns.map(x=>({name:x.name,passed:x.passed,runId:x.runId})),

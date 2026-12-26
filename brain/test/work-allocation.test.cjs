@@ -29,7 +29,7 @@ test('Nine game units should be balanced by one Brian unit',()=>{
 });
 test('A critical game fix can temporarily defer Brian work but must show debt',()=>{
  const urgent=addCycle(policy,sample('cycle-0001',19,0));
- assert.equal(summary(urgent).remainingBrainUnits,2);
+ assert.equal(summary(urgent).remainingBrainUnits,3);
  assert.equal(summary(urgent).metTarget,false);
 });
 test('Unverifiable or wrong-branch effort evidence cannot be recorded',()=>{

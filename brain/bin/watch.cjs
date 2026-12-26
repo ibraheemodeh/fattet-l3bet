@@ -6,7 +6,7 @@ function main(argv=process.argv.slice(2),env=process.env){
   throw Error('Usage: node brain/bin/watch.cjs [--once|--hourly]');
  const monitor=createMonitor({intervalMs:3600000,token:env.GITHUB_TOKEN||'',
   onUpdate:r=>process.stdout.write(JSON.stringify(r,null,2)+'\n')});
- if(argv.includes('--once')){
+ if(!argv.includes('--hourly')){
   return monitor.check().then(result=>{if(result.status==='MONITOR_ERROR')process.exitCode=1;return result;});
  }
  monitor.start();

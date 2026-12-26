@@ -7,7 +7,7 @@ const FIELDS=Object.freeze([
  'usabilityAccessibility','competitorsAndAlternatives','qualityAcceptance','deploymentAndRollback',
  'risksUnknownsAndDecisions','exclusionsAndLocks'
 ]);
-const SCHEMA='brian-program-tree-v2';
+const SCHEMA='brian-program-tree-v3';
 const proper=v=>v&&typeof v==='object'&&!Array.isArray(v);
 function normalizeTree(tree){
  if(!proper(tree)||Object.keys(tree).length!==FIELDS.length||
@@ -18,11 +18,11 @@ function normalizeTree(tree){
 function candidatePacket(job){
  // Only exact final, successful, structurally valid team output. No fixture can be owner-ready.
  const required=require('./roles.json').stages.flat();
- if(job.mode!=='team'||!required.every(r=>job.outputs[r]?.decision==='OK'))return null;
+ if(job.mode!=='team'||!job.outputs||!required.every(r=>job.outputs[r]?.decision==='OK'&&typeof job.outputs[r]?.summary==='string'&&job.outputs[r].summary.trim()&&job.outputs[r].summary.length<=1800))return null;
  const tree=normalizeTree(job.outputs.brian.tree);
  const draft=normalizeTree(job.outputs.architect.tree);
  const reports=Object.fromEntries(required.map(r=>[r,{decision:job.outputs[r].decision,summary:job.outputs[r].summary}]));
- const content={schema:SCHEMA,jobId:job.id,source:job.source,task:job.task,round:job.round,scope:job.scope,model:job.model,identity:job.identity,workflowVersion:job.workflowVersion,draft,tree,reports};
+ const content={schema:SCHEMA,jobId:job.id,source:job.source,task:job.task,round:job.round,scope:job.scope,model:job.model,identity:job.identity,workflowVersion:job.workflowVersion,correctionObjections:job.feedback??[],draft,tree,reports};
  const digest=createHash('sha256').update(JSON.stringify(content),'utf8').digest('hex');
  return {schema:SCHEMA,version:'sha256:'+digest,content};
 }
