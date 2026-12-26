@@ -1,6 +1,7 @@
 'use strict';
 // Local operational memory is outside the source checkout. No GitHub writes.
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto');
+const {DatabaseSync}=require('node:sqlite');
 const SHA=/^[a-f0-9]{40}$/;
 const STATUSES=['READY_FOR_OWNER_REVIEW','BLOCKED_TEST_FAILURE','BLOCKED_MODEL_OFFLINE','BLOCKED_RUNTIME_ERROR','NO_ELIGIBLE_JOB','BLOCKED_RETRY_LIMIT'];
 const ID=/^(?:JOB|BRIAN)-\d{3}$/;
@@ -23,7 +24,7 @@ function checkHistory(history){
   if(!/^JOB-\d{3}$/.test(r.jobId||'')||!/^BRIAN-\d{3}$/.test(r.taskId||''))errors.push('Invalid task/job reference');
   if(!SHA.test(r.sourceSha||''))errors.push('Missing source SHA');
   if(!STATUSES.includes(r.status))errors.push('Invalid status');
-  if(!Number.isInteger(r.tests)||r.tests<0||r.tests>100000)errors.push('Invalid test count');
+  if(!Number.isInteger(r.tests)||r.tests<0||r.tests>100000||(r.status==='READY_FOR_OWNER_REVIEW'&&r.tests===0))errors.push('Invalid test count');
   if(!['local','fixture'].includes(r.modelMode))errors.push('Invalid model mode');
   if(typeof r.recordedAt!=='string'||!Number.isFinite(Date.parse(r.recordedAt)))errors.push('Invalid date');
   if(r.reportFile!==r.runId+'.json')errors.push('Invalid report filename');
@@ -34,15 +35,17 @@ function emptyHistory(){return {schemaVersion:1,records:[]};}
 function readHistory(dataDir){
  const file=path.join(dataDir,'agent-history.json');
  if(!fs.existsSync(file))return emptyHistory();
+ const stat=fs.lstatSync(file);
+ if(stat.isSymbolicLink()||!stat.isFile()||stat.size>2*1024*1024)throw Error('Invalid saved agent history file');
  const value=JSON.parse(fs.readFileSync(file,'utf8'));
  const valid=checkHistory(value);
  if(!valid.ok)throw Error('Invalid saved agent history: '+valid.errors.join('; '));
  return value;
 }
-function assessHistory(history,jobId,sourceSha){
+function assessHistory(history,jobId,sourceSha,modelMode=null){
  const v=checkHistory(history);
  if(!v.ok)throw Error('Invalid agent history');
- const matching=history.records.filter(r=>r.jobId===jobId&&r.sourceSha===sourceSha);
+ const matching=history.records.filter(r=>r.jobId===jobId&&r.sourceSha===sourceSha&&(modelMode===null||r.modelMode===modelMode));
  if(matching.some(r=>r.status==='READY_FOR_OWNER_REVIEW'))
   return {allowed:false,reason:'ALREADY_REVIEWABLE_ON_THIS_SHA',attempts:matching.length};
  if(matching.filter(r=>r.status==='BLOCKED_TEST_FAILURE'||r.status==='BLOCKED_RUNTIME_ERROR').length>=2)
@@ -58,10 +61,22 @@ function ensureDir(dataDir,repoRoot){
  if(!fs.statSync(real).isDirectory())throw Error('Agent history location is not a directory');
  return real;
 }
+// SQLite holds an OS-released lock, unlike a leftover lockfile after process exit.
+function acquireDataLock(root,purpose){
+ if(!['history','worker'].includes(purpose))throw Error('Invalid lock purpose');
+ const file=path.join(root,'agent-'+purpose+'-lock.sqlite');
+ try{fs.closeSync(fs.openSync(file,'wx',0o600));}catch(e){if(e.code!=='EEXIST')throw e;}
+ const stat=fs.lstatSync(file);
+ if(!stat.isFile()||stat.isSymbolicLink())throw Error('Invalid local lock file');
+ const db=new DatabaseSync(file);
+ try{db.exec('PRAGMA busy_timeout=1000; BEGIN IMMEDIATE');}
+ catch(e){db.close();throw Error('Another Brian process is active');}
+ return ()=>db.close();
+}
 function saveOutcome({dataDir,repoRoot,outcome,now=()=>new Date().toISOString(),newId=()=>crypto.randomUUID()}){
  const root=ensureDir(dataDir,repoRoot);
- const file=path.join(root,'agent-history.json'),lock=path.join(root,'.agent-history.lock');
- const lockFD=fs.openSync(lock,'wx',0o600);
+ const file=path.join(root,'agent-history.json');
+ const release=acquireDataLock(root,'history');
  try{
   const history=readHistory(root);
   if(!outcome||!SHA.test(outcome.sourceSha||'')||!/^JOB-\d{3}$/.test(outcome.jobId||'')||
@@ -86,24 +101,24 @@ function saveOutcome({dataDir,repoRoot,outcome,now=()=>new Date().toISOString(),
   }finally{if(fs.existsSync(tempPath))fs.rmSync(tempPath,{force:true});}
   return {runId:id,reportPath,historyPath:file,entry};
  }finally{
-  fs.closeSync(lockFD);
-  fs.rmSync(lock,{force:true});
+  release();
  }
 }
 function evaluatePerformance(history){
  const v=checkHistory(history);
  if(!v.ok)throw Error('Invalid agent history');
- const byJob={};
+ const byJob={},byMode={fixture:{runs:0,reviewable:0},local:{runs:0,reviewable:0}};
  for(const record of history.records){
   const j=byJob[record.jobId]||(byJob[record.jobId]={attempts:0,reviewable:0,failedTests:0,errors:0,latest:null});
-  j.attempts++;
+  j.attempts++;byMode[record.modelMode].runs++;
+  if(record.status==='READY_FOR_OWNER_REVIEW')byMode[record.modelMode].reviewable++;
   if(record.status==='READY_FOR_OWNER_REVIEW')j.reviewable++;
   if(record.status==='BLOCKED_TEST_FAILURE')j.failedTests++;
   if(record.status==='BLOCKED_RUNTIME_ERROR')j.errors++;
   j.latest=record.status;
  }
- return {totalRuns:history.records.length,byJob,
+ return {totalRuns:history.records.length,byJob,byMode,
   label:'Local proposed patches reaching owner review, not accepted changes or model learning',
   automaticCodeWrites:0,paidApiCalls:0};
 }
-module.exports={emptyHistory,checkHistory,readHistory,assessHistory,saveOutcome,evaluatePerformance,ensureDir};
+module.exports={emptyHistory,checkHistory,readHistory,assessHistory,saveOutcome,evaluatePerformance,ensureDir,acquireDataLock};

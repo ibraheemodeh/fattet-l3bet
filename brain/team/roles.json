@@ -46,7 +46,7 @@
     }
   ],
   "maxSpecialistsPerRun": 7,
-  "workflowVersion": "program-tree-v1",
+  "workflowVersion": "program-tree-v2",
   "programTreeApprovalRequired": true,
   "stages": [
     [

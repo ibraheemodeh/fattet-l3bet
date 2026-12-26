@@ -171,7 +171,7 @@
   "currentOwnerApproval": {
     "sourceBranch": "owner/approved-game-reference-20261208",
     "referencePath": "docs/OWNER_APPROVAL_50_GAMES.json",
-    "sourceBlobSha": "fa6f8e613f51b064b0ad5bdfe5fb50e5adc68097",
+    "sourceBlobSha": "f8c2c448229b8c0c9a116f766a8e7eecdd2f5be2",
     "approvedOfflineGames": [
       1,
       2,
@@ -183,8 +183,10 @@
     "nextPendingGame": 7,
     "scope": "OFFLINE_WEB_ONLY",
     "networkApproved": 0,
-    "asOf": "2026-12-08",
-    "sourceRequiresLiveAudit": true
+    "asOf": "2026-12-26",
+    "sourceRequiresLiveAudit": true,
+    "finalTarneebBlobSha": "28bca9fac6fbfb448da6ea9c93adf9a5fb8b4f2a",
+    "finalTarneebDecisionDate": "2026-12-11"
   },
   "nextGameDevelopmentBranch": "feature/game07-trix-solo-final-uat-20261208"
 }

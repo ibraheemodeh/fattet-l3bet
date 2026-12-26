@@ -4,57 +4,27 @@
 const fs=require('node:fs');
 const path=require('node:path');
 const SHA=/^[0-9a-f]{40}$/;
-const FILE=/^brain\/(?:core|adapters|bin)\/[a-z][a-z0-9-]*\.cjs$/;
-const DENIED=new Set([
- 'brain/core/owner-gate.cjs',
- 'brain/core/experiment-gate.cjs',
- 'brain/core/sandbox-evaluate.cjs',
- 'brain/bin/sandbox-evaluate.cjs',
- 'brain/bin/brain.cjs',
- 'brain/bin/proposals.cjs',
- 'brain/bin/scout.cjs',
- 'brain/core/model-candidate.cjs',
- 'brain/core/repair-pipeline.cjs',
- 'brain/bin/repair-lab.cjs',
- 'brain/core/local-brain.cjs',
- 'brain/adapters/ollama-local.cjs',
- 'brain/bin/local-brain.cjs',
- 'brain/core/decision-cycle.cjs',
- 'brain/adapters/docker-candidate.cjs',
- 'brain/bin/brain-cycle.cjs',
- 'brain/core/task-board.cjs',
- 'brain/bin/tasks.cjs',
- 'brain/core/lesson-search.cjs',
- 'brain/core/quality-scorecard.cjs',
- 'brain/core/overview.cjs',
- 'brain/bin/operations.cjs',
- 'brain/bin/serve-dashboard.cjs',
- 'brain/bin/free-ai-check.cjs',
- 'brain/core/monitor-loop.cjs',
- 'brain/bin/watch.cjs',
- 'brain/bin/dashboard-api.cjs',
- 'brain/core/agent-queue.cjs',
- 'brain/core/agent-history.cjs',
- 'brain/core/agent-runner.cjs',
- 'brain/bin/agent.cjs'
-]);
+// The only separately configured experiment target. New code is denied by default.
+const ALLOWED=new Set(['brain/adapters/github-evidence.cjs']);
 function validateCandidate(candidate,sourceSha){
  const errors=[];
  if(!candidate||typeof candidate!=='object'||Array.isArray(candidate))
   return {ok:false,errors:['candidate must be an object']};
+ if(Object.keys(candidate).sort().join(',')!=='baseSha,branch,changes,repository,schemaVersion')errors.push('unexpected candidate fields');
  if(candidate.schemaVersion!==1)errors.push('invalid candidate schema');
  if(candidate.repository!=='ibraheemodeh/fattet-l3bet')errors.push('wrong repository');
  if(candidate.branch!=='brain/independent-lab')errors.push('unapproved branch');
- if(!SHA.test(sourceSha||'')||candidate.baseSha!==sourceSha)
+ if(!SHA.test(sourceSha||'')||/^0{40}$/.test(sourceSha)||candidate.baseSha!==sourceSha)
   errors.push('candidate not pinned to exact source SHA');
- if(!Array.isArray(candidate.changes)||candidate.changes.length===0||candidate.changes.length>8){
-  errors.push('expected 1..8 changes');
+ if(!Array.isArray(candidate.changes)||candidate.changes.length===0||candidate.changes.length!==1){
+  errors.push('expected exactly one change');
   return {ok:false,errors};
  }
  const seen=new Set();
  for(const c of candidate.changes){
   if(!c||typeof c!=='object'||Array.isArray(c)){errors.push('invalid change record');continue;}
-  if(typeof c.path!=='string'||!FILE.test(c.path)||DENIED.has(c.path))
+  if(Object.keys(c).sort().join(',')!=='after,before,path')errors.push('unexpected change fields');
+  if(typeof c.path!=='string'||!ALLOWED.has(c.path))
    errors.push('path not allowed');
   if(seen.has(c.path))errors.push('duplicate target path');
   seen.add(c.path);

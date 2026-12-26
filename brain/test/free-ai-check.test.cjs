@@ -8,7 +8,7 @@ test('AI readiness check contacts only loopback and no paid provider',async()=>{
   assert.equal(options.method,'GET');assert.equal(options.credentials,'omit');
   assert.equal(options.redirect,'error');
   assert.equal(options.headers.Authorization,undefined);
-  return {ok:true,text:async()=>JSON.stringify({models:[{name:'qwen2.5-coder:1.5b'}]})};
+  return {ok:true,text:async()=>JSON.stringify({models:[{name:'qwen2.5-coder:1.5b',size:1024,digest:'e'.repeat(64)}]})};
  }});
  assert.equal(calls,1);assert.equal(a.status,'READY');
  assert.equal(a.modelConnected,true);assert.equal(a.paidApiCalls,0);

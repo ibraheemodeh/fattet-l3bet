@@ -6,7 +6,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {execFileSync}=require('node:child_process');
 const {runAgentOnce}=require('../core/agent-runner.cjs');
-const {readHistory,saveOutcome,ensureDir,evaluatePerformance}=require('../core/agent-history.cjs');
+const {readHistory,saveOutcome,ensureDir,evaluatePerformance,acquireDataLock}=require('../core/agent-history.cjs');
 const {createLocalModel}=require('../adapters/ollama-local.cjs');
 const {inspect}=require('./free-ai-check.cjs');
 const {selfTestCandidate}=require('../core/sandbox-evaluate.cjs');
@@ -36,7 +36,7 @@ function parseArgs(args){
 function git(root,...args){
  const env={PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'};
  if(process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
- return execFileSync('git',args,{cwd:root,env,encoding:'utf8',timeout:10000,
+ return execFileSync('git',['--no-replace-objects',...args],{cwd:root,env,encoding:'utf8',timeout:10000,
   maxBuffer:128000,stdio:['ignore','pipe','pipe']});
 }
 function checkoutSnapshot(root){
@@ -52,7 +52,7 @@ function checkoutSnapshot(root){
  return {root:resolved,sha,readSource:file=>{
   if(typeof file!=='string'||!/^brain\/(?:core|bin|adapters)\/[a-z0-9-]+\.cjs$/.test(file))
    throw Error('Target path not allowed');
-  return git(resolved,'show','HEAD:'+file);
+  return git(resolved,'show',sha+':'+file);
  }};
 }
 function localMemory(){
@@ -66,7 +66,9 @@ async function runIteration(options,{
  runner=runAgentOnce,localProbe=inspect,localProvider=createLocalModel
 }={}){
  const source=snapshot();
- ensureDir(options.data,source.root);
+ const root=ensureDir(options.data,source.root);
+ const release=acquireDataLock(root,'worker');
+ try{
  const history=historyLoader(options.data);
  const mem=memory();
  const provider=options.mode==='fixture'?Object.freeze({
@@ -83,6 +85,7 @@ async function runIteration(options,{
  const updated=historyLoader(options.data);
  return {...result,persisted:true,reportPath:saved.reportPath,
   performance:evaluatePerformance(updated)};
+ }finally{release();}
 }
 function main(args=process.argv.slice(2),dependencies={}){
  const options=parseArgs(args);

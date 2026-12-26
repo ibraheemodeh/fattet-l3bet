@@ -5,6 +5,11 @@ const path=require('node:path');
 const MEMORY_PATH=path.join(__dirname,'..','memory');
 const SHA=/^[0-9a-f]{40}$/;
 const RUN=/^https:\/\/github\.com\/ibraheemodeh\/fattet-l3bet\/actions\/runs\/\d+$/;
+const ALLOWED=Object.freeze(['read','plan','verify','edit-brain-memory']);
+const BLOCKED=Object.freeze(['merge','deploy','edit-game','run-network','purchase','alter-owner-approval','push-other-branch']);
+const MEMORY_FILES=new Set(['brain/memory/lessons.json','brain/memory/open-incidents.json','brain/memory/attempts.json','brain/memory/work-allocation.json']);
+const exactArray=(a,b)=>Array.isArray(a)&&a.length===b.length&&a.every((v,i)=>v===b[i]);
+const {loadPin}=require('./owner-reference-audit.cjs');
 const severityOrder=['P0','P1','P2','P3'];
 
 function loadMemory(folder=MEMORY_PATH){
@@ -29,7 +34,19 @@ function validateMemory(m){
  add(state?.runtime?.githubWriteExecutorInstalled===false,'GitHub writer cannot be silently claimed installed');
  add(policy?.schemaVersion===1,'invalid policy schema');
  add(policy?.writeBranch===state?.brainBranch,'write branch differs from isolated brain branch');
- add(Array.isArray(policy?.allowedWritePrefixes)&&policy.allowedWritePrefixes.length===1&&policy.allowedWritePrefixes[0]==='brain/','unsafe permitted writes');
+ add(Array.isArray(policy?.allowedWritePrefixes)&&policy.allowedWritePrefixes.length===1&&policy.allowedWritePrefixes[0]==='brain/memory/','unsafe permitted writes');
+ add(exactArray(policy?.allowedOperations,ALLOWED),'unsafe allowed operations');
+ add(exactArray(policy?.blockedOperations,BLOCKED),'unsafe blocked operations');
+ add(policy?.requireTestEvidenceForLesson===true,'lesson evidence gate cannot be disabled');
+ add(state?.ownerApprovals?.paidServices===false,'paid services must remain disabled');
+ add(state?.runtime?.alwaysOnServerInstalled===false,'unverified always-on worker');
+ const ownerPin=loadPin();
+ add(state?.currentOwnerApproval?.sourceBlobSha===ownerPin.sourceBlobSha&&
+  state?.currentOwnerApproval?.finalTarneebBlobSha===ownerPin.expected.finalTarneeb.blobSha&&
+  exactArray(state?.currentOwnerApproval?.approvedOfflineGames,ownerPin.expected.approvedOfflineGames)&&
+  state?.currentOwnerApproval?.networkApproved===0&&state?.currentOwnerApproval?.nextPendingGame===ownerPin.expected.nextUnapprovedGame,
+  'current owner memory differs from reviewed source pin');
+
  add(policy?.allowExternalAiExecution===false,'unapproved external AI execution');
  add(manifest?.sourceSnapshotSha===state?.sourceSnapshotSha,'manifest/source mismatch');
  add(manifest?.migratedGameSource===false,'game source migration is not approved');
@@ -47,8 +64,8 @@ function validateMemory(m){
   add(typeof l.prevention==='string'&&l.prevention.length>=16,'missing prevention '+l.id);
   add(typeof l.reuseCheck==='string'&&l.reuseCheck.length>=16,'missing reuse question '+l.id);
   add(/^test\/[A-Za-z0-9_-]+\.test\.cjs$/.test(l.testPath||''),'invalid regression test '+l.id);
-  add(SHA.test(l.fixSha||''),'missing fix source '+l.id);
-  add(SHA.test(l.verified?.sourceSha||'')&&RUN.test(l.verified?.ciRun||'')&&l.verified?.result==='SUCCESS','missing pinned CI evidence '+l.id);
+  add(SHA.test(l.fixSha||'')&&!/^0{40}$/.test(l.fixSha),'missing fix source '+l.id);
+  add(SHA.test(l.verified?.sourceSha||'')&&!/^0{40}$/.test(l.verified?.sourceSha)&&RUN.test(l.verified?.ciRun||'')&&l.verified?.result==='SUCCESS','missing pinned CI evidence '+l.id);
  }
  return {ok:errors.length===0,errors,metrics:{lessons:ids.size,coveredErrorKinds:signatures.size,nextGame:state?.nextOfflineGame}};
 }
@@ -65,13 +82,13 @@ function authorize(m,action){
  if(!v.ok)return {allowed:false,reason:'memory integrity gate failed'};
  if(!action||typeof action!=='object')return {allowed:false,reason:'missing action'};
  const kind=action.kind;
- if(m.policy.blockedOperations.includes(kind))return {allowed:false,reason:'operation explicitly blocked by policy'};
- if(!m.policy.allowedOperations.includes(kind))return {allowed:false,reason:'operation requires explicit approval or an installed executor'};
+ if(BLOCKED.includes(kind))return {allowed:false,reason:'operation explicitly blocked by policy'};
+ if(!ALLOWED.includes(kind))return {allowed:false,reason:'operation requires explicit approval or an installed executor'};
  if(kind==='edit-brain-memory'){
   const target=action.branch;
   const filename=action.path;
   if(target!==m.policy.writeBranch)return {allowed:false,reason:'protected branch'};
-  if(typeof filename!=='string'||!filename.startsWith('brain/')||filename.includes('..')||filename.includes('\\')||/[\x00-\x1f\x7f]/.test(filename))return {allowed:false,reason:'write target outside brain/'};
+  if(!MEMORY_FILES.has(filename))return {allowed:false,reason:'write target is not a reviewed memory record'};
  }
  return {allowed:true,reason:'permitted in isolated Brain scope only'};
 }

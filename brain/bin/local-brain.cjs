@@ -25,7 +25,7 @@ function parseArgs(args){
   target:fields['--target'],output:fields['--out']};
 }
 function gitValue(root,...args){
- return execFileSync('git',args,{cwd:root,encoding:'utf8',timeout:5000,
+ return execFileSync('git',['--no-replace-objects',...args],{cwd:root,encoding:'utf8',timeout:5000,
   env:{PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'},stdio:['ignore','pipe','pipe']}).trim();
 }
 async function main(args=process.argv.slice(2)){
@@ -33,6 +33,7 @@ async function main(args=process.argv.slice(2)){
  const root=path.resolve(__dirname,'../..'),realRoot=fs.realpathSync(root);
  if(gitValue(root,'branch','--show-current')!=='brain/independent-lab')
   throw Error('Checkout must be on brain/independent-lab, never main or the games branch');
+ if(gitValue(root,'status','--porcelain','--untracked-files=normal'))throw Error('Use a clean committed Brain checkout');
  const sha=gitValue(root,'rev-parse','HEAD');
  if(!/^[0-9a-f]{40}$/.test(sha))throw Error('Git checkout has an invalid HEAD SHA');
  if(typeof target!=='string'||!/^[a-z0-9/_-]+\.cjs$/.test(target))
@@ -48,7 +49,7 @@ async function main(args=process.argv.slice(2)){
   throw Error('Candidate output must be outside the Git repository');
  const provider=createLocalModel({model});
  const proposal=await generateLocalCandidate({
-  sourceSha:sha,targetPath:target,sourceText:fs.readFileSync(actual,'utf8'),issue,provider
+  sourceSha:sha,targetPath:target,sourceText:execFileSync('git',['--no-replace-objects','show',sha+':'+target],{cwd:root,encoding:'utf8',timeout:5000,env:{PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'},stdio:['ignore','pipe','pipe']}),issue,provider
  });
  fs.writeFileSync(output,JSON.stringify(proposal,null,2)+'\n',{flag:'wx',mode:0o600});
  console.log(JSON.stringify({

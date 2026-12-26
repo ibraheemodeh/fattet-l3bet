@@ -87,3 +87,9 @@ test('dashboard inline JavaScript is syntactically valid and rendered page conta
  assert.doesNotMatch(code,/<\/body>|<\/html>/);
  assert.doesNotThrow(()=>new Script(code,{filename:'brain/dashboard/index.html'}));
 });
+test('DNS-rebound foreign host cannot read dashboard memory files',async()=>{
+ const handler=createHandler();
+ for(const route of ['/','/memory/lessons.json','/memory/task-board.json']){
+  const f=fake(route,'GET','attacker.example:8765');await handler(f.req,f.res);assert.equal(f.result.status,403);
+ }
+});

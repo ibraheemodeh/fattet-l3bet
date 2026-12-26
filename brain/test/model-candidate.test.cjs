@@ -37,5 +37,5 @@ test('rejects arbitrary code execution requests hidden in structured output',()=
 test('rejects malformed candidate schemas',()=>{
  assert.throws(()=>decodeCandidate('[]',SHA),/object/);
  assert.throws(()=>decodeCandidate('{}',SHA),/unexpected|required|invalid/i);
- assert.throws(()=>decodeCandidate(JSON.stringify({...selfTestCandidate(SHA),changes:[]}),SHA),/1..8/);
+ assert.throws(()=>decodeCandidate(JSON.stringify({...selfTestCandidate(SHA),changes:[]}),SHA),/exactly one change/);
 });

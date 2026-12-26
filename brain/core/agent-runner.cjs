@@ -18,7 +18,7 @@ async function runAgentOnce({config,board,lessons,history,sourceSha,repoRoot,
  if(task!=='auto'&&!/^JOB-\d{3}$/.test(task||''))throw Error('Invalid requested job');
  const queue=task==='auto'?available:available.filter(j=>j.id===task);
  if(task!=='auto'&&!queue.length)throw Error('Requested job is not eligible');
- const job=queue.find(j=>assessHistory(history,j.id,sourceSha).allowed);
+ const job=queue.find(j=>assessHistory(history,j.id,sourceSha,mode).allowed);
  if(!job)return {schemaVersion:1,status:'NO_ELIGIBLE_JOB',sourceSha,
   githubWrites:false,paidApiCalls:0,ownerApproved:false,taskId:null,jobId:null,
   message:'No eligible Brain job is pending on this source SHA.'};

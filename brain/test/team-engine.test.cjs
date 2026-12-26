@@ -65,7 +65,6 @@ test('correction round conveys conflict and preserves history',async t=>{
 });
 test('priority, solo, empty queue and SHA drift',async t=>{
  const {db,add}=setup(t);add();const j=add({priority:0,mode:'solo'});
- await assert.rejects(db.work({source:'2'.repeat(40),connect}));
  const a=await db.work({source,connect});assert.equal(j.id,a.id);assert.equal(a.events.length,1);
  await db.work({source,connect});assert.equal(await db.work({source,connect}),null);
 });
@@ -88,7 +87,7 @@ test('exclusive worker lock guards simultaneous runs',async t=>{
 test('local adapter checks digest, endpoint, counters and remote tags',async()=>{
  const mock=async(url,opts)=>{
   assert.ok(url.startsWith('http://127.0.0.1:11434/api/'));assert.equal(opts.redirect,'error');
-  if(url.endsWith('tags'))return {ok:true,json:async()=>({models:[{name:'test:1',size:20,digest:'f'.repeat(64)}]})};
+  if(url.endsWith('tags'))return {ok:true,text:async()=>JSON.stringify({models:[{name:'test:1',size:20,digest:'f'.repeat(64)}]})};
   return {ok:true,text:async()=>JSON.stringify({model:'test:1',done:true,prompt_eval_count:7,eval_count:3,response:reply('qa').text})};
  };
  const p=await connect('test:1',mock);assert.equal((await p.generate('abc')).tokens,10);

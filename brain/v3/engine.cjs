@@ -21,7 +21,7 @@ function validOutput(value,requiresTree,reviewVersion){
 }
 function prompt(job,role,history){
  const responsibility=duties[role]||(job.mode==='solo'?'Plan, solve, review and summarize. Solo is not the full team gate.':'Reconcile every specialist report and produce the final complete program tree for the owner, with exact decisions. If any blocker cannot be resolved, return BLOCK. Never mark approval.');
- const handoff=Object.entries(job.outputs).map(([r,x])=>[r,x.decision,x.summary.slice(0,420)]);
+ const handoff=Object.entries(job.outputs).map(([r,x])=>[r,x.decision,x.summary]);
  const requiresTree=job.mode==='team'&&['architect','brian'].includes(role);
  const treeInstruction=requiresTree?'Include "tree": an object with every field listed below, each a substantive string (max 480 UTF-8 bytes). Use hierarchical module paths, explicit scope and acceptance; explain any inapplicable section, never invent evidence. Use tree:null only for BLOCK. Fields: '+FIELDS.join(', '):'Do not include a tree in this role output.';
  return ['You are '+role+'. '+responsibility,
@@ -53,19 +53,29 @@ function open(dir=home){
  }
  const all=()=>db.prepare('SELECT body FROM jobs ORDER BY p,json_extract(body,\'$.created\'),rowid').all().map(x=>JSON.parse(x.body));
  async function work({id,source,connect}){
+  if(!/^[a-f0-9]{40}$/.test(source||'')||/^0{40}$/.test(source)||typeof connect!=='function')throw Error('Invalid source or provider');
   const lock=new DatabaseSync(path.join(dir,'worker.sqlite'));
   try{
    lock.exec('BEGIN IMMEDIATE');
-   const j=id?get(id):all().find(x=>['RUNNING','QUEUED'].includes(x.status));
+   const active=all().filter(x=>['RUNNING','QUEUED','PAUSED'].includes(x.status));
+   // An outdated job remains in the journal, but cannot block current-source work.
+   for(const stale of active.filter(x=>x.source!==source||x.workflowVersion!==manifest.workflowVersion)){
+    stale.status='STALE_SOURCE';stale.lastError='SOURCE_OR_WORKFLOW_CHANGED';stale.ownerReview=null;save(stale);
+   }
+   const j=id?get(id):active.find(x=>x.source===source&&x.workflowVersion===manifest.workflowVersion&&['RUNNING','QUEUED'].includes(x.status));
    if(!j)return null;
    if(j.source!==source||j.workflowVersion!==manifest.workflowVersion)throw Error('Source or workflow changed. Review and enqueue a new job.');
    if(!['QUEUED','RUNNING','PAUSED'].includes(j.status))throw Error('Job already finished');
-   const provider=await connect(j.model);
-   if(!provider?.identity||typeof provider.generate!=='function'||(j.identity&&j.identity!==provider.identity))
-    throw Error('Provider changed or unavailable');
+   let provider;
+   try{provider=await connect(j.model);}catch{
+    j.status='PAUSED';j.lastError='LOCAL_PROVIDER_UNAVAILABLE';save(j);return j;
+   }
+   if(!provider?.identity||typeof provider.generate!=='function'||(j.model!=='fixture'&&provider.identity==='fixture')||(j.identity&&j.identity!==provider.identity)){
+    j.status='PAUSED';j.lastError='PROVIDER_IDENTITY_CHANGED';save(j);return j;
+   }
    j.identity=provider.identity;
    for(const e of j.events)if(e.state==='STARTED')e.state='INTERRUPTED';
-   j.status='RUNNING';save(j);
+   j.status='RUNNING';j.lastError=null;save(j);
    const previous=all().filter(x=>x.id!==j.id&&x.scope===j.scope&&x.identity===j.identity&&x.source===j.source&&x.mode===j.mode&&x.workflowVersion===j.workflowVersion&&x.status==='PROPOSAL').sort((a,b)=>b.updated-a.updated)[0];
    j.memory??=Object.fromEntries(Object.entries(previous?.outputs||{}).map(([r,x])=>[r,x.note]));save(j);
    async function run(role,packet=null){
@@ -89,7 +99,7 @@ function open(dir=home){
      target[role]=validOutput(JSON.parse(reply.text),!packet&&j.mode==='team'&&['architect','brian'].includes(role),packet?.version);
      event.state='DONE';
     }catch{
-     event.state='FAILED';throw Error('Role failed');
+     event.state='FAILED';event.failure='ROLE_RESPONSE_OR_PROVIDER_FAILED';throw Error('Role failed');
     }finally{event.endMs=Date.now();save(j);}
    }
    const plan=j.mode==='solo'?[['brian']]:stages;
@@ -98,6 +108,7 @@ function open(dir=home){
      const results=await Promise.allSettled(group.map(r=>run(r)));
      if(results.some(x=>x.status==='rejected')){
       j.status=group.some(r=>!j.outputs[r]&&j.attempts[j.round+'-'+r]>=3)?'BLOCKED':'PAUSED';
+      j.lastError='ROLE_RESPONSE_OR_PROVIDER_FAILED';
       save(j);return j;
      }
     }
@@ -114,6 +125,7 @@ function open(dir=home){
        const results=await Promise.allSettled(group.map(r=>run(r,packet)));
        if(results.some(x=>x.status==='rejected')){
         j.status=group.some(r=>!j.reviews[r]&&j.attempts[j.round+'-review:'+r]>=3)?'BLOCKED':'PAUSED';
+        j.lastError='REVIEW_RESPONSE_OR_PROVIDER_FAILED';
         save(j);return j;
        }
       }
@@ -121,8 +133,8 @@ function open(dir=home){
       if(!blocked.length){j.ownerReview=reviewPacket(j);if(!j.ownerReview)throw Error('Missing or stale final review');}
      }
      if(!blocked.length){j.status='PROPOSAL';if(j.mode==='solo')j.ownerReview=null;break;}
-    if(j.round>=2){j.status='BLOCKED';break;}
-    j.feedback=blocked.map(([role,x])=>[role,x.summary.slice(0,170)]);
+    if(j.round>=manifest.maxCorrectionRounds){j.status='BLOCKED';j.lastError='UNRESOLVED_SPECIALIST_OBJECTION';break;}
+    j.feedback=blocked.map(([role,x])=>[role,x.summary]);
     j.history.push(j.outputs);j.reviewHistory??=[];j.reviewHistory.push({version:j.reviewCandidateVersion??null,reviews:j.reviews??{}});j.outputs={};j.reviews={};j.reviewCandidateVersion=null;j.ownerReview=null;j.round++;save(j);
    }
    save(j);return j;
@@ -130,22 +142,27 @@ function open(dir=home){
  }
  return {enqueue,get,all,work,close:()=>db.close()};
 }
-function stats(j){
+function stats(j,currentSource=j.source){
  const done=j.events.filter(e=>e.endMs!=null);
- return {id:j.id,mode:j.mode,priority:j.priority,status:j.status,round:j.round,fixture:j.model==='fixture',
+ let liveReview=null;
+ if(j.status==='PROPOSAL'&&j.mode==='team'&&j.workflowVersion===manifest.workflowVersion&&j.source===currentSource){
+  try{liveReview=reviewPacket(j);}catch{/* malformed job cannot appear ready */}
+ }
+ const reviewStatus=liveReview?.status||(j.status==='PROPOSAL'&&j.mode==='solo'&&j.source===currentSource&&j.workflowVersion===manifest.workflowVersion?'DRAFT_ONLY':'NOT_READY');
+ return {id:j.id,mode:j.mode,priority:j.priority,status:j.status,blocker:j.source!==currentSource?'SOURCE_OR_WORKFLOW_CHANGED':j.lastError??null,round:j.round,fixture:j.model==='fixture',
   roles:Object.keys(j.outputs),attempts:j.events.length,
   plannedRoles:j.mode==='solo'?1:j.workflowVersion===manifest.workflowVersion?manifest.roles.length+1:7,finalReviews:Object.keys(j.reviews??{}).length,
-  reviewStatus:j.ownerReview?.status||(j.status==='PROPOSAL'?'DRAFT_ONLY':'NOT_READY'),reviewVersion:j.ownerReview?.version??null,ownerApproved:false,implementationAuthorized:false,releaseAuthorized:false,
+  reviewStatus,reviewVersion:liveReview?.version??null,ownerApproved:false,implementationAuthorized:false,releaseAuthorized:false,
   recordedMs:done.reduce((n,e)=>n+Math.max(0,e.endMs-e.startMs),0),
   tokens:j.events.length&&j.events.every(e=>e.tokens!==null)?j.events.reduce((n,e)=>n+e.tokens,0):null,
   updated:j.updated};
 }
-function latest(dir=home){
+function latest(dir=home,currentSource){
  if(!fs.existsSync(file(dir)))return null;
  const db=new DatabaseSync(file(dir),{readOnly:true});
  try{
   const row=db.prepare("SELECT body FROM jobs ORDER BY json_extract(body,'$.updated') DESC,rowid DESC LIMIT 1").get();
-  return row?stats(JSON.parse(row.body)):null;
+  return row?stats(JSON.parse(row.body),currentSource):null;
  }finally{db.close();}
 }
 module.exports={open,stats,latest};

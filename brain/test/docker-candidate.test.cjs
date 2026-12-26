@@ -14,7 +14,7 @@ test('Docker evaluates candidate without network, credentials, write access or a
  fixture(root=>{
   const candidate=selfTestCandidate(SHA);
   let calls=0;
-  const result=evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,
+  const result=evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,snapshot:root=>root,
    run:(executable,args,opts)=>{
     calls++;
     assert.equal(executable,'docker');
@@ -61,7 +61,7 @@ test('exit failure, malformed output and fake PASS without tests fail closed',()
    {status:0,signal:null,stdout:JSON.stringify({...good,codePushed:true})},
    {status:0,signal:null,stdout:JSON.stringify({...good,sourceSha:'d'.repeat(40)})},
    {status:0,signal:null,stdout:JSON.stringify({...good,changedPaths:['brain/core/owner-gate.cjs']})}
-  ]) assert.throws(()=>evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,
+  ]) assert.throws(()=>evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,snapshot:root=>root,
    run:()=>mock}),/Docker|sandbox|report/);
  });
 });
@@ -77,7 +77,7 @@ test('rejects stale candidate SHA before invoking Docker',()=>{
 test('failed regressions return BLOCKED evidence instead of unparseable failure',()=>{
  fixture(root=>{
   const candidate=selfTestCandidate(SHA);
-  const report=evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,
+  const report=evaluateInDocker({repoRoot:root,sourceSha:SHA,candidate,snapshot:root=>root,
    run:()=>({status:1,signal:null,stdout:JSON.stringify({
     schemaVersion:1,mode:'disposable-experiment-only',sourceSha:SHA,
     changedPaths:candidate.changes.map(c=>c.path),testedFiles:12,status:'FAIL',

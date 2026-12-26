@@ -23,10 +23,10 @@ test('local model produces one validated, evidence-pinned code suggestion',async
  assert.equal(calls,1);
  assert.deepEqual(out,proposed);
 });
-test('rejects proposed edits to a different file even if globally allowed',async()=>{
+test('rejects proposed edits to any non-allowlisted file',async()=>{
  const proposal=selfTestCandidate(SHA);proposal.changes[0].path='brain/adapters/another.cjs';
  await assert.rejects(generateLocalCandidate({sourceSha:SHA,targetPath:target,sourceText:source,issue,
-  provider:{kind:'local-ollama',async generate(){return JSON.stringify(proposal);}}}),/requested target/);
+  provider:{kind:'local-ollama',async generate(){return JSON.stringify(proposal);}}}),/requested target|path not allowed/);
 });
 test('rejects a patch whose before text is absent from supplied current source',async()=>{
  const proposal=selfTestCandidate(SHA);proposal.changes[0].before='never found';
@@ -48,13 +48,14 @@ test('end-to-end local Ollama HTTP adapter and proposal validator',async()=>{
  const {createLocalModel}=require('../adapters/ollama-local.cjs');
  let requests=0;
  const provider=createLocalModel({model:'qwen2.5-coder:7b',fetchImpl:async (url,options)=>{
+  if(url.endsWith('/tags'))return {ok:true,text:async()=>JSON.stringify({models:[{name:'qwen2.5-coder:7b',size:100,digest:'f'.repeat(64)}]})};
   requests++;
   assert.equal(url,'http://127.0.0.1:11434/api/generate');
   const input=JSON.parse(options.body);
   assert.equal(input.stream,false);
   assert.match(input.prompt,/requestedTarget/);
   return {ok:true,status:200,text:async()=>JSON.stringify({
-   done:true,response:JSON.stringify(selfTestCandidate(SHA))
+   model:'qwen2.5-coder:7b',done:true,response:JSON.stringify(selfTestCandidate(SHA))
   })};
  }});
  const result=await generateLocalCandidate({sourceSha:SHA,targetPath:target,sourceText:source,issue,provider});

@@ -35,7 +35,7 @@ function parseArgs(args){
 function git(root,...args){
  const env={PATH:process.env.PATH||'/usr/local/bin:/usr/bin:/bin'};
  if(process.env.SystemRoot)env.SystemRoot=process.env.SystemRoot;
- return execFileSync('git',args,{cwd:root,env,encoding:'utf8',
+ return execFileSync('git',['--no-replace-objects',...args],{cwd:root,env,encoding:'utf8',
   timeout:8000,maxBuffer:100000,stdio:['ignore','pipe','pipe']});
 }
 async function main(args=process.argv.slice(2)){
@@ -52,7 +52,7 @@ async function main(args=process.argv.slice(2)){
  if(typeof options.target!=='string'||
   !/^brain\/(?:adapters|core|bin)\/[a-z0-9-]+\.cjs$/.test(options.target))
   throw Error('Target is outside the Brain source directory');
- const sourceText=git(root,'show','HEAD:'+options.target);
+ const sourceText=git(root,'show',sha+':'+options.target);
  if(sourceText.length<10||sourceText.length>12000)
   throw Error('Expected a small readable source file');
  const realOutDir=fs.realpathSync(path.dirname(options.out));

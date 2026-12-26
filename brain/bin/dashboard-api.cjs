@@ -42,7 +42,8 @@ async function apiResponse(request,response,{
  }
  try{
   if(pathname==='/api/worker'){
-   json(response,200,{latest:require('../v3/engine.cjs').latest(),readOnly:true});
+   let head=null;try{head=require('./team.cjs').source();}catch{}
+   json(response,200,{latest:require('../v3/engine.cjs').latest(undefined,head),readOnly:true});
   }else if(pathname==='/api/team'){
    json(response,200,{pilot:summary('pilot'),assessment:summary('assessment')});
   }else if(pathname==='/api/overview'){

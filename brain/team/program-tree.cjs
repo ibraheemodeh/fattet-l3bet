@@ -7,7 +7,7 @@ const FIELDS=Object.freeze([
  'usabilityAccessibility','competitorsAndAlternatives','qualityAcceptance','deploymentAndRollback',
  'risksUnknownsAndDecisions','exclusionsAndLocks'
 ]);
-const SCHEMA='brian-program-tree-v1';
+const SCHEMA='brian-program-tree-v2';
 const proper=v=>v&&typeof v==='object'&&!Array.isArray(v);
 function normalizeTree(tree){
  if(!proper(tree)||Object.keys(tree).length!==FIELDS.length||
@@ -22,14 +22,14 @@ function candidatePacket(job){
  const tree=normalizeTree(job.outputs.brian.tree);
  const draft=normalizeTree(job.outputs.architect.tree);
  const reports=Object.fromEntries(required.map(r=>[r,{decision:job.outputs[r].decision,summary:job.outputs[r].summary}]));
- const content={schema:SCHEMA,jobId:job.id,source:job.source,task:job.task,round:job.round,draft,tree,reports};
+ const content={schema:SCHEMA,jobId:job.id,source:job.source,task:job.task,round:job.round,scope:job.scope,model:job.model,identity:job.identity,workflowVersion:job.workflowVersion,draft,tree,reports};
  const digest=createHash('sha256').update(JSON.stringify(content),'utf8').digest('hex');
  return {schema:SCHEMA,version:'sha256:'+digest,content};
 }
 function reviewPacket(job){
  const packet=candidatePacket(job);if(!packet)return null;
  const specialists=require('./roles.json').roles.map(r=>r.id);
- if(!specialists.every(r=>job.reviews?.[r]?.decision==='OK'&&job.reviews[r].reviewVersion===packet.version))return null;
+ if(!specialists.every(r=>job.reviews?.[r]?.decision==='OK'&&job.reviews[r].reviewVersion===packet.version&&typeof job.reviews[r].summary==='string'&&job.reviews[r].summary.trim()))return null;
  return {...packet,reviews:Object.fromEntries(specialists.map(r=>[r,job.reviews[r]])),
   status:job.model==='fixture'?'FIXTURE_ONLY':'PENDING_EXPLICIT_OWNER_APPROVAL',
   ownerApproved:false,implementationAuthorized:false,releaseAuthorized:false};

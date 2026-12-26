@@ -29,6 +29,9 @@ function respond(request,response,root=ROOT){
 }
 function createHandler(root=ROOT,services={}){
  return (req,res)=>{
+  if(!['127.0.0.1:8765','localhost:8765'].includes(req.headers?.host)){
+   res.setHeader('Cache-Control','no-store');res.writeHead(403,{'Content-Type':'text/plain; charset=utf-8'});res.end('Local only');return;
+  }
   if(API_ROUTES.has(String(req.url||'').split('?')[0])){
    return apiResponse(req,res,services);
   }else respond(req,res,root);

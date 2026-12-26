@@ -70,7 +70,7 @@ test('never partially applies a multi-file candidate',()=>{
   fs.writeFileSync(path.join(root,second),"'use strict';\n");
   const bad={...base,changes:[
    base.changes[0],{path:second,before:'no such content',after:'replacement'}]};
-  assert.throws(()=>applyCandidate(bad,root,SHA),/expected exactly once/);
+  assert.throws(()=>applyCandidate(bad,root,SHA),/exactly one change|path not allowed/);
   assert.doesNotMatch(fs.readFileSync(path.join(root,base.changes[0].path),'utf8'),/validated experiment/);
  });
 });
