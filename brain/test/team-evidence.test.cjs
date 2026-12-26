@@ -54,7 +54,7 @@ test('telemetry must match all roles and reported peak',()=>{
 test('GET-only local archive separates configured from reported roles',async()=>{
  for(const [method,host,code] of [['POST','localhost:8765',405],['GET','wrong',403],['GET','localhost:8765',200]]){
   let body;await apiResponse({method,headers:{host},url:'/api/team'},{setHeader(){},writeHead(c){assert.equal(c,code)},end(s){body=JSON.parse(s)}});
-  if(code===200){assert.equal(body.pilot.configured,7);assert.equal(body.pilot.participants.length,3);
+  if(code===200){assert.equal(body.pilot.configured,7);assert.equal(body.pilot.currentConfigured,8);assert.equal(body.pilot.participants.length,3);
    assert.equal(body.assessment.participants.length,6);assert.equal(body.assessment.reportedPeak,null);
    assert.equal(body.assessment.status,'BLOCKED');}
  }

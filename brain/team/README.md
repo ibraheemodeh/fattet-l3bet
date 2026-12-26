@@ -1,16 +1,20 @@
-# Brian Team v1 — فريق براين
+# Brian Team — quality-first pre-code review
 
-A reusable manual ChatGPT/Codex collaboration workflow. Brian is the coordinating agent; six specialist roles are available. Select only the roles needed for one owner's task, up to three specialists in parallel (plus Brian). Additional roles can work in a later sequential wave of the same run, up to six total, rather than spawning unnecessary agents.
+A reusable manual ChatGPT/Codex collaboration workflow. Brian is the coordinating agent; seven specialist roles form a staged team: Researcher, Architect, Developer, Designer, QA, Auditor and Documentation. Use all seven for a pre-code product tree, up to three specialists in parallel (plus Brian). Research first, Architect drafts the entire tree, remaining specialists challenge it, Brian reconciles, then all seven review the exact final digest before an owner-facing proposal.
 
-**This is not an autonomous service or a new AI model.** The actual AI execution is performed by the host session's native subagents if available. The existing local Ollama runner, policy, owner gate, game engine, workflows and deployment settings remain untouched. The team has no separate API key, paid API integration or recurring schedule. Hosted use is subject to the user's existing subscription limits and host support for delegation.
+**This is not an autonomous service or a new AI model.** The actual AI execution is performed by the host session's native subagents if available. The local Ollama runner supports the same planning stages as simulated role prompts only; the policy, owner gate, game engine, workflows and deployment settings remain untouched. The team has no separate API key, paid API integration or recurring schedule. Hosted use is subject to the user's existing subscription limits and host support for delegation.
 
 ## Start a real team run
 
 Open a ChatGPT/Codex task with access to this repository and branch, then send:
 
-> أنت براين، قائد الفريق. اقرأ brain/team/AGENTS.md وbrain/team/roles.json وملفات سياسة وذاكرة براين على فرع brain/independent-lab. المهمة الواحدة: [اكتب المهمة المحددة]. شغّل وكلاء فرعيين حقيقيين بالأدوار المناسبة بالتوازي (حد أقصى ثلاثة)، اجمع تقاريرهم المستقلة وراجع الخلافات، واعرض نتيجة واحدة مدعومة بالأدلة. لا تغيّر شيئًا معتمدًا ولا تنفذ عمليات كتابة أو نشر أو شراء غير مأذونة. إذا لم تتوفر الوكلاء الفرعية، قل ذلك ولا تحاكِ فريقًا.
+> أنت براين، قائد الفريق. اقرأ brain/team/AGENTS.md وbrain/team/roles.json وملفات سياسة وذاكرة براين على فرع brain/independent-lab. المهمة الواحدة: [اكتب المهمة المحددة]. شغّل وكلاء فرعيين حقيقيين بالأدوار السبعة على مراحل (حد أقصى ثلاثة بالتوازي): الباحث ثم المعماري وشجرة البرنامج كاملة ثم مراجعات المتخصصين ثم براين، وبعدها مراجعة السبعة لنفس النسخة النهائية. اعرض الشجرة الكاملة ورقمها وبصمتها وانتظر موافقتي الصريحة قبل أي برمجة. لا تغيّر شيئًا معتمدًا ولا تنفذ عمليات كتابة أو نشر أو شراء غير مأذونة. إذا لم تتوفر الوكلاء الفرعية، قل ذلك ولا تحاكِ فريقًا.
 
 The host must actually provide native subagents; text role-play is not equivalent. A new session must read the same workflow/instructions again. Do not start an API integration or a scheduler as a fallback.
+
+## Mandatory full-product plan
+
+Use [PROGRAM-TREE.md](PROGRAM-TREE.md). No implementation until genuine explicit owner approval of the exact reviewed final version and separate scoped write permission. A report, local status or fixture does not authenticate approval. Every revision resets the seven final reviews.
 
 ## Evidence and review
 
@@ -44,4 +48,4 @@ For measured sessions supply telemetry as one row per specialist with role, star
 
 ## V3 local execution
 
-For the separate on-demand SQLite queue, Ollama provider, interruption recovery and dashboard, see [Brian V3](../v3/README.md). The hosted instructions above still apply to hosted sessions.
+For the separate on-demand SQLite queue, Ollama provider, interruption recovery and dashboard, see [Brian V3](../v3/README.md). The hosted instructions above still apply to hosted sessions. The local runner is proposal-only, not genuine independent subagents; it validates required tree sections and reviews exact digest, not substantive truth or real owner consent.

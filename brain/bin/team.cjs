@@ -18,7 +18,7 @@ async function main([cmd,arg,task,mode='team',priority='2',scope='default']){
    const result=await db.work({id:cmd==='resume'?arg:undefined,source:source(),connect});
    if(!result)return {status:'EMPTY'};
    if(result.status!=='PROPOSAL')process.exitCode=2;
-   return {...stats(result),proposal:result.outputs.brian?.summary,ownerApproved:false};
+   return {...stats(result),proposal:result.outputs.brian?.summary,ownerReview:result.ownerReview??null,ownerApproved:false,implementationAuthorized:false,releaseAuthorized:false};
   }
   throw Error('Use add, next, resume, list or show');
  }finally{db.close();}

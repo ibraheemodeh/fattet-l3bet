@@ -37,9 +37,9 @@ function validateRun(run,expectedSha) {
   requireCondition(run.separatePaidApiCalls === 0, 'Separate paid API calls forbidden');
   for (const key of flags) requireCondition(run[key] === false, 'Prohibited or missing flag: '+key);
   requireCondition(Number.isInteger(run.correctionRounds) && run.correctionRounds >= 0 && run.correctionRounds <= roles.maxCorrectionRounds, 'Invalid correction rounds');
-  requireCondition(Array.isArray(run.reports) && run.reports.length >= 2 && run.reports.length <= roles.maxSpecialistsPerRun, 'Expected 2-6 specialist reports');
+  requireCondition(Array.isArray(run.reports) && run.reports.length >= 2 && run.reports.length <= 6, 'Historical schema expects 2-6 specialist reports');
   requireCondition((v2 && run.telemetry===null && run.peakConcurrentSpecialists===null) || Number.isInteger(run.peakConcurrentSpecialists) && run.peakConcurrentSpecialists >= 1 && run.peakConcurrentSpecialists <= roles.maxConcurrentSpecialists && run.peakConcurrentSpecialists <= (Array.isArray(run.reports) ? run.reports.length : 0), 'Invalid concurrency claim');
-  const known = new Set(roles.roles.map(r=>r.id)), seen = new Set();
+  const known = new Set(roles.roles.filter(r=>r.id!=='researcher').map(r=>r.id)), seen = new Set();
   for (const r of Array.isArray(run.reports) ? run.reports : []) {
     if (!r || typeof r !== 'object') { errors.push('Invalid report'); continue; }
     requireCondition(exact(r,reportKeys),'Unknown specialist fields');

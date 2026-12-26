@@ -1,8 +1,9 @@
 'use strict';
 const {createLocalModel}=require('../adapters/ollama-local.cjs');
+const {FIELDS}=require('../team/program-tree.cjs');
 async function connect(model,fetchImpl=globalThis.fetch){
- if(model==='fixture')return {identity:'fixture',generate:async(_,role)=>({
-  text:JSON.stringify({decision:'OK',summary:'Simulated handoff for '+role,note:'Simulation only'})})};
+ if(model==='fixture')return {identity:'fixture',generate:async(prompt,role)=>({
+  text:JSON.stringify({decision:'OK',summary:'Simulated handoff for '+role,note:'Simulation only',...(prompt.includes('Include "tree"')?{tree:Object.fromEntries(FIELDS.map(k=>[k,'Fixture only: '+k]))}:{}),...(role.startsWith('review:')?{reviewVersion:JSON.parse(prompt.split('\n').at(-1)).reviewVersion}:{})})})};
  if(!/^[\w.:-]{1,75}$/.test(model)||/cloud/i.test(model))throw Error('Local model required');
  const response=await fetchImpl('http://127.0.0.1:11434/api/tags',
   {method:'GET',redirect:'error',credentials:'omit',signal:AbortSignal.timeout(4000)});

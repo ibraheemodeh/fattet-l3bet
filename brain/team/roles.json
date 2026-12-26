@@ -1,5 +1,5 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "leader": "Brian",
   "execution": "manual-hosted-session",
   "maxConcurrentSpecialists": 3,
@@ -10,35 +10,64 @@
   "autonomousCodeWrites": false,
   "roles": [
     {
+      "id": "researcher",
+      "name": "Researcher",
+      "responsibility": "Before architecture, research at least two relevant comparable products and authoritative platform documentation, cite URLs and dates or provided evidence, compare strengths, gaps, practical constraints and free alternatives. No copying, browsing claims without access, paid services or implementation; BLOCK when material research cannot be verified."
+    },
+    {
       "id": "architect",
       "name": "Architect",
-      "responsibility": "Map scope, requirements, dependencies, risks and alternatives."
+      "responsibility": "Produce the complete pre-code product/module tree and all required checklist sections using research, source SHA, owner-approved references, scope and locks. Define users, flow, screens, feature behaviors, permissions, data, interfaces, constraints, acceptance, risks, rollout and exclusions. No implementation. Stop on missing material requirements."
     },
     {
       "id": "developer",
       "name": "Developer",
-      "responsibility": "Prepare a minimal implementation proposal; write only in an explicitly authorized isolated work area."
+      "responsibility": "Review the proposed tree for feasibility and completeness, dependencies, platform limits and minimal implementation alternatives; propose corrections only. Do not write implementation before exact owner-approved final tree and separate scoped authorization."
     },
     {
       "id": "designer",
       "name": "Designer",
-      "responsibility": "Evaluate original interface and UX against owner-approved baseline; propose changes only."
+      "responsibility": "Independently benchmark at least two comparable products using verified research/evidence, critique UX, propose original improvements from user journeys and flows, accessibility, responsiveness, error/loading/offline states and visual acceptance. Respect approved baseline; do not copy or implement."
     },
     {
       "id": "qa",
       "name": "QA",
-      "responsibility": "Independently verify acceptance criteria, reproduction and regression evidence."
+      "responsibility": "Independently challenge the architecture and proposed UX before implementation; specify reproducible acceptance criteria, test matrix including negative/boundary/real-device cases, evidence paths and limits; BLOCK unsupported claims and missing critical checks."
     },
     {
       "id": "auditor",
       "name": "Auditor",
-      "responsibility": "Challenge claims, detect scope creep and check policy, lock and cost boundaries."
+      "responsibility": "Independently challenge all proposals, scope, locks, licenses, security/privacy, user consent, costs and access boundaries; veto unresolved material risks or fabricated evidence; no approval or implementation."
     },
     {
       "id": "documentation",
       "name": "Documentation",
-      "responsibility": "Record decisions, evidence and remaining uncertainties; never self-approve."
+      "responsibility": "Record source pin, decisions, review evidence, specialist findings, unresolved issues and a review-ready versioned tree record, changelog and limitations; never self-approve or authorize execution."
     }
   ],
-  "maxSpecialistsPerRun": 6
+  "maxSpecialistsPerRun": 7,
+  "workflowVersion": "program-tree-v1",
+  "programTreeApprovalRequired": true,
+  "stages": [
+    [
+      "researcher"
+    ],
+    [
+      "architect"
+    ],
+    [
+      "developer",
+      "designer"
+    ],
+    [
+      "qa",
+      "auditor"
+    ],
+    [
+      "documentation"
+    ],
+    [
+      "brian"
+    ]
+  ]
 }

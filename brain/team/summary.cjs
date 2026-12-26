@@ -12,7 +12,7 @@ function summary(id,readIndex=gitIndex){
  let index=null;
  if(id!=='pilot')try{index=readIndex(pin);}catch{/* shallow checkout */}
  const check=assess(run,pin,index);
- return {sourceSha:pin,configured:roles.length+1,participants:run.reports.map(r=>r.role),
+ return {sourceSha:pin,configured:7,currentConfigured:roles.length+1,participants:run.reports.map(r=>r.role),
   reportedPeak:run.peakConcurrentSpecialists,reportedMetrics:run.telemetry?metrics(run.telemetry):null,
   historical:true,sourceFilesMatched:check.sourceFilesMatched,executionVerified:false,
   status:check.status,readOnly:true,ownerApproved:false};
