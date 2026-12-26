@@ -13,17 +13,17 @@ function inspectApprovedUi({html,reportedSha,pin}={}){
  const features={
   fourKingdomResults:Boolean(html?.includes('data-trix-kingdom-results')&&html.includes('kingdom-results-cards-2x2')),
   lastTrick:Boolean(html?.includes('data-last-trick-panel')&&html.includes('last-trick-cards')),
-  game05TurnRing:Boolean(html?.includes('data-game05-turn-ring')&&html.includes('GAME05_TURN_MS=20000')),
-  game05DeadlineBased:Boolean(html?.includes('function game05ClockFor')&&html.includes('function game05RemainingMs')),
-  game05OnlyStaticFilter:Boolean(/function\s+game05TimedPhase\(s\)\s*\{[\s\S]{0,130}s\.variant==='trix-complex-partner'/.test(html))
+  thirtySecondClock:Boolean(html?.includes('APPROVED_TURN_MS=30000')&&html.includes('function approvedClockRemaining')),
+  activeSeatClock:Boolean(html?.includes('data-turn-timer-seat')&&html.includes('data-turn-seconds-seat')),
+  tarneebEngine:Boolean(html?.includes('TarneebScoring')&&html.includes('SOURCE src/engines/tarneeb.js'))
  };
- if(!features.fourKingdomResults||!features.lastTrick||!features.game05TurnRing||!features.game05DeadlineBased)
+ if(!features.fourKingdomResults||!features.lastTrick||!features.thirtySecondClock||!features.activeSeatClock||!features.tarneebEngine)
   errors.push('One or more approved UI features missing from static source');
  return {
-  status:errors.length?'BLOCKED_UI_BASELINE':'PINNED_SOURCE_WITH_UNVERIFIED_TIMER_GAP',
+  status:errors.length?'BLOCKED_UI_BASELINE':'PINNED_FINAL_SOURCE_STATIC_ONLY',
   ok:errors.length===0,errors,sourceBlobSha:reportedSha||null,
   features,allSixTimerProven:false,browserBehaviorProven:false,
-  note:'Code contains a Game05-specific timer variant filter. Runtime tests for games 01-06 are mandatory before closure; this is not a UI acceptance test.',
+  note:'Static markers in the frozen December 11 Tarneeb bundle; runtime timer behavior for all games remains unproven. This is not a UI acceptance test.',
   readOnly:true
  };
 }

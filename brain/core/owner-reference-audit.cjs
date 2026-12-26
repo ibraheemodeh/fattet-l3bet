@@ -35,9 +35,29 @@ function validatePin(pin){
   ['SH-06','SH-07','SH-08','SH-09','SH-10','SH-11'].some(id=>!x.mandatorySharedDecisionIds.includes(id)))
   errors.push('Missing required frozen UI decisions');
  const lock=x?.latestApprovalLock;
- if(lock?.revision!==4||lock?.branch!==BRANCH||
-  lock?.path!=='docs/approval-locks/0004.json'||!SHA.test(lock?.blobSha||''))
-  errors.push('Missing immutable owner revision 4 pin');
+ if(lock?.revision!==5||lock?.branch!==BRANCH||
+  lock?.path!=='docs/approval-locks/0005.json'||!SHA.test(lock?.blobSha||''))
+  errors.push('Missing immutable owner register revision 5 pin');
+ const h3=x?.historicalRevision3;
+ if(!SHA.test(h3?.sourceBlobSha||'')||h3?.lock?.revision!==3||h3.lock.branch!==BRANCH||
+  h3.lock.path!=='docs/approval-locks/0003.json'||!SHA.test(h3.lock.blobSha||'')||
+  typeof h3?.ownerSharedDecisionTexts?.['SH-06']!=='string')
+  errors.push('Missing historical revision 3 pin');
+ const h=x?.historicalRevision4;
+ if(!SHA.test(h?.sourceBlobSha||'')||h?.lock?.revision!==4||h.lock.branch!==BRANCH||
+  h.lock.path!=='docs/approval-locks/0004.json'||!SHA.test(h.lock.blobSha||'')||
+  !SHA.test(h.approvedWebBaselineBlobSha||''))
+  errors.push('Missing historical revision 4 pin');
+ const f=x?.finalTarneeb;
+ if(f?.decisionDate!=='2026-12-11'||f?.scope!=='FINAL_APPROVED_LOCKED_2026_12_11'||
+  f?.document?.branch!=='main'||f?.document?.path!=='docs/TARNEEB_FINAL_LOCK_20261211.md'||
+  !SHA.test(f?.document?.blobSha||'')||!SHA.test(f?.blobSha||'')||
+  f?.blobSha!==x?.approvedWebBaselineBlobSha||x?.approvedWebBaselineBranch!=='gh-pages'||
+  x?.approvedWebBaselinePath!=='index.html'||
+  JSON.stringify(f?.artifacts)!==JSON.stringify([
+   {branch:'main',path:'releases/tarneeb-final-approved-20261211.html'},
+   {branch:'gh-pages',path:'tarneeb-final-approved-20261211.html'},{branch:'gh-pages',path:'index.html'}
+  ]))errors.push('Invalid December 11 final Tarneeb reference');
  const texts=x?.ownerSharedDecisionTexts;
  if(!texts||typeof texts!=='object'||Object.keys(texts).sort().join('|')!=='SH-06|SH-07|SH-10'||
   !texts['SH-06']?.includes('أعلى يمين الطاولة')||

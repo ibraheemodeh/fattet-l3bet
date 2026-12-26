@@ -4,17 +4,11 @@ const {loadPin}=require('../core/owner-reference-audit.cjs');
 const {inspectApprovedUi}=require('../core/approved-ui-audit.cjs');
 const URL='https://api.github.com/repos/ibraheemodeh/fattet-l3bet/contents/index.html?ref=gh-pages';
 async function run({fetchImpl=globalThis.fetch,token=process.env.GITHUB_TOKEN||''}={}){
- if(typeof fetchImpl!=='function'||typeof token!=='string')throw Error('Invalid source reader');
- const headers={Accept:'application/vnd.github+json',
- 'X-GitHub-Api-Version':'2022-11-28','User-Agent':'brian-ui-baseline-audit'};
- if(token)headers.Authorization='Bearer '+token;
- const response=await fetchImpl(URL,{method:'GET',headers});
- if(!response?.ok)throw Error('UI baseline GitHub read failed');
- const data=await response.json();
- if(data?.encoding!=='base64'||typeof data.content!=='string')
-  throw Error('Missing base64 HTML source');
- const html=Buffer.from(data.content.replace(/\s/g,''),'base64').toString('utf8');
- return inspectApprovedUi({html,reportedSha:data.sha,pin:loadPin()});
+ const {reader}=require('./owner-github-reader.cjs');
+ const pin=loadPin();
+ const read=reader(fetchImpl,token,'brian-ui-baseline-audit');
+ const f=await read.file('gh-pages','index.html');
+ return inspectApprovedUi({html:f.text,reportedSha:f.sha,pin});
 }
 async function main(){
  const result=await run();

@@ -74,14 +74,14 @@ test('manual owner UAT endpoint verifies both sources, hides secrets, and cannot
  const a=make('/api/owner-uat');
  let o=0,g=0;
  await apiResponse(a.req,a.res,{
-  ownerGate:async()=>{o++;return {ok:true,readOnly:true,errors:[],secret:'DO_NOT_SHOW'}},
-  gameGate:async()=>{g++;return {ok:true,readOnly:true,sourceSha:'a'.repeat(40),
+  ownerGate:async()=>{o++;return {ok:true,readOnly:true,revision:5,finalTarneebVerified:true,errors:[],secret:'DO_NOT_SHOW'}},
+  gameGate:async()=>{g++;return {ok:true,readOnly:true,historical:true,sourceSha:'a'.repeat(40),
    requiredPassed:1,requiredTotal:1,requiredRuns:[{name:'owner-browser',passed:true,runId:42}],
    desktopReleaseBlocked:true,otherFailedRuns:[{name:'Test and build desktop',runId:43}],
    errors:[],secret:'HIDDEN'}}
  });
  assert.equal(a.out.code,200);assert.equal(o,1);assert.equal(g,1);
- assert.equal(a.out.body.status,'OWNER_REVIEW_REQUIRED_TECHNICAL_GATES_PASS');
+ assert.equal(a.out.body.status,'REFERENCE_VERIFIED_HISTORICAL_EVIDENCE_PASS');
  assert.equal(a.out.body.ownerTurnSeconds,30);
  assert.equal(a.out.body.ownerApproved,false);
  assert.equal(a.out.body.releaseApproved,false);

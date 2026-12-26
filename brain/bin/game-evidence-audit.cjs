@@ -8,8 +8,10 @@ function urls(pin){
  if(c?.branch!=='gh-pages'||c?.path!=='preview/owner-score-left-trick-right-20261209.html'||
   c?.metadataPath!=='preview/owner-score-left-trick-right-20261209.meta.json')
   throw Error('Rejected untrusted UAT source location');
- return [API+'/contents/'+c.path+'?ref=gh-pages',
-  API+'/contents/'+c.metadataPath+'?ref=gh-pages',
+ if(c.status!=='HISTORICAL_UAT_NOT_OWNER_APPROVED'||!/^[a-f0-9]{40}$/.test(c.blobSha)||!/^[a-f0-9]{40}$/.test(c.metadataBlobSha))
+  throw Error('Untrusted historical UAT blob');
+ return [API+'/git/blobs/'+c.blobSha,
+  API+'/git/blobs/'+c.metadataBlobSha,
   API+'/actions/runs?head_sha='+c.sourceSha+'&per_page=100'];
 }
 async function run({fetchImpl=globalThis.fetch,token=process.env.GITHUB_TOKEN||''}={}){

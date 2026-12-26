@@ -7,7 +7,7 @@ const REQUIRED_WORKFLOWS=Object.freeze(['Owner rev4 - score upper-left and genui
 const SHA=/^[0-9a-f]{40}$/;
 function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,metadataReportedSha,workflowRuns}={}){
  const errors=[],c=pin?.expected?.reviewCandidate;
- if(c?.status!=='UAT_NOT_OWNER_APPROVED'||c?.branch!=='gh-pages'||
+ if(!['UAT_NOT_OWNER_APPROVED','HISTORICAL_UAT_NOT_OWNER_APPROVED'].includes(c?.status)||c?.branch!=='gh-pages'||
     !SHA.test(c?.blobSha||'')||!SHA.test(c?.sourceSha||'')||
     !SHA.test(c?.metadataBlobSha||'')||!/^[0-9a-f]{64}$/.test(c?.sha256||''))
   errors.push('Missing pinned read-only UAT candidate');
@@ -55,7 +55,7 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
  const desktop=rejected.filter(x=>x.name==='Test and build desktop');
  return {
   ok:errors.length===0,status:errors.length?'REVIEW_REQUIRED':'TECHNICAL_GATES_PASS_OWNER_REVIEW_REQUIRED',
-  errors,sourceSha:c?.sourceSha||null,previewBlobSha:previewReportedSha||null,
+  errors,historical:c?.status==='HISTORICAL_UAT_NOT_OWNER_APPROVED',sourceSha:c?.sourceSha||null,previewBlobSha:previewReportedSha||null,
   metadataBlobSha:metadataReportedSha||null,staticChecks,
   requiredRuns:latest,requiredPassed:latest.filter(x=>x.passed).length,
   requiredTotal:REQUIRED_WORKFLOWS.length,
@@ -63,7 +63,7 @@ function auditGameEvidence({pin,previewHtml,previewReportedSha,metadataText,meta
   browserTestsReportedInCi:latest.filter(x=>x.passed&&/browser|breakpoint|mobile|turn UAT|score upper-left/i.test(x.name)).length,
   realModelRepairPerformed:false,game07OwnerApproved:false,releaseApproved:false,
   autoMergeAuthorized:false,readOnly:true,
-  note:'This is a source-pinned GitHub CI verification, not direct human gameplay or owner signoff. Other failed runs remain visible.'
+  note:'This is historical source-pinned GitHub CI verification, not a current preview, direct gameplay or owner signoff. Other failed runs remain visible.'
  };
 }
 module.exports={auditGameEvidence,REQUIRED_WORKFLOWS};

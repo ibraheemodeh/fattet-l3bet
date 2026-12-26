@@ -6,6 +6,7 @@ const {run,URLS}=require('../bin/owner-revision4-gate.cjs');
 const copy=x=>JSON.parse(JSON.stringify(x));
 function fixture(){
  const pin=copy(loadPin()),t=pin.expected.ownerSharedDecisionTexts;
+ pin.expected.latestApprovalLock=pin.expected.historicalRevision4.lock;
  const shared=['SH-06','SH-07','SH-10'].map(id=>({id,scope:'UI',text:t[id]}));
  const approvedGames=[1,2,3,4,5,6].map(i=>({number:i,id:'game'+i,
   ownerApproval:{status:'APPROVED_OFFLINE_WEB',locked:true},

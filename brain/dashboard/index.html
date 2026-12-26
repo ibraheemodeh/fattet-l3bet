@@ -156,14 +156,15 @@ async function updateGithub(){
 }
 async function updateOwnerUat(){
  const place=q('#service-owner-uat');
- place.textContent='جارٍ تدقيق القفل الرابع ودليل اختبارات المتصفح على نفس SHA...';
+ place.textContent='جارٍ تدقيق مرجع المالك النهائي وأدلة المتصفح التاريخية...';
  try{
   const x=await fetchJson('/api/owner-uat');
   const unpassed=(x.requiredCi||[]).filter(i=>!i.passed).map(i=>i.name);
   place.textContent='فحص المالك: '+x.status+
    ' | المؤقت المعتمد: '+x.ownerTurnSeconds+' ثانية لكل الألعاب'+
    ' | آخر لمّة حقيقية: يمين'+
-   ' | فحوص المصدر نفسه: '+x.browserGateRuns.passed+'/'+x.browserGateRuns.total+
+   ' | فحوص المصدر التاريخي: '+x.browserGateRuns.passed+'/'+x.browserGateRuns.total+
+   ' | الطرنيب النهائي: '+(x.finalTarneebVerified?'ثلاث نسخ متطابقة':'غير متحقق')+
    ' | اللعبة السابعة: بانتظار اعتمادك'+
    (x.desktopReleaseBlocked?' | بناء الكمبيوتر فيه فشل منفصل':'')+
    (unpassed.length?' | فحوص غير ناجحة: '+unpassed.join('، '):'')+

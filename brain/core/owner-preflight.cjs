@@ -7,7 +7,7 @@ const {adviceForTask}=require('./lesson-search.cjs');
 function buildPreflight({gameNumber,ownerAudit,incidents,lessons,board}={}){
  if(!Number.isInteger(gameNumber)||gameNumber<1||gameNumber>50)throw Error('Invalid game number (1..50)');
  if(!ownerAudit?.ok||ownerAudit?.status!=='VERIFIED_OWNER_REFERENCE'||
-  !Array.isArray(ownerAudit.approvedGames))throw Error('Live owner source audit required before preflight');
+  ownerAudit.finalTarneebVerified!==true||ownerAudit.revision!==5||!Array.isArray(ownerAudit.approvedGames))throw Error('Live owner source audit required before preflight');
  const register=validateIncidents(incidents,lessons);
  if(!register.ok)throw Error('Invalid incident evidence: '+register.errors.join('; '));
  const boardGate=validateBoard(board,lessons);
@@ -42,7 +42,7 @@ function buildPreflight({gameNumber,ownerAudit,incidents,lessons,board}={}){
   ownerApprovedOffline:approved,awaitingOwnerApproval:!approved,
   nextAwaitingOwner:next,sourceVerified:true,ownerSourceSha:ownerAudit.observedBlobSha,
   unresolved:concerns,relatedTasks:actions,regressionChecklist:checks,
-  suggestedGameWorkAllowed:gameNumber<=next,
+  suggestedGameWorkAllowed:!approved&&gameNumber===next,
   approvedForRelease:false,automaticApproval:false,mergeAuthorized:false,
   readyForOwnerUat:concerns.every(c=>c.priority!=='P0'),
   warnings:[

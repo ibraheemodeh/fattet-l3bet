@@ -6,15 +6,14 @@ const {run,URL}=require('../bin/approved-ui-audit.cjs');
 const sample='x'.repeat(1050)+
  '<aside data-trix-kingdom-results class="kingdom-results-cards-2x2"></aside>'+
  '<aside data-last-trick-panel class="last-trick-cards"></aside>'+
- '<span data-game05-turn-ring></span>GAME05_TURN_MS=20000'+
- 'function game05ClockFor(s){} function game05RemainingMs(s){}'+
- "function game05TimedPhase(s){return s.kind==='trix'&&s.variant==='trix-complex-partner'}";
+ 'APPROVED_TURN_MS=30000 function approvedClockRemaining(s){}'+
+ 'data-turn-timer-seat data-turn-seconds-seat TarneebScoring SOURCE src/engines/tarneeb.js';
 function fixture(){const pin=JSON.parse(JSON.stringify(loadPin()));pin.expected.approvedWebBaselineBlobSha=gitBlobSha(sample);return pin;}
 test('signed static UI reference is observable without claiming browser acceptance',()=>{
  const p=fixture(),r=inspectApprovedUi({html:sample,reportedSha:p.expected.approvedWebBaselineBlobSha,pin:p});
- assert.equal(r.ok,true);assert.equal(r.features.game05TurnRing,true);
+ assert.equal(r.ok,true);assert.equal(r.features.thirtySecondClock,true);
  assert.equal(r.features.fourKingdomResults,true);
- assert.equal(r.features.game05OnlyStaticFilter,true);
+ assert.equal(r.features.activeSeatClock,true);
  assert.equal(r.browserBehaviorProven,false);
  assert.equal(r.allSixTimerProven,false);
 });
